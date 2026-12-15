@@ -1,0 +1,40 @@
+{
+  "amendmentAct": "ausbau-oeffentliche-gastronomie",
+  "effectiveDate": "2026-12-15",
+  "versionId": "2026-12-15",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104 S. 2)",
+  "resultCitation": "Vergesellschaftungsrahmengesetz vom 23. März 2026 (OGVBl. 2026 Nr. 16), geändert durch Artikel 3 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104 S. 2)",
+  "changeNote": "Die Versorgung mit Lebensmitteln und zubereiteten Mahlzeiten in § 2 Absatz 4 als Teil der Daseinsvorsorge konkretisiert.",
+  "commandCoverage": [
+    "Artikel 3"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 104, Artikel 3",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 104.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 2",
+        "title": "Ziel und Zweck der Vergesellschaftung"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "bde9675023f07635aac0da7b6f187907f074f35d58f03ddcbd246849989c9592",
+      "value": {
+        "type": "subparagraph",
+        "label": "(4)",
+        "text": "Zur Daseinsvorsorge im Sinne der Absätze 1 und 2 gehört auch die dauerhafte Versorgung der Bevölkerung mit bezahlbaren, allgemein zugänglichen Lebensmitteln und zubereiteten Mahlzeiten, soweit diese der Sicherung grundlegender Ernährungsbedürfnisse dient. Vergesellschaftungen zu diesem Zweck können insbesondere der dauerhaften Errichtung gemeinwirtschaftlicher Beschaffungs-, Verarbeitungs-, Verteilungs- und gastronomischer Versorgungsstrukturen dienen.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 3",
+      "effectiveDate": "2026-12-15"
+    }
+  ]
+}

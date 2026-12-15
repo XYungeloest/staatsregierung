@@ -1,0 +1,59 @@
+{
+  "slug": "ogvbl-2026-104",
+  "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 104",
+  "year": 2026,
+  "issue": "104",
+  "date": "2026-12-14",
+  "publication": "OGVBl.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/ogvbl-2026-104.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sha256": "45b24f9b1189899f5d71448484c95009809f80904f2bf242bacdd27875ccf90b",
+      "mediaType": "text/html",
+      "pageRange": "2–16",
+      "verifiedAt": "2026-12-14",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 104.pdf",
+      "sha256": "b488e5aa00a4035450e4499eb96d11e27556acbba429625448179c6d1d467dbc",
+      "mediaType": "application/pdf",
+      "pageCount": 16,
+      "pageRange": "2–16",
+      "verifiedAt": "2026-12-14",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 104.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ausbau-oeffentliche-gastronomie",
+      "title": "Gesetz zum Ausbau der öffentlichen Gastronomie und zur Vergesellschaftung von Produktionsmitteln der Systemgastronomie",
+      "type": "gesetz",
+      "citation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104 S. 2)",
+      "pages": "2–16",
+      "documentDate": "2026-12-14",
+      "normSlug": "ausbau-oeffentliche-gastronomie",
+      "versionId": "2026-12-15"
+    },
+    {
+      "id": "systemgastronomie-vergesellschaftungsgesetz",
+      "title": "Gesetz zur Überführung von Produktionsmitteln der Systemgastronomie in Gemeineigentum",
+      "type": "gesetz",
+      "citation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104)",
+      "pages": "7–16",
+      "documentDate": "2026-12-14",
+      "normSlug": "systemgastronomie-vergesellschaftungsgesetz",
+      "versionId": "2026-12-15"
+    }
+  ]
+}

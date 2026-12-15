@@ -21,7 +21,7 @@ import {
   summarizeParsedSource as summarizeMarkdownSource,
 } from './lib/norm-markdown-parser.mjs';
 import {
-  acceptedSequenceIssuesFor,
+  publicationParserOptions,
   filesWithoutSourceNote,
   validateConstitutionParserContract,
   withSourceNotes,
@@ -198,6 +198,235 @@ const ISSUE_SUBJECTS = {
 
 const SCHOOL_LAW_SUBJECTS = ['Bildungswesen'];
 const NEW_PUBLICATION_CONFIG = {
+  'OGVBl.|2026|100': [
+    {
+      slug: 'dienstrechtsneuordnungsgesetz',
+      shortTitle: 'Dienstrechtsneuordnungsgesetz',
+      type: 'aenderungsvorschrift',
+      pageCount: 31,
+      pdfFileName: 'OGVBl. 2026 Nr. 100.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Verfassungsrecht', 'Bildungswesen', 'Haushaltwesen, Rechnungshof'],
+      summary: 'Ändert den Diensteid, begrenzt neue Beamtenverhältnisse und führt die Besoldungsordnung O ein. Regelt auch die Versorgung, die Beschäftigung an Hochschulen und die Amtsbezüge der Rechnungshofleitung und der Staatssekretär:innen.',
+      affectedNorms: ['staatsverfassung-des-freistaates-ostdeutschland', 'landesbeamtengesetz', 'ostdeutsches-besoldungsgesetz', 'ostdeutsches-beamtenversorgungsgesetz', 'ostdeutsches-hochschulgesetz', 'rechnungshofgesetz-2026'],
+      sourceNotes: [{ label: 'Fundstelle in Artikel 6', text: 'Die Ausgabe lässt Datum und Fundstelle des Rechnungshofgesetzes offen. Die Änderung bezieht sich auf das Gesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84).' }, { label: 'Anlagen zur Besoldung', text: 'Die Anhänge verweisen auf Artikel 3 Nummer 8 und 9. Die zugehörigen Änderungsbefehle stehen in Nummer 9 und 10.' }],
+      keywords: ['Diensteid', 'Besoldungsordnung O', 'Ruhegehalt'],
+    },
+    {
+      slug: 'staatssekretaersgesetz',
+      shortTitle: 'Staatssekretärsgesetz',
+      abbr: 'StSG',
+      type: 'gesetz',
+      pages: '22–23',
+      pageCount: 31,
+      pdfFileName: 'OGVBl. 2026 Nr. 100.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Staatliche Organisation'],
+      summary: 'Regelt die Beiordnung, die Amtsdauer und die Vergütung von Staatssekretär:innen sowie den Übergang für bereits berufene Beamt:innen.',
+      relatedNorms: ['dienstrechtsneuordnungsgesetz', 'ostdeutsches-besoldungsgesetz'],
+    },
+  ],
+  'OGVBl.|2026|101': [
+    {
+      slug: 'windenergie-und-energiegesellschaft',
+      shortTitle: 'Gesetz zur öffentlichen Windenergieerzeugung',
+      type: 'aenderungsvorschrift',
+      pageCount: 10,
+      pdfFileName: 'OGVBl. 2026 Nr. 101.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Nachhaltigkeit, Energie und Land-, Forst- und Küstenwirtschaft',
+      subjects: ['Bergbau, Energiewirtschaft, Wasserwirtschaft', 'Haushaltwesen, Rechnungshof'],
+      summary: 'Beauftragt die Landesenergiewerke Ost mit der Gründung der Ostdeutschen Energiegesellschaft. Regelt Beteiligungen an Windenergieprojekten, die Ausbauleitlinie und die Finanzierung über das Sondervermögen.',
+      affectedNorms: ['landesenergiewerke-gesetz', 'energie-und-waermefinanzierungsgesetz'],
+      keywords: ['Windkraft', 'Projektgesellschaften'],
+    },
+  ],
+  'OGVBl.|2026|102': [
+    {
+      slug: 'mittelstand-und-selbstaendigkeit',
+      shortTitle: 'Mittelstands- und Selbständigenhilfegesetz',
+      type: 'aenderungsvorschrift',
+      pageCount: 24,
+      pdfFileName: 'OGVBl. 2026 Nr. 102.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Öffentliches Auftragswesen', 'Gewerbe- und Berufsrecht', 'Allgemeines zum Sozialwesen', 'Geld- und Kreditwesen, Versicherungen'],
+      summary: 'Führt Hilfen für Selbständige ein, erleichtert den Zugang zu öffentlichen Aufträgen und passt Nachweise, Zahlungsfristen und die Aufgaben der Aufbaubank an.',
+      affectedNorms: ['ostdeutsches-vergabegesetz', 'ostdeutsches-tariftreueund-vergabegesetz', 'gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank'],
+      effectiveOverride: '2026-12-15',
+      dateNote: 'Nach Artikel 7 gelten die Artikel 3, 5 und 6 ab 15. Dezember 2026, die Artikel 2 und 4 ab 1. Februar 2027 und Artikel 1 ab 1. März 2027.',
+      sourceNotes: [{ label: 'Übergangsvorschriften', text: 'In Artikel 3 Nummer 9 und Artikel 5 Absatz 1 ist das Datum im amtlichen Wortlaut offengeblieben. Der dort genannte Artikel 5 Absatz 2 regelt Verweise. Die gestaffelten Inkrafttretensdaten stehen in Artikel 7.' }],
+    },
+    {
+      slug: 'selbstaendigenhilfegesetz',
+      shortTitle: 'Selbständigenhilfegesetz',
+      abbr: 'SelbHG',
+      type: 'gesetz',
+      pages: '2–15',
+      pageCount: 24,
+      pdfFileName: 'OGVBl. 2026 Nr. 102.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Allgemeines zum Sozialwesen', 'Gewerbe- und Berufsrecht', 'Familie, Kinder'],
+      summary: 'Regelt die persönliche Sicherungshilfe und die Betriebshilfe bei Mutterschaft und krankheitsbedingter Arbeitsunfähigkeit sowie das Antragsverfahren bei der Ostdeutschen Aufbaubank.',
+      relatedNorms: ['mittelstand-und-selbstaendigkeit', 'gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank'],
+      effectiveOverride: '2027-03-01',
+      dateNote: 'Das Gesetz tritt am 1. März 2027 in Kraft. Die Übergangsvorschrift in Artikel 2 des Einführungsgesetzes gilt ab 1. Februar 2027.',
+      keywords: ['Betriebshilfe', 'Sicherungshilfe'],
+    },
+  ],
+  'OGVBl.|2026|103': [
+    {
+      slug: 'aenderung-volkspolizeiorganisationsgesetz',
+      shortTitle: 'Änderung des Volkspolizeiorganisationsgesetzes',
+      type: 'aenderungsvorschrift',
+      pageCount: 3,
+      pdfFileName: 'OGVBl. 2026 Nr. 103.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatsrat für Frieden',
+      subjects: ['Sicherheitsrecht und Polizeirecht'],
+      summary: 'Überträgt der Bereitschaftspolizei den staatlichen Ehren- und Musikdienst und regelt, wann die Polizeiorganisationsverordnung fortgilt.',
+      affectedNorms: ['volkspolizeiorganisationsgesetz'],
+      keywords: ['Ehrenkompanie', 'Staatsmusikkorps'],
+    },
+  ],
+  'OGVBl.|2026|104': [
+    {
+      slug: 'ausbau-oeffentliche-gastronomie',
+      shortTitle: 'Gesetz zum Ausbau der öffentlichen Gastronomie',
+      type: 'aenderungsvorschrift',
+      pageCount: 16,
+      pdfFileName: 'OGVBl. 2026 Nr. 104.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Gewerbe- und Berufsrecht', 'Haushaltwesen, Rechnungshof', 'Verfassungsrecht'],
+      summary: 'Erweitert den Versorgungsauftrag der Handelsorganisation Ost, regelt die Gründung der HO Gastronomie GmbH und führt ein Gesetz zur Vergesellschaftung in der Systemgastronomie ein.',
+      affectedNorms: ['handelsorganisationsgesetz', 'gemeinvermoegensschutzgesetz', 'vergesellschaftungsrahmengesetz'],
+      keywords: ['Fresswürfel', 'Gemeineigentum'],
+    },
+    {
+      slug: 'systemgastronomie-vergesellschaftungsgesetz',
+      shortTitle: 'Systemgastronomie-Vergesellschaftungsgesetz',
+      abbr: 'SysGastVergG',
+      type: 'gesetz',
+      pages: '7–16',
+      pageCount: 16,
+      pdfFileName: 'OGVBl. 2026 Nr. 104.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Gewerbe- und Berufsrecht', 'Verfassungsrecht'],
+      summary: 'Bestimmt die betroffenen Betriebe und Vermögensgegenstände, die Überführung in Gemeineigentum, den Weiterbetrieb, die Entschädigung und den Rechtsschutz.',
+      relatedNorms: ['ausbau-oeffentliche-gastronomie', 'handelsorganisationsgesetz', 'gemeinvermoegensschutzgesetz', 'vergesellschaftungsrahmengesetz'],
+      dateNote: 'Das Gesetz tritt am 15. Dezember 2026 in Kraft. Bestandsstichtag ist der 15. Dezember 2026, Überführungsstichtag der 1. Januar 2027 (§ 4).',
+    },
+  ],
+  'OGVBl.|2026|105': [
+    {
+      slug: 'einfuehrung-jugendaustauschgesetz',
+      shortTitle: 'Einführungsgesetz zum Jugendaustausch',
+      type: 'aenderungsvorschrift',
+      pageCount: 5,
+      pdfFileName: 'OGVBl. 2026 Nr. 105.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Volksbildung und Wissenschaft',
+      subjects: ['Jugendhilfe', 'Bildungswesen', 'Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen'],
+      summary: 'Führt das Jugendaustauschgesetz ein und bestimmt getrennte Starttermine für das Landesprogramm und die weiteren Maßnahmen.',
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Nach Artikel 2 tritt § 2 des Jugendaustauschgesetzes am 1. Januar 2027 in Kraft. Die übrigen Vorschriften gelten ab 1. August 2027.',
+    },
+    {
+      slug: 'jugendaustauschgesetz',
+      initialProvisionLabels: ['§ 2'],
+      fullEffectiveDate: '2027-08-01',
+      shortTitle: 'Jugendaustauschgesetz',
+      abbr: 'OstJugAustG',
+      type: 'gesetz',
+      pages: '2–4',
+      pageCount: 5,
+      pdfFileName: 'OGVBl. 2026 Nr. 105.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Volksbildung und Wissenschaft',
+      subjects: ['Jugendhilfe', 'Bildungswesen', 'Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen'],
+      summary: 'Regelt das Landesprogramm für internationale Begegnungen, den Austauschfonds, die Beratung an Schulen und die Freistellung für ehrenamtliche Betreuung.',
+      relatedNorms: ['einfuehrung-jugendaustauschgesetz'],
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Nach Artikel 2 tritt § 2 des Jugendaustauschgesetzes am 1. Januar 2027 in Kraft. Die übrigen Vorschriften gelten ab 1. August 2027.',
+      keywords: ['Austauschfonds', 'Schulpartnerschaften'],
+    },
+  ],
+  'OGVBl.|2026|106': [
+    {
+      slug: 'einfuehrung-voelkerfreundschaftsgesetz',
+      shortTitle: 'Einführungsgesetz zur Völkerfreundschaft',
+      type: 'aenderungsvorschrift',
+      pageCount: 5,
+      pdfFileName: 'OGVBl. 2026 Nr. 106.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht'],
+      summary: 'Führt das Völkerfreundschaftsgesetz ein und bestimmt, wann die Regelungen über internationale Partnerschaften in Kraft treten.',
+    },
+    {
+      slug: 'voelkerfreundschaftsgesetz',
+      shortTitle: 'Völkerfreundschaftsgesetz',
+      abbr: 'OstVFG',
+      type: 'gesetz',
+      pages: '2–5',
+      pageCount: 5,
+      pdfFileName: 'OGVBl. 2026 Nr. 106.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht'],
+      summary: 'Regelt regionale, kommunale und zivilgesellschaftliche Partnerschaften, die Bestellung einer beauftragten Person und die Bildung eines Beirats. Der 9. Mai wird Tag der Völkerfreundschaft.',
+      relatedNorms: ['einfuehrung-voelkerfreundschaftsgesetz'],
+    },
+  ],
+  'OGVBl.|2026|107': [
+    {
+      slug: 'einfuehrung-nachbarschaftsgesetz',
+      shortTitle: 'Einführungsgesetz zum Nachbarschaftsgesetz',
+      type: 'aenderungsvorschrift',
+      pageCount: 4,
+      pdfFileName: 'OGVBl. 2026 Nr. 107.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht', 'Rettungsdienst, Katastrophenschutz, Brandschutz, Feuerwehr'],
+      summary: 'Führt das Nachbarschaftsgesetz für die Zusammenarbeit mit Polen und Tschechien ein und regelt sein Inkrafttreten.',
+      sourceNotes: [{ label: 'Nummerierung im amtlichen Blatt', text: 'Auf Abschnitt 1 mit § 1 folgt in der Ausgabe unmittelbar Abschnitt 3 mit § 5. Abschnitt 2 und die §§ 2 bis 4 sind nicht abgedruckt. § 5 beginnt mit „Sie können hierzu Verwaltungsvereinbarungen schließen.“' }],
+    },
+    {
+      slug: 'nachbarschaftsgesetz',
+      shortTitle: 'Nachbarschaftsgesetz',
+      abbr: 'OstNachbG',
+      type: 'gesetz',
+      pages: '2–4',
+      pageCount: 4,
+      pdfFileName: 'OGVBl. 2026 Nr. 107.pdf',
+      verifiedAt: '2026-12-14',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht', 'Rettungsdienst, Katastrophenschutz, Brandschutz, Feuerwehr'],
+      summary: 'Bestimmt die Nachbarsprachen und Grenzlandkreise und regelt den grenzüberschreitenden Rettungsdienst, gemeinsame Einrichtungen und eine Koordinierungsstelle.',
+      relatedNorms: ['einfuehrung-nachbarschaftsgesetz'],
+      sourceNotes: [{ label: 'Nummerierung im amtlichen Blatt', text: 'Auf Abschnitt 1 mit § 1 folgt in der Ausgabe unmittelbar Abschnitt 3 mit § 5. Abschnitt 2 und die §§ 2 bis 4 sind nicht abgedruckt. § 5 beginnt mit „Sie können hierzu Verwaltungsvereinbarungen schließen.“' }],
+      keywords: ['Polnisch', 'Tschechisch'],
+    },
+  ],
   'OGVBl.|2026|85': [
   {
     "pageCount": 4,
@@ -1290,8 +1519,6 @@ const NEW_PUBLICATION_CONFIG = {
     keywords: ['Drohnenabwehr', 'Sabotage', 'Objektschutz'],
     summary: 'Regelt vorläufige Schutzmaßnahmen für gefährdete Infrastruktur, besondere Gefährdungsbewertungen für Flughäfen, die Behandlung von Drohnenlagen und ein gemeinsames Lagebild. Polizeiliche Maßnahmen bleiben an bestehende gesetzliche Befugnisse gebunden.',
     effectiveOverride: '2026-09-08',
-    expiryDate: '2026-12-08',
-    dateNote: 'Am 8. September 2026 bekanntgegeben und in Kraft getreten. Der Erlass tritt nach Nummer 10 mit Ablauf des 8. Dezember 2026 außer Kraft, soweit er nicht zuvor verlängert oder durch dauerhafte Vorschriften ersetzt wird.',
   }],
   'StAnzO.|2026|43': [{
     slug: 'vwv-ddr-reimport-kleinkraftraeder',
@@ -1971,6 +2198,11 @@ function relatedNormSlugs(meta) {
  * Regel geprüft.
  */
 const PUBLICATION_EXPIRY_CONFIG = {
+  'sicherheitserlass-kritis-09-2026': {
+    expiryDate: '2026-12-08',
+    basis: 'nach Nummer 10 bis zum Ablauf des 8. Dezember 2026, soweit keine frühere Ablösung oder Verlängerung erfolgt',
+    dateNote: 'Der Erlass trat am 8. September 2026 in Kraft und mit Ablauf des 8. Dezember 2026 außer Kraft (Nummer 10).',
+  },
   'hoheitszeichenverordnung': {
     expiryDate: '2026-12-31',
     basis: 'nach Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts vom 2. September 2026 (OGVBl. 2026 Nr. 70) längstens bis zum Ablauf des 31. Dezember 2026; eine neue Durchführungsverordnung kann sie zuvor ablösen',
@@ -2401,7 +2633,7 @@ function buildRecords(parsed) {
       history.entries.push({ date: config.fullEffectiveDate, type: 'amendment', title: 'Übrige Vorschriften treten in Kraft.',
         citation, affectingVersionId: config.fullEffectiveDate, relatedNorm: outerSlug });
     }
-    return { meta, history, versions, source: parsed.fileName, issue: parsed.issue, startPage };
+    return applyPublicationExpiry({ meta, history, versions, source: parsed.fileName, issue: parsed.issue, startPage });
   });
 }
 
@@ -3313,7 +3545,7 @@ for (const fileName of allHtmlFiles) {
   try {
     const html = await readFile(join(sourceDir, fileName), 'utf8');
     if (classifyHtmlSource(fileName, html).kind !== 'publication') continue;
-    const parsed = parsePublicationHtml(fileName, html, { acceptedSequenceIssues: acceptedSequenceIssuesFor(fileName) });
+    const parsed = parsePublicationHtml(fileName, html, publicationParserOptions(fileName));
     htmlPublicationIdentities.add(publicationIdentityKey(parsed.publication, parsed.year, parsed.issue));
   } catch {
     // Eine fehlerhafte HTML-Datei darf keinen stillen Rückfall auf Markdown auslösen.
@@ -3403,7 +3635,7 @@ for (const fileName of htmlFiles) {
     continue;
   }
   try {
-    const parsed = parsePublicationHtml(fileName, html, { acceptedSequenceIssues: acceptedSequenceIssuesFor(fileName) });
+    const parsed = parsePublicationHtml(fileName, html, publicationParserOptions(fileName));
     const parserContractIssues = validatePublicationParserContract(parsed);
     const summaries = summarizeParsedSource(parsed);
     const auditSummary = summarizeHtmlAudit(parsed);

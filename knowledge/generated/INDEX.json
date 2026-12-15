@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-19",
-  "editorialAsOf": "2026-11-19",
-  "count": 3020,
+  "generatedAt": "2026-12-14",
+  "editorialAsOf": "2026-12-14",
+  "count": 3059,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -60,11 +60,11 @@
     {
       "id": "agenda-fresswuerfel",
       "type": "agenda",
-      "title": "HO-Schnellrestaurants unter der Marke Fresswürfel",
-      "stage": "drafting",
+      "title": "Standorte und Betrieb der HO-Schnellrestaurants",
+      "stage": "concept",
       "aliases": [],
       "tags": [
-        "drafting"
+        "concept"
       ],
       "validFrom": null,
       "validTo": null,
@@ -275,7 +275,7 @@
     {
       "id": "agenda-mittelstand",
       "type": "agenda",
-      "title": "Landesrechtliche Förderung von Gründung, Handwerk und Selbständigkeit",
+      "title": "Weitere Gründungs- und Handwerksförderung",
       "stage": "idea",
       "aliases": [],
       "tags": [
@@ -393,7 +393,7 @@
     {
       "id": "agenda-windenergie",
       "type": "agenda",
-      "title": "Öffentlicher Ausbau der Windenergie",
+      "title": "Weitere Windenergieprojekte an Land und auf See",
       "stage": "concept",
       "aliases": [],
       "tags": [
@@ -1652,6 +1652,118 @@
       ],
       "validFrom": "2026-05-01",
       "validTo": "2026-05-01",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-100-promulgated",
+      "title": "Neuordnung des öffentlichen Dienstrechts – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-101-promulgated",
+      "title": "Öffentliche Windenergie und Ostdeutsche Energiegesellschaft – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-15",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-102-promulgated",
+      "title": "Vergaberecht und Hilfen für Selbständige – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-15",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-103-promulgated",
+      "title": "Staatlicher Ehren- und Musikdienst – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-15",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-104-promulgated",
+      "title": "Öffentliche Gastronomie und Vergesellschaftung in der Systemgastronomie – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-15",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-105-promulgated",
+      "title": "Internationaler Jugend- und Schüler:innenaustausch – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-106-promulgated",
+      "title": "Völkerfreundschaft und internationale Partnerschaften – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-107-promulgated",
+      "title": "Zusammenarbeit mit Polen und Tschechien – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": "2026-12-14",
       "target": "knowledge/timeline.json"
     },
     {
@@ -13496,10 +13608,10 @@
       "tags": [
         "bekanntmachung-ode-betriebsgrundsaetze",
         "Nummer 8 Absatz 3",
-        "fristgebunden",
+        "ueberfaellig",
         "bericht"
       ],
-      "status": "offen",
+      "status": "nicht-pruefbar",
       "validFrom": null,
       "validTo": null,
       "deadlineDate": "2026-11-24",
@@ -14713,8 +14825,11 @@
     {
       "id": "mandate-boden-und-naturvermoegensgesetz-37",
       "type": "implementation-mandate",
-      "title": "Jedes der fünf Staatssekretariate benennt ein Mitglied des elfköpfigen Verwaltungsrates.",
-      "aliases": [],
+      "title": "Die fünf zuständigen Staatssekretariate benennen je ein Mitglied des fünfzehnköpfigen Verwaltungsrates.",
+      "aliases": [
+        "mandate-gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes-44",
+        "gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes Artikel 2 Absatz 1 i. V. m. Artikel 1 § 9 Absatz 2"
+      ],
       "tags": [
         "boden-und-naturvermoegensgesetz",
         "§ 9 Absatz 2",
@@ -14730,8 +14845,11 @@
     {
       "id": "mandate-boden-und-naturvermoegensgesetz-38",
       "type": "implementation-mandate",
-      "title": "Wahl von sechs weiteren Verwaltungsratsmitgliedern für fünf Jahre, davon drei auf gebundene Vorschläge (Beschäftigtenvertretung, kommunale Spitzenverbände, Nutzerkreis).",
-      "aliases": [],
+      "title": "Zehn weitere Mitglieder des Verwaltungsrates für fünf Jahre wählen, sieben davon auf Vorschlag.",
+      "aliases": [
+        "mandate-gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes-45",
+        "gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes Artikel 2 Absatz 2 Satz 1 in Verbindung mit § 9 Absatz 3 BodNatVG"
+      ],
       "tags": [
         "boden-und-naturvermoegensgesetz",
         "§ 9 Absatz 3",
@@ -14741,7 +14859,7 @@
       "status": "offen",
       "validFrom": null,
       "validTo": null,
-      "deadlineDate": "2026-12-12",
+      "deadlineDate": "2027-01-15",
       "target": "knowledge/implementation-mandates.json"
     },
     {
@@ -19965,40 +20083,6 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
-      "id": "mandate-gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes-44",
-      "type": "implementation-mandate",
-      "title": "Benennung der fünf staatlichen Mitglieder des Verwaltungsrates.",
-      "aliases": [],
-      "tags": [
-        "gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes",
-        "Artikel 2 Absatz 1 i. V. m. Artikel 1 § 9 Absatz 2",
-        "ueberfaellig",
-        "organbestellung"
-      ],
-      "status": "offen",
-      "validFrom": null,
-      "validTo": null,
-      "deadlineDate": "2026-11-12",
-      "target": "knowledge/implementation-mandates.json"
-    },
-    {
-      "id": "mandate-gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes-45",
-      "type": "implementation-mandate",
-      "title": "Wahl der sechs weiteren Mitglieder des Verwaltungsrates für fünf Jahre.",
-      "aliases": [],
-      "tags": [
-        "gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes",
-        "Artikel 2 Absatz 2 Satz 1 i. V. m. Artikel 1 § 9 Absatz 3",
-        "fristgebunden",
-        "organbestellung"
-      ],
-      "status": "offen",
-      "validFrom": null,
-      "validTo": null,
-      "deadlineDate": "2026-12-12",
-      "target": "knowledge/implementation-mandates.json"
-    },
-    {
       "id": "mandate-gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes-46",
       "type": "implementation-mandate",
       "title": "Einberufung einer Versammlung der bereits beschäftigten Arbeitnehmer:innen zur Ausübung des Vorschlagsrechts nach § 9 Absatz 3 Nummer 1, falls noch keine Beschäftigtenvertretung besteht.",
@@ -20108,10 +20192,10 @@
       "tags": [
         "gesetz-zur-einfuehrung-eines-gemeinvermoegensschutzgesetzes",
         "Artikel 2 Absatz 3",
-        "fristgebunden",
+        "ueberfaellig",
         "sonstiges"
       ],
-      "status": "offen",
+      "status": "nicht-pruefbar",
       "validFrom": null,
       "validTo": null,
       "deadlineDate": "2026-12-12",
@@ -26881,6 +26965,431 @@
       ],
       "status": "nicht-pruefbar",
       "validFrom": null,
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-100-beamtenfunktionen",
+      "type": "implementation-mandate",
+      "title": "Sämtliche bestehenden Beamtenfunktionen auf ihre Notwendigkeit nach § 3a prüfen und dem Staatsrat das Ergebnis vorlegen.",
+      "aliases": [],
+      "tags": [
+        "dienstrechtsneuordnungsgesetz",
+        "Artikel 8 Absatz 3",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-03-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-100-bezuege",
+      "type": "implementation-mandate",
+      "title": "Berechnung der Bezüge und Versorgung ab 1. Januar 2027 technisch und organisatorisch vorbereiten.",
+      "aliases": [],
+      "tags": [
+        "dienstrechtsneuordnungsgesetz",
+        "Artikel 8 Absatz 4",
+        "vollzug",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-101-ausbauleitlinie",
+      "type": "implementation-mandate",
+      "title": "Nach Anhörung des Energie- und Wärmebeirats die Leitlinie zum Windenergieausbau und zur Tätigkeit der Gesellschaft erlassen.",
+      "aliases": [],
+      "tags": [
+        "landesenergiewerke-gesetz",
+        "Artikel 1, § 3c Absätze 1 und 2",
+        "vollzug",
+        "plan"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-101-bekanntmachung-leitlinie",
+      "type": "implementation-mandate",
+      "title": "Leitlinie und Änderungen im Staatsanzeiger bekannt machen.",
+      "aliases": [],
+      "tags": [
+        "landesenergiewerke-gesetz",
+        "Artikel 1, § 3c Absatz 3",
+        "vollzug",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-101-energiegesellschaft",
+      "type": "implementation-mandate",
+      "title": "Ostdeutsche Energiegesellschaft mbH in Leipzig nach Maßgabe des genehmigten Wirtschaftsplans als vollständig eigene Tochter gründen.",
+      "aliases": [],
+      "tags": [
+        "landesenergiewerke-gesetz",
+        "Artikel 1, § 3a Absatz 1",
+        "vollzug",
+        "errichtungsakt"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-102-selbstaendigenhilfe",
+      "type": "implementation-mandate",
+      "title": "Anträge schriftlich und elektronisch entgegennehmen und bescheiden. Fristen für die Löschung von Gesundheitsnachweisen beachten.",
+      "aliases": [],
+      "tags": [
+        "selbstaendigenhilfegesetz",
+        "Artikel 1 §§ 8 und 9",
+        "fristgebunden",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2027-03-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-102-tariftreuemuster",
+      "type": "implementation-mandate",
+      "title": "Einheitliche Muster für Tariftreueerklärungen unentgeltlich elektronisch bereitstellen.",
+      "aliases": [],
+      "tags": [
+        "ostdeutsches-tariftreueund-vergabegesetz",
+        "Artikel 4, § 8a Absatz 1",
+        "vollzug",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2027-02-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-102-vergabebericht",
+      "type": "implementation-mandate",
+      "title": "Der Volkskammer über staatliche Vergaben der beiden vorangegangenen Haushaltsjahre berichten und den Bericht elektronisch veröffentlichen.",
+      "aliases": [],
+      "tags": [
+        "ostdeutsches-vergabegesetz",
+        "Artikel 3, § 9 Absätze 1, 3 und 4",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-103-ehren-musikdienst",
+      "type": "implementation-mandate",
+      "title": "Ehrenkompanie und Staatsmusikkorps unterhalten und die Wahrnehmung des Dienstes mit dem Büro des Staatspräsidenten abstimmen.",
+      "aliases": [],
+      "tags": [
+        "volkspolizeiorganisationsgesetz",
+        "Artikel 1, § 6a Absätze 1 und 3",
+        "vollzug",
+        "errichtungsakt"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-104-entschaedigung",
+      "type": "implementation-mandate",
+      "title": "Entschädigung festsetzen und auszahlen. Bei erfüllten Voraussetzungen auf Antrag einen Abschlag leisten.",
+      "aliases": [],
+      "tags": [
+        "systemgastronomie-vergesellschaftungsgesetz",
+        "Artikel 5 §§ 10 bis 12",
+        "fristgebunden",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-104-entwicklungsplan",
+      "type": "implementation-mandate",
+      "title": "Unternehmensentwicklungsplan zum Aufbau der öffentlichen Systemgastronomie aufstellen.",
+      "aliases": [],
+      "tags": [
+        "ausbau-oeffentliche-gastronomie",
+        "Artikel 4 Absatz 3",
+        "fristgebunden",
+        "plan"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": "2027-06-15",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-104-feststellung",
+      "type": "implementation-mandate",
+      "title": "Betroffene anhören, überführte Gegenstände durch Bescheid feststellen und Grundbuchberichtigung veranlassen.",
+      "aliases": [],
+      "tags": [
+        "systemgastronomie-vergesellschaftungsgesetz",
+        "Artikel 5 §§ 13 und 16",
+        "vollzug",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-104-gruendung",
+      "type": "implementation-mandate",
+      "title": "Auf die unverzügliche Gründung der HO Gastronomie GmbH hinwirken und die Gesellschaft mit sämtlichen Geschäftsanteilen bei der HO errichten.",
+      "aliases": [],
+      "tags": [
+        "handelsorganisationsgesetz",
+        "Artikel 1, § 8a Absätze 1 und 2, und Artikel 4 Absatz 1",
+        "vollzug",
+        "errichtungsakt"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-104-mitteilungen",
+      "type": "implementation-mandate",
+      "title": "Unternehmens-, Betriebsstätten-, Eigentums- und Entschädigungsangaben mit Nachweisen übermitteln. Veränderungen bis zum Überführungsstichtag unverzüglich mitteilen.",
+      "aliases": [],
+      "tags": [
+        "systemgastronomie-vergesellschaftungsgesetz",
+        "Artikel 5 § 14 Absätze 1 und 2",
+        "fristgebunden",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": "2027-03-15",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-104-register",
+      "type": "implementation-mandate",
+      "title": "Gesellschaft zur Eintragung in das Handelsregister anmelden.",
+      "aliases": [],
+      "tags": [
+        "ausbau-oeffentliche-gastronomie",
+        "Artikel 4 Absatz 2",
+        "fristgebunden",
+        "register"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "deadlineDate": "2027-03-15",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-105-fonds",
+      "type": "implementation-mandate",
+      "title": "Austauschfonds bilden und die Übernahme der Teilnahmekosten nach Maßgabe des Gesetzes ermöglichen.",
+      "aliases": [],
+      "tags": [
+        "jugendaustauschgesetz",
+        "Artikel 1 § 3",
+        "vollzug",
+        "errichtungsakt"
+      ],
+      "status": "offen",
+      "validFrom": "2027-08-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-105-jugendwerk",
+      "type": "implementation-mandate",
+      "title": "Gemeinsames Jugendwerk mit Gebietskörperschaften Polens und Tschechiens vereinbaren. Bei Verpflichtungen für künftige Haushalte die Zustimmung der Volkskammer einholen.",
+      "aliases": [],
+      "tags": [
+        "jugendaustauschgesetz",
+        "Artikel 1 § 8",
+        "ermaechtigung",
+        "verwaltungsabkommen"
+      ],
+      "status": "offen",
+      "validFrom": "2027-08-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-105-landesprogramm",
+      "type": "implementation-mandate",
+      "title": "Landesprogramm „Jugend begegnet Europa und der Welt“ aufstellen und fortschreiben.",
+      "aliases": [],
+      "tags": [
+        "jugendaustauschgesetz",
+        "Artikel 1 § 2 und Artikel 2 Absatz 1",
+        "fristgebunden",
+        "plan"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-105-schulen",
+      "type": "implementation-mandate",
+      "title": "Je Schule eine Lehrkraft als Ansprechperson bestimmen. Das Bildungsressort regelt die Anrechnung auf die Unterrichtsverpflichtung.",
+      "aliases": [],
+      "tags": [
+        "jugendaustauschgesetz",
+        "Artikel 1 § 4 Absätze 1 und 2",
+        "vollzug",
+        "organbestellung"
+      ],
+      "status": "offen",
+      "validFrom": "2027-08-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-105-servicestelle",
+      "type": "implementation-mandate",
+      "title": "Servicestelle Jugendaustausch einrichten oder einen anerkannten Träger der freien Jugendhilfe damit beauftragen.",
+      "aliases": [],
+      "tags": [
+        "jugendaustauschgesetz",
+        "Artikel 1 § 7",
+        "vollzug",
+        "errichtungsakt"
+      ],
+      "status": "offen",
+      "validFrom": "2027-08-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-105-tagessatz",
+      "type": "implementation-mandate",
+      "title": "Tagessatz für die Erstattung des Verdienstausfalls aus dem Austauschfonds festlegen.",
+      "aliases": [],
+      "tags": [
+        "jugendaustauschgesetz",
+        "Artikel 1 § 6 Absatz 2",
+        "vollzug",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2027-08-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-106-beauftragung",
+      "type": "implementation-mandate",
+      "title": "Eine für Völkerfreundschaft beauftragte Person bestellen.",
+      "aliases": [],
+      "tags": [
+        "voelkerfreundschaftsgesetz",
+        "Artikel 1 § 4 Absatz 1",
+        "vollzug",
+        "organbestellung"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-106-beirat",
+      "type": "implementation-mandate",
+      "title": "Beirat für Völkerfreundschaft bilden und Mitglieder auf Vorschlag der entsendenden Stellen für zwei Jahre berufen.",
+      "aliases": [],
+      "tags": [
+        "voelkerfreundschaftsgesetz",
+        "Artikel 1 § 5",
+        "vollzug",
+        "organbestellung"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-107-koordinierungsstelle",
+      "type": "implementation-mandate",
+      "title": "Koordinierungsstelle Nachbarschaft einrichten und ein Verzeichnis der Vereinbarungen nach § 5 führen.",
+      "aliases": [],
+      "tags": [
+        "nachbarschaftsgesetz",
+        "Artikel 1 § 8",
+        "vollzug",
+        "errichtungsakt"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-107-rettungsdienst",
+      "type": "implementation-mandate",
+      "title": "Mit den Leitstellen in den Nachbarstaaten zusammenarbeiten und die Annahme von Notrufen in Polnisch und Tschechisch sicherstellen.",
+      "aliases": [],
+      "tags": [
+        "nachbarschaftsgesetz",
+        "Artikel 1 § 6",
+        "vollzug",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -45239,6 +45748,110 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-ogvbl-2026-100",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 100",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-101",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 101",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-102",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 102",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-103",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 103",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-104",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 104",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-105",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 105",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-106",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 106",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-107",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 107",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "projects"
+      ],
+      "validFrom": "2026-12-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-ogvbl-2026-46",
       "title": "Gesetz- und Verordnungsblatt für den Freistaat Ostdeutschland 2026 Nr. 46",
       "type": "source",
@@ -47131,7 +47744,7 @@
         "constitution"
       ],
       "validFrom": "2026-09-12",
-      "validTo": null,
+      "validTo": "2026-12-31",
       "target": "knowledge/current-state.json"
     },
     {

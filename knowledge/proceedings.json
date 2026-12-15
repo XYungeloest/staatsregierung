@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19",
+  "asOf": "2026-12-14",
   "proceedings": [
     {
       "id": "proceeding-federal-president-dreyer-impeachment",
@@ -1412,7 +1412,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-12",
       "validTo": null,
-      "asOf": "2026-11-13",
+      "asOf": "2026-12-14",
       "summary": "Nach Artikel 2 des Gesetzes zur Einführung eines Boden- und Naturvermögensgesetzes waren die von den Staatssekretariaten zu benennenden Verwaltungsratsmitglieder innerhalb von zwei Monaten, also bis 12. November 2026, zu benennen; die Volkskammer wählt ihre zehn Mitglieder des seit 15. Oktober 2026 fünfzehnköpfigen Verwaltungsrates unverzüglich, spätestens innerhalb von drei Monaten nach Inkrafttreten des Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes am 15. Oktober 2026; der Vorstand soll innerhalb von sechs Monaten nach der konstituierenden Sitzung bestellt werden und der vollständige Geschäftsbetrieb ist spätestens nach neun Monaten aufzunehmen; bis zum Amtsantritt des Vorstandes bestellt das Staatssekretariat der Finanzen einen Gründungsbeauftragten. Nach Artikel 2 des Gesetzes zur Einführung eines Gemeinvermögensschutzgesetzes sind alle Träger innerhalb von sechs Monaten erstmals zu erfassen. Der Verwaltungsrat tritt spätestens einen Monat nach Bestellung von mindestens zwölf seiner fünfzehn Mitglieder zusammen. Die betroffenen öffentlichen Stellen übermitteln dem zuständigen Staatssekretariat die für die Ersterhebung erforderlichen Angaben innerhalb von drei Monaten; die grundstücksverwaltenden Stellen des Freistaates prüfen nach § 16 des Boden- und Naturvermögensgesetzes innerhalb von zwölf Monaten ihren Grundstücksbestand auf Übernahmefähigkeit.",
       "sourceRefs": [
         {
@@ -1449,7 +1449,7 @@
       ],
       "notes": [
         "Benennungen, Wahlen, Bestellungen und die Ersterhebung sind am Stichtag nicht belegt; ein Vollzug wird nicht behauptet.",
-        "Kalenderfristen: Benennung der Verwaltungsratsmitglieder bis 12. November 2026 (am Stichtag verstrichen, Benennung nicht belegt), Wahl der zehn Mitglieder durch die Volkskammer spätestens bis 15. Januar 2027, Angaben für die Ersterhebung bis 12. Dezember 2026, Ersterhebung bis 12. März 2027, vollständiger Geschäftsbetrieb bis 12. Juni 2027, Grundstücksprüfung bis 12. September 2027; die übrigen Fristen sind am Stichtag offen."
+        "Kalenderfristen: Benennung der Verwaltungsratsmitglieder bis 12. November 2026 (am Stichtag verstrichen, Benennung nicht belegt), Wahl der zehn Mitglieder durch die Volkskammer spätestens bis 15. Januar 2027, Angaben für die Ersterhebung bis 12. Dezember 2026 (Frist verstrichen, Übermittlung intern nicht prüfbar), Ersterhebung bis 12. März 2027, vollständiger Geschäftsbetrieb bis 12. Juni 2027, Grundstücksprüfung bis 12. September 2027; die übrigen Fristen sind am Stichtag offen."
       ],
       "aliases": [],
       "proceedingType": "implementation",
@@ -2091,8 +2091,8 @@
       "status": "confirmed-primary",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Der Staatsrat beschloss die zur Einbringung bestimmte Endfassung. Das Schreiben trägt den 11. November. Die Haushaltsrechnung nimmt den 1. Januar 2027 als Reformbeginn an. Ein späterer parlamentarischer Eingang, Gesetzesbeschluss oder eine Verkündung sind nicht belegt.",
+      "asOf": "2026-12-14",
+      "summary": "Die Drucksache 08/13 dokumentiert den Regierungsentwurf vom 11. November 2026. Die Volkskammer beschloss am 14. Dezember das am selben Tag verkündete Gesetz zur Neuordnung des öffentlichen Dienstrechts. Ab 1. Januar 2027 ändern sich Diensteid, Zugang zum Beamtenverhältnis, Besoldung und Versorgung. Das Staatssekretärsgesetz regelt das öffentlich-rechtliche Amtsverhältnis. Die Dienstbehörden müssen die bestehenden Beamtenfunktionen bis zum 31. März 2027 überprüfen.",
       "sourceRefs": [
         {
           "sourceId": "source-dienstrecht-vk-08-13",
@@ -2118,6 +2118,11 @@
           "sourceId": "source-gespraechsabgleich-2026-11",
           "locator": "C-DIENST · Nutzerangabe vom 13. November zum damaligen Stand der Einbringung",
           "role": "context"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-100",
+          "locator": "Artikel 1 bis 10",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -2125,11 +2130,11 @@
       ],
       "tags": [],
       "notes": [
-        "Der Entwurf setzt für die erstmalige Berufung auf Probe oder Lebenszeit grundsätzlich die noch ausstehende Vollendung des 28. Lebensjahres voraus. § 7 regelt Verlängerungen und Ausnahmen. Eine Zeitverbeamtung setzt gesetzlich bestimmte, vorübergehende hoheitliche Aufgaben voraus. Vorgesehen sind 1,5 % Ruhegehaltssatz je Dienstjahr bis 60 %.",
+        "Die Detailregelungen des Entwurfs sind anhand der verkündeten Artikel 1 bis 10 zu prüfen. Artikel 8 regelt die Überprüfung der Beamtenfunktionen, Artikel 9 den Übergang.",
         "Die regelmäßige Arbeitszeit beträgt 39 Wochenstunden. Unterrichtspflichtstunden und der tarifpolitische 35-Stunden-Vorschlag sind gesondert zu beurteilen."
       ],
       "proceedingType": "legislation",
-      "stage": "cabinet-approved-draft",
+      "stage": "completed",
       "documentDate": "2026-11-11",
       "aliases": [
         "Volkskammer 08/13",

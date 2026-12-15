@@ -1,7 +1,7 @@
 import { parse } from 'parse5';
 import { buildStructuralVersionDiff } from '@ostrecht/shared/lib/norms/diff.ts';
 import { classifyHtmlSource, parseConsolidatedHtml, parsePublicationHtml, summarizeParsedSource } from './norm-html-parser.mjs';
-import { ACCEPTED_SEQUENCE_ISSUES, acceptedSequenceIssuesFor } from './norm-parser-contract.mjs';
+import { ACCEPTED_SEQUENCE_ISSUES, publicationParserOptions } from './norm-parser-contract.mjs';
 
 const escaped = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const e = (value) => String(value ?? '').replace(/[&<>"']/gu, (character) => escaped[character]);
@@ -22,7 +22,7 @@ export function inspectSource(name, html) {
     const result = classifyHtmlSource(name, html);
     reason = result.reason;
     if (result.kind === 'publication' && result.normative) {
-      parsed = parsePublicationHtml(name, html, { acceptedSequenceIssues: acceptedSequenceIssuesFor(name) });
+      parsed = parsePublicationHtml(name, html, publicationParserOptions(name));
     } else if (result.kind === 'consolidated') parsed = parseConsolidatedHtml(name, html);
     const known = ACCEPTED_SEQUENCE_ISSUES[name];
     if (known) warnings.push(...known.issues, known.evidence);

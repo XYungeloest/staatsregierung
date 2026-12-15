@@ -241,7 +241,20 @@ test('eine verkündete Aufhebung lässt die Norm am letzten Geltungstag in Kraft
   assert.equal(repealStatusAt('2030-06-02', '2030-06-03'), 'repealed');
 });
 
-import { completeIntervals } from '../scripts/audit-consolidation.mjs';
+import { completeIntervals, configuredTargetFor } from '../scripts/audit-consolidation.mjs';
+
+test('gleichnamige Stammnormen benötigen genau ein ausdrücklich bezeichnetes Änderungsziel', () => {
+  const sources = {
+    alt: { title: 'Altes Beispielgesetz', aliases: ['Beispielgesetz'] },
+    neu: { title: 'Neues Beispielgesetz', aliases: ['Beispielgesetz'] },
+  };
+  assert.equal(configuredTargetFor('Beispielgesetz', sources, ['neu', 'weitere']).canonicalSlug, 'neu');
+  assert.equal(configuredTargetFor('Altes Beispielgesetz', sources).canonicalSlug, 'alt');
+  assert.equal(configuredTargetFor('Unbekannt', sources, ['alt']), null);
+  for (const targets of [undefined, ['weitere'], ['alt', 'neu']]) {
+    assert.throws(() => configuredTargetFor('Beispielgesetz', sources, targets), /Mehrdeutige/);
+  }
+});
 
 test('das Konsolidierungsaudit verlangt für jeden gestaffelten Änderungstermin eine Fassung', () => {
   const record = { history: { entries: [] }, versions: [

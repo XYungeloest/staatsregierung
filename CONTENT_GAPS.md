@@ -265,6 +265,21 @@ jeweils eine amtliche Berichtigung.
 - **Nr. 84 (Gesetz zur Neuordnung des Rechnungshofwesens)** — in Artikel 2 Nummer 16 Buchstabe a
   Doppelbuchstabe ii und iii, Nummer 16 Buchstabe b und im neu gefassten § 94 der
   Haushaltsordnung (Nummer 18) schließen die Zitate mit „”“ statt „““ (S. 5).
+- **Nr. 100 (Dienstrecht)** — Artikel 2 und 5 nennen für die Änderung vom 20. Juli 2026 Nr. 55. Die
+  Änderungen stehen in Nr. 52. Die zum 1. Januar 2027 bereits verkündeten Änderungen aus Nr. 83
+  (Hochschulen) und Nr. 99 (Besoldung) bleiben in den jeweiligen gemeinsamen Fassungen erhalten.
+  Artikel 6 enthält offene Angaben zur Drucksache 08/16. Die Überschriften der Anhänge auf S. 26 und
+  30 weichen von der Nummerierung der Änderungsbefehle ab.
+- **Nr. 102 (Mittelstand und Selbständigkeit)** — Artikel 3 Nummer 9 (S. 21) und Artikel 5 Absatz 1
+  (S. 23) enthalten denselben offenen Datumsvermerk. Artikel 5 Absatz 2 regelt nur Verweise. Der
+  gesonderte Übergang in Artikel 5 Absatz 1 bezieht sich auf § 8a Absatz 3 des Tariftreue- und
+  Vergabegesetzes, der am 1. Februar 2027 in Kraft tritt. Das Datum im Übergangstext selbst bleibt
+  offen.
+- **Nr. 106 (Völkerfreundschaft)** — § 5 enthält in beiden Quellen „reöiogiösen“ und
+  „Beauftragte:nund“. Der Wortlaut bleibt erhalten.
+- **Nr. 107 (Nachbarschaft, S. 2–3)** — PDF und HTML springen von Abschnitt 1 § 1 zu Abschnitt 3 § 5.
+  Der Text setzt mit „Sie können hierzu Verwaltungsvereinbarungen schließen“ ein. Abschnitt 2, §§ 2
+  bis 4 und ein möglicher vorangehender Satz fehlen in beiden Quellen und sind nicht ergänzt.
 
 ### OABl. 2025
 
@@ -670,6 +685,45 @@ Inhalt eindeutig erkennbar, bleibt er unangewandt. Die Änderungsvorschriften bl
 gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` der Ziele in
 `data/recht/consolidation-sources.json`.
 
+- **OGVBl. 2026 Nr. 100, Artikel 2 Nummer 7 Buchstabe c, § 27** — „In Absatz 6 werden die Wörter
+  ,,Absatz 4 und Absatz 5 Satz 1 finden” durch die Wörter ,,Absatz 3 findet” ersetzt.“ Artikel 2
+  Nummer 7 Buchstabe c (OGVBl. 2026 Nr. 100 S. 6) nennt Absatz 6. Vor der Umnummerierung steht der
+  bezeichnete Wortlaut in § 27 Absatz 8. Den bisherigen Absatz 8 nach den Aufhebungen und der
+  Umnummerierung als Absatz 6 führen und darin „Absatz 3 findet“ einsetzen. Die Buchstaben a bis c
+  greifen in der verkündeten Reihenfolge ineinander. Die Verweise im neuen Absatz 4 und 5 sind nicht
+  Gegenstand des Ersetzungsbefehls.
+- **OGVBl. 2026 Nr. 100, Artikel 2 Nummer 10, § 57** — „In § 57 werden die Wörter „der
+  Staatssekretärinnen und Staatssekretäre, “ gestrichen und die Wörter „beim Ostdeutschen Landtag“
+  durch die Wörter „bei der Volkskammer“ ersetzt.“ Artikel 2 Nummer 10 (OGVBl. 2026 Nr. 100 S. 7)
+  nennt die übergeleitete Landtagsbezeichnung. Im sächsischen Ausgangstext steht „beim Sächsischen
+  Landtag“. In § 57 den Eintrag für Staatssekretär:innen streichen und „beim Sächsischen Landtag“
+  durch „bei der Volkskammer“ ersetzen. Der Änderungsbefehl betrifft die einzige Nennung des Landtags
+  in § 57. Die Rechtsüberleitung folgt erst nach der Konsolidierung.
+- **OGVBl. 2026 Nr. 100, Artikel 3 Nummer 9 und 10** — „Die Anlagen 5, 6 und 9 erhalten die aus
+  Anhang 1 zu diesem Gesetz ersichtliche Fassung. Nach Anlage 10 werden die Anlagen 11 und 12 in der
+  aus Anhang 2 zu diesem Gesetz ersichtlichen Fassung eingefügt.“ Die Überschriften der Anhänge 1 und
+  2 nennen Artikel 3 Nummer 8 und 9 (OGVBl. 2026 Nr. 100 S. 26 und 30). Die Anlagenbefehle stehen in
+  Nummer 9 und 10 (S. 17). Anhang 1 nach Nummer 9 für die Anlagen 5, 6 und 9 und Anhang 2 nach Nummer
+  10 für die neuen Anlagen 11 und 12 verwenden. Die Befehle benennen alle fünf Anlagen und den
+  jeweiligen Anhang ausdrücklich. Nummer 8 fügt § 94b ein.
+- **OGVBl. 2026 Nr. 100, Artikel 6, Rechnungshofgesetz** — „Das Rechnungshofgesetz vom [Datum der
+  Verkündung der in Drucksache 08/16 beschlossenen Neuregelung] (OGVBl. [Fundstelle]) wird wie folgt
+  geändert:“ Artikel 6 (OGVBl. 2026 Nr. 100 S. 20) lässt Datum und Fundstelle der Neuregelung offen.
+  Die Ergänzung von § 2 Absatz 3 und den neuen § 2a in das Rechnungshofgesetz vom 14. Oktober 2026
+  (OGVBl. 2026 Nr. 84) einarbeiten. Nur die Neuregelung enthält in § 2 Absatz 3 Satz 4 den Verweis
+  auf Wahlbeamt:innen und in Absatz 5 die angesprochene Vertretung. Das frühere Gesetz ist seit 15.
+  Oktober 2026 außer Kraft.
+- **OGVBl. 2026 Nr. 102, Artikel 3 Nummer 9, § 10** — „§ 10 wird wie folgt gefasst: „§ 10
+  Übergangsvorschrift Auf Vergabeverfahren, die vor dem [einsetzen: Datum des Inkrafttretens nach
+  Artikel 5 Absatz 2] durch eine Bekanntmachung oder die erste Aufforderung zur Angebotsabgabe
+  eingeleitet worden sind, sind die bis dahin geltenden Vorschriften weiter anzuwenden. Auf Verträge,
+  die aufgrund dieser Vergabeverfahren geschlossen werden, findet § 7a keine Anwendung.““ Artikel 3
+  Nummer 9 (OGVBl. 2026 Nr. 102 S. 21) enthält in § 10 einen Einsetzungsvermerk. Der angegebene
+  Artikel 5 Absatz 2 regelt Verweise, keinen Zeitpunkt. Für den Übergang in § 10 den 15. Dezember
+  2026 einsetzen. Den Einsetzungsvermerk im verkündeten Änderungsgesetz einschließlich des
+  gesonderten Artikels 5 unverändert wiedergeben. § 10 verweist auf den in Artikel 3 eingefügten §
+  7a. Beide gelten nach Artikel 7 Absatz 3 ab dem Tag nach der Verkündung. Artikel 7 Absatz 2
+  verschiebt ausschließlich Artikel 2 und 4.
 - **OGVBl. 2025 Nr. I (Landesplanungsgesetz, § 19)** — Befehl (Artikel 3 Nummer 1, S. 13): „Im
   § 19 wird „die Landesdirektion Ostdeutschland“ durch „der jeweilige Bezirk“ ersetzt.“
   Abweichung: Die sächsische Ausgangsfassung (REVOSax 17907.5), auf die das Rezept angewandt wird,

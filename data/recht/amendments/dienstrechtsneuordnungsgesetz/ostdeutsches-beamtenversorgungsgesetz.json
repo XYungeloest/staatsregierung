@@ -1,0 +1,212 @@
+{
+  "amendmentAct": "dienstrechtsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "resultCitation": "Ostdeutsches Beamtenversorgungsgesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 1045), geändert durch Artikel 4 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "changeNote": "Versorgungsansprüche, Altersgeld und die Neubemessung der Ruhegehälter neu geregelt.",
+  "commandCoverage": [
+    "Artikel 4 Nummer 1",
+    "Artikel 4 Nummer 2",
+    "Artikel 4 Nummer 3",
+    "Artikel 4 Nummer 4",
+    "Artikel 4 Nummer 5"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 4",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 15",
+        "title": "Höhe des Ruhegehalts"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "a30f6c9ee3972027930a839bfac9d5c9c4b6d3eae3e69b7f3558f76ed5b481fe",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 15a",
+        "title": "Versorgung der Beamt:innen der Besoldungsordnung O",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Für die ab dem 1. Januar 2027 zurückgelegten ruhegehaltfähigen Dienstzeiten beträgt der jährliche Steigerungssatz 1,5 Prozent der ruhegehaltfähigen Dienstbezüge. Der Höchstruhegehaltssatz beträgt 60 Prozent. Für zuvor zurückgelegte Dienstzeiten und bereits eingetretene Versorgungsfälle gilt ergänzend § 107.",
+            "level": 0,
+            "listId": "xfkdxkts4gay",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Die Vorschriften über die amtsangemessene Mindestversorgung, über Dienstunfälle und über die den Hinterbliebenen gewährten Leistungen bleiben unberührt.",
+            "level": 0,
+            "listId": "xfkdxkts4gay",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die §§ 10 bis 12 finden für Personen nach Absatz 1 keine Anwendung. Zeiten einer außerhalb des Beamtenverhältnisses ausgeübten Beschäftigung werden nicht allein aufgrund ihrer Bedeutung für die Ernennung als ruhegehaltfähige Dienstzeit anerkannt.",
+            "level": 0,
+            "listId": "xfkdxkts4gay",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "§ 15 Absatz 5 findet für Personen nach Absatz 1 keine Anwendung. Die Vorschriften über das Übergangsgeld bleiben im Übrigen unberührt.",
+            "level": 0,
+            "listId": "xfkdxkts4gay",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(5)",
+            "text": "Die Absätze 1 bis 4 finden auf Richter:innen keine Anwendung.",
+            "level": 0,
+            "listId": "xfkdxkts4gay",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 4 Nummer 1",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 61",
+        "title": "Beamte auf Zeit"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "4e35b1b7fe7e01239ba2fdbfef0fde915758c663aa1951f07c26bf4992c32afb",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 61a",
+        "title": "Versorgung der für vorübergehende Aufgaben auf Zeit ernannten Beamt:innen",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Für Beamt:innen nach § 5a des Ostdeutschen Beamtengesetzes entsteht mit Ablauf der Amtszeit kein Anspruch auf eine besondere Versorgung allein wegen der Beendigung des Zeitbeamtenverhältnisses. Das Altersgeld nach den §§ 92 bis 102 bleibt unberührt.",
+            "level": 0,
+            "listId": "pwszcb90761g",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Eine nach § 61 vorgesehene besondere Berechnung des Ruhegehaltssatzes wird auf die nach Absatz 1 erfassten Beamtenverhältnisse nicht angewandt.",
+            "level": 0,
+            "listId": "pwszcb90761g",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Ansprüche nach den Vorschriften über die Unfallfürsorge bleiben unberührt.",
+            "level": 0,
+            "listId": "pwszcb90761g",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 4 Nummer 2",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "label": "3.",
+        "parentLabel": "§ 92"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "2e3167ec8c093aaba128c6b81caeaea53a92f2bbeb4594873eacf3ff3739fd21",
+      "value": "eine altersgeldfähige Dienstzeit nach § 96 Absatz 3 Satz 1 von mindestens zwei Jahren erreicht haben.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 4 Nummer 3",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 96"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "7875722737a8fe4575955b2cef490d1a8b733c07307cb501fd16442737b3cd0a",
+      "value": "Das Altersgeld wird auf der Grundlage der altersgeldfähigen Dienstbezüge und der altersgeldfähigen Dienstzeit berechnet, dabei ist § 15 Abs. 1 entsprechend anzuwenden. Für Personen nach § 15a Absatz 1 ist bei der Berechnung des Altersgeldes abweichend von Satz 1 der Ruhegehaltssatz nach § 15a Absatz 1 anzuwenden.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 4 Nummer 4",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 106",
+        "title": "Aufgabenübertragung an die Unfallkasse Sachsen"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "3390220fe30f1b04e430d43b5a2d6479c086086b40272347a1d67ebd9769f637",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 107",
+        "title": "Einheitliche Neubemessung bestehender und künftiger Ruhegehälter",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Für sämtliche ab dem 1. Januar 2027 fällig werdenden Ruhegehaltszahlungen gilt ein Höchstruhegehaltssatz von 60 Prozent der ruhegehaltfähigen Dienstbezüge. Dies gilt unabhängig vom Zeitpunkt der Begründung des Beamtenverhältnisses und vom Eintritt des Versorgungsfalles.",
+            "level": 0,
+            "listId": "yy8z5iudbkmi",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Für die Berechnung des Ruhegehaltssatzes werden sämtliche ruhegehaltfähigen Dienstzeiten unabhängig vom Zeitpunkt ihrer Ableistung einheitlich mit 1,5 Prozent je Jahr bewertet. Der Höchstruhegehaltssatz beträgt 60 Prozent. Eine gesonderte Berücksichtigung nach früherem Recht erworbener höherer Steigerungssätze erfolgt nicht.",
+            "level": 0,
+            "listId": "yy8z5iudbkmi",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die Vorschrift gilt auch für bereits am 1. Januar 2027 im Ruhestand befindliche Beamt:innen. Die Versorgungsbehörde setzt die ab diesem Zeitpunkt zustehenden Versorgungsbezüge von Amts wegen neu fest. Eine Antragstellung ist nicht erforderlich.",
+            "level": 0,
+            "listId": "yy8z5iudbkmi",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 4 Nummer 5",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

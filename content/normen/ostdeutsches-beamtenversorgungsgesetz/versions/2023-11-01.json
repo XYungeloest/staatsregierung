@@ -3,24 +3,23 @@
   "title": "Ostdeutsches Beamtenversorgungsgesetz",
   "abbr": "OstBeamtVG",
   "validFrom": "2023-11-01",
-  "validTo": null,
-  "isCurrent": true,
+  "validTo": "2026-12-31",
+  "isCurrent": false,
   "citation": "Ostdeutsches Beamtenversorgungsgesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 1045), das zuletzt durch Artikel 4 des Gesetzes vom 6. Juli 2023 (SächsGVBl. S. 467) geändert worden ist",
   "changeNote": "Ausgangsfassung zum Rechtsüberleitungsstichtag 2023-11-01: übernommener Rechtsstand dieses Tages.",
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 13873.17, gültig ab 2023-08-01",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/13873.17.html",
+      "label": "Amtliche REVOSax-Fassung, gültig 2023-08-01 bis 2023-12-31",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/ostdeutsches-beamtenversorgungsgesetz/13873.17.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/13873.17",
       "retrievedAt": "2026-09-03",
       "sha256": "e0ec7cd1d5e75fb2242e96958c0682957a8ab6f2d77a43debad575182110da5a",
       "lawId": "13873",
       "sourceValidFrom": "2023-08-01",
-      "fsnNumber": "242-29",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "sourceValidTo": "2023-12-31",
+      "fsnNumber": "242-29"
     }
   ],
   "sourceNotes": [
@@ -4962,10 +4961,254 @@
                 {
                   "type": "item",
                   "label": "2.",
-                  "text": "an die Stelle der Vollendung des 65. Lebensjahres tritt, wenn Beamte nach dem 31. Dezember 1951 und vor dem 1. Januar 1964 geboren sind, das Erreichen des nach nachfolgender Tabelle maßgeblichen Lebensalters:\nTabelle\nBeamte des Geburtsmonats oder -jahrgangs\nLebensalter\nBeamte des Geburts-\nmonats oder -jahrgangs\nLebensalter\nJanuar 1952\n63 Jahre und 1 Monat\nFebruar 1952\n63 Jahre und 2 Monate\nMärz 19952\n63 Jahre und 3 Monate\nApril 1952\n63 Jahre und 4 Monate\nMai 1952\n63 Jahre und 5 Monate\nJuni bis Dezember 1952\n63 Jahre und 6 Monate\n1953\n63 Jahre und 7 Monate\n1954\n63 Jahre und 8 Monate\n1955\n63 Jahre und 9 Monate\n1956\n63 Jahre und 10 Monate\n1957\n63 Jahre und 11 Monate\n1958\n64 Jahre\n1959\n64 Jahre und 2 Monate\n1960\n64 Jahre und 4 Monate\n1961\n64 Jahre und 6 Monate\n1962\n64 Jahre und 8 Monate\n1963\n64 Jahre und 10 Monate",
+                  "text": "an die Stelle der Vollendung des 65. Lebensjahres tritt, wenn Beamte nach dem 31. Dezember 1951 und vor dem 1. Januar 1964 geboren sind, das Erreichen des nach nachfolgender Tabelle maßgeblichen Lebensalters:",
                   "level": 0,
                   "numberingStyle": "decimal",
-                  "children": []
+                  "children": [
+                    {
+                      "type": "table",
+                      "title": "Tabelle",
+                      "columns": 2,
+                      "children": [
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Beamte des Geburtsmonats oder -jahrgangs",
+                              "scope": "col"
+                            },
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Lebensalter",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Januar 1952"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 1 Monat"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Februar 1952"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 2 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "März 19952"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 3 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "April 1952"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 4 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Mai 1952"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 5 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Juni bis Dezember 1952"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 6 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1953"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 7 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1954"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 8 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1955"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 9 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1956"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 10 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1957"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 11 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1958"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1959"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 2 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1960"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 4 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1961"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 6 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1962"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 8 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1963"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 10 Monate"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "type": "item",
@@ -4992,10 +5235,72 @@
                 {
                   "type": "item",
                   "label": "2.",
-                  "text": "an die Stelle des Erreichens der für sie geltenden gesetzlichen Altersgrenze tritt, wenn Beamte nach dem 31. Dezember 1948 und vor dem 1. Januar 1950 geboren sind, der Ablauf des Monats, in dem sie das nach nachfolgender Tabelle maßgebliche Lebensalter vollenden:\nTabelle\nBeamte des Geburtsmonats oder -jahrgangs\nLebensalter\nBeamte des Geburts-\nmonats oder -jahrgangs\nLebensalter\nJanuar 1949\n65 Jahre und 1 Monat\nFebruar 1949\n65 Jahre und 2 Monate\nMärz bis Dezember 1949\n65 Jahre und 3 Monate",
+                  "text": "an die Stelle des Erreichens der für sie geltenden gesetzlichen Altersgrenze tritt, wenn Beamte nach dem 31. Dezember 1948 und vor dem 1. Januar 1950 geboren sind, der Ablauf des Monats, in dem sie das nach nachfolgender Tabelle maßgebliche Lebensalter vollenden:",
                   "level": 0,
                   "numberingStyle": "decimal",
-                  "children": []
+                  "children": [
+                    {
+                      "type": "table",
+                      "title": "Tabelle",
+                      "columns": 2,
+                      "children": [
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Beamte des Geburtsmonats oder -jahrgangs",
+                              "scope": "col"
+                            },
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Lebensalter",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Januar 1949"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "65 Jahre und 1 Monat"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Februar 1949"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "65 Jahre und 2 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "März bis Dezember 1949"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "65 Jahre und 3 Monate"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "type": "item",
@@ -5022,10 +5327,254 @@
                 {
                   "type": "item",
                   "label": "1.",
-                  "text": "an die Stelle der Vollendung des 65. Lebensjahres tritt, wenn Beamte vor dem 1. Januar 2024 in den Ruhestand versetzt werden, die Vollendung des nach nachfolgender Tabelle maßgeblichen Lebensalters:\nTabelle\nZeitpunkt der Versetzung in den Ruhestand vor dem\nLebensalter\nZeitpunkt der Versetzung in den Ruhestand vor dem\nLebensalter\n1. Februar 2012\n63 Jahre und 1 Monat\n1. März 2012\n63 Jahre und 2 Monate\n1. April 2012\n63 Jahre und 3 Monate\n1. Mai 2012\n63 Jahre und 4 Monate\n1. Juni 2012\n63 Jahre und 5 Monate\n1. Januar 2013\n63 Jahre und 6 Monate\n1. Januar 2014\n63 Jahre und 7 Monate\n1. Januar 2015\n63 Jahre und 8 Monate\n1. Januar 2016\n63 Jahre und 9 Monate\n1. Januar 2017\n63 Jahre und 10 Monate\n1. Januar 2018\n63 Jahre und 11 Monate\n1. Januar 2019\n64 Jahre\n1. Januar 2020\n64 Jahre und 2 Monate\n1. Januar 2021\n64 Jahre und 4 Monate\n1. Januar 2022\n64 Jahre und 6 Monate\n1. Januar 2023\n64 Jahre und 8 Monate\n1. Januar 2024\n64 Jahre und 10 Monate",
+                  "text": "an die Stelle der Vollendung des 65. Lebensjahres tritt, wenn Beamte vor dem 1. Januar 2024 in den Ruhestand versetzt werden, die Vollendung des nach nachfolgender Tabelle maßgeblichen Lebensalters:",
                   "level": 0,
                   "numberingStyle": "decimal",
-                  "children": []
+                  "children": [
+                    {
+                      "type": "table",
+                      "title": "Tabelle",
+                      "columns": 2,
+                      "children": [
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Zeitpunkt der Versetzung in den Ruhestand vor dem",
+                              "scope": "col"
+                            },
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Lebensalter",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Februar 2012"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 1 Monat"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. März 2012"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 2 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. April 2012"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 3 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Mai 2012"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 4 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Juni 2012"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 5 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2013"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 6 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2014"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 7 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2015"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 8 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2016"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 9 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2017"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 10 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2018"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "63 Jahre und 11 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2019"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2020"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 2 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2021"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 4 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2022"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 6 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2023"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 8 Monate"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "1. Januar 2024"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "64 Jahre und 10 Monate"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "type": "item",
@@ -5052,10 +5601,59 @@
                 {
                   "type": "item",
                   "label": "2.",
-                  "text": "an die Stelle des Erreichens der für sie geltenden gesetzlichen Altersgrenze tritt, wenn Beamte nach dem 31. Dezember 1948 und vor dem 1. Januar 1950 geboren sind, der Ablauf des Monats, in dem sie das nach nachfolgender Tabelle maßgebliche Lebensalter vollenden:\nTabelle\nBeamte des Geburtsmonats oder -jahrgangs\nLebensalter\nBeamte des Geburts-\nmonats oder -jahrgangs\nLebensalter\nJanuar 1949\n65 Jahre und 1 Monat\nFebruar 1949\n65 Jahre und 2 Monate",
+                  "text": "an die Stelle des Erreichens der für sie geltenden gesetzlichen Altersgrenze tritt, wenn Beamte nach dem 31. Dezember 1948 und vor dem 1. Januar 1950 geboren sind, der Ablauf des Monats, in dem sie das nach nachfolgender Tabelle maßgebliche Lebensalter vollenden:",
                   "level": 0,
                   "numberingStyle": "decimal",
-                  "children": []
+                  "children": [
+                    {
+                      "type": "table",
+                      "title": "Tabelle",
+                      "columns": 2,
+                      "children": [
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Beamte des Geburtsmonats oder -jahrgangs",
+                              "scope": "col"
+                            },
+                            {
+                              "type": "tableHeaderCell",
+                              "text": "Lebensalter",
+                              "scope": "col"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Januar 1949"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "65 Jahre und 1 Monat"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tableRow",
+                          "children": [
+                            {
+                              "type": "tableCell",
+                              "text": "Februar 1949"
+                            },
+                            {
+                              "type": "tableCell",
+                              "text": "65 Jahre und 2 Monate"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "type": "subparagraph",
@@ -5667,6 +6265,7 @@
     {
       "type": "annex",
       "label": "Anlage",
+      "title": "Rechengrößen für die amtsunabhängige Mindestversorgung",
       "children": [
         {
           "type": "paragraphText",

@@ -43,7 +43,7 @@ Der Schutz gemeinwirtschaftlichen Vermögens ist seit 12. September 2026 im Geme
 
 **programme** · Arbeiterkammer, Ausbildungsgarantie und -fonds, Tariftreue, Arbeitszeitverkürzung, Zukunftslohn, Nichterreichbarkeit, Schutz vor digitaler Dauerüberwachung und stärkere Mitbestimmung.
 
-Recht auf Arbeit und gleicher Lohn für gleiche und gleichwertige Arbeit (Artikel 7) sowie Wirtschaftsdemokratie (Artikel 26, 35a) sind seit 12. September 2026 verfassungsrechtlich verankert; das Nähere zur Mitbestimmung bestimmt ein besonderes Gesetz mit Zweidrittelmehrheit (Artikel 26 Absatz 5, Artikel 74a Absatz 1). Für öffentliche Träger bestehen bereits sektorale Regeln: Beschäftigtenvertretung in den Verwaltungsräten der Ostdeutschen Eisenbahn (§ 7 Absatz 2 Nummer 3 Ostdeutsches Eisenbahngesetz), der Landesenergiewerke Ost (§ 6 Absatz 2 Landesenergiewerke-Gesetz) und der Ostdeutschen Netze (§ 5 Absatz 2 Ostdeutsche-Netze-Gesetz), Stimmrecht der Beschäftigten in den Leitungs- und Aufsichtsorganen öffentlicher Krankenhäuser (§ 15 Absatz 2 Soziale Grundversorgungsgesetz), Beschäftigtenbeteiligung an Leitung und Kontrolle öffentlicher Einrichtungen und Unternehmen der Daseinsvorsorge (§ 14 Absatz 6 Ostdeutsches Daseinsvorsorgegesetz) und Flächentarifniveau bei der Ostdeutschen Eisenbahn (§ 15 Absatz 2 Ostdeutsches Eisenbahngesetz); gebundene private Verkehrsunternehmen haben Sozialstandards einzuhalten (§ 2 Absatz 2 Nummer 6 Verkehrsbindungsgesetz). Seit 1. Februar 2026 gilt das Ostdeutsche Tariftreue- und Vergabegesetz mit Tariftreuepflichten bei öffentlichen Aufträgen und im öffentlichen Personennahverkehr (§§ 3 und 4). Mitbestimmung in privaten Betrieben, Arbeiterkammer, Ausbildungsgarantie, eine über das Vergaberecht hinausgehende Tariftreue, Arbeitszeitverkürzung und Nichterreichbarkeit bleiben offen. Tarifpolitischer Auftrag vom 14. Oktober: Arbeitszeit bei vollem Entgelt senken und Lehrdeputate gesondert behandeln. 35 Stunden ab Januar 2027 sind ein Tarifentwurf. Für Tarifabschluss und TdL-Austritt fehlt der Nachweis.
+Recht auf Arbeit und gleicher Lohn für gleiche und gleichwertige Arbeit (Artikel 7) sowie Wirtschaftsdemokratie (Artikel 26, 35a) sind seit 12. September 2026 verfassungsrechtlich verankert; das Nähere zur Mitbestimmung bestimmt ein besonderes Gesetz mit Zweidrittelmehrheit (Artikel 26 Absatz 5, Artikel 74a Absatz 1). Für öffentliche Träger bestehen bereits sektorale Regeln: Beschäftigtenvertretung in den Verwaltungsräten der Ostdeutschen Eisenbahn (§ 7 Absatz 2 Nummer 3 Ostdeutsches Eisenbahngesetz), der Landesenergiewerke Ost (§ 6 Absatz 2 Landesenergiewerke-Gesetz) und der Ostdeutschen Netze (§ 5 Absatz 2 Ostdeutsche-Netze-Gesetz), Stimmrecht der Beschäftigten in den Leitungs- und Aufsichtsorganen öffentlicher Krankenhäuser (§ 15 Absatz 2 Soziale Grundversorgungsgesetz), Beschäftigtenbeteiligung an Leitung und Kontrolle öffentlicher Einrichtungen und Unternehmen der Daseinsvorsorge (§ 14 Absatz 6 Ostdeutsches Daseinsvorsorgegesetz) und Flächentarifniveau bei der Ostdeutschen Eisenbahn (§ 15 Absatz 2 Ostdeutsches Eisenbahngesetz); gebundene private Verkehrsunternehmen haben Sozialstandards einzuhalten (§ 2 Absatz 2 Nummer 6 Verkehrsbindungsgesetz). Seit 1. Februar 2026 gilt das Ostdeutsche Tariftreue- und Vergabegesetz mit Tariftreuepflichten bei öffentlichen Aufträgen und im öffentlichen Personennahverkehr (§§ 3 und 4). Mitbestimmung in privaten Betrieben, Arbeiterkammer, Ausbildungsgarantie, eine über das Vergaberecht hinausgehende Tariftreue, Arbeitszeitverkürzung und Nichterreichbarkeit bleiben offen. Tarifpolitischer Auftrag vom 14. Oktober: Arbeitszeit bei vollem Entgelt senken und Lehrdeputate gesondert behandeln. 35 Stunden ab Januar 2027 sind ein Tarifentwurf. Für Tarifabschluss und TdL-Austritt fehlt der Nachweis. Die am 14. Dezember verkündete Novelle ordnet ab Februar 2027 die Nachweise und die Paragrafenfolge im Tariftreuerecht neu.
 
 ### Wohnungsschutz- und Housing-First-Paket
 
@@ -149,7 +149,7 @@ Die Ostdeutsche Eisenbahn ist seit 21. Juli 2026 errichtet; das Gesetz sieht ein
 
 **programme** · Öffentlich-genossenschaftliche Kooperationen, öffentliche Kantinen und die Anbindung öffentlicher Agrarbetriebe.
 
-Die Handelsorganisation Ost mit Grundversorgungssortiment und besonderen Versorgungsaufträgen ist in OGVBl. 2026 Nr. 81 gesetzlich geregelt (in Kraft seit 15. Oktober 2026). Eine weitere allgemeine Neugründung wird nicht als offenes Gesetzesvorhaben geführt; praktische Gründung und Betriebsaufnahme sind Vollzugsaufgaben. Der Gründungsauftrag betrifft ausschließlich die HO. Für den Erwerb von tegut-Standorten oder Restaurantfilialen liegen keine Verträge vor.
+Die Handelsorganisation Ost mit Grundversorgungssortiment und besonderen Versorgungsaufträgen ist in OGVBl. 2026 Nr. 81 gesetzlich geregelt (in Kraft seit 15. Oktober 2026). Eine weitere allgemeine Neugründung wird nicht als offenes Gesetzesvorhaben geführt; praktische Gründung und Betriebsaufnahme sind Vollzugsaufgaben. Die HO Gastronomie GmbH ist ab 15. Dezember 2026 gesetzlich vorgesehen. Ein konkreter Erwerb von Standorten ist gesondert zu belegen.
 
 ### Ausbau des Kreislaufwirtschafts-Kombinats Ost
 
@@ -177,7 +177,7 @@ Kultur und Sport sind seit 21. Juli 2026 Aufgaben der öffentlichen Daseinsvorso
 
 ### Ostsee- und Nachbarschaftsstrategie
 
-**programme** · Kooperation mit Polen, Tschechien und Skandinavien sowie Ostseestrategie für Häfen, Werften, Energie, Wissenschaft, Klimaschutz und Verkehr.
+**programme** · Für Partnerschaften, Jugendaustausch und grenzüberschreitende Zusammenarbeit gelten ab 2027 eigene Gesetze. Offen bleiben die einzelnen Vereinbarungen mit Nachbarregionen und die Ostseestrategie für Häfen, Werften, Energie, Wissenschaft, Klimaschutz und Verkehr.
 
 ### Olympia-Folgeprojekt
 
@@ -191,9 +191,9 @@ Der angekündigte gesonderte Beschluss des Staatsrates über organisatorische Gr
 
 Die Olympia-, Paralympics- und Deaflympics-Vorbereitung ist seit 21. Juli 2026 Förderaufgabe der Sportstiftung Ostdeutschland (§ 2 Absatz 2 Nummer 6 Sportstiftungs- und Sportfondsgesetz). Die Bedingung, öffentlichen Boden nicht dauerhaft zu privatisieren, ist rechtlich flankiert: Öffentlicher Boden soll grundsätzlich nicht veräußert, sondern im Erbbaurecht, durch Pacht oder in anderer gemeinwohlgebundener Form überlassen werden (Artikel 10a Absatz 3 der Staatsverfassung). Seit 12. September 2026 gilt für seine Veräußerung Artikel 95a (Artikel 10a Absatz 5); Grundstücke des Freistaates und des Landesbodenfonds werden grundsätzlich nicht veräußert (§ 19 Absatz 1 Boden- und Naturvermögensgesetz), Ausnahmen sind nur nach § 21 zulässig. Eine gesetzliche Grundlage der Bewerbung selbst ist nicht belegt.
 
-### HO-Schnellrestaurants unter der Marke Fresswürfel
+### Standorte und Betrieb der HO-Schnellrestaurants
 
-**drafting** · Geplant ist eine landesweite Restaurantkette der HO. Der Arbeitsentwurf vom 14. November umfasst eine HOG-Novelle, ein Gastronomievergesellschaftungsgesetz mit leerer Standortanlage und eine kommunale Verpackungssteuer. Die vollständig HO-eigene Gastronomie-GmbH und Franchise gehören zum Entwurfsmodell.
+**concept** · Das Gesetz vom 14. Dezember 2026 regelt die HO Gastronomie GmbH, die Marke Fresswürfel und die Möglichkeit von Franchiseverträgen. Offen bleiben Standorte, Partner und die Eröffnung einzelner Betriebe. Eine kommunale Verpackungssteuer aus dem früheren Arbeitsentwurf ist in diesem Gesetz nicht enthalten.
 
 ### Abraumklub als Veranstaltungsfläche im Strukturwandel
 
@@ -203,13 +203,13 @@ Die Olympia-, Paralympics- und Deaflympics-Vorbereitung ist seit 21. Juli 2026 F
 
 **idea** · Die Prüfung umfasst Passage, Fracht und möglichen Agrarflug. Die laufenden öffentlichen Spezialflugaufgaben und die dafür beschaffte Anfangsflotte werden im Bestandsprojekt geführt.
 
-### Öffentlicher Ausbau der Windenergie
+### Weitere Windenergieprojekte an Land und auf See
 
-**concept** · Windparks an Land und in der Ostsee sowie eine Ostdeutsche Energiegesellschaft sind Gegenstand der Konzeptarbeit. Trägerschaft, Leistung, Termine und Investitionsvolumen sind offen.
+**concept** · Die öffentliche Trägerschaft und die Gründung der Ostdeutschen Energiegesellschaft sind ab 15. Dezember 2026 gesetzlich geregelt. Offen bleiben Standorte, Leistungen, Investitionsvolumen und Zeitpläne einzelner Projekte.
 
-### Landesrechtliche Förderung von Gründung, Handwerk und Selbständigkeit
+### Weitere Gründungs- und Handwerksförderung
 
-**idea** · Erster Schritt ist der Vergleich bestehender Förderinstrumente. Ein neues Landesgesetz setzt die Bestandsprüfung voraus.
+**idea** · Vergabeerleichterungen und das Selbständigenhilfegesetz sind verkündet. Für darüber hinausgehende Gründungs- und Handwerksförderung bleibt der Vergleich der bestehenden Förderinstrumente offen.
 
 ### Kennzeichenreform und Antrag an den Bund
 

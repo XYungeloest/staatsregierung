@@ -7,7 +7,7 @@
   "cluster": "wirtschaft-arbeit",
   "priority": 84,
   "featured": true,
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-14",
   "knowledgeProjectRefs": [
     "project-50hertz-acquisition",
     "project-boden-volksacker",
@@ -27,7 +27,8 @@
     "wohnen-und-vergesellschaftung"
   ],
   "beschlossen": [
-    "Der 15-Punkte-Plan II sieht eine Beteiligungsholding und eine Industriestiftung vor. Wirtschaftsförderung soll an Standort, Tarifbindung und Mitbestimmung geknüpft werden."
+    "Der 15-Punkte-Plan II sieht eine Beteiligungsholding und eine Industriestiftung vor. Wirtschaftsförderung soll an Standort, Tarifbindung und Mitbestimmung geknüpft werden.",
+    "Die Handelsorganisation Ost soll für die öffentliche Gastronomie eine eigene Gesellschaft gründen. Die HO Gastronomie GmbH soll unter der Marke Fresswürfel Schnellrestaurants betreiben. Das Gesetz tritt am 15. Dezember 2026 in Kraft."
   ],
   "geltendesRecht": [],
   "umgesetzt": [],
@@ -46,6 +47,7 @@
     }
   ],
   "naechsteSchritte": [
+    "Die HO Gastronomie GmbH soll innerhalb von drei Monaten nach Inkrafttreten zur Eintragung ins Handelsregister angemeldet werden. Für den Unternehmensentwicklungsplan gelten sechs Monate.",
     "Der 15-Punkte-Plan II schlägt Rückzahlungsklauseln für Fördermittel, eine Gemeinwohlprüfung und einen Transformationsrat für die Beratung über Strukturfördermittel vor."
   ],
   "impacts": [
@@ -84,13 +86,18 @@
       "items": [
         {
           "label": "Handelsorganisation Ost",
-          "value": "Gesetzlich errichtet",
-          "note": "Seit dem 15. Oktober 2026 regelt das Handelsorganisationsgesetz die Nahversorgung. Die Handelsorganisation darf Gaststätten in wirtschaftlichem oder räumlichem Zusammenhang mit ihren Verkaufs- oder Versorgungseinrichtungen betreiben."
+          "value": "Gesetzlicher Versorgungsauftrag",
+          "note": "Seit dem 15. Oktober 2026 regelt das Handelsorganisationsgesetz die Nahversorgung. Ab dem 15. Dezember umfasst der Auftrag auch ein flächendeckendes, preisgünstiges Angebot an zubereiteten Speisen und Getränken."
         },
         {
           "label": "Fresswürfel",
           "value": "Marcus Würfel gewinnt den Maskottchenwettbewerb",
-          "note": "Fresswürfel ist die geplante Schnellrestaurantkette der Handelsorganisation Ost. Die HO hat Marcus Würfel aus 15 eingereichten Ideen ausgewählt und am 18. November 2026 vorgestellt."
+          "note": "Die HO hat Marcus Würfel aus 15 eingereichten Ideen ausgewählt und am 18. November 2026 vorgestellt."
+        },
+        {
+          "label": "Systemgastronomie",
+          "value": "Bestandsstichtag am 15. Dezember 2026",
+          "note": "Am 1. Januar 2027 gehen die vom Gesetz erfassten Grundstücke und Betriebsmittel in Gemeineigentum über. Maßgeblich sind unter anderem die Zahl der Betriebe und die Eigentumsverhältnisse. Markenrechte und Franchiseverträge bleiben ausgenommen."
         }
       ]
     },
@@ -288,6 +295,18 @@
       "normSlug": "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
       "note": "Artikel 2 §§ 3 und 4 regelt die Aufstellung des ersten Fünfjahresplans und des Perspektivplans.",
       "group": "wirtschaftsplanung"
+    },
+    {
+      "label": "Gesetz zum Ausbau der öffentlichen Gastronomie",
+      "normSlug": "ausbau-oeffentliche-gastronomie",
+      "note": "Artikel 4 regelt die Gründung der HO Gastronomie GmbH.",
+      "group": "handel"
+    },
+    {
+      "label": "Systemgastronomie-Vergesellschaftungsgesetz",
+      "normSlug": "systemgastronomie-vergesellschaftungsgesetz",
+      "note": "Die §§ 3 bis 5 regeln, welche Unternehmen und Vermögensgegenstände erfasst sind. Die §§ 10 bis 12 regeln die Entschädigung.",
+      "group": "handel"
     }
   ],
   "faq": [],

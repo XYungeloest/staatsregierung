@@ -7,21 +7,23 @@
   "cluster": "staat-demokratie",
   "priority": 82,
   "featured": false,
-  "updatedAt": "2026-11-14",
+  "updatedAt": "2026-12-14",
   "knowledgeProjectRefs": [
     "project-grenzpolizei"
   ],
   "beschlossen": [
-    "Die am 13. November 2026 verkündeten Gesetze ordnen Polizei und Staatsschutz neu. Die Regelungen treten gestaffelt im November, Dezember und Januar in Kraft."
+    "Die am 13. November 2026 verkündeten Gesetze ordnen Polizei und Staatsschutz neu. Die Regelungen treten gestaffelt im November, Dezember und Januar in Kraft.",
+    "Ab 15. Dezember 2026 übernimmt das Präsidium der Bereitschaftspolizei den staatlichen Ehren- und Musikdienst. Die Ehrenkompanie und das Staatsmusikkorps wirken bei Staatsakten und Gedenkveranstaltungen mit."
   ],
   "geltendesRecht": [
-    "Seit dem 14. November 2026 gelten die Änderungen des Polizeivollzugsdienstgesetzes zur Terrorismusabwehr. Vom neuen KRITIS-Gesetz gilt zunächst die Ermächtigung, Arten und Schwellenwerte kritischer Anlagen durch Verordnung festzulegen."
+    "Seit dem 14. November 2026 gelten die Änderungen des Polizeivollzugsdienstgesetzes zur Terrorismusabwehr. Vom neuen KRITIS-Gesetz gilt zunächst die Ermächtigung, Arten und Schwellenwerte kritischer Anlagen durch Verordnung festzulegen.",
+    "Seit dem 1. Dezember 2026 gelten die neue Polizeiorganisation und das Gesetz zur unabhängigen Polizei-Beschwerde- und Ermittlungsstelle bei der Volkskammer."
   ],
   "umgesetzt": [
     "Am 10. September 2026 durchsuchten Staatsschutz, Landespolizei und Staatsanwaltschaften 31 Objekte und vollstreckten 13 Haftbefehle. Am 28. Oktober 2026 wurden die Verbote der Vereinigungen „Chemnitz Revolte“ und „Deutsche Jugend Voran“ bekannt gemacht."
   ],
   "naechsteSchritte": [
-    "Zum 1. Dezember 2026 ändern sich Polizeiorganisation und Beschwerdeverfahren. Die Regeln zum Staatsschutz, zur Zusammenarbeit der Behörden und zur Demokratieförderung treten am 1. Januar 2027 in Kraft."
+    "Die Regeln zum Staatsschutz, zur Zusammenarbeit der Behörden und zur Demokratieförderung treten am 1. Januar 2027 in Kraft."
   ],
   "modules": [
     {
@@ -46,7 +48,7 @@
       "items": [
         {
           "label": "Dienststellen",
-          "value": "Ab dem 1. Dezember 2026 trägt die Polizei den Namen Volkspolizei. Das Organisationsgesetz regelt Bezirkspolizeidirektionen, Reviere, Polizeiposten und die Erreichbarkeit vor Ort."
+          "value": "Seit dem 1. Dezember 2026 trägt die Polizei den Namen Volkspolizei. Das Organisationsgesetz regelt Bezirkspolizeidirektionen, Reviere, Polizeiposten und die Erreichbarkeit vor Ort."
         },
         {
           "label": "Ausbildung",
@@ -69,7 +71,7 @@
         },
         {
           "label": "Neues Verfahren",
-          "value": "Ab 1. Dezember 2026 regelt ein eigenes Gesetz die Stelle bei der Volkskammer. Es bestimmt, wer die Leitung wählt, wie Beschwerden geprüft werden und wie sich das Verfahren zu Straf- und Disziplinarverfahren verhält."
+          "value": "Seit dem 1. Dezember 2026 regelt ein eigenes Gesetz die Stelle bei der Volkskammer. Es bestimmt, wer die Leitung wählt, wie Beschwerden geprüft werden und wie sich das Verfahren zu Straf- und Disziplinarverfahren verhält."
         }
       ]
     },
@@ -80,7 +82,7 @@
       "items": [
         {
           "label": "Schutz kritischer Anlagen",
-          "value": "Der Erlass vom September sieht vorläufige Schutzmaßnahmen im Rahmen der bestehenden Befugnisse vor. Die Pflichten zur Registrierung und zur Meldung erheblicher Störungen nach dem KRITIS-Gesetz gelten ab 1. Januar 2027."
+          "value": "Der vorläufige Sicherheitserlass endete mit Ablauf des 8. Dezember 2026. Die Pflichten zur Registrierung und zur Meldung erheblicher Störungen nach dem KRITIS-Gesetz gelten ab 1. Januar 2027."
         },
         {
           "label": "Sicherheitsüberprüfungen",
@@ -140,7 +142,7 @@
   ],
   "impacts": [
     {
-      "text": "Ab 1. Dezember 2026 kann jede Person eine Beschwerde über polizeiliches Fehlverhalten oder eine rechtswidrige Maßnahme formfrei und auch anonym einreichen. Sie soll sich innerhalb eines Jahres an die Beschwerdestelle wenden.",
+      "text": "Seit dem 1. Dezember 2026 kann jede Person eine Beschwerde über polizeiliches Fehlverhalten oder eine rechtswidrige Maßnahme formfrei und auch anonym einreichen. Sie soll sich innerhalb eines Jahres an die Beschwerdestelle wenden.",
       "normSlug": "polizeibeschwerdestellengesetz"
     },
     {
@@ -207,7 +209,7 @@
     {
       "label": "Sicherheitserlass KRITIS 09/2026",
       "normSlug": "sicherheitserlass-kritis-09-2026",
-      "note": "Vorläufiger Erlass, befristet bis zum Ablauf des 8. Dezember 2026.",
+      "note": "Mit Ablauf des 8. Dezember 2026 außer Kraft getreten.",
       "group": "kritische-infrastruktur"
     },
     {
@@ -373,6 +375,12 @@
       "label": "Gesetz zur Einführung der Ost-Sicherheitsreform und zur Anpassung des Landesrechts",
       "normSlug": "ost-sicherheitsreform-anpassungsgesetz",
       "group": "staatsschutz-und-kontrolle"
+    },
+    {
+      "label": "Änderung des Volkspolizeiorganisationsgesetzes",
+      "normSlug": "aenderung-volkspolizeiorganisationsgesetz",
+      "note": "§ 6a regelt ab 15. Dezember 2026 den staatlichen Ehren- und Musikdienst.",
+      "group": "polizei-vor-ort"
     }
   ],
   "faq": [],

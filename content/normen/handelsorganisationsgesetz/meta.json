@@ -44,8 +44,17 @@
       "verifiedAt": "2026-10-14",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 81.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 104, Artikel 1",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 104.html"
     }
   ],
   "effectiveDate": "2026-10-15",
-  "enactingNorm": "errichtung-handelsorganisation-ost"
+  "enactingNorm": "errichtung-handelsorganisation-ost",
+  "affectedByNorms": [
+    "ausbau-oeffentliche-gastronomie"
+  ]
 }

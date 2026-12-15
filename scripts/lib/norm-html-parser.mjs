@@ -772,6 +772,27 @@ function quotedLineTokens(lines, indent) {
   return output;
 }
 
+// In einzelnen geprüften Exporten endet ein HTML-Absatz mitten im Listenpunkt
+// oder vor dem fett gesetzten Titel. Vor dem Aufbau beider Normbäume verbinden,
+// damit eine Fortsetzung auch vor dem nächsten Listenpunkt gelesen wird.
+function joinWrappedLines(tokens) {
+  const result = [];
+  for (const token of tokens) {
+    const previous = result.at(-1);
+    if (token.kind === 'paragraph' && token.bold && previous?.kind === 'structure'
+      && ['paragraph', 'section'].includes(previous.marker.type) && !previous.marker.title) {
+      previous.marker.title = token.text;
+      previous.text += `\n${token.text}`;
+    } else if (token.kind === 'paragraph' && !token.bold && !token.centered
+      && previous?.kind === 'listItem' && /\p{L}$/u.test(previous.text)) {
+      previous.text += ` ${token.text}`;
+    } else {
+      result.push(token);
+    }
+  }
+  return result;
+}
+
 function makeAtomicTokens(nodes, css, fileName) {
   const counters = new Map();
   // Untergeordnete Listenebenen, die ein Punkt der übergeordneten Ebene beendet hat, und die Zahl
@@ -2411,7 +2432,7 @@ function partialHeadingDate(value, fallbackDate) {
   return `${fallbackDate.slice(0, 4)}-${GERMAN_MONTHS[match[2].toLocaleLowerCase('de')]}-${match[1].padStart(2, '0')}`;
 }
 
-function sanitizeNormNodes(nodes) {
+function sanitizeNormNodes(nodes, { includeDatedSignatures = false } = {}) {
   const result = [];
   let signature = false;
   for (const node of nodes) {
@@ -2422,6 +2443,13 @@ function sanitizeNormNodes(nodes) {
       continue;
     }
     if (signature) {
+      // Nach der Datumszeile kann die Unterschrift als eigener Absatz folgen.
+      // Nur eindeutig erkennbare Amtszeilen übernehmen, keinen weiteren Nachspann.
+      const lines = spacedLinesOf(node);
+      if (includeDatedSignatures && (lines.some(isSpacedOfficeLine) || (lines.length && lines.every(isSpacedOfficeContinuation)))) {
+        result.push(node);
+        continue;
+      }
       if (marker?.type !== 'annex') continue;
       signature = false;
     }
@@ -2775,8 +2803,9 @@ export function parsePublicationHtml(fileName, html, options = {}) {
     ? nodes.findIndex((node, index) => index > mainRange.end && /^(?:CONVENTION|ABKOMMEN|ÜBEREINKOMMEN)\b/iu.test(textOf(node)))
     : -1;
   const mainEnd = ranges[1]?.start ?? (undatedPublishedStart >= 0 ? undatedPublishedStart : nodes.length);
-  const bodyNodes = sanitizeNormNodes(nodes.slice(mainRange.end + 1, mainEnd));
-  const rawTokens = makeAtomicTokens(bodyNodes, css, fileName);
+  const bodyNodes = sanitizeNormNodes(nodes.slice(mainRange.end + 1, mainEnd), options);
+  const tokens = makeAtomicTokens(bodyNodes, css, fileName);
+  const rawTokens = options.joinWrappedLines ? joinWrappedLines(tokens) : tokens;
   const body = parseTokens(rawTokens, fileName, {
     parseAmendmentQuotes: sourceTypeFromHeading(mainIdentity.heading, mainIdentity.title) !== 'berichtigung',
   });

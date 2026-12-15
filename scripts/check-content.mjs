@@ -77,6 +77,7 @@ const allowedNormMinistries = new Set([
   'Staatsministerium für Kultus, Jugend und Sport',
   'Staatsministerium für Umwelt, Energie und Klimaschutz',
   'Staatsministerium für Völkerfreundschaft und Nachbarschaftspolitik',
+  'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
   'Staatsministerium für Wirtschaft, Nachhaltigkeit und Mobilität',
   'Staatsministerium für Grenzschutz, Faschismusbekämpfung und für die bewaffneten Organe',
   'Staatssekretariat des Innern und für Wohnungswirtschaft',
