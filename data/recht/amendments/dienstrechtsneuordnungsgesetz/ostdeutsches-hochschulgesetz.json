@@ -1,0 +1,97 @@
+{
+  "amendmentAct": "dienstrechtsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "sameDayOrder": 100,
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "resultCitation": "Ostdeutsches Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), zuletzt geändert durch Artikel 5 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "changeNote": "Arbeitsverhältnisse für neu berufene Professor:innen, Juniorprofessor:innen und akademische Assistent:innen geregelt.",
+  "commandCoverage": [
+    "Artikel 5 Nummer 1",
+    "Artikel 5 Nummer 2",
+    "Artikel 5 Nummer 3",
+    "Artikel 5 Nummer 4"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 5",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 71"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "b4a1920ab4f25dfcbf262bbedeab097bce9ae6793e227603558dd1d7d5325865",
+      "value": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "text": "Professor:innen, die nach dem 31. Dezember 2026 erstmalig berufen werden, werden in einem befristeten oder unbefristeten Arbeitsverhältnis beschäftigt. Für vor dem 1. Januar 2027 begründete Beamtenverhältnisse bleiben die bisherigen dienstrechtlichen Bestimmungen anwendbar.",
+        "level": 0,
+        "listId": "rbb5kga9c6z2",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 5 Nummer 1",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 71",
+        "title": "Dienstrechtliche Stellung der Professorinnen und Professoren"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "77a831b67ad5bce67239e87870e05b172401dad2d3f23cf374c3b7920d31ecaf",
+      "value": {
+        "type": "subparagraph",
+        "label": "(8)",
+        "text": "Für nach dem 31. Dezember 2026 erstmals berufene Professor:innen begründen die Absätze 2 und 3 keine Befugnis zur Ernennung in ein Beamtenverhältnis; sie gelten insoweit ausschließlich für Arbeitsverhältnisse.",
+        "level": 0,
+        "listId": "zjjujceq2eu",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 5 Nummer 2",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 72"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "d6c3592851fdf9119476bcba5875120fe4b54e84adf8e7af92345d58d5aeeec9",
+      "value": "Juniorprofessor:innen werden für die Dauer von bis zu vier Jahren in einem Arbeitsverhältnis beschäftigt. Sie führen die Bezeichnung „Juniorprofessorin“ oder „Juniorprofessor“.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 5 Nummer 3",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 77"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "fa6d9a64c9d0b818a0f6d031a47a75421993b7d74a99f653f16b3b2a0b649838",
+      "value": "Akademische Assistent:innen werden für die Dauer von bis zu vier Jahren in einem Arbeitsverhältnis beschäftigt. Das Beschäftigungsverhältnis soll mit Zustimmung der Akademischen Assistentin oder des Akademischen Assistenten spätestens vier Monate vor Ablauf auf insgesamt sechs Jahre verlängert werden, wenn sie oder er die zusätzliche wissenschaftliche oder künstlerische Qualifikation nach § 59 Absatz 1 Nummer 4 Buchstabe a oder b erworben hat oder zu erwarten ist, dass sie oder er sie innerhalb dieser Zeitspanne erwerben wird.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 5 Nummer 4",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

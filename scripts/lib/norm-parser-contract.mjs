@@ -25,6 +25,20 @@ export const ACCEPTED_SEQUENCE_ISSUES = {
   },
 };
 
+// Die gesonderten Unterschriftsabsätze nach der Orts- und Datumszeile sind
+// für diese Ausgaben gegen das PDF geprüft. Alte Fassungen bleiben unverändert.
+const DATED_SIGNATURE_SOURCES = new Set(
+  [100, 101, 102, 103, 104, 105, 106, 107].map((issue) => `OGVBl. 2026 Nr. ${issue}.html`),
+);
+
+export function publicationParserOptions(fileName) {
+  return {
+    acceptedSequenceIssues: acceptedSequenceIssuesFor(fileName),
+    includeDatedSignatures: DATED_SIGNATURE_SOURCES.has(fileName),
+    joinWrappedLines: /^OGVBl\. 2026 Nr\. 10[5-7]\.html$/u.test(fileName),
+  };
+}
+
 export function acceptedSequenceIssuesFor(fileName) {
   return ACCEPTED_SEQUENCE_ISSUES[fileName]?.issues ?? [];
 }

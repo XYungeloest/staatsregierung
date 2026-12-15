@@ -34,9 +34,47 @@
       "label": "Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 52)",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 52.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 2",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
     }
   ],
   "affectedByNorms": [
-    "sportneuordnungsgesetz"
+    "sportneuordnungsgesetz",
+    "dienstrechtsneuordnungsgesetz"
+  ],
+  "editorialResolutions": [
+    {
+      "id": "dienstrecht-2026-beforderung",
+      "status": "resolved-source-conflict",
+      "decisionDate": "2026-12-15",
+      "issue": "Artikel 2 Nummer 7 Buchstabe c (OGVBl. 2026 Nr. 100 S. 6) nennt Absatz 6. Vor der Umnummerierung steht der bezeichnete Wortlaut in § 27 Absatz 8.",
+      "publishedText": "In Absatz 6 werden die Wörter ,,Absatz 4 und Absatz 5 Satz 1 finden” durch die Wörter ,,Absatz 3 findet” ersetzt.",
+      "resolvedApplication": "Den bisherigen Absatz 8 nach den Aufhebungen und der Umnummerierung als Absatz 6 führen und darin „Absatz 3 findet“ einsetzen.",
+      "rationale": "Die Buchstaben a bis c greifen in der verkündeten Reihenfolge ineinander. Die Verweise im neuen Absatz 4 und 5 sind nicht Gegenstand des Ersetzungsbefehls.",
+      "evidence": [
+        "Gesetze/OGVBl. 2026 Nr. 100.html",
+        "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+        "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
+      ]
+    },
+    {
+      "id": "dienstrecht-2026-politische-beamte",
+      "status": "resolved-source-conflict",
+      "decisionDate": "2026-12-15",
+      "issue": "Artikel 2 Nummer 10 (OGVBl. 2026 Nr. 100 S. 7) nennt die übergeleitete Landtagsbezeichnung. Im sächsischen Ausgangstext steht „beim Sächsischen Landtag“.",
+      "publishedText": "In § 57 werden die Wörter „der Staatssekretärinnen und Staatssekretäre, “ gestrichen und die Wörter „beim Ostdeutschen Landtag“ durch die Wörter „bei der Volkskammer“ ersetzt.",
+      "resolvedApplication": "In § 57 den Eintrag für Staatssekretär:innen streichen und „beim Sächsischen Landtag“ durch „bei der Volkskammer“ ersetzen.",
+      "rationale": "Der Änderungsbefehl betrifft die einzige Nennung des Landtags in § 57. Die Rechtsüberleitung folgt erst nach der Konsolidierung.",
+      "evidence": [
+        "Gesetze/OGVBl. 2026 Nr. 100.html",
+        "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+        "data/recht/sources/revosax/landesbeamtengesetz/13871.15.html",
+        "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
+      ]
+    }
   ]
 }

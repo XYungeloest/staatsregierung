@@ -6,14 +6,20 @@
   "validFrom": "2027-01-01",
   "validTo": null,
   "isCurrent": true,
-  "citation": "Ostdeutsches Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), geändert durch Artikel 4 des Gesetzes vom 14. Oktober 2026 (OGVBl. 2026 Nr. 83 S. 2)",
-  "changeNote": "Änderungen nach Artikel 4 des Gesetzes vom 14. Oktober 2026.",
+  "citation": "Ostdeutsches Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), zuletzt geändert durch Artikel 5 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "changeNote": "Änderungen nach Artikel 4 des Gesetzes vom 14. Oktober 2026. Arbeitsverhältnisse für neu berufene Professor:innen, Juniorprofessor:innen und akademische Assistent:innen geregelt.",
   "sourceReferences": [
     {
       "kind": "amendment-source",
       "label": "OGVBl. 2026 Nr. 83, Artikel 4",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 83.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 5",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
     }
   ],
   "body": [
@@ -3982,7 +3988,10 @@
             {
               "type": "subparagraph",
               "label": "(1)",
-              "text": "Professorinnen und Professoren können zu Beamtinnen oder Beamten auf Zeit oder auf Lebenszeit ernannt oder in einem befristeten oder unbefristeten Arbeitnehmerverhältnis eingestellt werden.",
+              "text": "Professor:innen, die nach dem 31. Dezember 2026 erstmalig berufen werden, werden in einem befristeten oder unbefristeten Arbeitsverhältnis beschäftigt. Für vor dem 1. Januar 2027 begründete Beamtenverhältnisse bleiben die bisherigen dienstrechtlichen Bestimmungen anwendbar.",
+              "level": 0,
+              "listId": "rbb5kga9c6z2",
+              "numberingStyle": "decimal",
               "children": []
             },
             {
@@ -4048,6 +4057,15 @@
               "label": "(7)",
               "text": "Professorinnen und Professoren stehen nach Eintritt in den Ruhestand die mit der Lehrbefugnis verbundenen Rechte zur Abhaltung von Lehrveranstaltungen, zur Betreuung des wissenschaftlichen Nachwuchses und zur Mitwirkung an Prüfungen weiter zu. Das Rektorat kann auf Antrag der Dekanin oder des Dekans Professorinnen und Professoren, die sich im Ruhestand befinden und denen der Status einer oder eines Angehörigen nach § 50 Absatz 2 Satz 2 zuerkannt worden ist, Ressourcen für eigene Forschungsarbeiten zur Verfügung stellen.",
               "children": []
+            },
+            {
+              "type": "subparagraph",
+              "label": "(8)",
+              "text": "Für nach dem 31. Dezember 2026 erstmals berufene Professor:innen begründen die Absätze 2 und 3 keine Befugnis zur Ernennung in ein Beamtenverhältnis; sie gelten insoweit ausschließlich für Arbeitsverhältnisse.",
+              "level": 0,
+              "listId": "zjjujceq2eu",
+              "numberingStyle": "decimal",
+              "children": []
             }
           ]
         },
@@ -4059,7 +4077,7 @@
             {
               "type": "subparagraph",
               "label": "(1)",
-              "text": "Juniorprofessorinnen und Juniorprofessoren werden für die Dauer von bis zu vier Jahren zu Beamtinnen oder Beamten auf Zeit ernannt oder in einem Arbeitnehmerverhältnis beschäftigt. Sie führen die Bezeichnung „Juniorprofessorin“ oder „Juniorprofessor“.",
+              "text": "Juniorprofessor:innen werden für die Dauer von bis zu vier Jahren in einem Arbeitsverhältnis beschäftigt. Sie führen die Bezeichnung „Juniorprofessorin“ oder „Juniorprofessor“.",
               "children": []
             },
             {
@@ -4188,7 +4206,7 @@
             {
               "type": "subparagraph",
               "label": "(1)",
-              "text": "Akademische Assistentinnen und Assistenten werden für die Dauer von bis zu vier Jahren zu Beamtinnen oder Beamten auf Zeit ernannt oder in einem Arbeitnehmerverhältnis beschäftigt. Das Beschäftigungsverhältnis soll mit Zustimmung der Akademischen Assistentin oder des Akademischen Assistenten spätestens vier Monate vor Ablauf auf insgesamt sechs Jahre verlängert werden, wenn sie oder er die zusätzliche wissenschaftliche oder künstlerische Qualifikation nach § 59 Absatz 1 Nummer 4 Buchstabe a oder b erworben hat oder zu erwarten ist, dass sie oder er sie innerhalb dieser Zeitspanne erwerben wird.",
+              "text": "Akademische Assistent:innen werden für die Dauer von bis zu vier Jahren in einem Arbeitsverhältnis beschäftigt. Das Beschäftigungsverhältnis soll mit Zustimmung der Akademischen Assistentin oder des Akademischen Assistenten spätestens vier Monate vor Ablauf auf insgesamt sechs Jahre verlängert werden, wenn sie oder er die zusätzliche wissenschaftliche oder künstlerische Qualifikation nach § 59 Absatz 1 Nummer 4 Buchstabe a oder b erworben hat oder zu erwarten ist, dass sie oder er sie innerhalb dieser Zeitspanne erwerben wird.",
               "children": []
             },
             {

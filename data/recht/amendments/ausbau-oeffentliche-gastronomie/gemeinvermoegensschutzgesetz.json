@@ -1,0 +1,35 @@
+{
+  "amendmentAct": "ausbau-oeffentliche-gastronomie",
+  "effectiveDate": "2026-12-15",
+  "versionId": "2026-12-15",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104 S. 2)",
+  "resultCitation": "Gemeinvermögensschutzgesetz vom 12. September 2026 (OGVBl. 2026 Nr. 79), geändert durch Artikel 2 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104 S. 2)",
+  "changeNote": "Die Geschäftsanteile an der HO Gastronomie GmbH und die aufgabenwesentlichen Vermögensgegenstände in den Schutz einbezogen.",
+  "commandCoverage": [
+    "Artikel 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 104, Artikel 2",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 104.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "label": "7.",
+        "parentLabel": "§ 3"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "de21b2258b8b0a4170b2da7d2de07bf2cf935244276f5604c6a6ed5033d30346",
+      "value": "die Geschäftsanteile des Freistaates an der Handelsorganisation Ost GmbH, die Geschäftsanteile der Handelsorganisation Ost GmbH an der HO Gastronomie GmbH sowie die Vermögensgegenstände dieser Gesellschaften, die für die dauerhafte Erfüllung ihrer Aufgaben nach § 2 des Handelsorganisationsgesetzes wesentlich sind.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 2",
+      "effectiveDate": "2026-12-15"
+    }
+  ]
+}

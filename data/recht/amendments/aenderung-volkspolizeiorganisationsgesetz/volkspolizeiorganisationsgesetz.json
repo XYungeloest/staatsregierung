@@ -1,0 +1,125 @@
+{
+  "amendmentAct": "aenderung-volkspolizeiorganisationsgesetz",
+  "effectiveDate": "2026-12-15",
+  "versionId": "2026-12-15",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2)",
+  "resultCitation": "Volkspolizeiorganisationsgesetz vom 13. November 2026 (OGVBl. 2026 Nr. 86), geändert durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2)",
+  "changeNote": "Staatlichen Ehren- und Musikdienst eingeführt und Fortgeltung der Polizeiorganisationsverordnung klargestellt.",
+  "commandCoverage": [
+    "Artikel 1 Nummer 1",
+    "Artikel 1 Nummer 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 103, Artikel 1",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 103.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 6",
+        "title": "Präsidium der Bereitschaftspolizei"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "8070fe60a17bf30bd1a3b0f0bd4e12d70ae069a96ed10eb0779cf4afc91e26b3",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 6a",
+        "title": "Staatlicher Ehren- und Musikdienst",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Das Präsidium der Bereitschaftspolizei nimmt den staatlichen Ehren- und Musikdienst des Freistaates wahr. Es unterhält hierzu eine Ehrenkompanie und ein Staatsmusikkorps.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Der staatliche Ehren- und Musikdienst umfasst insbesondere",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "die Mitwirkung bei staatlichen Empfängen, Staatsakten und feierlichen Veranstaltungen der Verfassungsorgane,",
+            "level": 0,
+            "listId": "9m4k221o80jw",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "die Durchführung öffentlicher Wachaufzüge und sonstiger staatlicher Ehrenbezeugungen,",
+            "level": 0,
+            "listId": "9m4k221o80jw",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "die Mitwirkung bei Gedenkveranstaltungen, Staatsbegräbnissen und sonstigen staatlichen Trauerfeiern,",
+            "level": 0,
+            "listId": "9m4k221o80jw",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.",
+            "text": "die musikalische Begleitung staatlicher Veranstaltungen sowie",
+            "level": 0,
+            "listId": "9m4k221o80jw",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.",
+            "text": "die Pflege und öffentliche Vermittlung der staatlichen und musikalischen Traditionen des Freistaates.",
+            "level": 0,
+            "listId": "9m4k221o80jw",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Der staatliche Ehren- und Musikdienst wird in Abstimmung mit dem Büro des Staatspräsidenten wahrgenommen. Die verfassungsmäßigen und gesetzlichen Befugnisse der übrigen Verfassungsorgane bleiben unberührt.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Durch die Wahrnehmung des staatlichen Ehren- und Musikdienstes dürfen die Erfüllung der übrigen Aufgaben der Volkspolizei und ihre Einsatzbereitschaft nicht beeinträchtigt werden. Die Verwendung von Angehörigen des staatlichen Ehren- und Musikdienstes zur Durchführung parteipolitischer Veranstaltungen ist unzulässig.",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 103.html",
+      "sourceProvision": "Artikel 1 Nummer 1",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 17"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "0fff14128aea7432601cab8550116a987cb49856632ed4aea909ec067387ace4",
+      "value": "Die Ostdeutsche Polizeiorganisationsverordnung vom 17. März 2020 (SächsGVBl. S. 97) gilt bis zu ihrer Ablösung durch eine Rechtsverordnung nach § 16 Absatz 1 fort, soweit sie diesem Gesetz nicht widerspricht. Rechtsverordnungen nach § 16 Absatz 1, durch die lediglich einzelne Gegenstände der Ostdeutschen Polizeiorganisationsverordnung geregelt werden, lassen deren Fortgeltung im Übrigen unberührt. § 1 Absatz 2 und 3 der Verordnung ist nicht mehr anzuwenden; die Dienstbezirke der Bezirkspolizeidirektionen richten sich nach § 7 Absatz 2. Soweit die Verordnung im Übrigen Polizeidirektionen nennt, treten an deren Stelle die Bezirkspolizeidirektionen. Die §§ 2, 3, 9 und 13 des Kasernierte-Grenzpolizei-Gesetzes bleiben unberührt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 103.html",
+      "sourceProvision": "Artikel 1 Nummer 2",
+      "effectiveDate": "2026-12-15"
+    }
+  ]
+}

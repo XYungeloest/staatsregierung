@@ -121,6 +121,21 @@ function slugify(value) {
     .replace(/\s+/gu, '-') || 'ungeklaerte-zielnorm';
 }
 
+// Eine Neuregelung kann den Namen der aufgehobenen Vorgängernorm tragen.
+// Nur eine eindeutige explizite Beziehung löst die Namensgleichheit auf.
+export function configuredTargetFor(title, sources, affectedNorms = []) {
+  const name = normalize(title);
+  const matches = Object.entries(sources).filter(([, source]) =>
+    [source.title, ...(source.aliases ?? [])].some((alias) => alias && normalize(alias) === name));
+  if (!matches.length) return null;
+  const candidates = matches.length > 1
+    ? matches.filter(([slug]) => affectedNorms.includes(slug))
+    : matches;
+  if (candidates.length !== 1) throw new Error(`Mehrdeutige konfigurierte Zielnorm: ${title}`);
+  const [[canonicalSlug, source]] = candidates;
+  return { canonicalSlug, title: source.title, known: true };
+}
+
 function canonicalFor(title) {
   const cleanedTitle = String(title)
     .replace(/Kindertages-\s+betreuung/gu, 'Kindertagesbetreuung')
@@ -336,13 +351,8 @@ async function main() {
               known: true,
             }
           : null;
-        const configuredMatches = Object.entries(config.targets).filter(([, source]) =>
-          [source.title, ...(source.aliases ?? [])].filter(Boolean).some((alias) => normalize(alias) === normalize(targetTitle)));
-        if (!finding.canonical && configuredMatches.length > 1) {
-          throw new Error(`Mehrdeutige konfigurierte Zielnorm: ${targetTitle}`);
-        }
-        const configuredTarget = configuredMatches.length === 1
-          ? { canonicalSlug: configuredMatches[0][0], title: configuredMatches[0][1].title, known: true } : null;
+        const configuredTarget = finding.canonical ? null
+          : configuredTargetFor(targetTitle, config.targets, record.meta.affectedNorms);
         const canonical = editorialTarget ?? finding.canonical ?? configuredTarget ?? canonicalFor(targetTitle);
         if (!canonical) {
           pushUniqueFinding(ambiguousFindings, {

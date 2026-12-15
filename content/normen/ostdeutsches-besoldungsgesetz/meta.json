@@ -40,10 +40,33 @@
       "label": "OGVBl. 2026 Nr. 99, Artikel 4 Absatz 3",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 99.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 3",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
     }
   ],
   "affectedByNorms": [
     "volkspolizei-organisationsreform",
-    "ost-sicherheitsreform-anpassungsgesetz"
+    "ost-sicherheitsreform-anpassungsgesetz",
+    "dienstrechtsneuordnungsgesetz"
+  ],
+  "editorialResolutions": [
+    {
+      "id": "dienstrecht-2026-besoldungsanlagen",
+      "status": "resolved-source-conflict",
+      "decisionDate": "2026-12-15",
+      "issue": "Die Überschriften der Anhänge 1 und 2 nennen Artikel 3 Nummer 8 und 9 (OGVBl. 2026 Nr. 100 S. 26 und 30). Die Anlagenbefehle stehen in Nummer 9 und 10 (S. 17).",
+      "publishedText": "Die Anlagen 5, 6 und 9 erhalten die aus Anhang 1 zu diesem Gesetz ersichtliche Fassung. Nach Anlage 10 werden die Anlagen 11 und 12 in der aus Anhang 2 zu diesem Gesetz ersichtlichen Fassung eingefügt.",
+      "resolvedApplication": "Anhang 1 nach Nummer 9 für die Anlagen 5, 6 und 9 und Anhang 2 nach Nummer 10 für die neuen Anlagen 11 und 12 verwenden.",
+      "rationale": "Die Befehle benennen alle fünf Anlagen und den jeweiligen Anhang ausdrücklich. Nummer 8 fügt § 94b ein.",
+      "evidence": [
+        "Gesetze/OGVBl. 2026 Nr. 100.html",
+        "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+        "content/normen/ostdeutsches-besoldungsgesetz/versions/2026-12-01.json"
+      ]
+    }
   ]
 }

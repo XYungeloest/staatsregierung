@@ -2,15 +2,16 @@
   "slug": "gute-arbeit",
   "title": "Gute Arbeit",
   "pageType": "compact",
-  "teaser": "Welche Regeln für öffentliche Aufträge und Bildungsfreistellung gelten und welche Änderungen der 15-Punkte-Plan vorsieht.",
-  "status": "geplant",
+  "teaser": "Welche Regeln für öffentliche Aufträge und Bildungsfreistellung gelten und wann Selbständige bei Mutterschaft oder Krankheit Hilfe erhalten können.",
+  "status": "in-umsetzung",
   "cluster": "wirtschaft-arbeit",
   "priority": 58,
   "featured": false,
-  "updatedAt": "2026-09-12",
+  "updatedAt": "2026-12-14",
   "knowledgeProjectRefs": [],
   "beschlossen": [
-    "Der 15-Punkte-Plan II nennt Tarifbindung, Mitbestimmung und Beratung für Beschäftigtenvertretungen als Ziele für ein Gute-Arbeit-Gesetz."
+    "Der 15-Punkte-Plan II nennt Tarifbindung, Mitbestimmung und Beratung für Beschäftigtenvertretungen als Ziele für ein Gute-Arbeit-Gesetz.",
+    "Ab 15. Dezember 2026 gelten neue Regeln für öffentliche Aufträge. Am 1. Februar 2027 ändern sich die Nachweise zur Tariftreue. Ab 1. März 2027 können Selbständige bei Mutterschaft oder vorübergehender Arbeitsunfähigkeit wegen Krankheit persönliche Sicherungshilfe und Betriebshilfe beantragen."
   ],
   "geltendesRecht": [
     "Das Tariftreue- und Vergabegesetz gilt seit dem 1. Februar 2026. Bei Aufträgen im Geltungsbereich müssen Unternehmen die vorgeschriebenen Arbeitsbedingungen einhalten.",
@@ -18,6 +19,7 @@
   ],
   "umgesetzt": [],
   "naechsteSchritte": [
+    "Über die Hilfen für Selbständige entscheidet die Ostdeutsche Aufbaubank. Anträge können ab März schriftlich oder elektronisch gestellt werden.",
     "Das Regierungsprogramm sieht einen Gemeinwohlbonus bei der Vergabe, die Prüfung neuer Arbeitszeitmodelle und eine ostdeutsche Tarifstrategie vor. Eine Landesarbeiterkammer und ein Landesamt für Entfristung und Gute Arbeit sind politische Vorhaben."
   ],
   "impacts": [
@@ -38,6 +40,16 @@
     {
       "label": "Bildungsfreistellungsgesetz",
       "normSlug": "gesetz-uber-den-anspruch-auf-bildungsfreistellung-im-freistaat-ostdeutschland"
+    },
+    {
+      "label": "Mittelstands- und Selbständigenhilfegesetz",
+      "normSlug": "mittelstand-und-selbstaendigkeit",
+      "note": "Artikel 7 legt fest, wann die einzelnen Änderungen gelten."
+    },
+    {
+      "label": "Selbständigenhilfegesetz",
+      "normSlug": "selbstaendigenhilfegesetz",
+      "note": "Die §§ 1 bis 3 regeln Voraussetzungen und Leistungszeiträume, § 8 das Antragsverfahren."
     }
   ],
   "faq": [],

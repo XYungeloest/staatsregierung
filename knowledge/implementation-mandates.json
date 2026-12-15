@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-19",
+ "asOf": "2026-12-14",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -24,14 +24,14 @@
   "verfallen": "Kann-Befugnis, deren Zeitfenster am Stichtag abgelaufen ist; nur zur Nachvollziehbarkeit geführt."
  },
  "totals": {
-  "open": 2019,
-  "duplicates": 399,
+  "open": 2044,
+  "duplicates": 401,
   "listedByTier": {
-   "ueberfaellig": 34,
-   "fristgebunden": 105,
+   "ueberfaellig": 35,
+   "fristgebunden": 110,
    "rechtsetzung": 176,
-   "ermaechtigung": 230,
-   "vollzug": 593,
+   "ermaechtigung": 231,
+   "vollzug": 609,
    "nicht-pruefbar": 478,
    "verfallen": 4
   }
@@ -650,16 +650,18 @@
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Staatssekretariate für Finanzen, Inneres und Wohnungswirtschaft, Land-, Forst- und Küstenwirtschaft, Nachhaltigkeit und Energie sowie Mobilität und regionale Entwicklung",
-   "subject": "Jedes der fünf Staatssekretariate benennt ein Mitglied des elfköpfigen Verwaltungsrates.",
+   "subject": "Die fünf zuständigen Staatssekretariate benennen je ein Mitglied des fünfzehnköpfigen Verwaltungsrates.",
    "obligation": "muss",
    "deadline": "Innerhalb von zwei Monaten nach Inkrafttreten des Einführungsgesetzes",
    "deadlineDate": "2026-11-12",
    "status": "offen",
    "evidence": [
     "proceeding-aufbau-landesbodenfonds-gemeinvermoegensregister",
-    "ogvbl-2026-78"
+    "ogvbl-2026-78",
+    "source-ogvbl-2026-80",
+    "content/normen/boden-und-naturvermoegensgesetz/versions/2026-10-15.json"
    ],
-   "note": "Befund vom 12. September 2026: Keine Benennung durch die fünf Staatssekretariate belegt. Die Frist aus dem Einführungsgesetz endet am 2026-11-12, nach dem Stichtag, und ist daher nicht abgelaufen.",
+   "note": "Die Frist endete am 12. November 2026. Benennungen sind im Bestand nicht belegt.",
    "quote": "Je ein Mitglied wird von dem für 1. Finanzen, 2. Inneres und Wohnungswirtschaft, 3. Land-, Forst- und Küstenwirtschaft, 4. Nachhaltigkeit und Energie sowie 5. Mobilität und regionale Entwicklung zuständigen Staatssekretariat benannt."
   },
   {
@@ -671,7 +673,7 @@
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Für Finanzen, Inneres und Wohnungswirtschaft, Land-, Forst- und Küstenwirtschaft, Nachhaltigkeit und Energie sowie Mobilität und regionale Entwicklung zuständige Staatssekretariate",
-   "subject": "Benennung der fünf staatlichen Mitglieder des Verwaltungsrates.",
+   "subject": "Die fünf zuständigen Staatssekretariate benennen je ein Mitglied des fünfzehnköpfigen Verwaltungsrates.",
    "obligation": "muss",
    "deadline": "innerhalb von zwei Monaten nach Inkrafttreten dieses Gesetzes",
    "deadlineDate": "2026-11-12",
@@ -679,14 +681,17 @@
    "evidence": [
     "gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes",
     "proceeding-aufbau-landesbodenfonds-gemeinvermoegensregister",
-    "inst-landesbodenfonds"
+    "inst-landesbodenfonds",
+    "source-ogvbl-2026-80",
+    "content/normen/gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes/versions/2026-10-15.json"
    ],
-   "note": "Befund vom 12. September 2026: Die fünf staatlichen Verwaltungsratsmitglieder sind nicht benannt. Die Frist endet am 2026-11-12 und ist zum Stichtag nicht abgelaufen.",
-   "quote": "Die nach § 9 Absatz 2 zu benennenden Mitglieder des Verwaltungsrates sind innerhalb von zwei Monaten nach Inkrafttreten dieses Gesetzes zu benennen."
+   "note": "Die Frist endete am 12. November 2026. Benennungen sind im Bestand nicht belegt.",
+   "quote": "Die nach § 9 Absatz 2 zu benennenden Mitglieder des Verwaltungsrates sind innerhalb von zwei Monaten nach Inkrafttreten dieses Gesetzes zu benennen.",
+   "duplicateOf": "mandate-boden-und-naturvermoegensgesetz-37"
   },
   {
    "id": "mandate-bekanntmachung-ode-betriebsgrundsaetze-2",
-   "tier": "fristgebunden",
+   "tier": "ueberfaellig",
    "normSlug": "bekanntmachung-ode-betriebsgrundsaetze",
    "norm": "Leitlinie gemeinwirtschaftlicher Eisenbahnbetrieb",
    "provision": "Nummer 8 Absatz 3",
@@ -697,12 +702,12 @@
    "obligation": "muss",
    "deadline": "erstmals drei Monate nach Inkrafttreten dieser Leitlinie",
    "deadlineDate": "2026-11-24",
-   "status": "offen",
+   "status": "nicht-pruefbar",
    "evidence": [
     "bekanntmachung-ode-betriebsgrundsaetze (meta.json effectiveDate 2026-08-24)",
     "knowledge/entities/institutions.json, knowledge/proceedings.json"
    ],
-   "note": "Die Frist endet am 2026-11-24 und damit nach dem redaktionellen Stichtag 2026-09-12. Der Auftrag ist deshalb offen, die Frist ist nicht abgelaufen. Es handelt sich um einen internen Bericht ohne Veröffentlichungspflicht; ein Vollzug wäre im Bestand ohnehin kaum belegbar.",
+   "note": "Der erste interne Bericht war am 24. November 2026 fällig. Eine Veröffentlichung ist nicht vorgeschrieben. Ob der Bericht vorliegt, ist aus den Quellen nicht ersichtlich.",
    "quote": "Der Vorstand berichtet dem Verwaltungsrat erstmals drei Monate nach Inkrafttreten dieser Leitlinie über den Stand der Umsetzung."
   },
   {
@@ -714,21 +719,23 @@
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Volkskammer",
-   "subject": "Wahl von sechs weiteren Verwaltungsratsmitgliedern für fünf Jahre, davon drei auf gebundene Vorschläge (Beschäftigtenvertretung, kommunale Spitzenverbände, Nutzerkreis).",
+   "subject": "Zehn weitere Mitglieder des Verwaltungsrates für fünf Jahre wählen, sieben davon auf Vorschlag.",
    "obligation": "muss",
-   "deadline": "Innerhalb von drei Monaten nach Inkrafttreten des Einführungsgesetzes",
-   "deadlineDate": "2026-12-12",
+   "deadline": "Unverzüglich, spätestens drei Monate nach Inkrafttreten des Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes",
+   "deadlineDate": "2027-01-15",
    "status": "offen",
    "evidence": [
     "proceeding-aufbau-landesbodenfonds-gemeinvermoegensregister",
-    "ogvbl-2026-78"
+    "ogvbl-2026-78",
+    "source-ogvbl-2026-80",
+    "content/normen/boden-und-naturvermoegensgesetz/versions/2026-10-15.json"
    ],
-   "note": "Keine Wahl durch die Volkskammer belegt. Die Soll-Frist endet am 2026-12-12, nach dem Stichtag.",
-   "quote": "Sechs weitere Mitglieder werden von der Volkskammer für fünf Jahre gewählt."
+   "note": "Die Artikel 8 und 9 in OGVBl. 2026 Nr. 80 änderten die Zusammensetzung und die Wahlfrist zum 15. Oktober 2026. Eine Wahl ist bislang nicht belegt.",
+   "quote": "Zehn weitere Mitglieder werden von der Volkskammer für fünf Jahre gewählt."
   },
   {
    "id": "mandate-gesetz-zur-einfuehrung-eines-gemeinvermoegensschutzgesetzes-2",
-   "tier": "fristgebunden",
+   "tier": "ueberfaellig",
    "normSlug": "gesetz-zur-einfuehrung-eines-gemeinvermoegensschutzgesetzes",
    "norm": "Einführungsgesetz Gemeinvermögensschutz",
    "provision": "Artikel 2 Absatz 3",
@@ -739,13 +746,13 @@
    "obligation": "muss",
    "deadline": "innerhalb von drei Monaten nach Inkrafttreten dieses Gesetzes",
    "deadlineDate": "2026-12-12",
-   "status": "offen",
+   "status": "nicht-pruefbar",
    "evidence": [
     "Gesetze/OGVBl. 2026 Nr. 79.html",
     "knowledge/proceedings.json#proceeding-aufbau-landesbodenfonds-gemeinvermoegensregister",
     "content/verkuendungen/ogvbl-2026-79.json"
    ],
-   "note": "Die Frist endet am 2026-12-12 und liegt damit nach dem Stichtag. Übermittlungen von Behörden an das Staatssekretariat sind interne Vorgänge. Weder in den Verkündungen noch im Wissenshub gibt es dazu einen Beleg. Der Auftrag ist offen; die Frist ist nicht abgelaufen.",
+   "note": "Die Frist endete am 12. Dezember 2026. Ob die Stellen die Angaben intern übermittelt haben, ist aus den Quellen nicht ersichtlich.",
    "quote": "Die betroffenen öffentlichen Stellen haben dem zuständigen Staatssekretariat die erforderlichen Angaben innerhalb von drei Monaten nach Inkrafttreten dieses Gesetzes zu übermitteln."
   },
   {
@@ -753,21 +760,24 @@
    "tier": "fristgebunden",
    "normSlug": "gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes",
    "norm": "Einführungsgesetz Boden- und Naturvermögen",
-   "provision": "Artikel 2 Absatz 2 Satz 1 i. V. m. Artikel 1 § 9 Absatz 3",
+   "provision": "Artikel 2 Absatz 2 Satz 1 in Verbindung mit § 9 Absatz 3 BodNatVG",
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Volkskammer",
-   "subject": "Wahl der sechs weiteren Mitglieder des Verwaltungsrates für fünf Jahre.",
-   "obligation": "soll",
-   "deadline": "innerhalb von drei Monaten nach Inkrafttreten dieses Gesetzes",
-   "deadlineDate": "2026-12-12",
+   "subject": "Zehn weitere Mitglieder des Verwaltungsrates für fünf Jahre wählen, sieben davon auf Vorschlag.",
+   "obligation": "muss",
+   "deadline": "Unverzüglich, spätestens drei Monate nach Inkrafttreten des Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes",
+   "deadlineDate": "2027-01-15",
    "status": "offen",
    "evidence": [
     "gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes",
-    "proceeding-aufbau-landesbodenfonds-gemeinvermoegensregister"
+    "proceeding-aufbau-landesbodenfonds-gemeinvermoegensregister",
+    "source-ogvbl-2026-80",
+    "content/normen/gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes/versions/2026-10-15.json"
    ],
-   "note": "Die Volkskammer hat die sechs weiteren Mitglieder nicht gewählt. Die Sollfrist endet am 2026-12-12 und ist zum Stichtag nicht abgelaufen.",
-   "quote": "Die Volkskammer soll die Mitglieder nach § 9 Absatz 3 innerhalb von drei Monaten nach Inkrafttreten dieses Gesetzes wählen."
+   "note": "Die Artikel 8 und 9 in OGVBl. 2026 Nr. 80 änderten die Zusammensetzung und die Wahlfrist zum 15. Oktober 2026. Eine Wahl ist bislang nicht belegt.",
+   "quote": "Die Volkskammer wählt die Mitglieder nach § 9 Absatz 3 des Boden- und Naturvermögensgesetzes unverzüglich, spätestens innerhalb von drei Monaten nach Inkrafttreten des Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes.",
+   "duplicateOf": "mandate-boden-und-naturvermoegensgesetz-38"
   },
   {
    "id": "mandate-zwischen-dem-freistaat-ostdeutschland-und-der-tschechischen-nmd9np-8",
@@ -37708,6 +37718,756 @@
     "source-ogvbl-2026-98"
    ],
    "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-100-beamtenfunktionen",
+   "tier": "fristgebunden",
+   "normSlug": "dienstrechtsneuordnungsgesetz",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 100",
+   "provision": "Artikel 8 Absatz 3",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Dienstbehörden",
+   "subject": "Sämtliche bestehenden Beamtenfunktionen auf ihre Notwendigkeit nach § 3a prüfen und dem Staatsrat das Ergebnis vorlegen.",
+   "obligation": "muss",
+   "deadline": "Bis zum 31. März 2027",
+   "deadlineDate": "2027-03-31",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-100",
+     "locator": "Artikel 8 Absatz 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-100"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-100-bezuege",
+   "tier": "vollzug",
+   "normSlug": "dienstrechtsneuordnungsgesetz",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 100",
+   "provision": "Artikel 8 Absatz 4",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Bezüge- und Versorgungsstellen",
+   "subject": "Berechnung der Bezüge und Versorgung ab 1. Januar 2027 technisch und organisatorisch vorbereiten.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-100",
+     "locator": "Artikel 8 Absatz 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-100"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-101-energiegesellschaft",
+   "tier": "vollzug",
+   "normSlug": "landesenergiewerke-gesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 101",
+   "provision": "Artikel 1, § 3a Absatz 1",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Landesenergiewerke Ost",
+   "subject": "Ostdeutsche Energiegesellschaft mbH in Leipzig nach Maßgabe des genehmigten Wirtschaftsplans als vollständig eigene Tochter gründen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1, § 3a Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-101"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-101-ausbauleitlinie",
+   "tier": "vollzug",
+   "normSlug": "landesenergiewerke-gesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 101",
+   "provision": "Artikel 1, § 3c Absätze 1 und 2",
+   "instrument": "plan",
+   "instrumentLabel": "Plan",
+   "addressee": "Verwaltungsrat der Landesenergiewerke Ost",
+   "subject": "Nach Anhörung des Energie- und Wärmebeirats die Leitlinie zum Windenergieausbau und zur Tätigkeit der Gesellschaft erlassen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1, § 3c Absätze 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-101"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-101-bekanntmachung-leitlinie",
+   "tier": "vollzug",
+   "normSlug": "landesenergiewerke-gesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 101",
+   "provision": "Artikel 1, § 3c Absatz 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Vorstand der Landesenergiewerke Ost",
+   "subject": "Leitlinie und Änderungen im Staatsanzeiger bekannt machen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Erlass oder Änderung der Leitlinie",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1, § 3c Absatz 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-101"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-102-vergabebericht",
+   "tier": "fristgebunden",
+   "normSlug": "ostdeutsches-vergabegesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 102",
+   "provision": "Artikel 3, § 9 Absätze 1, 3 und 4",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatsrat und für Wirtschaft zuständiges Staatssekretariat",
+   "subject": "Der Volkskammer über staatliche Vergaben der beiden vorangegangenen Haushaltsjahre berichten und den Bericht elektronisch veröffentlichen.",
+   "obligation": "muss",
+   "deadline": "Alle zwei Jahre bis zum 30. Juni",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-102",
+     "locator": "Artikel 3, § 9 Absätze 1, 3 und 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-102"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-102-tariftreuemuster",
+   "tier": "vollzug",
+   "normSlug": "ostdeutsches-tariftreueund-vergabegesetz",
+   "versionId": "2027-02-01",
+   "norm": "OGVBl. 2026 Nr. 102",
+   "provision": "Artikel 4, § 8a Absatz 1",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Für Arbeit zuständiges Staatssekretariat",
+   "subject": "Einheitliche Muster für Tariftreueerklärungen unentgeltlich elektronisch bereitstellen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-02-01",
+   "trigger": "Geltung ab 1. Februar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-102",
+     "locator": "Artikel 4, § 8a Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-102"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-102-selbstaendigenhilfe",
+   "tier": "fristgebunden",
+   "normSlug": "selbstaendigenhilfegesetz",
+   "versionId": "2027-03-01",
+   "norm": "OGVBl. 2026 Nr. 102",
+   "provision": "Artikel 1 §§ 8 und 9",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank –",
+   "subject": "Anträge schriftlich und elektronisch entgegennehmen und bescheiden. Fristen für die Löschung von Gesundheitsnachweisen beachten.",
+   "obligation": "muss",
+   "deadline": "Innerhalb eines Monats ab vollständigem Antrag",
+   "deadlineDate": "",
+   "validFrom": "2027-03-01",
+   "trigger": "Vollständiger Antrag ab 1. März 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-102",
+     "locator": "Artikel 1 §§ 8 und 9",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-102"
+   ],
+   "note": "Die Überschrift von § 10 nennt einen Bericht. Der Absatz regelt nur die Finanzierung und enthält keinen Berichtsauftrag."
+  },
+  {
+   "id": "mandate-ogvbl-103-ehren-musikdienst",
+   "tier": "vollzug",
+   "normSlug": "volkspolizeiorganisationsgesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 103",
+   "provision": "Artikel 1, § 6a Absätze 1 und 3",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Präsidium der Bereitschaftspolizei",
+   "subject": "Ehrenkompanie und Staatsmusikkorps unterhalten und die Wahrnehmung des Dienstes mit dem Büro des Staatspräsidenten abstimmen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-103",
+     "locator": "Artikel 1, § 6a Absätze 1 und 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-103"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-104-gruendung",
+   "tier": "vollzug",
+   "normSlug": "handelsorganisationsgesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 104",
+   "provision": "Artikel 1, § 8a Absätze 1 und 2, und Artikel 4 Absatz 1",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Handelsorganisation Ost und für Wirtschaft zuständiges Mitglied des Staatsrates",
+   "subject": "Auf die unverzügliche Gründung der HO Gastronomie GmbH hinwirken und die Gesellschaft mit sämtlichen Geschäftsanteilen bei der HO errichten.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-104",
+     "locator": "Artikel 1, § 8a Absätze 1 und 2, und Artikel 4 Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-104"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-104-register",
+   "tier": "fristgebunden",
+   "normSlug": "ausbau-oeffentliche-gastronomie",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 104",
+   "provision": "Artikel 4 Absatz 2",
+   "instrument": "register",
+   "instrumentLabel": "Register",
+   "addressee": "HO Gastronomie GmbH",
+   "subject": "Gesellschaft zur Eintragung in das Handelsregister anmelden.",
+   "obligation": "soll",
+   "deadline": "Innerhalb von drei Monaten nach Inkrafttreten",
+   "deadlineDate": "2027-03-15",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-104",
+     "locator": "Artikel 4 Absatz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-104"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-104-entwicklungsplan",
+   "tier": "fristgebunden",
+   "normSlug": "ausbau-oeffentliche-gastronomie",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 104",
+   "provision": "Artikel 4 Absatz 3",
+   "instrument": "plan",
+   "instrumentLabel": "Plan",
+   "addressee": "Gründungsvollzug der HO Gastronomie GmbH",
+   "subject": "Unternehmensentwicklungsplan zum Aufbau der öffentlichen Systemgastronomie aufstellen.",
+   "obligation": "muss",
+   "deadline": "Innerhalb von sechs Monaten nach Inkrafttreten",
+   "deadlineDate": "2027-06-15",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-104",
+     "locator": "Artikel 4 Absatz 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-104"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-104-mitteilungen",
+   "tier": "fristgebunden",
+   "normSlug": "systemgastronomie-vergesellschaftungsgesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 104",
+   "provision": "Artikel 5 § 14 Absätze 1 und 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Unternehmen nach § 3",
+   "subject": "Unternehmens-, Betriebsstätten-, Eigentums- und Entschädigungsangaben mit Nachweisen übermitteln. Veränderungen bis zum Überführungsstichtag unverzüglich mitteilen.",
+   "obligation": "muss",
+   "deadline": "Innerhalb von drei Monaten nach Inkrafttreten",
+   "deadlineDate": "2027-03-15",
+   "validFrom": "2026-12-15",
+   "trigger": "Geltung ab 15. Dezember 2026",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-104",
+     "locator": "Artikel 5 § 14 Absätze 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-104"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-104-feststellung",
+   "tier": "vollzug",
+   "normSlug": "systemgastronomie-vergesellschaftungsgesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 104",
+   "provision": "Artikel 5 §§ 13 und 16",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Für Wirtschaft zuständiges Staatssekretariat als Vergesellschaftungsbehörde",
+   "subject": "Betroffene anhören, überführte Gegenstände durch Bescheid feststellen und Grundbuchberichtigung veranlassen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Gesetzlicher Übergang der erfassten Vermögensgegenstände am 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-104",
+     "locator": "Artikel 5 §§ 13 und 16",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-104"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-104-entschaedigung",
+   "tier": "fristgebunden",
+   "normSlug": "systemgastronomie-vergesellschaftungsgesetz",
+   "versionId": "2026-12-15",
+   "norm": "OGVBl. 2026 Nr. 104",
+   "provision": "Artikel 5 §§ 10 bis 12",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Vergesellschaftungsbehörde im Einvernehmen mit dem Finanzressort",
+   "subject": "Entschädigung festsetzen und auszahlen. Bei erfüllten Voraussetzungen auf Antrag einen Abschlag leisten.",
+   "obligation": "muss",
+   "deadline": "Abschlag innerhalb von zwei Monaten nach dem Überführungsstichtag, Zahlung innerhalb von 30 Tagen nach Bekanntgabe des Bescheids",
+   "deadlineDate": "",
+   "validFrom": "2026-12-15",
+   "trigger": "Überführung nach § 5",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-104",
+     "locator": "Artikel 5 §§ 10 bis 12",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-104"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-105-landesprogramm",
+   "tier": "fristgebunden",
+   "normSlug": "jugendaustauschgesetz",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 105",
+   "provision": "Artikel 1 § 2 und Artikel 2 Absatz 1",
+   "instrument": "plan",
+   "instrumentLabel": "Plan",
+   "addressee": "Zuständiges Staatssekretariat im Einvernehmen mit dem Bildungsressort",
+   "subject": "Landesprogramm „Jugend begegnet Europa und der Welt“ aufstellen und fortschreiben.",
+   "obligation": "muss",
+   "deadline": "Fortschreibung alle drei Jahre",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-105",
+     "locator": "Artikel 1 § 2 und Artikel 2 Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-105"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-105-fonds",
+   "tier": "vollzug",
+   "normSlug": "jugendaustauschgesetz",
+   "versionId": "2027-08-01",
+   "norm": "OGVBl. 2026 Nr. 105",
+   "provision": "Artikel 1 § 3",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Zuständiges Staatssekretariat",
+   "subject": "Austauschfonds bilden und die Übernahme der Teilnahmekosten nach Maßgabe des Gesetzes ermöglichen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-08-01",
+   "trigger": "Geltung ab 1. August 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-105",
+     "locator": "Artikel 1 § 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-105"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-105-schulen",
+   "tier": "vollzug",
+   "normSlug": "jugendaustauschgesetz",
+   "versionId": "2027-08-01",
+   "norm": "OGVBl. 2026 Nr. 105",
+   "provision": "Artikel 1 § 4 Absätze 1 und 2",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Öffentliche allgemeinbildende und berufsbildende Schulen sowie Bildungsressort",
+   "subject": "Je Schule eine Lehrkraft als Ansprechperson bestimmen. Das Bildungsressort regelt die Anrechnung auf die Unterrichtsverpflichtung.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-08-01",
+   "trigger": "Geltung ab 1. August 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-105",
+     "locator": "Artikel 1 § 4 Absätze 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-105"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-105-tagessatz",
+   "tier": "vollzug",
+   "normSlug": "jugendaustauschgesetz",
+   "versionId": "2027-08-01",
+   "norm": "OGVBl. 2026 Nr. 105",
+   "provision": "Artikel 1 § 6 Absatz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Zuständiges Mitglied des Staatsrates",
+   "subject": "Tagessatz für die Erstattung des Verdienstausfalls aus dem Austauschfonds festlegen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-08-01",
+   "trigger": "Geltung ab 1. August 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-105",
+     "locator": "Artikel 1 § 6 Absatz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-105"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-105-servicestelle",
+   "tier": "vollzug",
+   "normSlug": "jugendaustauschgesetz",
+   "versionId": "2027-08-01",
+   "norm": "OGVBl. 2026 Nr. 105",
+   "provision": "Artikel 1 § 7",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Zuständiges Staatssekretariat",
+   "subject": "Servicestelle Jugendaustausch einrichten oder einen anerkannten Träger der freien Jugendhilfe damit beauftragen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-08-01",
+   "trigger": "Geltung ab 1. August 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-105",
+     "locator": "Artikel 1 § 7",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-105"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-105-jugendwerk",
+   "tier": "ermaechtigung",
+   "normSlug": "jugendaustauschgesetz",
+   "versionId": "2027-08-01",
+   "norm": "OGVBl. 2026 Nr. 105",
+   "provision": "Artikel 1 § 8",
+   "instrument": "verwaltungsabkommen",
+   "instrumentLabel": "Verwaltungsabkommen",
+   "addressee": "Staatsrat",
+   "subject": "Gemeinsames Jugendwerk mit Gebietskörperschaften Polens und Tschechiens vereinbaren. Bei Verpflichtungen für künftige Haushalte die Zustimmung der Volkskammer einholen.",
+   "obligation": "kann",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-08-01",
+   "trigger": "Geltung ab 1. August 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-105",
+     "locator": "Artikel 1 § 8",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-105"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-106-beauftragung",
+   "tier": "vollzug",
+   "normSlug": "voelkerfreundschaftsgesetz",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 106",
+   "provision": "Artikel 1 § 4 Absatz 1",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Staatsrat",
+   "subject": "Eine für Völkerfreundschaft beauftragte Person bestellen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-106",
+     "locator": "Artikel 1 § 4 Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-106"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-106-beirat",
+   "tier": "vollzug",
+   "normSlug": "voelkerfreundschaftsgesetz",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 106",
+   "provision": "Artikel 1 § 5",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Zuständiges Mitglied des Staatsrates",
+   "subject": "Beirat für Völkerfreundschaft bilden und Mitglieder auf Vorschlag der entsendenden Stellen für zwei Jahre berufen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-106",
+     "locator": "Artikel 1 § 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-106"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-107-rettungsdienst",
+   "tier": "vollzug",
+   "normSlug": "nachbarschaftsgesetz",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 107",
+   "provision": "Artikel 1 § 6",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Integrierte Regionalleitstellen in den Grenzlandkreisen",
+   "subject": "Mit den Leitstellen in den Nachbarstaaten zusammenarbeiten und die Annahme von Notrufen in Polnisch und Tschechisch sicherstellen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-107",
+     "locator": "Artikel 1 § 6",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-107"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-107-koordinierungsstelle",
+   "tier": "vollzug",
+   "normSlug": "nachbarschaftsgesetz",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 107",
+   "provision": "Artikel 1 § 8",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Zuständiges Staatssekretariat",
+   "subject": "Koordinierungsstelle Nachbarschaft einrichten und ein Verzeichnis der Vereinbarungen nach § 5 führen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-14",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-107",
+     "locator": "Artikel 1 § 8",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-107"
+   ],
+   "note": ""
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -37732,6 +38492,19 @@
   "ostdeutsches-sicherheitsgesetz/2027-01-01": "fe45ef558d2cee35fc31be31900b780b63a5adbf2cf4ab498fbe41dd95b92c83",
   "staatsschutz-und-nachrichtendienstgesetz/2027-01-01": "0c244f96e045cf6b1361607fc31b5f977f72cb4b8ef5e1bbfee41648b4780e97",
   "verfassungstreuepruefungsgesetz/2027-01-01": "83edc009a505c9767235835e89c5546fbda01cda5dc4ce6bb591b3170331da85",
-  "sicherheitsbehoerden-zusammenarbeitsgesetz/2027-01-01": "707ae609af2afd3b482119621fb997adda40d91a93d4af29a814b093f5ada222"
+  "sicherheitsbehoerden-zusammenarbeitsgesetz/2027-01-01": "707ae609af2afd3b482119621fb997adda40d91a93d4af29a814b093f5ada222",
+  "dienstrechtsneuordnungsgesetz/2027-01-01": "01265f7750e069f05ba0998494b2f63571117ed73fe49117d7469117fac243fa",
+  "landesenergiewerke-gesetz/2026-12-15": "b2b887352fa70b6c5779c2fd7ade9ee526ab7d7c6023926882dd678912c25eac",
+  "ostdeutsches-vergabegesetz/2026-12-15": "72d2fe77c2b670fd86d997450b45b07b721759fc3899fafcd2a724296283a3bc",
+  "ostdeutsches-tariftreueund-vergabegesetz/2027-02-01": "00afaf998557013e7b51597e1b9fdd75568a1684cdd2c8ebdbd6e725e57d2f44",
+  "selbstaendigenhilfegesetz/2027-03-01": "61a0cde519bd78424b3f7c6445eeb079befc89497bf4a2c39406214abda6d905",
+  "volkspolizeiorganisationsgesetz/2026-12-15": "776fc4754b63f8bb56caea2a309e47810da2ca4ccff10c94a2dc4c3dfe2a2c07",
+  "handelsorganisationsgesetz/2026-12-15": "28842fe97f0edc0bcb23afae670df121c50085a3716c826d896aaf6fb3fde164",
+  "ausbau-oeffentliche-gastronomie/2026-12-15": "80485a41002c72f4c2a75621720ca6a4579228b0759fafb85fd1de404c6010f2",
+  "systemgastronomie-vergesellschaftungsgesetz/2026-12-15": "57995b2ac6544c26f660984dc84042148b700101e6d6a10647411a183c74b3d6",
+  "jugendaustauschgesetz/2027-01-01": "5e9eea2afeeaf17c9f3047878f34d4bf95c734088434c2d414c6e301eda76bae",
+  "jugendaustauschgesetz/2027-08-01": "4dd88d90268a592dfcf911592bfb1d4d7633ef813b05a206e7e299af6ec50573",
+  "voelkerfreundschaftsgesetz/2027-01-01": "1cd9f6dcfdb7befcbaf5f0ef790931c83e0df334cf32c69d269ffc21713b2485",
+  "nachbarschaftsgesetz/2027-01-01": "82617f3a8d0ca29d9d17d480f22a7f3508d6a83ecf0ea325b875084c4d326ab2"
  }
 }

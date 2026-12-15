@@ -1,11 +1,11 @@
 # Konsolidierungs-Audit
 
 **Ausgangsstichtag:** 2023-11-01
-**Erzeugt:** 2026-11-18T20:09:56.335Z
+**Erzeugt:** 2026-12-15T11:33:39.699Z
 
-- Erkannte Änderungsvorschriften: 93
-- Erkannte Zielnormen: 140
-- Vollständig konsolidiert: 139
+- Erkannte Änderungsvorschriften: 101
+- Erkannte Zielnormen: 148
+- Vollständig konsolidiert: 147
 - Aktuell offene Zielnormen: 1
 
 ## Offener Handlungsbedarf
@@ -36,7 +36,6 @@ Abgeschlossene Zielnormen werden in diesem Bericht nicht fortgeschrieben. Solang
 - `erlass-lehrplan-geschichte-2026`: „Lehrplans Erweiterte Oberschule – Geschichte“ (Gliederungsüberschrift)
 - `fuenftes-gesetz-zur-grossen-staatsreform`: „Ostdeutschen Daseinsvorsorgegesetzes“ (Gliederungsüberschrift)
 - `fuenftes-gesetz-zur-grossen-staatsreform`: „Ostdeutschen Landesantidiskriminierungsgesetzes“ (Gliederungsüberschrift)
-- `fuenftes-gesetz-zur-grossen-staatsreform`: „Vergesellschaftungsrahmengesetzes“ (Gliederungsüberschrift)
 - `gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes`: „Nutzung“ (Gliederungsüberschrift)
 - `gesetz-zur-einfuehrung-eines-gemeinvermoegensschutzgesetzes`: „Energie- und Wärmevergesellschaftungsgesetzes“ (Gliederungsüberschrift)
 - `gesetz-zur-einfuehrung-eines-gemeinvermoegensschutzgesetzes`: „Landesenergiewerke-Gesetzes“ (Gliederungsüberschrift)

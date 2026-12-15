@@ -1,0 +1,35 @@
+{
+  "amendmentAct": "mittelstand-und-selbstaendigkeit",
+  "effectiveDate": "2026-12-15",
+  "versionId": "2026-12-15",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 102 S. 2)",
+  "resultCitation": "Gesetz zur Errichtung der Ostdeutschen Aufbaubank – Förderbank – vom 19. Juni 2003 (SächsGVBl. S. 161), geändert durch Artikel 6 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 102 S. 2)",
+  "changeNote": "Staatliche Förderaufträge der Aufbaubank in § 2 Absatz 1 Satz 2 neu gefasst.",
+  "commandCoverage": [
+    "Artikel 6"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 102, Artikel 6",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 102.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 2"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "96e1bfb1a531a45d28c3980f4c392cbdee3c7b4e62aad44cb8defc4f39a89ad1",
+      "value": "Die Bank ist das zentrale Förderinstitut des Freistaats. Sie kann im staatlichen Auftrag Förderaufgaben in den in Satz 3 genannten Bereichen durchführen. Sie ist, soweit gesetzlich nichts anderes bestimmt ist, zuständig für die Durchführung bei der:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 6",
+      "effectiveDate": "2026-12-15"
+    }
+  ]
+}

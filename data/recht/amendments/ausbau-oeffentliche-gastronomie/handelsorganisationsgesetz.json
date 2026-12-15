@@ -1,0 +1,357 @@
+{
+  "amendmentAct": "ausbau-oeffentliche-gastronomie",
+  "effectiveDate": "2026-12-15",
+  "versionId": "2026-12-15",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104 S. 2)",
+  "resultCitation": "Handelsorganisationsgesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 81), geändert durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104 S. 2)",
+  "changeNote": "Den Versorgungsauftrag auf Gastronomie erweitert und die Gründung der HO Gastronomie GmbH geregelt.",
+  "commandCoverage": [
+    "Artikel 1 Nummer 1",
+    "Artikel 1 Nummer 2",
+    "Artikel 1 Nummer 3",
+    "Artikel 1 Nummer 4",
+    "Artikel 1 Nummer 5",
+    "Artikel 1 Nummer 6"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 104, Artikel 1",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 104.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 2",
+        "title": "Aufgaben"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "654cff882393610318ce0f334791297f37a118bfe692eed56192db630912ac80",
+      "value": {
+        "type": "subparagraph",
+        "label": "(4)",
+        "text": "Die Handelsorganisation Ost hat ferner die Aufgabe, die Bevölkerung durch ein flächendeckendes, allgemein zugängliches und preisgünstiges gastronomisches Angebot mit zubereiteten Speisen und Getränken zu versorgen. Hierzu entwickelt sie insbesondere Angebote der Gemeinschaftsverpflegung und der öffentlichen Systemgastronomie.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 1 Nummer 1",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 3"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "d940b8fc5ca05628b4deb5eae988a55c9029931843a9ea0b14848efd8264bdc2",
+      "value": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "text": "Die Handelsorganisation Ost kann Gaststätten, Einrichtungen der Systemgastronomie, Kantinen, Cafés, Einrichtungen der Gemeinschaftsverpflegung und sonstige verbrauchernahe Einrichtungen unabhängig vom Bestehen eines räumlichen oder wirtschaftlichen Zusammenhangs mit ihren Handelseinrichtungen errichten, erwerben, pachten und betreiben. Sie kann im Rahmen ihrer Aufgaben auch außerhalb des Freistaates wirtschaftlich tätig werden.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 1 Nummer 2",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 8"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "aa24cb321c12eafa7de90b22a84e5c7d3849a3515227b11b6b532a87bec59644",
+      "value": "Sie kann insbesondere Einzelhandels- und Gastronomiebetriebe übernehmen, deren Fortführung zur Sicherung der Versorgung der Bevölkerung erforderlich oder zweckmäßig ist.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 1 Nummer 3",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 8",
+        "title": "Beteiligungen und Unternehmenserwerb"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "4aa5353046711c0953f7a3d0d14d3ea828cd6cefa485f749c467c30936463fd3",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 8a",
+        "title": "Öffentliche Gastronomie und Franchisesysteme",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Die Handelsorganisation Ost errichtet eine Gesellschaft mit beschränkter Haftung unter der Firma ‚HO Gastronomie GmbH‘ zur Wahrnehmung ihrer gastronomischen Aufgaben nach § 2 Absatz 4.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Die Handelsorganisation Ost hält sämtliche Geschäftsanteile an der HO Gastronomie GmbH. Die Übertragung oder Belastung der Geschäftsanteile ist unzulässig.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die HO Gastronomie GmbH entwickelt und betreibt insbesondere ein überregionales Systemgastronomieangebot unter der Marke ‚Fresswürfel‘. Sie kann weitere gastronomische Angebote und Marken entwickeln, erwerben und betreiben.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Die HO Gastronomie GmbH kann zur Erfüllung ihrer Aufgaben",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "eigene gastronomische Einrichtungen betreiben,",
+            "level": 0,
+            "listId": "3hq0s7y81exl",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "gastronomische Betriebe und Betriebsteile erwerben oder pachten,",
+            "level": 0,
+            "listId": "3hq0s7y81exl",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "Einrichtungen anderer öffentlicher und gemeinwirtschaftlicher Träger bewirtschaften,",
+            "level": 0,
+            "listId": "3hq0s7y81exl",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.",
+            "text": "Franchisesysteme errichten und betreiben,",
+            "level": 0,
+            "listId": "3hq0s7y81exl",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.",
+            "text": "Nutzungsrechte an Marken, Betriebskonzepten und sonstigen Immaterialgütern einräumen,",
+            "level": 0,
+            "listId": "3hq0s7y81exl",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.",
+            "text": "Franchisenehmenden Beschaffungs-, Logistik-, Finanzierungs-, Beratungs- und sonstige betriebliche Unterstützungsleistungen anbieten.",
+            "level": 0,
+            "listId": "3hq0s7y81exl",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(5)",
+            "text": "Franchiseverträge können insbesondere mit selbstständigen Gewerbetreibenden, kleinen und mittleren Unternehmen, Genossenschaften sowie kommunalen und sonstigen öffentlichen Unternehmen geschlossen werden. Die Auswahl erfolgt nach sachlichen, transparenten und nachvollziehbaren Kriterien.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(6)",
+            "text": "Die Franchisebedingungen sollen insbesondere",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "einen wirtschaftlich tragfähigen Marktzugang für kleine und mittlere Unternehmen ermöglichen,",
+            "level": 0,
+            "listId": "drqucac1px59",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "die Versorgung der Bevölkerung mit preisgünstigen Speisen und Getränken fördern,",
+            "level": 0,
+            "listId": "drqucac1px59",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "einheitliche Qualitäts-, Hygiene- und Umweltstandards gewährleisten,",
+            "level": 0,
+            "listId": "drqucac1px59",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.",
+            "text": "angemessene Arbeitsbedingungen und die tarifvertragliche Bindung fördern,",
+            "level": 0,
+            "listId": "drqucac1px59",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.",
+            "text": "die dauerhafte öffentliche Verfügung über die Marken und wesentlichen Bestandteile des Betriebssystems sichern.",
+            "level": 0,
+            "listId": "drqucac1px59",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "paragraphText",
+            "text": "Die Vorschriften des Wettbewerbsrechts bleiben unberührt."
+          },
+          {
+            "type": "subparagraph",
+            "label": "(7)",
+            "text": "Die HO Gastronomie GmbH kann im Rahmen verfügbarer und hierfür bestimmter Mittel die Errichtung, Übernahme und Umstellung gastronomischer Betriebe durch Zuschüsse, Darlehen, Bürgschaften, zeitlich befristete Gebührenermäßigungen oder sonstige Unterstützungsleistungen fördern. Förderungen sind an überprüfbare wirtschaftliche und gemeinwirtschaftliche Verpflichtungen zu binden.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(8)",
+            "text": "Die Überlassung gemeinwirtschaftlichen Vermögens an Franchisenehmende darf nicht zu einer Aufgabe des beherrschenden öffentlichen Einflusses über dieses Vermögen führen. Die Vorschriften des Gemeinvermögensschutzgesetzes bleiben unberührt.",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 1 Nummer 4",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 9",
+        "title": "Feststellung eines besonderen Versorgungsbedarfs"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "be8e4dbfb1b1c9e02e3148504147b360f8b7288d711c40ef18dbc695f5c6c23f",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 9a",
+        "title": "Besondere gastronomische Versorgungsaufträge",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Der Handelsorganisation Ost können besondere Versorgungsaufträge zur Sicherstellung eines allgemein zugänglichen und bezahlbaren Angebots an zubereiteten Mahlzeiten übertragen werden, soweit hierfür ein besonderer sozialer oder räumlicher Versorgungsbedarf besteht.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Gegenstand eines besonderen gastronomischen Versorgungsauftrags können insbesondere sein:",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "die Errichtung und der Betrieb gastronomischer Einrichtungen in unterversorgten Gebieten,",
+            "level": 0,
+            "listId": "d6pqepo90esy",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "die Bereitstellung eines preisgebundenen Grundangebots an Mahlzeiten,",
+            "level": 0,
+            "listId": "d6pqepo90esy",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "die Bereitstellung vergünstigter Mahlzeiten für Personen mit geringem Einkommen,",
+            "level": 0,
+            "listId": "d6pqepo90esy",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.",
+            "text": "die Gewährleistung besonderer Öffnungs- und Versorgungszeiten,",
+            "level": 0,
+            "listId": "d6pqepo90esy",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.",
+            "text": "der Betrieb mobiler gastronomischer Einrichtungen.",
+            "level": 0,
+            "listId": "d6pqepo90esy",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die Handelsorganisation Ost kann sich zur Erfüllung eines besonderen gastronomischen Versorgungsauftrags der HO Gastronomie GmbH bedienen. Die Verantwortung für die ordnungsgemäße Erfüllung des Versorgungsauftrags verbleibt bei der Handelsorganisation Ost.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "§ 9 und die §§ 10 bis 12 gelten mit der Maßgabe entsprechend, dass an die Stelle des besonderen Versorgungsbedarfs nach § 9 Absatz 1 der besondere soziale oder räumliche Versorgungsbedarf nach Absatz 1 tritt. Die §§ 51 bis 53 des Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes bleiben unberührt.",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 1 Nummer 5",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 13",
+        "title": "Vermögensbindung"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "d32764df019464a0ce049906b30c0c80e0ddd7f511ac37d4c24513926a2a7266",
+      "value": {
+        "type": "subparagraph",
+        "label": "(4)",
+        "text": "Die Geschäftsanteile an der HO Gastronomie GmbH sowie deren für die dauerhafte Erfüllung ihrer Aufgaben wesentlichen Vermögensgegenstände sind gemeinwirtschaftliches Vermögen. Hierzu gehören insbesondere die Marken, die gastronomischen Betriebssysteme, die betriebsnotwendigen Grundstücke und Anlagen sowie das aufgrund eines Vergesellschaftungsgesetzes erworbene Vermögen. Absatz 3 gilt entsprechend.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 104.html",
+      "sourceProvision": "Artikel 1 Nummer 6",
+      "effectiveDate": "2026-12-15"
+    }
+  ]
+}

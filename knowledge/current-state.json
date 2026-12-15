@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19",
+  "asOf": "2026-12-14",
   "editorialDateSourceId": "source-editorial-config",
   "sections": [
     {
@@ -454,9 +454,9 @@
       "title": "Geltende Verfassungsfassung",
       "status": "confirmed-primary",
       "validFrom": "2026-09-12",
-      "validTo": null,
-      "asOf": "2026-10-14",
-      "summary": "Gespeicherte Fassung der Staatsverfassung vom 12. September 2026: die Fassung vom 21. Juli 2026 (vier Gesetze zur Großen Staatsreform) geändert durch das Fünfte Gesetz zur Großen Staatsreform zur Umsetzung des Volkswillens. Ostdeutschland ist danach ein sozialistischer Freistaat; die Verfassung gliedert sich in dreizehn Abschnitte mit neuen Abschnitten über die sozialen und die ökonomischen Grundlagen der sozialistischen Gesellschaft.",
+      "validTo": "2026-12-31",
+      "asOf": "2026-12-14",
+      "summary": "Gespeicherte Fassung der Staatsverfassung vom 12. September 2026: die Fassung vom 21. Juli 2026 (vier Gesetze zur Großen Staatsreform) geändert durch das Fünfte Gesetz zur Großen Staatsreform zur Umsetzung des Volkswillens. Ostdeutschland ist danach ein sozialistischer Freistaat; die Verfassung gliedert sich in dreizehn Abschnitte mit neuen Abschnitten über die sozialen und die ökonomischen Grundlagen der sozialistischen Gesellschaft. Am 1. Januar 2027 tritt die Neufassung des Diensteids in Artikel 92 Absatz 2 in Kraft.",
       "sourceRefs": [
         {
           "sourceId": "source-constitution-meta",
@@ -476,6 +476,11 @@
         {
           "sourceId": "source-ogvbl-2026-76",
           "locator": "Artikel 1",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-constitution-history",
+          "locator": "Änderung zum 1. Januar 2027, Artikel 92 Absatz 2",
           "role": "primary"
         }
       ],
@@ -1349,10 +1354,10 @@
       "id": "state-sicherheitsreform-2026",
       "title": "Verkündete Sicherheitsreform vom 13. November 2026",
       "status": "confirmed-primary",
-      "asOf": "2026-11-19",
+      "asOf": "2026-12-14",
       "validFrom": "2026-11-13",
       "validTo": null,
-      "summary": "Seit 14. November gelten die Terrorismusabwehr-Novelle und ausschließlich § 3 Absatz 2 des KRITIS-Gesetzes. Für den Polizeivollzugsdienst gilt bis 30. November die Übergangsfassung. Die Bezeichnung Volkspolizei, ihre Organisation neben der Kasernierten Grenzpolizei und die Fortführung der bestehenden Beschwerdestelle folgen am 1. Dezember. Das Landesamt für Staatsschutz tritt erst am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform.",
+      "summary": "Seit dem 14. November 2026 gelten die Terrorismusabwehr-Novelle und § 3 Absatz 2 des KRITIS-Gesetzes. Am 1. Dezember traten die Neufassung des Polizeivollzugsdienstgesetzes, die Organisation der Volkspolizei neben der Kasernierten Grenzpolizei und die Vorschriften zur Fortführung der Beschwerdestelle in Kraft. Das Landesamt für Staatsschutz tritt am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-85",
@@ -1457,7 +1462,7 @@
         },
         {
           "normSlug": "ostdeutsches-polizeivollzugsdienstgesetz",
-          "versionId": "2026-11-14"
+          "versionId": "2026-12-01"
         }
       ]
     }

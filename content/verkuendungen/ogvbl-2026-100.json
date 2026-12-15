@@ -1,0 +1,59 @@
+{
+  "slug": "ogvbl-2026-100",
+  "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 100",
+  "year": 2026,
+  "issue": "100",
+  "date": "2026-12-14",
+  "publication": "OGVBl.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/ogvbl-2026-100.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sha256": "b517a2c6ca429bbf2e309ec741a35be5fa690db0eca7f26f95f60a4747e73e9e",
+      "mediaType": "text/html",
+      "pageRange": "2–31",
+      "verifiedAt": "2026-12-14",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+      "sha256": "b71a39291e7b77d6cc4ff28a9b7d37692a2d67e5b8eeaead91ae371f78e064bc",
+      "mediaType": "application/pdf",
+      "pageCount": 31,
+      "pageRange": "2–31",
+      "verifiedAt": "2026-12-14",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "dienstrechtsneuordnungsgesetz",
+      "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+      "type": "gesetz",
+      "citation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+      "pages": "2–31",
+      "documentDate": "2026-12-14",
+      "normSlug": "dienstrechtsneuordnungsgesetz",
+      "versionId": "2027-01-01"
+    },
+    {
+      "id": "staatssekretaersgesetz",
+      "title": "Gesetz über die Rechtsstellung der Staatssekretär:innen",
+      "type": "gesetz",
+      "citation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100)",
+      "pages": "22–23",
+      "documentDate": "2026-12-14",
+      "normSlug": "staatssekretaersgesetz",
+      "versionId": "2027-01-01"
+    }
+  ]
+}

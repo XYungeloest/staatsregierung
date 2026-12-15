@@ -215,6 +215,23 @@ test('HTML-Tabellen erhalten explizite Scopes und erfinden bei uneindeutigen Kop
   assert.equal(table.children[3].children[1].scope, undefined);
 });
 
+test('getrennte Überschriften und Listenfortsetzungen bleiben in der geprüften Lesefolge', () => {
+  const html = `<!doctype html><html><head><style>${listCss('fall', 0, 'decimal', '', '.')}</style></head><body>
+    <p>Gesetz- und Verordnungsblatt für den Freistaat Ostdeutschland</p>
+    <p>Nr. 97</p><p>Ausgegeben zu Dresden am 21. Juli 2026</p>
+    <p>Inhaltsverzeichnis</p><p>20. Juli 2026 Testgesetz Seite 2</p>
+    <p>Gesetz<br>über einen Umbruchtest<br>vom 20. Juli 2026</p>
+    <h2>§ 1</h2><p style="font-weight:700">Voraussetzungen</p>
+    <ol class="lst-kix_fall-0 start"><li>bei einem</li></ol><p>Nachweis oder</p>
+    <ol class="lst-kix_fall-0" start="2"><li>auf Antrag.</li></ol><p>Ein eigener Satz.</p>
+    <p>Dresden, den 20. Juli 2026</p></body></html>`;
+  const parsed = parsePublicationHtml('umbruchtest.html', html, { joinWrappedLines: true });
+  const provision = parsed.body.find((block) => block.label === '§ 1');
+  assert.equal(provision.title, 'Voraussetzungen');
+  assert.deepEqual(listItems(provision.children).map((item) => item.text), ['bei einem Nachweis oder', 'auf Antrag.']);
+  assert.match(readingOrder(provision.children), /auf Antrag\. Ein eigener Satz\.$/u);
+});
+
 test('gesperrt gesetzte Unterschriften werden als eigener Block erfasst, Seitenangaben entfallen', () => {
   const html = `<!doctype html><html><head><style></style></head><body>
     <p>Gesetz- und Verordnungsblatt f\u00fcr den Freistaat Ostdeutschland</p>
@@ -222,10 +239,13 @@ test('gesperrt gesetzte Unterschriften werden als eigener Block erfasst, Seitena
     <p>Inhaltsverzeichnis</p><p>20. Juli 2026 Testgesetz Seite 2</p>
     <p>Gesetz<br>\u00fcber einen Unterschriftentest<br>vom 20. Juli 2026</p>
     <h2>\u00a7 1<br>Inkrafttreten</h2><p>Dieses Gesetz tritt am Tag nach seiner Verk\u00fcndung in Kraft.</p>
+    <p>Testort, den 20. Juli 2026</p>
     <p><span>Alex Beispiel<br></span><span>D e r &nbsp; M I N I S T E R P R &Auml; S I D E N T &nbsp; d e s</span></p>
     <p><span>F R E I S T A A T E S &nbsp; O S T D E U T S C H L A N D</span></p>
     <div><p>Seite </p></div></body></html>`;
-  const parsed = parsePublicationHtml('unterschriftentest.html', html);
+  const previous = parsePublicationHtml('unterschriftentest.html', html);
+  assert.equal(previous.body.some((block) => block.type === 'signature'), false);
+  const parsed = parsePublicationHtml('unterschriftentest.html', html, { includeDatedSignatures: true });
   const signatures = flatten(parsed.body).filter(({ block }) => block.type === 'signature').map(({ block }) => block);
   assert.equal(signatures.length, 1);
   assert.equal(signatures[0].text, 'Alex Beispiel');

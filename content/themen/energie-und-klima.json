@@ -7,7 +7,7 @@
   "cluster": "umwelt-versorgung",
   "priority": 88,
   "featured": true,
-  "updatedAt": "2026-10-15",
+  "updatedAt": "2026-12-14",
   "knowledgeProjectRefs": [
     "project-50hertz-acquisition",
     "project-energie-waerme",
@@ -20,14 +20,16 @@
   ],
   "beschlossen": [
     "Das im Juli 2026 verkündete Gesetzespaket regelt, welche Energie- und Wärmeanlagen in Gemeineigentum überführt werden können und wie die Überführung finanziert wird.",
-    "Für 50Hertz ist die schrittweise Übernahme der von Elia gehaltenen 80-Prozent-Beteiligung für 3,8 Milliarden Euro vereinbart. Ein Eigentumsübergang ist bislang nicht bestätigt."
+    "Für 50Hertz ist die schrittweise Übernahme der von Elia gehaltenen 80-Prozent-Beteiligung für 3,8 Milliarden Euro vereinbart. Ein Eigentumsübergang ist bislang nicht bestätigt.",
+    "Ab 15. Dezember 2026 haben die Landesenergiewerke Ost den Auftrag, die Ostdeutsche Energiegesellschaft mbH in Leipzig zu gründen. Sie soll Windenergieanlagen an Land und auf See entwickeln und betreiben."
   ],
   "geltendesRecht": [
     "Die Strom- und Wärmepreisleitlinien gelten für Haushaltskund:innen der Landesenergiewerke Ost seit dem 1. September 2026."
   ],
   "umgesetzt": [],
   "naechsteSchritte": [
-    "Ostdeutsche Netze und Landesenergiewerke Ost sollen die gesetzlich erfasste Infrastruktur schrittweise übernehmen."
+    "Ostdeutsche Netze und Landesenergiewerke Ost sollen die gesetzlich erfasste Infrastruktur schrittweise übernehmen.",
+    "Der Verwaltungsrat der Landesenergiewerke hört den Energie- und Wärmebeirat an und beschließt die Leitlinie für den Ausbau der Windenergie. Der Vorstand veröffentlicht sie im Staatsanzeiger."
   ],
   "modules": [
     {
@@ -175,6 +177,12 @@
       "label": "Boden- und Naturvermögensgesetz",
       "normSlug": "boden-und-naturvermoegensgesetz",
       "group": "klima-und-ressourcen"
+    },
+    {
+      "label": "Gesetz zur öffentlichen Windenergieerzeugung",
+      "normSlug": "windenergie-und-energiegesellschaft",
+      "note": "Gilt ab 15. Dezember 2026.",
+      "group": "energieversorgung-und-netze"
     }
   ],
   "faq": [],
