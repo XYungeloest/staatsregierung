@@ -124,8 +124,12 @@
     "polygon-clipping": "^0.15.7"
   },
   "overrides": {
+    "@cloudflare/vite-plugin": {
+      "ws": "^8.23.0"
+    },
     "miniflare": {
-      "undici": "^7.30.1"
+      "undici": "^7.30.1",
+      "ws": "^8.23.0"
     },
     "unifont": {
       "undici": "^8.12.2"
