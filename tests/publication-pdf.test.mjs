@@ -170,3 +170,36 @@ test('PDF-only-Ausgabe wird über die Ausgabenidentität ohne HTML gefunden', ()
     htmlFileName: null, pdfFileNames: ['StAnzO. 2031 Nr. 7.pdf', 'StAnzO. 2031 Nr. 6.pdf'],
   }), { fileName: 'StAnzO. 2031 Nr. 7.pdf', strategy: 'publication-identity' });
 });
+
+test('Normquellen: Abgleich ist idempotent und lässt redaktionell belegte Ausgaben unberührt', async () => {
+  const { publicationSourceReferences, syncNormIssueSourceReferences } = await import('../scripts/lib/publication-pdf.mjs');
+  const pdfBytes = Buffer.from('%PDF-1.7\n1 0 obj <</Type /Page>> endobj\n2 0 obj <</Type /Page>> endobj\n3 0 obj <</Type /Page>> endobj');
+  const issue = { htmlFileName: 'Blatt 2031 Nr. 9.html', pdfFileName: 'Blatt 2031 Nr. 9.pdf' };
+  const issueReferences = publicationSourceReferences({
+    ...issue, htmlBytes: Buffer.from('<html>'), pdfBytes, pageRange: '2–3', verifiedAt: '2031-01-05',
+  });
+  const amendment = { kind: 'amendment-source', localSource: 'Gesetze/Blatt 2031 Nr. 12.html' };
+
+  // Ältere Ableitung derselben Ausgabe mit verkürztem Seitenbereich wird nachgezogen …
+  const stale = issueReferences.map((reference) => ({ ...reference, pageRange: '2' }));
+  const once = syncNormIssueSourceReferences([...stale, amendment], { ...issue, issueReferences });
+  assert.deepEqual(once, [...issueReferences, amendment]);
+  // … und ein zweiter Lauf ändert nichts mehr.
+  assert.deepEqual(syncNormIssueSourceReferences(once, { ...issue, issueReferences }), once);
+
+  // Eigene geprüfte Einzelfassung aus dem Ausgaben-PDF: keine zweite strukturtragende Quelle,
+  // kein überschriebener Seitenbereich; nur ein geänderter PDF-Hash wird nachgetragen.
+  const curated = [
+    { kind: 'structured-html-transcription', localSource: 'Gesetze/Einzelfassung.html', pageRange: '2-3', derivedSource: 'Gesetze/Blatt 2031 Nr. 9.pdf' },
+    { kind: 'primary-pdf', localSource: 'Gesetze/Blatt 2031 Nr. 9.pdf', sha256: 'veraltet', pageCount: 2, pageRange: '2-3', derivedSource: 'Gesetze/Einzelfassung.html' },
+  ];
+  const kept = syncNormIssueSourceReferences(curated, { ...issue, issueReferences });
+  assert.deepEqual(kept, [curated[0], { ...curated[1], sha256: issueReferences[1].sha256, pageCount: 3 }]);
+  assert.deepEqual(syncNormIssueSourceReferences(kept, { ...issue, issueReferences }), kept);
+
+  // Belegt nur eine frühere Fassung die Ausgabe, bleibt die Norm ebenfalls unberührt.
+  const current = [{ kind: 'primary-pdf', localSource: 'Gesetze/Blatt 2032 Nr. 1.pdf', derivedSource: 'Gesetze/Blatt 2032 Nr. 1.html' }];
+  assert.deepEqual(syncNormIssueSourceReferences(current, {
+    ...issue, issueReferences, versionReferences: [curated[0]],
+  }), current);
+});
