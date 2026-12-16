@@ -2409,23 +2409,7 @@
       ],
       "existingVersionSeed": {
         "versionId": "2023-11-01"
-      },
-      "editorialResolutions": [
-        {
-          "id": "vergabe-2026-uebergang",
-          "status": "resolved-source-conflict",
-          "decisionDate": "2026-12-15",
-          "issue": "Artikel 3 Nummer 9 (OGVBl. 2026 Nr. 102 S. 21) enthält in § 10 einen Einsetzungsvermerk. Der angegebene Artikel 5 Absatz 2 regelt Verweise, keinen Zeitpunkt.",
-          "publishedText": "§ 10 wird wie folgt gefasst: „§ 10 Übergangsvorschrift Auf Vergabeverfahren, die vor dem [einsetzen: Datum des Inkrafttretens nach Artikel 5 Absatz 2] durch eine Bekanntmachung oder die erste Aufforderung zur Angebotsabgabe eingeleitet worden sind, sind die bis dahin geltenden Vorschriften weiter anzuwenden. Auf Verträge, die aufgrund dieser Vergabeverfahren geschlossen werden, findet § 7a keine Anwendung.“",
-          "resolvedApplication": "Für den Übergang in § 10 den 15. Dezember 2026 einsetzen. Den Einsetzungsvermerk im verkündeten Änderungsgesetz einschließlich des gesonderten Artikels 5 unverändert wiedergeben.",
-          "rationale": "§ 10 verweist auf den in Artikel 3 eingefügten § 7a. Beide gelten nach Artikel 7 Absatz 3 ab dem Tag nach der Verkündung. Artikel 7 Absatz 2 verschiebt ausschließlich Artikel 2 und 4.",
-          "evidence": [
-            "Gesetze/OGVBl. 2026 Nr. 102.html",
-            "Gesetze/OGVBl. 2026 Nr. 102.pdf",
-            "content/normen/ostdeutsches-vergabegesetz/versions/2026-02-01.json"
-          ]
-        }
-      ]
+      }
     },
     "vwv-beflaggung": {
       "aliases": [
@@ -2561,24 +2545,7 @@
         "validFrom": "2026-10-15"
       },
       "resultShortTitle": "Rechnungshofgesetz",
-      "resultAbbr": "RHG",
-      "editorialResolutions": [
-        {
-          "id": "dienstrecht-2026-rechnungshof",
-          "status": "resolved-source-conflict",
-          "decisionDate": "2026-12-15",
-          "issue": "Artikel 6 (OGVBl. 2026 Nr. 100 S. 20) lässt Datum und Fundstelle der Neuregelung offen.",
-          "publishedText": "Das Rechnungshofgesetz vom [Datum der Verkündung der in Drucksache 08/16 beschlossenen Neuregelung] (OGVBl. [Fundstelle]) wird wie folgt geändert:",
-          "resolvedApplication": "Die Ergänzung von § 2 Absatz 3 und den neuen § 2a in das Rechnungshofgesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84) einarbeiten.",
-          "rationale": "Nur die Neuregelung enthält in § 2 Absatz 3 Satz 4 den Verweis auf Wahlbeamt:innen und in Absatz 5 die angesprochene Vertretung. Das frühere Gesetz ist seit 15. Oktober 2026 außer Kraft.",
-          "evidence": [
-            "Gesetze/OGVBl. 2026 Nr. 100.html",
-            "Gesetze/OGVBl. 2026 Nr. 100.pdf",
-            "Gesetze/OGVBl. 2026 Nr. 84.html",
-            "content/normen/rechnungshofgesetz-2026/versions/2026-10-15.json"
-          ]
-        }
-      ]
+      "resultAbbr": "RHG"
     },
     "energie-und-waermefinanzierungsgesetz": {
       "title": "Gesetz über das Sondervermögen Energie- und Wärmevergesellschaftung",
@@ -2658,11 +2625,57 @@
       },
       "resultShortTitle": "Handelsorganisationsgesetz",
       "resultAbbr": "HOG"
+    },
+    "foerderrichtlinie-innostartbonus": {
+      "title": "Förderrichtlinie InnoStartBonus",
+      "aliases": [
+        "Förderrichtlinie InnoStartBonus",
+        "Richtlinie des Sächsischen Staatsministeriums für Wirtschaft, Arbeit und Verkehr über die Gewährung von Zuwendungen für innovative Unternehmensgründungen",
+        "Richtlinie des Ostdeutschen Staatsministeriums für Wirtschaft, Arbeit und Verkehr über die Gewährung von Zuwendungen für innovative Unternehmensgründungen"
+      ],
+      "revosaxLawId": "19536",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/19536.1",
+      "sourceValidFrom": "2022-02-04",
+      "sourceValidTo": null,
+      "snapshot": "data/recht/sources/revosax/foerderrichtlinie-innostartbonus/19536.1.html",
+      "retrievedAt": "2026-12-16",
+      "sourceSha256": "6f2206e3625b2278c12518f48b4adcb6603668e60f8e79292f7e5b5a58ff8d8f",
+      "baselineSnapshotDate": "2023-11-01",
+      "baselineCitation": "Förderrichtlinie InnoStartBonus vom 3. Februar 2022 (SächsABl. S. 227)"
+    },
+    "foerderrichtlinie-darlehen-fuer-den-mittelstand": {
+      "title": "Förderrichtlinie Darlehen für den Mittelstand",
+      "aliases": [
+        "Förderrichtlinie Darlehen für den Mittelstand",
+        "Richtlinie des Sächsischen Staatsministeriums für Wirtschaft, Arbeit und Verkehr zur Förderung des Mittelstands durch Darlehen",
+        "Richtlinie des Ostdeutschen Staatsministeriums für Wirtschaft, Arbeit und Verkehr zur Förderung des Mittelstands durch Darlehen"
+      ],
+      "revosaxLawId": "20101",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/20101.1",
+      "sourceValidFrom": "2023-07-08",
+      "sourceValidTo": "2024-02-15",
+      "snapshot": "data/recht/sources/revosax/foerderrichtlinie-darlehen-fuer-den-mittelstand/20101.1.html",
+      "retrievedAt": "2026-12-16",
+      "sourceSha256": "25db4adb97a220c1eb9036c6ef7cce82c9138242696ec202067c40dd6131108f",
+      "baselineSnapshotDate": "2023-11-01",
+      "baselineCitation": "Förderrichtlinie Darlehen für den Mittelstand vom 7. Juli 2023 (SächsABl. S. 1036)"
+    },
+    "forderrichtlinie-zur-vergabe-zum-meisterkredit": {
+      "title": "Förderrichtlinie zur Vergabe zum Meisterkredit",
+      "aliases": [
+        "Förderrichtlinie zur Vergabe zum Meisterkredit",
+        "Förderrichtlinie Meisterkredit 2025"
+      ],
+      "baselineVersionDate": "2025-12-01",
+      "existingVersionSeed": {
+        "versionId": "2025-09-25",
+        "validFrom": "2025-12-01"
+      }
     }
   },
   "blockedTargets": {
     "hoheitszeichenverordnung": {
-      "reason": "Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts ordnet eine Fortgeltung unter Maßgaben an, verweist für die Durchführungsverordnung jedoch auf § 17 OHzG (Ordnungswidrigkeiten) statt auf die Verordnungsermächtigung in § 19. Auch die Verweise auf entsprechende neue Vorschriften werden nicht einzeln zugeordnet. Die unstreitige Nichtanwendung der Regeln über das große Staatswappen und die Höchstfrist 31. Dezember 2026 sind als Anwendungshinweis erfasst; eine vollständig konsolidierte Fassung wird bis zur Quellenklärung nicht erzeugt.",
+      "reason": "Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts ordnet eine Fortgeltung unter Maßgaben an, verweist für die Durchführungsverordnung jedoch auf § 17 OHzG (Ordnungswidrigkeiten) statt auf die Verordnungsermächtigung in § 19. Auch die Verweise auf entsprechende neue Vorschriften werden nicht einzeln zugeordnet. Die unstreitige Nichtanwendung der Regeln über das große Staatswappen und die Höchstfrist 31. Dezember 2026 sind als Anwendungshinweis erfasst; eine vollständig konsolidierte Fassung wird bis zur Quellenklärung nicht erzeugt. Die Sperre betrifft nur die Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; ab 1. Januar 2027 gilt die auf § 19 OHzG gestützte Ostdeutsche Hoheitszeichenverordnung (OGVBl. 2026 Nr. 114).",
       "effectiveDate": "2026-09-02"
     }
   }

@@ -21,18 +21,25 @@
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 20101.1, gültig 2023-07-08 bis 2024-02-15",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/20101.1.html",
+      "label": "Amtliche REVOSax-Fassung, gültig 2023-07-08 bis 2024-02-15",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/foerderrichtlinie-darlehen-fuer-den-mittelstand/20101.1.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/20101.1",
-      "retrievedAt": "2026-09-03",
-      "sha256": "33550308ec506f77dab45e283d18a476bde524e1c04bb576d9ee4f10093b8734",
+      "retrievedAt": "2026-12-16",
+      "sha256": "25db4adb97a220c1eb9036c6ef7cce82c9138242696ec202067c40dd6131108f",
       "lawId": "20101",
       "sourceValidFrom": "2023-07-08",
       "sourceValidTo": "2024-02-15",
-      "fsnNumber": "552-V23.8",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "552-V23.8"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 60 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 60.html"
     }
+  ],
+  "affectedByNorms": [
+    "aenderung-foerderrichtlinie-darlehen-fuer-den-mittelstand"
   ]
 }

@@ -68,7 +68,7 @@ export function isCompatiblePublicationEntryType(entryType, normType) {
 const CITATION_LABELS_BY_NORM_TYPE = {
   gesetz: ['Gesetz', 'Verfassung'],
   verordnung: ['Verordnung'],
-  verwaltungsvorschrift: ['Verwaltungsvorschrift', 'Anordnung', 'Erlass', 'Organisationserlass', 'Dienstanordnung'],
+  verwaltungsvorschrift: ['Verwaltungsvorschrift', 'Anordnung', 'Erlass', 'Organisationserlass', 'Dienstanordnung', 'Geschäftsordnung', 'Weisung', 'Anlageauftrag'],
   foerderrichtlinie: ['Förderrichtlinie', 'Richtlinie'],
   allgemeinverfuegung: ['Allgemeinverfügung'],
   bekanntmachung: ['Bekanntmachung'],
@@ -76,7 +76,7 @@ const CITATION_LABELS_BY_NORM_TYPE = {
   staatsvertrag: ['Staatsvertrag', 'Übereinkommen', 'Abkommen', 'Vertrag'],
   verwaltungsabkommen: ['Verwaltungsabkommen', 'Abkommen'],
   zustimmungsgesetz: ['Gesetz'],
-  aenderungsvorschrift: ['Gesetz', 'Verordnung', 'Verwaltungsvorschrift', 'Staatsvertrag'],
+  aenderungsvorschrift: ['Gesetz', 'Verordnung', 'Verwaltungsvorschrift', 'Richtlinie', 'Staatsvertrag'],
 };
 
 export function citationLabelsForNormType(normType) {

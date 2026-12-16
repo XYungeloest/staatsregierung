@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2026-64",
+  "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 64",
+  "year": 2026,
+  "issue": "64",
+  "date": "2026-12-16",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2026-64.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 64.html",
+      "sha256": "8821a6539e034931db0abb779ccd29642bbdf062658122c41519b39664292678",
+      "mediaType": "text/html",
+      "pageRange": "2–12",
+      "verifiedAt": "2026-12-16",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 64.pdf",
+      "sha256": "8129d99c6da4dd499e1c79b3a3bba3ffedfa46a5e9656071a31874f720523726",
+      "mediaType": "application/pdf",
+      "pageCount": 12,
+      "pageRange": "2–12",
+      "verifiedAt": "2026-12-16",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 64.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-selbstaendigenhilfe",
+      "title": "Gemeinsame Verwaltungsvorschrift der Staatsrätin für Liebe und des Staatsrates für Überfluss zum Vollzug des Selbständigenhilfegesetzes (VwV Selbständigenhilfe)",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 16. Dezember 2026 (StAnzO. 2026 Nr. 64 S. 2)",
+      "pages": "2–12",
+      "documentDate": "2026-12-16",
+      "normSlug": "vwv-selbstaendigenhilfe",
+      "versionId": "2026-12-17"
+    }
+  ]
+}

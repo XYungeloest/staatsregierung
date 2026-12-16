@@ -27,7 +27,7 @@ const OPENING_QUOTE_PATTERN = /^(?:„|“|‚|‘|,,|")/u;
 // Ein Text, der auf Artikel, Hilfsverb oder Präposition endet, setzt sich im nächsten Absatz fort.
 const OPEN_SENTENCE_END_PATTERN = /\b(?:der|die|das|den|dem|des|ein|eine|einer|einem|einen|ist|sind|bei|durch|für|mit|nach|von|vor|zu|zur|zum)\s*$/iu;
 const CLOSING_QUOTE_PATTERN = /(?:“|”|’|''|")\s*$/u;
-const SOURCE_HEADING_START_PATTERN = /^(?:(?:Erst|Zweit|Dritt|Viert|Fünft|Sechst|Siebt|Acht|Neunt|Zehnt|Elft|Zwölft|Dreizehnt|Vierzehnt|Fünfzehnt|Sechzehnt|Siebzehnt|Achtzehnt|Neunzehnt|Zwanzigst)(?:e|er|es)|Besonderes|Gemeinsame|Gemeinsamer|Gemeinsames)?\s*(?:Gesetz|Verordnung|Änderungsgesetz|Rechtsverordnung|Satzung|Förderrichtlinie|Richtlinie|Verwaltungsvorschrift|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Organisationserlass|Erlass|Verwaltungsabkommen|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu;
+const SOURCE_HEADING_START_PATTERN = /^(?:(?:Erst|Zweit|Dritt|Viert|Fünft|Sechst|Siebt|Acht|Neunt|Zehnt|Elft|Zwölft|Dreizehnt|Vierzehnt|Fünfzehnt|Sechzehnt|Siebzehnt|Achtzehnt|Neunzehnt|Zwanzigst)(?:e|er|es)|Besonderes|Gemeinsame|Gemeinsamer|Gemeinsames|Allgemeine|Öffentlicher)?\s*(?:Gesetz|Verordnung|Änderungsgesetz|Rechtsverordnung|Satzung|Förderrichtlinie|Richtlinie|Verwaltungsvorschrift|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Organisationserlass|Erlass|Geschäftsordnung|Weisung|Anlageauftrag|Verwaltungsabkommen|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu;
 const OUTER_ARTICLE_TITLE_PATTERN = /^(?:Einführung|Änderung|Folgeänderungen?|Neufassung|Übergangsbestimmungen?|Übergangsrecht|Berichtspflicht|Einschränkung|Inkrafttreten|Außerkrafttreten|Bekanntmachung|Anpassung|Bereinigung|Rechtsbereinigung)/iu;
 const EMBEDDED_NORM_TITLE_PATTERN = /^(?:(?:Besonderes|Gemeinsames)\s+)?(?:Gesetz|Verordnung|Satzung|Staatsvertrag|Abkommen|Übereinkommen)\b/iu;
 const TABLE_HEADER_SCOPES = new Set(['col', 'row', 'colgroup', 'rowgroup']);
@@ -450,7 +450,7 @@ function parseIdentity(heading, rawTitle) {
 function sourceTypeFromHeading(heading, title) {
   if (/Berichtigung/iu.test(heading)) return 'berichtigung';
   if (/Verordnung/iu.test(heading)) return 'verordnung';
-  if (/Verwaltungsvorschrift/iu.test(heading)) return 'verwaltungsvorschrift';
+  if (/Verwaltungsvorschrift|Geschäftsordnung|Weisung|Anlageauftrag/iu.test(heading)) return 'verwaltungsvorschrift';
   if (/Verwaltungsabkommen/iu.test(heading)) return 'verwaltungsabkommen';
   if (/Förderrichtlinie/iu.test(heading)) return 'foerderrichtlinie';
   if (/Allgemeinverfügung/iu.test(heading)) return 'allgemeinverfuegung';
@@ -793,7 +793,14 @@ function joinWrappedLines(tokens) {
   return result;
 }
 
-function makeAtomicTokens(nodes, css, fileName) {
+// Flach gesetzte Exporte (Gliederungszeichen als Klartext, ohne Einzug in HTML und PDF) tragen ihre
+// Gliederung nur über die Bezeichner selbst: Dort wird „a)“ nach einer gedruckten Nummer auch ohne
+// tieferen Einzug deren Unterpunkt, und ein angeführter Wortlaut reicht bis zum schließenden
+// Anführungszeichen. Ein Änderungsbefehl „… durch die folgende Nummer 2 ersetzt:“ nennt die
+// Bezeichnung der Neufassung zwischen Gliederungswort und Verb.
+const FLAT_OUTLINE_QUOTE_TRIGGER_PATTERN = /(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Nummer|Nummern|Buchstabe|Buchstaben|Ziffer|Ziffern|Absatz|Absätze|Satz|Sätze|Anlage)\s+[\p{L}\d.]+\s+ersetzt\s*:\s*$/iu;
+
+function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false } = {}) {
   const counters = new Map();
   // Untergeordnete Listenebenen, die ein Punkt der übergeordneten Ebene beendet hat, und die Zahl
   // der je Ebene ungebrochen weitergezählten Punkte (Zählung des Google-Docs-Exports).
@@ -814,7 +821,7 @@ function makeAtomicTokens(nodes, css, fileName) {
       let level = fallback;
       // Ein eigener Absatz „a) …“ wird nur bei sichtbar tieferem Einzug untergeordnet; bei
       // <br>-Zerlegung (indent === null) trägt der gemeinsame Absatz die Zugehörigkeit.
-      const visiblyDeeper = indent === null || indent > (previous?.indent ?? 0) + 0.5;
+      const visiblyDeeper = flatPrintedOutline || indent === null || indent > (previous?.indent ?? 0) + 0.5;
       if (visiblyDeeper && previous?.kind === 'listItem' && previous.listId === 'printed-outline') {
         if (!double && previous.numberingStyle === 'decimal') level = previous.level + 1;
         if (double && previous.numberingStyle === 'lower-latin' && previous.printedLetterKind === 1) level = previous.level + 1;
@@ -1130,7 +1137,11 @@ function makeAtomicTokens(nodes, css, fileName) {
         const double = letters.length === 2;
         const value = double ? (letters[0] === letters[1] ? letters.charCodeAt(0) - 96 : null) : letters.charCodeAt(0) - 96;
         if (value) {
-          printedItem.level = printedLetterLevel(double, value, printedItem.level, visualIndent(node, css));
+          // Ein angeführter Buchstabe beginnt zitierten Wortlaut; er setzt den Buchstabenlauf der
+          // umgebenden Befehlsliste in flach gesetzten Quellen nicht zurück.
+          if (!(flatPrintedOutline && printedItem.opensQuote)) {
+            printedItem.level = printedLetterLevel(double, value, printedItem.level, visualIndent(node, css));
+          }
           printedItem.counterValue = value;
           printedItem.printedLetterKind = double ? 2 : 1;
         }
@@ -1167,7 +1178,24 @@ function makeAtomicTokens(nodes, css, fileName) {
       });
     }
   }
-  return closingFormulaTokens(tokens);
+  const result = closingFormulaTokens(tokens);
+  if (flatPrintedOutline) {
+    // „Anlage, Kontakt und Zeichnung …“ (Formularzeile) und „Anlage 1 ist als Einzelblatt …“
+    // (Satz im Fließtext) sind keine Anlagenüberschriften.
+    for (const [index, token] of result.entries()) {
+      if (token.kind === 'structure' && token.marker.type === 'annex' &&
+        /^Anlage(?:\s*,|\s+\d+\s+(?:ist|sind|dient|dienen|gibt|geben|enthält|enthalten|wird|werden|gilt|gelten)\b)/u.test(token.text)) {
+        result[index] = { kind: 'paragraph', text: token.text, rawText: token.rawText, tagName: token.tagName, bold: false, centered: false, indent: 0 };
+      }
+    }
+    for (const token of result) {
+      token.flatOutline = true;
+      if (['listItem', 'paragraph'].includes(token.kind) && FLAT_OUTLINE_QUOTE_TRIGGER_PATTERN.test(token.text ?? '')) {
+        token.flatQuoteTrigger = true;
+      }
+    }
+  }
+  return result;
 }
 
 const CLOSING_FORMULA_PATTERN = /^Zu\s+Urkund\s+dessen\b/iu;
@@ -1408,7 +1436,7 @@ function opensQuotation(token) {
 }
 
 function isQuoteTrigger(token, nextToken, followingToken) {
-  if (QUOTE_TRIGGER_PATTERN.test(token.text)) {
+  if (QUOTE_TRIGGER_PATTERN.test(token.text) || (token.flatQuoteTrigger && opensQuotation(nextToken))) {
     // „… wird wie folgt gefasst:“ vor eigenen Unterpunkten derselben Liste ohne Anführung ist ein
     // Änderungsbefehl mit Untergliederung, keine zitierte Neufassung.
     if (nextToken?.kind === 'listItem' && nextToken.counterValue === 1 && !opensQuotation(nextToken) &&
@@ -1589,8 +1617,17 @@ function groupAmendmentQuotes(tokens) {
     const owner = quoteOwnerItem(tokens, index);
     const ownerChain = owner ? listAncestorTokens(tokens, tokens.indexOf(owner), owner) : [];
     const outerStructure = enclosingStructureToken(tokens, index);
+    // Flach gesetzter Wortlaut: Solange das Zitat nicht geschlossen ist, gehört auch eine
+    // gleichrangig gedruckte Nummer zum eingefügten Wortlaut; nur die nächste äußere Gliederung
+    // beendet ein nicht geschlossenes Zitat.
+    const flatQuote = token.flatOutline && opensQuotation(tokens[index + 1]);
     while (end < tokens.length) {
       const candidate = tokens[end];
+      if (flatQuote && sawContent && !tokens.slice(index + 1, end).some(endsAmendmentQuote)) {
+        if (outerStructure && isNextStructureSibling(candidate, outerStructure)) break;
+        end += 1;
+        continue;
+      }
       if (sawContent && owner && isNextVisualSibling(candidate, owner)) break;
       if (sawContent && ownerChain.some((ancestor) => isNextVisualSibling(candidate, ancestor))) break;
       if (sawContent && outerStructure && isNextStructureSibling(candidate, outerStructure)) break;
@@ -2693,7 +2730,7 @@ function tocEntries(nodes, tocIndex, mainStart) {
       continue;
     }
     if (/^(?:Seite\s*)?\d+$/iu.test(candidate)) continue;
-    if (!/(?:Gesetz|Verordnung|Verwaltungsvorschrift|Förderrichtlinie|Richtlinie|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Erlass|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu.test(candidate)) continue;
+    if (!/(?:Gesetz|Verordnung|Verwaltungsvorschrift|Förderrichtlinie|Richtlinie|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Erlass|Geschäftsordnung|Weisung|Anlageauftrag|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu.test(candidate)) continue;
     result.push({ title: candidate, documentDate: pendingDate });
     pendingDate = null;
   }
@@ -2781,6 +2818,33 @@ function parseFederalMinisterialGazette(fileName, nodes, css, classification) {
   };
 }
 
+// Flach gesetzte Quellen: Erläuternde Absätze unter einem Buchstabenpunkt („a) Versorgung, höchstens
+// 30 Punkte“ / „Ein nachgewiesenes …“) gehören zu diesem Punkt, die folgenden Buchstaben bleiben
+// Unterpunkte derselben Nummer.
+function nestFlatLetterParagraphs(blocks) {
+  const letterValue = (label) => (/^[a-z]\)$/u.test(label ?? '') ? label.charCodeAt(0) - 96 : null);
+  for (let index = 0; index < blocks.length; index += 1) {
+    const owner = blocks[index];
+    let current = owner.type === 'item' ? owner.children?.at(-1) : null;
+    if (current && letterValue(current.label) && blocks[index + 1]?.type === 'paragraphText') {
+      while (index + 1 < blocks.length) {
+        const next = blocks[index + 1];
+        if (next.type === 'paragraphText') {
+          current.children.push(next);
+        } else if (next.type === 'item' && letterValue(next.label) === letterValue(current.label) + 1) {
+          owner.children.push(next);
+          current = next;
+        } else {
+          break;
+        }
+        blocks.splice(index + 1, 1);
+      }
+    }
+    if (Array.isArray(owner.children)) nestFlatLetterParagraphs(owner.children);
+  }
+  return blocks;
+}
+
 export function parsePublicationHtml(fileName, html, options = {}) {
   const classification = classifyHtmlSource(fileName, html);
   if (classification.kind !== 'publication') throw new NormHtmlParseError(fileName, `Quelle ist kein Verkündungsblatt (${classification.reason})`);
@@ -2804,11 +2868,12 @@ export function parsePublicationHtml(fileName, html, options = {}) {
     : -1;
   const mainEnd = ranges[1]?.start ?? (undatedPublishedStart >= 0 ? undatedPublishedStart : nodes.length);
   const bodyNodes = sanitizeNormNodes(nodes.slice(mainRange.end + 1, mainEnd), options);
-  const tokens = makeAtomicTokens(bodyNodes, css, fileName);
+  const tokens = makeAtomicTokens(bodyNodes, css, fileName, { flatPrintedOutline: Boolean(options.flatPrintedOutline) });
   const rawTokens = options.joinWrappedLines ? joinWrappedLines(tokens) : tokens;
-  const body = parseTokens(rawTokens, fileName, {
+  const parsedBody = parseTokens(rawTokens, fileName, {
     parseAmendmentQuotes: sourceTypeFromHeading(mainIdentity.heading, mainIdentity.title) !== 'berichtigung',
   });
+  const body = options.flatPrintedOutline ? nestFlatLetterParagraphs(parsedBody) : parsedBody;
   validateBody(fileName, mainIdentity.title, body, options);
   const effectiveDate = inferEffectiveDate(bodyNodes.map(textOf).join(' '), publicationDate);
   const publication = {

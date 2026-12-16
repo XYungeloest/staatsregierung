@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-14",
+ "asOf": "2026-12-16",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -24,15 +24,15 @@
   "verfallen": "Kann-Befugnis, deren Zeitfenster am Stichtag abgelaufen ist; nur zur Nachvollziehbarkeit geführt."
  },
  "totals": {
-  "open": 2044,
-  "duplicates": 401,
+  "open": 2060,
+  "duplicates": 389,
   "listedByTier": {
    "ueberfaellig": 35,
-   "fristgebunden": 110,
-   "rechtsetzung": 176,
-   "ermaechtigung": 231,
-   "vollzug": 609,
-   "nicht-pruefbar": 478,
+   "fristgebunden": 114,
+   "rechtsetzung": 172,
+   "ermaechtigung": 215,
+   "vollzug": 611,
+   "nicht-pruefbar": 520,
    "verfallen": 4
   }
  },
@@ -258,9 +258,10 @@
     "content/themen/demokratie-und-sicherheit.json",
     "ostdeutsches-polizeivollzugsdienstgesetz/versions/2026-08-01.json",
     "polizeibeschwerdestellengesetz",
-    "ogvbl-2026-88"
+    "ogvbl-2026-88",
+    "source-stanzo-2026-81"
    ],
-   "note": "Auswertungsstand 12. September 2026. Weder eine Norm noch eine Verkündung oder ein Hub-Eintrag belegt die organisatorische Einrichtung und Arbeitsfähigkeit der Stelle; die Themenseite nennt die Einrichtung ohne eigene Fundstelle. Die Frist lief am 30. Juni 2026 ab. Am 13. November 2026 ist das Polizeibeschwerdestellengesetz durch OGVBl. 2026 Nr. 88 verkündet; es tritt am 1. Dezember 2026 in Kraft. Danach wird § 98 Polizeivollzugsdienstgesetz neu gefasst (Artikel 2), und die nach § 98 eingerichtete Stelle besteht als Beschwerdestelle bei der Volkskammer fort (Artikel 3 Absatz 1).",
+   "note": "Auswertungsstand 12. September 2026. Weder eine Norm noch eine Verkündung oder ein Hub-Eintrag belegt die organisatorische Einrichtung und Arbeitsfähigkeit der Stelle; die Themenseite nennt die Einrichtung ohne eigene Fundstelle. Die Frist lief am 30. Juni 2026 ab. Am 13. November 2026 ist das Polizeibeschwerdestellengesetz durch OGVBl. 2026 Nr. 88 verkündet; es tritt am 1. Dezember 2026 in Kraft. Danach wird § 98 Polizeivollzugsdienstgesetz neu gefasst (Artikel 2), und die nach § 98 eingerichtete Stelle besteht als Beschwerdestelle bei der Volkskammer fort (Artikel 3 Absatz 1). Teilweise belegt durch StAnzO. 2026 Nr. 81 vom 16. Dezember 2026.",
    "quote": "Die unabhängige Polizei-Beschwerde- und Ermittlungsstelle ist innerhalb von drei Monaten nach Inkrafttreten organisatorisch einzurichten und arbeitsfähig auszugestalten."
   },
   {
@@ -802,52 +803,6 @@
    "quote": "Innerhalb von 9 Monaten erstellt die Arbeitsgruppe Mobilität (Artikel 12) einen gemeinsamen Korridorplan mit: Takt-/Anschlusskonzept für Schiene und Bus, Baustellen- und Ersatzverkehrskoordinierung, Fahrgastinformation bilingual, Barrierefr"
   },
   {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-2",
-   "tier": "fristgebunden",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "norm": "Besonderes Gesetz zur Neuregelung des Hoheitszeichenrechts",
-   "provision": "Artikel 2 Absatz 2 Satz 1 und 2",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat (Staatssekretariat des Innern und für Wohnungswirtschaft)",
-   "subject": "Erlass einer neuen Vollziehungsverordnung zum Ostdeutschen Hoheitszeichengesetz, bevor die übergangsweise fortgeltende Hoheitszeichenverordnung spätestens mit Ablauf des dritten auf die Verkündung folgenden Kalendermonats außer Kraft tritt.",
-   "obligation": "soll",
-   "deadline": "spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats",
-   "deadlineDate": "2026-12-31",
-   "status": "offen",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "Gesetze/OGVBl. 2026 Nr. 70.html",
-    "project-hoheitszeichen",
-    "ogvbl-2026-70"
-   ],
-   "note": "Eine neue Vollziehungsverordnung zum OHzG ist im Bestand nicht nachgewiesen. Der Wissenshub führt sie ausdrücklich als künftigen Schritt. Die Frist endet am 2026-12-31, liegt also nach dem Stichtag und ist noch nicht abgelaufen.",
-   "quote": "Sie tritt mit dem Inkrafttreten einer neuen Vollziehungsverordnung, spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats, außer Kraft."
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-5",
-   "tier": "fristgebunden",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 9 Absatz 1 in Verbindung mit § 19 Nummer 7 bis 9",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Beflaggungsordnung: ständige, regelmäßige und besondere Beflaggung der Dienstgebäude, Flaggenreihenfolge, Beflaggungsdauer, Trauerbeflaggung, örtliche Beflaggung, Bekanntgabe von Anordnungen, Innenbeflaggung, protokollarische Flaggenverwendung und Führung der Standarten.",
-   "obligation": "soll",
-   "deadline": "spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats",
-   "deadlineDate": "2026-12-31",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-    "verwaltungsvorschrift-des-ministerprasidenten-uber-die-befla-5f4v7g",
-    "vwv-beflaggung"
-   ],
-   "note": "Eine Beflaggungsordnung besteht nur übergangsweise in der fortgeltenden HzVO. Eine neue Vollziehungsverordnung nach § 19 Nr. 7–9 ist nicht verkündet. Die Frist 31.12.2026 läuft noch. Danach fehlt ohne Nachfolgeregelung die Grundlage für § 9 Abs. 1.",
-   "quote": "Die Dienstgebäude der in § 4 Absatz 1 genannten Stellen werden nach Maßgabe der Vollziehungsverordnung oder einer auf ihrer Grundlage ergangenen Anordnung beflaggt."
-  },
-  {
    "id": "mandate-gesetz-uber-die-beteiligtentransparenzdokumentation-und-das-17yyebh-5",
    "tier": "fristgebunden",
    "normSlug": "gesetz-uber-die-beteiligtentransparenzdokumentation-und-das-17yyebh",
@@ -910,29 +865,6 @@
    ],
    "note": "Die Übertragung wirkt erst zum Überleitungsstichtag 1. Januar 2027 und liegt damit nach dem Stichtag 2026-09-12; bis dahin kann sie nicht als vollzogen gelten. Mit § 13 OFG besteht auf Seiten des OFF eine gesetzliche Übergangsgrundlage. Für Übertragungsakte des NDR oder die Übernahme einzelner Vermö",
    "quote": "Der Norddeutsche Rundfunk überträgt mit Wirkung zum Überleitungsstichtag auf den Ostdeutschen Fernsehfunk alle in Mecklenburg-Vorpommern belegenen oder überwiegend für Mecklenburg-Vorpommern genutzten Vermögensgegenstände, Rechte und Vertra"
-  },
-  {
-   "id": "mandate-landesenergiewerke-gesetz-1",
-   "tier": "fristgebunden",
-   "normSlug": "landesenergiewerke-gesetz",
-   "norm": "LEW-Gesetz",
-   "provision": "§ 9 Absatz 1",
-   "instrument": "satzung",
-   "instrumentLabel": "Satzung",
-   "addressee": "Landesenergiewerke Ost (Anstalt des öffentlichen Rechts)",
-   "subject": "Die Landesenergiewerke Ost müssen sich eine Satzung geben.",
-   "obligation": "muss",
-   "deadline": "Binnen sechs Monaten nach Inkrafttreten des Paketgesetzes (Artikel 5 Absatz 3)",
-   "deadlineDate": "2027-01-21",
-   "status": "offen",
-   "evidence": [
-    "landesenergiewerke-gesetz/versions/2026-09-12.json",
-    "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json",
-    "content/verkuendungen/stanzo-2026-34.json … stanzo-2026-45.json",
-    "knowledge/entities/institutions.json#inst-landesenergiewerke-ost"
-   ],
-   "note": "Da § 9 Abs. 3 die Bekanntmachung im Staatsanzeiger verlangt, müsste eine Satzung im Bestand auftauchen. Im Normbestand, in den Staatsanzeiger-Ausgaben bis Nr. 45 und im Wissenshub findet sich keine. Die Übergangsfrist aus Artikel 5 Abs. 3 des Paketgesetzes (die im Auftrag nicht erfasst ist) endet er",
-   "quote": "Die Landesenergiewerke Ost geben sich eine Satzung."
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-4",
@@ -1354,51 +1286,11 @@
    "status": "teilweise",
    "evidence": [
     "ostdeutsches-kreis-und-bezirksneuordnungsgesetz § 16 Abs. 4 und 6",
-    "kommunalwahlgesetz §§ 56a bis 56d (Fassung 2026-07-21)"
+    "kommunalwahlgesetz §§ 56a bis 56d (Fassung 2026-07-21)",
+    "source-ogvbl-2026-110"
    ],
-   "note": "Der wahlrechtliche Rahmen besteht. Eine Verordnung über den Wahltag und eine durchgeführte Bezirkstagswahl sind nicht belegt. Die gesetzliche Frist für die erste Wahl endet am 31. März 2027, also nach dem Stichtag. Sie ist nicht abgelaufen.",
+   "note": "Der wahlrechtliche Rahmen besteht. Eine Verordnung über den Wahltag und eine durchgeführte Bezirkstagswahl sind nicht belegt. Die gesetzliche Frist für die erste Wahl endet am 31. März 2027, also nach dem Stichtag. Sie ist nicht abgelaufen. Teilweise belegt durch OGVBl. 2026 Nr. 110 vom 16. Dezember 2026.",
    "quote": "Die Wahlperiode beträgt fünf Jahre. Sie endet mit dem Zusammentreten des neu gewählten Bezirkstags."
-  },
-  {
-   "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-30",
-   "tier": "fristgebunden",
-   "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
-   "norm": "OstKrBzNG",
-   "provision": "§ 16 Absatz 4",
-   "instrument": "rechtsverordnung",
-   "instrumentLabel": "Rechtsverordnung",
-   "addressee": "Staatsregierung",
-   "subject": "Bestimmung des Wahltags der ersten Bezirkstagswahl, die zugleich Termin der ersten Kreistags- und Stadtratswahlen ist, durch Rechtsverordnung.",
-   "obligation": "muss",
-   "deadline": "spätestens am 31. März 2027",
-   "deadlineDate": "2027-03-31",
-   "status": "offen",
-   "evidence": [
-    "content/verkuendungen/ogvbl-2026-47.json bis ogvbl-2026-79.json"
-   ],
-   "note": "Wie Auftrag #7: nicht verkündet. Der späteste Wahltag 31.03.2027 liegt nach dem Stichtag.",
-   "quote": "Die erste Wahl der Bezirkstage findet spätestens am 31. März 2027 statt. Den Wahltag bestimmt die Staatsregierung durch Rechtsverordnung."
-  },
-  {
-   "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-7",
-   "tier": "fristgebunden",
-   "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
-   "norm": "OstKrBzNG",
-   "provision": "§ 16 Absatz 4 Satz 2",
-   "instrument": "rechtsverordnung",
-   "instrumentLabel": "Rechtsverordnung",
-   "addressee": "Staatsregierung",
-   "subject": "Festlegung des Wahltags für die erste Wahl der Bezirkstage, zugleich Termin der ersten Kreistags- und Stadtratswahlen nach Absatz 5.",
-   "obligation": "muss",
-   "deadline": "spätestens am 31. März 2027",
-   "deadlineDate": "2027-03-31",
-   "status": "offen",
-   "evidence": [
-    "content/verkuendungen/ogvbl-2026-47.json bis ogvbl-2026-79.json",
-    "kommunalwahlgesetz / ostdeutsche-kommunalwahlordnung"
-   ],
-   "note": "Eine Verordnung zur Bestimmung des Wahltags ist nicht verkündet. Der späteste Wahltag 31.03.2027 liegt nach dem Stichtag. Der Auftrag ist offen.",
-   "quote": "Die erste Wahl der Bezirkstage findet spätestens am 31. März 2027 statt. Den Wahltag bestimmt die Staatsregierung durch Rechtsverordnung."
   },
   {
    "id": "mandate-gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes-50",
@@ -3819,50 +3711,6 @@
    "quote": "Der Sitz des Landratsamtes wird durch Gesetz bestimmt."
   },
   {
-   "id": "mandate-landesenergiewerke-gesetz-2",
-   "tier": "rechtsetzung",
-   "normSlug": "landesenergiewerke-gesetz",
-   "norm": "LEW-Gesetz",
-   "provision": "§ 6 Absatz 4",
-   "instrument": "satzung",
-   "instrumentLabel": "Satzung",
-   "addressee": "Landesenergiewerke Ost (Anstalt des öffentlichen Rechts)",
-   "subject": "Die Satzung muss das Nähere zum Verwaltungsrat regeln, also zu Zusammensetzung, Stimmverteilung und Aufgaben.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "landesenergiewerke-gesetz/versions/2026-09-12.json",
-    "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json",
-    "content/verkuendungen/stanzo-2026-34.json"
-   ],
-   "note": "Der Regelungsauftrag lässt sich nur durch die Satzung nach § 9 erfüllen, und eine Satzung ist nicht bekannt gemacht (siehe #1). Dass der Verwaltungsrat bereits handelt (StAnzO. 2026 Nr. 34 und 35), zeigt nicht, dass Zusammensetzung und Stimmverteilung satzungsmäßig geregelt sind. Frist nach Artikel ",
-   "quote": "Das Nähere regelt die Satzung."
-  },
-  {
-   "id": "mandate-landesenergiewerke-gesetz-3",
-   "tier": "rechtsetzung",
-   "normSlug": "landesenergiewerke-gesetz",
-   "norm": "LEW-Gesetz",
-   "provision": "§ 8 Absatz 6 Satz 3",
-   "instrument": "satzung",
-   "instrumentLabel": "Satzung",
-   "addressee": "Landesenergiewerke Ost (Anstalt des öffentlichen Rechts)",
-   "subject": "Die Satzung muss das Nähere zur Veräußerung und Verwertung nicht mehr betriebsnotwendiger beweglicher Vermögensgegenstände regeln.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "landesenergiewerke-gesetz/versions/2026-09-12.json",
-    "gemeinvermoegensschutzgesetz/versions/2026-09-12.json",
-    "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json"
-   ],
-   "note": "Weder eine Satzung noch eine andere Regelung der Anstalt zur Verwertung beweglicher Vermögensgegenstände ist bekannt gemacht. Das Gemeinvermögensschutzgesetz hat den Auftrag nicht überholt: § 8 Abs. 6 Satz 3 besteht fort und ist über Abs. 7 lediglich an § 10 GemVSchG gebunden. Frist aus dem Paketges",
-   "quote": "Das Nähere regelt die Satzung; bei Vermögensgegenständen von erheblichem Wert bedarf die Verwertung der Zustimmung des Verwaltungsrates."
-  },
-  {
    "id": "mandate-ndr-staatsvertrag-24",
    "tier": "rechtsetzung",
    "normSlug": "ndr-staatsvertrag",
@@ -3883,50 +3731,6 @@
    ],
    "note": "Der Auftrag setzt eine Kündigung oder eine Auflösung durch Vereinbarung voraus. Keines von beidem ist belegt, Mecklenburg-Vorpommern schied per Änderungsstaatsvertrag aus. Die Auseinandersetzung nach dessen Art. 3 vollzieht § 49 Abs. 2 nicht. Die Bedingung ist also nicht eingetreten. Offen bleibt re",
    "quote": "Nach einer Kündigung oder Auflösung des NDR durch Vereinbarung schließen die Länder einen Staatsvertrag über die Auseinandersetzung."
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-9",
-   "tier": "rechtsetzung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 2 Absatz 2, § 8 Absatz 6 Satz 1 in Verbindung mit § 19 Nummer 11",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Bestimmung der Gestaltung und der verbindlichen Muster der Landesdienstflagge zur See und der Landesdienstflagge für die Binnenschifffahrt sowie ihrer Führung.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "ostdeutsches-hoheitszeichengesetz",
-    "hoheitszeichenverordnung",
-    "content/verkuendungen/ogvbl-2026-71.json … ogvbl-2026-79.json"
-   ],
-   "note": "Die Pflicht zur Bestimmung der verbindlichen Muster ist nicht erfüllt. Die fortgeltende HzVO enthält keine Regelung, eine neue Verordnung ist nicht verkündet. Keine Frist. Bis dahin dürfen die Landesdienstflaggen nicht geführt werden.",
-   "quote": "Die Landesdienstflaggen dürfen erst geführt werden, wenn ihre verbindlichen Muster durch Vollziehungsverordnung bestimmt worden sind."
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-13",
-   "tier": "rechtsetzung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 8 Absatz 6 Satz 1 in Verbindung mit § 2 Absatz 2 und § 19 Nummer 11",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "Der für Inneres zuständige Staatsrat",
-   "subject": "Er legt die verbindlichen Muster der Landesdienstflagge zur See und der Landesdienstflagge für die Binnenschifffahrt fest. Erst danach dürfen diese Flaggen geführt werden.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "ostdeutsches-hoheitszeichengesetz",
-    "content/verkuendungen/ogvbl-2026-71.json … ogvbl-2026-79.json"
-   ],
-   "note": "Doppelt zu #9. Muster sind weder in der fortgeltenden HzVO noch in einer neuen Verordnung bestimmt. Die Pflicht ist unerfüllt, eine Frist ist nicht gesetzt.",
-   "quote": "Die Landesdienstflaggen dürfen erst geführt werden, wenn ihre verbindlichen Muster durch Vollziehungsverordnung bestimmt worden sind."
   },
   {
    "id": "mandate-ostdeutsche-netze-gesetz-1",
@@ -5780,118 +5584,6 @@
    "quote": "Er tritt mit Ablauf des 8. Dezember 2026 außer Kraft, soweit seine Geltung nicht zuvor verlängert oder einzelne Regelungen durch dauerhafte Vorschriften ersetzt werden."
   },
   {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-12",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "Der für Inneres zuständige Staatsrat (Staatssekretariat des Innern und für Wohnungswirtschaft)",
-   "subject": "Er kann eine neue Vollziehungsverordnung zum OHzG erlassen. Nötig ist sie praktisch, weil die fortgeltende Hoheitszeichenverordnung spätestens am 31. Dezember 2026 außer Kraft tritt.",
-   "obligation": "kann",
-   "deadline": "spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats",
-   "deadlineDate": "2026-12-31",
-   "status": "offen",
-   "evidence": [
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-    "hoheitszeichenverordnung",
-    "content/verkuendungen/ogvbl-2026-71.json … ogvbl-2026-79.json, stanzo-2026-42 … 45",
-    "knowledge/projects.json#project-hoheitszeichen"
-   ],
-   "note": "Eine neue Vollziehungsverordnung nach § 19 OHzG ist nicht belegt. Die Frist 31.12.2026 liegt nach dem Stichtag und ist offen. Bis dahin füllt die HzVO die Lücke nur übergangsweise und nur teilweise. Der Verweisfehler auf § 17 ist im Bestand weiter ungeklärt; in open-questions.json gibt es keinen Ein",
-   "quote": "Der für Inneres zuständige Staatsrat wird ermächtigt, durch Vollziehungsverordnung nähere Bestimmungen zu erlassen über"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-1",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 1 bis 3",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat (laut meta.json: Staatssekretariat des Innern und für Wohnungswirtschaft)",
-   "subject": "Nähere Bestimmungen über Maße, Proportionen, Farbtöne und Darstellungsformen der Hoheitszeichen, über amtliche Vorlagen und technische Referenzdateien sowie über die Einzelheiten der amtlichen Wappenführung.",
-   "obligation": "kann",
-   "deadline": "spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats",
-   "deadlineDate": "2026-12-31",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-    "content/verkuendungen/ogvbl-2026-70.json … ogvbl-2026-79.json, stanzo-2026-42 … 45",
-    "knowledge/projects.json#project-hoheitszeichen"
-   ],
-   "note": "Keine neue Vollziehungsverordnung nach § 19 OHzG. Nummer 1 und 3 sind in der fortgeltenden HzVO nur teilweise geregelt (§ 2 Wappenführung, § 5 Flaggenproportionen), und das nur übergangsweise. Farbtöne, Referenzdateien und barrierearme Fassungen fehlen. Die Frist 31.12.2026 läuft am Stichtag noch. D",
-   "quote": "Der für Inneres zuständige Staatsrat wird ermächtigt, durch Vollziehungsverordnung nähere Bestimmungen zu erlassen über 1. Maße, Proportionen, Farbtöne und zulässige Darstellungsformen der Hoheitszeichen, einschließlich monochromer, digital"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-2",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 4 in Verbindung mit § 15",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Regelung des Verfahrens für Genehmigungen zur Verwendung des Staatswappens durch nicht führungsberechtigte Personen oder Stellen.",
-   "obligation": "kann",
-   "deadline": "spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats",
-   "deadlineDate": "2026-12-31",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-    "content/verkuendungen/ogvbl-2026-71.json … ogvbl-2026-79.json"
-   ],
-   "note": "Das Verfahren ist nur durch die übergangsweise fortgeltende HzVO (§ 4) geregelt. Eine neue Verordnung nach § 19 Nr. 4 fehlt. Die Frist 31.12.2026 läuft noch. Korrektur zur Auftragsnotiz: Der erste auf die Verkündung am 2.9.2026 folgende Kalendermonat ist der Oktober. Die Frist für alte Genehmigungen",
-   "quote": "4. das Verfahren für Genehmigungen nach § 15,"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-3",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 5",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Regelung der Gestaltung und Verwendung von Amtsschildern, Kennzeichnungen und Dienstfahrzeugen.",
-   "obligation": "kann",
-   "deadline": "spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats",
-   "deadlineDate": "2026-12-31",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-    "knowledge/projects.json#project-hoheitszeichen"
-   ],
-   "note": "Die fortgeltende HzVO regelt Amtsschilder und Dienstfahrzeuge nur knapp und übergangsweise. Eine neue Verordnung nach § 19 Nr. 5 ist nicht verkündet. Die Frist 31.12.2026 läuft noch. Die Weiterverwendungsfrist endet am 31.10.2026, nicht am 30.9.2026.",
-   "quote": "5. die Gestaltung und Verwendung von Amtsschildern, Kennzeichnungen und Dienstfahrzeugen,"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-4",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 6",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Regelung von Formen, Größen, Umschriften, Herstellung, Beschaffung, Registrierung, Verwahrung, Verwendung, Sperrung und Vernichtung der Staatssiegel.",
-   "obligation": "kann",
-   "deadline": "spätestens jedoch mit Ablauf des dritten auf die Verkündung dieses Gesetzes folgenden Kalendermonats",
-   "deadlineDate": "2026-12-31",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-    "vwv-dienstsiegel"
-   ],
-   "note": "Die Siegelmaterie ist in der übergangsweise fortgeltenden HzVO weitgehend geregelt, Größen fehlen. Eine neue Verordnung nach § 19 Nr. 6 liegt nicht vor. Die Frist 31.12.2026 läuft noch. Die Weiterführungsfrist endet am 31.10.2026, nicht am 30.9.2026.",
-   "quote": "6. Formen, Größen, Umschriften, Herstellung, Beschaffung, Registrierung, Verwahrung, Verwendung, Sperrung und Vernichtung von Staatssiegeln,"
-  },
-  {
    "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-1",
    "tier": "ermaechtigung",
    "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
@@ -6060,88 +5752,6 @@
    ],
    "note": "Eine Verordnung zur Erhöhung des Altersvorsorgezuschusses ist weder im Normbestand noch in den Verkündungen oder im Wissenshub belegt. Eine Frist gibt es nicht, der Auftrag ist daher offen.",
    "quote": "Für Medaillenkader Ost kann der Zuschuss durch Rechtsverordnung erhöht werden."
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-5",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "norm": "Besonderes Gesetz zur Neuregelung des Hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 3",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Nähere Bestimmungen über die Einzelheiten der amtlichen Wappenführung, zum Beispiel auf Schreiben, Druckwerken, elektronischen Dokumenten, Internetseiten und Dienstfahrzeugen.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "project-hoheitszeichen"
-   ],
-   "note": "Eine Verordnung nach § 19 Nummer 3 OHzG ist nicht erlassen. Die fortgeltende Hoheitszeichenverordnung enthält nur Grundsätze der Wappenführung. Die im Auftrag genannten Einzelheiten sind damit nicht belegt geregelt.",
-   "quote": "die Einzelheiten der amtlichen Wappenführung, insbesondere auf Schreiben, Druckwerken, elektronischen Dokumenten, Internetseiten und Dienstfahrzeugen,"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-9",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "norm": "Besonderes Gesetz zur Neuregelung des Hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 7 in Verbindung mit § 9 Absatz 1 und 2",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Regelung der ständigen, regelmäßigen und besonderen Beflaggung staatlicher Dienstgebäude; dabei kann für die Amtssitze der Verfassungsorgane und anderer oberster Stellen eine ständige Beflaggung vorgesehen werden.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "verwaltungsvorschrift-des-ministerprasidenten-uber-die-befla-5f4v7g"
-   ],
-   "note": "Ständige, regelmäßige und besondere Beflaggung sind übergangsweise durch die nach Artikel 2 Absatz 2 fortgeltende Hoheitszeichenverordnung geregelt. Eine neue Vollziehungsverordnung nach § 19 Nummer 7 in Verbindung mit § 9 OHzG ist nicht erlassen.",
-   "quote": "Die Vollziehungsverordnung kann für die Amtssitze der Verfassungsorgane und anderer oberster Stellen eine ständige Beflaggung vorsehen."
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-10",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "norm": "Besonderes Gesetz zur Neuregelung des Hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 8",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Nähere Bestimmungen über Flaggenreihenfolge, Beflaggungsdauer, Trauerbeflaggung, örtliche Beflaggung und die Bekanntgabe von Beflaggungsanordnungen.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung"
-   ],
-   "note": "Alle in § 19 Nummer 8 OHzG genannten Gegenstände sind übergangsweise in der fortgeltenden Hoheitszeichenverordnung geregelt. Eine neue Verordnung auf Grundlage des OHzG fehlt. Die Regelung ist befristet und steht unter Maßgaben.",
-   "quote": "die Flaggenreihenfolge, Beflaggungsdauer, Trauerbeflaggung, örtliche Beflaggung und Bekanntgabe von Beflaggungsanordnungen sowie"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-12",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "norm": "Besonderes Gesetz zur Neuregelung des Hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 9",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Nähere Bestimmungen über die Innenbeflaggung, die protokollarische Verwendung von Flaggen und die Führung der Standarten.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung"
-   ],
-   "note": "Innenbeflaggung und protokollarische Flaggenverwendung sind übergangsweise durch die fortgeltende Hoheitszeichenverordnung geregelt. Die Führung der Standarten und eine neue Verordnung nach § 19 Nummer 9 OHzG fehlen.",
-   "quote": "die Innenbeflaggung, die protokollarische Verwendung von Flaggen und die Führung der Standarten,"
   },
   {
    "id": "mandate-betriebssportgemeinschaftengesetz-1",
@@ -7242,27 +6852,6 @@
    "quote": "Sie können diesen sowie ihren Zusammenschlüssen durch öffentlich-rechtliche Vereinbarung einzelne Aufgaben übertragen, soweit eine wirtschaftliche, leistungsfähige und bürgernahe Aufgabenwahrnehmung sichergestellt bleibt."
   },
   {
-   "id": "mandate-erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr-5",
-   "tier": "ermaechtigung",
-   "normSlug": "erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr",
-   "norm": "Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr",
-   "provision": "Artikel 1 Nummer 9 Buchstabe b (§ 7 Absatz 7 ÖPNVG)",
-   "instrument": "rechtsverordnung",
-   "instrumentLabel": "Rechtsverordnung",
-   "addressee": "Zuständiges Staatsministerium (Verkehr) im Einvernehmen mit dem für Finanzen zuständigen Staatsministerium",
-   "subject": "Rechtsverordnung über Mittelverwendung, Mittelverteilung, Abrechnung, Nachweisführung und Umlagenerhebung bei der Finanzierung des Ostdeutschen Verkehrsverbundes.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "verordnung-des-ostdeutschen-staatsministeriums-fuer-wirtschaft-arbeit-und-verkehr-zur",
-    "ostdeutsche-eisenbahn-neuordnungsgesetz"
-   ],
-   "note": "Unter content/normen gibt es seit dem 2026-03-24 keine Rechtsverordnung zu Mittelverwendung, Mittelverteilung, Abrechnung, Nachweisführung oder Umlagenerhebung beim OVV. Die Ermächtigung ist nicht überholt. Es handelt sich um eine Kann-Ermächtigung ohne Frist; offen.",
-   "quote": "Das zuständige Staatsministerium wird ermächtigt, im Einvernehmen mit dem für Finanzen zuständigen Staatsministerium das Nähere zur Mittelverwendung, Mittelverteilung, Abrechnung, Nachweisführung und Umlagenerhebung durch Rechtsverordnung z"
-  },
-  {
    "id": "mandate-erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr-6",
    "tier": "ermaechtigung",
    "normSlug": "erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr",
@@ -8358,112 +7947,6 @@
    ],
    "note": "Unter content/normen, content/verkuendungen und im Hub gibt es keine Verwaltungsvereinbarung zur Überleitung auf den OFF. Grep nach Verwaltungsvereinbarung mit Fernsehfunk traf nur OFFG und Mantelgesetz. Die Vorschrift ist eine Ermächtigung ohne Pflicht und ohne Frist; ein Abschluss ist nicht belegt",
    "quote": "Die Staatsregierung wird ermächtigt, mit dem Ostdeutschen Fernsehfunk, anderen Rundfunkanstalten, dem ZDF, dem Deutschlandradio, Landesmedienanstalten, Netzbetreibern und sonstigen Beteiligten Verwaltungsvereinbarungen zur geordneten Überle"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-15",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 10",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "Der für Inneres zuständige Staatsrat",
-   "subject": "Er kann die Ausführung der Landeskennung festlegen und die bundesrechtlich zugelassenen oder bekannt gemachten Muster der landesbezogenen deutschen Handelsflagge veröffentlichen.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "content/verkuendungen/stanzo-2026-42.json … stanzo-2026-45.json"
-   ],
-   "note": "Keine Festlegung der Landeskennung und keine Veröffentlichung bundesrechtlich zugelassener Muster belegt. Eine bundesrechtliche Zulassung ist im Bestand ebenfalls nicht belegt. Keine Frist.",
-   "quote": "sowie die Veröffentlichung bundesrechtlich zugelassener oder bekannt gemachter Muster der landesbezogenen deutschen Handelsflagge"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-8",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 10 in Verbindung mit § 8 Absatz 1 und 2",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Ausführung der Landeskennung für die landesbezogene deutsche Handelsflagge (Farbwerte, Proportionen, Anordnung) im bundesrechtlichen Gestaltungsrahmen und Veröffentlichung bundesrechtlich zugelassener Muster.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "content/verkuendungen/ogvbl-2026-71.json … ogvbl-2026-79.json, stanzo-2026-42 … 45"
-   ],
-   "note": "Kein Beleg für eine Regelung nach § 19 Nr. 10 zur Ausführung der Landeskennung. Keine Frist, auch keine mittelbare, weil die fortgeltende HzVO das Thema nicht regelt.",
-   "quote": "10. die Ausführung der Landeskennung nach § 8 Absatz 2 innerhalb des bundesrechtlich bestimmten Gestaltungsrahmens, insbesondere ihre Farbwerte, Proportionen und Anordnung, sowie die Veröffentlichung bundesrechtlich zugelassener oder bekann"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-14",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 2",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "Der für Inneres zuständige Staatsrat",
-   "subject": "Er kann amtliche Vorlagen und technische Referenzdateien der Hoheitszeichen herstellen und veröffentlichen lassen und das Verfahren dafür regeln.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "content/verkuendungen/stanzo-2026-42.json … stanzo-2026-45.json, ogvbl-2026-71 … 79",
-    "knowledge/projects.json#project-hoheitszeichen"
-   ],
-   "note": "Weder eine Veröffentlichung amtlicher Vorlagen oder Referenzdateien noch eine Verfahrensregelung nach § 19 Nr. 2 ist belegt. Keine Frist.",
-   "quote": "die Herstellung und Veröffentlichung amtlicher Vorlagen und technischer Referenzdateien,"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-16",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 19 Nummer 6",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "Der für Inneres zuständige Staatsrat",
-   "subject": "Er kann Registrierung, Verwahrung, Sperrung und Vernichtung der Staatssiegel regeln und damit einen Siegelnachweis einrichten.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts"
-   ],
-   "note": "Ein dezentraler Siegelnachweis besteht über § 24 der fortgeltenden HzVO, aber nur übergangsweise und nicht als zentrales Register. Eine neue Regelung nach § 19 Nr. 6 fehlt. Keine eigene Frist, mittelbar endet die Übergangsregelung am 31.12.2026.",
-   "quote": "Formen, Größen, Umschriften, Herstellung, Beschaffung, Registrierung, Verwahrung, Verwendung, Sperrung und Vernichtung von Staatssiegeln,"
-  },
-  {
-   "id": "mandate-ostdeutsches-hoheitszeichengesetz-6",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-hoheitszeichengesetz",
-   "norm": "OHzG",
-   "provision": "§ 9 Absatz 2",
-   "instrument": "vollziehungsverordnung",
-   "instrumentLabel": "Vollziehungsverordnung",
-   "addressee": "der für Inneres zuständige Staatsrat",
-   "subject": "Mögliche Anordnung einer ständigen Beflaggung für die Amtssitze der Verfassungsorgane und anderer oberster Stellen.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "teilweise",
-   "evidence": [
-    "hoheitszeichenverordnung",
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts"
-   ],
-   "note": "Eine ständige Beflaggung ist nur durch § 7 der fortgeltenden HzVO vorgesehen, mit abweichendem Adressatenkreis und befristet. Keine neue Verordnung nach § 9 Abs. 2 OHzG. Keine eigene Frist.",
-   "quote": "Die Vollziehungsverordnung kann für die Amtssitze der Verfassungsorgane und anderer oberster Stellen eine ständige Beflaggung vorsehen."
   },
   {
    "id": "mandate-ostdeutsche-netze-gesetz-5",
@@ -12173,13 +11656,14 @@
    "obligation": "muss",
    "deadline": "innerhalb von drei Monaten nach ihrer konstituierenden Sitzung",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "teilweise",
    "evidence": [
     "inst-landesenergiewerke-ost",
     "inst-ostdeutsche-netze",
-    "Gesetze/StAnzO.2026Nr.34.html"
+    "Gesetze/StAnzO.2026Nr.34.html",
+    "source-stanzo-2026-68"
    ],
-   "note": "Für keine der beiden Anstalten ist eine Vorstandsbestellung belegt. Die Frist ist nicht berechenbar, weil der Tag der konstituierenden Sitzung nicht belegt ist.",
+   "note": "Für keine der beiden Anstalten ist eine Vorstandsbestellung belegt. Die Frist ist nicht berechenbar, weil der Tag der konstituierenden Sitzung nicht belegt ist. Teilweise belegt durch StAnzO. 2026 Nr. 68 vom 16. Dezember 2026.",
    "quote": "Die Verwaltungsräte bestellen innerhalb von drei Monaten nach ihrer konstituierenden Sitzung die jeweiligen Vorstände."
   },
   {
@@ -14023,30 +13507,6 @@
    "quote": "Beim Landtag wird eine öffentliche Liste der beim Landtag an Gesetzgebungsverfahren beteiligten natürlichen und juristischen Personen und von deren Organen und Vertretern eingerichtet (Beteiligtentransparenzdokumentation). Die Beteiligtentr"
   },
   {
-   "id": "mandate-gesetz-uber-die-unabhangige-polizei-beschwerdeund-ermittlung-1e9bzwo-3",
-   "tier": "vollzug",
-   "normSlug": "gesetz-uber-die-unabhangige-polizei-beschwerdeund-ermittlung-1e9bzwo",
-   "norm": "Gesetz über die unabhängige Polizei-Beschwerde- und Ermittlungsstelle und die verpflichtende Nutzung körpernah getragener Bild- und Tonaufzeichnungsgeräte",
-   "provision": "Artikel 1 Nummer 1 (§ 98 Absatz 2 Satz 2 PolVDG)",
-   "instrument": "sonstiges",
-   "instrumentLabel": "Sonstiger Vollzugsakt",
-   "addressee": "Unabhängige Polizei-Beschwerde- und Ermittlungsstelle beim Landtag",
-   "subject": "Erlass einer Geschäftsordnung der Stelle.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "gesetz-uber-die-unabhangige-polizei-beschwerdeund-ermittlung-1e9bzwo/versions/2026-03-23.json",
-    "content/normen/*/meta.json",
-    "knowledge/",
-    "polizeibeschwerdestellengesetz",
-    "ogvbl-2026-88"
-   ],
-   "note": "Auswertungsstand 12. September 2026. Keine Geschäftsordnung im Bestand und kein Hub-Beleg. Am 13. November 2026 ist das Polizeibeschwerdestellengesetz durch OGVBl. 2026 Nr. 88 verkündet; es tritt am 1. Dezember 2026 in Kraft. Danach gibt sich die Beschwerdestelle eine zu veröffentlichende Geschäftsordnung (§ 20 Absatz 1); eine bestehende Geschäftsordnung gilt fort, bis sie angepasst ist, längstens sechs Monate nach Inkrafttreten (Artikel 3 Absatz 3).",
-   "quote": "Sie gibt sich eine Geschäftsordnung."
-  },
-  {
    "id": "mandate-gesetz-uber-die-unabhangige-polizei-beschwerdeund-ermittlung-1e9bzwo-5",
    "tier": "vollzug",
    "normSlug": "gesetz-uber-die-unabhangige-polizei-beschwerdeund-ermittlung-1e9bzwo",
@@ -15461,27 +14921,6 @@
    ],
    "note": "Der Verwaltungsrat hat Beschlüsse gefasst, ist also gebildet. Wer ihm angehört, wer entsandt hat und ob die Stimmenmehrheit nach § 6 Abs. 3 bei Freistaat und kommunalen Körperschaften liegt, ist nicht belegt. Die Satzung nach § 6 Abs. 4 fehlt ebenfalls. Deshalb teilweise.",
    "quote": "Dem Verwaltungsrat gehören Vertreter:innen des Freistaates, der Bezirke, der Kommunen, der Beschäftigten sowie sachkundige Personen an. (3) Die Mehrheit der Stimmen muss beim Freistaat Ostdeutschland und den kommunalen Körperschaften liegen"
-  },
-  {
-   "id": "mandate-landesenergiewerke-gesetz-5",
-   "tier": "vollzug",
-   "normSlug": "landesenergiewerke-gesetz",
-   "norm": "LEW-Gesetz",
-   "provision": "§ 9 Absatz 3",
-   "instrument": "bekanntmachung",
-   "instrumentLabel": "Bekanntmachung",
-   "addressee": "Nicht ausdrücklich bestimmt (naheliegend: Landesenergiewerke Ost)",
-   "subject": "Die Satzung muss im Staatsanzeiger für den Freistaat Ostdeutschland bekannt gemacht werden.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "content/verkuendungen/stanzo-2026-34.json … stanzo-2026-45.json",
-    "landesenergiewerke-gesetz/versions/2026-09-12.json"
-   ],
-   "note": "Im Staatsanzeiger-Bestand bis Nr. 45 ist keine Satzung bekannt gemacht. Weil die Bekanntmachung die Genehmigung voraussetzt und diese nach Artikel 5 Abs. 3 Paketgesetz erst bis 21. Januar 2027 fällig ist, gibt es keinen Fristablauf. Wer bekannt machen muss, bleibt offen.",
-   "quote": "Die Satzung ist im Staatsanzeiger für den Freistaat Ostdeutschland bekanntzumachen."
   },
   {
    "id": "mandate-bekanntmachung-landesnetz-ost-und-ostdeutschlandtakt-6",
@@ -22848,50 +22287,6 @@
    "quote": "Der Freistaat kann einen Landestrainerpool bilden."
   },
   {
-   "id": "mandate-ostdeutsches-tariftreueund-vergabegesetz-4",
-   "tier": "vollzug",
-   "normSlug": "ostdeutsches-tariftreueund-vergabegesetz",
-   "norm": "OstTVgGe",
-   "provision": "Abschnitt 4 § 8 Absatz 1",
-   "instrument": "bekanntmachung",
-   "instrumentLabel": "Bekanntmachung",
-   "addressee": "zuständiges Staatsministerium",
-   "subject": "Öffentliche Bekanntmachung von Mustern für Tariftreueerklärungen, deren Verwendung Auftraggeber und Genehmigungsbehörden dann verlangen können.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "ostdeutsches-tariftreueund-vergabegesetz/versions/2026-01-26.json",
-    "grep Gesetze/*.md, content/verkuendungen/*.json, content/normen/*/meta.json",
-    "knowledge/*.json"
-   ],
-   "note": "Im Bestand ist keine öffentliche Bekanntmachung von Mustern für Tariftreueerklärungen belegt: nicht im Staatsanzeiger, nicht als eigener Normordner und nicht im Hub. Die Bekanntmachung ist eine Kann-Handlung ohne Frist. Der Auftrag stimmt inhaltlich mit #6 überein.",
-   "quote": "Hat das zuständige Staatsministerium Muster zur Abgabe von Tariftreueerklärungen öffentlich bekannt gemacht, kann der Auftraggeber beziehungsweise die Genehmigungsbehörde nach dem Personenbeförderungsgesetz verlangen, dass die beauftragten "
-  },
-  {
-   "id": "mandate-ostdeutsches-tariftreueund-vergabegesetz-6",
-   "tier": "vollzug",
-   "normSlug": "ostdeutsches-tariftreueund-vergabegesetz",
-   "norm": "OstTVgGe",
-   "provision": "Abschnitt 4 § 8 Absatz 1 (zweite Zählung § 8, „Nachweise“)",
-   "instrument": "bekanntmachung",
-   "instrumentLabel": "Bekanntmachung",
-   "addressee": "zuständiges Staatsministerium",
-   "subject": "Öffentliche Bekanntmachung von Mustern für Tariftreueerklärungen, auf die Auftraggeber und Genehmigungsbehörden nach dem Personenbeförderungsgesetz die beauftragten Unternehmen verpflichten können.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "ostdeutsches-tariftreueund-vergabegesetz/versions/2026-01-26.json",
-    "content/verkuendungen/ogvbl-2026-07.json",
-    "knowledge/*.json"
-   ],
-   "note": "Der Auftrag stimmt inhaltlich mit #4 überein. Eine öffentliche Bekanntmachung von Mustern für Tariftreueerklärungen ist weder im Normbestand noch in den Verkündungen oder im Wissenshub belegt. Es handelt sich um eine Kann-Handlung ohne Frist. Das Gesetz ist seit der Stammfassung unverändert, der Auf",
-   "quote": "Hat das zuständige Staatsministerium Muster zur Abgabe von Tariftreueerklärungen öffentlich bekannt gemacht, kann der Auftraggeber beziehungsweise die Genehmigungsbehörde nach dem Personenbeförderungsgesetz verlangen, dass die beauftragten "
-  },
-  {
    "id": "mandate-staatsverfassung-des-freistaates-ostdeutschland-105",
    "tier": "vollzug",
    "normSlug": "staatsverfassung-des-freistaates-ostdeutschland",
@@ -26430,9 +25825,10 @@
    "evidence": [
     "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json",
     "Gesetze/StAnzO.2026Nr.34.html",
-    "content/verkuendungen/stanzo-2026-39.json"
+    "content/verkuendungen/stanzo-2026-39.json",
+    "source-stanzo-2026-68"
    ],
-   "note": "Für die Vorstandsbestellung besteht keine Bekanntmachungspflicht, im Bestand ist sie nicht belegt. Die Frist aus Artikel 5 Abs. 2 Paketgesetz läuft drei Monate ab der konstituierenden Sitzung. Diese kann frühestens nach dem 21. Juli 2026 stattgefunden haben, sodass die Frist frühestens am 21. Oktobe",
+   "note": "Für die Vorstandsbestellung besteht keine Bekanntmachungspflicht, im Bestand ist sie nicht belegt. Die Frist aus Artikel 5 Abs. 2 Paketgesetz läuft drei Monate ab der konstituierenden Sitzung. Diese kann frühestens nach dem 21. Juli 2026 stattgefunden haben, sodass die Frist frühestens am 21. Oktobe Teilweise belegt durch StAnzO. 2026 Nr. 68 vom 16. Dezember 2026.",
    "quote": "Der Vorstand besteht aus mindestens zwei Personen. Dabei sind die Bereiche Wärme, Erzeugung, Speicher, Finanzen, Personal und Transformation angemessen abzudecken. [...] Der Vorstand wird vom Verwaltungsrat bestellt und abberufen."
   },
   {
@@ -26451,9 +25847,10 @@
    "status": "nicht-pruefbar",
    "evidence": [
     "landesenergiewerke-gesetz/versions/2026-09-12.json",
-    "Gesetze/StAnzO.2026Nr.35.html"
+    "Gesetze/StAnzO.2026Nr.35.html",
+    "source-stanzo-2026-69"
    ],
-   "note": "Die Bildung des Beirats muss nicht veröffentlicht werden, und im Bestand gibt es keinen Beleg. Weil keine Pflicht zur Bekanntmachung besteht, lässt das Fehlen keinen Schluss auf Nichterfüllung zu. Eine Frist gibt es nicht.",
+   "note": "Die Bildung des Beirats muss nicht veröffentlicht werden, und im Bestand gibt es keinen Beleg. Weil keine Pflicht zur Bekanntmachung besteht, lässt das Fehlen keinen Schluss auf Nichterfüllung zu. Eine Frist gibt es nicht. Teilweise belegt durch StAnzO. 2026 Nr. 69 vom 16. Dezember 2026.",
    "quote": "Bei den Landesenergiewerken Ost wird ein Energie- und Wärmebeirat gebildet."
   },
   {
@@ -31112,9 +30509,10 @@
     "energie-und-waermevergesellschaftungsgesetz",
     "ostdeutsches-verkehrsvergesellschaftungsgesetz",
     "zinnwald-vergesellschaftungsgesetz",
-    "Gesetze/StAnzO. 2026 Nr. 24.html"
+    "Gesetze/StAnzO. 2026 Nr. 24.html",
+    "source-stanzo-2026-48"
    ],
-   "note": "Für Wohnen, Energie und Wärme sowie Verkehr ist § 13 VergRG verdrängt, weil die Anwendungsgesetze eigene Bekanntgabe- und Mitteilungsregeln haben. Offen bleibt die Unterrichtung der vom Zinnwald-Gesetz betroffenen Personen. Sie muss nach § 13 Abs. 1 nur „in geeigneter Weise“ erfolgen, also nicht amt",
+   "note": "Für Wohnen, Energie und Wärme sowie Verkehr ist § 13 VergRG verdrängt, weil die Anwendungsgesetze eigene Bekanntgabe- und Mitteilungsregeln haben. Offen bleibt die Unterrichtung der vom Zinnwald-Gesetz betroffenen Personen. Sie muss nach § 13 Abs. 1 nur „in geeigneter Weise“ erfolgen, also nicht amt Teilweise belegt durch StAnzO. 2026 Nr. 48 vom 16. Dezember 2026.",
    "quote": "soll die Vergesellschaftungsbehörde die durch das Anwendungsgesetz betroffenen Personen über Art und Umfang der gesetzlichen Vergesellschaftung in geeigneter Weise unterrichten."
   },
   {
@@ -33371,13 +32769,6 @@
    "duplicateOf": "mandate-ostdeutsche-netze-gesetz-13"
   },
   {
-   "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-29",
-   "tier": "fristgebunden",
-   "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
-   "provision": "Artikel 3 § 9 Absatz 1 in Verbindung mit Artikel 5 Absatz 3",
-   "duplicateOf": "mandate-landesenergiewerke-gesetz-1"
-  },
-  {
    "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-30",
    "tier": "fristgebunden",
    "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
@@ -33462,13 +32853,6 @@
    "duplicateOf": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-5"
   },
   {
-   "id": "mandate-kreis-und-bezirksneuordnungsgesetz-19",
-   "tier": "fristgebunden",
-   "normSlug": "kreis-und-bezirksneuordnungsgesetz",
-   "provision": "Artikel 1 § 16 Absatz 4 und 5",
-   "duplicateOf": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-7"
-  },
-  {
    "id": "mandate-ostdeutsche-eisenbahn-neuordnungsgesetz-5",
    "tier": "rechtsetzung",
    "normSlug": "ostdeutsche-eisenbahn-neuordnungsgesetz",
@@ -33488,13 +32872,6 @@
    "normSlug": "besonderes-gesetz-ueber-wohnen-gesundheit-und-pflege",
    "provision": "Artikel 1 § 31 Absatz 2 Nummer 1 in Verbindung mit § 3 Absatz 1 und § 25",
    "duplicateOf": "mandate-soziale-grundversorgungsgesetz-7"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-1",
-   "tier": "rechtsetzung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 2 Absatz 2 in Verbindung mit § 8 Absatz 6 und § 19 Nummer 11",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-9"
   },
   {
    "id": "mandate-gesetz-uber-den-kulturpass-fur-junge-erwachsene-im-freistaat-ostdeutschland-8",
@@ -33740,48 +33117,6 @@
    "normSlug": "besonderes-gesetz-ueber-wohnen-gesundheit-und-pflege",
    "provision": "Artikel 1 § 31 Absatz 2 Nummer 6",
    "duplicateOf": "mandate-soziale-grundversorgungsgesetz-12"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-3",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 1",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-1"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-13",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 10",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-8"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-4",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 2",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-14"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-6",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 4",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-2"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-7",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 5",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-3"
-  },
-  {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-8",
-   "tier": "ermaechtigung",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 19 Nummer 6",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-4"
   },
   {
    "id": "mandate-boom-europe-umsetzungsgesetz-8",
@@ -34351,13 +33686,6 @@
    "duplicateOf": "mandate-ostdeutsches-krankenhaussicherungsund-rekommunalisierungsfondsgesetz-15"
   },
   {
-   "id": "mandate-besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts-11",
-   "tier": "fristgebunden",
-   "normSlug": "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
-   "provision": "Artikel 1 (OHzG) § 9 Absatz 1",
-   "duplicateOf": "mandate-ostdeutsches-hoheitszeichengesetz-5"
-  },
-  {
    "id": "mandate-boom-europe-umsetzungsgesetz-9",
    "tier": "vollzug",
    "normSlug": "boom-europe-umsetzungsgesetz",
@@ -34496,13 +33824,6 @@
    "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
    "provision": "Artikel 3 § 6 Absätze 2 bis 4",
    "duplicateOf": "mandate-landesenergiewerke-gesetz-13"
-  },
-  {
-   "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-31",
-   "tier": "vollzug",
-   "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
-   "provision": "Artikel 3 § 9 Absatz 3",
-   "duplicateOf": "mandate-landesenergiewerke-gesetz-5"
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-39",
@@ -34930,13 +34251,6 @@
    "normSlug": "gesetz-zur-einfuhrung-eines-bildungsfreistellungsgesetzes",
    "provision": "Artikel 1 § 7 Absatz 3 (OstBFG)",
    "duplicateOf": "mandate-gesetz-uber-den-anspruch-auf-bildungsfreistellung-im-freistaat-ostdeutschland-3"
-  },
-  {
-   "id": "mandate-gesetz-zur-einfuhrung-eines-tariftreueund-vergabegesetzes-5",
-   "tier": "vollzug",
-   "normSlug": "gesetz-zur-einfuhrung-eines-tariftreueund-vergabegesetzes",
-   "provision": "Artikel 1, Abschnitt 4, § 8 Absatz 1 OstTVgGe",
-   "duplicateOf": "mandate-ostdeutsches-tariftreueund-vergabegesetz-4"
   },
   {
    "id": "mandate-gesetz-zur-errichtung-der-interflug-12",
@@ -36363,19 +35677,25 @@
    "deadlineDate": "2027-01-15",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 15.10.2026",
-   "asOf": "2026-11-19",
-   "status": "offen",
+   "asOf": "2026-12-16",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-82",
      "locator": "Artikel 12 Absatz 2",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§ 1, § 2 Absatz 2 Satz 1 und § 10, PDF S. 2–3 und 6",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-82"
+    "source-ogvbl-2026-82",
+    "source-ogvbl-2026-109"
    ],
-   "note": "Kalenderziel aus der genannten Ausgangsvorschrift. Eine Verschiebung wegen des Fristendes an einem arbeitsfreien Tag ist im Einzelfall zu prüfen."
+   "note": "Kalenderziel aus der genannten Ausgangsvorschrift. Eine Verschiebung wegen des Fristendes an einem arbeitsfreien Tag ist im Einzelfall zu prüfen. Teilweise belegt durch OGVBl. 2026 Nr. 109 vom 16. Dezember 2026."
   },
   {
    "id": "mandate-ogvbl-82-rohstoffwerke-satzung",
@@ -36483,19 +35803,31 @@
    "deadlineDate": "2027-01-01",
    "validFrom": "2026-10-15",
    "trigger": "Vorbereitungsvorschriften seit 15.10.2026; vorgesehener Leistungsbeginn 01.01.2027",
-   "asOf": "2026-11-19",
-   "status": "offen",
+   "asOf": "2026-12-16",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-83",
      "locator": "Artikel 1 § 10 Abs. 1, PDF S. 10; § 3 Abs. 1, PDF S. 4",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-116",
+     "locator": "§§ 1 bis 6 (PDF S. 2–5)",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-77",
+     "locator": "Nummern 1 und 2, Anlage Nummern 1 und 2 (PDF S. 2 und 4)",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-83"
+    "source-ogvbl-2026-83",
+    "source-ogvbl-2026-116",
+    "source-stanzo-2026-77"
    ],
-   "note": ""
+   "note": "Teilweise belegt durch OGVBl. 2026 Nr. 116 und StAnzO. 2026 Nr. 77 vom 16. Dezember 2026."
   },
   {
    "id": "mandate-ogvbl-87-ausbildungspruefungsordnung",
@@ -36556,36 +35888,6 @@
     "source-ogvbl-2026-87"
    ],
    "note": ""
-  },
-  {
-   "id": "mandate-ogvbl-88-ermittlungspersonen-und-geschaeftsordnung",
-   "tier": "fristgebunden",
-   "normSlug": "polizeibeschwerdestellengesetz",
-   "versionId": "2026-12-01",
-   "norm": "OGVBl. 2026 Nr. 88",
-   "provision": "Artikel 1 § 13 Absatz 1",
-   "instrument": "rechtsverordnung",
-   "instrumentLabel": "Rechtsverordnung",
-   "addressee": "Staatsrat",
-   "subject": "Rechtsverordnung über die Bestimmung von Ermittlungspersonen erlassen.",
-   "obligation": "muss",
-   "deadline": "Innerhalb von sechs Monaten nach Inkrafttreten",
-   "deadlineDate": "2027-06-01",
-   "validFrom": "2026-12-01",
-   "trigger": "Inkrafttreten am 01.12.2026",
-   "asOf": "2026-11-19",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-88",
-     "locator": "Artikel 1 § 13 Absatz 1",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-88"
-   ],
-   "note": "Kalenderziel aus der genannten Ausgangsvorschrift. Eine Verschiebung wegen des Fristendes an einem arbeitsfreien Tag ist im Einzelfall zu prüfen."
   },
   {
    "id": "mandate-ogvbl-89-digitalisierungsplan",
@@ -37120,66 +36422,6 @@
    "note": ""
   },
   {
-   "id": "mandate-ogvbl-82-generationenfonds",
-   "tier": "fristgebunden",
-   "normSlug": "rohstoffwirtschafts-neuordnungsgesetz",
-   "versionId": "2026-10-15",
-   "norm": "OGVBl. 2026 Nr. 82",
-   "provision": "Artikel 12 Absatz 7",
-   "instrument": "errichtungsakt",
-   "instrumentLabel": "Errichtungs-/Aufbauakt",
-   "addressee": "Zuständiges Staatssekretariat",
-   "subject": "Zukunfts- und Generationenfonds Ost organisatorisch einrichten.",
-   "obligation": "muss",
-   "deadline": "Binnen drei Monaten nach Inkrafttreten",
-   "deadlineDate": "2027-01-15",
-   "validFrom": "2026-10-15",
-   "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-11-19",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-82",
-     "locator": "Artikel 12 Absatz 7",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-82"
-   ],
-   "note": ""
-  },
-  {
-   "id": "mandate-ogvbl-82-versorgungsfonds",
-   "tier": "fristgebunden",
-   "normSlug": "rohstoffwirtschafts-neuordnungsgesetz",
-   "versionId": "2026-10-15",
-   "norm": "OGVBl. 2026 Nr. 82",
-   "provision": "Artikel 12 Absatz 7",
-   "instrument": "errichtungsakt",
-   "instrumentLabel": "Errichtungs-/Aufbauakt",
-   "addressee": "Zuständiges Staatssekretariat",
-   "subject": "Versorgungsfonds Ost organisatorisch einrichten.",
-   "obligation": "muss",
-   "deadline": "Binnen drei Monaten nach Inkrafttreten",
-   "deadlineDate": "2027-01-15",
-   "validFrom": "2026-10-15",
-   "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-11-19",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-82",
-     "locator": "Artikel 12 Absatz 7",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-82"
-   ],
-   "note": ""
-  },
-  {
    "id": "mandate-ogvbl-82-wertgutachten",
    "tier": "fristgebunden",
    "normSlug": "rohstoffwirtschafts-neuordnungsgesetz",
@@ -37201,36 +36443,6 @@
     {
      "sourceId": "source-ogvbl-2026-82",
      "locator": "Artikel 12 Absatz 5",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-82"
-   ],
-   "note": ""
-  },
-  {
-   "id": "mandate-ogvbl-82-anlageauftrag",
-   "tier": "fristgebunden",
-   "normSlug": "rohstoffwirtschafts-neuordnungsgesetz",
-   "versionId": "2026-10-15",
-   "norm": "OGVBl. 2026 Nr. 82",
-   "provision": "Artikel 12 Absatz 13",
-   "instrument": "verwaltungsvorschrift",
-   "instrumentLabel": "Verwaltungsvorschrift",
-   "addressee": "Zuständiges Staatssekretariat",
-   "subject": "Anlageauftrag und Anlagerichtlinien der beiden Fonds erstmals erlassen.",
-   "obligation": "muss",
-   "deadline": "Innerhalb von sechs Monaten nach Inkrafttreten",
-   "deadlineDate": "2027-04-15",
-   "validFrom": "2026-10-15",
-   "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-11-19",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-82",
-     "locator": "Artikel 12 Absatz 13",
      "role": "primary"
     }
    ],
@@ -37363,7 +36575,7 @@
    "id": "mandate-ogvbl-86-kontaktbereich",
    "tier": "fristgebunden",
    "normSlug": "volkspolizeiorganisationsgesetz",
-   "versionId": "2026-12-01",
+   "versionId": "2026-12-15",
    "norm": "OGVBl. 2026 Nr. 86",
    "provision": "Artikel 1 § 17 Absatz 1",
    "instrument": "organbestellung",
@@ -37375,7 +36587,7 @@
    "deadlineDate": "2026-12-31",
    "validFrom": "2026-12-01",
    "trigger": "Inkrafttreten am 2026-12-01",
-   "asOf": "2026-11-19",
+   "asOf": "2026-12-16",
    "status": "offen",
    "sourceRefs": [
     {
@@ -37393,7 +36605,7 @@
    "id": "mandate-ogvbl-86-organisationsverordnung",
    "tier": "fristgebunden",
    "normSlug": "volkspolizeiorganisationsgesetz",
-   "versionId": "2026-12-01",
+   "versionId": "2026-12-15",
    "norm": "OGVBl. 2026 Nr. 86",
    "provision": "Artikel 1 § 16",
    "instrument": "rechtsverordnung",
@@ -37405,7 +36617,7 @@
    "deadlineDate": "",
    "validFrom": "2026-12-01",
    "trigger": "Erlass der jeweiligen Verordnung",
-   "asOf": "2026-11-19",
+   "asOf": "2026-12-16",
    "status": "offen",
    "sourceRefs": [
     {
@@ -37416,66 +36628,6 @@
    ],
    "evidence": [
     "source-ogvbl-2026-86"
-   ],
-   "note": ""
-  },
-  {
-   "id": "mandate-ogvbl-88-geschaeftsordnung",
-   "tier": "fristgebunden",
-   "normSlug": "einfuehrung-polizeibeschwerdestellengesetz",
-   "versionId": "2026-12-01",
-   "norm": "OGVBl. 2026 Nr. 88",
-   "provision": "Artikel 3 Absatz 3",
-   "instrument": "satzung",
-   "instrumentLabel": "Satzung",
-   "addressee": "Beschwerdestelle",
-   "subject": "Geschäftsordnung der fortbestehenden Polizei-Beschwerdestelle anpassen.",
-   "obligation": "muss",
-   "deadline": "Bisherige Geschäftsordnung längstens sechs Monate nach Inkrafttreten",
-   "deadlineDate": "2027-06-01",
-   "validFrom": "2026-12-01",
-   "trigger": "Inkrafttreten am 2026-12-01",
-   "asOf": "2026-11-19",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-88",
-     "locator": "Artikel 3 Absatz 3",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-88"
-   ],
-   "note": ""
-  },
-  {
-   "id": "mandate-ogvbl-94-kritis-bestimmung",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-kritis-gesetz",
-   "versionId": "2026-11-14",
-   "norm": "OGVBl. 2026 Nr. 94",
-   "provision": "Artikel 1 § 3 Absatz 2",
-   "instrument": "rechtsverordnung",
-   "instrumentLabel": "Rechtsverordnung",
-   "addressee": "Staatsrat",
-   "subject": "Kritische Infrastrukturen durch Rechtsverordnung bestimmen.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "validFrom": "2026-11-14",
-   "trigger": "Inkrafttreten am 2026-11-14",
-   "asOf": "2026-11-19",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-94",
-     "locator": "Artikel 1 § 3 Absatz 2",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-94"
    ],
    "note": ""
   },
@@ -37735,19 +36887,25 @@
    "deadlineDate": "2027-03-31",
    "validFrom": "2027-01-01",
    "trigger": "Geltung ab 1. Januar 2027",
-   "asOf": "2026-12-14",
-   "status": "offen",
+   "asOf": "2026-12-16",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-100",
      "locator": "Artikel 8 Absatz 3",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-70",
+     "locator": "Abschnitt I und III, Anlage 1 (Prüfblatt) und Anlage 2 (Ergebnisbericht an den Staatsrat), PDF S. 2–5",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-100"
+    "source-ogvbl-2026-100",
+    "source-stanzo-2026-70"
    ],
-   "note": ""
+   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 70 vom 16. Dezember 2026."
   },
   {
    "id": "mandate-ogvbl-100-bezuege",
@@ -37765,19 +36923,25 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Geltung ab 1. Januar 2027",
-   "asOf": "2026-12-14",
-   "status": "offen",
+   "asOf": "2026-12-16",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-100",
      "locator": "Artikel 8 Absatz 4",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-72",
+     "locator": "Einleitung („Zum Vollzug der Artikel 3, 4 und 8“), Abschnitte I bis III und Anlagen 1 und 2, PDF S. 2–5",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-100"
+    "source-ogvbl-2026-100",
+    "source-stanzo-2026-72"
    ],
-   "note": ""
+   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 72 vom 16. Dezember 2026."
   },
   {
    "id": "mandate-ogvbl-101-energiegesellschaft",
@@ -37810,66 +36974,6 @@
    "note": ""
   },
   {
-   "id": "mandate-ogvbl-101-ausbauleitlinie",
-   "tier": "vollzug",
-   "normSlug": "landesenergiewerke-gesetz",
-   "versionId": "2026-12-15",
-   "norm": "OGVBl. 2026 Nr. 101",
-   "provision": "Artikel 1, § 3c Absätze 1 und 2",
-   "instrument": "plan",
-   "instrumentLabel": "Plan",
-   "addressee": "Verwaltungsrat der Landesenergiewerke Ost",
-   "subject": "Nach Anhörung des Energie- und Wärmebeirats die Leitlinie zum Windenergieausbau und zur Tätigkeit der Gesellschaft erlassen.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "validFrom": "2026-12-15",
-   "trigger": "Geltung ab 15. Dezember 2026",
-   "asOf": "2026-12-14",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-101",
-     "locator": "Artikel 1, § 3c Absätze 1 und 2",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-101"
-   ],
-   "note": ""
-  },
-  {
-   "id": "mandate-ogvbl-101-bekanntmachung-leitlinie",
-   "tier": "vollzug",
-   "normSlug": "landesenergiewerke-gesetz",
-   "versionId": "2026-12-15",
-   "norm": "OGVBl. 2026 Nr. 101",
-   "provision": "Artikel 1, § 3c Absatz 3",
-   "instrument": "bekanntmachung",
-   "instrumentLabel": "Bekanntmachung",
-   "addressee": "Vorstand der Landesenergiewerke Ost",
-   "subject": "Leitlinie und Änderungen im Staatsanzeiger bekannt machen.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "validFrom": "2026-12-15",
-   "trigger": "Erlass oder Änderung der Leitlinie",
-   "asOf": "2026-12-14",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-101",
-     "locator": "Artikel 1, § 3c Absatz 3",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-101"
-   ],
-   "note": ""
-  },
-  {
    "id": "mandate-ogvbl-102-vergabebericht",
    "tier": "fristgebunden",
    "normSlug": "ostdeutsches-vergabegesetz",
@@ -37885,49 +36989,25 @@
    "deadlineDate": "",
    "validFrom": "2026-12-15",
    "trigger": "Geltung ab 15. Dezember 2026",
-   "asOf": "2026-12-14",
-   "status": "offen",
+   "asOf": "2026-12-16",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-102",
      "locator": "Artikel 3, § 9 Absätze 1, 3 und 4",
      "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-102"
-   ],
-   "note": ""
-  },
-  {
-   "id": "mandate-ogvbl-102-tariftreuemuster",
-   "tier": "vollzug",
-   "normSlug": "ostdeutsches-tariftreueund-vergabegesetz",
-   "versionId": "2027-02-01",
-   "norm": "OGVBl. 2026 Nr. 102",
-   "provision": "Artikel 4, § 8a Absatz 1",
-   "instrument": "sonstiges",
-   "instrumentLabel": "Sonstiger Vollzugsakt",
-   "addressee": "Für Arbeit zuständiges Staatssekretariat",
-   "subject": "Einheitliche Muster für Tariftreueerklärungen unentgeltlich elektronisch bereitstellen.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "validFrom": "2027-02-01",
-   "trigger": "Geltung ab 1. Februar 2027",
-   "asOf": "2026-12-14",
-   "status": "offen",
-   "sourceRefs": [
+    },
     {
-     "sourceId": "source-ogvbl-2026-102",
-     "locator": "Artikel 4, § 8a Absatz 1",
-     "role": "primary"
+     "sourceId": "source-stanzo-2026-56",
+     "locator": "Ziffer VI Nummern 1 bis 4 mit Anlage 4, PDF S. 5–6 und 8–9",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-102"
+    "source-ogvbl-2026-102",
+    "source-stanzo-2026-56"
    ],
-   "note": ""
+   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 56 vom 16. Dezember 2026."
   },
   {
    "id": "mandate-ogvbl-102-selbstaendigenhilfe",
@@ -37945,19 +37025,31 @@
    "deadlineDate": "",
    "validFrom": "2027-03-01",
    "trigger": "Vollständiger Antrag ab 1. März 2027",
-   "asOf": "2026-12-14",
-   "status": "offen",
+   "asOf": "2026-12-16",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-102",
      "locator": "Artikel 1 §§ 8 und 9",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-64",
+     "locator": "Ziffer II Nummern 1 und 4, Ziffer VIII, Ziffer IX Nummern 4 und 5 (PDF S. 2–9)",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-65",
+     "locator": "Ziffer I Nummern 1 und 4, Ziffer II, Anlagen 1 bis 5 (PDF S. 2–8)",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-102"
+    "source-ogvbl-2026-102",
+    "source-stanzo-2026-64",
+    "source-stanzo-2026-65"
    ],
-   "note": "Die Überschrift von § 10 nennt einen Bericht. Der Absatz regelt nur die Finanzierung und enthält keinen Berichtsauftrag."
+   "note": "Die Überschrift von § 10 nennt einen Bericht. Der Absatz regelt nur die Finanzierung und enthält keinen Berichtsauftrag. Teilweise belegt durch StAnzO. 2026 Nr. 64 und StAnzO. 2026 Nr. 65 vom 16. Dezember 2026."
   },
   {
    "id": "mandate-ogvbl-103-ehren-musikdienst",
@@ -38005,19 +37097,25 @@
    "deadlineDate": "",
    "validFrom": "2026-12-15",
    "trigger": "Geltung ab 15. Dezember 2026",
-   "asOf": "2026-12-14",
-   "status": "offen",
+   "asOf": "2026-12-16",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-104",
      "locator": "Artikel 1, § 8a Absätze 1 und 2, und Artikel 4 Absatz 1",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-49",
+     "locator": "Abschnitte I und II, Anlage 1 Nummern 1 bis 3 (PDF S. 2–4)",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-104"
+    "source-ogvbl-2026-104",
+    "source-stanzo-2026-49"
    ],
-   "note": ""
+   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 49 vom 16. Dezember 2026."
   },
   {
    "id": "mandate-ogvbl-104-register",
@@ -38415,7 +37513,7 @@
    "normSlug": "nachbarschaftsgesetz",
    "versionId": "2027-01-01",
    "norm": "OGVBl. 2026 Nr. 107",
-   "provision": "Artikel 1 § 6",
+   "provision": "Artikel 1 § 3",
    "instrument": "sonstiges",
    "instrumentLabel": "Sonstiger Vollzugsakt",
    "addressee": "Integrierte Regionalleitstellen in den Grenzlandkreisen",
@@ -38430,7 +37528,7 @@
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-107",
-     "locator": "Artikel 1 § 6",
+     "locator": "Artikel 1 § 3",
      "role": "primary"
     }
    ],
@@ -38445,11 +37543,11 @@
    "normSlug": "nachbarschaftsgesetz",
    "versionId": "2027-01-01",
    "norm": "OGVBl. 2026 Nr. 107",
-   "provision": "Artikel 1 § 8",
+   "provision": "Artikel 1 § 5",
    "instrument": "errichtungsakt",
    "instrumentLabel": "Errichtungs-/Aufbauakt",
    "addressee": "Zuständiges Staatssekretariat",
-   "subject": "Koordinierungsstelle Nachbarschaft einrichten und ein Verzeichnis der Vereinbarungen nach § 5 führen.",
+   "subject": "Koordinierungsstelle Nachbarschaft einrichten und ein Verzeichnis der Vereinbarungen nach § 2 führen.",
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
@@ -38460,7 +37558,7 @@
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-107",
-     "locator": "Artikel 1 § 8",
+     "locator": "Artikel 1 § 5",
      "role": "primary"
     }
    ],
@@ -38468,6 +37566,2036 @@
     "source-ogvbl-2026-107"
    ],
    "note": ""
+  },
+  {
+   "id": "mandate-ogvbl-108-abrechnung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ho-versorgungsverordnung",
+   "versionId": "2026-12-17",
+   "norm": "OGVBl. 2026 Nr. 108",
+   "provision": "§ 10 Absatz 1 und § 11 Absatz 2",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Handelsorganisation Ost GmbH",
+   "subject": "Für jeden besonderen Versorgungsauftrag eine eigene Kostenstelle oder Nebenrechnung führen und binnen drei Monaten nach Ablauf jedes Kalenderjahres eine prüffähige Abrechnung mit Leistungsnachweis, Kosten- und Erlösrechnung, Schlüsseln, Überleitungsrechnung und Zahlungsübersicht vorlegen.",
+   "obligation": "muss",
+   "deadline": "binnen drei Monaten nach Ablauf jedes Abrechnungszeitraums (Kalenderjahr)",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Erste Betrauung nach § 8; eine Betrauung ist bisher nicht belegt",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-108",
+     "locator": "§ 10 Absatz 1 und § 11 Absatz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-108"
+   ],
+   "note": "Interne Abrechnung gegenüber dem Wirtschaftsressort; sie wird nicht veröffentlicht. Konkretisiert die getrennte Rechnungsführung nach § 12 Absatz 1 und 2 HOG, für die bisher kein eigener Auftrag geführt wird."
+  },
+  {
+   "id": "mandate-ogvbl-108-kontrolle",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ho-versorgungsverordnung",
+   "versionId": "2026-12-17",
+   "norm": "OGVBl. 2026 Nr. 108",
+   "provision": "§ 5 Absatz 4, § 11 Absatz 3 und 4 sowie § 12 Absatz 1 und 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Für Wirtschaft zuständiges Mitglied des Staatsrates",
+   "subject": "Bedarfsfeststellungen mindestens jährlich überprüfen und bei Wegfall aufheben, Leistungserfüllung und zulässigen Ausgleich jedes Auftrags mindestens jährlich und nach Auftragsende mit Stichproben prüfen und eine Überkompensation nach Anhörung schriftlich zurückfordern.",
+   "obligation": "muss",
+   "deadline": "mindestens jährlich sowie nach Beendigung jedes Auftrags",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Erste Bedarfsfeststellung nach § 5 oder Betrauung nach § 8; bisher nicht belegt",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-108",
+     "locator": "§ 5 Absatz 4, § 11 Absatz 3 und 4, § 12 Absatz 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-108"
+   ],
+   "note": "Prüfungen, Mitteilungen der Prüfergebnisse und Rückforderungsbescheide ergehen gegenüber der Gesellschaft und werden nicht veröffentlicht. Konkretisiert die jährliche Überprüfung nach § 12 Absatz 3 HOG."
+  },
+  {
+   "id": "mandate-ogvbl-109-wahlleitung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "rohstoffwerke-erstwahlverordnung",
+   "versionId": "2026-12-17",
+   "norm": "OGVBl. 2026 Nr. 109",
+   "provision": "§ 2 Absatz 1 Satz 1",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft",
+   "subject": "Wahlleitung und Stellvertretung für die erste Verwaltungsratswahl der Ostdeutschen Rohstoffwerke unverzüglich bestellen.",
+   "obligation": "muss",
+   "deadline": "unverzüglich",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§ 2 Absatz 1 Satz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-109"
+   ],
+   "note": "Die Bestellung ist nicht bekannt zu machen. Mittelbarer Beleg wäre erst die Bekanntmachung der Wahl durch die Wahlleitung nach § 2 Absatz 2 Satz 2 und Absatz 3, die nur betriebsöffentlich und gegenüber den Gebietskörperschaften erfolgt."
+  },
+  {
+   "id": "mandate-ogvbl-109-wahlergebnisse",
+   "tier": "fristgebunden",
+   "normSlug": "rohstoffwerke-erstwahlverordnung",
+   "versionId": "2026-12-17",
+   "norm": "OGVBl. 2026 Nr. 109",
+   "provision": "§ 2 Absatz 2 Satz 1, § 8 Absatz 3",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Wahlleitung für die erste Verwaltungsratswahl der Ostdeutschen Rohstoffwerke",
+   "subject": "Beide Wahlgänge (vier Beschäftigtenmitglieder, eine gemeinsame Vertretung der Gebietskörperschaften) so durchführen, dass die Ergebnisse spätestens am 14. Januar 2027 festgestellt sind, und das Staatssekretariat unterrichten.",
+   "obligation": "muss",
+   "deadline": "Wahlergebnisse spätestens am 14. Januar 2027 feststellbar",
+   "deadlineDate": "2027-01-14",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§ 2 Absatz 2 Satz 1; § 8 Absatz 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-82",
+     "locator": "Artikel 12 Absatz 2",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-109"
+   ],
+   "note": "Teilschritt zu mandate-ogvbl-82-verwaltungsrat-und-fonds (Bildung des gesamten Verwaltungsrats bis 15. Januar 2027). Das Ergebnis wird nach § 8 Absatz 3 nur den Gewählten, den Wahlberechtigten und dem Staatssekretariat mitgeteilt, nicht amtlich bekannt gemacht; ein Beleg im Bestand ergibt sich voraussichtlich erst mittelbar aus späteren Beschlüssen des Verwaltungsrats, etwa der im Staatsanzeiger bekannt zu machenden Satzung (§ 8 Absatz 3 ORWG). Wegen der 14-Tage-Frist des § 2 Absatz 2 Satz 2 kann der Wahltag frühestens auf den 31. Dezember 2026 fallen."
+  },
+  {
+   "id": "mandate-ogvbl-111-registrierung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ostdeutsche-kritis-verordnung",
+   "versionId": "2026-12-17",
+   "norm": "OGVBl. 2026 Nr. 111",
+   "provision": "§ 3 Absatz 1 Satz 1 in Verbindung mit § 4 OstKRITISG",
+   "instrument": "register",
+   "instrumentLabel": "Register",
+   "addressee": "Betreiber:innen der nach der Anlage bestimmten kritischen Infrastrukturen (Registrierung bei der Zentralen KRITIS-Stelle)",
+   "subject": "Die am 17. Dezember 2026 erstmals bestimmten kritischen Infrastrukturen innerhalb von drei Monaten unter Angabe einer Kontaktstelle bei der Zentralen KRITIS-Stelle registrieren.",
+   "obligation": "muss",
+   "deadline": "innerhalb von drei Monaten nach der Bestimmung (erstmalige Bestimmung am 17. Dezember 2026)",
+   "deadlineDate": "2027-03-17",
+   "validFrom": "2026-12-17",
+   "trigger": "Erstmalige Bestimmung am Tag des Inkrafttretens (17. Dezember 2026); § 4 OstKRITISG gilt ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-111",
+     "locator": "§ 3 Absatz 1 Satz 1, PDF S. 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-94",
+     "locator": "Artikel 1 § 4",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-111"
+   ],
+   "note": "Das Register der Zentralen KRITIS-Stelle ist nach § 11 OstKRITISG vertraulich; ein Beleg läge außerhalb des Bestands. Der Fristbeginn ist offen: Die Bestimmung wirkt ab 17. Dezember 2026, die Registrierungspflicht des § 4 OstKRITISG gilt erst ab 1. Januar 2027 (dann Fristende 31. März 2027)."
+  },
+  {
+   "id": "mandate-ogvbl-112-nachholbetrag",
+   "tier": "nicht-pruefbar",
+   "normSlug": "versorgungspauschalenverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 112",
+   "provision": "§ 1 Absatz 3",
+   "instrument": "haushalt",
+   "instrumentLabel": "Haushalt",
+   "addressee": "Für die Auszahlung der Bezüge zuständige Stellen; Staatssekretariat der Finanzen",
+   "subject": "Den auf Dienstzeiten vom 15. Oktober bis 31. Dezember 2026 entfallenden, noch nicht gedeckten Versorgungsbedarf zum 31. Dezember 2026 bewerten, gesondert ausweisen und dem Versorgungsfonds Ost zuführen.",
+   "obligation": "muss",
+   "deadline": "Bis zum 31. Juli 2027",
+   "deadlineDate": "2027-07-31",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-112",
+     "locator": "§ 1 Absatz 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-112"
+   ],
+   "note": "Kalenderziel aus der Verordnung; der 31. Juli 2027 ist ein Samstag, eine Verschiebung ist im Einzelfall zu prüfen. StAnzO. 2026 Nr. 73 Nummer 2 verlangt zusätzlich die erstmalige gesonderte Meldung an die Fondsverwaltung; dort wird kein zweiter Auftrag angelegt."
+  },
+  {
+   "id": "mandate-ogvbl-112-erste-ueberpruefung",
+   "tier": "fristgebunden",
+   "normSlug": "versorgungspauschalenverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 112",
+   "provision": "§ 4 Absatz 3",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatssekretariat der Finanzen",
+   "subject": "Berechnungsgrundlagen und Angemessenheit der Abschläge anhand eines unabhängigen versicherungsmathematischen Gutachtens überprüfen; bei Anpassungsbedarf die Änderung der Verordnung unverzüglich vorbereiten.",
+   "obligation": "muss",
+   "deadline": "Erstmals bis zum 30. Juni 2027, danach mindestens alle drei Jahre",
+   "deadlineDate": "2027-06-30",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-112",
+     "locator": "§ 4 Absatz 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-112"
+   ],
+   "note": "Belegbar wären das nach § 7 Absatz 2 VersFOG der Volkskammer zuzuleitende Gutachten oder eine Änderungsverordnung im OGVBl."
+  },
+  {
+   "id": "mandate-ogvbl-112-jahresabrechnung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "versorgungspauschalenverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 112",
+   "provision": "§ 3 Absatz 1, § 4 Absätze 1 und 2",
+   "instrument": "haushalt",
+   "instrumentLabel": "Haushalt",
+   "addressee": "Für die Auszahlung der Bezüge zuständige Stellen; Staatssekretariat der Finanzen",
+   "subject": "Monatliche Abschläge zum Zahltag der Dienstbezüge zuführen, bis zum 27. Dezember abgleichen, die Summe der Jahrespauschalen bis zum 30. Juni des Folgejahres feststellen und Fehlbeträge bis zum 31. Juli zuführen.",
+   "obligation": "muss",
+   "deadline": "Laufend ab 1. Januar 2027; erste Feststellung für 2027 bis zum 30. Juni 2028",
+   "deadlineDate": "2028-06-30",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-112",
+     "locator": "§ 3 Absatz 1, § 4 Absätze 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-112"
+   ],
+   "note": "Interne Zahlungs- und Abrechnungsvorgänge; Ergebnisse erschienen allenfalls im Jahresabschluss und Bericht nach § 8 VersFOG."
+  },
+  {
+   "id": "mandate-ogvbl-113-landesstelle",
+   "tier": "vollzug",
+   "normSlug": "verpflegungserstattungsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 113",
+   "provision": "§ 5 Absatz 1 bis 4 und § 6 Absatz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatsrat; fachlich Staatssekretariat für Volksbildung und Wissenschaft",
+   "subject": "Bestimmung und Bekanntgabe der für die Erstattung zuständigen Landesstelle, die Abrechnungen entgegennimmt, Abschläge auszahlt und den Jahresbetrag festsetzt.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-113",
+     "locator": "§ 5 Absatz 1 bis 4, § 6 Absatz 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-74",
+     "locator": "Nummer 2",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-113",
+    "source-stanzo-2026-74"
+   ],
+   "note": "Verordnung und Bekanntmachung StAnzO. 2026 Nr. 74 setzen eine „für die Erstattung zuständige Landesstelle“ voraus, benennen sie aber nicht. Faktisch nötig vor der ersten Monatsmeldung, die für Januar 2027 bis zum 15. Februar 2027 vorliegen soll."
+  },
+  {
+   "id": "mandate-ogvbl-113-monatsabschlaege",
+   "tier": "nicht-pruefbar",
+   "normSlug": "verpflegungserstattungsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 113",
+   "provision": "§ 5 Absatz 3 und 4",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Träger der Kindertagesbetreuung über die örtlichen Träger der öffentlichen Jugendhilfe; Schulträger und einbezogene Träger von Schulen in freier Trägerschaft; zuständige Landesstelle",
+   "subject": "Monatliche Abrechnung der Verpflegung bis zum 15. Tag des Folgemonats und Auszahlung der Abschläge binnen vier Wochen nach Eingang der prüffähigen Abrechnung; Weiterleitung durch den örtlichen Träger der öffentlichen Jugendhilfe.",
+   "obligation": "muss",
+   "deadline": "monatlich; die erste Meldung für Januar 2027 soll bis zum 15. Februar 2027 vorliegen",
+   "deadlineDate": "2027-02-15",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-113",
+     "locator": "§ 5 Absatz 3 und 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-74",
+     "locator": "Nummer 2 und Anlage Teil A",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-113",
+    "source-stanzo-2026-74"
+   ],
+   "note": "Interne Abrechnung zwischen Trägern und Land; Einreichung als Sollvorschrift, Auszahlung als Pflicht. Ein Beleg läge außerhalb des Bestands."
+  },
+  {
+   "id": "mandate-ogvbl-113-jahresabrechnung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "verpflegungserstattungsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 113",
+   "provision": "§ 6 Absatz 1 und 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Träger der Kindertagesbetreuung, Schulträger und einbezogene freie Schulträger; zuständige Landesstelle (Festsetzung)",
+   "subject": "Vorlage der Jahresabrechnung über Mehraufwendungen, Deckungsmittel und Abschläge, Festsetzung des Erstattungsbetrags und Ausgleich eines Fehlbetrags binnen eines Monats.",
+   "obligation": "muss",
+   "deadline": "bis zum 31. März des Folgejahres, erstmals bis zum 31. März 2028",
+   "deadlineDate": "2028-03-31",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-113",
+     "locator": "§ 6 Absatz 1 und 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-74",
+     "locator": "Anlage Teil B",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-113",
+    "source-stanzo-2026-74"
+   ],
+   "note": "Interne Abrechnung und Einzelfestsetzung; ein Beleg läge außerhalb des Bestands."
+  },
+  {
+   "id": "mandate-ogvbl-114-amtliche-vorlagen",
+   "tier": "vollzug",
+   "normSlug": "ostdeutsche-hoheitszeichenverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 114",
+   "provision": "§ 1 Absatz 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Staatssekretariat des Innern und für Staats- und Grenzsicherheit",
+   "subject": "Amtliche Vorlagen für Staatswappen, Staatsflagge, Staatsdienstflagge und Standarten druckfähig und skalierbar mit Versionsdatum, Farbangaben und textlicher Beschreibung unentgeltlich auf dem Staatsportal bereitstellen und ersetzte Fassungen kennzeichnen.",
+   "obligation": "muss",
+   "deadline": "ohne Frist, ab Inkrafttreten am 1. Januar 2027",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Inkrafttreten am 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-114",
+     "locator": "§ 1 Absatz 2, PDF S. 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-114"
+   ],
+   "note": "Beleg wäre die Bereitstellung auf dem Staatsportal. Löst den bisherigen Auftrag mandate-hoheitszeichenverordnung-6 (Bereitstellung verbindlicher Wappenmuster nach § 2 Absatz 3 HzVO) ab, der mit dem Außerkrafttreten der HzVO gegenstandslos wird."
+  },
+  {
+   "id": "mandate-ogvbl-114-handelsflaggenmuster",
+   "tier": "vollzug",
+   "normSlug": "ostdeutsche-hoheitszeichenverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 114",
+   "provision": "§ 17 Satz 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Staatssekretariat des Innern und für Staats- und Grenzsicherheit",
+   "subject": "Bundesrechtlich zugelassene oder bekannt gemachte Muster der landesbezogenen Handelsflagge unter Angabe ihrer Fundstelle auf dem Staatsportal veröffentlichen.",
+   "obligation": "muss",
+   "deadline": "ohne Frist; setzt ein bundesrechtlich zugelassenes oder bekannt gemachtes Muster voraus",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Inkrafttreten am 1. Januar 2027 und Vorliegen eines bundesrechtlich zugelassenen Musters",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-114",
+     "locator": "§ 17 Satz 2, PDF S. 7",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-114"
+   ],
+   "note": "Eine bundesrechtliche Zulassung oder Bekanntmachung eines Musters mit Landeskennung ist im Bestand nicht belegt."
+  },
+  {
+   "id": "mandate-ogvbl-114-siegel-bestandspruefung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ostdeutsche-hoheitszeichenverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 114",
+   "provision": "§ 23 Satz 2 in Verbindung mit § 21 Absatz 2 Satz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Leitungen der siegelführenden Stellen",
+   "subject": "Erstmaligen Abgleich des Bestands an Staatssiegeln mit dem Siegelverzeichnis abschließen.",
+   "obligation": "muss",
+   "deadline": "bis zum 30. Juni 2027, danach mindestens jährlich",
+   "deadlineDate": "2027-06-30",
+   "validFrom": "2027-01-01",
+   "trigger": "Inkrafttreten am 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-114",
+     "locator": "§ 23 Satz 2, PDF S. 9",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-75",
+     "locator": "Nummer 4, S. 3",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-114",
+    "source-stanzo-2026-75"
+   ],
+   "note": "Interner Abgleich ohne Veröffentlichungspflicht; ein Abschluss läge außerhalb des Bestands. StAnzO. 2026 Nr. 75 Nummer 4 konkretisiert den Abgleich (Musterabdrücke ergänzen, Maßnahme und Erledigungstag festhalten) und stellt klar, dass er keine abgelaufene Übergangsfrist verlängert."
+  },
+  {
+   "id": "mandate-ogvbl-114-siegelverzeichnis",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ostdeutsche-hoheitszeichenverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 114",
+   "provision": "§ 21 Absatz 1",
+   "instrument": "register",
+   "instrumentLabel": "Register",
+   "addressee": "Jede siegelführende Stelle",
+   "subject": "Verzeichnis über Art, Umschrift, Kennziffer oder technische Kennung, Ausgabedatum, Verwahrungsverantwortung, Rückgabe und Aussonderung der Staatssiegel führen, bei körperlichen Siegeln mit Musterabdruck.",
+   "obligation": "muss",
+   "deadline": "laufend ab 1. Januar 2027",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Inkrafttreten am 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-114",
+     "locator": "§ 21 Absatz 1, PDF S. 8",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-114"
+   ],
+   "note": "Internes Verzeichnis ohne Veröffentlichungspflicht. Löst mandate-hoheitszeichenverordnung-1 (§ 24 Absatz 3 HzVO) ab."
+  },
+  {
+   "id": "mandate-ogvbl-115-elektronischer-zugang",
+   "tier": "fristgebunden",
+   "normSlug": "volkspolizei-erreichbarkeitsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 115",
+   "provision": "§ 3 Absatz 1 und 2",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Bezirkspolizeidirektionen",
+   "subject": "Je Bezirkspolizeidirektion einen zentralen elektronischen Zugang für Eingaben und Anzeigen mit unverzüglicher Eingangsbestätigung bereithalten und auf Eingaben mit Kontaktweg binnen zwei Arbeitstagen inhaltlich antworten.",
+   "obligation": "muss",
+   "deadline": "ab Inkrafttreten am 1. Januar 2027",
+   "deadlineDate": "2027-01-01",
+   "validFrom": "2027-01-01",
+   "trigger": "Inkrafttreten am 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-115",
+     "locator": "§ 3 Absatz 1 und 2, PDF S. 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-115"
+   ],
+   "note": "Verhältnis zur Online-Wache nach § 15 Absatz 2 Polizeidigitalisierungsgesetz (bis 31. Dezember 2027, mandate-ogvbl-89-online-wache) ist offen; der zentrale Zugang je Direktion muss bereits ab 1. Januar 2027 bestehen."
+  },
+  {
+   "id": "mandate-ogvbl-115-veroeffentlichung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "volkspolizei-erreichbarkeitsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 115",
+   "provision": "§ 5 Absatz 1 und 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Bezirkspolizeidirektionen",
+   "subject": "Für jede Dienststelle mit Publikumsverkehr Anschrift, Rufnummer, elektronischen Zugang, Sprechzeiten, Barrierefreiheit und Ausweichstelle sowie für Kontaktbereiche und Gemeinden Kontaktperson, Sprechzeiten und Vertretung im Internet und durch Aushang bekannt machen.",
+   "obligation": "muss",
+   "deadline": "ab 1. Januar 2027; vorhersehbare Änderungen vor ihrem Wirksamwerden, sonstige unverzüglich",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Inkrafttreten am 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-115",
+     "locator": "§ 5, PDF S. 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-76",
+     "locator": "Abschnitt IV Absatz 2 und Anlage",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-115"
+   ],
+   "note": "Die Angaben erscheinen auf den Internetseiten der Volkspolizei und durch Aushang, nicht im Bestand. Das Muster gibt die Anlage zu StAnzO. 2026 Nr. 76 vor."
+  },
+  {
+   "id": "mandate-ogvbl-116-landesstelle",
+   "tier": "vollzug",
+   "normSlug": "teilhabepassverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 116",
+   "provision": "§ 8 Absatz 1 und 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatsrat; fachlich Staatssekretariat für Gesundheits- und Sozialwesen",
+   "subject": "Bestimmung und Bekanntgabe der für die Erstattung der kommunalen Mehraufwendungen zuständigen Landesstelle, die Abschläge zahlt und den endgültigen Betrag festsetzt.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-116",
+     "locator": "§ 8 Absatz 1 und 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-77",
+     "locator": "Anlage Nummer 3",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-116",
+    "source-stanzo-2026-77"
+   ],
+   "note": "§ 8 setzt eine „für die Erstattung zuständige Landesstelle“ voraus; weder die Verordnung noch StAnzO. 2026 Nr. 77 benennen sie. Zuständige Stelle für den Pass selbst ist nach § 3 Absatz 1 OstTeilhG und StAnzO. 2026 Nr. 77 Nummer 1 das Staatssekretariat für Gesundheits- und Sozialwesen."
+  },
+  {
+   "id": "mandate-ogvbl-116-kommunale-abrechnung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "teilhabepassverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 116",
+   "provision": "§ 8 Absatz 1 und 2 in Verbindung mit § 7",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Kommunale Aufgabenträger (örtliche Träger der öffentlichen Jugendhilfe); zuständige Landesstelle",
+   "subject": "Jährliche Abrechnung der Mehraufwendungen für Familienservicestellen und Jugendorte nach Aufgaben und Kostenarten; vierteljährliche Abschläge auf Antrag, Festsetzung des endgültigen Betrags und Ausgleich binnen eines Monats.",
+   "obligation": "muss",
+   "deadline": "bis zum 31. März des Folgejahres, erstmals bis zum 31. März 2028",
+   "deadlineDate": "2028-03-31",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-116",
+     "locator": "§§ 7 und 8",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-77",
+     "locator": "Nummer 4 und Anlage Nummer 3",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-116",
+    "source-stanzo-2026-77"
+   ],
+   "note": "Interne Abrechnung zwischen Kommunen und Land; ein Beleg läge außerhalb des Bestands. Die Pflichten nach §§ 6 und 7 OstTeilhG beginnen spätestens am 1. Juli 2027 und 1. Januar 2028."
+  },
+  {
+   "id": "mandate-ogvbl-117-monatsabschlaege",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ostticket-ausgleichsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 117",
+   "provision": "§ 4 Absatz 1 bis 3",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Ostdeutscher Verkehrsverbund; Staatssekretariat für Mobilität und regionale Entwicklung (Zahlung des Freistaates)",
+   "subject": "Monatliche Mengen- und Deckungsrechnung nach Kartenarten bis zum 15. Tag des Folgemonats und Zahlung des Abschlags durch den Freistaat binnen 15 Kalendertagen; erstmals für Januar 2027.",
+   "obligation": "muss",
+   "deadline": "monatlich bis zum 15. Tag des Folgemonats, für Januar 2027 erstmals bis zum 15. Februar 2027",
+   "deadlineDate": "2027-02-15",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-117",
+     "locator": "§ 4 Absatz 1 bis 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-78",
+     "locator": "Nummer 2 und Anlage Teil A und B",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-117",
+    "source-stanzo-2026-78"
+   ],
+   "note": "Interne Abrechnung zwischen Verbund und Land; ein Beleg läge außerhalb des Bestands."
+  },
+  {
+   "id": "mandate-ogvbl-117-grundumlage",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ostticket-ausgleichsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 117",
+   "provision": "§ 5 Absatz 1 bis 4 und § 8 Absatz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Ostdeutscher Verkehrsverbund; Umlagepflichtige nach § 7 Absatz 4 ÖPNVG (Freistaat, Bezirke, Landkreise und kreisfreie Städte)",
+   "subject": "Ermittlung des Jahresbedarfs der Grundumlage anhand des Wirtschaftsplans, Mitteilung der Berechnung an die Mitglieder, vierteljährliche Erhebung und Jahresabrechnung der Umlage.",
+   "obligation": "muss",
+   "deadline": "fällig am 15. Februar, 15. Mai, 15. August und 15. November für das laufende Vierteljahr, frühestens einen Monat nach Bekanntgabe der Berechnung",
+   "deadlineDate": "2027-02-15",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-117",
+     "locator": "§ 5 und § 8 Absatz 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-78",
+     "locator": "Nummer 3 und Anlage Teil C",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-117",
+    "source-stanzo-2026-78"
+   ],
+   "note": "Die Umlageberechnung wird den Mitgliedern mitgeteilt, nicht veröffentlicht. Setzt einen Wirtschaftsplan des Verbundes voraus, dessen vorläufige Fassung nach mandate-erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr-4 nicht belegt ist."
+  },
+  {
+   "id": "mandate-ogvbl-117-jahresabrechnung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ostticket-ausgleichsverordnung",
+   "versionId": "2027-01-01",
+   "norm": "OGVBl. 2026 Nr. 117",
+   "provision": "§ 7 Absatz 1 und 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Ostdeutscher Verkehrsverbund; Staatssekretariat für Mobilität und regionale Entwicklung (Prüfung und Festsetzung)",
+   "subject": "Vorlage der Jahresabrechnung mit Abrechnungen nach § 1, Verteilungsschlüsseln, Grundumlageberechnung und Abschlagsübersicht; gesonderte Festsetzung des Tarifausgleichs und des sonstigen Ausgleichs und Saldoausgleich binnen eines Monats.",
+   "obligation": "muss",
+   "deadline": "bis zum 30. Juni des Folgejahres, für 2027 bis zum 30. Juni 2028",
+   "deadlineDate": "2028-06-30",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-117",
+     "locator": "§ 7 Absatz 1 und 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-78",
+     "locator": "Nummer 4 und Anlage Teil D",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-117",
+    "source-stanzo-2026-78"
+   ],
+   "note": "Interne Abrechnung und Festsetzung; ein Beleg läge außerhalb des Bestands."
+  },
+  {
+   "id": "mandate-stanzo-2026-50-arbeitsbereich",
+   "tier": "nicht-pruefbar",
+   "normSlug": "vwv-sysgastvergg",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 50",
+   "provision": "Abschnitt I Nummer 1 und 2",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft als Vergesellschaftungsbehörde",
+   "subject": "Für die Verfahren nach den §§ 12 bis 16 SysGastVergG einen gesonderten Arbeitsbereich mit eigener Zeichnungsbefugnis, eigener Registratur und getrennten Zugriffsrechten einrichten und die personelle Trennung von der Beteiligungsverwaltung dokumentieren.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-50",
+     "locator": "Abschnitt I Nummer 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-50"
+   ],
+   "note": "Setzt die organisatorische Trennung nach § 13 Absatz 3 SysGastVergG um. Ein Beleg läge in der internen Geschäftsverteilung des Staatssekretariats und wird nicht veröffentlicht."
+  },
+  {
+   "id": "mandate-stanzo-2026-51-erste-uebersicht",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ho-bewirtschaftungserlass",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 51",
+   "provision": "Abschnitt I Nummer 1 und 2",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Vermögensverwaltung im Geschäftsbereich Überfluss",
+   "subject": "Übernahmeverzeichnis anlegen und für die bekannten Fälle eine erste Übersicht über Betriebsstätten, Nutzungsrechte, Ansprechpartner:innen, mögliche Ausfälle und Erhaltungsmaßnahmen vorlegen; offene Positionen fortlaufend nachtragen.",
+   "obligation": "muss",
+   "deadline": "bis zum 23. Dezember 2026",
+   "deadlineDate": "2026-12-23",
+   "validFrom": "2026-12-16",
+   "trigger": "Geltung ab 16. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-51",
+     "locator": "Abschnitt I Nummer 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-51"
+   ],
+   "note": "Interne Vorlage; wird nicht veröffentlicht."
+  },
+  {
+   "id": "mandate-stanzo-2026-51-monatsuebersicht",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ho-bewirtschaftungserlass",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 51",
+   "provision": "Abschnitt IV Nummer 3",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Vermögensverwaltung im Geschäftsbereich Überfluss",
+   "subject": "Monatlich eine Übersicht über Übernahmen, gesicherte und offene Rechte, Einnahmen, Aufwendungen, Betriebsunterbrechungen und Abhilfemaßnahmen vorlegen; drohende erhebliche Versorgungslücken sofort anzeigen.",
+   "obligation": "muss",
+   "deadline": "bis zum zehnten Arbeitstag des Folgemonats, erstmals für Januar 2027",
+   "deadlineDate": "2027-02-12",
+   "validFrom": "2026-12-16",
+   "trigger": "Übergang der Vermögensgegenstände am 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-51",
+     "locator": "Abschnitt IV Nummer 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-51"
+   ],
+   "note": "Interne Berichte bis zum Außerkrafttreten am 31. Dezember 2027; das Datum ist der zehnte Arbeitstag im Februar 2027."
+  },
+  {
+   "id": "mandate-stanzo-2026-51-anschlussregelung",
+   "tier": "fristgebunden",
+   "normSlug": "ho-bewirtschaftungserlass",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 51",
+   "provision": "Abschnitt V Satz 2 und 3",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Vermögensverwaltung im Geschäftsbereich Überfluss; Entscheidung durch den Staatsrat für Überfluss",
+   "subject": "Für jeden am Ende der vorläufigen Bewirtschaftung noch vorläufig verwalteten Bestand eine Anschlussregelung vorlegen, damit Bewirtschaftung oder Übertragung nach dem 31. Dezember 2027 gesichert sind.",
+   "obligation": "muss",
+   "deadline": "bis zum 30. September 2027",
+   "deadlineDate": "2027-09-30",
+   "validFrom": "2026-12-16",
+   "trigger": "Befristung des Erlasses bis 31. Dezember 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-51",
+     "locator": "Abschnitt V Satz 2 und 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-51"
+   ],
+   "note": "Die Vorlage selbst ist intern. Im Bestand belegbar wäre die daraus folgende Regelung, etwa ein Anschlusserlass im Staatsanzeiger oder eine Übertragung nach § 6 Absatz 3 SysGastVergG."
+  },
+  {
+   "id": "mandate-stanzo-2026-53-einfuehrung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ho-preisleitlinie",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 53",
+   "provision": "Eingangsformel und Ziffer VI",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Beteiligungsverwaltung des Freistaates im Einvernehmen mit dem für Finanzen zuständigen Mitglied des Staatsrates; Handelsorganisation Ost GmbH",
+   "subject": "Leitlinie den zuständigen Gesellschaftsorganen der Handelsorganisation Ost GmbH und der HO Gastronomie GmbH zur Anwendung ab dem 1. Januar 2027 vorlegen und auf ihre Einführung hinwirken.",
+   "obligation": "muss",
+   "deadline": "zur Anwendung ab dem 1. Januar 2027; bei späterer Einführung ab der jeweiligen Beschlussfassung",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Bekanntmachung vom 16. Dezember 2026; Anwendung ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-53",
+     "locator": "Eingangsformel und Ziffer VI, PDF S. 2 und 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-53"
+   ],
+   "note": "Die Einführung erfolgt durch Beschlüsse der Gesellschaftsorgane. Bei der HO Gastronomie GmbH bedürfen Preisbildungsgrundsätze nach § 7 Absatz 2 ihres Gesellschaftsvertrags (StAnzO. 2026 Nr. 49, Anlage 2) der Zustimmung des Aufsichtsrats; die Gesellschaft ist nach StAnzO. 2026 Nr. 49 erst noch zu gründen. Ein Einführungsbeschluss wäre nur bei Veröffentlichung belegbar."
+  },
+  {
+   "id": "mandate-stanzo-2026-53-grundangebot-bericht",
+   "tier": "nicht-pruefbar",
+   "normSlug": "ho-preisleitlinie",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 53",
+   "provision": "Ziffer V Nummer 2",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Handelsorganisation Ost GmbH und HO Gastronomie GmbH",
+   "subject": "Grundartikel und Mahlzeiten mit Endpreisen, Verfügbarkeitszeiten und Beschwerdeweg in den Einrichtungen und im Internet veröffentlichen und jährlich zusammengefasst über die Entwicklung des Grundangebots berichten.",
+   "obligation": "muss",
+   "deadline": "jährlich",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Anwendung der Leitlinie ab 1. Januar 2027 nach Einführung durch die Gesellschaftsorgane",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-53",
+     "locator": "Ziffer V Nummer 2, PDF S. 4–5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-53"
+   ],
+   "note": "Veröffentlichung und Jahresbericht erscheinen auf den Internetseiten der Gesellschaften und liegen damit außerhalb des Bestands. Die vierteljährliche Unterrichtung des Aufsichtsrats nach Ziffer V Nummer 1 ist ein interner Vorgang und wird nicht gesondert geführt."
+  },
+  {
+   "id": "mandate-stanzo-2026-54-einfuehrung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "frl-ho-gastronomie",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 54",
+   "provision": "Eingangsformel und Ziffer X",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Handelsorganisation Ost GmbH als Alleingesellschafterin; zuständige Organe der HO Gastronomie GmbH",
+   "subject": "Auf die Einführung der Förderrichtlinie durch die zuständigen Organe der HO Gastronomie GmbH hinwirken; neue Förderverträge sind frühestens ab 1. Januar 2027 und bis 31. Dezember 2028 möglich.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Bekanntmachung vom 16. Dezember 2026; Geltung frühestens ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-54",
+     "locator": "Eingangsformel, PDF S. 2; Ziffer X, PDF S. 7",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-54"
+   ],
+   "note": "Förderbedingungen bedürfen nach § 7 Absatz 2 des Gesellschaftsvertrags der HO Gastronomie GmbH (StAnzO. 2026 Nr. 49, Anlage 2) der Zustimmung des Aufsichtsrats. Förderaufrufe erscheinen nach Ziffer V Nummer 1 auf der Internetseite der Gesellschaft, Förderentscheidungen sind Einzelakte; beides liegt außerhalb des Bestands."
+  },
+  {
+   "id": "mandate-stanzo-2026-55-einfuehrung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "franchiseordnung-fresswuerfel",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 55",
+   "provision": "Eingangsformel und Ziffer VII",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Aufsichtsrat und Geschäftsführung der HO Gastronomie GmbH; Handelsorganisation Ost GmbH als Alleingesellschafterin",
+   "subject": "Franchiseordnung nach Zustimmung des Aufsichtsrats einführen und vor dem ersten Bewerbungsaufruf mit den Anlagen allgemein zugänglich machen.",
+   "obligation": "muss",
+   "deadline": "vor dem ersten Bewerbungsaufruf",
+   "deadlineDate": "",
+   "validFrom": "2026-12-16",
+   "trigger": "Bekanntmachung vom 16. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-55",
+     "locator": "Eingangsformel, PDF S. 2; Ziffer VII, PDF S. 6",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-55"
+   ],
+   "note": "Franchiseordnung und Musterverträge bedürfen nach § 7 Absatz 2 des Gesellschaftsvertrags der HO Gastronomie GmbH (StAnzO. 2026 Nr. 49, Anlage 2) der Zustimmung des Aufsichtsrats. Der Wortlaut ist mit dieser Bekanntmachung bereits allgemein zugänglich; ob und wann die Gesellschaft ihn unverändert einführt, ist ein interner Beschluss. Auswahlentscheidungen und Verträge sind Einzelakte."
+  },
+  {
+   "id": "mandate-stanzo-2026-56-vergabedaten",
+   "tier": "nicht-pruefbar",
+   "normSlug": "vwv-mittelstandsvergabe",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 56",
+   "provision": "Ziffer VI Nummer 2 Sätze 2 und 3 mit Anlage 4",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatssekretariate, jeweils für ihren Geschäftsbereich einschließlich der erfassten staatlichen Unternehmen",
+   "subject": "Vergabedaten der Haushaltsjahre 2025 und 2026 nach Anlage 4 zusammenführen und bis zum 31. März 2027 an das federführende Staatssekretariat übermitteln.",
+   "obligation": "muss",
+   "deadline": "bis zum 31. März 2027",
+   "deadlineDate": "2027-03-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-56",
+     "locator": "Ziffer VI Nummer 2, PDF S. 5; Anlage 4, PDF S. 8–9",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-56"
+   ],
+   "note": "Interne Zuarbeit zwischen den Staatssekretariaten; erkennbar wird sie erst im veröffentlichten Vergabebericht (mandate-ogvbl-102-vergabebericht). Der Ablauf wiederholt sich alle zwei Jahre."
+  },
+  {
+   "id": "mandate-stanzo-2026-56-berichtsentwurf",
+   "tier": "nicht-pruefbar",
+   "normSlug": "vwv-mittelstandsvergabe",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 56",
+   "provision": "Ziffer VI Nummer 2 Satz 4",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft",
+   "subject": "Unter Einbeziehung der Angaben des Büros des Staatspräsidenten dem Staatsrat bis zum 31. Mai 2027 einen Entwurf des Vergabeberichts für die Haushaltsjahre 2025 und 2026 vorlegen.",
+   "obligation": "muss",
+   "deadline": "bis zum 31. Mai 2027",
+   "deadlineDate": "2027-05-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-56",
+     "locator": "Ziffer VI Nummer 2, PDF S. 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-56"
+   ],
+   "note": "Interner Verfahrensschritt vor der Berichterstattung an die Volkskammer bis 30. Juni 2027, die als mandate-ogvbl-102-vergabebericht geführt wird."
+  },
+  {
+   "id": "mandate-stanzo-2026-56-anlagen",
+   "tier": "vollzug",
+   "normSlug": "vwv-mittelstandsvergabe",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 56",
+   "provision": "Ziffer VII Satz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft",
+   "subject": "Anlagen 1 bis 4 der VwV Mittelstandsvergabe in bearbeitbarer Form elektronisch bereitstellen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-56",
+     "locator": "Ziffer VII, PDF S. 6",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-56"
+   ],
+   "note": "Belegbar durch ein öffentlich abrufbares, bearbeitbares Formularangebot. Die unverzügliche Übermittlung als Rundschreiben an Vergabestellen, Vertragsstellen und Kassen (Satz 1) ist ein interner Vorgang und wird nicht gesondert geführt."
+  },
+  {
+   "id": "mandate-stanzo-2026-57-einzeltexte",
+   "tier": "fristgebunden",
+   "normSlug": "bekanntmachung-muster-tariftreueerklaerungen",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 57",
+   "provision": "Ziffer I Nummer 1 Satz 4",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft",
+   "subject": "Muster für Tariftreueerklärungen den Auftraggeber:innen und den Genehmigungsbehörden nach dem Personenbeförderungsgesetz vor dem 1. Februar 2027 auch als einzeln verwendbare Texte zugänglich machen.",
+   "obligation": "muss",
+   "deadline": "vor dem 1. Februar 2027",
+   "deadlineDate": "2027-01-31",
+   "validFrom": "2026-12-16",
+   "trigger": "Bekanntmachung vom 16. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-57",
+     "locator": "Ziffer I Nummer 1, PDF S. 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-57"
+   ],
+   "note": "Die Bereitstellung im Staatsanzeiger selbst erfüllt § 8a Absatz 1 Satz 1. Die einzeln verwendbaren Fassungen der Anlagen sind ein zusätzlicher, bis 31. Januar 2027 zu belegender Schritt, etwa als abrufbare Einzeldokumente."
+  },
+  {
+   "id": "mandate-stanzo-2026-58-jahresauswertung",
+   "tier": "vollzug",
+   "normSlug": "foerderrichtlinie-gruendung-und-kleininvestitionen",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 58",
+   "provision": "Ziffer IX Satz 1, 3 und 4",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft",
+   "subject": "Förderung jährlich nach Modulen, Betriebsgrößen, Regionen, Übernahmeformen und Mittelverbrauch auswerten und die Ergebnisse zusammengefasst ohne Einzelangaben veröffentlichen.",
+   "obligation": "muss",
+   "deadline": "jährlich",
+   "deadlineDate": "",
+   "validFrom": "2027-02-01",
+   "trigger": "Geltung ab 1. Februar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-58",
+     "locator": "Ziffer IX",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-58"
+   ],
+   "note": "Erste Auswertung sinnvoll nach Ablauf des ersten Förderjahres; ein fester Stichtag ist nicht bestimmt."
+  },
+  {
+   "id": "mandate-stanzo-2026-58-evaluation",
+   "tier": "fristgebunden",
+   "normSlug": "foerderrichtlinie-gruendung-und-kleininvestitionen",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 58",
+   "provision": "Ziffer IX Satz 2 und 3",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft",
+   "subject": "Erstmals drei Jahre nach Inkrafttreten zusätzlich Fortführung der geförderten Betriebe, Erreichbarkeit der Förderung und Verwaltungsaufwand untersuchen und die Ergebnisse zusammengefasst veröffentlichen.",
+   "obligation": "muss",
+   "deadline": "erstmals drei Jahre nach Inkrafttreten",
+   "deadlineDate": "2030-02-01",
+   "validFrom": "2027-02-01",
+   "trigger": "Inkrafttreten am 1. Februar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-58",
+     "locator": "Ziffer IX Satz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-58"
+   ],
+   "note": "Folgerhythmus nicht bestimmt („erstmals“)."
+  },
+  {
+   "id": "mandate-stanzo-2026-58-mittelbekanntmachung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "foerderrichtlinie-gruendung-und-kleininvestitionen",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 58",
+   "provision": "Ziffer VII Nummer 5 Satz 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank – (Bewilligungsstelle)",
+   "subject": "Für jedes Haushaltsjahr die bereitgestellten Fördermittel und eine absehbare Ausschöpfung auf der Internetseite der Bewilligungsstelle bekannt machen.",
+   "obligation": "muss",
+   "deadline": "je Haushaltsjahr",
+   "deadlineDate": "",
+   "validFrom": "2027-02-01",
+   "trigger": "Geltung ab 1. Februar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-58",
+     "locator": "Ziffer VII Nummer 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-58"
+   ],
+   "note": "Veröffentlichung auf der Internetseite der Bank, nicht im Staatsanzeiger; im Bestand nicht belegbar."
+  },
+  {
+   "id": "mandate-stanzo-2026-59-bescheidanpassung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "foerderrichtlinie-innostartbonus",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 59",
+   "provision": "Ziffer I Nummer 6 (Ziffer VIII Nummer 2 Satz 2 der Förderrichtlinie InnoStartBonus)",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank – (Bewilligungsstelle)",
+   "subject": "Bewilligungsbescheide laufender InnoStartBonus-Förderungen von Amts wegen an die ab Februar 2027 geltenden Monatsbeträge anpassen, ohne den Förderzeitraum zu verlängern.",
+   "obligation": "muss",
+   "deadline": "für Fördermonate, die am oder nach dem 1. Februar 2027 beginnen",
+   "deadlineDate": "",
+   "validFrom": "2027-02-01",
+   "trigger": "Geltung ab 1. Februar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-59",
+     "locator": "Ziffer I Nummer 6 (neue Ziffer VIII Nummer 2)",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-59"
+   ],
+   "note": "Einzelbescheide; Erfüllung im Bestand nicht belegbar."
+  },
+  {
+   "id": "mandate-stanzo-2026-62-antragsrunden",
+   "tier": "vollzug",
+   "normSlug": "foerderrichtlinie-gewerbehoefe",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 62",
+   "provision": "Ziffer VII Nummer 2 Satz 2 und Nummer 3 Satz 1 und 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank – (Bewilligungsstelle)",
+   "subject": "Jährliche Antragsstichtage und verfügbare Mittel veröffentlichen, zwischen Veröffentlichung und Antragsschluss mindestens acht Wochen lassen und Unterkriterien sowie Punktvergabe vor Beginn der Antragsfrist im Förderaufruf festlegen.",
+   "obligation": "muss",
+   "deadline": "jährlich; mindestens acht Wochen vor Antragsschluss; Bewertungsmaßstäbe vor Beginn der Antragsfrist",
+   "deadlineDate": "",
+   "validFrom": "2027-02-01",
+   "trigger": "Geltung ab 1. Februar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-62",
+     "locator": "Ziffer VII Nummer 2 und 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-62",
+    "source-stanzo-2026-67"
+   ],
+   "note": "Für die Antragsrunde 2027 durch den Förderaufruf Gewerbehöfe 2027 (StAnzO. 2026 Nr. 67) teilweise erfüllt: Antragsstichtag 31. Mai 2027, Acht-Wochen-Regel und Bewertungsmaßstäbe sind bekannt gemacht. Das verfügbare Mittelvolumen veröffentlicht die Bank nach dessen Ziffer II Nummer 1 gesondert im Förderportal. Daueraufgabe für die Folgejahre."
+  },
+  {
+   "id": "mandate-stanzo-2026-62-bericht",
+   "tier": "fristgebunden",
+   "normSlug": "foerderrichtlinie-gewerbehoefe",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 62",
+   "provision": "Ziffer IX Nummer 1",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft",
+   "subject": "Erstmals drei Jahre nach Inkrafttreten und danach alle drei Jahre über geschaffene Betriebseinheiten, Entgelte, Belegung, Investitionen und Mittelbindung berichten und den Bericht zusammengefasst veröffentlichen.",
+   "obligation": "muss",
+   "deadline": "erstmals drei Jahre nach Inkrafttreten, danach alle drei Jahre",
+   "deadlineDate": "2030-02-01",
+   "validFrom": "2027-02-01",
+   "trigger": "Inkrafttreten am 1. Februar 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-62",
+     "locator": "Ziffer IX Nummer 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-62"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-63-unterzeichnung-mittelzuweisung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-foerderauftrag-aufbaubank",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 63",
+   "provision": "Anlage Ziffer VI Nummer 1 und Ziffer II Nummer 1",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatsrat für Überfluss, Staatsrat für Wahrheit (Meisterqualifizierung), Staatsrätin für Liebe (Selbständigenhilfe), Vorstand der Ostdeutschen Aufbaubank – Förderbank –; zuständiges Staatssekretariat",
+   "subject": "Gesonderte Ausfertigung des Förderauftrags unterzeichnen und der Bank vor Bewilligungsbeginn Haushaltstitel, Ausgabemittel, Verpflichtungsermächtigungen und Abrufbefugnisse schriftlich mitteilen.",
+   "obligation": "muss",
+   "deadline": "Vor Bewilligungsbeginn; Durchführung frühestens ab Inkrafttreten der Förderrichtlinien am 1. Februar 2027",
+   "deadlineDate": "",
+   "validFrom": "2026-12-16",
+   "trigger": "Bekanntmachung am 16. Dezember 2026; Ermessensförderung erst nach schriftlicher Mittelzuweisung",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-63",
+     "locator": "Anlage Ziffer VI Nummer 1 und Ziffer II Nummer 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-63"
+   ],
+   "note": "Unterzeichnung und Mittelzuweisung sind Voraussetzung für die Wirksamkeit und den Beginn der Ermessensförderung (Ziffer VI Nummer 1 Satz 4). Belege lägen außerhalb des Bestands. Der gesetzliche Vollzug des Selbständigenhilfegesetzes hängt davon nicht ab."
+  },
+  {
+   "id": "mandate-stanzo-2026-63-quartalsberichte",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-foerderauftrag-aufbaubank",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 63",
+   "provision": "Anlage Ziffer V Nummer 3",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank –",
+   "subject": "Für die beauftragten Programme quartalsweise über Anträge, Bewilligungen, Ablehnungen, Auszahlungen, Rückflüsse, Ausfälle, Bearbeitungszeiten und Mittelbindungen berichten; Vollzugsrisiken und Mittelüberschreitungen unverzüglich mitteilen.",
+   "obligation": "muss",
+   "deadline": "Quartalsweise",
+   "deadlineDate": "",
+   "validFrom": "2026-12-16",
+   "trigger": "Beginn der Durchführung der Programme nach Ziffer I Nummer 1",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-63",
+     "locator": "Anlage Ziffer V Nummer 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-63"
+   ],
+   "note": "Empfänger und Veröffentlichung der Berichte regelt der Auftrag nicht; öffentliche Berichte dürfen nur zusammengefasste Daten enthalten."
+  },
+  {
+   "id": "mandate-stanzo-2026-63-aufwandsabrechnung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-foerderauftrag-aufbaubank",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 63",
+   "provision": "Anlage Ziffer III Nummern 3 und 4",
+   "instrument": "haushalt",
+   "instrumentLabel": "Haushalt",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank –; Freistaat (zuständiges Staatssekretariat)",
+   "subject": "Voraussichtlichen Verwaltungsaufwand vor Beginn und danach jährlich nach Programmen und Kostenarten anzeigen und die Verwaltungsaufwendungen jährlich bis zum 30. Juni des Folgejahres endgültig abrechnen.",
+   "obligation": "muss",
+   "deadline": "Jährlich bis zum 30. Juni des Folgejahres",
+   "deadlineDate": "",
+   "validFrom": "2026-12-16",
+   "trigger": "Wirksamkeit des Auftrags durch Unterzeichnung",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-63",
+     "locator": "Anlage Ziffer III Nummern 3 und 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-63"
+   ],
+   "note": "Erstes Abrechnungsjahr hängt vom Wirksamwerden ab: Vorbereitungskosten 2026 wären bis 30. Juni 2027, Programmkosten 2027 bis 30. Juni 2028 abzurechnen."
+  },
+  {
+   "id": "mandate-stanzo-2026-63-direktvergabe",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-foerderauftrag-aufbaubank",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 63",
+   "provision": "Anlage Ziffer IV Nummer 2 Satz 4",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank –",
+   "subject": "Gründe für die unmittelbare Vergabe von Mikro- und Nachfolgedarlehen ohne Hausbank (Abweichung vom Regelfall des § 2 Absatz 6 Satz 3 FördbankG) dokumentieren und jährlich prüfen.",
+   "obligation": "muss",
+   "deadline": "Jährlich",
+   "deadlineDate": "",
+   "validFrom": "2026-12-16",
+   "trigger": "Unmittelbare Darlehensvergabe ab 1. Februar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-63",
+     "locator": "Anlage Ziffer IV Nummer 2 Satz 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-63"
+   ],
+   "note": "Der Meisterkredit ist als Maßnahme sozialer Art nach § 2 Absatz 6 Satz 3 Halbsatz 2 FördbankG ausgenommen."
+  },
+  {
+   "id": "mandate-stanzo-2026-64-vorbereitung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "vwv-selbstaendigenhilfe",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 64",
+   "provision": "Ziffer XI",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Staatssekretariat für Gesundheits- und Sozialwesen und Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft mit der Ostdeutschen Aufbaubank – Förderbank –",
+   "subject": "Eingangswege, Berechnungsverfahren, getrennte Datenbereiche und Zugriffsrechte für die Selbständigenhilfe vorbereiten und vor Inbetriebnahme mit fiktiven Fällen prüfen.",
+   "obligation": "muss",
+   "deadline": "Vor Inbetriebnahme; Leistungen frühestens ab 1. März 2027",
+   "deadlineDate": "2027-03-01",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung von Ziffer XI ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-64",
+     "locator": "Ziffer XI",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-64"
+   ],
+   "note": "Kalenderziel ist das Inkrafttreten des Selbständigenhilfegesetzes; die Inbetriebnahme kann früher liegen. StAnzO. 2026 Nr. 65 macht Postweg, elektronischen Zugang und geschützten Zugang für Gesundheitsnachweise bereits bekannt; Berechnungsverfahren, Datenbereiche, Zugriffsrechte und Testfälle bleiben intern."
+  },
+  {
+   "id": "mandate-stanzo-2026-67-mittelmitteilung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "foerderaufruf-gewerbehoefe-2027",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 67",
+   "provision": "Ziffer II Nummer 1 Satz 2 bis 4 und Nummer 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank –",
+   "subject": "Für Neuvorhaben verfügbares Mittelvolumen als Eurobetrag mit Beginn und Ende der Antragsfrist im Förderportal veröffentlichen und damit die Antragsrunde 2027 eröffnen; Aufruf, Mittelmitteilung und Vordrucke während der Frist gemeinsam zugänglich halten.",
+   "obligation": "muss",
+   "deadline": "frühestens am 1. Februar 2027; spätestens 5. April 2027, wenn der Antragsstichtag 31. Mai 2027 gehalten werden soll",
+   "deadlineDate": "",
+   "validFrom": "2027-02-01",
+   "trigger": "Schriftliche Zuweisung und Freigabe der Bewilligungsmittel für die Antragsrunde 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-67",
+     "locator": "Ziffer II Nummer 1 und 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-67"
+   ],
+   "note": "Veröffentlichung im Förderportal der Bank, nicht im Staatsanzeiger; im Bestand nicht belegbar. Mittelzuweisung setzt nach StAnzO. 2026 Nr. 63 Ziffer II Nummer 1 eine schriftliche Mitteilung des Staatssekretariats voraus."
+  },
+  {
+   "id": "mandate-stanzo-2026-67-ergebnisse",
+   "tier": "vollzug",
+   "normSlug": "foerderaufruf-gewerbehoefe-2027",
+   "versionId": "2027-02-01",
+   "norm": "StAnzO. 2026 Nr. 67",
+   "provision": "Ziffer IV Nummer 3 Satz 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Ostdeutsche Aufbaubank – Förderbank –",
+   "subject": "Ergebnisse der Antragsrunde 2027 für Handwerks- und Gewerbehöfe zusammengefasst ohne personenbezogene Angaben und Geschäftsgeheimnisse veröffentlichen.",
+   "obligation": "muss",
+   "deadline": "nach Abschluss der Auswahl der Antragsrunde 2027",
+   "deadlineDate": "",
+   "validFrom": "2027-02-01",
+   "trigger": "Abschluss der Auswahlentscheidungen der Antragsrunde 2027",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-67",
+     "locator": "Ziffer IV Nummer 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-67"
+   ],
+   "note": "Belegbar, wenn die Bank die Ergebnisse im Staatsanzeiger bekannt macht."
+  },
+  {
+   "id": "mandate-stanzo-2026-68-neubildung-gremien",
+   "tier": "fristgebunden",
+   "normSlug": "satzung-landesenergiewerke-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 68",
+   "provision": "§ 11 Absatz 2 Satz 2 und Absatz 3 Satz 1",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Vorstand der Landesenergiewerke Ost (Einleitung und Einladung); entsendende Stellen, Beschäftigte und Verwaltungsrat (Besetzung)",
+   "subject": "Verwaltungsrat und Energie- und Wärmebeirat nach §§ 3, 4 und 7 der Satzung neu bilden; der Vorstand leitet die Neubildung unverzüglich ein und lädt zur ersten Sitzung.",
+   "obligation": "muss",
+   "deadline": "innerhalb von drei Monaten nach Inkrafttreten der Satzung",
+   "deadlineDate": "2027-03-17",
+   "validFrom": "2026-12-17",
+   "trigger": "Inkrafttreten der Satzung am 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-68",
+     "locator": "§ 11 Absatz 2 und 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-68"
+   ],
+   "note": "Kalenderziel nach der Zählweise der übrigen Aufträge (Inkrafttreten plus drei Monate). Die Neubildung ist nicht bekannt zu machen; ein Beleg ergibt sich voraussichtlich nur mittelbar aus späteren Bekanntmachungen des neu gebildeten Verwaltungsrates. Hängt mit mandate-landesenergiewerke-gesetz-13 (Besetzung nach § 6 Absatz 2 und 3 LEW-Gesetz, Status teilweise) zusammen."
+  },
+  {
+   "id": "mandate-stanzo-2026-68-wahlvorstand",
+   "tier": "nicht-pruefbar",
+   "normSlug": "satzung-landesenergiewerke-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 68",
+   "provision": "§ 11 Absatz 3 Satz 2 in Verbindung mit § 4 Absatz 2",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Personalvertretung der Landesenergiewerke Ost; ohne Personalvertretung die Beschäftigtenversammlung auf Einladung des Vorstands",
+   "subject": "Wahlvorstand aus drei Wahlberechtigten für die erste Wahl der fünf Beschäftigtenmitglieder des Verwaltungsrates bestellen.",
+   "obligation": "muss",
+   "deadline": "binnen zwei Wochen nach Inkrafttreten der Satzung",
+   "deadlineDate": "2026-12-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Inkrafttreten der Satzung am 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-68",
+     "locator": "§ 11 Absatz 3 Satz 2; § 4 Absatz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-68"
+   ],
+   "note": "Betriebsinterner Vorgang; Wahlausschreiben und Ergebnis werden nur betriebsöffentlich bekannt gemacht (§ 4 Absatz 3 und 5)."
+  },
+  {
+   "id": "mandate-stanzo-2026-69-anlagenverzeichnis",
+   "tier": "nicht-pruefbar",
+   "normSlug": "leitlinie-windenergieausbau-landesenergiewerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 69",
+   "provision": "Nummer 2 Absatz 1 und 2",
+   "instrument": "register",
+   "instrumentLabel": "Register",
+   "addressee": "Vorstand der Landesenergiewerke Ost; Geschäftsführung der Ostdeutschen Energiegesellschaft (Datenlieferung)",
+   "subject": "Ausgangsbestand an Windenergieanlagen, Speichern und Beteiligungen zum 31. Dezember 2026 erfassen, das Anlagenverzeichnis dem Verwaltungsrat bis 31. März 2027 vorlegen und jährlich fortschreiben.",
+   "obligation": "muss",
+   "deadline": "Stichtag 31. Dezember 2026; Vorlage bis zum 31. März 2027",
+   "deadlineDate": "2027-03-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-69",
+     "locator": "Nummer 2 Absatz 1 und 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-69"
+   ],
+   "note": "Vorlage an den Verwaltungsrat ist intern. Die Ausgangswerte erscheinen erstmals im öffentlichen Ausbau- und Beteiligungsbericht (Nummer 12 Absatz 3 Nummer 1), siehe mandate-stanzo-2026-69-ausbaubericht."
+  },
+  {
+   "id": "mandate-stanzo-2026-69-ausbaubericht",
+   "tier": "fristgebunden",
+   "normSlug": "leitlinie-windenergieausbau-landesenergiewerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 69",
+   "provision": "Nummer 12 Absatz 2 bis 4",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Vorstand der Landesenergiewerke Ost",
+   "subject": "Ausbau- und Beteiligungsbericht jährlich bis 30. Juni dem Verwaltungsrat und dem Energie- und Wärmebeirat vorlegen und im Internet veröffentlichen; erstmals für das Jahr 2027 bis 30. Juni 2028.",
+   "obligation": "muss",
+   "deadline": "erstmals bis zum 30. Juni 2028, danach jährlich bis 30. Juni",
+   "deadlineDate": "2028-06-30",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-69",
+     "locator": "Nummer 12 Absatz 2 bis 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-69"
+   ],
+   "note": "Veröffentlichung im Internet, nicht im Staatsanzeiger; ein Beleg wäre als Quelle im Wissenshub zu erfassen. Der Bericht misst auch die Zwischenziele der Nummer 3 Absatz 1 (zuerst 400 Megawatt an Land bis 31. Dezember 2028) und muss jede Abweichung von der Regelbeteiligung auf See begründen."
+  },
+  {
+   "id": "mandate-stanzo-2026-69-zielueberpruefung",
+   "tier": "fristgebunden",
+   "normSlug": "leitlinie-windenergieausbau-landesenergiewerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 69",
+   "provision": "Nummer 12 Absatz 5",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Verwaltungsrat der Landesenergiewerke Ost; Vorstand (Bekanntmachung von Änderungen)",
+   "subject": "Ausbauziele und Finanzierung spätestens bis 31. Dezember 2030 und danach alle zwei Jahre überprüfen; vor jeder Änderung den Energie- und Wärmebeirat anhören und Änderungen im Staatsanzeiger bekannt machen.",
+   "obligation": "muss",
+   "deadline": "spätestens bis zum 31. Dezember 2030, danach alle zwei Jahre und bei wesentlichen Änderungen",
+   "deadlineDate": "2030-12-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-69",
+     "locator": "Nummer 12 Absatz 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-69"
+   ],
+   "note": "Nur eine Änderung der Leitlinie wird im Staatsanzeiger sichtbar; eine Überprüfung ohne Änderung bliebe intern."
+  },
+  {
+   "id": "mandate-stanzo-2026-73-konto-depot",
+   "tier": "nicht-pruefbar",
+   "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 73",
+   "provision": "Nummer 1 Absatz 1",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Staatssekretariat der Finanzen (Fondsbuchhaltung); für die Staatskasse zuständige Stelle; Landesbank an der Elbe",
+   "subject": "Gesonderte Fondsbuchhaltung einrichten und bei der Landesbank an der Elbe ein gesondertes Verrechnungskonto und Depot einrichten lassen; Trennung von Eigenvermögen, anderen Sondervermögen und Fremdbeständen bestätigen lassen.",
+   "obligation": "muss",
+   "deadline": "Bis zum 30. Dezember 2026",
+   "deadlineDate": "2026-12-30",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-73",
+     "locator": "Nummer 1 Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-73"
+   ],
+   "note": "Interne Einrichtungsschritte; ein mittelbarer Beleg wäre erst der Vermögensbericht nach § 8 VersFOG."
+  },
+  {
+   "id": "mandate-stanzo-2026-73-pruefung-wirtschaftsplan",
+   "tier": "fristgebunden",
+   "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 73",
+   "provision": "Nummer 4 Absatz 2",
+   "instrument": "verwaltungsvorschrift",
+   "instrumentLabel": "Verwaltungsvorschrift",
+   "addressee": "Fondsverwaltung im Staatssekretariat der Finanzen",
+   "subject": "Anpassungsbedarf der Anlagerichtlinien nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen und das Ergebnis dokumentieren.",
+   "obligation": "muss",
+   "deadline": "Binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031, Datum offen",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-73",
+     "locator": "Nummer 4 Absatz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-73"
+   ],
+   "note": "Entspricht Artikel 12 Absatz 13 Satz 2 OGVBl. 2026 Nr. 82, für den das Register bisher keinen eigenen Auftrag führt. Belegbar wäre eine geänderte Fassung der Anlagerichtlinien; die gesetzliche Zweckbindung geht Planfestlegungen vor (§ 5 Absatz 7 VersFOG)."
+  },
+  {
+   "id": "mandate-stanzo-2026-73-berichte",
+   "tier": "nicht-pruefbar",
+   "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 73",
+   "provision": "Nummer 4 Absatz 1",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Landesbank an der Elbe; Fondsverwaltung",
+   "subject": "Zu jedem Quartalsende binnen fünfzehn Arbeitstagen über Rendite, Kosten, Risikokonzentrationen, Laufzeiten und Liquidität berichten; Konto, Depot und Buchbestand monatlich abgleichen.",
+   "obligation": "muss",
+   "deadline": "Vierteljährlich binnen fünfzehn Arbeitstagen nach Quartalsende",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Führung von Konto und Depot",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-73",
+     "locator": "Nummer 4 Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-73"
+   ],
+   "note": "Berichte an die Fondsverwaltung; eine Veröffentlichung ist nicht vorgesehen."
+  },
+  {
+   "id": "mandate-stanzo-2026-74-umstellung-zahlungsplaene",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-kostenfreiheit-kita-und-schule",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 74",
+   "provision": "Nummer 1",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Träger der Kindertagesbetreuung und Schulträger",
+   "subject": "Zahlungspläne vor dem ersten Beitragseinzug 2027 umstellen, Beträge für Dezember 2026 getrennt ausweisen, Überzahlungen abrechnen und den Familien eine berichtigte Zahlungsübersicht mit den Kontaktdaten der abrechnenden Stelle übermitteln; Liefer- und Bewirtschaftungsverträge soweit erforderlich umstellen.",
+   "obligation": "muss",
+   "deadline": "vor dem ersten Beitragseinzug des Jahres 2027",
+   "deadlineDate": "",
+   "validFrom": "2026-12-16",
+   "trigger": "Bekanntmachung vom 16. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-74",
+     "locator": "Nummer 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-74"
+   ],
+   "note": "Umstellung bei den einzelnen Trägern; ein Beleg läge außerhalb des Bestands."
+  },
+  {
+   "id": "mandate-stanzo-2026-74-mensa-mindereinnahmen",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-kostenfreiheit-kita-und-schule",
+   "versionId": "2026-12-16",
+   "norm": "StAnzO. 2026 Nr. 74",
+   "provision": "Nummer 4 und Anlage Teil C",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Studentenwerke; Staatssekretariat für Volksbildung und Wissenschaft",
+   "subject": "Gesonderte Abrechnung der notwendigen Mindereinnahmen aus unentgeltlich ausgegebenen Grundgerichten je Mensa und Monat nach Abrechnungsblatt C und Ausgleich durch den Freistaat.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-16",
+   "trigger": "Leistungen ab 1. Januar 2027",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-74",
+     "locator": "Nummer 4 und Anlage Teil C",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-74"
+   ],
+   "note": "Interne Abrechnung; eine Rechtsverordnung nach § 118 Absatz 4a Satz 6 HSG zu Berechnung, Abrechnung und Erstattung liegt nicht vor."
+  },
+  {
+   "id": "mandate-stanzo-2026-76-bestandsabgleich",
+   "tier": "nicht-pruefbar",
+   "normSlug": "vwv-ausstattung-volkspolizei",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 76",
+   "provision": "Abschnitt I Satz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Dienststellenleitungen der Volkspolizei",
+   "subject": "Erforderliche Ausstattung, Bestand, Ausgabe und Ersatztermine erfassen und den Bestand jährlich bis zum 31. März mit dem Bedarf abgleichen.",
+   "obligation": "muss",
+   "deadline": "jährlich bis zum 31. März, erstmals 31. März 2027",
+   "deadlineDate": "2027-03-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-76",
+     "locator": "Abschnitt I, PDF S. 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-76"
+   ],
+   "note": "Interner Abgleich ohne Veröffentlichungspflicht."
+  },
+  {
+   "id": "mandate-stanzo-2026-76-ausstattungsbericht",
+   "tier": "nicht-pruefbar",
+   "normSlug": "vwv-ausstattung-volkspolizei",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 76",
+   "provision": "Abschnitt V Absatz 1",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Bezirkspolizeidirektionen (an die oberste Polizeibehörde)",
+   "subject": "Jährlich bis zum 30. April den Anteil bedarfsgerecht ausgestatteter Stellen, Art und Umfang der Rückstände und die Einhaltung der Ersatzfristen für den Bericht nach § 15 VPOG melden.",
+   "obligation": "muss",
+   "deadline": "jährlich bis zum 30. April, erstmals 30. April 2027",
+   "deadlineDate": "2027-04-30",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-76",
+     "locator": "Abschnitt V Absatz 1, PDF S. 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-76"
+   ],
+   "note": "Interne Zulieferung; öffentlich belegbar wäre erst der vierjährliche Bericht des Staatsrates an die Volkskammer nach § 15 VPOG, für den der Wissenshub keinen Auftrag führt."
+  },
+  {
+   "id": "mandate-stanzo-2026-79-erster-bericht",
+   "tier": "fristgebunden",
+   "normSlug": "vwv-einsatzstatistik",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 79",
+   "provision": "Abschnitt III Absatz 2 in Verbindung mit Abschnitt I Absatz 1",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Oberste Polizeibehörde und Leitung der Kasernierten Grenzpolizei",
+   "subject": "Nicht personenbezogene Jahresstatistik erstmals bis zum 31. Januar 2027 an die Beschwerdestelle übermitteln; der erste Bericht umfasst nur den Dezember 2026.",
+   "obligation": "muss",
+   "deadline": "jährlich bis zum 31. Januar, erstmals bis zum 31. Januar 2027",
+   "deadlineDate": "2027-01-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-79",
+     "locator": "Abschnitt III Absatz 2, PDF S. 3; Abschnitt I Absatz 1, PDF S. 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-88",
+     "locator": "Artikel 1 § 18 Absatz 1; Artikel 3 Absatz 4",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-79"
+   ],
+   "note": "Konkretisiert die gesetzliche Übermittlungspflicht des § 18 Absatz 1 PolBeschStG, für die der Wissenshub bisher keinen Auftrag führt. Belegbar wäre die Übermittlung mittelbar über die Einsatzstatistik im Jahresbericht der Beschwerdestelle (§ 17 Absatz 1 Nummer 6)."
+  },
+  {
+   "id": "mandate-stanzo-2026-80-fondsbuchhaltung",
+   "tier": "nicht-pruefbar",
+   "normSlug": "anlageauftrag-generationenfonds-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 80",
+   "provision": "Abschnitt I",
+   "instrument": "errichtungsakt",
+   "instrumentLabel": "Errichtungs-/Aufbauakt",
+   "addressee": "Staatssekretariat der Finanzen; Landesbank an der Elbe",
+   "subject": "Eigene Fondsbuchhaltung für den Zukunfts- und Generationenfonds Ost einrichten; gesondertes Depot und Verrechnungskonto bei der Landesbank an der Elbe führen und das Fondsvermögen vom Eigenvermögen, dem Versorgungsfonds Ost und sonstigen Beständen trennen.",
+   "obligation": "muss",
+   "deadline": "Bis zum 30. Dezember 2026",
+   "deadlineDate": "2026-12-30",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-80",
+     "locator": "Abschnitt I",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-80"
+   ],
+   "note": "Interne Einrichtungsschritte; ein mittelbarer Beleg wären erst die vierteljährlichen Angaben der Landesbank nach § 12 Absatz 3 GenFOG oder der Vermögensbericht nach § 11."
+  },
+  {
+   "id": "mandate-stanzo-2026-80-ausschlussliste",
+   "tier": "vollzug",
+   "normSlug": "anlageauftrag-generationenfonds-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 80",
+   "provision": "Abschnitt V Absatz 2 Satz 1; Anlage Nummer 4 Satz 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Staatssekretariat der Finanzen (Fondsverwaltung)",
+   "subject": "Ausschlussliste um die bei der Prüfung festgestellten einzelnen Emittenten mit Name, Sitz, Ausschlussgrund und Wirksamkeitstag ergänzen und die konsolidierte Liste mit Stand und Änderungsgrund bei jeder Änderung veröffentlichen.",
+   "obligation": "muss",
+   "deadline": "Bei jeder Änderung",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Feststellung eines ausgeschlossenen Emittenten oder sonstige Änderung der Ausschlussliste",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-80",
+     "locator": "Abschnitt V Absatz 2 Satz 1; Anlage Nummer 4 Satz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-80"
+   ],
+   "note": "Setzt § 6 Absatz 8 GenFOG fort; die Erstveröffentlichung der Kriterien ist die Anlage dieser Ausgabe. Belegbar durch weitere Bekanntmachungen im Staatsanzeiger."
+  },
+  {
+   "id": "mandate-stanzo-2026-80-pruefung-wirtschaftsplan",
+   "tier": "fristgebunden",
+   "normSlug": "anlageauftrag-generationenfonds-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 80",
+   "provision": "Abschnitt V Absatz 2 Satz 2",
+   "instrument": "verwaltungsvorschrift",
+   "instrumentLabel": "Verwaltungsvorschrift",
+   "addressee": "Staatssekretariat der Finanzen",
+   "subject": "Vereinbarkeit des Anlageauftrags mit den gesetzlichen Bindungen und den zulässigen Festlegungen des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen.",
+   "obligation": "muss",
+   "deadline": "Binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031, Datum offen",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-80",
+     "locator": "Abschnitt V Absatz 2 Satz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-80"
+   ],
+   "note": "Entspricht Artikel 12 Absatz 13 Satz 2 OGVBl. 2026 Nr. 82, für den das Register bisher keinen eigenen Auftrag führt. Planfestlegungen dürfen die Anlageverbote und Anlagegrenzen nicht verändern (§ 7 Absätze 4 und 5 GenFOG). Belegbar wäre eine Fortschreibung des Anlageauftrags."
+  },
+  {
+   "id": "mandate-stanzo-2026-80-berichte",
+   "tier": "nicht-pruefbar",
+   "normSlug": "anlageauftrag-generationenfonds-ost",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 80",
+   "provision": "Abschnitt IV Absatz 3; Abschnitt V Absatz 1",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Landesbank an der Elbe",
+   "subject": "Binnen fünfzehn Arbeitstagen nach Quartalsende den Bestands-, Kosten-, Risiko- und Vergleichsbericht einschließlich der mittelbaren Anlagen vorlegen; jährlich über Stimmrechtsausübung und Interessenkonflikte berichten.",
+   "obligation": "muss",
+   "deadline": "Vierteljährlich binnen fünfzehn Arbeitstagen nach Quartalsende; Stimmrechtsbericht jährlich",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Führung des Fondsvermögens",
+   "asOf": "2026-12-16",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-80",
+     "locator": "Abschnitt IV Absatz 3; Abschnitt V Absatz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-80"
+   ],
+   "note": "Berichte an die Fondsverwaltung. Die vierteljährliche Veröffentlichung von Marktwert, Rendite und Anlageklassen folgt aus § 12 Absatz 3 GenFOG, nicht aus dieser Ausgabe."
+  },
+  {
+   "id": "mandate-stanzo-2026-81-erster-jahresbericht",
+   "tier": "fristgebunden",
+   "normSlug": "go-beschwerdestelle",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 81",
+   "provision": "§ 7",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Leitung der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle (Bericht an die Volkskammer)",
+   "subject": "Ersten Jahresbericht nach dem Polizeibeschwerdestellengesetz bis zum 31. März 2027 der Volkskammer vorlegen und veröffentlichen; zeitliche Grenzen der Statistik und der Meldepflicht gesondert ausweisen.",
+   "obligation": "muss",
+   "deadline": "jährlich bis zum 31. März, erstmals bis zum 31. März 2027",
+   "deadlineDate": "2027-03-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026; § 17 Absatz 1 PolBeschStG seit 1. Dezember 2026",
+   "asOf": "2026-12-16",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-81",
+     "locator": "§ 7, PDF S. 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-88",
+     "locator": "Artikel 1 § 17; Artikel 3 Absatz 4",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-81"
+   ],
+   "note": "Inhaltsgleich mit § 17 Absatz 1 PolBeschStG (Bericht über das vorangegangene Kalenderjahr). Der ältere Auftrag mandate-gesetz-uber-die-unabhangige-polizei-beschwerdeund-ermittlung-1e9bzwo-5 (Tätigkeitsbericht nach § 98 Absatz 2 Satz 3 OstPVDG a. F.) sollte als Duplikat hierauf verweisen."
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -38478,25 +39606,20 @@
   "ostdeutsches-rohstoffwerkegesetz/2026-10-15": "2df0a63ef113df616dbc74da7179723c1c3ff7bcd40219906ade200fc9c928c8",
   "ostdeutsches-teilhabegesetz/2026-10-15": "44b4d828af08f1706f3a414b57761cb87f53b1b255b5930162a57d12ed1071bc",
   "polizeiausbildungsreformgesetz/2027-01-01": "5a1b3dc836f8e8635eba891604ef9d9733d5efa56ae378947fafe14b1fb8cdc9",
-  "polizeibeschwerdestellengesetz/2026-12-01": "8b1d894ac4c6813c70ad23608826ce3ebcebbe10b697021e0dda1cd70ac2ecf3",
   "polizeidigitalisierungsgesetz/2027-01-01": "6f857190271928000959c8c2281a7e280a63d3e6b01208b5eabb53076a66cf5b",
   "staatsschutzamt-errichtungsgesetz/2027-01-01": "47bb9be1f113172100d2ffd59e098dca5e812fa09a8a12ae136b0a44c2ad5ffb",
   "staatsschutz-kontrollgesetz/2027-01-01": "667a360cc9c609eee71cab3cbc42674e4ae048fb9ecb1b5b364137f99ecddde6",
   "einfuehrung-ostdeutsches-kritis-gesetz/2026-11-14": "d78e6da65ec5260b7d10d448d19f8443b77f53f39e0eb7d6b3c87e8b99efaefd",
   "ost-sicherheitsreform-anpassungsgesetz/2027-01-01": "3558fa2d350aac98104575e27c562d51fbf7b7be0e2ab8879ba46559669b1742",
-  "volkspolizeiorganisationsgesetz/2026-12-01": "d53ad7e20f6d0970af9e64b0dfa35f735c326ec9603f4208e088942b284ec892",
-  "einfuehrung-polizeibeschwerdestellengesetz/2026-12-01": "28f329ad504e0b4ba2075fe1f7b992c5270c68ea066dc9b1576c28c414e81233",
-  "ostdeutsches-kritis-gesetz/2026-11-14": "d28dfa8dd0842c921a07e6047eb8f3ff99b918e4fb819f8bdebbcd6cb564be11",
   "ostdeutsches-luftverkehrssicherungsgesetz/2027-01-01": "bd8680322c4f611c6b4917a5e098e21d04cf06219a38ef3cdd28fbf1615fcaa7",
   "demokratiefoerderungsgesetz/2027-01-01": "8eb7041c0f6508fa551d7ca893ab846e0de4a9a0cc58101909543b008b9eb681",
   "ostdeutsches-sicherheitsgesetz/2027-01-01": "fe45ef558d2cee35fc31be31900b780b63a5adbf2cf4ab498fbe41dd95b92c83",
   "staatsschutz-und-nachrichtendienstgesetz/2027-01-01": "0c244f96e045cf6b1361607fc31b5f977f72cb4b8ef5e1bbfee41648b4780e97",
   "verfassungstreuepruefungsgesetz/2027-01-01": "83edc009a505c9767235835e89c5546fbda01cda5dc4ce6bb591b3170331da85",
   "sicherheitsbehoerden-zusammenarbeitsgesetz/2027-01-01": "707ae609af2afd3b482119621fb997adda40d91a93d4af29a814b093f5ada222",
-  "dienstrechtsneuordnungsgesetz/2027-01-01": "01265f7750e069f05ba0998494b2f63571117ed73fe49117d7469117fac243fa",
+  "dienstrechtsneuordnungsgesetz/2027-01-01": "23d94fc88046936c2c44c243eb1fbb580653c36c736f87de33f93a166b3f460d",
   "landesenergiewerke-gesetz/2026-12-15": "b2b887352fa70b6c5779c2fd7ade9ee526ab7d7c6023926882dd678912c25eac",
   "ostdeutsches-vergabegesetz/2026-12-15": "72d2fe77c2b670fd86d997450b45b07b721759fc3899fafcd2a724296283a3bc",
-  "ostdeutsches-tariftreueund-vergabegesetz/2027-02-01": "00afaf998557013e7b51597e1b9fdd75568a1684cdd2c8ebdbd6e725e57d2f44",
   "selbstaendigenhilfegesetz/2027-03-01": "61a0cde519bd78424b3f7c6445eeb079befc89497bf4a2c39406214abda6d905",
   "volkspolizeiorganisationsgesetz/2026-12-15": "776fc4754b63f8bb56caea2a309e47810da2ca4ccff10c94a2dc4c3dfe2a2c07",
   "handelsorganisationsgesetz/2026-12-15": "28842fe97f0edc0bcb23afae670df121c50085a3716c826d896aaf6fb3fde164",
@@ -38505,6 +39628,36 @@
   "jugendaustauschgesetz/2027-01-01": "5e9eea2afeeaf17c9f3047878f34d4bf95c734088434c2d414c6e301eda76bae",
   "jugendaustauschgesetz/2027-08-01": "4dd88d90268a592dfcf911592bfb1d4d7633ef813b05a206e7e299af6ec50573",
   "voelkerfreundschaftsgesetz/2027-01-01": "1cd9f6dcfdb7befcbaf5f0ef790931c83e0df334cf32c69d269ffc21713b2485",
-  "nachbarschaftsgesetz/2027-01-01": "82617f3a8d0ca29d9d17d480f22a7f3508d6a83ecf0ea325b875084c4d326ab2"
+  "nachbarschaftsgesetz/2027-01-01": "9d54436f24e72737fd4b2a3500707531b2289fcabdba9d602f439e97518cb98c",
+  "ho-versorgungsverordnung/2026-12-17": "e7853eca93534d5ad15009e17676872fe0c7e097d2fa4bf8159761f89c5e5d74",
+  "rohstoffwerke-erstwahlverordnung/2026-12-17": "67b36d40ffaec1240de1b59bdedabd1d541b46b65a09161468e9b31c0c1db7bb",
+  "ostdeutsche-kritis-verordnung/2026-12-17": "59b6463c9aeeec0e436d54735ce5e81fb07dc476ff9eab459d5044e18d7721ff",
+  "versorgungspauschalenverordnung/2027-01-01": "5d852e035dc685b557eb2f87bc01236b34551f060de3c516419fb732a3224870",
+  "verpflegungserstattungsverordnung/2027-01-01": "7b463afb77515db517e2d7aaab3e3ac7c6a6400650abb42ae39a20c4942f10d9",
+  "ostdeutsche-hoheitszeichenverordnung/2027-01-01": "785dbc33217382ca1156e78bb46fd522cf1cf8bb97eda347ce846f2e449ba146",
+  "volkspolizei-erreichbarkeitsverordnung/2027-01-01": "b52cb2a46ccb7c1a693e95d09e786f13e39f652db8fe858b90f2c467bdd3c3cf",
+  "teilhabepassverordnung/2027-01-01": "2f6a0d964c794ef0b8ad9b3e278b24525c7bca0c3b1ff8c5d10d09ec90259ade",
+  "ostticket-ausgleichsverordnung/2027-01-01": "3f0d61d35d6be9454cb651ee8916fdeb516d3e70a198b75d04328ea3863e6ae9",
+  "vwv-sysgastvergg/2026-12-17": "ca1b39a1a18a2d54b6d6fdd5b2e6f819c9ac192e936fd16877ffe07867e4b504",
+  "ho-bewirtschaftungserlass/2026-12-16": "46e73932dbf83b0912f22fa053aae0f33b8ec1c2bf3eee48465dce6f8c8033e2",
+  "ho-preisleitlinie/2027-01-01": "323882809a44351be382ed1726d4b50dd00bb8bd55669d1d0e5647124f90019c",
+  "frl-ho-gastronomie/2027-01-01": "af215869d66863920ab19b9aab5f37fd4717ee0475837621af6ffd5e5cf7e734",
+  "franchiseordnung-fresswuerfel/2026-12-16": "357d2b4f86a9565b544285e0ad155923d21e9c50dbc0d15bab9f74d4f5bb1bbf",
+  "vwv-mittelstandsvergabe/2026-12-17": "87388d1454083361d6ccc37bd509061454f5e8f738a291ab85e53c881076df4e",
+  "bekanntmachung-muster-tariftreueerklaerungen/2026-12-16": "826ac4300a255ac933dd3f0445e9b45a30b7f55938318e9a9ec92ba9be7a25a9",
+  "foerderrichtlinie-gruendung-und-kleininvestitionen/2027-02-01": "168769140052dcae364cabc6fce4ee7cbd376e052ad8a7415bfda5b6d78a20f6",
+  "foerderrichtlinie-innostartbonus/2027-02-01": "7ad95f35de11d3d1dec7880401653ad612a1fdeb0fa6b0840603e1401bda6ea8",
+  "foerderrichtlinie-gewerbehoefe/2027-02-01": "4075e1af0e77c895c807fd36f79a7b5d7757fb610748594110b63d31109c2f38",
+  "bekanntmachung-foerderauftrag-aufbaubank/2026-12-16": "4033e851d91ac675783545d9ae007a7356d40851ac6d429872d035bf5ab600a6",
+  "vwv-selbstaendigenhilfe/2026-12-17": "9c06294555229c101b74950e4f9c2ddc830c4f4b9e232845628152ab37e5bddd",
+  "foerderaufruf-gewerbehoefe-2027/2027-02-01": "379461378d6ffb57e623444b0fe4987f6a9787d638df293c401a7947ac3de1b3",
+  "satzung-landesenergiewerke-ost/2026-12-17": "80fa72c047a8a94e8e9c9e254c85eab598ab270b318d2f85b9f4c9e6bc35f077",
+  "leitlinie-windenergieausbau-landesenergiewerke/2026-12-17": "d781b918d5279bc2021fcef8f7e1f4acf97cca0d64ae37d2ffad27279d63cbe3",
+  "anlagerichtlinien-versorgungsfonds-ost/2026-12-17": "43bd8ea418c9ccb615d381be448726ee06809ff4fe5e89520d47e0599b94ba88",
+  "bekanntmachung-kostenfreiheit-kita-und-schule/2026-12-16": "74c29e405185f6cb7aed5b8a5510aa6de9f2a3833e0f7793a57961be42e5a844",
+  "vwv-ausstattung-volkspolizei/2026-12-17": "1df8761fc4dd259d090ff19e4e1f1358801518914d7a6eb285d991145aec41ae",
+  "vwv-einsatzstatistik/2026-12-17": "b952031be5a9195e8075dbb6d1789a9f42363250ce4c81c942188e970c0ec665",
+  "anlageauftrag-generationenfonds-ost/2026-12-17": "f658c8086c4f695a719502bad2b0ebe7c2e650703f26d23d9d462a884c0c0448",
+  "go-beschwerdestelle/2026-12-17": "b0944bb7b7d21a3f78d91d5909faa1408e3bdec63833d7d291fc0a049e3d1a7e"
  }
 }

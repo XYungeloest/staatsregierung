@@ -7,7 +7,7 @@
   "cluster": "bildung-gesellschaft",
   "priority": 86,
   "featured": true,
-  "updatedAt": "2026-10-15",
+  "updatedAt": "2026-12-16",
   "knowledgeProjectRefs": [
     "project-schulreform",
     "project-kostenfreie-kindheit-teilhabe"
@@ -20,7 +20,7 @@
   ],
   "umgesetzt": [],
   "naechsteSchritte": [
-    "Für die neuen Leistungen ab Januar 2027 regelt der Freistaat, wie Schulträger die notwendigen Kosten abrechnen und erstattet bekommen."
+    "Ab 1. Januar 2027 erstattet der Freistaat den Trägern die Kosten der kostenfreien Verpflegung über monatliche Abschläge und eine Jahresabrechnung. Für Schulveranstaltungen und Hygieneartikel sind die Höchstbeträge noch festzulegen."
   ],
   "modules": [
     {
@@ -225,6 +225,18 @@
       "label": "Ostdeutsches Hochschulgesetz",
       "normSlug": "ostdeutsches-hochschulgesetz",
       "group": "weiterbildung-und-hochschule"
+    },
+    {
+      "label": "Verpflegungserstattungsverordnung",
+      "normSlug": "verpflegungserstattungsverordnung",
+      "group": "kosten-im-schulalltag",
+      "note": "Regelt ab 1. Januar 2027, was zum kostenfreien Schulfrühstück und Mittagessen gehört, darunter eine vegane Wahl und kostenloses Trinkwasser, und wie der Freistaat den Trägern die Kosten erstattet."
+    },
+    {
+      "label": "Hinweise zur Kostenfreiheit in Kita, Schule und Mensa",
+      "normSlug": "bekanntmachung-kostenfreiheit-kita-und-schule",
+      "group": "kosten-im-schulalltag",
+      "note": "Ab Januar 2027 entfallen Kita-Beiträge und Essensentgelte; Familien erhalten von der Einrichtung eine berichtigte Zahlungsübersicht. Mit gültigem Sozialpass Ost ist ein Grundgericht in der Mensa kostenlos."
     }
   ],
   "faq": [],

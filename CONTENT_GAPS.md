@@ -20,6 +20,12 @@ bleibt dieses Ziel gesperrt. Die eindeutig verkündeten Fortgeltungsmaßgaben, d
 der Vorschriften über das große Staatswappen und das späteste Außerkrafttreten am 31. Dezember
 2026 sind als Anwendungshinweise und Frist erfasst; die Originalquellen bleiben unverändert.
 
+Die Ostdeutsche Hoheitszeichenverordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 114) stützt sich
+auf § 19 OHzG und tritt am 1. Januar 2027 in Kraft; die Hoheitszeichenverordnung tritt damit wie
+vorgesehen mit Ablauf des 31. Dezember 2026 außer Kraft. Die Sperre betrifft deshalb nur noch die
+Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; der Verweis auf § 17 in OGVBl. 2026
+Nr. 70 bleibt unberichtigt.
+
 ## Amtliche Wortlautbefunde ohne Berichtigung
 
 Die folgenden Stellen sind in HTML und PDF der amtlichen Ausgabe gleichlautend, soweit nichts
@@ -268,18 +274,18 @@ jeweils eine amtliche Berichtigung.
 - **Nr. 100 (Dienstrecht)** — Artikel 2 und 5 nennen für die Änderung vom 20. Juli 2026 Nr. 55. Die
   Änderungen stehen in Nr. 52. Die zum 1. Januar 2027 bereits verkündeten Änderungen aus Nr. 83
   (Hochschulen) und Nr. 99 (Besoldung) bleiben in den jeweiligen gemeinsamen Fassungen erhalten.
-  Artikel 6 enthält offene Angaben zur Drucksache 08/16. Die Überschriften der Anhänge auf S. 26 und
-  30 weichen von der Nummerierung der Änderungsbefehle ab.
-- **Nr. 102 (Mittelstand und Selbständigkeit)** — Artikel 3 Nummer 9 (S. 21) und Artikel 5 Absatz 1
-  (S. 23) enthalten denselben offenen Datumsvermerk. Artikel 5 Absatz 2 regelt nur Verweise. Der
-  gesonderte Übergang in Artikel 5 Absatz 1 bezieht sich auf § 8a Absatz 3 des Tariftreue- und
-  Vergabegesetzes, der am 1. Februar 2027 in Kraft tritt. Das Datum im Übergangstext selbst bleibt
-  offen.
+  Artikel 6 (S. 20) zitiert das Rechnungshofgesetz als „OGVBl. Nr. 84 S. 2“ ohne Jahrgang. Die
+  Überschriften der Anhänge auf S. 26 und 30 weichen von der Nummerierung der Änderungsbefehle ab.
+- **Nr. 102 (Mittelstand und Selbständigkeit)** — Artikel 5 Absatz 2 (S. 23) ist ein Übergangssatz
+  des Mantelgesetzes und endet trotzdem mit einem schließenden Anführungszeichen ohne öffnendes.
 - **Nr. 106 (Völkerfreundschaft)** — § 5 enthält in beiden Quellen „reöiogiösen“ und
   „Beauftragte:nund“. Der Wortlaut bleibt erhalten.
-- **Nr. 107 (Nachbarschaft, S. 2–3)** — PDF und HTML springen von Abschnitt 1 § 1 zu Abschnitt 3 § 5.
-  Der Text setzt mit „Sie können hierzu Verwaltungsvereinbarungen schließen“ ein. Abschnitt 2, §§ 2
-  bis 4 und ein möglicher vorangehender Satz fehlen in beiden Quellen und sind nicht ergänzt.
+- **Nr. 115 (Volkspolizei-Erreichbarkeitsverordnung)** — in der Eingangsformel (S. 2) fehlt nach
+  „geändert worden ist“ das Komma vor „in Verbindung mit“. § 5 Absatz 2 (S. 4) spricht wie
+  StAnzO. 2026 Nr. 76 von der „Kontaktperson“; das Volkspolizeiorganisationsgesetz verwendet
+  „Kontaktbereichsbeamt:in“.
+- **Nr. 117 (Ostticket-Ausgleichsverordnung)** — die amtliche Kurzbezeichnung schreibt
+  „Ostticket“, der Verordnungstext und § 4a Absatz 4 ÖPNVG schreiben „Ost-Ticket“.
 
 ### OABl. 2025
 
@@ -342,6 +348,60 @@ jeweils eine amtliche Berichtigung.
   Radfahrausbildung“; die geänderte Vorschrift heißt „Gemeinsame Verwaltungsvorschrift … über die
   Verkehrserziehung (VwV Radfahrausbildung)“. Das Änderungsziel ist über das Eingangsrecht
   eindeutig.
+- **Nr. 48 bis 52 und 55 (Ausgaben vom 16. Dezember 2026)** — Inhaltsverzeichnis und
+  Dokumenttitel tragen Zusätze wie „mit Meldebogen und Abschlagsantrag“, „mit Gesellschaftsvertrag
+  und Gründungsvollmacht“ oder „mit Auswahlbogen und Musterfranchisevertrag“, die Überschriften
+  der Bekanntmachungen nicht; Nr. 50 nennt im Inhaltsverzeichnis den Langtitel des Gesetzes. Der
+  Normtitel folgt der Überschrift.
+- **Nr. 49, 51, 54 und 55 (Muster der HO Gastronomie)** — Nr. 49 Abschnitt I (S. 2) spricht von
+  einem Angebot „für alle acht Bezirke“; seit 1. August 2026 bestehen vierzehn Bezirke. Die
+  Vertragsmuster nennen für die erst zu gründende HO Gastronomie GmbH bereits „Amtsgericht
+  Dresden, HRB 104026“ (Nr. 51 S. 7, Nr. 54 S. 8, Nr. 55 S. 7) und eine Geschäftsanschrift (Nr. 51
+  S. 8), für die Handelsorganisation Ost GmbH „HRB 81026“ (Nr. 49 S. 3, Nr. 51 S. 5); eine
+  Eintragung ist nicht belegt. Nr. 51 Abschnitt I Nummer 1 (S. 2) adressiert eine
+  „Vermögensverwaltung im Geschäftsbereich Überfluss“, die nirgends eingerichtet ist.
+- **Nr. 50 (VwV SysGastVergG)** — Anlage 8 Nummer 2 Satz 2 (S. 10) „Für die Höhe der
+  Entschädigung ist gesondert aufzunehmen.“ ohne Bezugswort; gemeint ist die folgende Belehrung über
+  den ordentlichen Rechtsweg.
+- **Nr. 54 (FRL HO-Gastronomie)** — Ziffer IV (S. 4) begrenzt in Nummer 1 und 2 „je
+  Betriebsstätte“, in Nummer 3 „je Standort“.
+- **Nr. 55 (Franchiseordnung Fresswürfel)** — der Mustervertrag spricht vom „Betriebshandbuch“
+  (§ 2 Absatz 1, § 11), das Vertragsblatt (S. 12) vom „Systemhandbuch“.
+- **Nr. 59 (Änderung der Förderrichtlinie InnoStartBonus)** — Ziffer I Nummer 5 Buchstabe b zitiert
+  den Schreibfehler „Staatministerium“ der Stammfassung wörtlich; der Befehl trifft damit genau
+  die gemeinte Stelle. Die neu gefasste Ziffer VII Nummer 3 trägt anders als die übrigen Nummern
+  kein Stichwort „Antragsverfahren:“. Der Titel der Richtlinie nennt weiterhin das „Ostdeutsche
+  Staatsministerium für Wirtschaft, Arbeit und Verkehr“.
+- **Nr. 61 (Förderrichtlinie Meisterkredit)** — Ziffer V Nummer 3 Satz 3 und Nummer 4 Satz 4
+  (S. 5) verweisen auf „Nummer 2 Satz 3“; die anerkannten Unterbrechungen stehen in Nummer 2
+  Satz 4.
+- **Nr. 65 (Antragsvordrucke Selbständigenhilfe)** — die Vordrucke verwenden die Paarformen
+  „Ärztin, Arzt“ und „Ärztin oder Arzt“ (S. 4 und 7) neben „Kontoinhaber:in“.
+- **Nr. 66 (Verfahren der Mittelstandsförderung)** — der Mustervertrag (Anlage 7, S. 9) verweist in
+  § 4 Nummer 3 auf „Absatz 2“; § 4 ist in Nummern gegliedert, gemeint ist Nummer 2. Das
+  Ankreuzfeld in § 1 (S. 7) nennt ein „Meisterdarlehen“, Richtlinie und Anlage 8 den
+  „Meisterkredit“.
+- **Nr. 68 (Satzung der Landesenergiewerke Ost)** — die Bekanntmachung nennt weder das
+  beschließende Organ noch den Tag des Satzungsbeschlusses noch die Genehmigung nach § 9 Absatz 2
+  des Landesenergiewerke-Gesetzes; Eingangsformel und Unterschrift nennen nur den Vorstand.
+- **Nr. 70 (Hinweise zur Dienstrechtsneuordnung)** — Abschnitt II Absatz 3 (S. 3) zitiert § 5a
+  ohne Gesetzesbezeichnung (gemeint: Ostdeutsches Beamtengesetz); Abschnitt III nennt Anlage 3
+  „Niederschrift über die Vereidigung oder das Gelöbnis“, die Anlage ist „Niederschrift über die
+  Verpflichtung“ überschrieben.
+- **Nr. 71 und 72 (Beihilfe- und Bezügehinweise 2027)** — Nr. 71 Abschnitt II (S. 3) nennt die
+  Belastungsgrenze von 1,5 Prozent nur für „Personen im Ruhestand“; § 80 Absatz 12 OstBG erfasst
+  alle Versorgungsempfänger:innen. Nr. 72 Abschnitt I (S. 2) nennt nur den für Januar vorgesehenen
+  Stufenaufstieg; nach § 94a Absatz 2 OstBesG entfallen alle ab 1. Januar 2027 vorgesehenen
+  Stufenaufstiege. Anlage 1 der Nr. 72 ist „zu Ziffer III“ überschrieben, betrifft aber Ziffer I.
+- **Nr. 77 (Ausgabe des Teilhabepasses Ost)** — Nummer 4 (S. 3) verpflichtet „Beratungsstellen“;
+  gemeint sind die Familienservicestellen nach § 6 OstTeilhG. Nummer 3 nennt eine „zuständige
+  Kulturpassstelle“, die weder gesetzlich noch durch Verordnung bestimmt ist.
+- **Nr. 78 (Abrechnungsmuster des Verkehrsverbundes)** — Nummer 4 (S. 3) verlangt zusätzlich
+  „Jahresnachweise der Verkehrsunternehmen“, die § 7 Absatz 1 der Ostticket-Ausgleichsverordnung
+  nicht nennt.
+- **Nr. 81 (GO Beschwerdestelle)** — § 8 Satz 2 (S. 4) setzt die bisherige Geschäftsordnung ohne
+  Datum und Fundstelle außer Kraft; sie ist nicht veröffentlicht. Die Unterzeichnung nennt nur die
+  Funktion „Die Leitung …“.
 
 ### OVertrBl. und GMBl. 2026
 
@@ -706,24 +766,6 @@ gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` de
   Nummer 9 und 10 (S. 17). Anhang 1 nach Nummer 9 für die Anlagen 5, 6 und 9 und Anhang 2 nach Nummer
   10 für die neuen Anlagen 11 und 12 verwenden. Die Befehle benennen alle fünf Anlagen und den
   jeweiligen Anhang ausdrücklich. Nummer 8 fügt § 94b ein.
-- **OGVBl. 2026 Nr. 100, Artikel 6, Rechnungshofgesetz** — „Das Rechnungshofgesetz vom [Datum der
-  Verkündung der in Drucksache 08/16 beschlossenen Neuregelung] (OGVBl. [Fundstelle]) wird wie folgt
-  geändert:“ Artikel 6 (OGVBl. 2026 Nr. 100 S. 20) lässt Datum und Fundstelle der Neuregelung offen.
-  Die Ergänzung von § 2 Absatz 3 und den neuen § 2a in das Rechnungshofgesetz vom 14. Oktober 2026
-  (OGVBl. 2026 Nr. 84) einarbeiten. Nur die Neuregelung enthält in § 2 Absatz 3 Satz 4 den Verweis
-  auf Wahlbeamt:innen und in Absatz 5 die angesprochene Vertretung. Das frühere Gesetz ist seit 15.
-  Oktober 2026 außer Kraft.
-- **OGVBl. 2026 Nr. 102, Artikel 3 Nummer 9, § 10** — „§ 10 wird wie folgt gefasst: „§ 10
-  Übergangsvorschrift Auf Vergabeverfahren, die vor dem [einsetzen: Datum des Inkrafttretens nach
-  Artikel 5 Absatz 2] durch eine Bekanntmachung oder die erste Aufforderung zur Angebotsabgabe
-  eingeleitet worden sind, sind die bis dahin geltenden Vorschriften weiter anzuwenden. Auf Verträge,
-  die aufgrund dieser Vergabeverfahren geschlossen werden, findet § 7a keine Anwendung.““ Artikel 3
-  Nummer 9 (OGVBl. 2026 Nr. 102 S. 21) enthält in § 10 einen Einsetzungsvermerk. Der angegebene
-  Artikel 5 Absatz 2 regelt Verweise, keinen Zeitpunkt. Für den Übergang in § 10 den 15. Dezember
-  2026 einsetzen. Den Einsetzungsvermerk im verkündeten Änderungsgesetz einschließlich des
-  gesonderten Artikels 5 unverändert wiedergeben. § 10 verweist auf den in Artikel 3 eingefügten §
-  7a. Beide gelten nach Artikel 7 Absatz 3 ab dem Tag nach der Verkündung. Artikel 7 Absatz 2
-  verschiebt ausschließlich Artikel 2 und 4.
 - **OGVBl. 2025 Nr. I (Landesplanungsgesetz, § 19)** — Befehl (Artikel 3 Nummer 1, S. 13): „Im
   § 19 wird „die Landesdirektion Ostdeutschland“ durch „der jeweilige Bezirk“ ersetzt.“
   Abweichung: Die sächsische Ausgangsfassung (REVOSax 17907.5), auf die das Rezept angewandt wird,

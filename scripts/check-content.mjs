@@ -124,6 +124,17 @@ const allowedEnactingBodies = new Set([
   'Gründungsvorstand der Interflug',
   'Staatssekretariat für Mobilität und regionale Entwicklung',
   'Ministerium für freistaatliche Sicherheit',
+  'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+  'Staatssekretariat der Finanzen',
+  'Staatsrätin für Liebe',
+  'Staatsrat für Wahrheit',
+  'Staatsräte für Überfluss und Wahrheit',
+  'Staatsrätin für Liebe und Staatsrat für Überfluss',
+  'Staatsrätin für Liebe und Staatsräte für Überfluss und Wahrheit',
+  'Staatsrätin für Liebe und Staatsräte für Überfluss, Frieden und Wahrheit',
+  'Ostdeutsche Aufbaubank – Förderbank –',
+  'Vorstand der Landesenergiewerke Ost',
+  'Leitung der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle',
 ]);
 const execFileAsync = promisify(execFile);
 

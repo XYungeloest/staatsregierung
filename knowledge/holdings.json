@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19",
+  "asOf": "2026-12-16",
   "holdings": [
     {
       "id": "holding-rechtsnachfolge-2023",
@@ -1506,18 +1506,24 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-15",
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Nicht rechtsfähiges Sondervermögen des Freistaates. Die organisatorische Einrichtung und erste Zuführungen benötigen gesonderte Belege.",
+      "asOf": "2026-12-16",
+      "summary": "Nicht rechtsfähiges Sondervermögen des Freistaates. Der öffentliche Anlageauftrag des Staatssekretariats der Finanzen an die Landesbank an der Elbe vom 16. Dezember 2026 regelt ab 17. Dezember 2026 die organisatorische Einrichtung mit eigener Fondsbuchhaltung bis 30. Dezember 2026, gesondertem Depot und Verrechnungskonto bei der Bank sowie einen Anteil der Beteiligungswerte von mindestens 60 und höchstens 80 Prozent des Fondsvermögens. Die tatsächliche Einrichtung und erste Zuführungen benötigen gesonderte Belege.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-82",
           "locator": "Artikel 4 § 1 und Artikel 12 Absatz 7",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-80",
+          "locator": "Abschnitte I, II Nummer 1 und VI",
+          "role": "primary"
         }
       ],
       "relatedIds": [
         "inst-ostdeutsche-rohstoffwerke",
-        "project-rohstoffwirtschaft-generationenfonds"
+        "project-rohstoffwirtschaft-generationenfonds",
+        "inst-landesbank-elbe"
       ],
       "tags": [],
       "notes": [],
@@ -1530,18 +1536,29 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-15",
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Nicht rechtsfähiges Sondervermögen zur Vorsorge für Versorgung und Beihilfe. Aufstellung und tatsächliche Zuführung sind getrennt zu prüfen.",
+      "asOf": "2026-12-16",
+      "summary": "Nicht rechtsfähiges Sondervermögen zur Vorsorge für Versorgung und Beihilfe. Bemessung und Verfahren der Zuführungen regelt ab 1. Januar 2027 die Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112). Die Anlagerichtlinien vom 16. Dezember 2026 regeln ab 17. Dezember 2026 die Fondsbuchhaltung, ein bis 30. Dezember 2026 einzurichtendes gesondertes Verrechnungskonto und Depot bei der Landesbank an der Elbe und strategische Anteile von 45 Prozent Beteiligungswerten, 50 Prozent festverzinslichen Wertpapieren und 5 Prozent kurzfristig verfügbaren Mitteln. Kontoeröffnung und tatsächliche Zuführungen sind gesondert zu belegen.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-82",
           "locator": "Artikel 5 § 1 und Artikel 12 Absatz 7",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-112",
+          "locator": "§§ 1 bis 5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-73",
+          "locator": "Nummern 1 bis 3 und 5",
+          "role": "primary"
         }
       ],
       "relatedIds": [
         "inst-ostdeutsche-rohstoffwerke",
-        "project-rohstoffwirtschaft-generationenfonds"
+        "project-rohstoffwirtschaft-generationenfonds",
+        "inst-landesbank-elbe"
       ],
       "tags": [],
       "notes": [],

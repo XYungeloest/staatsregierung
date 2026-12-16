@@ -1,0 +1,26 @@
+{
+  "amendmentAct": "foerderrichtlinie-meisterkredit",
+  "effectiveDate": "2027-02-01",
+  "repealsLaw": true,
+  "amendmentCitation": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 61 S. 2)",
+  "resultCitation": "Förderrichtlinie vom 25. September 2025 (OABl. 2025 Nr. 1)",
+  "changeNote": "Aufgehoben durch Ziffer IX Satz 2 der Förderrichtlinie Meisterkredit vom 16. Dezember 2026; für vor dem 1. Februar 2027 abgelehnte Anträge bleibt sie maßgeblich.",
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 61 S. 2), Ziffer IX",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 61.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "repealLaw",
+      "expectedHash": "7d42ff0e33f5577e2b51e4dafb9f3587e73c56d7ba8c45e086a02e495d2747c2",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2026 Nr. 61.html",
+      "sourceProvision": "Ziffer IX Satz 2",
+      "effectiveDate": "2027-02-01"
+    }
+  ]
+}

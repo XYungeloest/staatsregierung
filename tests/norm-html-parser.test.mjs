@@ -166,6 +166,17 @@ test('eine Ausgabe ohne Rechtsvorschrift bleibt Verkündungsblatt, ist aber kein
     <h2>I.<br>Gegenstand</h2><p>Bekannt gemacht wird ein Prüfvorgang.</p>`));
   assert.equal(notice.kind, 'publication');
   assert.equal(notice.normative, true);
+
+  // Geschäftsordnungen, allgemeine Weisungen und öffentliche Anlageaufträge sind
+  // Verwaltungsvorschriften mit eigenem Inkrafttreten.
+  for (const heading of ['Geschäftsordnung', 'Allgemeine Weisung', 'Öffentlicher Anlageauftrag']) {
+    const html = gazette(`
+      <p>27. August 2026 ${heading} über einen Prüfvorgang Seite 2</p>
+      <p>${heading}<br>über einen Prüfvorgang<br>Vom 27. August 2026</p>
+      <h2>I.<br>Inkrafttreten</h2><p>Diese Regelung tritt am Tag nach ihrer Veröffentlichung in Kraft.</p>`);
+    assert.equal(classifyHtmlSource('ausgabe-mit-weisung.html', html).normative, true, heading);
+    assert.equal(parsePublicationHtml('ausgabe-mit-weisung.html', html).type, 'verwaltungsvorschrift', heading);
+  }
 });
 
 test('HTML-Tabellen bewahren leere Zellen, Kopfzellen, Spalten und Zellspannen', () => {
@@ -1302,4 +1313,46 @@ test('in einer Anlage tragen gedruckte Gliederungsnummern mit Überschrift ihren
   assert.ok(listItems(competence.children).every((item) => !item.children.some((child) => child.type === 'paragraphText')),
     'Nummern, deren Satz in Buchstaben weiterläuft, sind keine Überschriften');
   assert.match(readingOrder(plan.children), /^1\. Stufenplan Stufe 1: .* 2\. Prüfstellen .*Stelle Nord .*Stelle Süd 3\. Kennzahlen bearbeitete Anträge je Monat$/u);
+});
+
+test('flach gesetzte Gliederung: Buchstaben unter Nummern, Zitate bis zum Schlusszeichen, Anlagensätze bleiben Text', () => {
+  const html = `<!doctype html><html><head><style></style></head><body>
+    <p>Staatsanzeiger für den Freistaat Ostdeutschland</p>
+    <p>Nr. 99</p><p>Ausgegeben zu Dresden am 27. August 2026</p>
+    <p>Inhaltsverzeichnis</p><p>27. August 2026 Richtlinie zur Änderung einer Prüfrichtlinie Seite 2</p>
+    <p>Richtlinie<br>zur Änderung einer Prüfrichtlinie<br>Vom 27. August 2026</p>
+    <h3>I. Änderung der Prüfrichtlinie</h3>
+    <p>Die Prüfrichtlinie vom 1. Juli 2023 wird wie folgt geändert:</p>
+    <p>1. Ziffer I Nummer 2 wird durch die folgende Nummer 2 ersetzt:</p>
+    <p>„2. Die Prüfung erfolgt jährlich.“</p>
+    <p>2. Ziffer II wird wie folgt geändert:</p>
+    <p>a) In Nummer 1 wird die Angabe „drei“ durch die Angabe „vier“ ersetzt.</p>
+    <p>b) Nach Nummer 1.4 wird die folgende Nummer 1.5 eingefügt:</p>
+    <p>„1.5 Für Prüfungen gelten folgende Regeln:</p>
+    <p>a) Die Prüfung ist schriftlich.</p>
+    <p>b) Die Frist beträgt einen Monat.“</p>
+    <p>3. Nach Ziffer II wird die folgende Ziffer III eingefügt:</p>
+    <p>„III. Übergang</p>
+    <p>1. Alte Fälle bleiben unberührt.</p>
+    <p>2. Neue Fälle folgen dieser Fassung.“</p>
+    <p>4. Die bisherige Ziffer III wird Ziffer IV.</p>
+    <p>Anlage 1 ist als Einzelblatt verwendbar.</p>
+    <h3>II. Inkrafttreten</h3>
+    <p>Diese Richtlinie tritt am Tag nach ihrer Veröffentlichung in Kraft.</p>
+    <p>Dresden, den 27. August 2026</p></body></html>`;
+  const parsed = parsePublicationHtml('flach-fixture.html', html, { flatPrintedOutline: true });
+  const section = parsed.body.find((block) => block.label === 'I.');
+  const labels = section.children.filter((block) => block.type === 'item').map((block) => block.label);
+  assert.deepEqual(labels, ['1.', '2.', '3.', '4.']);
+  const [first, second, third] = section.children.filter((block) => block.type === 'item');
+  assert.equal(first.children[0].type, 'quotedProvision');
+  assert.deepEqual(second.children.map((block) => block.label), ['a)', 'b)']);
+  const inserted = second.children[1].children[0];
+  assert.equal(inserted.type, 'quotedProvision');
+  assert.deepEqual(inserted.children[0].children.map((block) => block.label), ['a)', 'b)']);
+  const quotedSection = third.children[0];
+  assert.equal(quotedSection.type, 'quotedProvision');
+  assert.match(JSON.stringify(quotedSection), /Neue Fälle folgen dieser Fassung/u);
+  assert.ok(!parsed.body.some((block) => block.type === 'annex'));
+  assert.ok(!JSON.stringify(parsed.body).includes('undefined'));
 });

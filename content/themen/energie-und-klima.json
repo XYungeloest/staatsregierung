@@ -7,7 +7,7 @@
   "cluster": "umwelt-versorgung",
   "priority": 88,
   "featured": true,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-16",
   "knowledgeProjectRefs": [
     "project-50hertz-acquisition",
     "project-energie-waerme",
@@ -29,7 +29,8 @@
   "umgesetzt": [],
   "naechsteSchritte": [
     "Ostdeutsche Netze und Landesenergiewerke Ost sollen die gesetzlich erfasste Infrastruktur schrittweise übernehmen.",
-    "Der Verwaltungsrat der Landesenergiewerke hört den Energie- und Wärmebeirat an und beschließt die Leitlinie für den Ausbau der Windenergie. Der Vorstand veröffentlicht sie im Staatsanzeiger."
+    "Die Ostdeutsche Energiegesellschaft ist noch zu gründen. Nach der seit 17. Dezember 2026 geltenden Ausbauleitlinie sollen bis Ende 2035 zusätzlich 3 500 Megawatt Windenergie an Land, 1 500 Megawatt auf See und mindestens 500 Megawatt Speicherleistung in öffentlicher Hand entstehen.",
+    "Nach der neuen Satzung der Landesenergiewerke Ost werden Verwaltungsrat und Energie- und Wärmebeirat bis zum 17. März 2027 neu gebildet; die Beschäftigten wählen fünf Mitglieder des Verwaltungsrates."
   ],
   "modules": [
     {
@@ -183,6 +184,18 @@
       "normSlug": "windenergie-und-energiegesellschaft",
       "note": "Gilt ab 15. Dezember 2026.",
       "group": "energieversorgung-und-netze"
+    },
+    {
+      "label": "Satzung der Landesenergiewerke Ost",
+      "normSlug": "satzung-landesenergiewerke-ost",
+      "group": "energieversorgung-und-netze",
+      "note": "Regelt Vorstand, Verwaltungsrat, Energie- und Wärmebeirat und die Wahl der Beschäftigtenvertretung. Gilt ab 17. Dezember 2026."
+    },
+    {
+      "label": "Leitlinie zum Ausbau der Windenergie",
+      "normSlug": "leitlinie-windenergieausbau-landesenergiewerke",
+      "group": "energieversorgung-und-netze",
+      "note": "Legt Ausbauziele für Windenergie an Land und auf See bis 2035, Speicherziele und jährliche öffentliche Berichte fest. Gilt ab 17. Dezember 2026."
     }
   ],
   "faq": [],
