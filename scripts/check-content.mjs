@@ -603,8 +603,8 @@ const topicEventDates = {
   'norm-effective': new Map(normRecords.map(({ json }) => [json.slug, json.effectiveDate])),
   press: new Map(byPrefix('presse/mitteilungen/').map(({ json }) => [json.slug, json.date])),
   publication: new Map(byPrefix('verkuendungen/').map(({ json }) => [json.slug, json.date])),
-  'campaign-result': new Map(byPrefix('kampagnen/').filter(({ json }) => json.phase === 'ergebnis')
-    .map(({ file, json }) => [basename(file, '.json'), json.result?.publishedOn])),
+  'campaign-result': new Map(byPrefix('kampagnen/').filter(({ json }) => json.result?.publishedOn)
+    .map(({ file, json }) => [basename(file, '.json'), json.result.publishedOn])),
 };
 const legislationRecords = byPrefix('gesetzgebung/');
 const governmentMemberRecords = byPrefix('regierung/mitglieder/');

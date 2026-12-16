@@ -1,5 +1,5 @@
 ---
-import { campaign, campaignPath, campaignSummary, showTeaser } from '../../lib/fresswuerfel/config.ts';
+import { campaign, campaignPath, campaignSummary } from '../../lib/fresswuerfel/config.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import StatusBadge from '../../components/portal/StatusBadge.astro';
@@ -114,5 +114,5 @@ const topicGroups = groupTopicsByCluster(topics);
       ))}
     </div>
   </section>
-  {(showTeaser(campaign, Date.now()) || campaign.phase === 'ergebnis' && campaign.result) && <p id="campaign-heading" class="section-link-row"><a href={campaignPath}>{campaignSummary(campaign).title}</a></p>}
+  <p id="campaign-heading" class="section-link-row"><a href={campaignPath}>{campaignSummary(campaign).title}</a></p>
 </BaseLayout>
