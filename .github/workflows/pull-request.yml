@@ -284,9 +284,6 @@ jobs:
         env:
           SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
         run: npm run test:browsers:ci
-      - name: Fresswürfel-Einreichung und private Bildfreigabe prüfen
-        if: ${{ contains(needs.classify.outputs.ui_targets, 'portal') }}
-        run: npx playwright test --config playwright.fresswuerfel.config.ts
 
   # Vollbestand-Seed parallel zu quality, nur bei Laufzeit-/Projektions-/Bestandsänderungen:
   # Cache-Treffer → Verifikation, Cache-Miss → genau eine Projektion und neuer Cache-Eintrag.
@@ -463,7 +460,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          OUTPUT="$(npx wrangler versions upload --config apps/portal/dist/server/wrangler.json --env="" --var APP_ENV:preview --preview-alias "pr-${PR_NUMBER}" --tag "pr-${PR_NUMBER}")"
+          OUTPUT="$(npx wrangler versions upload --config apps/portal/wrangler.jsonc --env="" --var APP_ENV:preview --preview-alias "pr-${PR_NUMBER}" --tag "pr-${PR_NUMBER}")"
           PREVIEW_URL="$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[^[:space:]]+' | tail -n 1 | sed 's/[),.]$//')"
           if [ -z "$PREVIEW_URL" ]; then
             printf '%s\n' "$OUTPUT" >&2

@@ -1,5 +1,4 @@
 ---
-import { campaign, campaignPath, showTeaser } from '../lib/fresswuerfel/config.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeMinistryList from '../components/portal/HomeMinistryList.astro';
 import HomePressList from '../components/portal/HomePressList.astro';
@@ -83,10 +82,6 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
   href: resolvePortalPath(item.href),
   icon: item.icon,
 }));
-if (showTeaser(campaign, Date.now())) {
-  const campaignNotice = { title: 'Fresswürfel sucht ein Maskottchen.', description: 'Eine Idee in Worten oder als Skizze genügt.', href: campaignPath, icon: 'topics' as const, expiresAt: campaign.teaserUntil ?? undefined };
-  importantItems.push(campaignNotice);
-}
 
 ---
 

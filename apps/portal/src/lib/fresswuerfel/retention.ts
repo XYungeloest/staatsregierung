@@ -1,4 +1,21 @@
-import type { CampaignDB, PrivateSketches } from './server.ts';
+// Löschbetrieb für die gespeicherten Einreichungen des abgeschlossenen Maskottchenwettbewerbs.
+// Der tägliche Löschworker läuft, bis die letzte Einreichung ihre Löschfrist erreicht hat (TODO.md).
+export interface Statement {
+  bind(...values: unknown[]): Statement;
+  all<T>(): Promise<{ results: T[] }>;
+  run(): Promise<{ success: boolean }>;
+}
+export interface CampaignDB {
+  prepare(sql: string): Statement;
+  batch(statements: Statement[]): Promise<Array<{ success: boolean }>>;
+}
+export interface PrivateSketches {
+  delete(key: string | string[]): Promise<void>;
+}
+export interface RetentionEnv {
+  FRESSWUERFEL_DB?: CampaignDB;
+  FRESSWUERFEL_SKETCHES?: PrivateSketches;
+}
 export async function purgeExpired(db: CampaignDB, sketches: PrivateSketches, now = Date.now()): Promise<number> {
   let deleted = 0;
   for (;;) {
