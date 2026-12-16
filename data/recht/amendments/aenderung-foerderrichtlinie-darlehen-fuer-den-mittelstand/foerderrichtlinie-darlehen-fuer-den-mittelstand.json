@@ -1,0 +1,564 @@
+{
+  "amendmentAct": "aenderung-foerderrichtlinie-darlehen-fuer-den-mittelstand",
+  "effectiveDate": "2027-02-01",
+  "versionId": "2027-02-01",
+  "amendmentCitation": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 60 S. 2)",
+  "resultCitation": "Förderrichtlinie Darlehen für den Mittelstand vom 7. Juli 2023 (SächsABl. S. 1036), geändert durch Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 60 S. 2)",
+  "changeNote": "Mikrodarlehen auf bis zu 50 000 Euro angehoben und aus Landesmitteln finanziert, Zuwendungsempfangende und Kombinationsregeln neu gefasst, Nachfolgedarlehen als Teil B Ziffer V eingeführt und Übergangsbestimmungen eingefügt.",
+  "commandCoverage": [
+    "Ziffer I Nummer 1 Buchstabe a",
+    "Ziffer I Nummer 1 Buchstabe b",
+    "Ziffer I Nummer 2 Buchstabe a",
+    "Ziffer I Nummer 2 Buchstabe b",
+    "Ziffer I Nummer 2 Buchstabe c",
+    "Ziffer I Nummer 2 Buchstabe d",
+    "Ziffer I Nummer 2 Buchstabe e",
+    "Ziffer I Nummer 2 Buchstabe f",
+    "Ziffer I Nummer 2 Buchstabe g",
+    "Ziffer I Nummer 3",
+    "Ziffer I Nummer 4"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 60 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 60.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "b)",
+        "parentLabel": "1.2"
+      },
+      "expectedHash": "cfe1e7c2797ba8fd944fb271e6acbdb7181bd07d013f3942b0a4737b9bc36eb9",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "b)",
+        "text": "der §§ 23, 44 und 44a der Ostdeutschen Haushaltsordnung in der Fassung der Bekanntmachung vom 10. April 2001 (SächsGVBl. S. 153), die zuletzt durch Artikel 2 des Gesetzes vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84 S. 2) geändert worden ist, in der jeweils geltenden Fassung,",
+        "level": 1,
+        "numberingStyle": "lower-latin",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 1 Buchstabe a",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "item",
+        "label": "1.4",
+        "text": "Ein Anspruch auf Gewährung der Zuwendung besteht nicht. Vielmehr entscheidet die Bewilligungsbehörde auf Grund ihres pflichtgemäßen Ermessens im Rahmen der verfügbaren Haushaltsmittel."
+      },
+      "expectedHash": "ab344135f2b476a6645b5956e6242e35febf5b0d9140250ac74e622ea7d5f105",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "1.5",
+        "text": "Für Mikrodarlehen nach Teil B Ziffer I und Nachfolgedarlehen nach Teil B Ziffer V gelten folgende Bestimmungen:",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "Die Darlehen werden ausschließlich aus Landesmitteln gewährt. Ziffer I Nummer 1.2 Buchstabe g und Nummer 1.3, Ziffer II Nummer 1 Buchstabe a und Nummer 2 sowie Anlage 2 finden auf diese Fördergegenstände keine Anwendung.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Kleine und mittlere Unternehmen sind Unternehmen mit weniger als 250 Beschäftigten, deren Jahresumsatz 50 Millionen Euro oder deren Jahresbilanzsumme 43 Millionen Euro nicht übersteigt. Maßgebend sind die zuletzt abgeschlossenen Jahresabschlüsse und die Beschäftigtenzahl im Jahresdurchschnitt, umgerechnet in Vollzeitbeschäftigte ohne Auszubildende. Die Werte von Unternehmen, die unmittelbar oder mittelbar aufgrund einer Mehrheit der Stimmrechte, eines Beherrschungsvertrags oder auf andere Weise unter einheitlicher Kontrolle stehen, sind vollständig zusammenzurechnen. Bei Beteiligungen von mindestens 25 Prozent ohne einheitliche Kontrolle werden Beschäftigtenzahl, Umsatz und Bilanzsumme im Verhältnis der höheren Beteiligungsquote am Kapital oder an den Stimmrechten hinzugerechnet. Diese Regeln sind auch auf mittelbare Beteiligungen anzuwenden. Dieselben Werte werden nur einmal berücksichtigt. Bei neu gegründeten Unternehmen sind die Werte auf der Grundlage des Unternehmenskonzepts zu schätzen.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "c)",
+            "text": "Die Darlehen werden nicht an Personen oder Unternehmen gewährt, bei denen ein Insolvenzgrund vorliegt oder über deren Vermögen ein Insolvenzverfahren eröffnet ist. Die Ablehnung der Eröffnung eines Insolvenzverfahrens mangels Masse steht der Eröffnung gleich. Eine Förderung ist auch ausgeschlossen, wenn die Rückzahlung unter Berücksichtigung des Vorhabens nicht hinreichend wahrscheinlich ist.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 1 Buchstabe b",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "a)",
+        "text": "Zuwendungsempfänger sind, ergänzend zu den Regelungen im Teil A Ziffer II Nummer 1, natürliche Personen im Rahmen einer Existenzgründung (Existenzgründer und Freiberufler) oder Personen- und Kapitalgesellschaften bis fünf Jahre nach der Aufnahme ihrer Geschäftstätigkeit (junge Unternehmen)."
+      },
+      "expectedHash": "4f9673e4444865b3405aca6fd8a2d1029d1edf797e120df663c0c70721303c15",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "a)",
+        "text": "Zuwendungsempfangende sind natürliche Personen im Rahmen einer Existenzgründung einschließlich der Aufnahme einer freiberuflichen Tätigkeit sowie Personen- und Kapitalgesellschaften und eingetragene Genossenschaften bis fünf Jahre nach Aufnahme ihrer Geschäftstätigkeit.",
+        "level": 1,
+        "numberingStyle": "lower-latin",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 2 Buchstabe a",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "b)",
+        "text": "Ergänzend zu den Regelungen im Teil A Ziffer II Nummer 2, sind Antragsteller, über deren Vermögen ein Insolvenzverfahren beantragt oder eröffnet worden ist von einer Förderung ausgeschlossen. Dasselbe gilt für Antragsteller, die eine eidesstattliche Versicherung nach § 807 der Zivilprozessordnung in der Fassung der Bekanntmachung vom 5. Dezember 2005 (BGBl. I S. 3202; 2006 I S. 431; 2007 I S. 1781), die zuletzt durch Artikel 3 des Gesetzes vom 11. März 2016 (BGBl. I S. 396) geändert worden ist, oder § 284 der Abgabenordnung in der Fassung der Bekanntmachung vom 1. Oktober 2002 (BGBl. I S. 3866; 2003 I S. 61), die zuletzt durch Artikel 5 des Gesetzes vom 3. Dezember 2015 (BGBl. I S. 2178) geändert worden ist, abgegeben haben."
+      },
+      "expectedHash": "3495a56ac96243c596130c0ba4e31b4988e679e6d46267f06d7930cde7a02c96",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "b)",
+        "text": "Von der Förderung ausgeschlossen sind zusätzlich Personen, über deren Vermögen die Eröffnung eines Insolvenzverfahrens beantragt ist oder die zur Abgabe einer Vermögensauskunft zur Vollstreckung öffentlich-rechtlicher oder privatrechtlicher Forderungen verpflichtet sind und dieser Verpflichtung nicht nachgekommen sind. Die Förderung nach einer abgeschlossenen früheren Insolvenz bleibt nach Maßgabe der Nummer 5.4 möglich.",
+        "level": 1,
+        "numberingStyle": "lower-latin",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 2 Buchstabe b",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "label": "4.",
+        "text": "Ausschlüsse"
+      },
+      "expectedOld": " sowie die in Artikel 1 der Verordnung (EU) Nr. 1407/2013, in der jeweils geltenden Fassung, ausgeschlossenen Branchen",
+      "expectedHash": "73bea3c745c5c15d079ee5cfdd5b684cb29ef805a5e161428e287e5a5bb15504",
+      "expectedMatches": 1,
+      "value": "",
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 2 Buchstabe c",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "6.2",
+        "text": "Die Höhe des Darlehens beträgt",
+        "parentLabel": "I."
+      },
+      "expectedHash": "37ce9e3763811b55499b6f9a519a4d27804b4f9ac0bbad13c4438bb00f54156e",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "6.2",
+        "text": "Das Darlehen beträgt höchstens 80 Prozent des nach Abzug nicht rückzahlbarer öffentlicher Zuschüsse verbleibenden förderfähigen Finanzierungsbedarfs und höchstens 50 000 Euro je Vorhaben. Die Mindestdarlehenshöhe beträgt 5 000 Euro. Mindestens 20 Prozent des verbleibenden Finanzierungsbedarfs sind durch eigene, nicht öffentlich geförderte Mittel oder nachgewiesene Eigenleistungen zu decken. Eigenleistungen sind nur insoweit anzurechnen, als sie förderfähige Ausgaben ersetzen, für die Durchführung des Vorhabens erforderlich sind und ihr Wert nachprüfbar ist. Das Darlehen darf die tatsächlich anfallenden zahlungswirksamen Ausgaben nach Abzug der darauf entfallenden Zuschüsse nicht übersteigen.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 2 Buchstabe d",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "6.4",
+        "parentLabel": "I."
+      },
+      "expectedHash": "3f3e0f98240e535de827c1d77dedb6b73ff6b8ecf0195681f928fe92d8bc6821",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "6.4",
+        "text": "Eine Kombination mit öffentlichen Zuschüssen ist zulässig, soweit das Darlehen ausschließlich den nach Nummer 6.2 verbleibenden Finanzierungsbedarf deckt. Der Eigenanteil darf nicht aus öffentlichen Zuschüssen oder öffentlich geförderten Darlehen erbracht werden. Zuschüsse, Darlehen, Eigenmittel und Eigenleistungen sind im Finanzierungsplan den jeweiligen Ausgaben zuzuordnen. Ihre Summe darf die tatsächlichen förderfähigen Ausgaben einschließlich des nach Nummer 6.2 anerkannten Werts der Eigenleistungen nicht übersteigen. Für denselben Betriebserwerb dürfen nicht zugleich ein Mikrodarlehen und ein Nachfolgedarlehen nach Ziffer V gewährt werden.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 2 Buchstabe e",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "7.2",
+        "parentLabel": "I."
+      },
+      "expectedHash": "c95573a7643faddc178151b1234ba20b9114db42ef0d868474ecf338d16fcc2f",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "7.2",
+        "text": "Abweichend von Teil A Ziffer V Nummer 3 Buchstabe c und Nummer 1.4 der ANBest-P darf das Darlehen bis zwölf Monate nach seiner vollständigen Auszahlung für fällige Zahlungen verwendet werden.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 2 Buchstabe f",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "7.4",
+        "parentLabel": "I."
+      },
+      "expectedHash": "e84d6b66c8ae16b6f52e2490f6ac0c48e1281c036b8fa2b90c5628270788b7e4",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "7.4",
+        "text": "Teil A Ziffer IV Nummer 1 findet keine Anwendung.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 2 Buchstabe g",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "section",
+        "label": "IV.",
+        "title": "Digitalisierungsdarlehen (Digi-D)"
+      },
+      "expectedHash": "760730f7b1143506844428cbd73c9dafbd17e4c427d9be9993f72c26a797c401",
+      "expectedMatches": 1,
+      "value": {
+        "type": "section",
+        "label": "V.",
+        "title": "Nachfolgedarlehen",
+        "children": [
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "Zuwendungszweck und Gegenstand der Förderung",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.1",
+            "text": "Der Freistaat fördert die Fortführung wirtschaftlich tragfähiger kleiner und mittlerer Unternehmen und freiberuflicher Betriebe durch Unternehmensnachfolge. Besondere Bedeutung haben Übernahmen durch Beschäftigte und eingetragene Genossenschaften.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.2",
+            "text": "Gefördert werden der entgeltliche Erwerb eines Betriebs oder eines selbstständig fortführbaren Betriebsteils sowie der Erwerb von Gesellschaftsanteilen, durch den die erwerbende Person oder Erwerbergemeinschaft die Mehrheit der Stimmrechte und die tatsächliche unternehmerische Kontrolle erlangt. Förderfähig ist auch die schrittweise Übernahme, wenn die Übertragung dieser Kontrolle innerhalb der Frist nach Nummer 6.3 verbindlich vereinbart ist.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "Zuwendungsempfangende",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.1",
+            "text": "Zuwendungsempfangende sind natürliche Personen, Personen- und Kapitalgesellschaften sowie eingetragene Genossenschaften, die den Betrieb übernehmen und fortführen. Angehörige freier Berufe sind einbezogen. Die Altersgrenzen nach Ziffer I Nummer 3 gelten nicht.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.2",
+            "text": "Eine Belegschaftsübernahme liegt vor, wenn Beschäftigte des übernommenen Betriebs unmittelbar oder über eine gemeinsame Erwerbsgesellschaft oder eingetragene Genossenschaft zusammen mehr als die Hälfte der Stimmrechte halten und die tatsächliche unternehmerische Kontrolle ausüben. Die Beteiligung von Personen, die bei der Übernahme in den Betrieb eintreten, ist unschädlich, soweit die Kontrolle der bisherigen Beschäftigten gewahrt bleibt.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "Förderfähige Ausgaben",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.1",
+            "text": "Förderfähig sind",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": [
+              {
+                "type": "item",
+                "label": "a)",
+                "text": "der nachgewiesene und wirtschaftlich angemessene Kaufpreis für betriebsnotwendige Vermögensgegenstände oder Gesellschaftsanteile,",
+                "level": 1,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "b)",
+                "text": "unmittelbar mit der Übernahme verbundene Modernisierungs- und Ersatzinvestitionen sowie",
+                "level": 1,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "c)",
+                "text": "die zur Fortführung erforderlichen Betriebsmittel für höchstens zwölf Monate nach der Übernahme.",
+                "level": 1,
+                "numberingStyle": "lower-latin",
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": "item",
+            "label": "3.2",
+            "text": "Der Kaufpreis darf den durch eine nachvollziehbare Unternehmensbewertung ermittelten Wert nicht übersteigen. Die Bewertung muss von einer fachkundigen Stelle stammen, die weder mit der veräußernden noch mit der erwerbenden Seite wirtschaftlich oder persönlich verbunden ist. Die Bewilligungsstelle prüft die Angemessenheit unter Berücksichtigung des Ertragswertes, der Vermögenswerte und der Ertragsaussichten.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.3",
+            "text": "Nicht förderfähig sind private Entnahmen, Gewinnausschüttungen, die Ablösung bereits vor Antragstellung abgeschlossener Erwerbsfinanzierungen, Vertragsstrafen, Geldbußen, Zinsen und sonstige Finanzierungskosten. Umsatzsteuer ist nur förderfähig, soweit kein Vorsteuerabzug möglich ist. Die Förderung der Beratung zur Vorbereitung einer Nachfolge richtet sich nach den hierfür bestehenden Zuschussprogrammen.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.",
+            "text": "Zuwendungsvoraussetzungen",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.1",
+            "text": "Die übernommene Betriebsstätte muss im Freistaat liegen. Der Betrieb muss für mindestens fünf Jahre nach der Übernahme im Freistaat fortgeführt werden. Eine Verlagerung innerhalb des Freistaates ist mit Zustimmung der Bewilligungsstelle zulässig, wenn der Förderzweck gewahrt bleibt.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.2",
+            "text": "Vorzulegen sind ein Übernahme- und Unternehmenskonzept, eine Rentabilitäts- und Liquiditätsplanung für mindestens drei Jahre, ein Finanzierungsplan, der vorgesehene Erwerbsvertrag und Nachweise der fachlichen und kaufmännischen Eignung. Das Konzept muss die Sicherung oder Entwicklung der Beschäftigung, bestehende Ausbildungsplätze und notwendige Investitionen darstellen. Berufliche Zulassungsvoraussetzungen müssen spätestens bei Aufnahme der betreffenden Tätigkeit erfüllt sein.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.3",
+            "text": "Bei einer Belegschaftsübernahme müssen die Satzung, der Gesellschaftsvertrag oder eine verbindliche Stimmrechtsvereinbarung die gemeinsame Kontrolle nach Nummer 2.2 für mindestens fünf Jahre nach der Übernahme gewährleisten. Veränderungen der Zusammensetzung der Belegschaft sind zulässig, wenn die Mehrheit der Stimmrechte bei im Betrieb tätigen Personen verbleibt.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.4",
+            "text": "Bei einer Übernahme aus einem Insolvenzverfahren muss das fortzuführende Unternehmen nach der Übernahme wirtschaftlich tragfähig sein. Nicht übernommene Verbindlichkeiten des früheren Rechtsträgers dürfen das Vorhaben nicht belasten. Eine Förderung der insolventen veräußernden Person ist ausgeschlossen.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.5",
+            "text": "Abweichend von Teil A Ziffer IV Nummer 5 Buchstabe b gilt der bindende Abschluss des Erwerbsvertrags als Vorhabenbeginn. Der Abschluss eines Erwerbsvertrags unter der aufschiebenden Bedingung der Förderbewilligung ist unschädlich, sofern daraus vor Eingang des vollständigen Förderantrags keine Zahlungen geleistet und keine Vermögensgegenstände, Gesellschaftsanteile oder Besitzrechte übertragen werden. Nach Eingang des vollständigen Förderantrags darf nach Teil A Ziffer IV Nummer 5 Buchstabe a auf eigenes Risiko begonnen werden. Bereits vor diesem Zeitpunkt entstandene Ausgaben sind nicht förderfähig.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.",
+            "text": "Art, Umfang und Höhe der Förderung",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.1",
+            "text": "Das Darlehen beträgt höchstens 80 Prozent des nach Abzug nicht rückzahlbarer öffentlicher Zuschüsse verbleibenden förderfähigen Finanzierungsbedarfs und höchstens 500 000 Euro je übernommener wirtschaftlicher Einheit. Mindestens 20 Prozent des verbleibenden Finanzierungsbedarfs sind aus eigenen, nicht öffentlich geförderten Mitteln zu finanzieren. Eine Aufteilung des Erwerbs auf mehrere Personen oder Erwerbsgesellschaften erhöht den Höchstbetrag nicht.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.2",
+            "text": "Die Laufzeit beträgt bis zu zehn Jahre einschließlich höchstens zweier tilgungsfreier Anfangsjahre. Der Zinssatz beträgt für die gesamte Laufzeit 1 Prozent jährlich auf den jeweils ausstehenden Darlehensbetrag. Die Zinsen sind auch während der tilgungsfreien Zeit zu zahlen. Nach ihrem Ende ist das Darlehen in gleichen vierteljährlichen Tilgungsraten zurückzuzahlen. Außerplanmäßige Tilgungen sind ohne Vorfälligkeitsentschädigung zulässig. Es werden keine Sicherheiten bestellt.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "5.3",
+            "text": "Öffentliche Zuschüsse dürfen mit dem Darlehen kombiniert werden, soweit das Darlehen ausschließlich den nach Nummer 5.1 verbleibenden Finanzierungsbedarf deckt. Die Förderung dieses verbleibenden Bedarfs durch weitere öffentlich geförderte Darlehen sowie die Finanzierung des Eigenanteils aus öffentlichen Zuschüssen oder öffentlich geförderten Darlehen sind ausgeschlossen. Zuschüsse, Darlehen und Eigenmittel sind im Finanzierungsplan den jeweiligen Ausgaben zuzuordnen. Ihre Summe darf die tatsächlichen förderfähigen Ausgaben nicht übersteigen. Für denselben Betriebserwerb ist die gleichzeitige Förderung durch ein Mikrodarlehen nach Ziffer I ausgeschlossen.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.",
+            "text": "Verfahren und Zweckbindung",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.1",
+            "text": "Der Antrag ist unmittelbar bei der Ostdeutschen Aufbaubank – Förderbank – zu stellen. Diese entscheidet durch Bescheid und schließt einen öffentlich-rechtlichen Darlehensvertrag. Der Vertrag bestimmt die Auszahlungsvoraussetzungen, den Tilgungsplan, die Nachweise, die Bindungen nach Nummer 4 und die Folgen ihrer Verletzung.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.2",
+            "text": "Die Bewilligungsstelle entscheidet bei gleicher Tragfähigkeit und bei nicht ausreichenden Mitteln vorrangig über Vorhaben, die eine ansonsten konkret drohende Betriebsschließung verhindern. Innerhalb dieser Gruppe sind Belegschaftsübernahmen vorrangig zu berücksichtigen. Im Übrigen entscheidet der Eingang des vollständigen Antrags. Die Entscheidung und ihre Gründe sind zu dokumentieren.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.3",
+            "text": "Die Übernahme muss spätestens zwölf Monate nach Bekanntgabe des Bewilligungsbescheids vollzogen sein. Bei einem Betriebserwerb setzt dies die Übergabe des Betriebs und seine Fortführung auf Rechnung der erwerbenden Person voraus. Bei einem Anteilserwerb müssen die Mehrheit der Stimmrechte und die tatsächliche unternehmerische Kontrolle übertragen sein. Dies gilt auch für schrittweise Übernahmen. Die Bewilligungsstelle kann diese Frist auf einen vor Fristablauf gestellten Antrag aus einem von der geförderten Person nicht zu vertretenden Grund einmal um höchstens sechs Monate verlängern. Maßgebend für den Beginn der Bindungsfristen nach Nummer 4.1 und 4.3 ist der Tag, an dem die Übernahme in diesem Sinne vollzogen ist.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.4",
+            "text": "Der Erwerb ist unverzüglich nach seinem Vollzug nachzuweisen. Ein einfacher Verwendungsnachweis ist innerhalb von sechs Monaten nach Ablauf des im Bescheid festgesetzten Bewilligungszeitraums vorzulegen. Für die Bindungsdauer genügt jährlich eine Erklärung zur Fortführung des Betriebs, zum Standort und gegebenenfalls zu den Stimmrechtsverhältnissen. Die Bewilligungsstelle kann anlassbezogen weitere geeignete Nachweise verlangen.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.5",
+            "text": "Die Einstellung oder Veräußerung des Betriebs, eine Verlagerung außerhalb des Freistaates, der Wegfall der geförderten Belegschaftskontrolle sowie wesentliche Abweichungen vom Übernahme- oder Finanzierungsplan sind der Bewilligungsstelle unverzüglich mitzuteilen. Eine Übertragung auf eine andere förderfähige Person kann zugelassen werden, wenn sie in sämtliche noch laufenden Bindungen und Verpflichtungen eintritt und die Rückzahlung gesichert bleibt.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "6.6",
+            "text": "Der Darlehensvertrag muss vorsehen, dass die Bewilligungsstelle bei zweckwidriger Verwendung, wesentlicher Verletzung der vereinbarten Bindungen oder einer durch unrichtige Angaben erlangten Förderung nach pflichtgemäßem Ermessen die Auszahlung aussetzt, den Vertrag ganz oder teilweise kündigt und den noch ausstehenden Darlehensbetrag vorzeitig fällig stellt. Vor einer Kündigung wegen einer behebbaren Pflichtverletzung ist eine angemessene Frist zur Abhilfe zu setzen. Bei der Entscheidung sind Schwere und Dauer der Pflichtverletzung, der erreichte Förderzweck und die wirtschaftlichen Folgen zu berücksichtigen. Die gesetzlichen Vorschriften über Rücknahme, Widerruf, Erstattung und die Anpassung oder Kündigung öffentlich-rechtlicher Verträge bleiben unberührt.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 3",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "item",
+        "label": "2.3",
+        "parentLabel": "C."
+      },
+      "expectedHash": "104bd0904c10a99cab13cc13d15459c7a997901286e15edaabfd8cd69b31b73f",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "3.",
+        "text": "Übergangsbestimmungen für die Änderung der Mikrodarlehensförderung und die Einführung der Nachfolgedarlehen",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 4",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "item",
+        "label": "3.",
+        "parentLabel": "C."
+      },
+      "expectedHash": "3ad0b71eaaf3c04b32de1b70ed7e203d7df8c5828cbd5dca2ef598a3b84efffc",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "3.1",
+        "text": "Auf Darlehen, die vor dem 1. Februar 2027 bewilligt worden sind, ist diese Richtlinie in der bis zum 31. Januar 2027 geltenden Fassung weiter anzuwenden. Nachträgliche Erhöhungen bereits bewilligter Darlehen allein aufgrund der Anhebung des Höchstbetrags sind ausgeschlossen.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 4",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "item",
+        "label": "3.1",
+        "parentLabel": "C."
+      },
+      "expectedHash": "90c0b9eb96a2d13576e51e498af39e140a0bcf9488b5b17d9e63e0029b6c6c66",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "3.2",
+        "text": "Auf Anträge, über die vor dem 1. Februar 2027 noch nicht entschieden worden ist, ist diese Richtlinie in der ab diesem Tag geltenden Fassung anzuwenden. Für vor diesem Tag abgelehnte Anträge bleibt die bis zum 31. Januar 2027 geltende Fassung maßgeblich.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/StAnzO. 2026 Nr. 60.html",
+      "sourceProvision": "Ziffer I Nummer 4",
+      "effectiveDate": "2027-02-01"
+    }
+  ]
+}

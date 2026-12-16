@@ -20,6 +20,12 @@ bleibt dieses Ziel gesperrt. Die eindeutig verkündeten Fortgeltungsmaßgaben, d
 der Vorschriften über das große Staatswappen und das späteste Außerkrafttreten am 31. Dezember
 2026 sind als Anwendungshinweise und Frist erfasst; die Originalquellen bleiben unverändert.
 
+Die Ostdeutsche Hoheitszeichenverordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 114) stützt sich
+auf § 19 OHzG und tritt am 1. Januar 2027 in Kraft; die Hoheitszeichenverordnung tritt damit wie
+vorgesehen mit Ablauf des 31. Dezember 2026 außer Kraft. Die Sperre betrifft deshalb nur noch die
+Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; der Verweis auf § 17 in OGVBl. 2026
+Nr. 70 bleibt unberichtigt.
+
 ## Amtliche Wortlautbefunde ohne Berichtigung
 
 Die folgenden Stellen sind in HTML und PDF der amtlichen Ausgabe gleichlautend, soweit nichts
@@ -274,6 +280,12 @@ jeweils eine amtliche Berichtigung.
   des Mantelgesetzes und endet trotzdem mit einem schließenden Anführungszeichen ohne öffnendes.
 - **Nr. 106 (Völkerfreundschaft)** — § 5 enthält in beiden Quellen „reöiogiösen“ und
   „Beauftragte:nund“. Der Wortlaut bleibt erhalten.
+- **Nr. 115 (Volkspolizei-Erreichbarkeitsverordnung)** — in der Eingangsformel (S. 2) fehlt nach
+  „geändert worden ist“ das Komma vor „in Verbindung mit“. § 5 Absatz 2 (S. 4) spricht wie
+  StAnzO. 2026 Nr. 76 von der „Kontaktperson“; das Volkspolizeiorganisationsgesetz verwendet
+  „Kontaktbereichsbeamt:in“.
+- **Nr. 117 (Ostticket-Ausgleichsverordnung)** — die amtliche Kurzbezeichnung schreibt
+  „Ostticket“, der Verordnungstext und § 4a Absatz 4 ÖPNVG schreiben „Ost-Ticket“.
 
 ### OABl. 2025
 
@@ -336,6 +348,60 @@ jeweils eine amtliche Berichtigung.
   Radfahrausbildung“; die geänderte Vorschrift heißt „Gemeinsame Verwaltungsvorschrift … über die
   Verkehrserziehung (VwV Radfahrausbildung)“. Das Änderungsziel ist über das Eingangsrecht
   eindeutig.
+- **Nr. 48 bis 52 und 55 (Ausgaben vom 16. Dezember 2026)** — Inhaltsverzeichnis und
+  Dokumenttitel tragen Zusätze wie „mit Meldebogen und Abschlagsantrag“, „mit Gesellschaftsvertrag
+  und Gründungsvollmacht“ oder „mit Auswahlbogen und Musterfranchisevertrag“, die Überschriften
+  der Bekanntmachungen nicht; Nr. 50 nennt im Inhaltsverzeichnis den Langtitel des Gesetzes. Der
+  Normtitel folgt der Überschrift.
+- **Nr. 49, 51, 54 und 55 (Muster der HO Gastronomie)** — Nr. 49 Abschnitt I (S. 2) spricht von
+  einem Angebot „für alle acht Bezirke“; seit 1. August 2026 bestehen vierzehn Bezirke. Die
+  Vertragsmuster nennen für die erst zu gründende HO Gastronomie GmbH bereits „Amtsgericht
+  Dresden, HRB 104026“ (Nr. 51 S. 7, Nr. 54 S. 8, Nr. 55 S. 7) und eine Geschäftsanschrift (Nr. 51
+  S. 8), für die Handelsorganisation Ost GmbH „HRB 81026“ (Nr. 49 S. 3, Nr. 51 S. 5); eine
+  Eintragung ist nicht belegt. Nr. 51 Abschnitt I Nummer 1 (S. 2) adressiert eine
+  „Vermögensverwaltung im Geschäftsbereich Überfluss“, die nirgends eingerichtet ist.
+- **Nr. 50 (VwV SysGastVergG)** — Anlage 8 Nummer 2 Satz 2 (S. 10) „Für die Höhe der
+  Entschädigung ist gesondert aufzunehmen.“ ohne Bezugswort; gemeint ist die folgende Belehrung über
+  den ordentlichen Rechtsweg.
+- **Nr. 54 (FRL HO-Gastronomie)** — Ziffer IV (S. 4) begrenzt in Nummer 1 und 2 „je
+  Betriebsstätte“, in Nummer 3 „je Standort“.
+- **Nr. 55 (Franchiseordnung Fresswürfel)** — der Mustervertrag spricht vom „Betriebshandbuch“
+  (§ 2 Absatz 1, § 11), das Vertragsblatt (S. 12) vom „Systemhandbuch“.
+- **Nr. 59 (Änderung der Förderrichtlinie InnoStartBonus)** — Ziffer I Nummer 5 Buchstabe b zitiert
+  den Schreibfehler „Staatministerium“ der Stammfassung wörtlich; der Befehl trifft damit genau
+  die gemeinte Stelle. Die neu gefasste Ziffer VII Nummer 3 trägt anders als die übrigen Nummern
+  kein Stichwort „Antragsverfahren:“. Der Titel der Richtlinie nennt weiterhin das „Ostdeutsche
+  Staatsministerium für Wirtschaft, Arbeit und Verkehr“.
+- **Nr. 61 (Förderrichtlinie Meisterkredit)** — Ziffer V Nummer 3 Satz 3 und Nummer 4 Satz 4
+  (S. 5) verweisen auf „Nummer 2 Satz 3“; die anerkannten Unterbrechungen stehen in Nummer 2
+  Satz 4.
+- **Nr. 65 (Antragsvordrucke Selbständigenhilfe)** — die Vordrucke verwenden die Paarformen
+  „Ärztin, Arzt“ und „Ärztin oder Arzt“ (S. 4 und 7) neben „Kontoinhaber:in“.
+- **Nr. 66 (Verfahren der Mittelstandsförderung)** — der Mustervertrag (Anlage 7, S. 9) verweist in
+  § 4 Nummer 3 auf „Absatz 2“; § 4 ist in Nummern gegliedert, gemeint ist Nummer 2. Das
+  Ankreuzfeld in § 1 (S. 7) nennt ein „Meisterdarlehen“, Richtlinie und Anlage 8 den
+  „Meisterkredit“.
+- **Nr. 68 (Satzung der Landesenergiewerke Ost)** — die Bekanntmachung nennt weder das
+  beschließende Organ noch den Tag des Satzungsbeschlusses noch die Genehmigung nach § 9 Absatz 2
+  des Landesenergiewerke-Gesetzes; Eingangsformel und Unterschrift nennen nur den Vorstand.
+- **Nr. 70 (Hinweise zur Dienstrechtsneuordnung)** — Abschnitt II Absatz 3 (S. 3) zitiert § 5a
+  ohne Gesetzesbezeichnung (gemeint: Ostdeutsches Beamtengesetz); Abschnitt III nennt Anlage 3
+  „Niederschrift über die Vereidigung oder das Gelöbnis“, die Anlage ist „Niederschrift über die
+  Verpflichtung“ überschrieben.
+- **Nr. 71 und 72 (Beihilfe- und Bezügehinweise 2027)** — Nr. 71 Abschnitt II (S. 3) nennt die
+  Belastungsgrenze von 1,5 Prozent nur für „Personen im Ruhestand“; § 80 Absatz 12 OstBG erfasst
+  alle Versorgungsempfänger:innen. Nr. 72 Abschnitt I (S. 2) nennt nur den für Januar vorgesehenen
+  Stufenaufstieg; nach § 94a Absatz 2 OstBesG entfallen alle ab 1. Januar 2027 vorgesehenen
+  Stufenaufstiege. Anlage 1 der Nr. 72 ist „zu Ziffer III“ überschrieben, betrifft aber Ziffer I.
+- **Nr. 77 (Ausgabe des Teilhabepasses Ost)** — Nummer 4 (S. 3) verpflichtet „Beratungsstellen“;
+  gemeint sind die Familienservicestellen nach § 6 OstTeilhG. Nummer 3 nennt eine „zuständige
+  Kulturpassstelle“, die weder gesetzlich noch durch Verordnung bestimmt ist.
+- **Nr. 78 (Abrechnungsmuster des Verkehrsverbundes)** — Nummer 4 (S. 3) verlangt zusätzlich
+  „Jahresnachweise der Verkehrsunternehmen“, die § 7 Absatz 1 der Ostticket-Ausgleichsverordnung
+  nicht nennt.
+- **Nr. 81 (GO Beschwerdestelle)** — § 8 Satz 2 (S. 4) setzt die bisherige Geschäftsordnung ohne
+  Datum und Fundstelle außer Kraft; sie ist nicht veröffentlicht. Die Unterzeichnung nennt nur die
+  Funktion „Die Leitung …“.
 
 ### OVertrBl. und GMBl. 2026
 

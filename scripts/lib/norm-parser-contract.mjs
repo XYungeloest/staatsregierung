@@ -31,11 +31,18 @@ const DATED_SIGNATURE_SOURCES = new Set(
   [100, 101, 102, 103, 104, 105, 106, 107].map((issue) => `OGVBl. 2026 Nr. ${issue}.html`),
 );
 
+// Staatsanzeiger vom 16. Dezember 2026: Gliederungszeichen stehen als Klartext in Absätzen
+// ohne Einzug; HTML und PDF sind gleich flach gesetzt (geprüft gegen alle PDF-Seiten).
+const FLAT_PRINTED_OUTLINE_SOURCES = new Set(
+  Array.from({ length: 35 }, (_, index) => `StAnzO. 2026 Nr. ${index + 48}.html`),
+);
+
 export function publicationParserOptions(fileName) {
   return {
     acceptedSequenceIssues: acceptedSequenceIssuesFor(fileName),
     includeDatedSignatures: DATED_SIGNATURE_SOURCES.has(fileName),
     joinWrappedLines: /^OGVBl\. 2026 Nr\. 10[5-7]\.html$/u.test(fileName),
+    flatPrintedOutline: FLAT_PRINTED_OUTLINE_SOURCES.has(fileName),
   };
 }
 
@@ -90,6 +97,9 @@ function flattenWithQuoteState(blocks, output = [], insideQuote = false) {
 
 export function validatePublicationParserContract(parsed) {
   const issues = [];
+  // Der Vertrag beschreibt die Altausgaben OGVBl. 2026 Nr. 46 bis 58; gleich nummerierte
+  // Ausgaben anderer Blätter (etwa StAnzO. 2026 Nr. 48 bis 58) fallen nicht darunter.
+  if (parsed.publication !== 'OGVBl.' || Number(parsed.year) !== 2026) return issues;
   const issueNumber = Number(parsed.issue);
   if (issueNumber >= 46 && issueNumber <= 57) {
     if (parsed.documentDate !== '2026-07-20') issues.push('Dokumentdatum muss 2026-07-20 sein');

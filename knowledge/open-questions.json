@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19",
+  "asOf": "2026-12-16",
   "questions": [
     {
       "id": "question-holdings-undisclosed-deeper-tiers",
@@ -313,23 +313,29 @@
     },
     {
       "id": "question-kreisreform-uebergangsbeauftragte-wahltag-2026",
-      "title": "Wer sind die Übergangsbeauftragten der neuen Bezirke, und wann ist der Wahltag der ersten Bezirkstagswahl?",
+      "title": "Wer sind die Übergangsbeauftragten der neuen Bezirke, wann tagten die Übergangsbezirksräte, und wurden Aufgabenübergänge hinausgeschoben?",
       "status": "unresolved",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-09-12",
-      "summary": "§ 17 des Ostdeutschen Kreis- und Bezirksneuordnungsgesetzes verpflichtet das für Inneres zuständige Staatsministerium, nach der Verkündung für jeden der dreizehn neuen Bezirke außerhalb Berlins einen Übergangsbeauftragten zu bestellen; § 16 Absatz 4 verlangt die erste Bezirkstagswahl spätestens am 31. März 2027 mit einem durch Rechtsverordnung bestimmten Wahltag; § 8 Absatz 2 erlaubt, den Übergang einzelner Aufgaben durch Rechtsverordnung bis 31. Dezember 2026 hinauszuschieben. Nach § 19 wird für jeden neuen Bezirk außerhalb Berlins bis zum Zusammentritt des Bezirkstags ein Übergangsbezirksrat gebildet. Bestellungen und Rechtsverordnungen sind nicht belegt.",
+      "asOf": "2026-12-16",
+      "summary": "§ 17 des Ostdeutschen Kreis- und Bezirksneuordnungsgesetzes verpflichtet das für Inneres zuständige Staatsministerium, nach der Verkündung für jeden der dreizehn neuen Bezirke außerhalb Berlins einen Übergangsbeauftragten zu bestellen; § 8 Absatz 2 erlaubt, den Übergang einzelner Aufgaben durch Rechtsverordnung bis 31. Dezember 2026 hinauszuschieben. Nach § 19 wird für jeden neuen Bezirk außerhalb Berlins bis zum Zusammentritt des Bezirkstags ein Übergangsbezirksrat gebildet. Den Wahltag der ersten Bezirkstagswahl hat der Staatsrat mit Verordnung vom 16. Dezember 2026 auf den 21. März 2027 bestimmt (OGVBl. 2026 Nr. 110). Bestellungen, Sitzungen der Übergangsbezirksräte und Rechtsverordnungen nach § 8 Absatz 2 sind nicht belegt.",
       "sourceRefs": [
         {
           "sourceId": "source-kreis-norm",
           "locator": "Artikel 1 §§ 8, 16, 17 und 19",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-110",
+          "locator": "§ 1",
           "role": "primary"
         }
       ],
       "relatedIds": [
         "proceeding-kreisreform-transition",
         "project-kreisreform",
-        "state-current-territory"
+        "state-current-territory",
+        "event-ogvbl-2026-110-promulgated"
       ],
       "tags": [
         "open-question",
@@ -340,14 +346,14 @@
       "notes": [
         "Für Berlin wird kein Übergangsbeauftragter bestellt; die vorbereitenden Aufgaben nimmt der Oberbürgermeister wahr."
       ],
-      "question": "Welche Übergangsbeauftragten wurden wann bestellt, wurde eine Rechtsverordnung zum Wahltag oder zu hinausgeschobenen Aufgabenübergängen erlassen, und wann tagten die Übergangsbezirksräte erstmals?",
+      "question": "Welche Übergangsbeauftragten wurden wann bestellt, wurde eine Rechtsverordnung zu hinausgeschobenen Aufgabenübergängen erlassen, und wann tagten die Übergangsbezirksräte erstmals?",
       "affectedIds": [
         "proceeding-kreisreform-transition",
         "project-kreisreform"
       ],
-      "reason": "Die Bestellungspflicht besteht seit dem Inkrafttreten des § 17 am 21. Juli 2026; Rechtsverordnungen nach § 8 Absatz 2 und § 16 Absatz 4 wären im Gesetz- und Verordnungsblatt zu verkünden, ein solches Blatt liegt nicht vor.",
+      "reason": "Die Bestellungspflicht besteht seit dem Inkrafttreten des § 17 am 21. Juli 2026; eine Rechtsverordnung nach § 8 Absatz 2 wäre im Gesetz- und Verordnungsblatt zu verkünden, ein solches Blatt liegt nicht vor.",
       "requiredSource": "Bekanntmachung der Bestellungen, Rechtsverordnung im OGVBl., Protokoll oder Bekanntmachung der Übergangsbezirksräte.",
-      "publicContentImpact": "Keine Aussage zu Bezirksverwaltungen, Wahlterminen oder Aufgabenübergängen über den Gebietsstand hinaus.",
+      "publicContentImpact": "Der Wahltag 21. März 2027 darf öffentlich genannt werden; keine Aussage zu Bezirksverwaltungen oder Aufgabenübergängen über den Gebietsstand hinaus.",
       "priority": "medium",
       "questionStatus": "open"
     },
