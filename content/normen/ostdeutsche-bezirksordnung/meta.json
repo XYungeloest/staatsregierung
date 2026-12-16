@@ -45,6 +45,30 @@
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 46.html"
     },
     {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl I-25.html",
+      "sha256": "964cfc1b52f095a87a4ee432a1a9b00753cef8d4a92190db3df967304aae22ef",
+      "mediaType": "text/html",
+      "pageRange": "7-13",
+      "verifiedAt": "2026-08-28",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl I-25.pdf",
+      "sha256": "1c8362ccf1fa1f7d7be5c6a267c38ea0dc218efe27b77402eba4de8be72521d7",
+      "mediaType": "application/pdf",
+      "pageCount": 15,
+      "pageRange": "7-13",
+      "verifiedAt": "2026-08-28",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl I-25.html"
+    },
+    {
       "kind": "amendment-source",
       "label": "OGVBl. 2026 Nr. 72",
       "availability": "versioned",

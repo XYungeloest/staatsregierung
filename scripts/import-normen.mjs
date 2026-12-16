@@ -211,7 +211,7 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Verfassungsrecht', 'Bildungswesen', 'Haushaltwesen, Rechnungshof'],
       summary: 'Ändert den Diensteid, begrenzt neue Beamtenverhältnisse und führt die Besoldungsordnung O ein. Regelt auch die Versorgung, die Beschäftigung an Hochschulen und die Amtsbezüge der Rechnungshofleitung und der Staatssekretär:innen.',
       affectedNorms: ['staatsverfassung-des-freistaates-ostdeutschland', 'landesbeamtengesetz', 'ostdeutsches-besoldungsgesetz', 'ostdeutsches-beamtenversorgungsgesetz', 'ostdeutsches-hochschulgesetz', 'rechnungshofgesetz-2026'],
-      sourceNotes: [{ label: 'Fundstelle in Artikel 6', text: 'Die Ausgabe lässt Datum und Fundstelle des Rechnungshofgesetzes offen. Die Änderung bezieht sich auf das Gesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84).' }, { label: 'Anlagen zur Besoldung', text: 'Die Anhänge verweisen auf Artikel 3 Nummer 8 und 9. Die zugehörigen Änderungsbefehle stehen in Nummer 9 und 10.' }],
+      sourceNotes: [{ label: 'Anlagen zur Besoldung', text: 'Die Anhänge verweisen auf Artikel 3 Nummer 8 und 9. Die zugehörigen Änderungsbefehle stehen in Nummer 9 und 10.' }],
       keywords: ['Diensteid', 'Besoldungsordnung O', 'Ruhegehalt'],
     },
     {
@@ -261,7 +261,6 @@ const NEW_PUBLICATION_CONFIG = {
       affectedNorms: ['ostdeutsches-vergabegesetz', 'ostdeutsches-tariftreueund-vergabegesetz', 'gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank'],
       effectiveOverride: '2026-12-15',
       dateNote: 'Nach Artikel 7 gelten die Artikel 3, 5 und 6 ab 15. Dezember 2026, die Artikel 2 und 4 ab 1. Februar 2027 und Artikel 1 ab 1. März 2027.',
-      sourceNotes: [{ label: 'Übergangsvorschriften', text: 'In Artikel 3 Nummer 9 und Artikel 5 Absatz 1 ist das Datum im amtlichen Wortlaut offengeblieben. Der dort genannte Artikel 5 Absatz 2 regelt Verweise. Die gestaffelten Inkrafttretensdaten stehen in Artikel 7.' }],
     },
     {
       slug: 'selbstaendigenhilfegesetz',
@@ -407,7 +406,6 @@ const NEW_PUBLICATION_CONFIG = {
       responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
       subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht', 'Rettungsdienst, Katastrophenschutz, Brandschutz, Feuerwehr'],
       summary: 'Führt das Nachbarschaftsgesetz für die Zusammenarbeit mit Polen und Tschechien ein und regelt sein Inkrafttreten.',
-      sourceNotes: [{ label: 'Nummerierung im amtlichen Blatt', text: 'Auf Abschnitt 1 mit § 1 folgt in der Ausgabe unmittelbar Abschnitt 3 mit § 5. Abschnitt 2 und die §§ 2 bis 4 sind nicht abgedruckt. § 5 beginnt mit „Sie können hierzu Verwaltungsvereinbarungen schließen.“' }],
     },
     {
       slug: 'nachbarschaftsgesetz',
@@ -423,7 +421,6 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht', 'Rettungsdienst, Katastrophenschutz, Brandschutz, Feuerwehr'],
       summary: 'Bestimmt die Nachbarsprachen und Grenzlandkreise und regelt den grenzüberschreitenden Rettungsdienst, gemeinsame Einrichtungen und eine Koordinierungsstelle.',
       relatedNorms: ['einfuehrung-nachbarschaftsgesetz'],
-      sourceNotes: [{ label: 'Nummerierung im amtlichen Blatt', text: 'Auf Abschnitt 1 mit § 1 folgt in der Ausgabe unmittelbar Abschnitt 3 mit § 5. Abschnitt 2 und die §§ 2 bis 4 sind nicht abgedruckt. § 5 beginnt mit „Sie können hierzu Verwaltungsvereinbarungen schließen.“' }],
       keywords: ['Polnisch', 'Tschechisch'],
     },
   ],
