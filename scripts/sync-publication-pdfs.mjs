@@ -15,6 +15,7 @@ import {
   publicationSourceReferences,
   resolvePublicationPdf,
   retainUnrelatedPublicationSourceReferences,
+  syncNormIssueSourceReferences,
 } from './lib/publication-pdf.mjs';
 
 const ROOT = process.cwd();
@@ -30,6 +31,17 @@ const { referenceDate } = JSON.parse(await readFile(resolve(ROOT, 'packages/shar
 async function writeJson(path, value) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+}
+
+async function versionSourceReferences(normSlug) {
+  const versionRoot = join(normRoot, normSlug, 'versions');
+  const fileNames = await readdir(versionRoot).catch((error) => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  const versions = await Promise.all(fileNames.filter((name) => name.endsWith('.json')).map(async (name) =>
+    JSON.parse(await readFile(join(versionRoot, name), 'utf8'))));
+  return versions.flatMap((version) => version.sourceReferences ?? []);
 }
 
 function isCorrectlyLinked(publication, pdfFileNames) {
@@ -162,14 +174,13 @@ for (const fileName of publicationFiles.filter((name) => name.endsWith('.json'))
         }), meta.sourceReferences);
         await writeJson(metaPath, {
           ...meta,
-          sourceReferences: [
-            ...normReferences,
-            ...retainUnrelatedPublicationSourceReferences(meta.sourceReferences, {
-              htmlFileName,
-              pdfFileName: resolved.fileName,
-              retainLegacyMarkdown: !htmlFileName,
-            }),
-          ],
+          sourceReferences: syncNormIssueSourceReferences(meta.sourceReferences, {
+            issueReferences: normReferences,
+            htmlFileName,
+            pdfFileName: resolved.fileName,
+            retainLegacyMarkdown: !htmlFileName,
+            versionReferences: await versionSourceReferences(entry.normSlug),
+          }),
         });
       } catch (error) {
         if (error.code !== 'ENOENT') throw error;

@@ -191,7 +191,10 @@ npm run norms:publications:pdf-sync -- --write
 Schreibt `pdf`, `sourceReferences` der Ausgabe und die `sourceReferences` aller in
 `entries[].normSlug` genannten Normen fort und kopiert die Datei nach
 `public/assets/recht/<slug>.pdf`. Der öffentliche Dateiname ist der **Ausgaben-Slug**, nicht der
-`Gesetze/`-Name. `pdf` niemals von Hand setzen und das PDF niemals von Hand kopieren.
+`Gesetze/`-Name. `pdf` niemals von Hand setzen und das PDF niemals von Hand kopieren. Belegt eine
+Norm die Ausgabe bereits mit einer eigenen geprüften Transkription (an der Norm oder an einer
+ihrer Fassungen), bleiben deren Angaben maßgeblich; der Abgleich trägt dann nur einen geänderten
+PDF-Hash nach. Ein zweiter Schreiblauf ändert nichts.
 
 **A8 — Weiter mit Kapitel 5** (Querschnittspflichten), dann Kapitel 8.
 

@@ -182,6 +182,60 @@ export function preserveVerifiedAt(references, existingReferences = []) {
   });
 }
 
+// Eine vom Abgleich erzeugte Normreferenz zeigt auf die Ausgabedatei selbst und leitet sich
+// höchstens aus deren HTML-Fassung ab (Form aus publicationSourceReferences).
+function isIssueSyncReference(reference, { htmlSource, pdfSource }) {
+  if (reference?.kind === 'structured-html-transcription') {
+    return Boolean(htmlSource) && reference.localSource === htmlSource && !reference.derivedSource;
+  }
+  if (reference?.kind === 'primary-pdf') {
+    return reference.localSource === pdfSource && (reference.derivedSource ?? null) === htmlSource;
+  }
+  return false;
+}
+
+// Redaktionell gepflegte Belege derselben Ausgabe: eine eigene Transkription, die aus dem
+// Ausgaben-PDF abgeleitet ist, oder ein PDF-Beleg, der auf eine solche Transkription verweist.
+function isCuratedIssueReference(reference, sources) {
+  if (!['structured-html-transcription', 'structured-docx-source', 'primary-pdf'].includes(reference?.kind)) return false;
+  if (isIssueSyncReference(reference, sources)) return false;
+  return reference.localSource === sources.pdfSource || reference.derivedSource === sources.pdfSource;
+}
+
+/**
+ * Schreibt die Quellenangaben einer in der Ausgabe verkündeten Norm fort. Belegt die Norm die
+ * Ausgabe bereits redaktionell – an der Norm oder an einer ihrer Fassungen –, bleiben diese
+ * Angaben maßgeblich; der Abgleich ergänzt dann weder die Gesamtausgabe als zweite
+ * strukturtragende Quelle noch ändert er geprüfte Seitenbereiche. Nur ein geänderter Dateihash
+ * des Ausgaben-PDFs wird nachgetragen. Sonst ersetzt er die Referenzen derselben Ausgabe.
+ */
+export function syncNormIssueSourceReferences(existingReferences, {
+  issueReferences,
+  htmlFileName,
+  pdfFileName,
+  retainLegacyMarkdown = false,
+  versionReferences = [],
+}) {
+  const references = existingReferences ?? [];
+  const sources = {
+    htmlSource: htmlFileName ? `Gesetze/${htmlFileName}` : null,
+    pdfSource: `Gesetze/${pdfFileName}`,
+  };
+  if ([...references, ...versionReferences].some((reference) => isCuratedIssueReference(reference, sources))) {
+    const pdf = (issueReferences ?? []).find((reference) => reference.kind === 'primary-pdf');
+    return references.map((reference) =>
+      pdf && reference.kind === 'primary-pdf' && reference.localSource === sources.pdfSource &&
+      reference.sha256 && reference.sha256 !== pdf.sha256
+        ? { ...reference, sha256: pdf.sha256, pageCount: pdf.pageCount }
+        : reference
+    );
+  }
+  return [
+    ...(issueReferences ?? []),
+    ...retainUnrelatedPublicationSourceReferences(references, { htmlFileName, pdfFileName, retainLegacyMarkdown }),
+  ];
+}
+
 export function retainUnrelatedPublicationSourceReferences(references, {
   htmlFileName,
   pdfFileName,
