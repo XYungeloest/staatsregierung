@@ -69,6 +69,14 @@ function resolveLink(href, sourceFile, sourceSite) {
   };
 }
 
+function* references(html) {
+  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/giu)) yield match[1];
+  // Auch die Varianten prüfen, die ein Browser erst bei hoher Pixeldichte lädt.
+  for (const match of html.matchAll(/\bsrcset="([^"]+)"/giu)) {
+    for (const candidate of match[1].split(',')) yield candidate.trim().split(/\s+/u)[0];
+  }
+}
+
 let htmlCount = 0;
 for (const site of sites) {
   const htmlFiles = await collectHtmlFiles(site.outputRoot);
@@ -76,8 +84,7 @@ for (const site of sites) {
 
   for (const file of htmlFiles) {
     const html = (await readFile(file, 'utf8')).replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, '');
-    for (const match of html.matchAll(/(?:href|src)="([^"]+)"/giu)) {
-      const href = match[1];
+    for (const href of references(html)) {
       const resolved = resolveLink(href, file, site);
       if (!resolved || resolved.onDemand) continue;
 
