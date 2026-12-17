@@ -26,6 +26,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { pruefeTitelfassung } from './lib/haushalt/lesefassung.mjs';
 import { artefaktZusatzmarken, sammleTitelFreitexte, waehleArtefakte } from './lib/haushalt/artefakte.mjs';
 import { HaushaltError, SNAPSHOT_SCHEMA, compareCodes, serializeJson, sha256 } from './lib/haushalt/common.mjs';
 import { QUELL_REPOSITORY } from './lib/haushalt/legenden.mjs';
@@ -183,15 +184,26 @@ export function runSync(options, log = console.log) {
   // Artefakte: unverändert übernehmen, sofern geprüft und frei von Befunden; eine öffentliche
   // Ausgabefassung hat Vorrang und wird unter dem neutralen Namen veröffentlicht (waehleArtefakte).
   const outputs = new Map();
-  for (const [path, value] of result.dateien) outputs.set(path, Buffer.from(serializeJson(value, path), 'utf8'));
   const contentRoot = options.content ? resolve(options.content) : join(portalRoot, 'content');
+  const freitexte = readFreitextOverlay(contentRoot, active.periode);
+  const referenz = source.files.get('ausgabe/vorlagen/Titel.json');
+  if (referenz) {
+    pruefeTitelfassung(result.dateien, freitexte, referenz.sha256);
+    log('Öffentliche Titel einschließlich Freitexten, Jahresansätzen und VE stimmen mit Titel.json überein.');
+  }
   const zusatzmarken = artefaktZusatzmarken({
     texte: sammleTitelFreitexte([...result.dateien].filter(([path]) => /^titel\/[^/]+\.json$/u.test(path)).map(([, value]) => value)),
-    freitexte: readFreitextOverlay(contentRoot, active.periode),
+    freitexte,
   });
   const kopieWarnung = pruefeFreitextKopie(repoRoot, active, contentRoot);
-  if (kopieWarnung !== null) warnungen.push(kopieWarnung);
+  if (kopieWarnung !== null) {
+    if (referenz) log('Hinweis: Die Portalkopie weicht ab. Die ergänzte öffentliche Titelfassung wurde vollständig abgeglichen.');
+    else warnungen.push(kopieWarnung);
+  }
   const auswahl = waehleArtefakte(result.artefaktKandidaten, zusatzmarken);
+  const gesetze = result.dateien.get('gesetze.json');
+  gesetze.dokumente = gesetze.dokumente.filter((d) => !d.datei || auswahl.dateien.has(`ausgabe/${d.datei}`));
+  for (const [path, value] of result.dateien) outputs.set(path, Buffer.from(serializeJson(value, path), 'utf8'));
   for (const [path, buffer] of auswahl.dateien) outputs.set(path, buffer);
   const artefakte = auswahl.artefakte;
   const hinweise = [];

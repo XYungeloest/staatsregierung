@@ -208,48 +208,14 @@ const summeFunktionen = nachJahr((jahr) => gesamtplan.funktionen.reduce((summe, 
 pruefe('Summe der Funktionen', summeFunktionen, ausgaben);
 
 // --------------------------------------------------------------------- Finanzierungsübersicht
-const quellfeld = (feld: string) => nachJahr((jahr) => {
-  const wert = jahrDaten(jahr)[feld];
-  return typeof wert === 'number' ? wert : null;
-});
-const vorFinanzierung = quellfeld('einnahmen_vor_finanzierung');
-const entnahme = quellfeld('ruecklagenentnahme');
-const ohneEntnahmeBelegt = jahre.every((jahr) => vorFinanzierung[jahr] !== null && entnahme[jahr] !== null && vorFinanzierung[jahr]! + entnahme[jahr]! === einnahmen[jahr]);
-const finanzierungZeilen = [
-  {
-    titel: 'Einnahmen',
-    zeilen: [
-      { id: 'einnahmen-vor-finanzierung', label: 'Einnahmen vor Finanzierung', werte: vorFinanzierung },
-      { id: 'ruecklagenentnahme', label: 'Entnahme aus der allgemeinen Rücklage', werte: entnahme },
-      { id: 'einnahmen', label: 'Einnahmen insgesamt', werte: einnahmen },
-    ],
-  },
-  {
-    titel: 'Ausgaben',
-    zeilen: [
-      { id: 'zahlungen-ohne-zufuehrung', label: 'Ausgaben ohne Zuführung an die Liquiditätsrücklage', werte: quellfeld('zahlungen_ohne_zufuehrung') },
-      { id: 'zufuehrung-liquiditaetsruecklage', label: 'Zuführung an die Liquiditätsrücklage', werte: quellfeld('zufuehrung_liquiditaetsruecklage') },
-      { id: 'ausgaben', label: 'Ausgaben insgesamt', werte: ausgaben },
-    ],
-  },
-  {
-    titel: 'Ergebnis',
-    zeilen: [
-      { id: 'finanzierungssaldo', label: 'Finanzierungssaldo vor Überschussverwendung', werte: quellfeld('finanzierungssaldo_vor_ueberschussverwendung') },
-      { id: 'ungedeckt', label: 'Ungedeckter Bedarf', werte: quellfeld('ungedeckt') },
-    ],
-  },
-].map((abschnitt) => ({ ...abschnitt, zeilen: abschnitt.zeilen.filter((zeile) => jahre.some((jahr) => zeile.werte[jahr] !== null)) }));
-const finanzierungAbgrenzungen = [
-  {
-    begriff: 'Einnahmen vor Finanzierung',
-    definition: ohneEntnahmeBelegt
-      ? 'Einnahmen laut Gesamtplan ohne die Entnahme aus der allgemeinen Rücklage; zusammen mit der Entnahme ergeben sie die Einnahmen insgesamt.'
-      : 'Einnahmen laut Gesamtplan vor Finanzierungsvorgängen wie der Entnahme aus der allgemeinen Rücklage.',
-  },
-  ...kennzahlAbgrenzungen([['ruecklagenentnahme'], ['zahlungenOhneZufuehrung'], ['zufuehrungLiquiditaetsruecklage'], ['finanzierungssaldo']]),
-  { begriff: 'Ungedeckter Bedarf', definition: 'Ausgaben, die laut Gesamtplan nicht durch Einnahmen gedeckt sind.' },
+const finanzierungsGruppen: Array<{ titel: string; felder: Array<[Feld]> }> = [
+  { titel: 'Vor Finanzierung', felder: [['bereinigteEinnahmen'], ['bereinigteAusgaben'], ['finanzierungssaldo']] },
+  { titel: 'Entnahmen und Kredite', felder: [['ruecklagenentnahme'], ['zweckentnahmen'], ['entnahmenGesamt'], ['kreditaufnahmeBrutto'], ['nettotilgung']] },
+  { titel: 'Haushaltsausgleich', felder: [['einnahmenOhneAllgemeineRuecklage'], ['einnahmen'], ['zahlungenOhneZufuehrung'], ['zufuehrungLiquiditaetsruecklage'], ['ausgaben'], ['planueberschuss'], ['deckungsbedarf']] },
 ];
+const finanzierungZeilen = finanzierungsGruppen.map(({ titel, felder }) => ({ titel, zeilen: kennzahlZeilen(felder) })).filter(({ zeilen }) => zeilen.length);
+const finanzierungAbgrenzungen = kennzahlAbgrenzungen(finanzierungsGruppen.flatMap(({ felder }) => felder));
+
 
 // --------------------------------------------------------------------- Kredite und Tilgung
 const kreditFelder: Array<[Feld, string?]> = [
@@ -519,7 +485,7 @@ const hfKategorien = hfCodes.map((code) => ({ label: hfName(code), values: jahre
   <section class="section hh-ue" aria-labelledby="finanzierungsuebersicht">
     <div class="section-header">
       <h2 id="finanzierungsuebersicht">Haushaltsausgleich und Finanzierungsübersicht</h2>
-      <p>Wie Einnahmen und Ausgaben des Gesamtplans zusammenhängen: Einnahmen vor und nach der Rücklagenentnahme, Ausgaben mit und ohne Zuführung an die Liquiditätsrücklage und der Finanzierungssaldo.</p>
+      <p>Die bereinigten Ausgaben übersteigen in beiden Jahren die bereinigten Einnahmen. Entnahmen decken diese Lücke und ermöglichen zugleich eine Nettotilgung. Der Entwurf kommt ohne neue Deckungskredite aus.</p>
     </div>
     <JahresTabelle
       id="finanzierungsuebersicht-tabelle"

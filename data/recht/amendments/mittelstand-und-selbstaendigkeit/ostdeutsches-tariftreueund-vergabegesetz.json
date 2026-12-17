@@ -1,0 +1,230 @@
+{
+  "amendmentAct": "mittelstand-und-selbstaendigkeit",
+  "effectiveDate": "2027-02-01",
+  "versionId": "2027-02-01",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 102 S. 2)",
+  "resultCitation": "Ostdeutsches Tariftreue- und Vergabegesetz vom 26. Januar 2026 (OGVBl. 2026 Nr. 7), geändert durch Artikel 4 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 102 S. 2)",
+  "changeNote": "Tariftreuepflichten und Nachweise angepasst, §§ 3 und 8 in den Abschnitten 2 und 4 zu §§ 3a und 8a umnummeriert.",
+  "commandCoverage": [
+    "Artikel 4 Nummer 1",
+    "Artikel 4 Nummer 2",
+    "Artikel 4 Nummer 3",
+    "Artikel 4 Nummer 4",
+    "Artikel 4 Nummer 5",
+    "Artikel 4 Nummer 6",
+    "Artikel 4 Nummer 7",
+    "Artikel 4 Nummer 7 Buchstabe a",
+    "Artikel 4 Nummer 7 Buchstabe b"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 102, Artikel 4",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 102.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "parentLabel": "§ 2"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "1bc28ff335d236cc187cfe41febeefae8914358d2b36d00b59c6432a87782715",
+      "value": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "text": "Die Pflichten zur Gewährung der nach diesem Gesetz vorgeschriebenen Arbeitsbedingungen gelten unabhängig von der Dauer des Bestehens eines Unternehmens. Vereinfachungen des Nachweisverfahrens dürfen diese Pflichten sowie die gesetzlichen Kontrollbefugnisse und Sanktionen nicht beschränken.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 1",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 3",
+        "title": "Allgemeine Tariftreuepflicht"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "636153860252807b2b2f2e40c67615b201e87b62cd7783ddf0b610d1218ba09b",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 3",
+        "title": "Allgemeine Tariftreuepflicht",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Öffentliche Aufträge dürfen nur an Unternehmen vergeben werden, die sich verpflichten, ihre Beschäftigten bei der Ausführung des Auftrags nach den §§ 3a, 4 und 5 zu beschäftigen und die Pflichten nach § 6 einzuhalten.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Öffentliche Aufträge dürfen nur an Unternehmen vergeben werden, die sich verpflichten, ihren Beschäftigten eine angemessene Vergütung zu zahlen. Eine angemessene Vergütung ist ab einem geschätzten Auftragswert von 100 000 Euro mindestens 16 Euro pro Zeitstunde.",
+            "level": 0,
+            "listId": "pi1mo272m1x5",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die Pflichten nach diesem Gesetz gelten entsprechend für Nachunternehmen. Das Auftragsunternehmen ist verpflichtet, diese Pflichten durch entsprechende vertragliche Vereinbarungen an Nachunternehmen weiterzugeben und deren Einhaltung nachzuweisen.",
+            "level": 0,
+            "listId": "pi1mo272m1x5",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Die Auftraggeberin kann von den Unternehmen den Nachweis verlangen, dass die Verpflichtungen nach diesem Gesetz eingehalten werden. Hierzu haben die Unternehmen auf Verlangen geeignete Unterlagen vorzulegen.",
+            "level": 0,
+            "listId": "pi1mo272m1x5",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(5)",
+            "text": "Unternehmen, die die Verpflichtungen nach diesem Gesetz schuldhaft nicht erfüllen, können von der Vergabe öffentlicher Aufträge für die Dauer von bis zu drei Jahren ausgeschlossen werden.",
+            "level": 0,
+            "listId": "pi1mo272m1x5",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 2",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "renameProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 3",
+        "title": "Bau-, Liefer- und Dienstleistungen",
+        "parentLabel": "Abschnitt 2"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "87339f9e63c671764b610e7a303ef413a7dd962d666078973c39a1867bab713a",
+      "value": "§ 3a",
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 3",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "parentLabel": "§ 4"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "dc925eb511aa30828127e89df31310f95fdd1b58c59d774d6dab867ee8e36944",
+      "value": "§ 3a Absatz 4 gilt entsprechend.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 4",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 5",
+        "title": "Freistellungsverkehre"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "f206df88ecf3a1fbc1d04646189b6f1f17bedaef0a6669122ab28fb9fc8bab66",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 5",
+        "title": "Freistellungsverkehre",
+        "children": [
+          {
+            "type": "paragraphText",
+            "text": "Die §§ 3, 3a und 4 sind auf Freistellungsverkehre entsprechend anzuwenden."
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 5",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 6"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "e455eae224c42c4d444271f7ed57e174338f087ba4b2271f5ca28e29641ccba1",
+      "value": "Für den Fall der Ausführung vertraglich übernommener Leistungen durch Nachunternehmen hat sich das beauftragte Unternehmen in Textform zu verpflichten, die Erfüllung der Verpflichtungen nach den §§ 2, 3, 3a, 4 und 5 durch die Nachunternehmen sicherzustellen und dem Auftraggeber Tariftreueerklärungen der Nachunternehmen vorzulegen. Gleiches gilt, wenn das Unternehmen oder ein beauftragtes Nachunternehmen zur Ausführung des Auftrags Arbeitskräfte eines Verleihunternehmens einsetzt. Die Sätze 1 und 2 gelten entsprechend für alle weiteren Nach- und Verleihunternehmen der vom beauftragten Unternehmen eingeschalteten Nachunternehmen. Der Hauptunternehmer haftet für alle ihm im Sinne der Sätze 1 und 2 zurechenbaren Vergehen der Nachunternehmer. Bei Beschaffungen bis zu einem Auftragswert von 5 000 Euro (ohne Umsatzsteuer) kann auf die Tariftreueerklärung nach diesem Absatz verzichtet werden.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 6",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "renameProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 8",
+        "title": "Nachweise",
+        "parentLabel": "Abschnitt 4"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "feea55cb9ff14fc1de9ee3cb51e82d0242321d7972e7152de22cbea46ef0a763",
+      "value": "§ 8a",
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 7",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 8a"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "5c17d87ba28b64357ae379b120cb9609b80033d4c30d3aead47a883f866a52e3",
+      "value": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "text": "Das für Arbeit zuständige Staatssekretariat stellt einheitliche Muster für Tariftreueerklärungen unentgeltlich elektronisch bereit. Die Auftraggeber und die Genehmigungsbehörden nach dem Personenbeförderungsgesetz haben diese Muster zu verwenden. Inhaltlich gleichwertige Erklärungen sind anzuerkennen. Angaben, die für die Übernahme oder Prüfung der Verpflichtungen nach diesem Gesetz nicht erforderlich sind, dürfen nicht verlangt werden.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 7 Buchstabe a",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 8a",
+        "title": "Nachweise"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "58aedf58ab8d113d9d7179506c5c5bd8b4cf7114be876d60dea84549f86b735b",
+      "value": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "text": "Die §§ 3, 3a und 7a des Ostdeutschen Vergabegesetzes sind auf die Vergabe öffentlicher Aufträge im Anwendungsbereich dieses Gesetzes entsprechend anzuwenden, soweit unmittelbar geltendes Recht oder Bundesrecht nicht entgegensteht. Gesetzlich zugelassene Inhousevergaben, interkommunale Zusammenarbeit und Direktvergaben im öffentlichen Personenverkehr werden dadurch nicht ausgeschlossen. Die Teilung eines Auftrags zum Zweck der Umgehung der Pflichten nach diesem Gesetz bleibt unzulässig.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 102.html",
+      "sourceProvision": "Artikel 4 Nummer 7 Buchstabe b",
+      "effectiveDate": "2027-02-01"
+    }
+  ]
+}

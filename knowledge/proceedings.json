@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19",
+  "asOf": "2026-12-16",
   "proceedings": [
     {
       "id": "proceeding-federal-president-dreyer-impeachment",
@@ -367,8 +367,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-09-12",
-      "summary": "Die Neuordnung ist seit 1. August 2026 wirksam. Das Ostdeutsche Kreis- und Bezirksneuordnungsgesetz ordnet befristete Vollzugsschritte an: Das für Inneres zuständige Staatsministerium kann den Übergang einzelner Kreisaufgaben durch Rechtsverordnung bis spätestens zum Ablauf des 31. Dezember 2026 hinausschieben; Auseinandersetzungsverträge sind innerhalb von sechs Monaten nach dem Wirksamwerden zu schließen, sonst trifft das Staatsministerium die erforderlichen Bestimmungen; abweichende Regelungen zu Zweckverbandsmitgliedschaften sind innerhalb von sechs Monaten nach Aufgabenübergang möglich; die ersten Haushalte werden als Rumpfhaushalte bis 31. Dezember 2026 geführt; Kreis- und Ortsrecht ist bis zum Ablauf des 31. Dezember 2027 zu bereinigen; für jeden neuen Bezirk außerhalb Berlins ist nach der Verkündung ein Übergangsbeauftragter zu bestellen (für Berlin nimmt der Oberbürgermeister die vorbereitenden Aufgaben wahr), und bis zum Zusammentritt der Bezirkstage werden Übergangsbezirksräte gebildet; für jeden neu errichteten Landkreis wird ein vorläufiger Kreisausschuss gebildet, dessen Besetzung das Staatsministerium durch Rechtsverordnung bestimmt; die erste Wahl der Bezirkstage findet spätestens am 31. März 2027 statt, den Wahltag bestimmt die Staatsregierung durch Rechtsverordnung, die ersten Kreistags- und Stadtratswahlen finden zugleich statt. Bestellungen von Übergangsbeauftragten, Rechtsverordnungen zum Aufgabenübergang, zu den vorläufigen Kreisausschüssen oder zum Wahltag, Auseinandersetzungsverträge und Rumpfhaushalte sind am Stichtag nicht belegt.",
+      "asOf": "2026-12-16",
+      "summary": "Die Neuordnung ist seit 1. August 2026 wirksam. Das Ostdeutsche Kreis- und Bezirksneuordnungsgesetz ordnet befristete Vollzugsschritte an: Das für Inneres zuständige Staatsministerium kann den Übergang einzelner Kreisaufgaben durch Rechtsverordnung bis spätestens zum Ablauf des 31. Dezember 2026 hinausschieben; Auseinandersetzungsverträge sind innerhalb von sechs Monaten nach dem Wirksamwerden zu schließen, sonst trifft das Staatsministerium die erforderlichen Bestimmungen; abweichende Regelungen zu Zweckverbandsmitgliedschaften sind innerhalb von sechs Monaten nach Aufgabenübergang möglich; die ersten Haushalte werden als Rumpfhaushalte bis 31. Dezember 2026 geführt; Kreis- und Ortsrecht ist bis zum Ablauf des 31. Dezember 2027 zu bereinigen; für jeden neuen Bezirk außerhalb Berlins ist nach der Verkündung ein Übergangsbeauftragter zu bestellen (für Berlin nimmt der Oberbürgermeister die vorbereitenden Aufgaben wahr), und bis zum Zusammentritt der Bezirkstage werden Übergangsbezirksräte gebildet; für jeden neu errichteten Landkreis wird ein vorläufiger Kreisausschuss gebildet, dessen Besetzung das Staatsministerium durch Rechtsverordnung bestimmt; die erste Wahl der Bezirkstage findet spätestens am 31. März 2027 statt, den Wahltag bestimmt die Staatsregierung durch Rechtsverordnung; der Staatsrat hat ihn mit Verordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 110) auf den 21. März 2027 bestimmt; die ersten Kreistags- und Stadtratswahlen finden zugleich statt. Bestellungen von Übergangsbeauftragten, Rechtsverordnungen zum Aufgabenübergang oder zu den vorläufigen Kreisausschüssen, Auseinandersetzungsverträge und Rumpfhaushalte sind am Stichtag nicht belegt.",
       "sourceRefs": [
         {
           "sourceId": "source-kreis-norm",
@@ -379,6 +379,11 @@
           "sourceId": "source-kreis-manifest",
           "locator": "stats.wirksamAb",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-110",
+          "locator": "§ 1",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -386,14 +391,15 @@
         "inst-volkskammer",
         "project-kreisreform",
         "state-current-territory",
-        "question-kreisreform-uebergangsbeauftragte-wahltag-2026"
+        "question-kreisreform-uebergangsbeauftragte-wahltag-2026",
+        "event-ogvbl-2026-110-promulgated"
       ],
       "tags": [
         "proceeding",
         "territory"
       ],
       "notes": [
-        "Fristen: Auseinandersetzungsverträge innerhalb von sechs Monaten nach dem Wirksamwerden am 1. August 2026, abweichende Zweckverbandsregelungen sechs Monate nach dem jeweiligen Aufgabenübergang, Aufgabenübergang spätestens mit Ablauf des 31. Dezember 2026, Rumpfhaushalte bis 31. Dezember 2026, Bezirkstagswahl spätestens 31. März 2027, Rechtsbereinigung bis 31. Dezember 2027; betriebsbedingte Kündigungen wegen der Neuordnung sind bis 31. Dezember 2028 ausgeschlossen; alle Fristen sind am Stichtag offen.",
+        "Fristen: Auseinandersetzungsverträge innerhalb von sechs Monaten nach dem Wirksamwerden am 1. August 2026, abweichende Zweckverbandsregelungen sechs Monate nach dem jeweiligen Aufgabenübergang, Aufgabenübergang spätestens mit Ablauf des 31. Dezember 2026, Rumpfhaushalte bis 31. Dezember 2026, Bezirkstagswahl am 21. März 2027, Rechtsbereinigung bis 31. Dezember 2027; betriebsbedingte Kündigungen wegen der Neuordnung sind bis 31. Dezember 2028 ausgeschlossen; alle Fristen sind am Stichtag offen.",
         "Ein Vollzug wird nicht behauptet; die frühere Formulierung ‚werden umgesetzt‘ hatte keinen Beleg."
       ],
       "aliases": [],
@@ -411,10 +417,14 @@
         {
           "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
           "versionId": "2026-07-21"
+        },
+        {
+          "normSlug": "wahltagsverordnung-erste-bezirkstagswahl",
+          "versionId": "2026-12-17"
         }
       ],
       "decision": "Wirksamwerden der neuen Gebietsstruktur zum 1. August 2026 belegt.",
-      "nextAction": "Bestellung der Übergangsbeauftragten, Rechtsverordnungen zum Aufgabenübergang, zu den vorläufigen Kreisausschüssen und zum Wahltag, genehmigte Auseinandersetzungsverträge (Bekanntmachung im Staatsanzeiger) und Rumpfhaushalte nur bei amtlichem Nachweis fortschreiben.",
+      "nextAction": "Bestellung der Übergangsbeauftragten, Rechtsverordnungen zum Aufgabenübergang und zu den vorläufigen Kreisausschüssen, genehmigte Auseinandersetzungsverträge (Bekanntmachung im Staatsanzeiger) und Rumpfhaushalte nur bei amtlichem Nachweis fortschreiben; Durchführung der ersten Bezirkstags-, Kreistags- und Stadtratswahlen am 21. März 2027 und Wahlergebnisse nur nach amtlicher Bekanntmachung dokumentieren.",
       "openQuestionIds": [
         "question-kreisreform-uebergangsbeauftragte-wahltag-2026"
       ]
@@ -824,8 +834,8 @@
       "status": "confirmed-official",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-11-13",
-      "summary": "Der Konsolidierungsaudit erkennt 140 Zielnormen; 139 sind vollständig konsolidiert. Die Schulordnung Förderschulen ist seit dieser Prüfung in der Fassung vom 1. September 2026 konsolidiert; die zwei nicht wörtlich passenden Befehle der Änderungsverordnung (OGVBl. 2026 Nr. 64, Artikel 1 Nummer 18 Buchstabe b und Nummer 30) sind nach ihrem erkennbar gemeinten Inhalt angewandt und als Redaktionsentscheidung belegt. Gesperrt bleibt ein Zieltextkonflikt: die Hoheitszeichenverordnung, deren Fortgeltung nach Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts auf § 17 statt auf die Verordnungsermächtigung in § 19 des Ostdeutschen Hoheitszeichengesetzes verweist und längstens bis 31. Dezember 2026 reicht. Die NDR-Ausgangsfassung vom 4./9. März 2021 ist unverändert archiviert und als Fassung 2021-09-01 des NDR-Staatsvertrags verarbeitet; die geänderte Fassung gilt seit 3. September 2026.",
+      "asOf": "2026-12-16",
+      "summary": "Der Konsolidierungsaudit erkennt 151 Zielnormen; 150 sind vollständig konsolidiert. Die Förderrichtlinie InnoStartBonus und die Förderrichtlinie Darlehen für den Mittelstand sind mit ihren Änderungen vom 16. Dezember 2026 (StAnzO. 2026 Nr. 59 und 60) als Folgefassungen vom 1. Februar 2027 konsolidiert. Die Schulordnung Förderschulen ist seit dieser Prüfung in der Fassung vom 1. September 2026 konsolidiert; die zwei nicht wörtlich passenden Befehle der Änderungsverordnung (OGVBl. 2026 Nr. 64, Artikel 1 Nummer 18 Buchstabe b und Nummer 30) sind nach ihrem erkennbar gemeinten Inhalt angewandt und als Redaktionsentscheidung belegt. Gesperrt bleibt ein Zieltextkonflikt: die Fortgeltungsfassung der Hoheitszeichenverordnung vom 2. September bis 31. Dezember 2026, deren Fortgeltung nach Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts auf § 17 statt auf die Verordnungsermächtigung in § 19 des Ostdeutschen Hoheitszeichengesetzes verweist. Die Nachfolgeverordnung (Ostdeutsche Hoheitszeichenverordnung, OGVBl. 2026 Nr. 114) stützt sich eindeutig auf § 19 und tritt am 1. Januar 2027 in Kraft. Die NDR-Ausgangsfassung vom 4./9. März 2021 ist unverändert archiviert und als Fassung 2021-09-01 des NDR-Staatsvertrags verarbeitet; die geänderte Fassung gilt seit 3. September 2026.",
       "sourceRefs": [
         {
           "sourceId": "source-content-gaps",
@@ -834,7 +844,7 @@
         },
         {
           "sourceId": "source-consolidation-manifest",
-          "locator": "counts (140/139/1); targets schulordnung-foerderschulen, hoheitszeichenverordnung, ndr-staatsvertrag",
+          "locator": "counts (151/150/1); targets schulordnung-foerderschulen, hoheitszeichenverordnung, ndr-staatsvertrag, foerderrichtlinie-innostartbonus, foerderrichtlinie-darlehen-fuer-den-mittelstand",
           "role": "corroborating"
         },
         {
@@ -845,6 +855,21 @@
         {
           "sourceId": "source-ogvbl-2026-64",
           "locator": "Artikel 1 Nummer 18 Buchstabe b und Nummer 30",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-59",
+          "locator": "Ziffer I Nummern 1 bis 7, Ziffer II",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-60",
+          "locator": "Ziffer I Nummern 1 bis 4, Ziffer II",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-114",
+          "locator": "Eingangsformel, § 24",
           "role": "corroborating"
         }
       ],
@@ -862,9 +887,18 @@
       "proceedingType": "editorial-audit",
       "stage": "ongoing",
       "participantIds": [],
-      "normRefs": [],
+      "normRefs": [
+        {
+          "normSlug": "foerderrichtlinie-innostartbonus",
+          "versionId": "2027-02-01"
+        },
+        {
+          "normSlug": "foerderrichtlinie-darlehen-fuer-den-mittelstand",
+          "versionId": "2027-02-01"
+        }
+      ],
       "decision": null,
-      "nextAction": "Den gesperrten Zieltextkonflikt der Hoheitszeichenverordnung quellenbasiert klären und anschließend deterministisch konsolidieren.",
+      "nextAction": "Den gesperrten Zieltextkonflikt der Fortgeltungsfassung der Hoheitszeichenverordnung (2. September bis 31. Dezember 2026) quellenbasiert klären und anschließend deterministisch konsolidieren; ab 1. Januar 2027 gilt die Ostdeutsche Hoheitszeichenverordnung.",
       "openQuestionIds": []
     },
     {
@@ -1212,8 +1246,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-08",
       "validTo": null,
-      "asOf": "2026-11-13",
-      "summary": "Der Staatsrat beschließt ein erhöhtes Sicherheitsniveau, eine ergebnisoffene Aufklärung des versuchten Anschlags und eine Überprüfung der Sicherheitsarchitektur. Der Staatsrat für Frieden konkretisiert die vorläufigen Schutzmaßnahmen durch den Sicherheitserlass KRITIS 09/2026. Am 13. November 2026 sind Schutzbereiche, Meldeauflagen und Maßnahmen gegen unbemannte Fluggeräte (§§ 15a, 20a und 46a Polizeivollzugsdienstgesetz, OGVBl. 2026 Nr. 96, ab 14. November 2026), das KRITIS-Gesetz (OGVBl. 2026 Nr. 94; § 3 Absatz 2 ab 14. November 2026, im Übrigen ab 1. Januar 2027) und das Luftverkehrssicherungsgesetz mit einer Zentralstelle Drohnenabwehr beim Landeskriminalamt (OGVBl. 2026 Nr. 95, ab 1. Januar 2027) verkündet.",
+      "asOf": "2026-12-16",
+      "summary": "Der Staatsrat beschließt ein erhöhtes Sicherheitsniveau, eine ergebnisoffene Aufklärung des versuchten Anschlags und eine Überprüfung der Sicherheitsarchitektur. Der Staatsrat für Frieden konkretisiert die vorläufigen Schutzmaßnahmen durch den Sicherheitserlass KRITIS 09/2026. Am 13. November 2026 sind Schutzbereiche, Meldeauflagen und Maßnahmen gegen unbemannte Fluggeräte (§§ 15a, 20a und 46a Polizeivollzugsdienstgesetz, OGVBl. 2026 Nr. 96, ab 14. November 2026), das KRITIS-Gesetz (OGVBl. 2026 Nr. 94; § 3 Absatz 2 ab 14. November 2026, im Übrigen ab 1. Januar 2027) und das Luftverkehrssicherungsgesetz mit einer Zentralstelle Drohnenabwehr beim Landeskriminalamt (OGVBl. 2026 Nr. 95, ab 1. Januar 2027) verkündet. Am 16. Dezember 2026 hat der Staatsrat für Frieden die Ostdeutsche KRITIS-Verordnung (OGVBl. 2026 Nr. 111) verkündet; sie bestimmt ab 17. Dezember 2026 kritische Infrastrukturen nach Anlagenarten und Schwellenwerten, die erstmalige Bestimmung erfolgt an diesem Tag, die weitere jeweils zum 1. April.",
       "sourceRefs": [
         {
           "sourceId": "source-stanzo-2026-44",
@@ -1239,6 +1273,11 @@
           "sourceId": "source-ogvbl-2026-96",
           "locator": "Artikel 1 Nummer 2 bis 4 (§§ 15a, 20a und 46a), Artikel 4",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-111",
+          "locator": "§§ 1 bis 4, Anlage",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1246,7 +1285,8 @@
         "state-sicherheitsreform-2026",
         "event-ogvbl-2026-94-promulgated",
         "event-ogvbl-2026-95-promulgated",
-        "event-ogvbl-2026-96-promulgated"
+        "event-ogvbl-2026-96-promulgated",
+        "event-ogvbl-2026-111-promulgated"
       ],
       "tags": [
         "security",
@@ -1288,10 +1328,14 @@
         {
           "normSlug": "ostdeutsches-luftverkehrssicherungsgesetz",
           "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "ostdeutsche-kritis-verordnung",
+          "versionId": "2026-12-17"
         }
       ],
       "decision": "Vorläufige Schutzmaßnahmen innerhalb bestehender Befugnisse; der Sicherheitserlass gilt bis zum Ablauf des 8. Dezember 2026.",
-      "nextAction": "Erster Bericht nach Nummer 9 innerhalb von vier Wochen; Bericht zur Sicherheitsarchitektur nach Abschnitt III innerhalb von sechs Wochen ab 8. September 2026; Rechtsverordnung nach § 3 Absatz 2 des KRITIS-Gesetzes zur Bestimmung kritischer Infrastrukturen.",
+      "nextAction": "Erster Bericht nach Nummer 9 innerhalb von vier Wochen; Bericht zur Sicherheitsarchitektur nach Abschnitt III innerhalb von sechs Wochen ab 8. September 2026; Registrierung der bestimmten Anlagen bei der Zentralen KRITIS-Stelle innerhalb von drei Monaten nach der Bestimmung (Artikel 1 § 4 OGVBl. 2026 Nr. 94), erste Risikoanalysen und Resilienzpläne bis 30. Juni 2027 (Artikel 2 OGVBl. 2026 Nr. 94) und jährliche Neubestimmung zum 1. April (§ 3 Absatz 1 OstKRITISV) nur bei Nachweis fortschreiben.",
       "openQuestionIds": []
     },
     {
@@ -1412,7 +1456,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-12",
       "validTo": null,
-      "asOf": "2026-11-13",
+      "asOf": "2026-12-14",
       "summary": "Nach Artikel 2 des Gesetzes zur Einführung eines Boden- und Naturvermögensgesetzes waren die von den Staatssekretariaten zu benennenden Verwaltungsratsmitglieder innerhalb von zwei Monaten, also bis 12. November 2026, zu benennen; die Volkskammer wählt ihre zehn Mitglieder des seit 15. Oktober 2026 fünfzehnköpfigen Verwaltungsrates unverzüglich, spätestens innerhalb von drei Monaten nach Inkrafttreten des Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes am 15. Oktober 2026; der Vorstand soll innerhalb von sechs Monaten nach der konstituierenden Sitzung bestellt werden und der vollständige Geschäftsbetrieb ist spätestens nach neun Monaten aufzunehmen; bis zum Amtsantritt des Vorstandes bestellt das Staatssekretariat der Finanzen einen Gründungsbeauftragten. Nach Artikel 2 des Gesetzes zur Einführung eines Gemeinvermögensschutzgesetzes sind alle Träger innerhalb von sechs Monaten erstmals zu erfassen. Der Verwaltungsrat tritt spätestens einen Monat nach Bestellung von mindestens zwölf seiner fünfzehn Mitglieder zusammen. Die betroffenen öffentlichen Stellen übermitteln dem zuständigen Staatssekretariat die für die Ersterhebung erforderlichen Angaben innerhalb von drei Monaten; die grundstücksverwaltenden Stellen des Freistaates prüfen nach § 16 des Boden- und Naturvermögensgesetzes innerhalb von zwölf Monaten ihren Grundstücksbestand auf Übernahmefähigkeit.",
       "sourceRefs": [
         {
@@ -1449,7 +1493,7 @@
       ],
       "notes": [
         "Benennungen, Wahlen, Bestellungen und die Ersterhebung sind am Stichtag nicht belegt; ein Vollzug wird nicht behauptet.",
-        "Kalenderfristen: Benennung der Verwaltungsratsmitglieder bis 12. November 2026 (am Stichtag verstrichen, Benennung nicht belegt), Wahl der zehn Mitglieder durch die Volkskammer spätestens bis 15. Januar 2027, Angaben für die Ersterhebung bis 12. Dezember 2026, Ersterhebung bis 12. März 2027, vollständiger Geschäftsbetrieb bis 12. Juni 2027, Grundstücksprüfung bis 12. September 2027; die übrigen Fristen sind am Stichtag offen."
+        "Kalenderfristen: Benennung der Verwaltungsratsmitglieder bis 12. November 2026 (am Stichtag verstrichen, Benennung nicht belegt), Wahl der zehn Mitglieder durch die Volkskammer spätestens bis 15. Januar 2027, Angaben für die Ersterhebung bis 12. Dezember 2026 (Frist verstrichen, Übermittlung intern nicht prüfbar), Ersterhebung bis 12. März 2027, vollständiger Geschäftsbetrieb bis 12. Juni 2027, Grundstücksprüfung bis 12. September 2027; die übrigen Fristen sind am Stichtag offen."
       ],
       "aliases": [],
       "proceedingType": "implementation",
@@ -1600,8 +1644,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-11-13",
-      "summary": "Artikel 5 des Energie- und Wärmevergesellschaftungs-Paketgesetzes verpflichtet das zuständige Staatsministerium, die konstituierenden Sitzungen der Verwaltungsräte der Ostdeutsche Netze und der Landesenergiewerke Ost innerhalb von zwei Monaten nach dem 21. Juli 2026 einzuberufen; die Verwaltungsräte bestellen innerhalb von drei Monaten nach ihrer konstituierenden Sitzung die Vorstände, die Satzungen sind innerhalb von sechs Monaten zu beschließen und zu genehmigen, und die Vergesellschaftungsbehörde erstellt innerhalb von drei Monaten ein Überführungsprogramm. Der Verwaltungsrat der Landesenergiewerke Ost hat die mit Bekanntmachungen vom 22. August 2026 veröffentlichten Strom- und Wärmepreisleitlinien beschlossen und damit gehandelt; für die Ostdeutsche Netze, die Vorstandsbestellungen, die Satzungen und das Überführungsprogramm liegt am Stichtag kein Beleg vor.",
+      "asOf": "2026-12-16",
+      "summary": "Artikel 5 des Energie- und Wärmevergesellschaftungs-Paketgesetzes verpflichtet das zuständige Staatsministerium, die konstituierenden Sitzungen der Verwaltungsräte der Ostdeutsche Netze und der Landesenergiewerke Ost innerhalb von zwei Monaten nach dem 21. Juli 2026 einzuberufen; die Verwaltungsräte bestellen innerhalb von drei Monaten nach ihrer konstituierenden Sitzung die Vorstände, die Satzungen sind innerhalb von sechs Monaten zu beschließen und zu genehmigen, und die Vergesellschaftungsbehörde erstellt innerhalb von drei Monaten ein Überführungsprogramm. Der Verwaltungsrat der Landesenergiewerke Ost hat die mit Bekanntmachungen vom 22. August 2026 veröffentlichten Strom- und Wärmepreisleitlinien beschlossen und nach Anhörung des Energie- und Wärmebeirats die am 16. Dezember 2026 bekannt gemachte Ausbauleitlinie Windenergie erlassen. Am 16. Dezember 2026 hat der Vorstand der Landesenergiewerke Ost die ab 17. Dezember 2026 geltende Satzung bekannt gemacht; eine Genehmigung nach § 9 Absatz 2 des Landesenergiewerke-Gesetzes ist nicht belegt. Ein Vorstand der Landesenergiewerke Ost ist bestellt und handelt; Datum der Bestellung und Personen sind nicht belegt. Für die Ostdeutsche Netze (Sitzung, Vorstand und Satzung) und für das Überführungsprogramm liegt am Stichtag kein Beleg vor.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-49",
@@ -1627,6 +1671,16 @@
           "sourceId": "source-stanzo-2026-35",
           "locator": "Einleitungssatz: Beschluss des Verwaltungsrates der Landesenergiewerke Ost",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-68",
+          "locator": "Eingangsformel, § 11",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-69",
+          "locator": "Eingangsformel",
+          "role": "corroborating"
         }
       ],
       "relatedIds": [
@@ -1636,7 +1690,9 @@
         "project-energie-waerme",
         "holding-landesenergiewerke-ost",
         "holding-ostdeutsche-netze",
-        "event-energy-heat-price-guidelines-promulgated-2026"
+        "event-energy-heat-price-guidelines-promulgated-2026",
+        "event-stanzo-2026-68-published",
+        "event-stanzo-2026-69-published"
       ],
       "tags": [
         "proceeding",
@@ -1645,10 +1701,12 @@
         "public-law-institution"
       ],
       "notes": [
-        "Fristen: Einberufung der konstituierenden Sitzungen bis 21. September 2026 und Überführungsprogramm bis 21. Oktober 2026 sind am Stichtag verstrichen; für die Ostdeutsche Netze und das Überführungsprogramm ist eine Erfüllung nicht belegt. Die Frist für die Satzungen bis 21. Januar 2027 ist offen.",
-        "Die Beschlüsse des Verwaltungsrates der Landesenergiewerke Ost, bekannt gemacht am 22. August 2026, belegen dessen Handlungsfähigkeit, nicht Datum und Teilnehmer der konstituierenden Sitzung und keine Vorstandsbestellung.",
+        "Fristen: Einberufung der konstituierenden Sitzungen bis 21. September 2026 und Überführungsprogramm bis 21. Oktober 2026 sind am Stichtag verstrichen; für die Ostdeutsche Netze und das Überführungsprogramm ist eine Erfüllung nicht belegt. Die Frist für Beschluss und Genehmigung der Satzungen bis 21. Januar 2027 ist offen; die Satzung der Landesenergiewerke Ost ist bekannt gemacht, ihre Genehmigung aber nicht belegt.",
+        "Die Beschlüsse des Verwaltungsrates der Landesenergiewerke Ost, bekannt gemacht am 22. August 2026, belegen dessen Handlungsfähigkeit, nicht Datum und Teilnehmer der konstituierenden Sitzung. Dass ein Vorstand bestellt ist, belegen die Bekanntmachungen vom 16. Dezember 2026 (StAnzO. 2026 Nr. 68, Eingangsformel und § 11 Absatz 1, und Nr. 69); Datum der Bestellung und Personen nennen sie nicht.",
         "Für die Ostdeutsche Netze ist keine Sitzung, kein Organ und keine Satzung belegt; ein Vollzug wird nicht behauptet.",
-        "Die Vorstandsfristen nach Artikel 5 Absatz 2 laufen erst ab der jeweiligen konstituierenden Sitzung und sind daher kalendarisch nicht bestimmbar; bis zur vollständigen Herstellung der organisatorischen Handlungsfähigkeit beider Anstalten nimmt nach Artikel 5 Absatz 4 das zuständige Staatsministerium die Sicherungsaufgaben wahr."
+        "Die Vorstandsfristen nach Artikel 5 Absatz 2 laufen erst ab der jeweiligen konstituierenden Sitzung und sind daher kalendarisch nicht bestimmbar; bis zur vollständigen Herstellung der organisatorischen Handlungsfähigkeit beider Anstalten nimmt nach Artikel 5 Absatz 4 das zuständige Staatsministerium die Sicherungsaufgaben wahr.",
+        "Nach § 11 der Satzung führen die bisherigen Mitglieder von Verwaltungsrat und Energie- und Wärmebeirat ihre Aufgaben bis zum ersten Zusammentritt der neu zusammengesetzten Organe fort. Die Neubildung ist innerhalb von drei Monaten nach Inkrafttreten der Satzung abzuschließen; der Wahlvorstand für die erste Wahl der Beschäftigtenmitglieder ist binnen zwei Wochen nach Inkrafttreten zu bestellen.",
+        "Der Energie- und Wärmebeirat ist gebildet und wurde vor Erlass der Ausbauleitlinie angehört (StAnzO. 2026 Nr. 69, Eingangsformel); seine Zusammensetzung ist nicht belegt."
       ],
       "aliases": [],
       "proceedingType": "implementation",
@@ -1665,7 +1723,7 @@
         },
         {
           "normSlug": "landesenergiewerke-gesetz",
-          "versionId": "2026-09-12"
+          "versionId": "2026-12-15"
         },
         {
           "normSlug": "ostdeutsche-netze-gesetz",
@@ -1678,10 +1736,14 @@
         {
           "normSlug": "bekanntmachung-gemeinwirtschaftliche-waermepreisleitlinie",
           "versionId": "2026-09-01"
+        },
+        {
+          "normSlug": "satzung-landesenergiewerke-ost",
+          "versionId": "2026-12-17"
         }
       ],
       "decision": null,
-      "nextAction": "Konstituierende Sitzung der Ostdeutsche Netze, Vorstandsbestellungen, Satzungsgenehmigungen und Überführungsprogramm nur bei amtlichem Nachweis fortschreiben.",
+      "nextAction": "Genehmigung der Satzung der Landesenergiewerke Ost nach § 9 Absatz 2 des Landesenergiewerke-Gesetzes, Neubildung von Verwaltungsrat und Energie- und Wärmebeirat nach § 11 der Satzung sowie Sitzung, Vorstand und Satzung der Ostdeutsche Netze und das Überführungsprogramm nur bei amtlichem Nachweis fortschreiben.",
       "openQuestionIds": []
     },
     {
@@ -1826,8 +1888,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-02",
       "validTo": null,
-      "asOf": "2026-11-13",
-      "summary": "Artikel 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts vom 2. September 2026 ließ vorhandene Staatsdienstflaggen, Standarten, Amtsschilder, Druck- und elektronische Vorlagen sowie Staatssiegel mit dem bisherigen Staatswappen nur bis zum Ablauf des auf die Verkündung folgenden Kalendermonats, also bis 31. Oktober 2026, weiterverwenden; nach bisherigem Recht erteilte Genehmigungen wirkten längstens bis zu diesem Tag. Die Hoheitszeichenverordnung vom 28. März 2026 gilt, soweit sie dem Gesetz und der Staatsverfassung nicht widerspricht, mit Maßgaben als Vollziehungsverordnung fort und tritt mit dem Inkrafttreten einer neuen Vollziehungsverordnung, spätestens mit Ablauf des 31. Dezember 2026, außer Kraft. Eine neue Vollziehungsverordnung ist am Stichtag nicht verkündet.",
+      "asOf": "2026-12-16",
+      "summary": "Artikel 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts vom 2. September 2026 ließ vorhandene Staatsdienstflaggen, Standarten, Amtsschilder, Druck- und elektronische Vorlagen sowie Staatssiegel mit dem bisherigen Staatswappen nur bis zum Ablauf des auf die Verkündung folgenden Kalendermonats, also bis 31. Oktober 2026, weiterverwenden; nach bisherigem Recht erteilte Genehmigungen wirkten längstens bis zu diesem Tag. Die Hoheitszeichenverordnung vom 28. März 2026 gilt, soweit sie dem Gesetz und der Staatsverfassung nicht widerspricht, mit Maßgaben als Vollziehungsverordnung fort und tritt mit dem Inkrafttreten einer neuen Vollziehungsverordnung, spätestens mit Ablauf des 31. Dezember 2026, außer Kraft. Die neue Vollziehungsverordnung, die Ostdeutsche Hoheitszeichenverordnung (OHzV, OGVBl. 2026 Nr. 114), ist am 16. Dezember 2026 verkündet und tritt am 1. Januar 2027 in Kraft; die Hoheitszeichenverordnung tritt mit Ablauf des 31. Dezember 2026 außer Kraft.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-70",
@@ -1843,6 +1905,16 @@
           "sourceId": "source-consolidation-manifest",
           "locator": "target hoheitszeichenverordnung, status blocked-source-conflict",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-114",
+          "locator": "Eingangsformel (§ 19 OHzG), §§ 1, 23 und 24",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-75",
+          "locator": "Nummern 1 bis 4",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1850,7 +1922,9 @@
         "inst-staatsrat",
         "inst-sek-inneres-wohnen",
         "event-hoheitszeichengesetz-ohzg-effective-2026",
-        "proceeding-law-consolidation"
+        "proceeding-law-consolidation",
+        "event-ogvbl-2026-114-promulgated",
+        "event-stanzo-2026-75-published"
       ],
       "tags": [
         "proceeding",
@@ -1858,9 +1932,10 @@
         "state-symbols"
       ],
       "notes": [
-        "Fristen: Die Weiterverwendung bisheriger Wappen, Siegel und Genehmigungen ist mit Ablauf des 31. Oktober 2026 beendet; die Fortgeltung der Hoheitszeichenverordnung längstens bis 31. Dezember 2026 ist am Stichtag offen.",
+        "Fristen: Die Weiterverwendung bisheriger Wappen, Siegel und Genehmigungen ist mit Ablauf des 31. Oktober 2026 beendet; die Hoheitszeichenverordnung gilt längstens bis 31. Dezember 2026 fort, ab 1. Januar 2027 gilt die OHzV. Die erstmalige Bestandsprüfung der Staatssiegel nach § 21 Absatz 2 Satz 2 OHzV ist bis 30. Juni 2027 abzuschließen (§ 23 OHzV).",
         "Ein Umstellungsvollzug bei einzelnen Stellen ist nicht belegt und wird nicht behauptet.",
-        "Artikel 2 Absatz 2 bezeichnet die fortgeltende Hoheitszeichenverordnung als Vollziehungsverordnung aufgrund des § 17 des Ostdeutschen Hoheitszeichengesetzes; § 17 regelt Ordnungswidrigkeiten, die Verordnungsermächtigung steht in § 19. Der Wortlaut wird nicht angepasst; das Konsolidierungsmanifest führt die Verordnung deshalb als gesperrten Quellenkonflikt (proceeding-law-consolidation)."
+        "Artikel 2 Absatz 2 bezeichnet die fortgeltende Hoheitszeichenverordnung als Vollziehungsverordnung aufgrund des § 17 des Ostdeutschen Hoheitszeichengesetzes; § 17 regelt Ordnungswidrigkeiten, die Verordnungsermächtigung steht in § 19. Der Wortlaut wird nicht angepasst; das Konsolidierungsmanifest führt die Verordnung deshalb als gesperrten Quellenkonflikt (proceeding-law-consolidation). Die OHzV stützt sich in ihrer Eingangsformel ausdrücklich auf § 19 des Ostdeutschen Hoheitszeichengesetzes; der Konflikt betrifft nur noch die Fortgeltungsfassung bis 31. Dezember 2026.",
+        "Übereinstimmende Vorlagen, Amtsschilder und Staatssiegel bleiben verwendbar; die Bestandsprüfung verlängert keine abgelaufene Übergangsfrist (StAnzO. 2026 Nr. 75 Nummer 4 Absatz 2)."
       ],
       "aliases": [],
       "proceedingType": "implementation",
@@ -1881,10 +1956,14 @@
         {
           "normSlug": "hoheitszeichenverordnung",
           "versionId": "2026-03-28"
+        },
+        {
+          "normSlug": "ostdeutsche-hoheitszeichenverordnung",
+          "versionId": "2027-01-01"
         }
       ],
       "decision": null,
-      "nextAction": "Neue Vollziehungsverordnung auf Grundlage des § 19 OHzG bei Verkündung übernehmen; Außerkrafttreten der Hoheitszeichenverordnung spätestens mit Ablauf des 31. Dezember 2026 vormerken.",
+      "nextAction": "Bereitstellung der amtlichen Vorlagen auf dem Staatsportal durch das Staatssekretariat des Innern und für Staats- und Grenzsicherheit (§ 1 Absatz 2 OHzV) und Abschluss der erstmaligen Bestandsprüfung der Staatssiegel bis 30. Juni 2027 (§ 23 OHzV) nur bei Nachweis fortschreiben.",
       "openQuestionIds": []
     },
     {
@@ -1947,6 +2026,88 @@
       ],
       "decision": null,
       "nextAction": "Gutachten, Entschädigungsbescheid, Zahlung und etwaige gerichtliche Verfahren nur bei amtlichem Nachweis fortschreiben.",
+      "openQuestionIds": []
+    },
+    {
+      "id": "proceeding-systemgastronomie-vergesellschaftung",
+      "title": "Vergesellschaftungsverfahren nach dem Systemgastronomie-Vergesellschaftungsgesetz",
+      "status": "confirmed-primary",
+      "validFrom": "2026-12-15",
+      "validTo": null,
+      "asOf": "2026-12-16",
+      "summary": "Das am 15. Dezember 2026 in Kraft getretene Systemgastronomie-Vergesellschaftungsgesetz (Artikel 5 des Gesetzes vom 14. Dezember 2026, OGVBl. 2026 Nr. 104) überführt die in § 5 bestimmten Gegenstände der erfassten Systemgastronomie mit Beginn des 1. Januar 2027 in Gemeineigentum des Freistaates; maßgeblich ist der Bestand am 15. Dezember 2026. Das Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft führt die Verfahren nach den §§ 12 bis 16 als Vergesellschaftungsbehörde in einem gesonderten, von der Beteiligungsverwaltung getrennten Arbeitsbereich (VwV SysGastVergG, StAnzO. 2026 Nr. 50). Die erfassten Unternehmen haben ihre Mitteilungen nach § 14 Absatz 1 bis 15. März 2027 zu erstatten (StAnzO. 2026 Nr. 48). Nach dem Überführungsstichtag ergehen nach Anhörung Feststellungsbescheide; auf Antrag sind bei hinreichendem Nachweis innerhalb von zwei Monaten nach dem Überführungsstichtag Abschläge von 50 Prozent der voraussichtlichen Entschädigung zu leisten; die Entschädigung wird von Amts wegen ermittelt, binnen 30 Tagen nach Bekanntgabe des Entschädigungsbescheides gezahlt und ab dem Überführungsstichtag mit 2,5 Prozent jährlich verzinst. Die vorläufige Bewirtschaftung der übergehenden Gegenstände regelt der bis 31. Dezember 2027 befristete HO-Bewirtschaftungserlass (StAnzO. 2026 Nr. 51). Mitteilungen, Bescheide, Zahlungen und Übernahmen sind am Stichtag nicht belegt.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-104",
+          "locator": "Artikel 5 §§ 4, 5 und 10 bis 16",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-48",
+          "locator": "Abschnitte I bis IV, Anlagen 1 und 2",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-50",
+          "locator": "Abschnitte I, V und VI",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-51",
+          "locator": "Abschnitte I, II und V, Anlage 1",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-handelsorganisation-ost",
+        "inst-sek-wirtschaft-arbeit",
+        "inst-sek-finanzen",
+        "event-stanzo-2026-48-published",
+        "event-stanzo-2026-50-published",
+        "event-stanzo-2026-51-published"
+      ],
+      "tags": [
+        "proceeding",
+        "implementation",
+        "socialisation",
+        "compensation"
+      ],
+      "notes": [
+        "Fristen: erste Übersicht über die bekannten Betriebsstätten bis 23. Dezember 2026 und Sicherung und gemeinwirtschaftliche Bewirtschaftung der übergegangenen Gegenstände ab 1. Januar 2027 (StAnzO. 2026 Nr. 51 Abschnitte I und II), Mitteilungen bis 15. März 2027, Anschlussregelungen für noch vorläufig verwaltete Bestände bis 30. September 2027; der Bewirtschaftungserlass tritt mit Ablauf des 31. Dezember 2027 außer Kraft.",
+        "Bei rechtlich gesicherter eigener Nutzung ist die Bewirtschaftung mit der Handelsorganisation Ost GmbH schriftlich zu vereinbaren; nach Eintragung der HO Gastronomie GmbH ist deren Beitritt oder Übernahme der operativen Aufgaben für freigegebene Standorte zu regeln (StAnzO. 2026 Nr. 51 Abschnitt II Nummer 1 Buchstabe b).",
+        "Markenrechte, Franchiseverträge, Gesellschaftsanteile und Forderungen sind von der Überführung ausgenommen (StAnzO. 2026 Nr. 48 Abschnitt III Nummer 3).",
+        "Kein Vollzug wird behauptet; Mitteilungen, Feststellungs- und Entschädigungsbescheide, Abschläge und Bewirtschaftungsvereinbarungen benötigen eigene Belege."
+      ],
+      "aliases": [
+        "SysGastVergG",
+        "Vergesellschaftung der Systemgastronomie"
+      ],
+      "proceedingType": "administrative-implementation",
+      "stage": "ongoing",
+      "participantIds": [
+        "inst-sek-wirtschaft-arbeit",
+        "inst-sek-finanzen"
+      ],
+      "normRefs": [
+        {
+          "normSlug": "systemgastronomie-vergesellschaftungsgesetz",
+          "versionId": "2026-12-15"
+        },
+        {
+          "normSlug": "bekanntmachung-mitteilungen-systemgastronomie",
+          "versionId": "2026-12-16"
+        },
+        {
+          "normSlug": "vwv-sysgastvergg",
+          "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "ho-bewirtschaftungserlass",
+          "versionId": "2026-12-16"
+        }
+      ],
+      "decision": null,
+      "nextAction": "Mitteilungen bis 15. März 2027, Feststellungsbescheide, Abschläge, Entschädigungsbescheide und Zahlungen, Bewirtschaftungsvereinbarungen und Anschlussregelungen sowie etwaige gerichtliche Verfahren nur bei amtlichem Nachweis fortschreiben.",
       "openQuestionIds": []
     },
     {
@@ -2024,7 +2185,7 @@
       "status": "confirmed-primary",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-11-19",
+      "asOf": "2026-12-16",
       "summary": "Der Portalimport folgt dem Titelstand K-05. K-06 prüft das Bundesrecht vom 18. November und enthält eine bedingte Vollzugsvariante ohne zusätzliche Veranschlagung. Das Periodenregister weist den veröffentlichten Regierungsentwurf aus. Einbringung, Annahme oder Verkündung eines Haushaltsgesetzes für diese Periode sind gesondert zu belegen.",
       "sourceRefs": [
         {
@@ -2056,6 +2217,21 @@
           "sourceId": "source-haushalt-endfassung",
           "locator": "Versorgungspauschale und Entschädigungen",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-112",
+          "locator": "§ 3 Absatz 3, § 5",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-58",
+          "locator": "Ziffer I Nummer 3",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-63",
+          "locator": "Ziffer II Nummer 1 und Ziffer VI Nummer 1",
+          "role": "corroborating"
         }
       ],
       "relatedIds": [
@@ -2071,7 +2247,9 @@
         "Der Entwurf sieht keine strukturelle Nettokreditaufnahme, eine Tilgung von 45.922.300 und 455.600.000 Euro und 2027 eine Zuführung von 12.339.435 Euro zur Liquiditätsrücklage vor.",
         "K-03 modelliert für die Sicherheitsreform 52.248.095 und 119.283.826 Euro. K-04 enthält für die Versorgungspauschale 2.728.402.633 und 2.758.921.677 Euro sowie 69.129.489 und null Euro Entschädigungen. Das sind Ansätze des Entwurfs, keine Auszahlungsbelege.",
         "Im Quellmanifest bezeichnet stand den 16. November und korrekturvorlagen endet bei K-05. Der Import-Commit vom 19. November enthält zusätzlich die Prüfanlage K-06. Die öffentliche Freigabe des Entwurfs ist auf den 11. November datiert.",
-        "Die Prüfanlage K-06 hatte für BGBl. I Nr. 93, 94, 97 und 98 noch keine Volltexte. Der Hub erschließt inzwischen die vier Originale. Daraus folgt keine neue Ausgabe- oder Einnahmebuchung im Titelplan."
+        "Die Prüfanlage K-06 hatte für BGBl. I Nr. 93, 94, 97 und 98 noch keine Volltexte. Der Hub erschließt inzwischen die vier Originale. Daraus folgt keine neue Ausgabe- oder Einnahmebuchung im Titelplan.",
+        "Die im Entwurf veranschlagte Versorgungspauschale hat mit der Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112) ab 1. Januar 2027 eine Bemessungsgrundlage: Abschlagssätze von 24,9 Prozent im Jahr 2027 und 25,2 Prozent ab 2028, für ab 2027 erstmals berufene Personen der Besoldungsordnungen O und R 17,8 Prozent. Über einen Haushaltsbeschluss sagt die Verordnung nichts.",
+        "Die am 16. Dezember 2026 bekannt gemachten Mittelstandsförderprogramme werden im Rahmen der verfügbaren Haushaltsmittel gewährt (StAnzO. 2026 Nr. 58 Ziffer I Nummer 3); die Aufbaubank beginnt die Ermessensförderung erst nach schriftlicher Mittelzuweisung (StAnzO. 2026 Nr. 63 Ziffer II Nummer 1 und Ziffer VI Nummer 1). Ob die Programme veranschlagt sind, ist bei Verkündung eines Haushaltsgesetzes für diese Periode zu prüfen."
       ],
       "proceedingType": "budget",
       "stage": "government-draft-published",
@@ -2091,8 +2269,8 @@
       "status": "confirmed-primary",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Der Staatsrat beschloss die zur Einbringung bestimmte Endfassung. Das Schreiben trägt den 11. November. Die Haushaltsrechnung nimmt den 1. Januar 2027 als Reformbeginn an. Ein späterer parlamentarischer Eingang, Gesetzesbeschluss oder eine Verkündung sind nicht belegt.",
+      "asOf": "2026-12-16",
+      "summary": "Die Drucksache 08/13 dokumentiert den Regierungsentwurf vom 11. November 2026. Die Volkskammer beschloss am 14. Dezember das am selben Tag verkündete Gesetz zur Neuordnung des öffentlichen Dienstrechts. Ab 1. Januar 2027 ändern sich Diensteid, Zugang zum Beamtenverhältnis, Besoldung und Versorgung. Das Staatssekretärsgesetz regelt das öffentlich-rechtliche Amtsverhältnis. Die Dienstbehörden müssen die bestehenden Beamtenfunktionen bis zum 31. März 2027 überprüfen.",
       "sourceRefs": [
         {
           "sourceId": "source-dienstrecht-vk-08-13",
@@ -2118,6 +2296,31 @@
           "sourceId": "source-gespraechsabgleich-2026-11",
           "locator": "C-DIENST · Nutzerangabe vom 13. November zum damaligen Stand der Einbringung",
           "role": "context"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-100",
+          "locator": "Artikel 1 bis 10",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-70",
+          "locator": "Abschnitte I bis III, Anlagen 1 bis 3",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-71",
+          "locator": "Abschnitte I und II",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-72",
+          "locator": "Abschnitte I bis III",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-112",
+          "locator": "§ 3 Absatz 3",
+          "role": "corroborating"
         }
       ],
       "relatedIds": [
@@ -2125,11 +2328,15 @@
       ],
       "tags": [],
       "notes": [
-        "Der Entwurf setzt für die erstmalige Berufung auf Probe oder Lebenszeit grundsätzlich die noch ausstehende Vollendung des 28. Lebensjahres voraus. § 7 regelt Verlängerungen und Ausnahmen. Eine Zeitverbeamtung setzt gesetzlich bestimmte, vorübergehende hoheitliche Aufgaben voraus. Vorgesehen sind 1,5 % Ruhegehaltssatz je Dienstjahr bis 60 %.",
-        "Die regelmäßige Arbeitszeit beträgt 39 Wochenstunden. Unterrichtspflichtstunden und der tarifpolitische 35-Stunden-Vorschlag sind gesondert zu beurteilen."
+        "Die Detailregelungen des Entwurfs sind anhand der verkündeten Artikel 1 bis 10 zu prüfen. Artikel 8 regelt die Überprüfung der Beamtenfunktionen, Artikel 9 den Übergang.",
+        "Die regelmäßige Arbeitszeit beträgt 39 Wochenstunden. Unterrichtspflichtstunden und der tarifpolitische 35-Stunden-Vorschlag sind gesondert zu beurteilen.",
+        "Am 16. Dezember 2026 hat der Staatsrat für Frieden Hinweise und unverbindliche Muster zur Prüfung der Beamtenfunktionen nach § 3a des Ostdeutschen Beamtengesetzes und zur Niederschrift über Diensteid oder Gelöbnis bekannt gemacht (StAnzO. 2026 Nr. 70). Prüfung und Ergebnisbericht an den Staatsrat sind bis 31. März 2027 vorzulegen und nicht belegt.",
+        "Hinweise zur pauschalen Beihilfe und zur Eigenbeteiligung sind am 16. Dezember 2026 bekannt gemacht (StAnzO. 2026 Nr. 71). Wer die pauschale Beihilfe im Januar 2027 wählt, erhält sie bei Vorliegen der Voraussetzungen frühestens ab 1. Februar 2027.",
+        "Bezügehinweise mit den Grundgehältern der Besoldungsordnung O, der Neufestsetzung der Ruhegehälter von Amts wegen und Mustern zum Altersgeld sind am 16. Dezember 2026 bekannt gemacht (StAnzO. 2026 Nr. 72). Die Umstellung durch die Bezüge- und Versorgungsstellen ist nicht belegt.",
+        "Für Personen, die seit dem 1. Januar 2027 erstmals in ein vom Freistaat zu versorgendes Dienstverhältnis berufen und nach der Besoldungsordnung O oder R besoldet werden, beträgt der Abschlagssatz der Versorgungspauschale 17,8 Prozent, für die übrigen Personen 24,9 Prozent im Jahr 2027 und 25,2 Prozent ab 2028 (§ 3 Absatz 3 Versorgungspauschalenverordnung, OGVBl. 2026 Nr. 112)."
       ],
       "proceedingType": "legislation",
-      "stage": "cabinet-approved-draft",
+      "stage": "completed",
       "documentDate": "2026-11-11",
       "aliases": [
         "Volkskammer 08/13",

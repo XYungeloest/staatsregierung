@@ -12,7 +12,7 @@ import {
   type Haushaltsperiode,
   type PeriodenStatusInfo,
 } from '../../../lib/haushalt/perioden.ts';
-import { loadImportManifest, loadPeriodMeta } from '../../../lib/haushalt/snapshot.ts';
+import { getDatenversion, loadPeriodMeta } from '../../../lib/haushalt/snapshot.ts';
 import type { Periodenmeta } from '../../../lib/haushalt/types.ts';
 import {
   getPeriodenBrotkrume,
@@ -63,7 +63,7 @@ export function getPeriodenKontext(id: string, aktuell: string | null): Perioden
   }
   const status = getPeriodeStatusInfo(periode);
   const meta = loadPeriodMeta(id);
-  const manifest = loadImportManifest(id);
+  const version = getDatenversion(id);
   const vorschau = isPreviewOnly(periode);
   const jahre = periode.jahre.map(String);
   for (const jahr of jahre) {
@@ -76,7 +76,7 @@ export function getPeriodenKontext(id: string, aktuell: string | null): Perioden
     meta,
     jahre,
     datenstand: meta.stand,
-    datenversion: manifest.quelle.commit_kurz,
+    datenversion: version.kurz,
     vorschau,
     quelle: getPeriodenQuelle(periode),
     layout: {
@@ -85,7 +85,7 @@ export function getPeriodenKontext(id: string, aktuell: string | null): Perioden
       statusTone: status.tone,
       statusText: status.text,
       datenstand: meta.stand,
-      datenversion: manifest.quelle.commit_kurz,
+      datenversion: version.kurz,
       preview: vorschau,
       navItems: getPeriodNavItems(periode, aktuell),
       otherPeriods: getWeiterePeriodenNav(id, aktuell),

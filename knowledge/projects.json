@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19",
+  "asOf": "2026-12-16",
   "projects": [
     {
       "id": "project-state-awards",
@@ -191,8 +191,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-09-12",
-      "summary": "Die am 20. Juli 2026 verkündete Neuordnung ist seit 1. August 2026 wirksam: Die sieben bisherigen Bezirke Brandenburg, Mecklenburg-Vorpommern, Niederlausitz, Oberlausitz, Sachsen, Sachsen-Anhalt und Thüringen wurden mit Ablauf des 31. Juli 2026 aufgehoben, vierzehn Bezirke und die nach den Anlagen 1 und 2 bestimmten Landkreise und kreisfreien Städte bilden den geltenden Gebietsstand. Das Stammgesetz regelt Rechts- und Funktionsnachfolge, Personalübergang, Übergangsbeauftragte je Bezirk außerhalb Berlins, vorläufige Kreisausschüsse und Übergangsbezirksräte, Rumpfhaushalte vom 1. August bis 31. Dezember 2026, eine Anschubfinanzierung des Freistaates sowie die ersten Bezirkstags-, Kreistags- und Stadtratswahlen spätestens am 31. März 2027. Organisatorische Übergangsarbeiten laufen weiter.",
+      "asOf": "2026-12-16",
+      "summary": "Die am 20. Juli 2026 verkündete Neuordnung ist seit 1. August 2026 wirksam: Die sieben bisherigen Bezirke Brandenburg, Mecklenburg-Vorpommern, Niederlausitz, Oberlausitz, Sachsen, Sachsen-Anhalt und Thüringen wurden mit Ablauf des 31. Juli 2026 aufgehoben, vierzehn Bezirke und die nach den Anlagen 1 und 2 bestimmten Landkreise und kreisfreien Städte bilden den geltenden Gebietsstand. Das Stammgesetz regelt Rechts- und Funktionsnachfolge, Personalübergang, Übergangsbeauftragte je Bezirk außerhalb Berlins, vorläufige Kreisausschüsse und Übergangsbezirksräte, Rumpfhaushalte vom 1. August bis 31. Dezember 2026, eine Anschubfinanzierung des Freistaates sowie die ersten Bezirkstags-, Kreistags- und Stadtratswahlen; der Staatsrat hat den Wahltag mit Verordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 110) auf den 21. März 2027 bestimmt. Organisatorische Übergangsarbeiten laufen weiter.",
       "sourceRefs": [
         {
           "sourceId": "source-kreis-norm",
@@ -203,6 +203,11 @@
           "sourceId": "source-kreis-manifest",
           "locator": "stats",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-110",
+          "locator": "§ 1",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -234,6 +239,10 @@
         {
           "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
           "versionId": "2026-07-21"
+        },
+        {
+          "normSlug": "wahltagsverordnung-erste-bezirkstagswahl",
+          "versionId": "2026-12-17"
         }
       ],
       "milestones": [
@@ -244,13 +253,21 @@
         {
           "date": "2026-08-01",
           "title": "Wirksamwerden der neuen Gebietsstruktur"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Wahltag der ersten Bezirkstagswahl bestimmt"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "Erste Wahl der Bezirkstage, Kreistage und Stadträte"
         }
       ],
       "nextSteps": [
         "Bestellung der Übergangsbeauftragten für die Bezirke außerhalb Berlins durch das für Inneres zuständige Staatsministerium (§ 17 Absatz 1) nur nach amtlichem Nachweis dokumentieren",
         "Öffentlich-rechtliche Auseinandersetzungsverträge der betroffenen Körperschaften und deren Genehmigung durch das für Inneres zuständige Staatsministerium (§ 11 Absatz 1 und 2) nur nach Bekanntmachung im Staatsanzeiger dokumentieren; kommt bis zum Ablauf von sechs Monaten nach dem 1. August 2026 kein Vertrag zustande, entscheidet das für Inneres zuständige Staatsministerium durch Bescheid (§ 11 Absatz 3)",
         "Rechtsverordnung zu einem hinausgeschobenen Aufgabenübergang (spätestens 31. Dezember 2026, § 8 Absatz 2) und Rumpfhaushalte bis 31. Dezember 2026 (§ 15 Absatz 2) beobachten",
-        "Wahltag der ersten Bezirkstags-, Kreistags- und Stadtratswahlen (spätestens 31. März 2027, § 16 Absatz 4 und 5) nur nach Verkündung der Rechtsverordnung übernehmen; das Gesetz nennt die Staatsregierung, deren Aufgaben seit 21. Juli 2026 beim Staatsrat liegen",
+        "Ergebnisse der Wahlen vom 21. März 2027 und Zusammentritt der Bezirkstage nur nach amtlicher Bekanntmachung dokumentieren",
         "Anpassung von Satzungen und Zweckvereinbarungen bis 30. Juni 2027 (§ 21 Absatz 4) und Bereinigung fortgeltenden Kreis- und Ortsrechts bis 31. Dezember 2027 (§ 9 Absatz 3) als offene Fristen führen; Kündigungsschutz übergegangener Beschäftigter bis 31. Dezember 2028 (§ 13 Absatz 3)",
         "Höhe und Verteilung der Anschubfinanzierung (§ 22) nur nach Haushalts- oder Sondergesetz ergänzen"
       ],
@@ -440,8 +457,8 @@
       "status": "confirmed-official",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-09-01",
-      "summary": "Das Ost-Ticket kostet rückwirkend seit 1. August 2026 monatlich 15 Euro. Seit 1. September gelten ein sozialer Nulltarif, grundsätzlich kostenfreie Fahrradmitnahme und verbindliche Anschlussstandards. Die konkret für IC und ICE freigegebenen Verbindungen und Bedingungen werden gesondert veröffentlicht.",
+      "asOf": "2026-12-16",
+      "summary": "Das Ost-Ticket kostet rückwirkend seit 1. August 2026 monatlich 15 Euro. Seit 1. September gelten ein sozialer Nulltarif, grundsätzlich kostenfreie Fahrradmitnahme und verbindliche Anschlussstandards. Die konkret für IC und ICE freigegebenen Verbindungen und Bedingungen werden gesondert veröffentlicht. Den Ausgleich der Tarifunterdeckung beim Ost-Ticket und bei den Tarifen nach § 4a Absatz 2 des Ostdeutschen Personennahverkehrsgesetzes sowie die Grundumlage regelt ab 1. Januar 2027 die Ostticket-Ausgleichsverordnung (OGVBl. 2026 Nr. 117); die Abrechnungsmuster sind in StAnzO. 2026 Nr. 78 bekannt gemacht.",
       "sourceRefs": [
         {
           "sourceId": "source-action-plan",
@@ -467,6 +484,16 @@
           "sourceId": "source-pm-2026-08-23-10",
           "locator": "amtliche Einordnung",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-117",
+          "locator": "§§ 1 bis 4",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-78",
+          "locator": "Nummern 1 bis 4, Anlage",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -492,6 +519,10 @@
         {
           "normSlug": "bekanntmachung-ovv-tarif-und-anschlusssicherung",
           "versionId": "2026-08-01"
+        },
+        {
+          "normSlug": "ostticket-ausgleichsverordnung",
+          "versionId": "2027-01-01"
         }
       ],
       "milestones": [
@@ -506,6 +537,14 @@
         {
           "date": "2026-08-23",
           "title": "15-Euro-Ost-Ticket, sozialer Nulltarif und Anschlussstandards werden verkündet"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Ausgleichsverordnung und Abrechnungsmuster verkündet"
+        },
+        {
+          "date": "2027-01-01",
+          "title": "Tarifausgleich und Grundumlage nach der Ostticket-Ausgleichsverordnung"
         }
       ],
       "nextSteps": [
@@ -650,8 +689,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-09-12",
-      "summary": "Gesetzespaket zu öffentlichen Energie- und Wärmeinfrastrukturen, Finanzierung und Landesenergiewerken. Die am 22. August 2026 verkündeten gemeinwirtschaftlichen Strom- und Wärmepreisleitlinien konkretisieren die Tarifbildung und gelten seit 1. September 2026. Das Gemeinvermögensschutzgesetz vom 12. September 2026 bindet Ausnahmen vom Reprivatisierungsverbot und von den Vermögensbindungen der Landesenergiewerke und der Ostdeutschen Netze an ein besonderes Einzelfallgesetz.",
+      "asOf": "2026-12-16",
+      "summary": "Gesetzespaket zu öffentlichen Energie- und Wärmeinfrastrukturen, Finanzierung und Landesenergiewerken. Die am 22. August 2026 verkündeten gemeinwirtschaftlichen Strom- und Wärmepreisleitlinien konkretisieren die Tarifbildung und gelten seit 1. September 2026. Das Gemeinvermögensschutzgesetz vom 12. September 2026 bindet Ausnahmen vom Reprivatisierungsverbot und von den Vermögensbindungen der Landesenergiewerke und der Ostdeutschen Netze an ein besonderes Einzelfallgesetz. Ab 15. Dezember 2026 haben die Landesenergiewerke Ost nach Maßgabe ihres genehmigten Wirtschaftsplans die Ostdeutsche Energiegesellschaft mbH mit Sitz in Leipzig zu gründen. Ein Gründungsnachweis für die Gesellschaft liegt nicht vor. Der Verwaltungsrat der Landesenergiewerke Ost hat nach Anhörung des Energie- und Wärmebeirats die Leitlinie zum Windenergieausbau erlassen; sie ist am 16. Dezember 2026 bekannt gemacht und gilt ab 17. Dezember 2026. Am selben Tag hat der Vorstand die ab 17. Dezember 2026 geltende Satzung der Landesenergiewerke Ost bekannt gemacht.",
       "sourceRefs": [
         {
           "sourceId": "source-energy-law",
@@ -676,6 +715,21 @@
         {
           "sourceId": "source-ogvbl-2026-79",
           "locator": "Artikel 4 bis 6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-101",
+          "locator": "Artikel 1 bis 3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-68",
+          "locator": "Eingangsformel, §§ 1 bis 12",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-69",
+          "locator": "Eingangsformel, Nummern 1 bis 4 und 13",
           "role": "primary"
         }
       ],
@@ -710,7 +764,7 @@
         },
         {
           "normSlug": "landesenergiewerke-gesetz",
-          "versionId": "2026-09-12"
+          "versionId": "2026-12-15"
         },
         {
           "normSlug": "energie-und-waermefinanzierungsgesetz",
@@ -727,6 +781,18 @@
         {
           "normSlug": "ostdeutsche-netze-gesetz",
           "versionId": "2026-09-12"
+        },
+        {
+          "normSlug": "windenergie-und-energiegesellschaft",
+          "versionId": "2026-12-15"
+        },
+        {
+          "normSlug": "satzung-landesenergiewerke-ost",
+          "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "leitlinie-windenergieausbau-landesenergiewerke",
+          "versionId": "2026-12-17"
         }
       ],
       "milestones": [
@@ -741,6 +807,14 @@
         {
           "date": "2026-09-01",
           "title": "Gemeinwirtschaftliche Strom- und Wärmetarife treten in Kraft"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Satzung der Landesenergiewerke Ost bekannt gemacht"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Ausbauleitlinie Windenergie bekannt gemacht"
         }
       ],
       "nextSteps": [
@@ -1372,7 +1446,7 @@
       "status": "confirmed-primary",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-10-14",
+      "asOf": "2026-12-16",
       "summary": "Gesetzlich geregelter Kulturpass für junge Erwachsene.",
       "sourceRefs": [
         {
@@ -1389,6 +1463,16 @@
           "sourceId": "source-ogvbl-2026-83",
           "locator": "Artikel 6 und Artikel 8",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-116",
+          "locator": "§§ 1, 4 und 5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-77",
+          "locator": "Nummer 3",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1399,7 +1483,8 @@
         "culture"
       ],
       "notes": [
-        "Ab 1. Januar 2027 wird der Kulturpass von Amts wegen als Kulturmodul des Teilhabepasses bereitgestellt."
+        "Ab 1. Januar 2027 wird der Kulturpass von Amts wegen als Kulturmodul des Teilhabepasses bereitgestellt.",
+        "Nachweis, Sperrung und Ersatz der Berechtigungen des Teilhabepasses richten sich ab 1. Januar 2027 nach der Teilhabepassverordnung (OGVBl. 2026 Nr. 116, §§ 4 und 5); die Kulturpassstelle prüft die Voraussetzungen von Amts wegen und teilt die Freischaltung mit (StAnzO. 2026 Nr. 77 Nummer 3)."
       ],
       "aliases": [],
       "projectStage": "in-force",
@@ -1634,8 +1719,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-02",
       "validTo": null,
-      "asOf": "2026-09-08",
-      "summary": "Das Besondere Gesetz zur Neuregelung des Hoheitszeichenrechts vom 2. September 2026 führt das Ostdeutsche Hoheitszeichengesetz (OHzG) mit Staatswappen, Flaggen, Standarten, Staatssiegeln und Amtsschildern ein und löst das bisherige Hoheitszeichengesetz ab; es ist seit 2. September 2026 in Kraft. Die Hoheitszeichenverordnung gilt nur nach den Maßgaben des Artikels 2 Absatz 2 fort, längstens bis 31. Dezember 2026; ihre Vorschriften über das große Staatswappen finden keine Anwendung mehr.",
+      "asOf": "2026-12-16",
+      "summary": "Das Besondere Gesetz zur Neuregelung des Hoheitszeichenrechts vom 2. September 2026 führt das Ostdeutsche Hoheitszeichengesetz (OHzG) mit Staatswappen, Flaggen, Standarten, Staatssiegeln und Amtsschildern ein und löst das bisherige Hoheitszeichengesetz ab; es ist seit 2. September 2026 in Kraft. Die Hoheitszeichenverordnung gilt nur nach den Maßgaben des Artikels 2 Absatz 2 fort, längstens bis 31. Dezember 2026; ihre Vorschriften über das große Staatswappen finden keine Anwendung mehr. Die am 16. Dezember 2026 verkündete Ostdeutsche Hoheitszeichenverordnung (OHzV) tritt am 1. Januar 2027 als neue Vollziehungsverordnung an die Stelle der Hoheitszeichenverordnung, die mit Ablauf des 31. Dezember 2026 außer Kraft tritt.",
       "sourceRefs": [
         {
           "sourceId": "source-constitution-current",
@@ -1656,10 +1741,21 @@
           "sourceId": "source-hoheitszeichenrecht-current",
           "locator": "verkündete Fassung",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-114",
+          "locator": "Eingangsformel (§ 19 OHzG), §§ 1, 23 und 24",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-75",
+          "locator": "Nummern 1 bis 4",
+          "role": "primary"
         }
       ],
       "relatedIds": [
-        "inst-staatsrat"
+        "inst-staatsrat",
+        "proceeding-hoheitszeichen-umstellung"
       ],
       "tags": [
         "project",
@@ -1688,6 +1784,10 @@
         {
           "normSlug": "hoheitszeichenverordnung",
           "versionId": null
+        },
+        {
+          "normSlug": "ostdeutsche-hoheitszeichenverordnung",
+          "versionId": "2027-01-01"
         }
       ],
       "milestones": [
@@ -1698,11 +1798,19 @@
         {
           "date": "2026-09-02",
           "title": "Ostdeutsches Hoheitszeichengesetz (OHzG) verkündet und in Kraft getreten"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Ostdeutsche Hoheitszeichenverordnung verkündet"
+        },
+        {
+          "date": "2027-01-01",
+          "title": "Ostdeutsche Hoheitszeichenverordnung in Kraft, Hoheitszeichenverordnung außer Kraft"
         }
       ],
       "nextSteps": [
-        "Bisherige Flaggen, Standarten, Amtsschilder, Vordrucke, Siegel und Erlaubnisse nach Artikel 2 Absatz 3 bis spätestens 31. Oktober 2026 umstellen.",
-        "Eine neue Durchführungsverordnung bei Verkündung übernehmen; die bisherige Hoheitszeichenverordnung tritt spätestens mit Ablauf des 31. Dezember 2026 außer Kraft."
+        "Bereitstellung der amtlichen Vorlagen in druckfähiger und skalierbarer elektronischer Form auf dem Staatsportal durch das Staatssekretariat des Innern und für Staats- und Grenzsicherheit (§ 1 Absatz 2 OHzV) nur nach Nachweis dokumentieren.",
+        "Erstmalige Bestandsprüfung der Staatssiegel durch die siegelführenden Stellen bis 30. Juni 2027 (§ 23 OHzV, StAnzO. 2026 Nr. 75 Nummer 4); sie verlängert die am 31. Oktober 2026 abgelaufene Übergangsfrist nach Artikel 2 Absatz 3 nicht."
       ],
       "dependencies": [],
       "openQuestionIds": []
@@ -2632,7 +2740,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-10-14",
+      "asOf": "2026-12-16",
       "summary": "Das Ostdeutsche Sportneuordnungsgesetz vom 20. Juli 2026 führt fünf Stammgesetze ein: das Ostdeutsche Sportfördergesetz (Landessportplan, Landessportpass Ost, Stützpunktsystem, Kaderförderung, Ombudsstelle Sport, Meldestelle Sportintegrität, Landessportrat Ost sowie Errichtung eines Landesamtes für Sport und Körperkultur, des Instituts für Angewandte Sportwissenschaft Ost und der Trainerakademie Ostdeutschland), das Landesagentur-Spitzensport-Gesetz (Landesagentur Spitzensport Ost als rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Leipzig), das Sportstiftungs- und Sportfondsgesetz (Sportstiftung Ostdeutschland als rechtsfähige Stiftung des öffentlichen Rechts mit Sitz in Magdeburg und Sportfonds Ost als unselbständiger Sonderfonds), das Athletenförder- und Versorgungsgesetz (Athletenversorgungswerk Ost bei der Landesagentur, Altersvorsorgezuschuss von mindestens 500 Euro monatlich ab dem Perspektivkader Ost) und das Betriebssportgemeinschaftengesetz; es ändert zugleich Schul-, Kindertagesbetreuungs-, Bezirks-, Hochschul-, Beamten- und Gesundheitsdienstrecht. Das Paket ist seit 21. Juli 2026 in Kraft; die Änderung der Bezirksordnung (Artikel 8) wird auf die ab 1. August 2026 geltende Neufassung angewendet, auf die auch die Berichtigung vom 14. August 2026 den Einleitungssatz des Artikels 8 bezieht. Bestehende Sportförderungen können bis zum Ablauf des 31. Dezember 2026 nach bisherigem Recht fortgeführt werden; bestehende Stützpunkte und Leistungszentren gelten nach Artikel 12 Absatz 5 bis zum Ablauf des 31. August 2026 als vorläufig anerkannt; eine Verlängerung durch Allgemeinverfügung nach Artikel 12 Absatz 6 ist bis zum Stichtag nicht belegt. Organe, Satzungen und Geschäftsaufnahme der neuen Träger sind bis zum Stichtag nicht amtlich belegt.",
       "sourceRefs": [
         {
@@ -2653,6 +2761,11 @@
         {
           "sourceId": "source-ogvbl-2026-83",
           "locator": "Artikel 5 und Artikel 8",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-77",
+          "locator": "Nummer 3",
           "role": "primary"
         }
       ],
@@ -2675,7 +2788,8 @@
         "Das Athletenförder- und Versorgungsgesetz verweist in § 2 Absatz 1 auf eine Rechtsverordnung nach § 15, die Ermächtigung steht in § 13.",
         "Artikel 12 Absatz 6 des Sportneuordnungsgesetzes verweist auf die Frist nach Absatz 6; gemeint ist Absatz 5.",
         "Bis zum 12. September 2026 sind weder Satzungen noch Organe der Landesagentur Spitzensport Ost und der Sportstiftung Ostdeutschland noch Sitz, Leitung und Aufnahme des Dienstbetriebs des nach § 34 des Ostdeutschen Sportfördergesetzes errichteten Landesamtes für Sport und Körperkultur amtlich belegt.",
-        "Ab 1. Januar 2027 wird der Sportpass in den Teilhabepass eingebunden; der kostenfreie Zugang zu geförderten Sportstätten ist dann von einer Vereinsmitgliedschaft unabhängig."
+        "Ab 1. Januar 2027 wird der Sportpass in den Teilhabepass eingebunden; der kostenfreie Zugang zu geförderten Sportstätten ist dann von einer Vereinsmitgliedschaft unabhängig.",
+        "Ab 1. Januar 2027 wird der Landessportpass Ost als Sportmodul des Teilhabepasses Ost geführt und ist auch ohne Teilhabepass eigenständig erhältlich (StAnzO. 2026 Nr. 77 Nummer 3); eine Rechtsverordnung nach § 7 Absatz 4 des Ostdeutschen Sportfördergesetzes liegt nicht vor."
       ],
       "aliases": [
         "OstSportNOG",
@@ -2752,22 +2866,35 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-11-13",
+      "asOf": "2026-12-16",
       "summary": "Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Es regelt den fünfjährigen Gesellschafts- und Wirtschaftsplan, Perspektivplan Ost, Staatsplankommission und Staatswirtschaftsrat sowie Beteiligung und Führung öffentlicher Unternehmen. Ein erster Plangesetzbeschluss oder tatsächlicher Aufbau der neuen Gremien ist noch nicht belegt.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-80",
           "locator": "gesamte Ausgabe; Inkrafttretensregelung im letzten Artikel",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-73",
+          "locator": "Nummer 4",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-80",
+          "locator": "Abschnitt V",
+          "role": "corroborating"
         }
       ],
-      "relatedIds": [],
+      "relatedIds": [
+        "project-rohstoffwirtschaft-generationenfonds"
+      ],
       "tags": [
         "project",
         "law"
       ],
       "notes": [
-        "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt."
+        "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt.",
+        "Anlagerichtlinien Versorgungsfonds Ost und Anlageauftrag Zukunfts- und Generationenfonds Ost sind binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 zu überprüfen (StAnzO. 2026 Nr. 73 Nummer 4, Nr. 80 Abschnitt V)."
       ],
       "projectStage": "in-force",
       "normRefs": [
@@ -2804,8 +2931,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Das Handelsorganisationsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Der Freistaat soll eine vollständig landeseigene Handelsorganisation Ost GmbH mit Grundversorgungssortiment und besonderen Versorgungsaufträgen gründen. Handelsregistereintragung, Gesellschaftsvertrag und Geschäftsbetrieb sind noch nicht belegt.",
+      "asOf": "2026-12-16",
+      "summary": "Das Handelsorganisationsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Der Freistaat soll eine vollständig landeseigene Handelsorganisation Ost GmbH mit Grundversorgungssortiment und besonderen Versorgungsaufträgen gründen. Handelsregistereintragung, Gesellschaftsvertrag und Geschäftsbetrieb sind noch nicht belegt. Ab 15. Dezember 2026 ist die HO Gastronomie GmbH für das öffentliche Gastronomieangebot mit der Marke Fresswürfel vorgesehen. Dieser Tag ist Bestandsstichtag. Für die erfassten Vermögensgegenstände ist der 1. Januar 2027 Überführungsstichtag. Gründung, konkrete Zuordnungen und Betriebsaufnahme sind gesondert nachzuweisen. Ab 17. Dezember 2026 regelt die HO-Versorgungsverordnung (OGVBl. 2026 Nr. 108) Bedarfsprüfung, Feststellung, Betrauung, Ausgleich und Kontrolle besonderer Versorgungsaufträge; konkrete Feststellungen oder Betrauungen sind nicht belegt. Am 16. Dezember 2026 wurde der Gründungsvollzug der HO Gastronomie GmbH mit Muster-Gesellschaftsvertrag bekannt gemacht (StAnzO. 2026 Nr. 49); Beurkundung und Eintragung sind nicht belegt.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-81",
@@ -2821,22 +2948,91 @@
           "sourceId": "source-ogvbl-2026-81",
           "locator": "Artikel 1 § 3 Absatz 2",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-104",
+          "locator": "Artikel 1 bis 6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-108",
+          "locator": "gesamte Ausgabe; §§ 1 bis 14",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-48",
+          "locator": "Abschnitt II Nummer 2",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-49",
+          "locator": "Abschnitt II, Anlagen 1 und 2",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-50",
+          "locator": "Abschnitt I",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-51",
+          "locator": "Abschnitte I, II und V",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-52",
+          "locator": "Abschnitt I, Anlagen 1 bis 7",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-53",
+          "locator": "Ziffern I bis VI",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-54",
+          "locator": "Einleitung, Ziffern I und II",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-55",
+          "locator": "Einleitung, Ziffern I und II, Musterfranchisevertrag",
+          "role": "primary"
         }
       ],
-      "relatedIds": [],
+      "relatedIds": [
+        "proceeding-systemgastronomie-vergesellschaftung"
+      ],
       "tags": [
         "project",
         "law"
       ],
       "notes": [
         "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt.",
-        "Die HO stellte Marcus Würfel am 18. November als Maskottchen vor. Das HOG erlaubt Gastronomie im wirtschaftlichen oder räumlichen Zusammenhang nach § 3 Absatz 2. Der Wettbewerb belegt Markenkommunikation. Registereintragung, eigener Restaurantbetrieb und Filialerwerbe benötigen eigene Belege."
+        "Die HO stellte Marcus Würfel am 18. November als Maskottchen vor. Bis 14. Dezember 2026 erlaubt das HOG Gastronomie im wirtschaftlichen oder räumlichen Zusammenhang nach § 3 Absatz 2. Der Wettbewerb belegt Markenkommunikation. Registereintragung, eigener Restaurantbetrieb und Filialerwerbe benötigen eigene Belege.",
+        "Die Vergesellschaftungsbehörde im Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft arbeitet in einem gesonderten Arbeitsbereich; wer Gesellschafterrechte gegenüber der Handelsorganisation Ost GmbH ausübt, wirkt an einzelnen Vergesellschaftungsfällen nicht mit (StAnzO. 2026 Nr. 50 Abschnitt I).",
+        "Hinweise auf erhebliche Versorgungslücken können seit 16. Dezember 2026 an das Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft, Bereich Versorgung, gerichtet werden (StAnzO. 2026 Nr. 52 Abschnitt I). Feststellungen und Betrauungen werden nur bei amtlichem Nachweis fortgeschrieben.",
+        "Die HO-Preisleitlinie (StAnzO. 2026 Nr. 53) legt Preisbildungsgrundsätze für das Grundversorgungssortiment und das öffentliche Mahlzeitenangebot fest; sie ist den Gesellschaftsorganen zur Anwendung ab 1. Januar 2027 vorzulegen. Einführungsbeschlüsse sind nicht belegt.",
+        "Für Errichtung, Übernahme und Umstellung gastronomischer Betriebe besteht eine Förderrichtlinie der HO Gastronomie GmbH (StAnzO. 2026 Nr. 54), die nach Einführung durch die Gesellschaftsorgane frühestens vom 1. Januar 2027 bis 31. Dezember 2028 für neue Verträge gilt. Förderaufrufe und Förderungen sind nicht belegt.",
+        "Auswahlverfahren und Musterfranchisevertrag für Fresswürfel-Betriebe sind bekannt gemacht (StAnzO. 2026 Nr. 55). Einführung durch die Gesellschaft, Bewerbungsaufrufe und Vertragsschlüsse sind nicht belegt."
       ],
-      "projectStage": "in-force",
+      "projectStage": "in-implementation",
       "normRefs": [
         {
           "normSlug": "handelsorganisationsgesetz",
           "versionId": "2026-10-15"
+        },
+        {
+          "normSlug": "handelsorganisationsgesetz",
+          "versionId": "2026-12-15"
+        },
+        {
+          "normSlug": "ho-versorgungsverordnung",
+          "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "ho-preisleitlinie",
+          "versionId": "2027-01-01"
         }
       ],
       "milestones": [
@@ -2851,10 +3047,21 @@
         {
           "date": "2026-10-15",
           "title": "Inkrafttreten"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "HO-Versorgungsverordnung verkündet; Gründungsvollzug der HO Gastronomie GmbH bekannt gemacht"
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Inkrafttreten der HO-Versorgungsverordnung"
         }
       ],
       "nextSteps": [
-        "Gründungsmaßnahmen unverzüglich einleiten, Anmeldung zum Handelsregister soll binnen drei Monaten erfolgen; Geschäftsbetrieb soll binnen sechs Monaten nach Eintragung beginnen (Artikel 2)."
+        "Gründungsmaßnahmen unverzüglich einleiten, Anmeldung zum Handelsregister soll binnen drei Monaten erfolgen; Geschäftsbetrieb soll binnen sechs Monaten nach Eintragung beginnen (Artikel 2).",
+        "Mitteilungen der vom Systemgastronomie-Vergesellschaftungsgesetz erfassten Unternehmen bis 15. März 2027 (StAnzO. 2026 Nr. 48 Abschnitt II Nummer 2).",
+        "HO Gastronomie GmbH: Anmeldung zum Handelsregister bis 15. März 2027 und Unternehmensentwicklungsplan bis 15. Juni 2027 (StAnzO. 2026 Nr. 49 Abschnitt II).",
+        "Vorläufige Bewirtschaftung der am 1. Januar 2027 übergehenden Vermögensgegenstände: erste Übersicht bis 23. Dezember 2026, Sicherung und Bewirtschaftung ab 1. Januar 2027, bei eigener Nutzung über eine Vereinbarung mit der Handelsorganisation Ost GmbH, Anschlussregelungen bis 30. September 2027; der Erlass gilt bis 31. Dezember 2027 (StAnzO. 2026 Nr. 51)."
       ],
       "dependencies": [],
       "openQuestionIds": []
@@ -2865,22 +3072,48 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-11-13",
+      "asOf": "2026-12-16",
       "summary": "Sechs Stammgesetze sind am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Sie errichten die Ostdeutschen Rohstoffwerke, übertragen Zinnwald und die bezeichneten Kupfer- und Kali-Projektanteile, sehen bedingte Übergänge von Kupfer-Bergbauberechtigungen vor und regeln Generationen- und Versorgungsfonds. Eine Altersdividende wird erstmals für 2036 gewährt.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-82",
           "locator": "gesamte Ausgabe; Inkrafttretensregelung im letzten Artikel",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-109",
+          "locator": "§§ 1 bis 10",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-112",
+          "locator": "§§ 1 bis 5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-73",
+          "locator": "Nummern 1 bis 5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-80",
+          "locator": "Abschnitte I bis VI, Anlage",
+          "role": "primary"
         }
       ],
-      "relatedIds": [],
+      "relatedIds": [
+        "holding-generationenfonds-ost",
+        "holding-versorgungsfonds-ost",
+        "inst-ostdeutsche-rohstoffwerke"
+      ],
       "tags": [
         "project",
         "law"
       ],
       "notes": [
-        "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt."
+        "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt.",
+        "Für die erste Bildung des Verwaltungsrats der Ostdeutschen Rohstoffwerke regelt die Rohstoffwerke-Erstwahlverordnung (OGVBl. 2026 Nr. 109) die Wahl von vier Beschäftigtenmitgliedern und einem Mitglied der betroffenen Gebietskörperschaften; die Wahlergebnisse sollen spätestens am 14. Januar 2027 festgestellt werden können. Wahl, Bestellungen der übrigen Mitglieder, Gründungsvorstand und Satzung sind nicht belegt.",
+        "Die laufenden Zuführungen zum Versorgungsfonds Ost beginnen am 1. Januar 2027 (Artikel 12 Absatz 8); Bemessung und Verfahren regelt ab diesem Tag die Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112). Tatsächliche Zuführungen sind gesondert zu belegen."
       ],
       "projectStage": "in-force",
       "normRefs": [
@@ -2907,6 +3140,22 @@
         {
           "normSlug": "altersdividendengesetz-ost",
           "versionId": "2026-10-15"
+        },
+        {
+          "normSlug": "rohstoffwerke-erstwahlverordnung",
+          "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "versorgungspauschalenverordnung",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
+          "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "anlageauftrag-generationenfonds-ost",
+          "versionId": "2026-12-17"
         }
       ],
       "milestones": [
@@ -2921,12 +3170,22 @@
         {
           "date": "2026-10-15",
           "title": "Inkrafttreten"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Rohstoffwerke-Erstwahlverordnung und Versorgungspauschalenverordnung verkündet; Anlagerichtlinien Versorgungsfonds Ost und Anlageauftrag Generationenfonds Ost veröffentlicht"
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Inkrafttreten der Erstwahlverordnung, der Anlagerichtlinien und des Anlageauftrags"
         }
       ],
       "nextSteps": [
         "Gründungsvorstand binnen eines Monats, Verwaltungsrat binnen drei Monaten und Satzung binnen vier Monaten bilden (Artikel 12 Absätze 1 bis 3).",
         "Bergbehördliche Zustimmungen zum Übergang der Kupfer-Bergbauberechtigungen beantragen; Übergang steht unter aufschiebender Bedingung (LKVG § 3, Artikel 12 Absatz 6).",
-        "Erzgebirgische Bergbaugesellschaft binnen sechs Monaten errichten; beide Fonds binnen drei Monaten organisatorisch einrichten; Anlageauftrag und Anlagerichtlinien binnen sechs Monaten erlassen (Artikel 12)."
+        "Erzgebirgische Bergbaugesellschaft binnen sechs Monaten errichten; beide Fonds binnen drei Monaten organisatorisch einrichten; Anlageauftrag und Anlagerichtlinien binnen sechs Monaten erlassen (Artikel 12). Die Anlagerichtlinien Versorgungsfonds Ost (StAnzO. 2026 Nr. 73) und der Anlageauftrag mit Ausschlusskriterien für den Zukunfts- und Generationenfonds Ost (StAnzO. 2026 Nr. 80) sind am 16. Dezember 2026 veröffentlicht.",
+        "Fondsbuchhaltungen beider Fonds sowie Verrechnungskonto und Depot des Versorgungsfonds Ost bei der Landesbank an der Elbe bis 30. Dezember 2026 einrichten (StAnzO. 2026 Nr. 73 Nummer 1, Nr. 80 Abschnitt I); Einrichtung nur nach Nachweis dokumentieren.",
+        "Anlagerichtlinien und Anlageauftrag binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 überprüfen (StAnzO. 2026 Nr. 73 Nummer 4, Nr. 80 Abschnitt V)."
       ],
       "dependencies": [],
       "openQuestionIds": []
@@ -2937,12 +3196,32 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Das Kindheits- und Teilhabepaket ist am 14. Oktober 2026 verkündet worden. Die bezeichneten Vorbereitungs-, Datenschutz- und Ermächtigungsregelungen sind seit dem 15. Oktober 2026 in Kraft; die übrigen Leistungen und Änderungen treten am 1. Januar 2027 in Kraft (Artikel 8). Teilhabepass und Sozialpass, Familienservicestellen, Jugendorte, kostenfreie Kita- und Schulverpflegung sowie Mensa-Grundgerichte sind gesetzlich vorgesehen; tatsächliche Ausgabe und Leistungserbringung sind nicht belegt.",
+      "asOf": "2026-12-16",
+      "summary": "Das Kindheits- und Teilhabepaket ist am 14. Oktober 2026 verkündet worden. Die bezeichneten Vorbereitungs-, Datenschutz- und Ermächtigungsregelungen sind seit dem 15. Oktober 2026 in Kraft; die übrigen Leistungen und Änderungen treten am 1. Januar 2027 in Kraft (Artikel 8). Teilhabepass und Sozialpass, Familienservicestellen, Jugendorte, kostenfreie Kita- und Schulverpflegung sowie Mensa-Grundgerichte sind gesetzlich vorgesehen. Ab 1. Januar 2027 regeln die Verpflegungserstattungsverordnung (OGVBl. 2026 Nr. 113) die Erstattung der kostenfreien Kita- und Schulverpflegung sowie die Teilhabepassverordnung (OGVBl. 2026 Nr. 116) und die Bekanntmachung StAnzO. 2026 Nr. 77 Ausgabeverfahren, Nachweis, Datenschutz und kommunalen Kostenausgleich des Teilhabepasses; tatsächliche Ausgabe und Leistungserbringung sind nicht belegt.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-83",
           "locator": "gesamte Ausgabe; Inkrafttretensregelung im letzten Artikel",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-113",
+          "locator": "§§ 1 bis 7",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-116",
+          "locator": "§§ 1 bis 10",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-74",
+          "locator": "Nummern 1 bis 5, Anlage",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-77",
+          "locator": "Nummern 1 bis 4, Anlage",
           "role": "primary"
         }
       ],
@@ -2952,7 +3231,9 @@
         "law"
       ],
       "notes": [
-        "Teilweise seit dem 15. Oktober 2026 in Kraft (Artikel 8 Absatz 1); im Übrigen tritt das Gesetz am 1. Januar 2027 in Kraft (Artikel 8 Absatz 2)."
+        "Teilweise seit dem 15. Oktober 2026 in Kraft (Artikel 8 Absatz 1); im Übrigen tritt das Gesetz am 1. Januar 2027 in Kraft (Artikel 8 Absatz 2).",
+        "Abrechnungshinweise und Muster für Kita, Schule und Mensa sind am 16. Dezember 2026 bekannt gemacht (StAnzO. 2026 Nr. 74). Höchstbeträge für Schulveranstaltungen und eine Verordnung zum Mensa-Grundgericht fehlen weiterhin.",
+        "Ausgabestelle ist das Staatssekretariat für Gesundheits- und Sozialwesen; der Teilhabepass wird ohne Antrag von Amts wegen ausgestellt, ein analoger Nachweis auf formloses Verlangen ausgegeben (StAnzO. 2026 Nr. 77 Nummern 1 und 2, Anlage). Die tatsächliche Ausgabe ist erst nach dem 1. Januar 2027 zu belegen."
       ],
       "projectStage": "partly-in-force",
       "normRefs": [
@@ -2963,6 +3244,14 @@
         {
           "normSlug": "kostenfreie-kindheit-und-soziale-teilhabe",
           "versionId": "2026-10-15"
+        },
+        {
+          "normSlug": "verpflegungserstattungsverordnung",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "teilhabepassverordnung",
+          "versionId": "2027-01-01"
         }
       ],
       "milestones": [
@@ -2979,13 +3268,17 @@
           "title": "Inkrafttreten der vorgezogenen Teile"
         },
         {
+          "date": "2026-12-16",
+          "title": "Verpflegungserstattungs- und Teilhabepassverordnung verkündet"
+        },
+        {
           "date": "2027-01-01",
           "title": "Inkrafttreten im Übrigen"
         }
       ],
       "nextSteps": [
         "Ausgabe des Teilhabepasses ab 1. Januar 2027 vorbereiten; Familienservicestellen spätestens ab 1. Juli 2027, Jugendorte spätestens ab 1. Januar 2028 bereitstellen (§ 10 OstTeilhG).",
-        "Verordnungen zu Datenschutz, Kostenausgleich, Schulverpflegung und Mensa-Grundgericht sowie die Integration von Kultur- und Sportpass vorbereiten."
+        "Kita- und Schulverpflegung (OGVBl. 2026 Nr. 113) sowie Teilhabepass, Datenschutz und kommunaler Kostenausgleich (OGVBl. 2026 Nr. 116) sind ab 1. Januar 2027 geregelt; offen bleiben Verordnungen zum Mensa-Grundgericht (§ 118 Absatz 4a Satz 6 HSG), zu Höchstbeträgen für Schulveranstaltungen und zu Hygieneartikeln (§ 38f Absatz 2 Nummer 3 und 4 SchulG). Die Einbindung von Kultur- und Sportpass beschreibt StAnzO. 2026 Nr. 77 Nummer 3; eine Rechtsverordnung zum Landessportpass Ost liegt nicht vor."
       ],
       "dependencies": [],
       "openQuestionIds": []

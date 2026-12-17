@@ -107,7 +107,15 @@ export interface Kennzahlenblock {
   ausgaben: Kennzahl;
   haushaltsvolumen: Kennzahl;
   zahlungenOhneZufuehrung: Kennzahl | null;
+  bereinigteEinnahmen: Kennzahl | null;
+  bereinigteAusgaben: Kennzahl | null;
   finanzierungssaldo: Kennzahl | null;
+  zweckentnahmen: Kennzahl | null;
+  einnahmenOhneAllgemeineRuecklage: Kennzahl | null;
+  nettokreditaufnahme: Kennzahl | null;
+  planueberschuss: Kennzahl | null;
+  deckungsbedarf: Kennzahl | null;
+  entnahmenGesamt: Kennzahl | null;
   steuern: Kennzahl;
   personal: Kennzahl;
   investitionen: Kennzahl;
@@ -200,6 +208,8 @@ export function getKennzahlen(gesamtplan: Gesamtplan, jahr: string): Kennzahlenb
           ],
         }
       : null;
+  const allgemein = feld(daten, 'ruecklagenentnahme');
+  const zweck = feld(daten, 'zweckentnahmen');
   return {
     jahr,
     einnahmen: { id: 'einnahmen', label: 'Einnahmen', betrag: daten.einnahmen, definition: 'Gesamteinnahmen laut Gesamtplan (Hauptgruppen 0 bis 3).', quelle: 'gesamtplan' },
@@ -224,13 +234,21 @@ export function getKennzahlen(gesamtplan: Gesamtplan, jahr: string): Kennzahlenb
       'Ausgaben ohne Zuführung an die Liquiditätsrücklage',
       'Gesamtausgaben laut Gesamtplan abzüglich der Zuführung an die Liquiditätsrücklage; Bezugsgröße der Finanzplanung.',
     ),
-    finanzierungssaldo: quellKennzahl(
-      daten,
-      'finanzierungssaldo_vor_ueberschussverwendung',
-      'finanzierungssaldo',
-      'Finanzierungssaldo vor Überschussverwendung',
-      'Finanzierungssaldo laut Gesamtplan, bevor über die Verwendung eines Überschusses entschieden ist.',
-    ),
+    bereinigteEinnahmen: quellKennzahl(daten, 'einnahmen_bereinigt', 'einnahmen-bereinigt', 'Bereinigte Einnahmen', 'Einnahmen vor besonderen Finanzierungsvorgängen laut Gesamtplan.'),
+    bereinigteAusgaben: quellKennzahl(daten, 'ausgaben_bereinigt', 'ausgaben-bereinigt', 'Bereinigte Ausgaben', 'Ausgaben vor besonderen Finanzierungsvorgängen laut Gesamtplan.'),
+    finanzierungssaldo: quellKennzahl(daten, 'saldo_vor_finanzierung', 'finanzierungssaldo', 'Saldo vor besonderen Finanzierungsvorgängen', 'Bereinigte Einnahmen abzüglich bereinigter Ausgaben. Ein negativer Saldo zeigt den Finanzierungsbedarf vor Entnahmen und Kreditbewegungen.'),
+    zweckentnahmen: quellKennzahl(daten, 'zweckentnahmen', 'zweckentnahmen', 'Zweckgebundene Entnahmen', 'Entnahmen aus Zweckrücklagen, Sondervermögen und Fonds für die vorgesehenen Aufgaben.'),
+    einnahmenOhneAllgemeineRuecklage: quellKennzahl(daten, 'einnahmen_vor_finanzierung', 'einnahmen-vor-finanzierung', 'Einnahmen ohne Entnahme aus der allgemeinen Rücklage', 'Diese Zwischensumme enthält die zweckgebundenen Entnahmen bereits.'),
+    nettokreditaufnahme: quellKennzahl(daten, 'nettokreditaufnahme', 'nettokreditaufnahme', 'Nettokreditaufnahme', 'Deckungskredite abzüglich Tilgung. Ein negativer Wert entspricht der Nettotilgung.'),
+    planueberschuss: quellKennzahl(daten, 'finanzierungssaldo_vor_ueberschussverwendung', 'planueberschuss', 'Planüberschuss vor Überschussverwendung', 'Saldo nach Finanzierung, bevor ein verbleibender Überschuss verwendet wird.'),
+    deckungsbedarf: quellKennzahl(daten, 'ungedeckt', 'ungedeckt', 'Verbleibender Deckungsbedarf', 'Ausgaben, die nach allen Finanzierungsvorgängen noch zu decken sind.'),
+    entnahmenGesamt: allgemein === null || zweck === null ? null : {
+      id: 'entnahmen-gesamt',
+      label: 'Entnahmen insgesamt',
+      betrag: allgemein + zweck,
+      definition: 'Summe der Entnahme aus der allgemeinen Rücklage und der zweckgebundenen Entnahmen.',
+      quelle: 'summe',
+    },
     steuern: hgKennzahl(hg, '0', 'steuern', 'Steuern und steuerähnliche Abgaben'),
     personal: hgKennzahl(hg, '4', 'personal', 'Personalausgaben'),
     investitionen: getInvestitionen(hg),
@@ -263,7 +281,7 @@ export function getKennzahlen(gesamtplan: Gesamtplan, jahr: string): Kennzahlenb
       daten,
       'kredit_brutto',
       'kreditaufnahme-brutto',
-      'Bruttokreditaufnahme',
+      'Deckungskredite',
       'Neue Kreditaufnahme am Kreditmarkt laut Gesamtplan. Die Anschlussfinanzierung fällig werdender Kredite (Umschuldung) ist darin nicht enthalten und wird nur nachrichtlich geführt.',
     ),
     nettotilgung: quellKennzahl(daten, 'nettotilgung', 'nettotilgung', 'Nettotilgung', 'Tilgung abzüglich neuer Kreditaufnahme laut Gesamtplan.'),

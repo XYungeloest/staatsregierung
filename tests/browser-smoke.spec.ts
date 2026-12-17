@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 
+import { getNormTitleBlock } from '../packages/shared/src/lib/norms/display.ts';
 import { loadTopics } from '../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { formatTopicStatus } from '../packages/shared/src/lib/portal/presentation.ts';
 import { legacyRoutes } from '../apps/portal/src/config/legacy-routes.mjs';
@@ -1063,7 +1064,10 @@ siteTest(['law'])('Rechtssuche wählt die Sortierung kontextabhängig und bewahr
   const browseDates = browse.map((entry) => entry.lastChangeDate ?? '');
   expect(browseDates.length).toBeGreaterThan(5);
   expect(browseDates.every((date, index) => index === 0 || browseDates[index - 1] >= date)).toBeTruthy();
-  await expect(page.locator('[data-search-results] .search-hit .search-hit__title').first()).toContainText(browse[0].title);
+  // Eine Klammerabkürzung kann getrennt vom Titel in der Kennzeichnung stehen.
+  const firstHit = page.locator('[data-search-results] .search-hit__title h3 a').first();
+  await expect(firstHit).toHaveAttribute('href', browse[0].url);
+  await expect(firstHit).toHaveText(getNormTitleBlock(browse[0]).heading);
 
   // Filter ohne Suchbegriff: innerhalb des Filters ebenfalls jüngstes Rechtsereignis zuerst.
   await page.goto(lawUrl('/suche/?type=gesetz'));
@@ -2241,7 +2245,8 @@ siteTest(['law'])('Qualitätspass Richtung E: die Inhaltsübersicht gliedert lan
     await expect(page.locator(`.norm-outline--desktop [data-outline-link="${target}"]`).locator('xpath=ancestor::details[1]')).toHaveAttribute('open', /.*/u);
   }
   // Der Filter öffnet Gruppen mit Treffern und blendet Gruppen ohne Treffer aus.
-  const lastLink = page.locator('.norm-outline--desktop a[data-outline-link]').last();
+  // Nach der letzten Gruppe können noch einzelne Vorschriften oder Anlagen folgen.
+  const lastLink = groups.locator('a[data-outline-link]').last();
   const word = ((await lastLink.textContent()) ?? '').trim().split(/\s+/u).at(-1) ?? '';
   await page.locator('.norm-outline--desktop [data-outline-search]').fill(word);
   await expect(lastLink).toBeVisible();

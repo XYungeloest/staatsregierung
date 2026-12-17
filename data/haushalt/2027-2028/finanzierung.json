@@ -447,8 +447,8 @@
       "id": "P01",
       "bezeichnung": "Neuordnung des öffentlichen Dienstrechts (Personal-, Beihilfe- und Versorgungsneuberechnung)",
       "bedingung": "Inkrafttreten 01.01.2027; Vollzugsvorbehalte siehe K-02",
-      "rechtsgrundlage": "Entwurf Drs. 08/13",
-      "status": "P: Modellauftrag vom 09.11.2026; Entwurf Drs. 08/13 (nicht verkündet)",
+      "rechtsgrundlage": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14.12.2026, in Kraft ab 01.01.2027",
+      "status": "O: Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14.12.2026 (OGVBl. 2026 Nr. 100 S. 2)",
       "jahre": {
         "2027": {
           "einnahmen": -208945074,
@@ -572,7 +572,7 @@
     {
       "id": "P03",
       "bezeichnung": "Endfassung Regierungsentwurf: Versorgungspauschale, freie Restansätze, Entnahmen nach Bedarf (K-04)",
-      "bedingung": "§ 4 VersFOG (Pauschale ab 01.01.2027); Aufhebung OstGFG im RFNG; Einvernehmen Volkskammer (EP 01); Entnahmen nur nach Bedarf",
+      "bedingung": "§ 4 VersFOG (Pauschale ab 01.01.2027); Aufhebung OstGFG im RFNG; Abweichungsverfahren EP 01 (§ 28 Abs. 3 und § 29 Abs. 3 LHO); Entnahmen nur nach Bedarf",
       "rechtsgrundlage": "VersFOG §§ 4, 6 (OGVBl. 2026 Nr. 82); RFNG-E; LHO §§ 28, 29; Korrekturvorlage K-04",
       "status": "Ableitung (D) und Simulationsannahmen (S), politische Festlegung vom 16.11.2026 (P)",
       "jahre": {
@@ -694,6 +694,69 @@
           "nettoentlastung": 1660622439
         }
       }
+    },
+    {
+      "id": "P05",
+      "bezeichnung": "Abschlussfassung: Rechtsstand 16.12.2026, Bundeshaushalt 2027, Entnahmen nach Bedarf (K-07)",
+      "bedingung": "Verkündetes und planmäßig zu verkündendes Landesrecht, Bundeshaushaltsentwurf 2027 (Entwurfsstatus), simuliertes Bundesrecht; Entnahmen nur nach Bedarf, allgemeine Rücklage nur nach Bedarf",
+      "rechtsgrundlage": "Landesrecht OGVBl. 2026 Nr. 100–118, StAnzO. 2026 Nr. 48–82, Normpakete ab StAnzO. 2026 Nr. 83 bis 01.08.2027; Bundeshaushaltsentwurf 2027 (BR-Drs. 378/26); Korrekturvorlage K-07",
+      "status": "Amtliche Quellen (O), Ableitungen (D), Simulationsannahmen (S), politische Festlegungen (P)",
+      "jahre": {
+        "2027": {
+          "einnahmen": -30829133,
+          "einsparungen": 331614149,
+          "kosten": 313124451,
+          "nettoentlastung": -12339435
+        },
+        "2028": {
+          "einnahmen": -5855526,
+          "einsparungen": 266809100,
+          "kosten": 260953574,
+          "nettoentlastung": 0
+        },
+        "2029": {
+          "einnahmen": -403549518,
+          "einsparungen": 266623295,
+          "kosten": 233560205,
+          "nettoentlastung": -370486428
+        },
+        "2030": {
+          "einnahmen": -389560483,
+          "einsparungen": 292559542,
+          "kosten": 257558091,
+          "nettoentlastung": -354559032
+        },
+        "2031": {
+          "einnahmen": -373353580,
+          "einsparungen": 300639626,
+          "kosten": 259666607,
+          "nettoentlastung": -332380561
+        },
+        "2032": {
+          "einnahmen": -278406986,
+          "einsparungen": 308838740,
+          "kosten": 264884551,
+          "nettoentlastung": -234452797
+        },
+        "2033": {
+          "einnahmen": -191622941,
+          "einsparungen": 307606688,
+          "kosten": 270556386,
+          "nettoentlastung": -154572639
+        },
+        "2034": {
+          "einnahmen": -111875944,
+          "einsparungen": 309466032,
+          "kosten": 279277205,
+          "nettoentlastung": -81687117
+        },
+        "2035": {
+          "einnahmen": -38274826,
+          "einsparungen": 321345092,
+          "kosten": 292151721,
+          "nettoentlastung": -9081455
+        }
+      }
     }
   ],
   "kreditfinanzierungsplan": [
@@ -800,18 +863,20 @@
   "finanzplan": [
     {
       "jahr": 2027,
-      "einnahmen": 139654073867,
-      "ausgaben": 139641734432,
-      "haushaltsvolumen": 139654073867,
+      "einnahmen": 139623244734,
+      "ausgaben": 139623244734,
+      "haushaltsvolumen": 139623244734,
       "ungedeckt": 0,
       "zinsen": 3170260314,
       "ruecklage_ende": 1000000000,
-      "liquiditaet_ende": 12339435,
+      "liquiditaet_ende": 0,
       "schuldenstand": 149954077700,
       "status": "Haushaltsjahr",
       "personalreform_netto": 1896740250,
       "sicherheitsreform_netto": -52248095,
-      "endfassung_netto": -1803395563,
+      "endfassung_netto": -1815734998,
+      "steuern_netto": 12339435,
+      "abschluss_netto": -12339435,
       "haushaltsvolumen_baseline": 141139043496,
       "liquiditaet_ende_baseline": 0,
       "ruecklage_ende_baseline": 1000000000,
@@ -819,18 +884,20 @@
     },
     {
       "jahr": 2028,
-      "einnahmen": 140169616651,
-      "ausgaben": 140169616651,
-      "haushaltsvolumen": 140169616651,
+      "einnahmen": 140163761125,
+      "ausgaben": 140163761125,
+      "haushaltsvolumen": 140163761125,
       "ungedeckt": 0,
       "zinsen": 3442950653,
       "ruecklage_ende": 1000000000,
-      "liquiditaet_ende": 12339435,
+      "liquiditaet_ende": 0,
       "schuldenstand": 149498477700,
       "status": "Haushaltsjahr",
       "personalreform_netto": 1855280621,
       "sicherheitsreform_netto": -119283826,
       "endfassung_netto": -2048138147,
+      "steuern_netto": 0,
+      "abschluss_netto": 0,
       "haushaltsvolumen_baseline": 140254332224,
       "liquiditaet_ende_baseline": 311191306,
       "ruecklage_ende_baseline": 1000000000,
@@ -838,18 +905,20 @@
     },
     {
       "jahr": 2029,
-      "einnahmen": 147283323177,
-      "ausgaben": 147283323177,
-      "haushaltsvolumen": 147283323177,
+      "einnahmen": 146879773659,
+      "ausgaben": 146879773659,
+      "haushaltsvolumen": 146879773659,
       "ungedeckt": 0,
       "zinsen": 3428143653,
-      "ruecklage_ende": 5115499983,
-      "liquiditaet_ende": 12339435,
+      "ruecklage_ende": 4745013555,
+      "liquiditaet_ende": 0,
       "schuldenstand": 149042877700,
       "status": "Finanzplanung (Projektion)",
       "personalreform_netto": 1861365454,
       "sicherheitsreform_netto": -130547408,
-      "endfassung_netto": -1688713257,
+      "endfassung_netto": -2768060100,
+      "steuern_netto": 1079346843,
+      "abschluss_netto": -370486428,
       "haushaltsvolumen_baseline": 146994420360,
       "liquiditaet_ende_baseline": 311191306,
       "ruecklage_ende_baseline": 5072445148,
@@ -857,18 +926,20 @@
     },
     {
       "jahr": 2030,
-      "einnahmen": 155985829408,
-      "ausgaben": 147147443257,
-      "haushaltsvolumen": 147147443257,
+      "einnahmen": 155596268925,
+      "ausgaben": 147482928234,
+      "haushaltsvolumen": 147482928234,
       "ungedeckt": 0,
       "zinsen": 3413336653,
       "ruecklage_ende": 6039046889,
-      "liquiditaet_ende": 8850725586,
+      "liquiditaet_ende": 8113340691,
       "schuldenstand": 148587277700,
       "status": "Finanzplanung (Projektion)",
       "personalreform_netto": 1867172572,
       "sicherheitsreform_netto": -101102254,
-      "endfassung_netto": -1295314448,
+      "endfassung_netto": -2722578351,
+      "steuern_netto": 1427263903,
+      "abschluss_netto": -354559032,
       "haushaltsvolumen_baseline": 147023497465,
       "liquiditaet_ende_baseline": 8634816706,
       "ruecklage_ende_baseline": 6039046889,
@@ -876,18 +947,20 @@
     },
     {
       "jahr": 2031,
-      "einnahmen": 164554032834,
-      "ausgaben": 149330879932,
-      "haushaltsvolumen": 149330879932,
+      "einnahmen": 164180679254,
+      "ausgaben": 149289906913,
+      "haushaltsvolumen": 149289906913,
       "ungedeckt": 0,
       "zinsen": 3398529653,
       "ruecklage_ende": 6039046889,
-      "liquiditaet_ende": 24073878488,
+      "liquiditaet_ende": 23004113032,
       "schuldenstand": 148131677700,
       "status": "Finanzplanung (Projektion)",
       "personalreform_netto": 1922482039,
       "sicherheitsreform_netto": -90049259,
-      "endfassung_netto": -1175341788,
+      "endfassung_netto": -2681108522,
+      "steuern_netto": 1505766734,
+      "abschluss_netto": -332380561,
       "haushaltsvolumen_baseline": 149272183138,
       "liquiditaet_ende_baseline": 23199928570,
       "ruecklage_ende_baseline": 6039046889,
@@ -895,18 +968,20 @@
     },
     {
       "jahr": 2032,
-      "einnahmen": 172908620973,
-      "ausgaben": 153322576028,
-      "haushaltsvolumen": 153322576028,
+      "einnahmen": 172630213987,
+      "ausgaben": 153278621839,
+      "haushaltsvolumen": 153278621839,
       "ungedeckt": 0,
       "zinsen": 3227109703,
       "ruecklage_ende": 6039046889,
-      "liquiditaet_ende": 43659923433,
+      "liquiditaet_ende": 42355705180,
       "schuldenstand": 147676077700,
       "status": "Finanzplanung (Projektion)",
       "personalreform_netto": 1983041766,
       "sicherheitsreform_netto": -92112402,
-      "endfassung_netto": -1101620115,
+      "endfassung_netto": -2644536528,
+      "steuern_netto": 1542916413,
+      "abschluss_netto": -234452797,
       "haushaltsvolumen_baseline": 153357272343,
       "liquiditaet_ende_baseline": 41995714220,
       "ruecklage_ende_baseline": 6039046889,
@@ -914,18 +989,20 @@
     },
     {
       "jahr": 2033,
-      "einnahmen": 181814713735,
-      "ausgaben": 157443730283,
-      "haushaltsvolumen": 157443730283,
+      "einnahmen": 181623090794,
+      "ausgaben": 157406679981,
+      "haushaltsvolumen": 157406679981,
       "ungedeckt": 0,
       "zinsen": 3055689753,
       "ruecklage_ende": 6039046889,
-      "liquiditaet_ende": 68030906885,
+      "liquiditaet_ende": 66572115993,
       "schuldenstand": 147220477700,
       "status": "Finanzplanung (Projektion)",
       "personalreform_netto": 2029947490,
       "sicherheitsreform_netto": -96941269,
-      "endfassung_netto": -1014094192,
+      "endfassung_netto": -2595185079,
+      "steuern_netto": 1581090887,
+      "abschluss_netto": -154572639,
       "haushaltsvolumen_baseline": 157567005470,
       "liquiditaet_ende_baseline": 65446835597,
       "ruecklage_ende_baseline": 6039046889,
@@ -933,18 +1010,20 @@
     },
     {
       "jahr": 2034,
-      "einnahmen": 191299032185,
-      "ausgaben": 161673859593,
-      "haushaltsvolumen": 161673859593,
+      "einnahmen": 191187156241,
+      "ausgaben": 161643670766,
+      "haushaltsvolumen": 161643670766,
       "ungedeckt": 0,
       "zinsen": 2884269803,
       "ruecklage_ende": 6039046889,
-      "liquiditaet_ende": 97656079477,
+      "liquiditaet_ende": 96115601468,
       "schuldenstand": 146764877700,
       "status": "Finanzplanung (Projektion)",
       "personalreform_netto": 2091332201,
       "sicherheitsreform_netto": -99151840,
-      "endfassung_netto": -925060974,
+      "endfassung_netto": -2545378032,
+      "steuern_netto": 1620317058,
+      "abschluss_netto": -81687117,
       "haushaltsvolumen_baseline": 161904974835,
       "liquiditaet_ende_baseline": 94003938756,
       "ruecklage_ende_baseline": 6039046889,
@@ -952,18 +1031,20 @@
     },
     {
       "jahr": 2035,
-      "einnahmen": 201395183883,
-      "ausgaben": 166044716313,
-      "haushaltsvolumen": 166044716313,
+      "einnahmen": 201356909057,
+      "ausgaben": 166015522942,
+      "haushaltsvolumen": 166015522942,
       "ungedeckt": 0,
       "zinsen": 2712849853,
       "ruecklage_ende": 6039046889,
-      "liquiditaet_ende": 133006547047,
+      "liquiditaet_ende": 131456987583,
       "schuldenstand": 146309277700,
       "status": "Finanzplanung (Projektion)",
       "personalreform_netto": 2150309271,
       "sicherheitsreform_netto": -98121125,
-      "endfassung_netto": -844464388,
+      "endfassung_netto": -2505086827,
+      "steuern_netto": 1660622439,
+      "abschluss_netto": -9081455,
       "haushaltsvolumen_baseline": 166374884495,
       "liquiditaet_ende_baseline": 128145732522,
       "ruecklage_ende_baseline": 6039046889,
@@ -979,14 +1060,62 @@
       "quote": 0.4,
       "begruendung": "Mehrjährige Schulbauvorhaben: Bewilligungen 2027/28 für Bauabschnitte bis 2031",
       "ve": {
-        "2027": 504402500,
-        "2028": 504402500
+        "2027": 302641500,
+        "2028": 302641500
       },
       "faelligkeiten": {
         "2028": 0,
-        "2029": 328000000,
-        "2030": 336200000,
-        "2031": 344605000
+        "2029": 196800000,
+        "2030": 201720000,
+        "2031": 206763000
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 98400000,
+          "2030": 100860000,
+          "2031": 103381500
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 98400000,
+          "2030": 100860000,
+          "2031": 103381500
+        }
+      },
+      "herkunft": "S",
+      "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
+    },
+    {
+      "projekt": "school-build",
+      "bezeichnung": "Schulbauprogramm POS/EOS",
+      "kapitel": "0408",
+      "titel": "88363",
+      "quote": 0.4,
+      "begruendung": "Mehrjährige Schulbauvorhaben: Bewilligungen 2027/28 für Bauabschnitte bis 2031",
+      "ve": {
+        "2027": 201761000,
+        "2028": 201761000
+      },
+      "faelligkeiten": {
+        "2028": 0,
+        "2029": 131200000,
+        "2030": 134480000,
+        "2031": 137842000
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 65600000,
+          "2030": 67240000,
+          "2031": 68921000
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 65600000,
+          "2030": 67240000,
+          "2031": 68921000
+        }
       },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -995,7 +1124,7 @@
       "projekt": "hospital",
       "bezeichnung": "Krankenhausfonds und Rekommunalisierung",
       "kapitel": "0804",
-      "titel": "88401",
+      "titel": "88484",
       "quote": 0.4,
       "begruendung": "Einzelförderung großer Standort- und Verbundmaßnahmen (Jahresraten)",
       "ve": {
@@ -1008,6 +1137,20 @@
         "2030": 378225000,
         "2031": 387680625
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 184500000,
+          "2030": 189112500,
+          "2031": 193840313
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 184500000,
+          "2030": 189112500,
+          "2031": 193840312
+        }
+      },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1015,7 +1158,7 @@
       "projekt": "rail-vehicles",
       "bezeichnung": "Ostdeutsche Eisenbahn – Fahrzeugbeschaffung",
       "kapitel": "1008",
-      "titel": "89101",
+      "titel": "89181",
       "quote": 0.6,
       "begruendung": "Fahrzeugbestellung mit Auslieferung 2029–2031",
       "ve": {
@@ -1027,6 +1170,20 @@
         "2029": 202950000,
         "2030": 208023750,
         "2031": 213224344
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 101475000,
+          "2030": 104011875,
+          "2031": 106612172
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 101475000,
+          "2030": 104011875,
+          "2031": 106612172
+        }
       },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1048,6 +1205,20 @@
         "2030": 63037500,
         "2031": 64613438
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 30750000,
+          "2030": 31518750,
+          "2031": 32306719
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 30750000,
+          "2030": 31518750,
+          "2031": 32306719
+        }
+      },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1068,6 +1239,20 @@
         "2030": 37822500,
         "2031": 38768062
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 18450000,
+          "2030": 18911250,
+          "2031": 19384031
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 18450000,
+          "2030": 18911250,
+          "2031": 19384031
+        }
+      },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1079,14 +1264,62 @@
       "quote": 0.3,
       "begruendung": "Modernisierungs- und Neubauprogramm Gemeingut Wohnen",
       "ve": {
-        "2027": 245896219,
-        "2028": 245896219
+        "2027": 81965406,
+        "2028": 81965407
       },
       "faelligkeiten": {
         "2028": 0,
-        "2029": 159900000,
-        "2030": 163897500,
-        "2031": 167994938
+        "2029": 53300000,
+        "2030": 54632500,
+        "2031": 55998313
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 26650000,
+          "2030": 27316250,
+          "2031": 27999156
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 26650000,
+          "2030": 27316250,
+          "2031": 27999157
+        }
+      },
+      "herkunft": "S",
+      "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
+    },
+    {
+      "projekt": "housing",
+      "bezeichnung": "Gemeingut Wohnen",
+      "kapitel": "0704",
+      "titel": "89174",
+      "quote": 0.3,
+      "begruendung": "Modernisierungs- und Neubauprogramm Gemeingut Wohnen",
+      "ve": {
+        "2027": 163930813,
+        "2028": 163930812
+      },
+      "faelligkeiten": {
+        "2028": 0,
+        "2029": 106600000,
+        "2030": 109265000,
+        "2031": 111996625
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 53300000,
+          "2030": 54632500,
+          "2031": 55998313
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 53300000,
+          "2030": 54632500,
+          "2031": 55998312
+        }
       },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1108,6 +1341,20 @@
         "2030": 110315625,
         "2031": 113073516
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 53812500,
+          "2030": 55157813,
+          "2031": 56536758
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 53812500,
+          "2030": 55157812,
+          "2031": 56536758
+        }
+      },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1127,6 +1374,20 @@
         "2029": 238879740,
         "2030": 238879740,
         "2031": 238879740
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 119439870,
+          "2030": 119439870,
+          "2031": 119439870
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 119439870,
+          "2030": 119439870,
+          "2031": 119439870
+        }
       },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1148,6 +1409,20 @@
         "2030": 9455625,
         "2031": 9692016
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 4612500,
+          "2030": 4727813,
+          "2031": 4846008
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 4612500,
+          "2030": 4727812,
+          "2031": 4846008
+        }
+      },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1168,6 +1443,20 @@
         "2030": 31518750,
         "2031": 32306719
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 15375000,
+          "2030": 15759375,
+          "2031": 16153360
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 15375000,
+          "2030": 15759375,
+          "2031": 16153359
+        }
+      },
       "herkunft": "S",
       "hinweis": "Planansatz der Verpflichtungsermächtigung; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1187,6 +1476,20 @@
         "2029": 0,
         "2030": 0,
         "2031": 0
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 2000000,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
       },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1208,6 +1511,20 @@
         "2030": 0,
         "2031": 0
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 2000000,
+          "2030": 0,
+          "2031": 0
+        }
+      },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1227,6 +1544,20 @@
         "2029": 0,
         "2030": 0,
         "2031": 0
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 1875000,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
       },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1248,6 +1579,20 @@
         "2030": 0,
         "2031": 0
       },
+      "bindungen": {
+        "2027": {
+          "2028": 20250000,
+          "2029": 11250000,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
+      },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1267,6 +1612,20 @@
         "2029": 7500000,
         "2030": 0,
         "2031": 0
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 12500000,
+          "2029": 7500000,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
       },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1288,6 +1647,20 @@
         "2030": 0,
         "2031": 0
       },
+      "bindungen": {
+        "2027": {
+          "2028": 14000000,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
+      },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1307,6 +1680,20 @@
         "2029": 0,
         "2030": 0,
         "2031": 0
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 750000,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
       },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1328,6 +1715,20 @@
         "2030": 0,
         "2031": 0
       },
+      "bindungen": {
+        "2027": {
+          "2028": 2000000,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
+      },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1347,6 +1748,20 @@
         "2029": 0,
         "2030": 0,
         "2031": 0
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 1400000,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
       },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
@@ -1368,6 +1783,20 @@
         "2030": 0,
         "2031": 0
       },
+      "bindungen": {
+        "2027": {
+          "2028": 600000,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
+      },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
     },
@@ -1388,8 +1817,1046 @@
         "2030": 0,
         "2031": 0
       },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 900000,
+          "2030": 0,
+          "2031": 0
+        }
+      },
       "herkunft": "S",
       "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE, Zahlungen in späteren Jahren einschließlich 2028; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
+    },
+    {
+      "projekt": "",
+      "bezeichnung": "Finanzhilfen des Bundes für die Schwammstadt-Förderung (Weiterleitung an Gemeinden)",
+      "kapitel": "0321",
+      "titel": "88391",
+      "quote": 1,
+      "begruendung": "Mehrjährige Bewilligungen nach SchwammFG nur bis zur Höhe zugesagter Bundesmittel",
+      "ve": {
+        "2027": 50000550,
+        "2028": 0
+      },
+      "faelligkeiten": {
+        "2028": 50000550,
+        "2029": 0,
+        "2030": 0,
+        "2031": 0
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 50000550,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        }
+      },
+      "herkunft": "D",
+      "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
+    },
+    {
+      "projekt": "",
+      "bezeichnung": "Finanzhilfen des Bundes für die Schwammstadt-Förderung (Weiterleitung an Gemeinden)",
+      "kapitel": "0321",
+      "titel": "88391",
+      "quote": 1,
+      "begruendung": "Mehrjährige Bewilligungen nach SchwammFG nur bis zur Höhe zugesagter Bundesmittel",
+      "ve": {
+        "2027": 0,
+        "2028": 46154354
+      },
+      "faelligkeiten": {
+        "2028": 0,
+        "2029": 46154354,
+        "2030": 0,
+        "2031": 0
+      },
+      "bindungen": {
+        "2027": {
+          "2028": 0,
+          "2029": 0,
+          "2030": 0,
+          "2031": 0
+        },
+        "2028": {
+          "2028": 0,
+          "2029": 46154354,
+          "2030": 0,
+          "2031": 0
+        }
+      },
+      "herkunft": "D",
+      "hinweis": "§ 38 Abs. 1 LHO: Bindung im Haushaltsjahr der VE; keine Jahresausgabe, keine Bewilligung künftiger Haushaltsjahre."
+    }
+  ],
+  "finanzausgleich": [
+    {
+      "jahr": 2027,
+      "nummer": 1,
+      "kapitel": "2080",
+      "titel": "61301",
+      "zweck": "allgemeine Schlüsselzuweisungen an die kreisangehörigen Gemeinden",
+      "bemessung": "Steuerkraft und Bedarf nach Einwohnern, Schülern und Kindern, einschließlich Mindestausgleich.",
+      "betrag": 4123091065
+    },
+    {
+      "jahr": 2027,
+      "nummer": 2,
+      "kapitel": "2080",
+      "titel": "61302",
+      "zweck": "allgemeine Schlüsselzuweisungen an die Landkreise",
+      "bemessung": "Bedarf abzüglich Umlagekraft, Ausgleich nach § 14.",
+      "betrag": 2817825105
+    },
+    {
+      "jahr": 2027,
+      "nummer": 3,
+      "kapitel": "2080",
+      "titel": "61303",
+      "zweck": "allgemeine Schlüsselzuweisungen an die kreisfreien Städte",
+      "bemessung": "Bedarf und Steuerkraft der kreisfreien Städte einschließlich Berlins.",
+      "betrag": 5208307489
+    },
+    {
+      "jahr": 2027,
+      "nummer": 4,
+      "kapitel": "2091",
+      "titel": "88313",
+      "zweck": "zweckgebundene Schlüsselzuweisungen für Investitionen und Instandsetzungen an die drei Gruppen nach den Nummern 1 bis 3",
+      "bemessung": "Exakter Jahresbetrag nach dem Verhältnis der allgemeinen Teilmassen und den gemeinsamen Bedarfsgewichten.",
+      "betrag": 405514779
+    },
+    {
+      "jahr": 2027,
+      "nummer": 5,
+      "kapitel": "2081",
+      "titel": "61305",
+      "zweck": "den Ausgleich für übertragene Aufgaben der Gemeinden und Landkreise",
+      "bemessung": "Ungedeckte notwendige Mehrbelastung je Aufgabe, steuerkraftunabhängig. Getrennter Bezirksausgleich.",
+      "betrag": 902451268
+    },
+    {
+      "jahr": 2027,
+      "nummer": 6,
+      "kapitel": "2081",
+      "titel": "63313",
+      "zweck": "die Lasten der kommunalen Träger der Straßenbaulast für Kreisstraßen",
+      "bemessung": "Gewichtete Kilometer in eigener Baulast der Landkreise und kreisfreien Städte, mit Höhenzuschlag.",
+      "betrag": 103904899
+    },
+    {
+      "jahr": 2027,
+      "nummer": 7,
+      "kapitel": "2081",
+      "titel": "63314",
+      "zweck": "die Lasten der Städte als Träger der Straßenbaulast für Ortsdurchfahrten",
+      "bemessung": "Gewichtete zweistreifige Kilometer nach Straßenklasse und Höhenlage.",
+      "betrag": 10196275
+    },
+    {
+      "jahr": 2027,
+      "nummer": 8,
+      "kapitel": "2081",
+      "titel": "63316",
+      "zweck": "die Lasten der Gemeinden für Gemeindestraßen",
+      "bemessung": "Gewichtete Gemeindestraßenkilometer einschließlich Höhenzuschlag.",
+      "betrag": 251184428
+    },
+    {
+      "jahr": 2027,
+      "nummer": 9,
+      "kapitel": "2091",
+      "titel": "88324",
+      "zweck": "pauschale Zuweisungen für Straßen und Radwege an Gemeinden und Landkreise",
+      "bemessung": "Gewichtetes Netz am 1. Januar, selbständige Radwege mit halbem Gewicht einer Gemeindestraße.",
+      "betrag": 236902087
+    },
+    {
+      "jahr": 2027,
+      "nummer": 10,
+      "kapitel": "2091",
+      "titel": "88325",
+      "zweck": "Kommunalbudgets der Gemeinden und Landkreise für den Straßen- und Brückenbau",
+      "bemessung": "Netzlänge je Kreisgebiet und kreisfreier Stadt, im Landkreis nach Prioritätenliste. Keine zusätzliche Projektförderung enthalten.",
+      "betrag": 454062334
+    },
+    {
+      "jahr": 2027,
+      "nummer": 11,
+      "kapitel": "2081",
+      "titel": "63318",
+      "zweck": "Zuweisungen an Gemeinden zur Unterhaltung von Gewässern zweiter Ordnung nach § 20c",
+      "bemessung": "Gemeinden einschließlich der Verbandsmitglieder nach vollen 100 Metern am 31. Oktober des Vorjahres. Einschließlich der Erhöhung über 5 Mio. Euro.",
+      "betrag": 16184564
+    },
+    {
+      "jahr": 2027,
+      "nummer": 12,
+      "kapitel": "2081",
+      "titel": "63320",
+      "zweck": "den Kulturlastenausgleich der Kulturräume",
+      "bemessung": "Kulturpflege nach § 6 Abs. 2 Buchst. a OstKRG einschließlich Berlin. Obergrenzen nach § 6 Abs. 4 OstKRG.",
+      "betrag": 99300390
+    },
+    {
+      "jahr": 2027,
+      "nummer": 13,
+      "kapitel": "2081",
+      "titel": "63321",
+      "zweck": "die Kurlasten der Gemeinden mit anerkannten Kurorten",
+      "bemessung": "Je zur Hälfte Grundbetrag je Gemeinde und Anteil der Gästeübernachtungen.",
+      "betrag": 11329194
+    },
+    {
+      "jahr": 2027,
+      "nummer": 14,
+      "kapitel": "2081",
+      "titel": "63322",
+      "zweck": "die Soziallasten der Landkreise und kreisfreien Städte",
+      "bemessung": "Je zur Hälfte Einwohner und revidierter Jahresdurchschnitt der Bedarfsgemeinschaften im Vorvorjahr.",
+      "betrag": 961363080
+    },
+    {
+      "jahr": 2027,
+      "nummer": 15,
+      "kapitel": "2080",
+      "titel": "61332",
+      "zweck": "laufende Bedarfszuweisungen an die Berechtigten nach § 22",
+      "bemessung": "Antrag und ungedeckter besonderer Bedarf, vorrangig Sicherung der Pflichtaufgaben.",
+      "betrag": 145661073
+    },
+    {
+      "jahr": 2027,
+      "nummer": 16,
+      "kapitel": "2091",
+      "titel": "88315",
+      "zweck": "investive Bedarfszuweisungen an Gemeinden und Landkreise",
+      "bemessung": "Notwendige Einzelinvestition bei besonderer Belastung oder Strukturdefizit.",
+      "betrag": 19741840
+    },
+    {
+      "jahr": 2027,
+      "nummer": 17,
+      "kapitel": "2091",
+      "titel": "88309",
+      "zweck": "Investitionen der Gemeinden, Landkreise und kommunalen Zweckverbände in den Brandschutz",
+      "bemessung": "Investiver Fehlbedarf nach Gefahrenlage und Einsatzbereitschaft. Laufende Zuschüsse aus Kapitel 1304 gesondert.",
+      "betrag": 121649222
+    },
+    {
+      "jahr": 2027,
+      "nummer": 18,
+      "kapitel": "2081",
+      "titel": "61336",
+      "zweck": "die Beteiligung der Kommunen an den Kosten der Verwaltungsdigitalisierung",
+      "bemessung": "Gemeinsame Onlineverfahren nach dokumentiertem Aufwand, getrennt von örtlichen Projekten in Kapitel 1703.",
+      "betrag": 15375335
+    },
+    {
+      "jahr": 2027,
+      "nummer": 19,
+      "kapitel": "2080",
+      "titel": "61338",
+      "zweck": "die übrigen herausgehobenen Maßnahmen der Berechtigten nach § 29 und die Beratung des Beirates",
+      "bemessung": "Vorab Beratung, Digitalfunk und zwei Gigabitprogramme. Weitere gemeinsame Maßnahmen nach ungedecktem Aufwand.",
+      "betrag": 70164291
+    },
+    {
+      "jahr": 2028,
+      "nummer": 1,
+      "kapitel": "2080",
+      "titel": "61301",
+      "zweck": "allgemeine Schlüsselzuweisungen an die kreisangehörigen Gemeinden",
+      "bemessung": "Steuerkraft und Bedarf nach Einwohnern, Schülern und Kindern, einschließlich Mindestausgleich.",
+      "betrag": 4113434780
+    },
+    {
+      "jahr": 2028,
+      "nummer": 2,
+      "kapitel": "2080",
+      "titel": "61302",
+      "zweck": "allgemeine Schlüsselzuweisungen an die Landkreise",
+      "bemessung": "Bedarf abzüglich Umlagekraft, Ausgleich nach § 14.",
+      "betrag": 2811225684
+    },
+    {
+      "jahr": 2028,
+      "nummer": 3,
+      "kapitel": "2080",
+      "titel": "61303",
+      "zweck": "allgemeine Schlüsselzuweisungen an die kreisfreien Städte",
+      "bemessung": "Bedarf und Steuerkraft der kreisfreien Städte einschließlich Berlins.",
+      "betrag": 5196109650
+    },
+    {
+      "jahr": 2028,
+      "nummer": 4,
+      "kapitel": "2091",
+      "titel": "88313",
+      "zweck": "zweckgebundene Schlüsselzuweisungen für Investitionen und Instandsetzungen an die drei Gruppen nach den Nummern 1 bis 3",
+      "bemessung": "Exakter Jahresbetrag nach dem Verhältnis der allgemeinen Teilmassen und den gemeinsamen Bedarfsgewichten.",
+      "betrag": 401402329
+    },
+    {
+      "jahr": 2028,
+      "nummer": 5,
+      "kapitel": "2081",
+      "titel": "61305",
+      "zweck": "den Ausgleich für übertragene Aufgaben der Gemeinden und Landkreise",
+      "bemessung": "Ungedeckte notwendige Mehrbelastung je Aufgabe, steuerkraftunabhängig. Getrennter Bezirksausgleich.",
+      "betrag": 904694958
+    },
+    {
+      "jahr": 2028,
+      "nummer": 6,
+      "kapitel": "2081",
+      "titel": "63313",
+      "zweck": "die Lasten der kommunalen Träger der Straßenbaulast für Kreisstraßen",
+      "bemessung": "Gewichtete Kilometer in eigener Baulast der Landkreise und kreisfreien Städte, mit Höhenzuschlag.",
+      "betrag": 104163229
+    },
+    {
+      "jahr": 2028,
+      "nummer": 7,
+      "kapitel": "2081",
+      "titel": "63314",
+      "zweck": "die Lasten der Städte als Träger der Straßenbaulast für Ortsdurchfahrten",
+      "bemessung": "Gewichtete zweistreifige Kilometer nach Straßenklasse und Höhenlage.",
+      "betrag": 10221625
+    },
+    {
+      "jahr": 2028,
+      "nummer": 8,
+      "kapitel": "2081",
+      "titel": "63316",
+      "zweck": "die Lasten der Gemeinden für Gemeindestraßen",
+      "bemessung": "Gewichtete Gemeindestraßenkilometer einschließlich Höhenzuschlag.",
+      "betrag": 251808927
+    },
+    {
+      "jahr": 2028,
+      "nummer": 9,
+      "kapitel": "2091",
+      "titel": "88324",
+      "zweck": "pauschale Zuweisungen für Straßen und Radwege an Gemeinden und Landkreise",
+      "bemessung": "Gewichtetes Netz am 1. Januar, selbständige Radwege mit halbem Gewicht einer Gemeindestraße.",
+      "betrag": 235634580
+    },
+    {
+      "jahr": 2028,
+      "nummer": 10,
+      "kapitel": "2091",
+      "titel": "88325",
+      "zweck": "Kommunalbudgets der Gemeinden und Landkreise für den Straßen- und Brückenbau",
+      "bemessung": "Netzlänge je Kreisgebiet und kreisfreier Stadt, im Landkreis nach Prioritätenliste. Keine zusätzliche Projektförderung enthalten.",
+      "betrag": 451632945
+    },
+    {
+      "jahr": 2028,
+      "nummer": 11,
+      "kapitel": "2081",
+      "titel": "63318",
+      "zweck": "Zuweisungen an Gemeinden zur Unterhaltung von Gewässern zweiter Ordnung nach § 20c",
+      "bemessung": "Gemeinden einschließlich der Verbandsmitglieder nach vollen 100 Metern am 31. Oktober des Vorjahres. Einschließlich der Erhöhung über 5 Mio. Euro.",
+      "betrag": 16224802
+    },
+    {
+      "jahr": 2028,
+      "nummer": 12,
+      "kapitel": "2081",
+      "titel": "63320",
+      "zweck": "den Kulturlastenausgleich der Kulturräume",
+      "bemessung": "Kulturpflege nach § 6 Abs. 2 Buchst. a OstKRG einschließlich Berlin. Obergrenzen nach § 6 Abs. 4 OstKRG.",
+      "betrag": 99547272
+    },
+    {
+      "jahr": 2028,
+      "nummer": 13,
+      "kapitel": "2081",
+      "titel": "63321",
+      "zweck": "die Kurlasten der Gemeinden mit anerkannten Kurorten",
+      "bemessung": "Je zur Hälfte Grundbetrag je Gemeinde und Anteil der Gästeübernachtungen.",
+      "betrag": 11357361
+    },
+    {
+      "jahr": 2028,
+      "nummer": 14,
+      "kapitel": "2081",
+      "titel": "63322",
+      "zweck": "die Soziallasten der Landkreise und kreisfreien Städte",
+      "bemessung": "Je zur Hälfte Einwohner und revidierter Jahresdurchschnitt der Bedarfsgemeinschaften im Vorvorjahr.",
+      "betrag": 963753237
+    },
+    {
+      "jahr": 2028,
+      "nummer": 15,
+      "kapitel": "2080",
+      "titel": "61332",
+      "zweck": "laufende Bedarfszuweisungen an die Berechtigten nach § 22",
+      "bemessung": "Antrag und ungedeckter besonderer Bedarf, vorrangig Sicherung der Pflichtaufgaben.",
+      "betrag": 146023218
+    },
+    {
+      "jahr": 2028,
+      "nummer": 16,
+      "kapitel": "2091",
+      "titel": "88315",
+      "zweck": "investive Bedarfszuweisungen an Gemeinden und Landkreise",
+      "bemessung": "Notwendige Einzelinvestition bei besonderer Belastung oder Strukturdefizit.",
+      "betrag": 19636215
+    },
+    {
+      "jahr": 2028,
+      "nummer": 17,
+      "kapitel": "2091",
+      "titel": "88309",
+      "zweck": "Investitionen der Gemeinden, Landkreise und kommunalen Zweckverbände in den Brandschutz",
+      "bemessung": "Investiver Fehlbedarf nach Gefahrenlage und Einsatzbereitschaft. Laufende Zuschüsse aus Kapitel 1304 gesondert.",
+      "betrag": 128813571
+    },
+    {
+      "jahr": 2028,
+      "nummer": 18,
+      "kapitel": "2081",
+      "titel": "61336",
+      "zweck": "die Beteiligung der Kommunen an den Kosten der Verwaltungsdigitalisierung",
+      "bemessung": "Gemeinsame Onlineverfahren nach dokumentiertem Aufwand, getrennt von örtlichen Projekten in Kapitel 1703.",
+      "betrag": 15413562
+    },
+    {
+      "jahr": 2028,
+      "nummer": 19,
+      "kapitel": "2080",
+      "titel": "61338",
+      "zweck": "die übrigen herausgehobenen Maßnahmen der Berechtigten nach § 29 und die Beratung des Beirates",
+      "bemessung": "Vorab Beratung, Digitalfunk und zwei Gigabitprogramme. Weitere gemeinsame Maßnahmen nach ungedecktem Aufwand.",
+      "betrag": 70225161
+    }
+  ],
+  "berlin": [
+    {
+      "jahr": 2027,
+      "est": 2896062050,
+      "ust": 383999153,
+      "land": 3280061203,
+      "durchleitung": 2570877510
+    },
+    {
+      "jahr": 2028,
+      "est": 3026276827,
+      "ust": 402316862,
+      "land": 3428593689,
+      "durchleitung": 2922092368
+    }
+  ],
+  "wohnen": [
+    {
+      "jahr": 2027,
+      "direkt": 187637573,
+      "eigen": 262362427,
+      "einbehalt": 150000000,
+      "modernisierung": 374944971,
+      "fertig": 12000
+    },
+    {
+      "jahr": 2028,
+      "direkt": 247633573,
+      "eigen": 272366427,
+      "einbehalt": 150000000,
+      "modernisierung": 420946571,
+      "fertig": 14000
+    },
+    {
+      "jahr": 2029,
+      "direkt": 250832013,
+      "eigen": 282167987,
+      "einbehalt": 150000000,
+      "modernisierung": 432667196,
+      "fertig": 15000
+    },
+    {
+      "jahr": 2030,
+      "direkt": 254568430,
+      "eigen": 291756570,
+      "einbehalt": 150000000,
+      "modernisierung": 444497628,
+      "fertig": 15500
+    },
+    {
+      "jahr": 2031,
+      "direkt": 258861830,
+      "eigen": 301121295,
+      "einbehalt": 150000000,
+      "modernisierung": 456438393,
+      "fertig": 16000
+    }
+  ],
+  "handel": [
+    {
+      "jahr": 2027,
+      "kosten": 60000000,
+      "deckung": 20000000,
+      "regional": 20000000,
+      "davon_wp": 20000000,
+      "sonstige_bestandsdeckung": 0,
+      "ausgleich": 20000000,
+      "kapital_und_investition": 20000000
+    },
+    {
+      "jahr": 2028,
+      "kosten": 70000000,
+      "deckung": 25000000,
+      "regional": 20000000,
+      "davon_wp": 17049200,
+      "sonstige_bestandsdeckung": 2950800,
+      "ausgleich": 25000000,
+      "kapital_und_investition": 30000000
+    }
+  ],
+  "wachstum": [
+    {
+      "jahr": 2026,
+      "rate": ".035",
+      "index": "100",
+      "erwerbstaetige": 8168720
+    },
+    {
+      "jahr": 2027,
+      "rate": ".060",
+      "index": "106.000",
+      "erwerbstaetige": 8291251
+    },
+    {
+      "jahr": 2028,
+      "rate": ".065",
+      "index": "112.890000",
+      "erwerbstaetige": 8432202
+    },
+    {
+      "jahr": 2029,
+      "rate": ".060",
+      "index": "119.663400000",
+      "erwerbstaetige": 8558685
+    },
+    {
+      "jahr": 2030,
+      "rate": ".055",
+      "index": "126.244887000000",
+      "erwerbstaetige": 8661389
+    },
+    {
+      "jahr": 2031,
+      "rate": ".050",
+      "index": "132.557131350000000",
+      "erwerbstaetige": 8748003
+    }
+  ],
+  "durchlaufend": [
+    {
+      "ausgabe": "0321/88391",
+      "einnahme": "0321/33191",
+      "jahre": {
+        "2027": 53846746,
+        "2028": 50000550
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0819/63301",
+      "einnahme": "0802/23101",
+      "jahre": {
+        "2027": 280753083,
+        "2028": 291960519
+      },
+      "teilbetrag": true
+    },
+    {
+      "ausgabe": "0819/63302",
+      "einnahme": "0802/23101",
+      "jahre": {
+        "2027": 404010534,
+        "2028": 420138308
+      },
+      "teilbetrag": true
+    },
+    {
+      "ausgabe": "0411/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 125175661,
+        "2028": 141180986
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0412/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 178542088,
+        "2028": 201370998
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0414/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 137378292,
+        "2028": 154749519
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0416/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 80922788,
+        "2028": 91384407
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0417/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 92483186,
+        "2028": 104439323
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0450/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 529162484,
+        "2028": 597436646
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0451/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 105832497,
+        "2028": 119487329
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0452/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 70554998,
+        "2028": 79658220
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0810/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 470227405,
+        "2028": 540709093
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0811/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 537402749,
+        "2028": 617953249
+      },
+      "teilbetrag": false
+    },
+    {
+      "ausgabe": "0820/67101",
+      "einnahme": "2003/23301",
+      "jahre": {
+        "2027": 243195362,
+        "2028": 273722598
+      },
+      "teilbetrag": false
+    }
+  ],
+  "ostticket": [
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 1,
+      "titel": "68201",
+      "betrag": 16500000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 2,
+      "titel": "68201",
+      "betrag": 16500000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 3,
+      "titel": "68201",
+      "betrag": 16500000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 4,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 5,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 6,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 7,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 8,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 9,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 10,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 11,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2027,
+      "monat": 12,
+      "titel": "68201",
+      "betrag": 18750000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2027,
+      "monat": null,
+      "titel": "68201",
+      "betrag": 2250000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 1,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 2,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 3,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 4,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 5,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 6,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 7,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 8,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 9,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 10,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2027,
+      "leistung": 2027,
+      "monat": 11,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2027,
+      "monat": 12,
+      "titel": "68271",
+      "betrag": 33750000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2027,
+      "monat": null,
+      "titel": "68271",
+      "betrag": 0
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 1,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 2,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 3,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 4,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 5,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 6,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 7,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 8,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 9,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 10,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 11,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2029,
+      "leistung": 2028,
+      "monat": 12,
+      "titel": "68201",
+      "betrag": 16425000
+    },
+    {
+      "jahr": 2029,
+      "leistung": 2028,
+      "monat": null,
+      "titel": "68201",
+      "betrag": 0
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 1,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 2,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 3,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 4,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 5,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 6,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 7,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 8,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 9,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 10,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2028,
+      "leistung": 2028,
+      "monat": 11,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2029,
+      "leistung": 2028,
+      "monat": 12,
+      "titel": "68271",
+      "betrag": 37125000
+    },
+    {
+      "jahr": 2029,
+      "leistung": 2028,
+      "monat": null,
+      "titel": "68271",
+      "betrag": 0
     }
   ]
 }

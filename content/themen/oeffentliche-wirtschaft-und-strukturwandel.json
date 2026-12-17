@@ -7,7 +7,7 @@
   "cluster": "wirtschaft-arbeit",
   "priority": 84,
   "featured": true,
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-16",
   "knowledgeProjectRefs": [
     "project-50hertz-acquisition",
     "project-boden-volksacker",
@@ -27,9 +27,12 @@
     "wohnen-und-vergesellschaftung"
   ],
   "beschlossen": [
-    "Der 15-Punkte-Plan II sieht eine Beteiligungsholding und eine Industriestiftung vor. Wirtschaftsförderung soll an Standort, Tarifbindung und Mitbestimmung geknüpft werden."
+    "Der 15-Punkte-Plan II sieht eine Beteiligungsholding und eine Industriestiftung vor. Wirtschaftsförderung soll an Standort, Tarifbindung und Mitbestimmung geknüpft werden.",
+    "Die Handelsorganisation Ost gründet für die öffentliche Gastronomie die HO Gastronomie GmbH, die unter der Marke Fresswürfel Schnellrestaurants betreiben soll. Das Gesetz ist am 15. Dezember 2026 in Kraft getreten. Gründungsauftrag, Gesellschaftsvertrag, Preisleitlinie, Förderrichtlinie und Franchiseordnung sind am 16. Dezember 2026 bekannt gemacht."
   ],
-  "geltendesRecht": [],
+  "geltendesRecht": [
+    "Mit Beginn des 1. Januar 2027 gehen die erfassten Einrichtungen der Systemgastronomie in Gemeineigentum über; die Handelsorganisation Ost führt sie bis Ende 2027 vorläufig weiter. Seit 17. Dezember 2026 regelt die HO-Versorgungsverordnung, wie Versorgungslücken bei Lebensmitteln und bezahlbaren Mahlzeiten festgestellt und geschlossen werden."
+  ],
   "umgesetzt": [],
   "reportedEvents": [
     {
@@ -46,6 +49,7 @@
     }
   ],
   "naechsteSchritte": [
+    "Die HO Gastronomie GmbH soll bis zum 15. März 2027 zur Eintragung ins Handelsregister angemeldet werden; der Unternehmensentwicklungsplan ist bis zum 15. Juni 2027 aufzustellen. Die erfassten Unternehmen der Systemgastronomie melden ihre Einrichtungen bis zum 15. März 2027.",
     "Der 15-Punkte-Plan II schlägt Rückzahlungsklauseln für Fördermittel, eine Gemeinwohlprüfung und einen Transformationsrat für die Beratung über Strukturfördermittel vor."
   ],
   "impacts": [
@@ -84,13 +88,18 @@
       "items": [
         {
           "label": "Handelsorganisation Ost",
-          "value": "Gesetzlich errichtet",
-          "note": "Seit dem 15. Oktober 2026 regelt das Handelsorganisationsgesetz die Nahversorgung. Die Handelsorganisation darf Gaststätten in wirtschaftlichem oder räumlichem Zusammenhang mit ihren Verkaufs- oder Versorgungseinrichtungen betreiben."
+          "value": "Gesetzlicher Versorgungsauftrag",
+          "note": "Seit dem 15. Oktober 2026 regelt das Handelsorganisationsgesetz die Nahversorgung. Ab dem 15. Dezember umfasst der Auftrag auch ein flächendeckendes, preisgünstiges Angebot an zubereiteten Speisen und Getränken."
         },
         {
           "label": "Fresswürfel",
           "value": "Marcus Würfel gewinnt den Maskottchenwettbewerb",
-          "note": "Fresswürfel ist die geplante Schnellrestaurantkette der Handelsorganisation Ost. Die HO hat Marcus Würfel aus 15 eingereichten Ideen ausgewählt und am 18. November 2026 vorgestellt."
+          "note": "Die HO hat Marcus Würfel aus 15 eingereichten Ideen ausgewählt und am 18. November 2026 vorgestellt."
+        },
+        {
+          "label": "Systemgastronomie",
+          "value": "Bestandsstichtag am 15. Dezember 2026",
+          "note": "Am 1. Januar 2027 gehen die vom Gesetz erfassten Grundstücke und Betriebsmittel in Gemeineigentum über. Maßgeblich sind unter anderem die Zahl der Betriebe und die Eigentumsverhältnisse. Markenrechte und Franchiseverträge bleiben ausgenommen."
         }
       ]
     },
@@ -288,6 +297,102 @@
       "normSlug": "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
       "note": "Artikel 2 §§ 3 und 4 regelt die Aufstellung des ersten Fünfjahresplans und des Perspektivplans.",
       "group": "wirtschaftsplanung"
+    },
+    {
+      "label": "Gesetz zum Ausbau der öffentlichen Gastronomie",
+      "normSlug": "ausbau-oeffentliche-gastronomie",
+      "note": "Artikel 4 regelt die Gründung der HO Gastronomie GmbH.",
+      "group": "handel"
+    },
+    {
+      "label": "Systemgastronomie-Vergesellschaftungsgesetz",
+      "normSlug": "systemgastronomie-vergesellschaftungsgesetz",
+      "note": "Die §§ 3 bis 5 regeln, welche Unternehmen und Vermögensgegenstände erfasst sind. Die §§ 10 bis 12 regeln die Entschädigung.",
+      "group": "handel"
+    },
+    {
+      "label": "HO-Versorgungsverordnung",
+      "normSlug": "ho-versorgungsverordnung",
+      "group": "handel",
+      "note": "Regelt, wie Versorgungslücken bei Lebensmitteln und bezahlbaren Mahlzeiten festgestellt werden und wann die Handelsorganisation Ost mit ihrer Schließung beauftragt wird. Gilt ab 17. Dezember 2026."
+    },
+    {
+      "label": "Rohstoffwerke-Erstwahlverordnung",
+      "normSlug": "rohstoffwerke-erstwahlverordnung",
+      "group": "rohstoffe",
+      "note": "Regelt die erste Wahl der Beschäftigtenvertretung und der gemeinsamen Vertretung der betroffenen Gemeinden, Landkreise und Bezirke im Verwaltungsrat. Gilt ab 17. Dezember 2026."
+    },
+    {
+      "label": "Mitteilungen nach § 14 SysGastVergG",
+      "normSlug": "bekanntmachung-mitteilungen-systemgastronomie",
+      "group": "handel",
+      "note": "Erläutert die Meldepflicht der erfassten Unternehmen bis zum 15. März 2027 und enthält Meldebogen und Antrag auf Abschlagszahlung."
+    },
+    {
+      "label": "Gründung der HO Gastronomie GmbH",
+      "normSlug": "bekanntmachung-gruendung-ho-gastronomie",
+      "group": "handel",
+      "note": "Enthält den Gesellschaftsvertrag der neuen Tochtergesellschaft als Muster. Die Anmeldung zum Handelsregister soll bis zum 15. März 2027 erfolgen."
+    },
+    {
+      "label": "VwV SysGastVergG",
+      "normSlug": "vwv-sysgastvergg",
+      "group": "handel",
+      "note": "Regelt, wie die Vergesellschaftungsbehörde die erfassten Gegenstände prüft, den Übergang feststellt und die Entschädigung festsetzt."
+    },
+    {
+      "label": "HO-Bewirtschaftungserlass",
+      "normSlug": "ho-bewirtschaftungserlass",
+      "group": "handel",
+      "note": "Regelt bis Ende 2027, wie die übergehenden Standorte weiterbetrieben werden und wie Beschäftigte ein Angebot zur Weiterbeschäftigung erhalten."
+    },
+    {
+      "label": "Muster für besondere Versorgungsaufträge",
+      "normSlug": "bekanntmachung-vollzug-ho-versorgungsverordnung",
+      "group": "handel",
+      "note": "Enthält die Muster für Anhörung, Feststellung einer Versorgungslücke und Beauftragung der Handelsorganisation Ost mit Mahlzeitenangeboten, mobiler Versorgung oder Einzelhandel."
+    },
+    {
+      "label": "HO-Preisleitlinie",
+      "normSlug": "ho-preisleitlinie",
+      "group": "handel",
+      "note": "Bestimmt das preisgünstige Grundangebot in HO-Verkaufsstellen und eigenen Fresswürfel-Restaurants und wie die Preise gebildet werden. Anzuwenden ab 1. Januar 2027."
+    },
+    {
+      "label": "FRL HO-Gastronomie",
+      "normSlug": "frl-ho-gastronomie",
+      "group": "handel",
+      "note": "Zuschüsse und ermäßigte Franchisegebühren für neue, übernommene oder umgestellte Gaststätten mit preisgünstigem, allgemein zugänglichem Angebot. Neue Förderverträge frühestens ab 1. Januar 2027 und bis Ende 2028."
+    },
+    {
+      "label": "Franchiseordnung Fresswürfel",
+      "normSlug": "franchiseordnung-fresswuerfel",
+      "group": "handel",
+      "note": "Regelt Bewerbung, Auswahl und Mustervertrag für selbstständige Fresswürfel-Betriebe, darunter Gebühren, Preisfreiheit und Laufzeit."
+    },
+    {
+      "label": "VwV Mittelstandsvergabe",
+      "normSlug": "vwv-mittelstandsvergabe",
+      "group": "finanzierung-und-vergabe",
+      "note": "Am 16. Dezember 2026 verkündet; gilt ab 17. Dezember 2026 für staatliche Vergabestellen. Regelt Lose, einfachere Eignungsnachweise, Zahlungsfristen und den Vergabebericht."
+    },
+    {
+      "label": "Muster für Tariftreueerklärungen",
+      "normSlug": "bekanntmachung-muster-tariftreueerklaerungen",
+      "group": "finanzierung-und-vergabe",
+      "note": "Einheitliche Erklärungen zur Tariftreue bei öffentlichen Aufträgen und im öffentlichen Personenverkehr. Zu verwenden ab 1. Februar 2027."
+    },
+    {
+      "label": "Förderrichtlinie Gewerbehöfe",
+      "normSlug": "foerderrichtlinie-gewerbehoefe",
+      "group": "finanzierung-und-vergabe",
+      "note": "Gefördert werden Kommunen, kommunale Gesellschaften und Genossenschaften, die bezahlbare Betriebsräume für kleine Betriebe schaffen; Ziffer VI regelt Zweckbindung und Kostenmiete. Gilt ab 1. Februar 2027."
+    },
+    {
+      "label": "Anlageauftrag für den Generationenfonds Ost",
+      "normSlug": "anlageauftrag-generationenfonds-ost",
+      "group": "rohstoffe",
+      "note": "Regelt, wie das Vermögen des Generationenfonds angelegt wird, dem unter anderem Erlöse aus der Rohstoffwirtschaft zufließen, und veröffentlicht die Ausschlusskriterien. Gilt ab 17. Dezember 2026."
     }
   ],
   "faq": [],

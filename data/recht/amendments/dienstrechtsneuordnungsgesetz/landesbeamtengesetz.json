@@ -1,0 +1,874 @@
+{
+  "amendmentAct": "dienstrechtsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "resultCitation": "Ostdeutsches Beamtengesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 971), geändert durch Artikel 2 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "changeNote": "Vorrang des Arbeitsverhältnisses, Voraussetzungen der Berufung und Beförderung, Dienstunfähigkeit, Diensteid, Beihilfe und Übergangsrecht neu geregelt.",
+  "commandCoverage": [
+    "Artikel 2 Nummer 1",
+    "Artikel 2 Nummer 2",
+    "Artikel 2 Nummer 3",
+    "Artikel 2 Nummer 4",
+    "Artikel 2 Nummer 5 Buchstabe a",
+    "Artikel 2 Nummer 5 Buchstabe b",
+    "Artikel 2 Nummer 6",
+    "Artikel 2 Nummer 7",
+    "Artikel 2 Nummer 8",
+    "Artikel 2 Nummer 9",
+    "Artikel 2 Nummer 10",
+    "Artikel 2 Nummer 11",
+    "Artikel 2 Nummer 12 Buchstabe a",
+    "Artikel 2 Nummer 12 Buchstabe b",
+    "Artikel 2 Nummer 12 Buchstabe c",
+    "Artikel 2 Nummer 13",
+    "Artikel 2 Nummer 14",
+    "Artikel 2 Nummer 15",
+    "Artikel 2 Nummer 16",
+    "Artikel 2 Nummer 17",
+    "Artikel 2 Nummer 18"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 2",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 3",
+        "title": "Allgemeine laufbahnrechtliche Voraussetzungen für die Berufung in das Beamtenverhältnis"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "98bcda8e31f6580317ecbdcf7a204a76561413ba8fde5da3d96f8870a5c9869c",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 3a",
+        "title": "Vorrang des Arbeitsverhältnisses",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Aufgaben des öffentlichen Dienstes sind grundsätzlich in einem privatrechtlichen Arbeitsverhältnis wahrzunehmen. Ein Beamtenverhältnis darf ausschließlich begründet werden, wenn die konkrete Funktion wegen der unmittelbaren Ausübung hoheitlicher Eingriffsbefugnisse oder aufgrund zwingenden höherrangigen Rechts ein öffentlich-rechtliches Dienst- und Treueverhältnis erfordert.",
+            "level": 0,
+            "listId": "m3v8mi1zca19",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Vor jeder erstmaligen Ernennung ist die zwingende Erforderlichkeit des Beamtenverhältnisses schriftlich festzustellen. Die Feststellung bedarf der Zustimmung der für das Personalwesen zuständigen obersten Landesbehörde. Ohne eine solche Feststellung ist eine Ernennung unzulässig.",
+            "level": 0,
+            "listId": "m3v8mi1zca19",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 1",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 5",
+        "title": "Beamtinnen und Beamte auf Zeit"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "63a2ed209f216f98fdaf0d7e6b016144b8c68d8ae39420106351f831cbc9cff7",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 5a",
+        "title": "Beamt:innen auf Zeit für vorübergehende hoheitliche Aufgaben",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Für eine nach § 3a als Beamt:innenenfunktion zu erfüllende Aufgabe, die ihrer Eigenart nach von vornherein nur vorübergehend besteht, kann ein Beamt:innenverhältnis auf Zeit begründet werden. Ein entsprechendes Beamtenverhältnis soll gegenüber einem Beamt:innenverhältnis auf Lebenszeit gewählt werden, soweit die besondere Sachgesetzlichkeit der Funktion dies rechtfertigt.",
+            "level": 0,
+            "listId": "yh3hzt5a4u2k",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Die Dauer des Amtsverhältnisses darf die voraussichtliche Dauer der vorübergehenden Aufgabe, längstens jedoch fünf Jahre nicht überschreiten.",
+            "level": 0,
+            "listId": "yh3hzt5a4u2k",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Für einen dauerhaft bestehenden Personalbedarf oder eine nach ihrer Eigenart regelmäßig in einem Beamt:innenverhältnis auf Lebenszeit wahrzunehmende Aufgabe darf Absatz 1 nicht angewandt werden. Eine Reihe aufeinanderfolgender zeitlich befristeter Ernennungen zur Wahrnehmung derselben dauerhaften Aufgabe ist unzulässig.",
+            "level": 0,
+            "listId": "yh3hzt5a4u2k",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Für Beamt:innen nach Absatz 1 gilt § 5 Absatz 2 bis 5 nicht. Ihr Beamt:innenverhältnis endet mit Ablauf der Amtszeit durch Entlassung. § 92 Absatz 5 des Ostdeutschen Beamtenversorgungsgesetzes bleibt unberührt.",
+            "level": 0,
+            "listId": "yh3hzt5a4u2k",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(5)",
+            "text": "Die Begründung eines Beamt:innenverhältnisses nach Absatz 1 setzt eine ausdrückliche gesetzliche Bestimmung der betroffenen Aufgaben voraus; diese muss die vorübergehende Funktion und ihre zulässige Dauer bezeichnen.",
+            "level": 0,
+            "listId": "yh3hzt5a4u2k",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 2",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 7",
+        "title": "Altersgrenzen für die Berufung"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "261ee9777bf90017a2825c425a0e4d61801049d30d3f93770ba5e66bc736f24e",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 7",
+        "title": "Altersgrenzen für die Berufung",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "In ein Beamt:innenverhältnis auf Probe oder auf Lebenszeit darf erstmals nur berufen werden, wer das 28. Lebensjahr noch nicht vollendet hat.",
+            "level": 0,
+            "listId": "q5za4ysrcv9r",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Die Altersgrenze nach Absatz 1 erhöht sich um Zeiten des Mutterschutzes, der Elternzeit, der tatsächlichen Betreuung eines minderjährigen Kindes, der tatsächlichen Pflege eines nahen Angehörigen, einer gesetzlichen Dienstpflicht oder einer behinderungsbedingt verzögerten Ausbildung, insgesamt um höchstens fünf Jahre. Die oberste Dienstbehörde kann eine darüber hinausgehende Ausnahme zulassen, wenn andernfalls eine unverzichtbare Beamtenfunktion nach § 3a Absatz 1 nicht besetzt werden kann und der/die Bewerber:in das 35. Lebensjahr noch nicht vollendet hat.",
+            "level": 0,
+            "listId": "q5za4ysrcv9r",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die Absätze 1 und 2 gelten nicht bei der Berufung in ein Beamtenverhältnis auf Zeit oder auf Widerruf, bei politischen Beamt:innen, bei einer Übernahme oder Versetzung bereits auf Lebenszeit ernannter Beamt:innen oder bei einem Wechsel zwischen einem Richterverhältnis auf Lebenszeit und einem Beamtenverhältnis auf Lebenszeit.",
+            "level": 0,
+            "listId": "q5za4ysrcv9r",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 3",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 15",
+        "title": "Begriff und Gliederung der Laufbahnen"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "e6d3400d65f574cb26e6e55290834d2583385af9aad05d54e3bc2df87236d041",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 15a",
+        "title": "Einheitliche Fachlaufbahnordnung",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Die Laufbahnbefähigung richtet sich nach der nachgewiesenen Eignung und den für die konkrete Funktion erforderlichen fachlichen Qualifikationen.",
+            "level": 0,
+            "listId": "y25bnwobbefg",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Es bestehen folgende Fachlaufbahnen:",
+            "level": 0,
+            "listId": "y25bnwobbefg",
+            "numberingStyle": "decimal",
+            "children": [
+              {
+                "type": "item",
+                "label": "1.",
+                "text": "Polizeivollzugsdienst einschließlich Grenzpolizei,",
+                "level": 1,
+                "listId": "p0m337hfvm8e",
+                "numberingStyle": "decimal",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "2.",
+                "text": "Justiz- und sonstiger hoheitlicher Vollzugsdienst,",
+                "level": 1,
+                "listId": "p0m337hfvm8e",
+                "numberingStyle": "decimal",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "3.",
+                "text": "Brand-, Katastrophen- und Bevölkerungsschutzdienst sowie",
+                "level": 1,
+                "listId": "p0m337hfvm8e",
+                "numberingStyle": "decimal",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "4.",
+                "text": "hoheitlicher Fachdienst.",
+                "level": 1,
+                "listId": "p0m337hfvm8e",
+                "numberingStyle": "decimal",
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Soweit sich eine Funktion keiner Fachlaufbahn nach Absatz 2 zuordnen lässt, darf ein Beamtenverhältnis nur auf Grund eines Gesetzes begründet werden.",
+            "level": 0,
+            "listId": "y25bnwobbefg",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Abweichend von § 15 Absatz 1, 2 und 4 sowie den §§ 16 und 17 ist die Befähigung für eine Fachlaufbahn anhand der für die konkrete Funktion erforderlichen Ausbildungsabschlüsse, Prüfungen und beruflichen Erfahrungen festzustellen.",
+            "level": 0,
+            "listId": "y25bnwobbefg",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 4",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 18"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "bf9605e7df6277e8e20d6afd3b7710a8a88c7d763bde683119605eca0e1b6bb6",
+      "value": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "text": "Der Vorbereitungsdienst wird grundsätzlich in einem öffentlich-rechtlichen Ausbildungsverhältnis außerhalb des Beamtenverhältnisses abgeleistet. Er kann im Beamtenverhältnis auf Widerruf abgeleistet werden, wenn die Ausbildung unmittelbar auf eine Beamtenfunktion nach § 3a Absatz 1 vorbereitet und ihre Eigenart die Begründung eines Beamtenverhältnisses erfordert.",
+        "level": 0,
+        "listId": "lc1u7uhuivgs",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 5 Buchstabe a",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 18"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "4f8be69c61086f815e53707b05ee7f38535e393f0ecfd19df25b832b92d89b7c",
+      "value": "Die Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses regelt das Staatsministerium des Innern im Einvernehmen mit dem Staatsministerium der Finanzen durch Rechtsverordnung. § 9 Satz 2 Nummer 10 des Sächsischen Juristenausbildungsgesetzes vom 26. Februar 2021 (SächsGVBl. S. 318), in der jeweils geltenden Fassung, bleibt unberührt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 5 Buchstabe b",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 25",
+        "title": "Einstellung"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "0d9d79df3ddd898541e08336eaff7abab6da0331a60a970d0da7d58968c4a7ce",
+      "value": {
+        "type": "subparagraph",
+        "label": "(4)",
+        "text": "Für Personen nach § 15a Absatz 1 richtet sich die Einstellung abweichend von Absatz 1 und 2 nach der Wertigkeit der bei der Einstellung übertragenen Funktion. Das Eingangsamt ist grundsätzlich der niedrigsten nach dem Funktionsbewertungsverfahren für die Funktion zulässigen Besoldungsgruppe der Besoldungsordnung O zuzuweisen. Eine höherwertige Funktion darf nicht allein aufgrund eines akademischen Grades oder einer früheren Dienstzeit unterstellt werden.",
+        "level": 0,
+        "listId": "k3nu8y78ouoj",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 6",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 27",
+        "title": "Beförderung"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "fa6ff0144553e5854143c9b363bbf7364f2379c0505da363780be139d249e18e",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 27",
+        "title": "Beförderung",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Beförderung ist eine Ernennung, durch die der Beamtin oder dem Beamten ein anderes Amt mit höherem Grundgehalt übertragen wird.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Die Beförderung setzt die Feststellung der Eignung für das höhere Amt nach einer Erprobungszeit von mindestens sechs Monaten Dauer voraus; dies gilt nicht für Beamtinnen und Beamte auf Zeit, für politische Beamtinnen und Beamte nach § 57 und für Mitglieder des Landesrechnungshofs.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Eine Beförderung ist nicht zulässig",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "während der Probezeit,",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "vor Ablauf eines Jahres seit dem Ende der Probezeit und",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "vor Ablauf eines Jahres seit der letzten Beförderung, es sei denn, dass das derzeitige Amt nicht durchlaufen zu werden braucht.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "paragraphText",
+            "text": "Die Staatsregierung regelt durch Rechtsverordnung, ob nach Eignung, Leistung und Befähigung längere Mindestdienstzeiten gelten."
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Der Landespersonalausschuss kann bei Vorliegen besonderer Gründe Ausnahmen von Absatz 4 und 5 Satz 1 zulassen.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(5)",
+            "text": "Abweichend von Absatz 4 Satz 1 Nummer 1 und 2 ist eine Beförderung bei Verzögerungen des beruflichen Werdegangs durch die Geburt eines Kindes, durch die Betreuung oder Pflege eines Kindes unter 18 Jahren oder durch die tatsächliche Pflege einer oder eines nach ärztlichem Gutachten pflegebedürftigen Angehörigen im Sinne von § 7 Absatz 3 des Pflegezeitgesetzes vom 28. Mai 2008 (BGBl. I S. 874, 896), das zuletzt durch Artikel 2a des Gesetzes vom 28. Juni 2022 (BGBl. I S. 938) geändert worden ist, in der jeweils geltenden Fassung, zulässig. Gleiches gilt in den Fällen des Nachteilsausgleichs für",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "ehemalige Soldatinnen und Soldaten nach dem Arbeitsplatzschutzgesetz in der Fassung der Bekanntmachung vom 16. Juli 2009 (BGBl. I S. 2055), das zuletzt durch Artikel 2 Absatz 9 des Gesetzes vom 30. März 2021 (BGBl. S. 402) geändert worden ist, in der jeweils geltenden Fassung, und dem Soldatenversorgungsgesetz in der Fassung der Bekanntmachung vom 16. September 2009 (BGBl. I S. 3054), das zuletzt durch Artikel 20h des Gesetzes vom 22. November 2021 (BGBl. I S. 4906) geändert worden ist, in der jeweils geltenden Fassung,",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "ehemalige Zivildienstleistende nach dem Zivildienstgesetz in der Fassung der Bekanntmachung vom 17. Mai 2005 (BGBl. I S. 1346), das zuletzt durch Artikel 7 des Gesetzes vom 12. Dezember 2019 (BGBl. I S. 2652) geändert worden ist, in der jeweils geltenden Fassung,",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "ehemalige Entwicklungshelferinnen und Entwicklungshelfer nach dem Entwicklungshelfer-Gesetz vom 18. Juni 1969 (BGBl. I S. 549), das zuletzt durch Artikel 6 Absatz 13 des Gesetzes vom 23. Mai 2017 (BGBl. I S. 1228) geändert worden ist, in der jeweils geltenden Fassung, und",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.",
+            "text": "ehemalige Freiwillige nach dem Jugendfreiwilligendienstegesetz vom 16. Mai 2008 (BGBl. I S. 842), das zuletzt durch Artikel 80 des Gesetzes vom 20. August 2021 (BGBl. I S. 3932) geändert worden ist, in der jeweils geltenden Fassung, und dem Bundesfreiwilligendienstgesetz vom 28. April 2011 (BGBl. I S. 687), das zuletzt durch Artikel 81 des Gesetzes vom 20. August 2021 (BGBl. I S. 3932) geändert worden ist, in der jeweils geltenden Fassung.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(6)",
+            "text": "Absatz 3 findet auf politische Beamte nach § 57 keine Anwendung.",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 7",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 49",
+        "title": "Versetzung in den Ruhestand wegen Dienstunfähigkeit"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "9ef22159e9134ad5f1af6be4d5d6af598cb8b9d760a7eb0cb0e011a7f11e1d41",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 49",
+        "title": "Grundsätze der Dienstunfähigkeit",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Dienstunfähigkeit liegt vor, wenn der/die Beamt:in aus gesundheitlichen Gründen dauerhaft außerstande ist, die Dienstpflichten des Amtes zu erfüllen und nach ärztlicher Feststellung nicht mit einer Wiederherstellung der Dienstfähigkeit innerhalb von zwölf Monaten zu rechnen ist.",
+            "level": 0,
+            "listId": "96u1eh3tj6ra",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Vor einer Versetzung in den Ruhestand sind die anderweitige Verwendung auf einem geeigneten Dienstposten, eine zumutbare Qualifizierung und eine Weiterbeschäftigung mit begrenzter Dienstfähigkeit vorrangig zu prüfen.",
+            "level": 0,
+            "listId": "96u1eh3tj6ra",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Eine anderweitige Verwendung unter Beibehaltung des statusrechtlichen Amtes darf nicht wegen der niedrigeren Bewertung des funktionellen Dienstpostens ausgeschlossen werden. Die verfassungsrechtlich geschützte amtsangemessene Besoldung bleibt unberührt.",
+            "level": 0,
+            "listId": "96u1eh3tj6ra",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Die Bestimmungen zum Verfahren nach den §§ 51 bis 55 bleiben unberührt.",
+            "level": 0,
+            "listId": "96u1eh3tj6ra",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 8",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 50",
+        "title": "Begrenzte Dienstfähigkeit"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "c19d7018c7063ad5eec9380c5decece25d60995254de5659e38af9d38bddec4e",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 50",
+        "title": "Begrenzte Dienstfähigkeit",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Kann ein:e Beamt:in unter Berücksichtigung ihres oder seines Gesundheitszustands noch mindestens ein Viertel der regelmäßigen Arbeitszeit Dienst leisten, ist eine Verwendung entsprechend der verbleibenden Dienstfähigkeit einer Versetzung in den Ruhestand vorzuziehen, soweit sie möglich und zumutbar ist.",
+            "level": 0,
+            "listId": "1rizzfpb2itv",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Die Feststellung der begrenzten Dienstfähigkeit ist spätestens nach zwei Jahren erneut zu überprüfen. Die §§ 52 und 55 Absatz 1 und 2 gelten entsprechend.",
+            "level": 0,
+            "listId": "1rizzfpb2itv",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 9",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 57",
+        "title": "Politische Beamtinnen und Beamte"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "e6726da2ef346c8f0f4d3b696a8dacbe561720105a701e2de48280b5dd18ad0c",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 57",
+        "title": "Politische Beamtinnen und Beamte",
+        "children": [
+          {
+            "type": "paragraphText",
+            "text": "Ämter im Sinne von § 30 Absatz 1 des Beamtenstatusgesetzes sind die der Präsidentin oder des Präsidenten der Landesdirektion Sachsen, der Regierungssprecherin oder des Regierungssprechers sowie der Direktorin oder des Direktors bei der Volkskammer."
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 10",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 61",
+        "title": "Gnadenrecht"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "c6da0eee5d439bc5b636757f946847e5045922a4b52c2f690d37f8021f997747",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 61",
+        "title": "Gnadenrecht",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Hinsichtlich ihrer Bediensteten steht jedem/jeder Staatsrät:in das Gnadenrecht bei Verlust der Beamtenrechte zu. Für die Ostdeutsche Volkskammer steht dieses Recht dem/der Präsident:in der Ostdeutschen Volkskammer und für alle übrigen Beamt:innen steht dieses Recht dem Staatsrat zu.",
+            "level": 0,
+            "listId": "kfhj8ok7z7l",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Wird im Gnadenweg der Verlust der Beamtenrechte in vollem Umfang beseitigt, gelten ab diesem Zeitpunkt § 24 Absatz 2 des Beamtenstatusgesetzes und § 62 entsprechend.",
+            "level": 0,
+            "listId": "kfhj8ok7z7l",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 11",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 63"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "fbdfad3bbd4e8986155cd415e35d4c0e8504bce7a05d07d4c9b63ece470b9e70",
+      "value": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "text": "Der Diensteid richtet sich nach Artikel 92 Absatz 2 der Verfassung des Freistaates Ostdeutschland.",
+        "level": 0,
+        "listId": "djzcrevs0kt5",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 12 Buchstabe a",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "parentLabel": "§ 63"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "8bef8c805084877df3e4df7e4917e79014b55c2b752dc4d004fa19b319d88eb9",
+      "value": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "text": "Anstelle des Eides kann aus Glaubens- oder Gewissensgründen folgendes Gelöbnis abgelegt werden: ‚Ich gelobe, dass ich mein Amt nach bestem Wissen und Können führen, Verfassung und Recht achten und verteidigen, für die freiheitliche demokratische Grundordnung und ein menschenwürdiges und friedliches Miteinander eintreten und Gerechtigkeit gegenüber allen üben werde.‘ Das Gelöbnis darf keine religiösen Bezüge enthalten.",
+        "level": 0,
+        "listId": "cqb7qx9gtbvj",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 12 Buchstabe b",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "deleteProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(4)",
+        "parentLabel": "§ 63"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "0d6268ded5df6e6736050a61efb995cb471995adca53bcab3fa2634807e6b794",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 12 Buchstabe c",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 80",
+        "title": "Beihilfe in Krankheits-, Pflege-, Geburts- und sonstigen Fällen"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "ab85a56856fd27aeaa541e2e14c49eddb51d55f77347d336bb47ed25fe44ec41",
+      "value": {
+        "type": "subparagraph",
+        "label": "(10)",
+        "text": "Beamt:innen sowie sonstige nach diesem Gesetz beihilfeberechtigte Personen, die in der gesetzlichen Krankenversicherung versichert sind, können auf schriftlichen oder elektronischen Antrag anstelle der individuellen Beihilfe eine pauschale Beihilfe wählen. Die pauschale Beihilfe beträgt die Hälfte der berücksichtigungsfähigen Beiträge zur Kranken- und Pflegeversicherung, höchstens jedoch den entsprechenden hälftigen gesetzlichen Höchstbeitrag. Für dieselben Aufwendungen darf daneben keine individuelle Beihilfe gewährt werden. Die Wahl wird mit Beginn des auf die Antragstellung folgenden Monats wirksam. Ein rückwirkender Anspruch entsteht nicht.",
+        "level": 0,
+        "listId": "bkhoodvh75m0",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 13",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 80",
+        "title": "Beihilfe in Krankheits-, Pflege-, Geburts- und sonstigen Fällen"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "e94280ad4b40cf1ee61fd083469d093407b881bb95040d1273e0c6675baf17a4",
+      "value": {
+        "type": "subparagraph",
+        "label": "(11)",
+        "text": "Ohne Antrag nach Absatz 10 verbleibt es bei der individuellen Beihilfe. Dies gilt auch für Personen, denen eine Versicherung in der gesetzlichen Krankenversicherung rechtlich nicht offensteht. Die Wahl der pauschalen Beihilfe ist für die Dauer des bestehenden Versicherungsverhältnisses bindend, soweit eine Rückkehr zur individuellen Beihilfe nicht wegen einer wesentlichen Änderung der Versicherungsverhältnisse erforderlich ist. Bereits entstandene Beihilfeansprüche bleiben unberührt.",
+        "level": 0,
+        "listId": "o9puaenbe5pz",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 13",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 80",
+        "title": "Beihilfe in Krankheits-, Pflege-, Geburts- und sonstigen Fällen"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "2fa9282806f05e8fc2a7de220fdbad53f1140e5d0373aeadbb4f9bef6920637a",
+      "value": {
+        "type": "subparagraph",
+        "label": "(12)",
+        "text": "Für individuell beihilfefähige Aufwendungen wird eine Eigenbeteiligung von 20 Prozent erhoben. Die jährliche Eigenbeteiligung darf bei aktiven Beamt:innen 2 Prozent der im Kalenderjahr zustehenden Bruttodienstbezüge und bei Versorgungsempfänger:innen 1,5 Prozent der im Kalenderjahr zustehenden Bruttoversorgungsbezüge nicht überschreiten. Bei der Berechnung der Belastungsgrenze sind die für beihilfeberechtigte Angehörige berücksichtigten Aufwendungen dem jeweiligen Beihilfeberechtigten zuzurechnen. Sobald die Belastungsgrenze erreicht ist, wird für weitere beihilfefähige Aufwendungen desselben Kalenderjahres keine Eigenbeteiligung erhoben.",
+        "level": 0,
+        "listId": "o9puaenbe5pz",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 13",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "repealProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 82",
+        "title": "Jubiläumszuwendungen"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "827838e1eef4d63c8fc8904f24085cde115304e5d6e32ecee0a5b1f3c4cdf5d3",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 14",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 139",
+        "title": "Eintritt in den Ruhestand"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "8520228027df1893a733d52866ed4ceecee5a21a84bd9a269a309e525c47d262",
+      "value": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "text": "Für Beamt:innen des Polizeivollzugsdienstes, deren erstes Beamtenverhältnis nach dem 31. Dezember 2026 begründet wird, gilt abweichend von den Absätzen 1 bis 6 die allgemeine Altersgrenze nach § 46. Die §§ 49 bis 55 bleiben unberührt.",
+        "level": 0,
+        "listId": "tiinvve4ldxi",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 15",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 144",
+        "title": "Beamtinnen und Beamte der Laufbahnen der Fachrichtung Feuerwehr"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "8f6d14e0741a91b345bdd48ce2b7b7963f9f490e1c1513413d8e281fd2f46e06",
+      "value": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "text": "Für Beamt:innen, deren erstes Beamtenverhältnis nach dem 31. Dezember 2026 begründet wird, gilt abweichend von Absatz 1 Satz 2 die allgemeine Altersgrenze nach § 46.",
+        "level": 0,
+        "listId": "1yjyicbab7zj",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 16",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 144a",
+        "title": "Beamtinnen und Beamte der Laufbahn der Fachrichtung Bildung und Kultur mit dem fachlichen Schwerpunkt Bildungsdienst"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "12c9610a82c732f8ab53178e24658e58c4d2347d94f795a9f1a670d867d978de",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 144a",
+        "title": "Lehrkräfte",
+        "children": [
+          {
+            "type": "paragraphText",
+            "text": "Lehrkräfte an öffentlichen Schulen dürfen nach dem 31. Dezember 2026 nicht erstmals in ein Beamtenverhältnis berufen werden. Dies gilt auch für Schulleiter:innen sowie deren Stellvertretungen."
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 17",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 165",
+        "title": "Verwaltungsvorschriften"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "d8faae04d85f25287771d084dfe3f7649bb0b306a4f9fc3888e300502c9cef1f",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 165a",
+        "title": "Unmittelbare Anwendung der Neuordnung auf bestehende Beamtenverhältnisse",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Die Beschränkungen der Besoldungsentwicklung, der besonderen Besoldungsbestandteile und der Versorgungsberechnung nach diesem Gesetz gelten ab dem 1. Januar 2027 auch für vor diesem Zeitpunkt begründete Beamtenverhältnisse, soweit dieses Gesetz nichts anderes bestimmt.",
+            "level": 0,
+            "listId": "2dulbpcnmbv6",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Aus einer vor dem 1. Januar 2027 erreichten Erfahrungsstufe, einer Anwartschaft auf einen späteren Stufenaufstieg oder einer früheren Laufbahnbefähigung entsteht kein Anspruch auf einen weiteren, nach diesem Gesetz ausgeschlossenen Stufenaufstieg oder eine automatische Beförderung.",
+            "level": 0,
+            "listId": "2dulbpcnmbv6",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die zuständigen Dienstbehörden prüfen sämtliche Beamtenfunktionen bis zum 31. März 2027 auf ihre Erforderlichkeit nach § 3a. Bereits ab dem 1. Januar 2027 dürfen Beamtenplanstellen nur neu besetzt werden, wenn eine entsprechende Funktionsfeststellung vorliegt.",
+            "level": 0,
+            "listId": "2dulbpcnmbv6",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Ein vor dem 1. Januar 2027 eingeleitetes Auswahlverfahren begründet keinen Anspruch auf Ernennung nach dem bis zum 31. Dezember 2026 geltenden Recht.",
+            "level": 0,
+            "listId": "2dulbpcnmbv6",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 2 Nummer 18",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

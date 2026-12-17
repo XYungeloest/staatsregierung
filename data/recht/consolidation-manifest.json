@@ -1,15 +1,25 @@
 {
-  "generatedAt": "2026-11-18T20:09:56.335Z",
+  "generatedAt": "2026-12-16T14:51:32.911Z",
   "baselineSnapshotDate": "2023-11-01",
   "counts": {
-    "recognizedAmendmentActs": 93,
-    "recognizedTargetNorms": 140,
-    "completeTargetNorms": 139,
+    "recognizedAmendmentActs": 104,
+    "recognizedTargetNorms": 151,
+    "completeTargetNorms": 150,
     "blockedSourceConflicts": 1,
     "missingPrimarySources": 0
   },
   "templateProblems": [],
   "ambiguousFindings": [
+    {
+      "amendmentAct": "aenderung-foerderrichtlinie-darlehen-fuer-den-mittelstand",
+      "candidate": "Förderrichtlinie",
+      "evidence": "Gliederungsüberschrift"
+    },
+    {
+      "amendmentAct": "aenderung-foerderrichtlinie-innostartbonus",
+      "candidate": "Förderrichtlinie",
+      "evidence": "Gliederungsüberschrift"
+    },
     {
       "amendmentAct": "boden-und-naturvermoegensgesetz",
       "candidate": "Nutzung",
@@ -36,6 +46,11 @@
       "evidence": "Gliederungsüberschrift"
     },
     {
+      "amendmentAct": "foerderrichtlinie-gewerbehoefe",
+      "candidate": "Nutzung und Rückforderung",
+      "evidence": "Gliederungsüberschrift"
+    },
+    {
       "amendmentAct": "fuenftes-gesetz-zur-grossen-staatsreform",
       "candidate": "Ostdeutschen Daseinsvorsorgegesetzes",
       "evidence": "Gliederungsüberschrift"
@@ -43,11 +58,6 @@
     {
       "amendmentAct": "fuenftes-gesetz-zur-grossen-staatsreform",
       "candidate": "Ostdeutschen Landesantidiskriminierungsgesetzes",
-      "evidence": "Gliederungsüberschrift"
-    },
-    {
-      "amendmentAct": "fuenftes-gesetz-zur-grossen-staatsreform",
-      "candidate": "Vergesellschaftungsrahmengesetzes",
       "evidence": "Gliederungsüberschrift"
     },
     {
@@ -239,7 +249,8 @@
       "title": "Besonderes Gesetz über den Schutz des gemeinwirtschaftlichen Vermögens und des Volkseigentums",
       "aliases": [
         "Besonderes Gesetz über den Schutz des gemeinwirtschaftlichen Vermögens und des Volkseigentums",
-        "Gemeinvermögensschutzgesetz"
+        "Gemeinvermögensschutzgesetz",
+        "Gemeinvermögensschutzgesetzes"
       ],
       "revosaxLawId": null,
       "baselineUrl": null,
@@ -267,11 +278,20 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-10-15"
+        },
+        {
+          "slug": "ausbau-oeffentliche-gastronomie",
+          "title": "Gesetz zum Ausbau der öffentlichen Gastronomie und zur Vergesellschaftung von Produktionsmitteln der Systemgastronomie",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
         }
       ],
       "correctionActs": [],
       "effectiveDates": [
-        "2026-10-15"
+        "2026-10-15",
+        "2026-12-15"
       ],
       "status": "complete",
       "problems": [],
@@ -392,6 +412,114 @@
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
     },
     {
+      "canonicalSlug": "foerderrichtlinie-darlehen-fuer-den-mittelstand",
+      "title": "Förderrichtlinie Darlehen für den Mittelstand",
+      "aliases": [
+        "Förderrichtlinie Darlehen für den Mittelstand",
+        "Richtlinie des Ostdeutschen Staatsministeriums für Wirtschaft, Arbeit und Verkehr zur Förderung des Mittelstands durch Darlehen",
+        "Richtlinie des Sächsischen Staatsministeriums für Wirtschaft, Arbeit und Verkehr zur Förderung des Mittelstands durch Darlehen"
+      ],
+      "revosaxLawId": "20101",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/20101.1",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2023-07-08",
+      "sourceValidTo": "2024-02-15",
+      "sourceSha256": "25db4adb97a220c1eb9036c6ef7cce82c9138242696ec202067c40dd6131108f",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "foerderrichtlinie-darlehen-fuer-den-mittelstand",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-foerderrichtlinie-darlehen-fuer-den-mittelstand",
+          "title": "Richtlinie des Staatsrates für Überfluss zur Änderung der Förderrichtlinie Darlehen für den Mittelstand",
+          "effectiveDate": "2027-02-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-02-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-02-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "foerderrichtlinie-innostartbonus",
+      "title": "Förderrichtlinie InnoStartBonus",
+      "aliases": [
+        "Förderrichtlinie InnoStartBonus",
+        "Richtlinie des Ostdeutschen Staatsministeriums für Wirtschaft, Arbeit und Verkehr über die Gewährung von Zuwendungen für innovative Unternehmensgründungen",
+        "Richtlinie des Ostdeutschen Staatsministeriums für Wirtschaft, Arbeit und Verkehr über die Gewährung von Zuwendungen für innovative Unternehmensgründungen (Förderrichtlinie InnoStartBonus)",
+        "Richtlinie des Sächsischen Staatsministeriums für Wirtschaft, Arbeit und Verkehr über die Gewährung von Zuwendungen für innovative Unternehmensgründungen"
+      ],
+      "revosaxLawId": "19536",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/19536.1",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2022-02-04",
+      "sourceValidTo": null,
+      "sourceSha256": "6f2206e3625b2278c12518f48b4adcb6603668e60f8e79292f7e5b5a58ff8d8f",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "foerderrichtlinie-innostartbonus",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-foerderrichtlinie-innostartbonus",
+          "title": "Richtlinie des Staatsrates für Überfluss zur Änderung der Förderrichtlinie InnoStartBonus",
+          "effectiveDate": "2027-02-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-02-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-02-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "forderrichtlinie-zur-vergabe-zum-meisterkredit",
+      "title": "Förderrichtlinie zur Vergabe zum Meisterkredit",
+      "aliases": [
+        "Förderrichtlinie Meisterkredit 2025",
+        "Förderrichtlinie zur Vergabe zum Meisterkredit"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "forderrichtlinie-zur-vergabe-zum-meisterkredit",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "foerderrichtlinie-meisterkredit",
+          "title": "Gemeinsame Richtlinie der Staatsräte für Überfluss und Wahrheit über die Förderung des Erwerbs des Meistertitels (Förderrichtlinie Meisterkredit)",
+          "effectiveDate": "2027-02-01",
+          "detectedType": "foerderrichtlinie",
+          "typeCorrectionNeeded": true,
+          "targetEffectiveDate": "2027-02-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-02-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
       "canonicalSlug": "polizeibeschwerdestellengesetz",
       "title": "Gesetz über Aufgaben, Befugnisse und Verfahren der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle",
       "aliases": [
@@ -426,6 +554,8 @@
       "canonicalSlug": "energie-und-waermefinanzierungsgesetz",
       "title": "Gesetz über das Sondervermögen Energie- und Wärmevergesellschaftung",
       "aliases": [
+        "Energie- und Wärmefinanzierungsgesetz",
+        "EnWärmeFinG",
         "Gesetz über das Sondervermögen Energie- und Wärmevergesellschaftung"
       ],
       "revosaxLawId": null,
@@ -446,9 +576,20 @@
           "typeCorrectionNeeded": false
         }
       ],
-      "amendmentActs": [],
+      "amendmentActs": [
+        {
+          "slug": "windenergie-und-energiegesellschaft",
+          "title": "Gesetz zur Stärkung der öffentlichen Windenergieerzeugung und zur Errichtung der Ostdeutschen Energiegesellschaft",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
+        }
+      ],
       "correctionActs": [],
-      "effectiveDates": [],
+      "effectiveDates": [
+        "2026-12-15"
+      ],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -489,7 +630,8 @@
       "title": "Gesetz über den allgemeinen Rahmen der Vergesellschaftung",
       "aliases": [
         "Gesetz über den allgemeinen Rahmen der Vergesellschaftung",
-        "Vergesellschaftungsrahmengesetz"
+        "Vergesellschaftungsrahmengesetz",
+        "Vergesellschaftungsrahmengesetzes"
       ],
       "revosaxLawId": null,
       "baselineUrl": null,
@@ -525,12 +667,21 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-10-15"
+        },
+        {
+          "slug": "ausbau-oeffentliche-gastronomie",
+          "title": "Gesetz zum Ausbau der öffentlichen Gastronomie und zur Vergesellschaftung von Produktionsmitteln der Systemgastronomie",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
         }
       ],
       "correctionActs": [],
       "effectiveDates": [
         "2026-09-12",
-        "2026-10-15"
+        "2026-10-15",
+        "2026-12-15"
       ],
       "status": "complete",
       "problems": [],
@@ -766,7 +917,9 @@
       "canonicalSlug": "rechnungshofgesetz-2026",
       "title": "Gesetz über den Rechnungshof des Freistaates Ostdeutschland",
       "aliases": [
-        "Gesetz über den Rechnungshof des Freistaates Ostdeutschland"
+        "Gesetz über den Rechnungshof des Freistaates Ostdeutschland",
+        "Rechnungshofgesetz",
+        "RHG"
       ],
       "revosaxLawId": null,
       "baselineUrl": null,
@@ -786,9 +939,20 @@
           "typeCorrectionNeeded": false
         }
       ],
-      "amendmentActs": [],
+      "amendmentActs": [
+        {
+          "slug": "dienstrechtsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
       "correctionActs": [],
-      "effectiveDates": [],
+      "effectiveDates": [
+        "2027-01-01"
+      ],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -1113,6 +1277,37 @@
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
     },
     {
+      "canonicalSlug": "voelkerfreundschaftsgesetz",
+      "title": "Gesetz über die Förderung der Völkerfreundschaft und der internationalen Partnerschaften des Freistaates Ostdeutschland",
+      "aliases": [
+        "Gesetz über die Förderung der Völkerfreundschaft und der internationalen Partnerschaften des Freistaates Ostdeutschland"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "voelkerfreundschaftsgesetz",
+      "enactingActs": [
+        {
+          "slug": "einfuehrung-voelkerfreundschaftsgesetz",
+          "title": "Gesetz über die Förderung der Völkerfreundschaft und der internationalen Partnerschaften des Freistaates Ostdeutschland",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
       "canonicalSlug": "athletenfoerder-und-versorgungsgesetz",
       "title": "Gesetz über die Förderung und die Versorgung der Athleten",
       "aliases": [
@@ -1147,7 +1342,9 @@
       "canonicalSlug": "handelsorganisationsgesetz",
       "title": "Gesetz über die Handelsorganisation Ost",
       "aliases": [
-        "Gesetz über die Handelsorganisation Ost"
+        "Gesetz über die Handelsorganisation Ost",
+        "Handelsorganisationsgesetz",
+        "HOG"
       ],
       "revosaxLawId": null,
       "baselineUrl": null,
@@ -1167,9 +1364,20 @@
           "typeCorrectionNeeded": false
         }
       ],
-      "amendmentActs": [],
+      "amendmentActs": [
+        {
+          "slug": "ausbau-oeffentliche-gastronomie",
+          "title": "Gesetz zum Ausbau der öffentlichen Gastronomie und zur Vergesellschaftung von Produktionsmitteln der Systemgastronomie",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
+        }
+      ],
       "correctionActs": [],
-      "effectiveDates": [],
+      "effectiveDates": [
+        "2026-12-15"
+      ],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -1382,7 +1590,9 @@
       "canonicalSlug": "volkspolizeiorganisationsgesetz",
       "title": "Gesetz über die Organisation der Volkspolizei des Freistaates Ostdeutschland",
       "aliases": [
-        "Gesetz über die Organisation der Volkspolizei des Freistaates Ostdeutschland"
+        "Gesetz über die Organisation der Volkspolizei des Freistaates Ostdeutschland",
+        "Volkspolizeiorganisationsgesetz",
+        "VPOG"
       ],
       "revosaxLawId": null,
       "baselineUrl": null,
@@ -1402,9 +1612,20 @@
           "typeCorrectionNeeded": false
         }
       ],
-      "amendmentActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-volkspolizeiorganisationsgesetz",
+          "title": "Gesetz zur Änderung des Volkspolizeiorganisationsgesetzes",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
+        }
+      ],
       "correctionActs": [],
-      "effectiveDates": [],
+      "effectiveDates": [
+        "2026-12-15"
+      ],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -1587,6 +1808,37 @@
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
     },
     {
+      "canonicalSlug": "staatssekretaersgesetz",
+      "title": "Gesetz über die Rechtsstellung der Staatssekretär:innen",
+      "aliases": [
+        "Gesetz über die Rechtsstellung der Staatssekretär:innen"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "staatssekretaersgesetz",
+      "enactingActs": [
+        {
+          "slug": "dienstrechtsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
       "canonicalSlug": "ostdeutsches-sicherheitsgesetz",
       "title": "Gesetz über die Sicherheitsarchitektur und die Krisenbewältigung im Freistaat Ostdeutschland (Ostdeutsches Sicherheitsgesetz)",
       "aliases": [
@@ -1621,7 +1873,11 @@
       "canonicalSlug": "ostdeutsches-tariftreueund-vergabegesetz",
       "title": "Gesetz über die Sicherung von Sozialstandards, Tariftreue und fairen Löhnen bei der Vergabe öffentlicher Aufträge im Ostdeutschen Freistaat",
       "aliases": [
-        "Gesetz über die Sicherung von Sozialstandards, Tariftreue und fairen Löhnen bei der Vergabe öffentlicher Aufträge im Ostdeutschen Freistaat"
+        "Gesetz über die Sicherung von Sozialstandards, Tariftreue und fairen Löhnen bei der Vergabe öffentlicher Aufträge im Ostdeutschen Freistaat",
+        "Ostdeutsche Tariftreue- und Vergabegesetz",
+        "Ostdeutsche Vergabegesetz",
+        "Ostdeutsches Tariftreue- und Vergabegesetz",
+        "OstTVgGe"
       ],
       "revosaxLawId": null,
       "baselineUrl": null,
@@ -1641,9 +1897,20 @@
           "typeCorrectionNeeded": false
         }
       ],
-      "amendmentActs": [],
+      "amendmentActs": [
+        {
+          "slug": "mittelstand-und-selbstaendigkeit",
+          "title": "Gesetz zur Stärkung des Mittelstands und zur Absicherung selbständiger Erwerbstätigkeit",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-02-01"
+        }
+      ],
       "correctionActs": [],
-      "effectiveDates": [],
+      "effectiveDates": [
+        "2027-02-01"
+      ],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -1780,11 +2047,20 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-02-01"
+        },
+        {
+          "slug": "mittelstand-und-selbstaendigkeit",
+          "title": "Gesetz zur Stärkung des Mittelstands und zur Absicherung selbständiger Erwerbstätigkeit",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
         }
       ],
       "correctionActs": [],
       "effectiveDates": [
-        "2026-02-01"
+        "2026-02-01",
+        "2026-12-15"
       ],
       "status": "complete",
       "problems": [],
@@ -1905,6 +2181,37 @@
       "effectiveDates": [
         "2026-09-12"
       ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "selbstaendigenhilfegesetz",
+      "title": "Gesetz über ergänzende Hilfen bei Mutterschaft und Krankheit für selbständig Tätige",
+      "aliases": [
+        "Gesetz über ergänzende Hilfen bei Mutterschaft und Krankheit für selbständig Tätige"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "selbstaendigenhilfegesetz",
+      "enactingActs": [
+        {
+          "slug": "mittelstand-und-selbstaendigkeit",
+          "title": "Gesetz zur Stärkung des Mittelstands und zur Absicherung selbständiger Erwerbstätigkeit",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -2432,11 +2739,20 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-09-12"
+        },
+        {
+          "slug": "windenergie-und-energiegesellschaft",
+          "title": "Gesetz zur Stärkung der öffentlichen Windenergieerzeugung und zur Errichtung der Ostdeutschen Energiegesellschaft",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
         }
       ],
       "correctionActs": [],
       "effectiveDates": [
-        "2026-09-12"
+        "2026-09-12",
+        "2026-12-15"
       ],
       "status": "complete",
       "problems": [],
@@ -2480,6 +2796,43 @@
       "correctionActs": [],
       "effectiveDates": [
         "2026-09-12"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank",
+      "title": "Gesetz zur Errichtung der Sächsischen Aufbaubank – Förderbank –",
+      "aliases": [
+        "Gesetz zur Errichtung der Ostdeutschen Aufbaubank – Förderbank –",
+        "Gesetz zur Errichtung der Ostdeutschen Aufbaubank – Förderbank – (FördbankG)",
+        "Gesetz zur Errichtung der Sächsischen Aufbaubank – Förderbank –",
+        "Gesetzes zur Errichtung der Ostdeutschen Aufbaubank – Förderbank –"
+      ],
+      "revosaxLawId": "3479",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/3479",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2018-05-25",
+      "sourceValidTo": null,
+      "sourceSha256": "f5dfa170f4e2593d17057b3ef4bd00dbe0ff8b4db7dc79c91b5d7010471809a9",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "mittelstand-und-selbstaendigkeit",
+          "title": "Gesetz zur Stärkung des Mittelstands und zur Absicherung selbständiger Erwerbstätigkeit",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-15"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2026-12-15"
       ],
       "status": "complete",
       "problems": [],
@@ -2587,6 +2940,37 @@
       "effectiveDates": [
         "2026-09-12"
       ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "jugendaustauschgesetz",
+      "title": "Gesetz zur Förderung des internationalen Jugend- und Schüler:innenaustauschs im Freistaat Ostdeutschland",
+      "aliases": [
+        "Gesetz zur Förderung des internationalen Jugend- und Schüler:innenaustauschs im Freistaat Ostdeutschland"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "jugendaustauschgesetz",
+      "enactingActs": [
+        {
+          "slug": "einfuehrung-jugendaustauschgesetz",
+          "title": "Gesetz zur Förderung des internationalen Jugend- und Schüler:innenaustauschs im Freistaat Ostdeutschland",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -2730,6 +3114,37 @@
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
     },
     {
+      "canonicalSlug": "nachbarschaftsgesetz",
+      "title": "Gesetz zur Stärkung der Nachbarsprachen und der grenzüberschreitenden Zusammenarbeit mit der Republik Polen und der Tschechischen Republik",
+      "aliases": [
+        "Gesetz zur Stärkung der Nachbarsprachen und der grenzüberschreitenden Zusammenarbeit mit der Republik Polen und der Tschechischen Republik"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "nachbarschaftsgesetz",
+      "enactingActs": [
+        {
+          "slug": "einfuehrung-nachbarschaftsgesetz",
+          "title": "Gesetz zur Stärkung der Nachbarsprachen und der grenzüberschreitenden Zusammenarbeit mit der Republik Polen und der Tschechischen Republik",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
       "canonicalSlug": "energie-und-waermevergesellschaftungsgesetz",
       "title": "Gesetz zur Überführung von Energie- und Wärmeinfrastruktur in Gemeineigentum",
       "aliases": [
@@ -2768,6 +3183,37 @@
       "effectiveDates": [
         "2026-09-12"
       ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "systemgastronomie-vergesellschaftungsgesetz",
+      "title": "Gesetz zur Überführung von Produktionsmitteln der Systemgastronomie in Gemeineigentum",
+      "aliases": [
+        "Gesetz zur Überführung von Produktionsmitteln der Systemgastronomie in Gemeineigentum"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "systemgastronomie-vergesellschaftungsgesetz",
+      "enactingActs": [
+        {
+          "slug": "ausbau-oeffentliche-gastronomie",
+          "title": "Gesetz zum Ausbau der öffentlichen Gastronomie und zur Vergesellschaftung von Produktionsmitteln der Systemgastronomie",
+          "effectiveDate": "2026-12-15",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -2972,7 +3418,7 @@
       ],
       "status": "blocked-source-conflict",
       "problems": [
-        "Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts ordnet eine Fortgeltung unter Maßgaben an, verweist für die Durchführungsverordnung jedoch auf § 17 OHzG (Ordnungswidrigkeiten) statt auf die Verordnungsermächtigung in § 19. Auch die Verweise auf entsprechende neue Vorschriften werden nicht einzeln zugeordnet. Die unstreitige Nichtanwendung der Regeln über das große Staatswappen und die Höchstfrist 31. Dezember 2026 sind als Anwendungshinweis erfasst; eine vollständig konsolidierte Fassung wird bis zur Quellenklärung nicht erzeugt.",
+        "Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts ordnet eine Fortgeltung unter Maßgaben an, verweist für die Durchführungsverordnung jedoch auf § 17 OHzG (Ordnungswidrigkeiten) statt auf die Verordnungsermächtigung in § 19. Auch die Verweise auf entsprechende neue Vorschriften werden nicht einzeln zugeordnet. Die unstreitige Nichtanwendung der Regeln über das große Staatswappen und die Höchstfrist 31. Dezember 2026 sind als Anwendungshinweis erfasst; eine vollständig konsolidierte Fassung wird bis zur Quellenklärung nicht erzeugt. Die Sperre betrifft nur die Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; ab 1. Januar 2027 gilt die auf § 19 OHzG gestützte Ostdeutsche Hoheitszeichenverordnung (OGVBl. 2026 Nr. 114).",
         "Fassungsfolge ist nicht vollständig oder besitzt lückenhafte Intervalle."
       ],
       "nextAction": "Quellenkonflikt fachlich klären; bis dahin keine Konsolidierung."
@@ -4030,6 +4476,7 @@
       "title": "Sächsisches Beamtengesetz",
       "aliases": [
         "Landesbeamtengesetz",
+        "Ostdeutsche Beamtengesetz",
         "Ostdeutsches Beamtengesetz",
         "Sächsisches Beamtengesetz"
       ],
@@ -4040,7 +4487,37 @@
       "sourceValidTo": "2023-12-31",
       "sourceSha256": "9e11330634a8bd9e6b396b20c201ad19c52fc538285bcc6e71a3f8e1387c0dd2",
       "historicalNonConsolidatable": false,
-      "editorialResolutions": [],
+      "editorialResolutions": [
+        {
+          "id": "dienstrecht-2026-beforderung",
+          "status": "resolved-source-conflict",
+          "decisionDate": "2026-12-15",
+          "issue": "Artikel 2 Nummer 7 Buchstabe c (OGVBl. 2026 Nr. 100 S. 6) nennt Absatz 6. Vor der Umnummerierung steht der bezeichnete Wortlaut in § 27 Absatz 8.",
+          "publishedText": "In Absatz 6 werden die Wörter ,,Absatz 4 und Absatz 5 Satz 1 finden” durch die Wörter ,,Absatz 3 findet” ersetzt.",
+          "resolvedApplication": "Den bisherigen Absatz 8 nach den Aufhebungen und der Umnummerierung als Absatz 6 führen und darin „Absatz 3 findet“ einsetzen.",
+          "rationale": "Die Buchstaben a bis c greifen in der verkündeten Reihenfolge ineinander. Die Verweise im neuen Absatz 4 und 5 sind nicht Gegenstand des Ersetzungsbefehls.",
+          "evidence": [
+            "Gesetze/OGVBl. 2026 Nr. 100.html",
+            "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+            "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
+          ]
+        },
+        {
+          "id": "dienstrecht-2026-politische-beamte",
+          "status": "resolved-source-conflict",
+          "decisionDate": "2026-12-15",
+          "issue": "Artikel 2 Nummer 10 (OGVBl. 2026 Nr. 100 S. 7) nennt die übergeleitete Landtagsbezeichnung. Im sächsischen Ausgangstext steht „beim Sächsischen Landtag“.",
+          "publishedText": "In § 57 werden die Wörter „der Staatssekretärinnen und Staatssekretäre, “ gestrichen und die Wörter „beim Ostdeutschen Landtag“ durch die Wörter „bei der Volkskammer“ ersetzt.",
+          "resolvedApplication": "In § 57 den Eintrag für Staatssekretär:innen streichen und „beim Sächsischen Landtag“ durch „bei der Volkskammer“ ersetzen.",
+          "rationale": "Der Änderungsbefehl betrifft die einzige Nennung des Landtags in § 57. Die Rechtsüberleitung folgt erst nach der Konsolidierung.",
+          "evidence": [
+            "Gesetze/OGVBl. 2026 Nr. 100.html",
+            "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+            "data/recht/sources/revosax/landesbeamtengesetz/13871.15.html",
+            "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
+          ]
+        }
+      ],
       "existingStemNormSlug": "landesbeamtengesetz",
       "enactingActs": [],
       "amendmentActs": [
@@ -4051,11 +4528,56 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-07-21"
+        },
+        {
+          "slug": "dienstrechtsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
         }
       ],
       "correctionActs": [],
       "effectiveDates": [
-        "2026-07-21"
+        "2026-07-21",
+        "2027-01-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "ostdeutsches-beamtenversorgungsgesetz",
+      "title": "Sächsisches Beamtenversorgungsgesetz",
+      "aliases": [
+        "Ostdeutsche Beamtenversorgungsgesetz",
+        "Ostdeutsches Beamtenversorgungsgesetz",
+        "Sächsisches Beamtenversorgungsgesetz"
+      ],
+      "revosaxLawId": "13873",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/13873.17",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2023-08-01",
+      "sourceValidTo": "2023-12-31",
+      "sourceSha256": "e0ec7cd1d5e75fb2242e96958c0682957a8ab6f2d77a43debad575182110da5a",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "ostdeutsches-beamtenversorgungsgesetz",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "dienstrechtsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-01"
       ],
       "status": "complete",
       "problems": [],
@@ -4065,6 +4587,7 @@
       "canonicalSlug": "ostdeutsches-besoldungsgesetz",
       "title": "Sächsisches Besoldungsgesetz",
       "aliases": [
+        "Ostdeutsche Besoldungsgesetz",
         "Ostdeutsches Besoldungsgesetz",
         "Sächsisches Besoldungsgesetz"
       ],
@@ -4075,7 +4598,22 @@
       "sourceValidTo": "2023-12-31",
       "sourceSha256": "67f7821240952763b3c1b316fae3f949ce1063cfce669f9617507fdc85a2ee61",
       "historicalNonConsolidatable": false,
-      "editorialResolutions": [],
+      "editorialResolutions": [
+        {
+          "id": "dienstrecht-2026-besoldungsanlagen",
+          "status": "resolved-source-conflict",
+          "decisionDate": "2026-12-15",
+          "issue": "Die Überschriften der Anhänge 1 und 2 nennen Artikel 3 Nummer 8 und 9 (OGVBl. 2026 Nr. 100 S. 26 und 30). Die Anlagenbefehle stehen in Nummer 9 und 10 (S. 17).",
+          "publishedText": "Die Anlagen 5, 6 und 9 erhalten die aus Anhang 1 zu diesem Gesetz ersichtliche Fassung. Nach Anlage 10 werden die Anlagen 11 und 12 in der aus Anhang 2 zu diesem Gesetz ersichtlichen Fassung eingefügt.",
+          "resolvedApplication": "Anhang 1 nach Nummer 9 für die Anlagen 5, 6 und 9 und Anhang 2 nach Nummer 10 für die neuen Anlagen 11 und 12 verwenden.",
+          "rationale": "Die Befehle benennen alle fünf Anlagen und den jeweiligen Anhang ausdrücklich. Nummer 8 fügt § 94b ein.",
+          "evidence": [
+            "Gesetze/OGVBl. 2026 Nr. 100.html",
+            "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+            "content/normen/ostdeutsches-besoldungsgesetz/versions/2026-12-01.json"
+          ]
+        }
+      ],
       "existingStemNormSlug": "ostdeutsches-besoldungsgesetz",
       "enactingActs": [],
       "amendmentActs": [
@@ -4086,6 +4624,14 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-12-01"
+        },
+        {
+          "slug": "dienstrechtsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
         },
         {
           "slug": "ost-sicherheitsreform-anpassungsgesetz",
@@ -4330,6 +4876,14 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-07-21"
+        },
+        {
+          "slug": "dienstrechtsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
         },
         {
           "slug": "kostenfreie-kindheit-und-soziale-teilhabe",
@@ -5454,6 +6008,14 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-09-12"
+        },
+        {
+          "slug": "dienstrechtsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
         }
       ],
       "correctionActs": [
@@ -5469,7 +6031,8 @@
         "2026-01-28",
         "2026-03-24",
         "2026-07-21",
-        "2026-09-12"
+        "2026-09-12",
+        "2027-01-01"
       ],
       "status": "complete",
       "problems": [],

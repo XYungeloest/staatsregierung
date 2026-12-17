@@ -191,8 +191,15 @@ lawA11yTest('Zum Seitenanfang ist im gescrollten Zustand zugänglich', async ({ 
   const consent = page.locator('[data-analytics-consent-reject]');
   if (await consent.isVisible()) await consent.click();
   await page.locator('.norm-document').evaluate((element) => { (element as HTMLElement).style.minHeight = '5000px'; });
-  // Der Knopf erscheint erst nach zwei Bildschirmhöhen.
-  await page.evaluate(() => window.scrollTo(0, 2 * window.innerHeight + 200));
+  // Ab zwei Bildschirmhöhen erscheint der Knopf. An einer Einheit ausrichten,
+  // damit das Amtsband bei der Messung keine Werkzeugzeile anschneidet.
+  await page.evaluate(() => {
+    const threshold = 2 * window.innerHeight + 200;
+    const unit = Array.from(document.querySelectorAll<HTMLElement>('[data-norm-unit][id]'))
+      .find((el) => window.scrollY + el.getBoundingClientRect().top >= threshold);
+    if (unit) unit.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else window.scrollTo({ top: threshold, behavior: 'instant' });
+  });
   const button = page.getByRole('button', { name: 'Zum Seitenanfang', exact: true });
   await expect(button).toBeVisible();
   await button.focus();
@@ -212,9 +219,10 @@ lawA11yTest('Der geöffnete Verlauf einer Einheit ist zugänglich', async ({ pag
   await expect(details).toHaveCount(1);
   await details.locator('summary').click();
   await expect(details.locator('.norm-unit__history-list li').first()).toBeVisible();
-  // Geprüft wird die geöffnete Einheit, nicht die zufällige Scrollposition nach dem Klick: liegt
-  // ihre Werkzeugzeile unter dem fixierten Kopf, meldet axe sie sonst als verdeckt.
-  await details.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  // Nur so weit scrollen, wie es der offene Verlauf erfordert. Zentrieren
+  // kann die Quellenlinks der vorigen Einheit genau unter das Amtsband schieben.
+  await details.evaluate((element) => element.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
+  await expect(details.locator('.norm-unit__history-list li').first()).toBeInViewport();
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations).toEqual([]);

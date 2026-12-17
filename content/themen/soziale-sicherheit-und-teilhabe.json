@@ -7,7 +7,7 @@
   "cluster": "bildung-gesellschaft",
   "priority": 57,
   "featured": false,
-  "updatedAt": "2026-10-15",
+  "updatedAt": "2026-12-16",
   "knowledgeProjectRefs": [
     "project-soziale-grundversorgung",
     "project-kostenfreie-kindheit-teilhabe"
@@ -151,6 +151,18 @@
       "label": "Ostdeutsches Krankenhausgesetz",
       "normSlug": "ostdeutsches-krankenhausgesetz",
       "group": "gesundheitsversorgung"
+    },
+    {
+      "label": "Teilhabepassverordnung",
+      "normSlug": "teilhabepassverordnung",
+      "group": "teilhabe-und-kultur",
+      "note": "Ab 1. Januar 2027 wird der Teilhabepass Ost von Amts wegen und kostenlos ausgestellt. Auf Wunsch gibt es einen analogen Nachweis, ohne Benutzerkonto und ohne digitales Endgerät."
+    },
+    {
+      "label": "Ausgabe des Teilhabepasses Ost",
+      "normSlug": "bekanntmachung-teilhabepass-ost",
+      "group": "teilhabe-und-kultur",
+      "note": "Erklärt die Ausgabe ohne Antrag, wie ein kostenloser analoger Nachweis auch persönlich oder telefonisch verlangt werden kann und wie Kultur- und Sportangebote einbezogen werden."
     }
   ],
   "faq": [],

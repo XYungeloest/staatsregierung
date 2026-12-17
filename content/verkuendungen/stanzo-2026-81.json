@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2026-81",
+  "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 81",
+  "year": 2026,
+  "issue": "81",
+  "date": "2026-12-16",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2026-81.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 81.html",
+      "sha256": "e95d49b4f342a4256f49af2c06671995db901662bd608503058663209f024a04",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-16",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 81.pdf",
+      "sha256": "eea829de55a8d88e7da88d7b0b7ea80ccd66a61398e38d45856aa89019b55d63",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-16",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 81.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "go-beschwerdestelle",
+      "title": "Geschäftsordnung der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle bei der Volkskammer (GO Beschwerdestelle)",
+      "type": "verwaltungsvorschrift",
+      "citation": "Geschäftsordnung vom 16. Dezember 2026 (StAnzO. 2026 Nr. 81 S. 2)",
+      "pages": "2–4",
+      "documentDate": "2026-12-16",
+      "normSlug": "go-beschwerdestelle",
+      "versionId": "2026-12-17"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import {
   EINZELPLAN_KATEGORIEN,
   PROJEKT_STATUS,
   RECHTSBEZUG_ARTEN,
+  haushaltsNormstatus,
   braucheBezeichnungsfassung,
   enthaeltPaarform,
   findeMetabegriffeOeffentlich,
@@ -299,7 +300,7 @@ function metaProblem(problems, label, at, text) {
 function normStatus(contentRoot, slug) {
   try {
     const meta = JSON.parse(readFileSync(join(contentRoot, 'normen', slug, 'meta.json'), 'utf8'));
-    return typeof meta?.status === 'string' ? meta.status : null;
+    return haushaltsNormstatus(meta);
   } catch {
     return null;
   }
@@ -336,7 +337,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       problems.add(`${label}: ${feld} „${text.slice(0, 120)}“ ist nicht klassifiziert (anzeige: öffentliche Formulierung oder null)`);
     }
     if (fehlend.length > 20) problems.add(`${label}: … sowie ${fehlend.length - 20} weitere nicht klassifizierte ${feld}-Texte`);
-    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere'] : ['anzeige'];
+    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis'] : ['anzeige'];
     for (const [text, eintrag] of Object.entries(klassifikation)) {
       const at = `${feld} „${text.slice(0, 120)}“`;
       if (!texte[feld].has(text)) problems.add(`${label}: ${at} kommt im Snapshot nicht vor (veraltete Klassifikation entfernen)`);
@@ -346,6 +347,10 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       }
       for (const key of Object.keys(eintrag)) {
         if (!erlaubteFelder.includes(key)) problems.add(`${label}: ${at} hat das unbekannte Feld „${key}“`);
+      }
+      if (eintrag.hinweis !== undefined) {
+        if (!nonEmptyString(eintrag.hinweis) || !eintrag.anzeige) problems.add(`${label}: ${at} ungültiger Hinweis`);
+        else metaProblem(problems, label, `${at} → hinweis`, eintrag.hinweis);
       }
       if (eintrag.anzeige === null) {
         if (eintrag.normSlug !== undefined || eintrag.art !== undefined || eintrag.weitere !== undefined) {

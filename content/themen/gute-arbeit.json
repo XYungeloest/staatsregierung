@@ -2,22 +2,26 @@
   "slug": "gute-arbeit",
   "title": "Gute Arbeit",
   "pageType": "compact",
-  "teaser": "Welche Regeln für öffentliche Aufträge und Bildungsfreistellung gelten und welche Änderungen der 15-Punkte-Plan vorsieht.",
-  "status": "geplant",
+  "teaser": "Welche Regeln für öffentliche Aufträge und Bildungsfreistellung gelten und wann Selbständige bei Mutterschaft oder Krankheit Hilfe erhalten können.",
+  "status": "in-umsetzung",
   "cluster": "wirtschaft-arbeit",
   "priority": 58,
   "featured": false,
-  "updatedAt": "2026-09-12",
+  "updatedAt": "2026-12-16",
   "knowledgeProjectRefs": [],
   "beschlossen": [
-    "Der 15-Punkte-Plan II nennt Tarifbindung, Mitbestimmung und Beratung für Beschäftigtenvertretungen als Ziele für ein Gute-Arbeit-Gesetz."
+    "Der 15-Punkte-Plan II nennt Tarifbindung, Mitbestimmung und Beratung für Beschäftigtenvertretungen als Ziele für ein Gute-Arbeit-Gesetz.",
+    "Ab 15. Dezember 2026 gelten neue Regeln für öffentliche Aufträge. Am 1. Februar 2027 ändern sich die Nachweise zur Tariftreue. Ab 1. März 2027 können Selbständige bei Mutterschaft oder vorübergehender Arbeitsunfähigkeit wegen Krankheit persönliche Sicherungshilfe und Betriebshilfe beantragen.",
+    "Ab 1. Februar 2027 fördert der Freistaat Gründungen, Betriebsübernahmen, den Erwerb des Meistertitels sowie Handwerks- und Gewerbehöfe nach neuen Förderrichtlinien. Der InnoStartBonus steigt auf 1 500 Euro monatlich, Mikrodarlehen sind bis 50 000 Euro möglich, und ein Nachfolgedarlehen kommt hinzu."
   ],
   "geltendesRecht": [
     "Das Tariftreue- und Vergabegesetz gilt seit dem 1. Februar 2026. Bei Aufträgen im Geltungsbereich müssen Unternehmen die vorgeschriebenen Arbeitsbedingungen einhalten.",
-    "Seit dem 12. September 2026 gewährleistet die Verfassung das Recht auf Arbeit, freie Wahl des Arbeitsplatzes und gleichen Lohn für gleiche und gleichwertige Arbeit. In öffentlichen und gemeinwirtschaftlichen Unternehmen sind die Beschäftigten in Aufsichts- und Kontrollorganen zu vertreten."
+    "Seit dem 12. September 2026 gewährleistet die Verfassung das Recht auf Arbeit, freie Wahl des Arbeitsplatzes und gleichen Lohn für gleiche und gleichwertige Arbeit. In öffentlichen und gemeinwirtschaftlichen Unternehmen sind die Beschäftigten in Aufsichts- und Kontrollorganen zu vertreten.",
+    "Seit 17. Dezember 2026 erleichtert die VwV Mittelstandsvergabe kleinen und jungen Unternehmen den Zugang zu staatlichen Aufträgen. Die einheitlichen Muster für Tariftreueerklärungen sind bekannt gemacht und ab 1. Februar 2027 zu verwenden."
   ],
   "umgesetzt": [],
   "naechsteSchritte": [
+    "Über die Hilfen für Selbständige entscheidet die Ostdeutsche Aufbaubank. Die Antragsvordrucke sind bekannt gemacht. Leistungen gibt es frühestens für die Zeit ab 1. März 2027; der Antrag kann schon vor Beginn des erwarteten Leistungszeitraums schriftlich oder elektronisch gestellt werden.",
     "Das Regierungsprogramm sieht einen Gemeinwohlbonus bei der Vergabe, die Prüfung neuer Arbeitszeitmodelle und eine ostdeutsche Tarifstrategie vor. Eine Landesarbeiterkammer und ein Landesamt für Entfristung und Gute Arbeit sind politische Vorhaben."
   ],
   "impacts": [
@@ -38,6 +42,61 @@
     {
       "label": "Bildungsfreistellungsgesetz",
       "normSlug": "gesetz-uber-den-anspruch-auf-bildungsfreistellung-im-freistaat-ostdeutschland"
+    },
+    {
+      "label": "Mittelstands- und Selbständigenhilfegesetz",
+      "normSlug": "mittelstand-und-selbstaendigkeit",
+      "note": "Artikel 7 legt fest, wann die einzelnen Änderungen gelten."
+    },
+    {
+      "label": "Selbständigenhilfegesetz",
+      "normSlug": "selbstaendigenhilfegesetz",
+      "note": "Die §§ 1 bis 3 regeln Voraussetzungen und Leistungszeiträume, § 8 das Antragsverfahren."
+    },
+    {
+      "label": "VwV Mittelstandsvergabe",
+      "normSlug": "vwv-mittelstandsvergabe",
+      "note": "Erleichtert kleinen und jungen Unternehmen den Zugang zu öffentlichen Aufträgen und sichert pünktliche Zahlungen. Gilt ab 17. Dezember 2026."
+    },
+    {
+      "label": "Muster für Tariftreueerklärungen",
+      "normSlug": "bekanntmachung-muster-tariftreueerklaerungen",
+      "note": "Einheitliche Erklärungen zur Tariftreue für Unternehmen, Verkehrsunternehmen sowie Nach- und Verleihunternehmen. Zu verwenden ab 1. Februar 2027."
+    },
+    {
+      "label": "Förderrichtlinie Gründung und Kleininvestitionen",
+      "normSlug": "foerderrichtlinie-gruendung-und-kleininvestitionen",
+      "note": "Ziffer III beschreibt die vier Förderbausteine, Ziffer VI die Höhe der Zuschüsse. Gilt ab 1. Februar 2027."
+    },
+    {
+      "label": "Förderrichtlinie InnoStartBonus",
+      "normSlug": "foerderrichtlinie-innostartbonus",
+      "note": "Ab 1. Februar 2027 beträgt der Zuschuss zum Lebensunterhalt 1 500 Euro monatlich, für jedes unterhaltsberechtigte Kind 200 Euro mehr (Ziffer V Nummer 2)."
+    },
+    {
+      "label": "Förderrichtlinie Darlehen für den Mittelstand",
+      "normSlug": "foerderrichtlinie-darlehen-fuer-den-mittelstand",
+      "note": "Ab 1. Februar 2027 sind Mikrodarlehen bis 50 000 Euro möglich; Teil B Ziffer V regelt das neue Nachfolgedarlehen für Betriebsübernahmen."
+    },
+    {
+      "label": "Förderrichtlinie Meisterkredit",
+      "normSlug": "foerderrichtlinie-meisterkredit",
+      "note": "Ziffer V regelt den vollständigen Erlass bei bestandener Meisterprüfung und die Rückzahlung von 65 Prozent bei endgültigem Nichtbestehen. Gilt ab 1. Februar 2027."
+    },
+    {
+      "label": "VwV Selbständigenhilfe",
+      "normSlug": "vwv-selbstaendigenhilfe",
+      "note": "Regelt, wie die Aufbaubank Anträge prüft, Vorschüsse zahlt und Gesundheitsnachweise schützt. Gilt ab 1. März 2027."
+    },
+    {
+      "label": "Antragsvordrucke für die Selbständigenhilfe",
+      "normSlug": "bekanntmachung-antragsverfahren-selbstaendigenhilfe",
+      "note": "Enthält den Antrag, die Ergänzungsblätter und den vertraulichen Nachweis zu Mutterschaft oder Arbeitsunfähigkeit. Anträge gehen an die Leistungsstelle der Aufbaubank in Leipzig."
+    },
+    {
+      "label": "Anträge und Mustervertrag der Mittelstandsförderung",
+      "normSlug": "bekanntmachung-verfahren-mittelstandsfoerderung",
+      "note": "Antragsblätter und Mustervertrag der Aufbaubank für Gründungsprämien, Mikro- und Nachfolgedarlehen, Meisterkredit und Gewerbehöfe. Gilt für Anträge ab 1. Februar 2027."
     }
   ],
   "faq": [],

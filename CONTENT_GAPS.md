@@ -20,6 +20,12 @@ bleibt dieses Ziel gesperrt. Die eindeutig verkündeten Fortgeltungsmaßgaben, d
 der Vorschriften über das große Staatswappen und das späteste Außerkrafttreten am 31. Dezember
 2026 sind als Anwendungshinweise und Frist erfasst; die Originalquellen bleiben unverändert.
 
+Die Ostdeutsche Hoheitszeichenverordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 114) stützt sich
+auf § 19 OHzG und tritt am 1. Januar 2027 in Kraft; die Hoheitszeichenverordnung tritt damit wie
+vorgesehen mit Ablauf des 31. Dezember 2026 außer Kraft. Die Sperre betrifft deshalb nur noch die
+Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; der Verweis auf § 17 in OGVBl. 2026
+Nr. 70 bleibt unberichtigt.
+
 ## Amtliche Wortlautbefunde ohne Berichtigung
 
 Die folgenden Stellen sind in HTML und PDF der amtlichen Ausgabe gleichlautend, soweit nichts
@@ -265,6 +271,21 @@ jeweils eine amtliche Berichtigung.
 - **Nr. 84 (Gesetz zur Neuordnung des Rechnungshofwesens)** — in Artikel 2 Nummer 16 Buchstabe a
   Doppelbuchstabe ii und iii, Nummer 16 Buchstabe b und im neu gefassten § 94 der
   Haushaltsordnung (Nummer 18) schließen die Zitate mit „”“ statt „““ (S. 5).
+- **Nr. 100 (Dienstrecht)** — Artikel 2 und 5 nennen für die Änderung vom 20. Juli 2026 Nr. 55. Die
+  Änderungen stehen in Nr. 52. Die zum 1. Januar 2027 bereits verkündeten Änderungen aus Nr. 83
+  (Hochschulen) und Nr. 99 (Besoldung) bleiben in den jeweiligen gemeinsamen Fassungen erhalten.
+  Artikel 6 (S. 20) zitiert das Rechnungshofgesetz als „OGVBl. Nr. 84 S. 2“ ohne Jahrgang. Die
+  Überschriften der Anhänge auf S. 26 und 30 weichen von der Nummerierung der Änderungsbefehle ab.
+- **Nr. 102 (Mittelstand und Selbständigkeit)** — Artikel 5 Absatz 2 (S. 23) ist ein Übergangssatz
+  des Mantelgesetzes und endet trotzdem mit einem schließenden Anführungszeichen ohne öffnendes.
+- **Nr. 106 (Völkerfreundschaft)** — § 5 enthält in beiden Quellen „reöiogiösen“ und
+  „Beauftragte:nund“. Der Wortlaut bleibt erhalten.
+- **Nr. 115 (Volkspolizei-Erreichbarkeitsverordnung)** — in der Eingangsformel (S. 2) fehlt nach
+  „geändert worden ist“ das Komma vor „in Verbindung mit“. § 5 Absatz 2 (S. 4) spricht wie
+  StAnzO. 2026 Nr. 76 von der „Kontaktperson“; das Volkspolizeiorganisationsgesetz verwendet
+  „Kontaktbereichsbeamt:in“.
+- **Nr. 117 (Ostticket-Ausgleichsverordnung)** — die amtliche Kurzbezeichnung schreibt
+  „Ostticket“, der Verordnungstext und § 4a Absatz 4 ÖPNVG schreiben „Ost-Ticket“.
 
 ### OABl. 2025
 
@@ -327,6 +348,60 @@ jeweils eine amtliche Berichtigung.
   Radfahrausbildung“; die geänderte Vorschrift heißt „Gemeinsame Verwaltungsvorschrift … über die
   Verkehrserziehung (VwV Radfahrausbildung)“. Das Änderungsziel ist über das Eingangsrecht
   eindeutig.
+- **Nr. 48 bis 52 und 55 (Ausgaben vom 16. Dezember 2026)** — Inhaltsverzeichnis und
+  Dokumenttitel tragen Zusätze wie „mit Meldebogen und Abschlagsantrag“, „mit Gesellschaftsvertrag
+  und Gründungsvollmacht“ oder „mit Auswahlbogen und Musterfranchisevertrag“, die Überschriften
+  der Bekanntmachungen nicht; Nr. 50 nennt im Inhaltsverzeichnis den Langtitel des Gesetzes. Der
+  Normtitel folgt der Überschrift.
+- **Nr. 49, 51, 54 und 55 (Muster der HO Gastronomie)** — Nr. 49 Abschnitt I (S. 2) spricht von
+  einem Angebot „für alle acht Bezirke“; seit 1. August 2026 bestehen vierzehn Bezirke. Die
+  Vertragsmuster nennen für die erst zu gründende HO Gastronomie GmbH bereits „Amtsgericht
+  Dresden, HRB 104026“ (Nr. 51 S. 7, Nr. 54 S. 8, Nr. 55 S. 7) und eine Geschäftsanschrift (Nr. 51
+  S. 8), für die Handelsorganisation Ost GmbH „HRB 81026“ (Nr. 49 S. 3, Nr. 51 S. 5); eine
+  Eintragung ist nicht belegt. Nr. 51 Abschnitt I Nummer 1 (S. 2) adressiert eine
+  „Vermögensverwaltung im Geschäftsbereich Überfluss“, die nirgends eingerichtet ist.
+- **Nr. 50 (VwV SysGastVergG)** — Anlage 8 Nummer 2 Satz 2 (S. 10) „Für die Höhe der
+  Entschädigung ist gesondert aufzunehmen.“ ohne Bezugswort; gemeint ist die folgende Belehrung über
+  den ordentlichen Rechtsweg.
+- **Nr. 54 (FRL HO-Gastronomie)** — Ziffer IV (S. 4) begrenzt in Nummer 1 und 2 „je
+  Betriebsstätte“, in Nummer 3 „je Standort“.
+- **Nr. 55 (Franchiseordnung Fresswürfel)** — der Mustervertrag spricht vom „Betriebshandbuch“
+  (§ 2 Absatz 1, § 11), das Vertragsblatt (S. 12) vom „Systemhandbuch“.
+- **Nr. 59 (Änderung der Förderrichtlinie InnoStartBonus)** — Ziffer I Nummer 5 Buchstabe b zitiert
+  den Schreibfehler „Staatministerium“ der Stammfassung wörtlich; der Befehl trifft damit genau
+  die gemeinte Stelle. Die neu gefasste Ziffer VII Nummer 3 trägt anders als die übrigen Nummern
+  kein Stichwort „Antragsverfahren:“. Der Titel der Richtlinie nennt weiterhin das „Ostdeutsche
+  Staatsministerium für Wirtschaft, Arbeit und Verkehr“.
+- **Nr. 61 (Förderrichtlinie Meisterkredit)** — Ziffer V Nummer 3 Satz 3 und Nummer 4 Satz 4
+  (S. 5) verweisen auf „Nummer 2 Satz 3“; die anerkannten Unterbrechungen stehen in Nummer 2
+  Satz 4.
+- **Nr. 65 (Antragsvordrucke Selbständigenhilfe)** — die Vordrucke verwenden die Paarformen
+  „Ärztin, Arzt“ und „Ärztin oder Arzt“ (S. 4 und 7) neben „Kontoinhaber:in“.
+- **Nr. 66 (Verfahren der Mittelstandsförderung)** — der Mustervertrag (Anlage 7, S. 9) verweist in
+  § 4 Nummer 3 auf „Absatz 2“; § 4 ist in Nummern gegliedert, gemeint ist Nummer 2. Das
+  Ankreuzfeld in § 1 (S. 7) nennt ein „Meisterdarlehen“, Richtlinie und Anlage 8 den
+  „Meisterkredit“.
+- **Nr. 68 (Satzung der Landesenergiewerke Ost)** — die Bekanntmachung nennt weder das
+  beschließende Organ noch den Tag des Satzungsbeschlusses noch die Genehmigung nach § 9 Absatz 2
+  des Landesenergiewerke-Gesetzes; Eingangsformel und Unterschrift nennen nur den Vorstand.
+- **Nr. 70 (Hinweise zur Dienstrechtsneuordnung)** — Abschnitt II Absatz 3 (S. 3) zitiert § 5a
+  ohne Gesetzesbezeichnung (gemeint: Ostdeutsches Beamtengesetz); Abschnitt III nennt Anlage 3
+  „Niederschrift über die Vereidigung oder das Gelöbnis“, die Anlage ist „Niederschrift über die
+  Verpflichtung“ überschrieben.
+- **Nr. 71 und 72 (Beihilfe- und Bezügehinweise 2027)** — Nr. 71 Abschnitt II (S. 3) nennt die
+  Belastungsgrenze von 1,5 Prozent nur für „Personen im Ruhestand“; § 80 Absatz 12 OstBG erfasst
+  alle Versorgungsempfänger:innen. Nr. 72 Abschnitt I (S. 2) nennt nur den für Januar vorgesehenen
+  Stufenaufstieg; nach § 94a Absatz 2 OstBesG entfallen alle ab 1. Januar 2027 vorgesehenen
+  Stufenaufstiege. Anlage 1 der Nr. 72 ist „zu Ziffer III“ überschrieben, betrifft aber Ziffer I.
+- **Nr. 77 (Ausgabe des Teilhabepasses Ost)** — Nummer 4 (S. 3) verpflichtet „Beratungsstellen“;
+  gemeint sind die Familienservicestellen nach § 6 OstTeilhG. Nummer 3 nennt eine „zuständige
+  Kulturpassstelle“, die weder gesetzlich noch durch Verordnung bestimmt ist.
+- **Nr. 78 (Abrechnungsmuster des Verkehrsverbundes)** — Nummer 4 (S. 3) verlangt zusätzlich
+  „Jahresnachweise der Verkehrsunternehmen“, die § 7 Absatz 1 der Ostticket-Ausgleichsverordnung
+  nicht nennt.
+- **Nr. 81 (GO Beschwerdestelle)** — § 8 Satz 2 (S. 4) setzt die bisherige Geschäftsordnung ohne
+  Datum und Fundstelle außer Kraft; sie ist nicht veröffentlicht. Die Unterzeichnung nennt nur die
+  Funktion „Die Leitung …“.
 
 ### OVertrBl. und GMBl. 2026
 
@@ -670,6 +745,27 @@ Inhalt eindeutig erkennbar, bleibt er unangewandt. Die Änderungsvorschriften bl
 gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` der Ziele in
 `data/recht/consolidation-sources.json`.
 
+- **OGVBl. 2026 Nr. 100, Artikel 2 Nummer 7 Buchstabe c, § 27** — „In Absatz 6 werden die Wörter
+  ,,Absatz 4 und Absatz 5 Satz 1 finden” durch die Wörter ,,Absatz 3 findet” ersetzt.“ Artikel 2
+  Nummer 7 Buchstabe c (OGVBl. 2026 Nr. 100 S. 6) nennt Absatz 6. Vor der Umnummerierung steht der
+  bezeichnete Wortlaut in § 27 Absatz 8. Den bisherigen Absatz 8 nach den Aufhebungen und der
+  Umnummerierung als Absatz 6 führen und darin „Absatz 3 findet“ einsetzen. Die Buchstaben a bis c
+  greifen in der verkündeten Reihenfolge ineinander. Die Verweise im neuen Absatz 4 und 5 sind nicht
+  Gegenstand des Ersetzungsbefehls.
+- **OGVBl. 2026 Nr. 100, Artikel 2 Nummer 10, § 57** — „In § 57 werden die Wörter „der
+  Staatssekretärinnen und Staatssekretäre, “ gestrichen und die Wörter „beim Ostdeutschen Landtag“
+  durch die Wörter „bei der Volkskammer“ ersetzt.“ Artikel 2 Nummer 10 (OGVBl. 2026 Nr. 100 S. 7)
+  nennt die übergeleitete Landtagsbezeichnung. Im sächsischen Ausgangstext steht „beim Sächsischen
+  Landtag“. In § 57 den Eintrag für Staatssekretär:innen streichen und „beim Sächsischen Landtag“
+  durch „bei der Volkskammer“ ersetzen. Der Änderungsbefehl betrifft die einzige Nennung des Landtags
+  in § 57. Die Rechtsüberleitung folgt erst nach der Konsolidierung.
+- **OGVBl. 2026 Nr. 100, Artikel 3 Nummer 9 und 10** — „Die Anlagen 5, 6 und 9 erhalten die aus
+  Anhang 1 zu diesem Gesetz ersichtliche Fassung. Nach Anlage 10 werden die Anlagen 11 und 12 in der
+  aus Anhang 2 zu diesem Gesetz ersichtlichen Fassung eingefügt.“ Die Überschriften der Anhänge 1 und
+  2 nennen Artikel 3 Nummer 8 und 9 (OGVBl. 2026 Nr. 100 S. 26 und 30). Die Anlagenbefehle stehen in
+  Nummer 9 und 10 (S. 17). Anhang 1 nach Nummer 9 für die Anlagen 5, 6 und 9 und Anhang 2 nach Nummer
+  10 für die neuen Anlagen 11 und 12 verwenden. Die Befehle benennen alle fünf Anlagen und den
+  jeweiligen Anhang ausdrücklich. Nummer 8 fügt § 94b ein.
 - **OGVBl. 2025 Nr. I (Landesplanungsgesetz, § 19)** — Befehl (Artikel 3 Nummer 1, S. 13): „Im
   § 19 wird „die Landesdirektion Ostdeutschland“ durch „der jeweilige Bezirk“ ersetzt.“
   Abweichung: Die sächsische Ausgangsfassung (REVOSax 17907.5), auf die das Rezept angewandt wird,

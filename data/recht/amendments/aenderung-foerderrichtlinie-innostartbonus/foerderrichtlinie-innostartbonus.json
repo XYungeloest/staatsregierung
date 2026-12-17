@@ -1,0 +1,225 @@
+{
+  "amendmentAct": "aenderung-foerderrichtlinie-innostartbonus",
+  "effectiveDate": "2027-02-01",
+  "versionId": "2027-02-01",
+  "amendmentCitation": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 59 S. 2)",
+  "resultCitation": "Förderrichtlinie InnoStartBonus vom 3. Februar 2022 (SächsABl. S. 227), geändert durch Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 59 S. 2)",
+  "changeNote": "Zuschuss zum Lebensunterhalt auf 1 500 Euro monatlich und Kinderzuschlag auf 200 Euro erhöht, Rechtsgrundlagen, Zuständigkeiten und Antragsverfahren angepasst sowie Übergangsvorschriften eingefügt.",
+  "commandCoverage": [
+    "Ziffer I Nummer 1",
+    "Ziffer I Nummer 2",
+    "Ziffer I Nummer 3",
+    "Ziffer I Nummer 4 Buchstabe a",
+    "Ziffer I Nummer 4 Buchstabe b",
+    "Ziffer I Nummer 5 Buchstabe a",
+    "Ziffer I Nummer 5 Buchstabe b",
+    "Ziffer I Nummer 5 Buchstabe c",
+    "Ziffer I Nummer 6",
+    "Ziffer I Nummer 7"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 59 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 59.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "I."
+      },
+      "expectedHash": "642a486b1e73dcc6835c45c5c74642deaf4f2027a6f747864ef7fa24fb09eba9",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Die Zuwendung wird als Projektförderung in Form eines nicht rückzahlbaren Zuschusses als Festbetrag nach Maßgabe dieser Richtlinie, der §§ 23, 44 und 44a der Ostdeutschen Haushaltsordnung in der Fassung der Bekanntmachung vom 10. April 2001 (SächsGVBl. S. 153), die zuletzt durch Artikel 2 des Gesetzes vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84 S. 2) geändert worden ist, in der jeweils geltenden Fassung und der hierzu erlassenen Verwaltungsvorschriften gewährt.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "sourceProvision": "Ziffer I Nummer 1",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "label": "b)",
+        "parentLabel": "3."
+      },
+      "expectedHash": "6edc3b9b35206d7cc5697ac5d50e5ef2ae4400ab258398b80d9872e5b6f03190",
+      "expectedOld": "Nummer 3.3.1",
+      "value": "Buchstabe a",
+      "expectedMatches": 2,
+      "sourceProvision": "Ziffer I Nummer 2",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "V."
+      },
+      "expectedHash": "3d0ea21d6383f0d16e4be7699198190f54c2f7afb8c825ef7705d4807469ced8",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Der Zuschuss zum Lebensunterhalt beträgt je geförderter Person 1 500 Euro monatlich für höchstens zwölf Monate. Er erhöht sich um 200 Euro monatlich für jedes Kind, dem gegenüber die geförderte Person im Zeitpunkt der Bewilligung gesetzlich zum Unterhalt verpflichtet ist. Für dasselbe Kind wird die Erhöhung innerhalb desselben Gründungsvorhabens nur einmal gewährt.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "sourceProvision": "Ziffer I Nummer 3",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "VI."
+      },
+      "expectedHash": "12cfd6ed2690b2a29095f14fc189bcd07a95e9c5f286a07c88a38aea44d80bd3",
+      "expectedOld": "Ziffer 7",
+      "value": "Ziffer VII",
+      "expectedMatches": 2,
+      "sourceProvision": "Ziffer I Nummer 4 Buchstabe a",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "label": "3.",
+        "parentLabel": "VI."
+      },
+      "expectedHash": "3d5a1cfbc3be61855c260885d522c5a85c14daecd0d6c6523ea25b9dec7ceec2",
+      "expectedOld": "Ziffer 7 Nummer 3",
+      "value": "Ziffer VII Nummer 6",
+      "expectedMatches": 1,
+      "sourceProvision": "Ziffer I Nummer 4 Buchstabe b",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "label": "1.",
+        "parentLabel": "VII."
+      },
+      "expectedHash": "6bd54668ec8bc0ffe72a387b8022bf0ac74606c7633009ee8e6afc05851dc513",
+      "expectedOld": "Das Staatsministerium für Wirtschaft, Arbeit und Verkehr kann",
+      "value": "Das für Wirtschaft zuständige Staatssekretariat kann",
+      "expectedMatches": 1,
+      "sourceProvision": "Ziffer I Nummer 5 Buchstabe a",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "VII."
+      },
+      "expectedHash": "3b2ee4d3c28dcd6aaca95c9301bd68cc8bd66865546d4c4be96de35ff815b1a2",
+      "expectedOld": "vom Staatministerium für Wirtschaft, Arbeit und Verkehr bei",
+      "value": "vom für Wirtschaft zuständigen Staatssekretariat bei",
+      "expectedMatches": 1,
+      "sourceProvision": "Ziffer I Nummer 5 Buchstabe b",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "3.",
+        "parentLabel": "VII."
+      },
+      "expectedHash": "6736d4f1c6a206eeded29ee8e8cc55ff12c3a677808950fb7b52d83fe422d046",
+      "expectedMatches": 1,
+      "value": {
+        "type": "item",
+        "label": "3.",
+        "text": "Nach Auswahl durch das bei der futureSAX GmbH eingesetzte Expertengremium ist der förmliche Antrag bei der Ostdeutschen Aufbaubank – Förderbank – als Bewilligungsstelle zu stellen. Die Bewilligungsstelle stellt die erforderlichen Antragsformulare elektronisch zur Verfügung.",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "sourceProvision": "Ziffer I Nummer 5 Buchstabe c",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "section",
+        "label": "VII."
+      },
+      "expectedHash": "23ffa503844c67cefcda51c938ee93e8e45336725826fb9ce41d2e5a2cc02370",
+      "expectedMatches": 1,
+      "value": {
+        "type": "section",
+        "label": "VIII.",
+        "title": "Übergangsvorschriften",
+        "children": [
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "Auf Förderungen, die vor dem 1. Februar 2027 bewilligt worden sind, ist diese Richtlinie in der bis zum 31. Januar 2027 geltenden Fassung weiter anzuwenden, soweit Nummer 2 nichts anderes bestimmt.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "Für Fördermonate, die am oder nach dem 1. Februar 2027 beginnen, gelten die Beträge nach Ziffer V Nummer 2 auch für bereits bewilligte Förderungen. Die Bewilligungsstelle passt die Bewilligungsbescheide von Amts wegen an. Der bisher bewilligte Förderzeitraum wird hierdurch nicht verlängert. Für vorher begonnene Fördermonate verbleibt es bei den bisherigen Beträgen.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "Auf Anträge, über die vor dem 1. Februar 2027 noch nicht entschieden worden ist, ist diese Richtlinie in der ab diesem Tag geltenden Fassung anzuwenden. Für vor diesem Tag abgelehnte Anträge bleibt die bis zum 31. Januar 2027 geltende Fassung maßgeblich.",
+            "level": 0,
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "sourceProvision": "Ziffer I Nummer 6",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    },
+    {
+      "op": "renameProvision",
+      "target": {
+        "type": "section",
+        "label": "VIII.",
+        "title": "Inkrafttreten und Außerkrafttreten"
+      },
+      "expectedHash": "3e364bdd778aa05cffd4bf71c0c1dc7dc3ee2942d39f3a3cbc0506136b9f8001",
+      "expectedMatches": 1,
+      "value": "IX.",
+      "sourceProvision": "Ziffer I Nummer 7",
+      "source": "Gesetze/StAnzO. 2026 Nr. 59.html",
+      "effectiveDate": "2027-02-01"
+    }
+  ]
+}

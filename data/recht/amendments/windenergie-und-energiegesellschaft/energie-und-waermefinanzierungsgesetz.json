@@ -1,0 +1,123 @@
+{
+  "amendmentAct": "windenergie-und-energiegesellschaft",
+  "effectiveDate": "2026-12-15",
+  "versionId": "2026-12-15",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 101 S. 2)",
+  "resultCitation": "Energie- und Wärmefinanzierungsgesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 49), geändert durch Artikel 2 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 101 S. 2)",
+  "changeNote": "Zwecke und Finanzierungsmöglichkeiten des Sondervermögens um Windenergieprojekte erweitert und Nachweispflichten präzisiert.",
+  "commandCoverage": [
+    "Artikel 2 Nummer 1",
+    "Artikel 2 Nummer 2 Buchstabe a",
+    "Artikel 2 Nummer 2 Buchstabe b",
+    "Artikel 2 Nummer 3 Buchstabe a",
+    "Artikel 2 Nummer 3 Buchstabe b",
+    "Artikel 2 Nummer 4"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 101, Artikel 2",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 101.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 1"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "4f7b4755bc348c239049792f90bbf16eddfbac0aa226e109c5cd90af92e587da",
+      "value": "Das Sondervermögen ist nicht rechtsfähig. Es wird vom für Finanzen zuständigen Staatssekretariat verwaltet.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 101.html",
+      "sourceProvision": "Artikel 2 Nummer 1",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "label": "6.",
+        "parentLabel": "§ 2"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "4a4e3b20ad9a51b6830ad21ee7997be122c6fe2ba059f9301c7c311a89cb2df7",
+      "value": "der Kapitalausstattung der Ostdeutsche Netze und der Landesenergiewerke Ost,",
+      "source": "Gesetze/OGVBl. 2026 Nr. 101.html",
+      "sourceProvision": "Artikel 2 Nummer 2 Buchstabe a",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 2",
+        "title": "Zweck"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "3b154c9ebf7668ca51bbdbd64295b18b3f5a5048d5359322f68c25f763b1e521",
+      "value": {
+        "type": "item",
+        "label": "7.",
+        "text": "der Finanzierung der Entwicklung, Errichtung, des Erwerbs und der Modernisierung von Windenergieanlagen, Speichern und sonstigen Flexibilitätsanlagen sowie der Beteiligungen nach den §§ 3a und 3b des Landesenergiewerke-Gesetzes einschließlich zweckgebundener Kapitalzuführungen an die Landesenergiewerke Ost zur Weiterleitung an die Ostdeutsche Energiegesellschaft.",
+        "level": 0,
+        "listId": "printed-outline",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 101.html",
+      "sourceProvision": "Artikel 2 Nummer 2 Buchstabe b",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 4"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "c1d5c3fcf9a7757ff119cef6385fcc5984efb834b9f0bb2362a275a6e333a8cb",
+      "value": "Das für Finanzen zuständige Staatssekretariat wird ermächtigt, für das Sondervermögen Kredite aufzunehmen, soweit dies zur Erfüllung der Zwecke nach § 2 erforderlich ist.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 101.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe a",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 4"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "12bd407d6dee2ecd7d1e192931892a6172b9ff6e4f7aec69d5f62572c8e661f5",
+      "value": "Der Freistaat Ostdeutschland kann Garantien, Bürgschaften und Gewährleistungen für Schuldverschreibungen und Finanzierungsinstrumente der Ostdeutsche Netze und der Landesenergiewerke Ost übernehmen. Satz 1 gilt entsprechend für Finanzierungsinstrumente der Ostdeutschen Energiegesellschaft nach § 3a Absatz 1 des Landesenergiewerke-Gesetzes und solcher Projektgesellschaften, deren Anteile die Ostdeutsche Energiegesellschaft allein oder gemeinsam mit anderen öffentlichen Trägern vollständig hält. Die Übernahme erfolgt nur im Rahmen der nach Absatz 3 bestimmten Höchstbeträge; ein Anspruch auf Übernahme wird hierdurch nicht begründet.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 101.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe b",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 5",
+        "title": "Wirtschaftsplan"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "37a46fa68bfbff2eb8ef4dce6a7125a81a87abe4fbc19498f7264b837986038d",
+      "value": {
+        "type": "subparagraph",
+        "label": "(4)",
+        "text": "Aufwendungen und Verpflichtungen für Entschädigung und Überleitung bestehender Infrastruktur sind von den Aufwendungen und Verpflichtungen für den Ausbau der öffentlichen Windenergieerzeugung getrennt auszuweisen. Für den Ausbau sind mindestens die Kapitalzuführungen, Darlehen, Rückflüsse, Finanzierungsverpflichtungen und Gewährleistungsrisiken darzustellen. Mittel anderer Träger und erwartete Rückflüsse dürfen nur in gesicherter Höhe als verfügbare Finanzierung berücksichtigt werden.",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 101.html",
+      "sourceProvision": "Artikel 2 Nummer 4",
+      "effectiveDate": "2026-12-15"
+    }
+  ]
+}

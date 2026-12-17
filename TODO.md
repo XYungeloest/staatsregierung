@@ -291,3 +291,21 @@ Zuarbeit in `docs/ZUARBEITSFORMULAR.md`, wiederkehrende Pflegeregeln in
   Bereichsnavigation auch mobil erreichbar bleibt, je eine Messung beides festhält und die
   Reflow-Messung „200-Prozent-Zoom und reduzierte Bewegung bewahren die Kernfunktionen“
   (`tests/browser-smoke.spec.ts`, 320 × 360 CSS-Pixel bei Gerätepixelverhältnis 2) grün bleibt.
+
+### Maskottchenwettbewerb
+
+- [ ] Löschbetrieb des abgeschlossenen Fresswürfel-Wettbewerbs zurückbauen, sobald die letzte
+  Einreichung ihre Löschfrist erreicht hat: Einreichungsschluss war der 18. November 2026, die
+  Frist beträgt 90 Tage, der tägliche Löschworker entfernt die letzten Einreichungen damit am
+  16. Februar 2027. Vorher mit `node scripts/fresswuerfel.mjs list --remote` bestätigen, dass
+  produktiv und in staging keine Einreichung mehr gespeichert ist. Dann entfernen:
+  Löschworker (`apps/portal/src/workers/fresswuerfel-cleanup.ts`,
+  `apps/portal/wrangler.fresswuerfel-cleanup.jsonc`, sein Deploy in `apps/portal/package.json`),
+  `apps/portal/src/lib/fresswuerfel/retention.ts`, `scripts/fresswuerfel.mjs`, `data/fresswuerfel/`,
+  den Löschtest in `tests/fresswuerfel.test.ts`, die Fristsätze im Datenschutzabschnitt
+  (`apps/portal/src/pages/service/datenschutz.astro`) und den Betriebsteil von
+  `docs/FRESSWUERFEL.md`; in Cloudflare die Worker `ostrecht-fresswuerfel-cleanup` (auch
+  `-staging`), die D1-Datenbanken `ostrecht-fresswuerfel` (auch `-staging`), die R2-Buckets
+  `ostrecht-fresswuerfel-skizzen` (auch `-staging`) und die Worker-Secrets
+  `FRESSWUERFEL_RATE_SALT` und `FRESSWUERFEL_REVIEW_TOKEN` des Portals löschen. Fertig, wenn keine
+  dieser Ressourcen mehr besteht und die Ergebnisseite unverändert erreichbar ist.

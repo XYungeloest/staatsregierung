@@ -1,0 +1,43 @@
+{
+  "amendmentAct": "dienstrechtsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "resultCitation": "Ostdeutsche Staatsverfassung vom 15. Oktober 2024 (OGVBl. 2024 Nr. II S. 5), geändert durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "changeNote": "Artikel 92 Absatz 2 regelt den Diensteid und die Möglichkeit eines Gelöbnisses neu.",
+  "commandCoverage": [
+    "Artikel 1"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 1",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "Artikel 92"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "34894a89facf8bf6ed406d4230e28806a6bda2f9154047e4ffa95872eceb797d",
+      "value": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "text": "Beamt:innen leisten folgenden Diensteid: ‚Ich schwöre, dass ich mein Amt nach bestem Wissen und Können führen, Verfassung und Recht achten und verteidigen, für die freiheitliche demokratische Grundordnung und ein menschenwürdiges und friedliches Miteinander eintreten und Gerechtigkeit gegenüber allen üben werde.‘ Der Eid kann mit der Beteuerung ‚So wahr mir Gott helfe‘ geleistet werden. Wer aus Glaubens- oder Gewissensgründen keinen Eid leisten will, kann an seiner Stelle ein Gelöbnis ohne religiöse Bezüge nach Maßgabe eines Gesetzes leisten.",
+        "level": 0,
+        "listId": "lahlgnf4abrn",
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 1",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

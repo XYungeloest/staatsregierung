@@ -17,7 +17,7 @@
   "predecessor": null,
   "successor": null,
   "summary": "Ordnet Aufbau und Zuständigkeiten der Volkspolizei neu und stärkt örtliche Erreichbarkeit, Kennzeichnung und parlamentarische Berichte.",
-  "status": "future-effective",
+  "status": "in-force",
   "documentDate": "2026-11-13",
   "publicationDate": "2026-11-13",
   "sourceReferences": [
@@ -44,8 +44,17 @@
       "verifiedAt": "2026-11-13",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 86.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 103, Artikel 1",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 103.html"
     }
   ],
   "effectiveDate": "2026-12-01",
-  "enactingNorm": "volkspolizei-organisationsreform"
+  "enactingNorm": "volkspolizei-organisationsreform",
+  "affectedByNorms": [
+    "aenderung-volkspolizeiorganisationsgesetz"
+  ]
 }

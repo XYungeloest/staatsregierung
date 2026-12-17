@@ -2,7 +2,7 @@
 /**
  * Personal und Versorgung einer Snapshot-Periode: Personalausgaben (Hauptgruppe 4) nach Arten
  * und Einzelplänen, Planäquivalente nach Personalbereichen, Bestand und Wiederbesetzung bis 2035,
- * der Gesetzentwurf zur Neuordnung des öffentlichen Dienstrechts (Vergleich der Rechtsstände,
+ * der Gesetz zur Neuordnung des öffentlichen Dienstrechts (Vergleich der Rechtsstände,
  * Änderung nach Regelungen, veranschlagte Wirkung, Besoldungstabellen) und die Versorgung.
  *
  * Alle Beträge kommen aus dem Snapshot; die Seite gruppiert, vergleicht und beschriftet nur.
@@ -81,6 +81,19 @@ const kpis = [
 ];
 
 // Planäquivalente
+const stellenplan = personal.stellenplan ?? [];
+const stellenNachPlan = (ep: string) => jahre.map((jahr) => {
+  const relevant = stellenplan.filter((z) => z.kapitel.startsWith(ep)).map((z) => z.jahre[jahr as `${number}`]);
+  return {
+    jahr,
+    stellen: relevant.reduce((s, z) => s + z.stellen, 0),
+    planstellen: relevant.reduce((s, z) => s + z.planstellen, 0),
+    bedarf: relevant.reduce((s, z) => s + z.bedarfHundertstel, 0) / 100,
+  };
+});
+const obergrenzen = stellenNachPlan('');
+const stellenPlaene = plaene.map((plan) => ({ ...plan, werte: stellenNachPlan(plan.ep) }));
+const vzae = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const struktur = getPlanaequivalente(personal, overlay, jahre);
 const strukturSumme = Object.fromEntries(
   jahre.map((jahr) => [jahr, {
@@ -143,10 +156,10 @@ const fondsErstattung = [...personal.versorgung.versorgungsfonds_erstattung].sor
 const barwerte = personal.versorgung.barwerte;
 const prozentAusDezimaltext = (text: string) => formatShare(Number(text), 1);
 
-// Rechtsbezüge: geltende Vorschriften nur verlinken, wenn sie im Rechtsbestand vorhanden und in Kraft sind.
+// Rechtsbezüge: Verkündete Vorschriften mit dem Rechtsportal verknüpfen.
 const rechtsbezuege = overlay.rechtsbezuege.map((bezug) => {
   const status = bezug.normSlug ? getNormStatus(bezug.normSlug) : null;
-  const verlinkt = bezug.art === 'geltend' && bezug.normSlug && status === 'in-force';
+  const verlinkt = bezug.art !== 'entwurf' && (status === 'in-force' || status === 'future-effective');
   return { ...bezug, href: verlinkt && bezug.normSlug ? getNormUrl(bezug.normSlug) : null, artLabel: RECHTSBEZUG_ART_LABELS[bezug.art] };
 });
 
@@ -154,7 +167,7 @@ const abschnitte = [
   { id: 'personalausgaben', label: 'Personalausgaben' },
   { id: 'einzelplaene', label: 'Nach Einzelplänen' },
   { id: 'personalstruktur', label: 'Personalstruktur' },
-  { id: 'dienstrecht', label: 'Gesetzentwurf zum Dienstrecht' },
+  { id: 'dienstrecht', label: 'Dienstrecht ab 2027' },
   { id: 'versorgung', label: 'Versorgung' },
   { id: 'rechtsgrundlagen', label: 'Rechtsgrundlagen' },
 ];
@@ -164,7 +177,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
 
 <HaushaltLayout
   title={`${seitentitel} – ${ctx.periode.bezeichnung}`}
-  description={`Personalausgaben, Planäquivalente, Versorgung und die erwartete Wirkung des Gesetzentwurfs zur Neuordnung des öffentlichen Dienstrechts im ${ctx.periode.bezeichnung} (${ctx.status.label}).`}
+  description={`Personalausgaben, Planäquivalente, Versorgung und die erwartete Wirkung des Gesetzes zur Neuordnung des öffentlichen Dienstrechts im ${ctx.periode.bezeichnung} (${ctx.status.label}).`}
   breadcrumbs={ctx.breadcrumbs}
   {...ctx.layout}
 >
@@ -172,7 +185,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     slot="hero"
     eyebrow="Haushalt"
     title={seitentitel}
-    lead={`Personalausgaben, Personalstruktur und Versorgung im ${ctx.periode.bezeichnung} sowie die erwartete Wirkung des Gesetzentwurfs zur Neuordnung des öffentlichen Dienstrechts.`}
+    lead={`Personalausgaben, Personalstruktur und Versorgung im ${ctx.periode.bezeichnung} sowie die erwartete Wirkung des Gesetzes zur Neuordnung des öffentlichen Dienstrechts.`}
     variant="budget"
   />
 
@@ -278,8 +291,52 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
 
   <section class="section hh-fachabschnitt" aria-labelledby="personalstruktur">
     <div class="section-header"><h2 id="personalstruktur">Personalstruktur</h2></div>
+    {stellenplan.length > 0 && (
+      <>
+        <h3 class="hh-unterueberschrift" id="stellenplan">Stellenplan und Stellenüberleitung</h3>
+        <p class="hh-fliesstext">Der Stellenplan legt die Obergrenze in ganzen Stellen fest. Planstellen sind darin enthalten. Die Stellenüberleitung ordnet die Personalansätze den finanzierbaren Stellen zu. Teilzeit, spätere Besetzungen und ausscheidende Beschäftigte verändern den erwarteten Bedarf im Jahresmittel.</p>
+        <p class="hh-fliesstext">Die öffentlichen Stellenzahlen, Jahresbedarfe und Vergleichswerte schließen Kapitel 13 06 aus. Die Personalausgaben enthalten dessen öffentlichen Sammelansatz.</p>
+        <KpiGrid label="Öffentlicher Stellenplan" items={obergrenzen.map((z) => ({
+          label: `Stellenobergrenze ${z.jahr}`, value: z.stellen, format: 'number' as const,
+          hint: `Jahresbedarf von ${vzae.format(z.bedarf)} Vollzeitäquivalenten`,
+        }))} />
+        <DataTableFrame id="stellen-nach-plan" label="Stellen nach Einzelplan" caption="Öffentliche Stellen und Jahresbedarf in Vollzeitäquivalenten (VZÄ)"
+          nomenSingular="Einzelplan" nomenPlural="Einzelpläne" seitengroesse={false} breite="breit"
+          exportFilename={`stellenplan-${id}.csv`} exportMeta={exportMeta}>
+          <FilterBar slot="werkzeuge" id="stellen-nach-plan" suche={{ label: 'Einzelplan suchen' }} export={{}} />
+          <table class="data-table hh-datentabelle">
+            <thead><tr>
+              <th scope="col" data-sort="text" data-export-key="einzelplan">Einzelplan</th>
+              {jahre.map((jahr) => (
+                <>
+                  <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`stellen_${jahr}`}>Stellen {jahr}</th>
+                  <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`planstellen_${jahr}`}>davon Planstellen {jahr}</th>
+                  <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`bedarf_${jahr}`}>Bedarf {jahr} (VZÄ)</th>
+                </>
+              ))}
+            </tr></thead>
+            <tbody>{stellenPlaene.map((plan) => (
+              <tr data-search={normalizeSearch(`${plan.ep} ${plan.name}`)}>
+                <th scope="row"><a class="inline-link" href={getBudgetPeriodPlanUrl(id, plan.ep)}>{plan.ep} {plan.name}</a></th>
+                {plan.werte.map((z) => (
+                  <>
+                    <td class="hh-zahl" data-export-value={z.stellen}>{formatNumber(z.stellen)}</td>
+                    <td class="hh-zahl" data-export-value={z.planstellen}>{formatNumber(z.planstellen)}</td>
+                    <td class="hh-zahl" data-export-value={z.bedarf.toFixed(2).replace('.', ',')}>{vzae.format(z.bedarf)}</td>
+                  </>
+                ))}
+              </tr>
+            ))}</tbody>
+            <tfoot><tr><th scope="row">Zusammen</th>{obergrenzen.map((z) => (
+              <><td class="hh-zahl">{formatNumber(z.stellen)}</td><td class="hh-zahl">{formatNumber(z.planstellen)}</td><td class="hh-zahl">{vzae.format(z.bedarf)}</td></>
+            ))}</tr></tfoot>
+          </table>
+        </DataTableFrame>
+      </>
+    )}
+    <h3 class="hh-unterueberschrift">Statistische Vergleichsrechnung zur Dienstrechtsreform</h3>
     <DefinitionNote titel="Methodik">
-      <p>Die Angaben sind modellierte Planäquivalente in Vollzeitäquivalenten, keine gezählten Beschäftigten; Bestandsprognosen sind Schätzungen. Grundlage ist der tatsächliche Personalstand vom 30. Juni 2024, fortgeschrieben auf die Haushaltsjahre und nach Aufgabenbereichen auf die Kapitel verteilt. Planäquivalente sind keine Freigabe von Planstellen.</p>
+      <p>Die Planäquivalente in dieser Vergleichsrechnung beschreiben den statistischen Ausgangspunkt der Überleitung. Aus ihnen lässt sich weder die Zahl der Beschäftigten noch der Jahresbedarf ablesen. Grundlage ist der tatsächliche Personalstand vom 30. Juni 2024, fortgeschrieben auf die Haushaltsjahre und nach Aufgabenbereichen auf die Kapitel verteilt. Planäquivalente sind keine Freigabe von Planstellen.</p>
     </DefinitionNote>
     <KpiGrid
       label={`Planäquivalente ${periodenjahre}`}
@@ -359,12 +416,12 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
         </tfoot>
       </table>
     </DataTableFrame>
-    <p class="hh-fliesstext hh-klein">Auszubildende sind Personen im Vorbereitungsdienst, die nach dem Gesetzentwurf im öffentlich-rechtlichen Ausbildungsverhältnis statt im Beamtenverhältnis auf Widerruf ausgebildet werden.</p>
+    <p class="hh-fliesstext hh-klein">Auszubildende sind Personen im Vorbereitungsdienst, die nach dem Gesetz im öffentlich-rechtlichen Ausbildungsverhältnis statt im Beamtenverhältnis auf Widerruf ausgebildet werden.</p>
 
     {strukturJahre.length > 0 ? (
       <>
         <h3 class="hh-unterueberschrift">Bestand und Wiederbesetzung bis {strukturJahre[strukturJahre.length - 1].jahr}</h3>
-        <p class="hh-fliesstext">Die vorhandenen Beamt:innen scheiden nach und nach in den Ruhestand aus. Nach dem Gesetzentwurf werden frei werdende Stellen in der Besoldungsordnung O, mit Richter:innen und Staatsanwält:innen oder im Arbeitsverhältnis wiederbesetzt. Alle Werte sind Schätzungen in Köpfen.</p>
+        <p class="hh-fliesstext">Die vorhandenen Beamt:innen scheiden nach und nach in den Ruhestand aus. Nach dem Gesetz werden frei werdende Stellen in der Besoldungsordnung O, mit Richter:innen und Staatsanwält:innen oder im Arbeitsverhältnis wiederbesetzt. Alle Werte sind Schätzungen in Köpfen.</p>
         <TimeSeriesChart
           id="personal-bestand"
           caption={`Vorhandene Beamt:innen im Dienst und Besetzungen im Arbeitsverhältnis ${strukturJahre[0].jahr} bis ${strukturJahre[strukturJahre.length - 1].jahr} (Schätzung)`}
@@ -422,15 +479,15 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
   </section>
 
   <section class="section hh-fachabschnitt" aria-labelledby="dienstrecht">
-    <div class="section-header"><h2 id="dienstrecht">Gesetzentwurf zur Neuordnung des öffentlichen Dienstrechts</h2></div>
-    <div class="hh-entwurfshinweis" role="note" aria-label="Hinweis zum Gesetzentwurf">
-      <p><strong>Gesetzentwurf, noch nicht beschlossen; die Haushaltsansätze berücksichtigen die erwartete Wirkung.</strong></p>
-      <p>Der Entwurf eines Gesetzes zur Neuordnung des öffentlichen Dienstrechts (Drucksache 08/13) liegt der Volkskammer vor. Die hier genannten Rechtsfolgen und Beträge beschreiben den Entwurf, nicht geltendes Recht. Tritt das Gesetz nicht oder mit anderem Inhalt in Kraft, ändern sich die Beträge.</p>
+    <div class="section-header"><h2 id="dienstrecht">Gesetz zur Neuordnung des öffentlichen Dienstrechts</h2></div>
+    <div class="hh-entwurfshinweis" role="note" aria-label="Inkrafttreten und Begleitgesetz">
+      <p><strong>Das Gesetz vom 14. Dezember 2026 wurde im OGVBl. 2026 Nr. 100 verkündet und tritt am 1. Januar 2027 in Kraft.</strong></p>
+      <p>Der <a class="inline-link" href={getBudgetPeriodPageUrl(id, 'downloads') + '#vorlage-dienstrechtliches-begleitgesetz'}>Entwurf des Dienstrechtlichen Begleitgesetzes</a> ist eine eigene Vorlage. Die Artikel 1 und 2 zur ergänzenden Besoldung und zum Besoldungsrecht sollen mit Wirkung vom 1. Januar 2027 gelten. Für die übrigen Vorschriften ist der Tag nach der Verkündung vorgesehen.</p>
     </div>
 
     {overlay.reformpunkte.length > 0 ? (
       <>
-        <h3 class="hh-unterueberschrift">Vorgesehene Regelungen</h3>
+        <h3 class="hh-unterueberschrift">Regelungen ab 2027</h3>
         <ul class="hh-aufzaehlung">
           {overlay.reformpunkte.map((punkt) => <li>{punkt}</li>)}
         </ul>
@@ -446,7 +503,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
         </div>
       ))}
     </dl>
-    <p class="hh-fliesstext">Die erwartete Änderung ergibt sich als Unterschied zwischen dem Gesetzentwurf und dem bisherigen Planniveau. Allgemeine Besoldungsanpassungen ab 2028 sind in allen Vergleichsständen gleich angesetzt.</p>
+    <p class="hh-fliesstext">Die erwartete Änderung ergibt sich als Unterschied zwischen dem Gesetz und dem bisherigen Planniveau. Allgemeine Besoldungsanpassungen ab 2028 sind in allen Vergleichsständen gleich angesetzt.</p>
 
     {besoldungsBloecke.map((block) => (
       <>
@@ -474,7 +531,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     <DataTableFrame
       id="dienstrecht-regelungen"
       label="Änderung gegenüber dem bisherigen Planniveau nach Regelungen"
-      caption="Änderung der Ausgaben gegenüber dem bisherigen Planniveau nach Regelungen des Gesetzentwurfs, Beträge in Euro"
+      caption="Änderung der Ausgaben gegenüber dem bisherigen Planniveau nach Regelungen des Gesetzes, Beträge in Euro"
       nomenSingular="Regelung"
       nomenPlural="Regelungen"
       seitengroesse={false}
@@ -518,18 +575,18 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     </DataTableFrame>
 
     <h3 class="hh-unterueberschrift">Im Regierungsentwurf veranschlagte Wirkung</h3>
-    <p class="hh-fliesstext">Die Haushaltsansätze enthalten die erwartete Wirkung des Gesetzentwurfs als Veränderung gegenüber den bisherigen Ansätzen. Bei der Versorgung war im bisherigen Ansatz bereits eine pauschale Minderung berücksichtigt; die Neuberechnung ersetzt sie. Zusätzlich sinkt der Landesanteil an der Lohnsteuer, weil die Bezüge geringer ausfallen. Negative Beträge entlasten den Haushalt.</p>
+    <p class="hh-fliesstext">Die Haushaltsansätze enthalten die erwartete Wirkung des Gesetzes als Veränderung gegenüber den bisherigen Ansätzen. Bei der Versorgung war im bisherigen Ansatz bereits eine pauschale Minderung berücksichtigt; die Neuberechnung ersetzt sie. Zusätzlich sinkt der Landesanteil an der Lohnsteuer, weil die Bezüge geringer ausfallen. Negative Beträge entlasten den Haushalt.</p>
     <TimeSeriesChart
       id="dienstrecht-wirkung-diagramm"
-      caption={`Veranschlagte Nettowirkung des Gesetzentwurfs ${wirkungsjahre[0]} bis ${wirkungsjahre[wirkungsjahre.length - 1]}`}
+      caption={`Veranschlagte Nettowirkung des Gesetzes ${wirkungsjahre[0]} bis ${wirkungsjahre[wirkungsjahre.length - 1]}`}
       jahre={wirkungsjahre.map((jahr) => ({ jahr, art: jahresart(jahr, jahre) }))}
       series={[{ label: 'Nettowirkung (negativ = Entlastung)', values: wirkung.map((eintrag) => eintrag.netto) }]}
       tabelle="keine"
     />
     <DataTableFrame
       id="dienstrecht-wirkung"
-      label="Veranschlagte Wirkung des Gesetzentwurfs je Jahr"
-      caption="Veranschlagte Wirkung des Gesetzentwurfs je Jahr, Beträge in Euro"
+      label="Veranschlagte Wirkung des Gesetzes je Jahr"
+      caption="Veranschlagte Wirkung des Gesetzes je Jahr, Beträge in Euro"
       nomenSingular="Position"
       nomenPlural="Positionen"
       seitengroesse={false}
@@ -596,8 +653,8 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
         <h3 class="hh-unterueberschrift">Erwartete Personalbewegungen</h3>
         <DataTableFrame
           id="dienstrecht-mengen"
-          label="Erwartete Personalbewegungen nach dem Gesetzentwurf"
-          caption="Erwartete Personalbewegungen nach dem Gesetzentwurf (Köpfe, Schätzung)"
+          label="Erwartete Personalbewegungen nach dem Gesetz"
+          caption="Erwartete Personalbewegungen nach dem Gesetz (Köpfe, Schätzung)"
           nomenSingular="Angabe"
           nomenPlural="Angaben"
           seitengroesse={false}
@@ -705,19 +762,19 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
         ) : null}
         {ordnungO.length > 0 ? (
           <>
-            <h4 class="hh-zwischenueberschrift">Neue Besoldungsordnung O (nur im Gesetzentwurf)</h4>
+            <h4 class="hh-zwischenueberschrift">Neue Besoldungsordnung O (ab 2027)</h4>
             {tabellen.besoldungsordnungO ? <p class="hh-fliesstext">{tabellen.besoldungsordnungO}</p> : null}
             <DataTableFrame
               id="besoldung-ordnung-o"
-              label="Grundgehälter der Besoldungsordnung O nach dem Gesetzentwurf"
-              caption="Grundgehälter der Besoldungsordnung O nach dem Gesetzentwurf, Monatsbeträge in Euro"
+              label="Grundgehälter der Besoldungsordnung O nach dem Gesetz"
+              caption="Grundgehälter der Besoldungsordnung O nach dem Gesetz, Monatsbeträge in Euro"
               nomenSingular="Besoldungsgruppe"
               nomenPlural="Besoldungsgruppen"
               seitengroesse={false}
               breite="schmal"
             >
               <table class="data-table hh-datentabelle">
-                <thead><tr><th scope="col">Besoldungsgruppe</th><th scope="col" class="hh-zahl">Grundgehalt (Entwurf)</th></tr></thead>
+                <thead><tr><th scope="col">Besoldungsgruppe</th><th scope="col" class="hh-zahl">Grundgehalt ab 2027</th></tr></thead>
                 <tbody>
                   {ordnungO.map((zeile) => (
                     <tr><th scope="row" class="hh-kennung">{zeile.gruppe}</th><td class="hh-zahl"><data value={(zeile.betrag / 100).toFixed(2)}>{formatCent(zeile.betrag)}</data></td></tr>
@@ -754,7 +811,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
         <DataTableFrame
           id="versorgung-fallgruppen"
           label="Versorgungsausgaben nach Fallgruppen"
-          caption="Versorgungsausgaben nach Fallgruppen, bisheriges Planniveau und Gesetzentwurf, Beträge in Euro"
+          caption="Versorgungsausgaben nach Fallgruppen, bisheriges Planniveau und Recht ab 2027, Beträge in Euro"
           nomenSingular="Fallgruppe"
           nomenPlural="Fallgruppen"
           seitengroesse={false}
@@ -809,7 +866,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     {fondsErstattung.length > 0 ? (
       <>
         <h3 class="hh-unterueberschrift">Erstattung aus dem Versorgungsfonds Ost</h3>
-        <p class="hh-fliesstext">Der Versorgungsfonds Ost kann dem Haushalt Versorgungsausgaben für die durch ihn gedeckten Jahrgänge erstatten. Die mögliche Erstattung folgt deren tatsächlichen Versorgungsausgaben; sie bleibt nach dem Gesetzentwurf unverändert, solange diese Ausgaben über der geplanten Erstattung liegen. Veranschlagt ist die Erstattung nur in Höhe des Deckungsbedarfs.</p>
+        <p class="hh-fliesstext">Der Regierungsentwurf sieht in beiden Haushaltsjahren keine Erstattung aus dem Versorgungsfonds Ost vor. Der rechnerisch mögliche Betrag bezieht sich auf die dem Fonds zugeordneten Jahrgänge. Ein Rückgriff als letztes Mittel setzt die Änderung des Fondsrechts, die Kapitaldeckung und die Einwilligung des Haushalts- und Finanzausschusses voraus.</p>
         <DataTableFrame
           id="versorgungsfonds"
           label="Erstattung aus dem Versorgungsfonds Ost"
@@ -824,7 +881,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
               <tr>
                 <th scope="col">Jahr</th>
                 <th scope="col" class="hh-zahl">Bisher geplante Erstattung</th>
-                <th scope="col" class="hh-zahl">Mögliche Erstattung nach dem Gesetzentwurf</th>
+                <th scope="col" class="hh-zahl">Rechnerisch mögliche Erstattung</th>
                 <th scope="col" class="hh-zahl">Minderung</th>
                 <th scope="col" class="hh-zahl">Veranschlagte Erstattung</th>
               </tr>

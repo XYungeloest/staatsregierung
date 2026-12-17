@@ -21,17 +21,24 @@
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 3479.5, gültig ab 2018-05-25",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/3479.html",
+      "label": "Amtliche REVOSax-Fassung, gültig ab 2018-05-25",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank/3479.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/3479",
       "retrievedAt": "2026-09-03",
       "sha256": "f5dfa170f4e2593d17057b3ef4bd00dbe0ff8b4db7dc79c91b5d7010471809a9",
       "lawId": "3479",
       "sourceValidFrom": "2018-05-25",
-      "fsnNumber": "62-10",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "62-10"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 102, Artikel 6",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 102.html"
     }
+  ],
+  "affectedByNorms": [
+    "mittelstand-und-selbstaendigkeit"
   ]
 }

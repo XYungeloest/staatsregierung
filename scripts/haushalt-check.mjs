@@ -15,6 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { pruefeTitelfassung } from './lib/haushalt/lesefassung.mjs';
 import { artefaktZusatzmarken, scanArtifact } from './lib/haushalt/artefakte.mjs';
 import { HaushaltError } from './lib/haushalt/common.mjs';
 import { collectTitelFreitexte, validateEditorial } from './lib/haushalt/editorial.mjs';
@@ -94,7 +95,7 @@ export function pruefeArtefakteGegenFreitexte({ snapshotDirectory, contentRoot, 
     return problems; // fehlendes oder ungültiges Manifest meldet validateSnapshotDirectory
   }
   const uebernommen = (Array.isArray(manifest?.artefakte) ? manifest.artefakte : []).filter((entry) => entry?.status === 'uebernommen' && typeof entry.datei === 'string');
-  if (uebernommen.length === 0) return problems;
+
   const freitextPfad = join(contentRoot, 'haushalt', periode, 'freitexte.json');
   let freitexte = null;
   if (existsSync(freitextPfad)) {
@@ -104,11 +105,22 @@ export function pruefeArtefakteGegenFreitexte({ snapshotDirectory, contentRoot, 
       freitexte = null; // ungültiges Overlay meldet validateEditorial; hier gilt nichts als freigegeben
     }
   }
+  const referenz = manifest.quelldateien?.find((eintrag) => eintrag.pfad.endsWith('/ausgabe/vorlagen/Titel.json'));
+  if (referenz) {
+    try {
+      const dateien = new Map(manifest.snapshotdateien.filter(({ pfad }) => /^(?:titel\/\d{2}|kapitel|gesamtplan)\.json$/u.test(pfad))
+        .map(({ pfad }) => [pfad, JSON.parse(readFileSync(join(snapshotDirectory, pfad), 'utf8'))]));
+      pruefeTitelfassung(dateien, freitexte, referenz.sha256);
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
   const zusatzmarken = artefaktZusatzmarken({ texte: collectTitelFreitexte(snapshotDirectory), freitexte });
   for (const artefakt of uebernommen) {
     const path = join(snapshotDirectory, 'ausgabe', artefakt.datei);
     if (!existsSync(path)) continue; // fehlende Datei meldet validateSnapshotDirectory
     const scan = scanArtifact(artefakt.datei, readFileSync(path), zusatzmarken);
+    for (const befund of scan.findings) problems.push(`ausgabe/${artefakt.datei}: ${befund}`);
     if (scan.inhaltsbefunde.length > 0) {
       const zeigen = scan.inhaltsbefunde.slice(0, 8).join('; ');
       const rest = scan.inhaltsbefunde.length > 8 ? ` … sowie ${scan.inhaltsbefunde.length - 8} weitere` : '';

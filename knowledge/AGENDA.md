@@ -43,7 +43,7 @@ Der Schutz gemeinwirtschaftlichen Vermögens ist seit 12. September 2026 im Geme
 
 **programme** · Arbeiterkammer, Ausbildungsgarantie und -fonds, Tariftreue, Arbeitszeitverkürzung, Zukunftslohn, Nichterreichbarkeit, Schutz vor digitaler Dauerüberwachung und stärkere Mitbestimmung.
 
-Recht auf Arbeit und gleicher Lohn für gleiche und gleichwertige Arbeit (Artikel 7) sowie Wirtschaftsdemokratie (Artikel 26, 35a) sind seit 12. September 2026 verfassungsrechtlich verankert; das Nähere zur Mitbestimmung bestimmt ein besonderes Gesetz mit Zweidrittelmehrheit (Artikel 26 Absatz 5, Artikel 74a Absatz 1). Für öffentliche Träger bestehen bereits sektorale Regeln: Beschäftigtenvertretung in den Verwaltungsräten der Ostdeutschen Eisenbahn (§ 7 Absatz 2 Nummer 3 Ostdeutsches Eisenbahngesetz), der Landesenergiewerke Ost (§ 6 Absatz 2 Landesenergiewerke-Gesetz) und der Ostdeutschen Netze (§ 5 Absatz 2 Ostdeutsche-Netze-Gesetz), Stimmrecht der Beschäftigten in den Leitungs- und Aufsichtsorganen öffentlicher Krankenhäuser (§ 15 Absatz 2 Soziale Grundversorgungsgesetz), Beschäftigtenbeteiligung an Leitung und Kontrolle öffentlicher Einrichtungen und Unternehmen der Daseinsvorsorge (§ 14 Absatz 6 Ostdeutsches Daseinsvorsorgegesetz) und Flächentarifniveau bei der Ostdeutschen Eisenbahn (§ 15 Absatz 2 Ostdeutsches Eisenbahngesetz); gebundene private Verkehrsunternehmen haben Sozialstandards einzuhalten (§ 2 Absatz 2 Nummer 6 Verkehrsbindungsgesetz). Seit 1. Februar 2026 gilt das Ostdeutsche Tariftreue- und Vergabegesetz mit Tariftreuepflichten bei öffentlichen Aufträgen und im öffentlichen Personennahverkehr (§§ 3 und 4). Mitbestimmung in privaten Betrieben, Arbeiterkammer, Ausbildungsgarantie, eine über das Vergaberecht hinausgehende Tariftreue, Arbeitszeitverkürzung und Nichterreichbarkeit bleiben offen. Tarifpolitischer Auftrag vom 14. Oktober: Arbeitszeit bei vollem Entgelt senken und Lehrdeputate gesondert behandeln. 35 Stunden ab Januar 2027 sind ein Tarifentwurf. Für Tarifabschluss und TdL-Austritt fehlt der Nachweis.
+Recht auf Arbeit und gleicher Lohn für gleiche und gleichwertige Arbeit (Artikel 7) sowie Wirtschaftsdemokratie (Artikel 26, 35a) sind seit 12. September 2026 verfassungsrechtlich verankert; das Nähere zur Mitbestimmung bestimmt ein besonderes Gesetz mit Zweidrittelmehrheit (Artikel 26 Absatz 5, Artikel 74a Absatz 1). Für öffentliche Träger bestehen bereits sektorale Regeln: Beschäftigtenvertretung in den Verwaltungsräten der Ostdeutschen Eisenbahn (§ 7 Absatz 2 Nummer 3 Ostdeutsches Eisenbahngesetz), der Landesenergiewerke Ost (§ 6 Absatz 2 Landesenergiewerke-Gesetz) und der Ostdeutschen Netze (§ 5 Absatz 2 Ostdeutsche-Netze-Gesetz), Stimmrecht der Beschäftigten in den Leitungs- und Aufsichtsorganen öffentlicher Krankenhäuser (§ 15 Absatz 2 Soziale Grundversorgungsgesetz), Beschäftigtenbeteiligung an Leitung und Kontrolle öffentlicher Einrichtungen und Unternehmen der Daseinsvorsorge (§ 14 Absatz 6 Ostdeutsches Daseinsvorsorgegesetz) und Flächentarifniveau bei der Ostdeutschen Eisenbahn (§ 15 Absatz 2 Ostdeutsches Eisenbahngesetz); gebundene private Verkehrsunternehmen haben Sozialstandards einzuhalten (§ 2 Absatz 2 Nummer 6 Verkehrsbindungsgesetz). Seit 1. Februar 2026 gilt das Ostdeutsche Tariftreue- und Vergabegesetz mit Tariftreuepflichten bei öffentlichen Aufträgen und im öffentlichen Personennahverkehr (§§ 3 und 4). Mitbestimmung in privaten Betrieben, Arbeiterkammer, Ausbildungsgarantie, eine über das Vergaberecht hinausgehende Tariftreue, Arbeitszeitverkürzung und Nichterreichbarkeit bleiben offen. Tarifpolitischer Auftrag vom 14. Oktober: Arbeitszeit bei vollem Entgelt senken und Lehrdeputate gesondert behandeln. 35 Stunden ab Januar 2027 sind ein Tarifentwurf. Für Tarifabschluss und TdL-Austritt fehlt der Nachweis. Die am 14. Dezember verkündete Novelle ordnet ab Februar 2027 die Nachweise und die Paragrafenfolge im Tariftreuerecht neu. Die einheitlichen Muster für Tariftreueerklärungen nach § 8a Absatz 1 des Ostdeutschen Tariftreue- und Vergabegesetzes sind am 16. Dezember 2026 bekannt gemacht (StAnzO. 2026 Nr. 57) und ab dessen Anwendung am 1. Februar 2027 zu verwenden.
 
 ### Wohnungsschutz- und Housing-First-Paket
 
@@ -97,7 +97,7 @@ Die Zweckbindung von Rückflüssen ist sektoral bereits geregelt: Erlöse aus de
 
 **programme** · Kinderrechts-Budget, Bildungscampus und Bezirkskollegs, IT-Akademie Ada Lovelace, Hochschulsozialpakt, Produktionsschulen und Landeswerkstätten.
 
-Kostenfreie Kita- und Schulverpflegung, schulische Veranstaltungen, Hygieneartikel, Mensa-Grundgericht, Familienservicestellen und Jugendorte sind durch OGVBl. 2026 Nr. 83 verkündet und bleiben keine offenen Gesetzesideen. Leistungsbeginn überwiegend am 1. Januar 2027, Aufbaufristen bis 2028. Die hier genannten weitergehenden Bildungs- und Kinderrechtsvorhaben sind nicht geregelt.
+Kostenfreie Kita- und Schulverpflegung, schulische Veranstaltungen, Hygieneartikel, Mensa-Grundgericht, Familienservicestellen und Jugendorte sind durch OGVBl. 2026 Nr. 83 verkündet und bleiben keine offenen Gesetzesideen. Leistungsbeginn überwiegend am 1. Januar 2027, Aufbaufristen bis 2028. Die hier genannten weitergehenden Bildungs- und Kinderrechtsvorhaben sind nicht geregelt. Die Erstattung der kostenfreien Kita- und Schulverpflegung regelt ab 1. Januar 2027 die Verpflegungserstattungsverordnung (OGVBl. 2026 Nr. 113); Abrechnungshinweise und Muster enthält StAnzO. 2026 Nr. 74.
 
 ### Demokratiepaket
 
@@ -149,7 +149,7 @@ Die Ostdeutsche Eisenbahn ist seit 21. Juli 2026 errichtet; das Gesetz sieht ein
 
 **programme** · Öffentlich-genossenschaftliche Kooperationen, öffentliche Kantinen und die Anbindung öffentlicher Agrarbetriebe.
 
-Die Handelsorganisation Ost mit Grundversorgungssortiment und besonderen Versorgungsaufträgen ist in OGVBl. 2026 Nr. 81 gesetzlich geregelt (in Kraft seit 15. Oktober 2026). Eine weitere allgemeine Neugründung wird nicht als offenes Gesetzesvorhaben geführt; praktische Gründung und Betriebsaufnahme sind Vollzugsaufgaben. Der Gründungsauftrag betrifft ausschließlich die HO. Für den Erwerb von tegut-Standorten oder Restaurantfilialen liegen keine Verträge vor.
+Die Handelsorganisation Ost mit Grundversorgungssortiment und besonderen Versorgungsaufträgen ist in OGVBl. 2026 Nr. 81 gesetzlich geregelt (in Kraft seit 15. Oktober 2026). Eine weitere allgemeine Neugründung wird nicht als offenes Gesetzesvorhaben geführt; praktische Gründung und Betriebsaufnahme sind Vollzugsaufgaben. Die HO Gastronomie GmbH ist ab 15. Dezember 2026 gesetzlich vorgesehen. Ein konkreter Erwerb von Standorten ist gesondert zu belegen. Besondere Versorgungsaufträge im Einzelhandel und in der Gastronomie sind ab 17. Dezember 2026 durch die HO-Versorgungsverordnung verfahrensrechtlich ausgestaltet (OGVBl. 2026 Nr. 108); Muster für Anhörung, Feststellung und Betrauung enthält StAnzO. 2026 Nr. 52. Für das Grundversorgungssortiment liegen seit 16. Dezember 2026 Kalkulations-, Vergleichs- und Veröffentlichungsgrundsätze vor, die den Gesellschaftsorganen zur Anwendung ab 1. Januar 2027 vorzulegen sind (StAnzO. 2026 Nr. 53 Ziffern II, IV und V). Öffentlich-genossenschaftliche Kooperationen, öffentliche Kantinen und die Anbindung öffentlicher Agrarbetriebe bleiben offen.
 
 ### Ausbau des Kreislaufwirtschafts-Kombinats Ost
 
@@ -177,7 +177,7 @@ Kultur und Sport sind seit 21. Juli 2026 Aufgaben der öffentlichen Daseinsvorso
 
 ### Ostsee- und Nachbarschaftsstrategie
 
-**programme** · Kooperation mit Polen, Tschechien und Skandinavien sowie Ostseestrategie für Häfen, Werften, Energie, Wissenschaft, Klimaschutz und Verkehr.
+**programme** · Für Partnerschaften, Jugendaustausch und grenzüberschreitende Zusammenarbeit gelten ab 2027 eigene Gesetze. Offen bleiben die einzelnen Vereinbarungen mit Nachbarregionen und die Ostseestrategie für Häfen, Werften, Energie, Wissenschaft, Klimaschutz und Verkehr.
 
 ### Olympia-Folgeprojekt
 
@@ -191,9 +191,11 @@ Der angekündigte gesonderte Beschluss des Staatsrates über organisatorische Gr
 
 Die Olympia-, Paralympics- und Deaflympics-Vorbereitung ist seit 21. Juli 2026 Förderaufgabe der Sportstiftung Ostdeutschland (§ 2 Absatz 2 Nummer 6 Sportstiftungs- und Sportfondsgesetz). Die Bedingung, öffentlichen Boden nicht dauerhaft zu privatisieren, ist rechtlich flankiert: Öffentlicher Boden soll grundsätzlich nicht veräußert, sondern im Erbbaurecht, durch Pacht oder in anderer gemeinwohlgebundener Form überlassen werden (Artikel 10a Absatz 3 der Staatsverfassung). Seit 12. September 2026 gilt für seine Veräußerung Artikel 95a (Artikel 10a Absatz 5); Grundstücke des Freistaates und des Landesbodenfonds werden grundsätzlich nicht veräußert (§ 19 Absatz 1 Boden- und Naturvermögensgesetz), Ausnahmen sind nur nach § 21 zulässig. Eine gesetzliche Grundlage der Bewerbung selbst ist nicht belegt.
 
-### HO-Schnellrestaurants unter der Marke Fresswürfel
+### Standorte und Betrieb der HO-Schnellrestaurants
 
-**drafting** · Geplant ist eine landesweite Restaurantkette der HO. Der Arbeitsentwurf vom 14. November umfasst eine HOG-Novelle, ein Gastronomievergesellschaftungsgesetz mit leerer Standortanlage und eine kommunale Verpackungssteuer. Die vollständig HO-eigene Gastronomie-GmbH und Franchise gehören zum Entwurfsmodell.
+**concept** · Das Gesetz vom 14. Dezember 2026 regelt die HO Gastronomie GmbH, die Marke Fresswürfel und die Möglichkeit von Franchiseverträgen. Am 16. Dezember 2026 sind Gründungsvollzug und Muster-Gesellschaftsvertrag der HO Gastronomie GmbH, Mindestangebot und Preisregeln für selbst betriebene Fresswürfel-Restaurants, eine Förderrichtlinie für Franchisepartner:innen und andere gastronomische Betriebe sowie Franchiseordnung und Musterfranchisevertrag bekannt gemacht worden (StAnzO. 2026 Nr. 49 und 53 bis 55). Offen bleiben Standorte, Partner und die Eröffnung einzelner Betriebe. Eine kommunale Verpackungssteuer aus dem früheren Arbeitsentwurf ist in diesem Gesetz nicht enthalten.
+
+Übernommene Einrichtungen der Systemgastronomie können nach Eintragung der HO Gastronomie GmbH durch deren Beitritt zur Bewirtschaftungsvereinbarung oder Übernahme der operativen Aufgaben betrieben werden (StAnzO. 2026 Nr. 51 Abschnitt II Nummer 1 Buchstabe b, Anlage 1). Preisleitlinie, Förderrichtlinie und Franchiseordnung wirken erst nach Einführung durch die Gesellschaftsorgane. Die Stufe bleibt concept, weil Eintragung, Betrieb, Standorte und Partner nicht belegt sind.
 
 ### Abraumklub als Veranstaltungsfläche im Strukturwandel
 
@@ -203,13 +205,15 @@ Die Olympia-, Paralympics- und Deaflympics-Vorbereitung ist seit 21. Juli 2026 F
 
 **idea** · Die Prüfung umfasst Passage, Fracht und möglichen Agrarflug. Die laufenden öffentlichen Spezialflugaufgaben und die dafür beschaffte Anfangsflotte werden im Bestandsprojekt geführt.
 
-### Öffentlicher Ausbau der Windenergie
+### Weitere Windenergieprojekte an Land und auf See
 
-**concept** · Windparks an Land und in der Ostsee sowie eine Ostdeutsche Energiegesellschaft sind Gegenstand der Konzeptarbeit. Trägerschaft, Leistung, Termine und Investitionsvolumen sind offen.
+**concept** · Die öffentliche Trägerschaft und die Gründung der Ostdeutschen Energiegesellschaft sind ab 15. Dezember 2026 gesetzlich geregelt. Ab 17. Dezember 2026 legt die Ausbauleitlinie der Landesenergiewerke Ost Zwischen- und Endziele fest: gegenüber dem Ausgangsbestand bis Ende 2028, 2030, 2032 und 2035 ein Zuwachs um 400, 1 300, 2 300 und 3 500 Megawatt an Land, bis Ende 2030, 2032 und 2035 um 200, 700 und 1 500 Megawatt auf See und bis Ende 2035 Speicher mit mindestens 500 Megawatt Entladeleistung; als unverbindliche Planungsgröße für die Investitionen dienen 11 Milliarden Euro. Offen bleiben Standorte, Leistungen und Zeitpläne einzelner Projekte; die Gründung der Ostdeutschen Energiegesellschaft ist nicht belegt.
 
-### Landesrechtliche Förderung von Gründung, Handwerk und Selbständigkeit
+### Weitere Gründungs- und Handwerksförderung
 
-**idea** · Erster Schritt ist der Vergleich bestehender Förderinstrumente. Ein neues Landesgesetz setzt die Bestandsprüfung voraus.
+**idea** · Erledigt und keine offenen Vorhaben mehr sind die Vergabeerleichterungen und das Selbständigenhilfegesetz (OGVBl. 2026 Nr. 102) sowie die am 16. Dezember 2026 bekannt gemachten Programme: VwV Mittelstandsvergabe, Förderrichtlinien Gründung und Kleininvestitionen, Meisterkredit und Gewerbehöfe, Änderungen der Förderrichtlinien InnoStartBonus und Darlehen für den Mittelstand mit Nachfolgedarlehen, Förderauftrag an die Aufbaubank, VwV Selbständigenhilfe sowie Antragswege, Vordrucke und Förderaufruf Gewerbehöfe 2027 (StAnzO. 2026 Nr. 56 und 58 bis 67). Als Folgevorhaben offen bleibt nur die Überprüfung der übrigen unverändert übernommenen Förderinstrumente für Gründung, Mittelstand und Handwerk; ein konkretes weiteres Vorhaben ist nicht festgelegt.
+
+Die Förderrichtlinien gelten ab 1. Februar 2027. Die Aufbaubank beginnt die Ermessensförderung erst nach schriftlicher Mittelzuweisung, der Förderauftrag wird erst mit Unterzeichnung wirksam (StAnzO. 2026 Nr. 63 Ziffer VI Nummer 1). Leistungen der Selbständigenhilfe kommen frühestens ab 1. März 2027 in Betracht (StAnzO. 2026 Nr. 64 und 65). Die Antragsrunde Gewerbehöfe 2027 wird mit der Mittelmitteilung frühestens am 1. Februar 2027 eröffnet, Antragsstichtag ist der 31. Mai 2027 (StAnzO. 2026 Nr. 67). Diese Schritte sind Vollzug und kein Agendavorhaben; die Stufe idea betrifft nur die verbleibende Überprüfung.
 
 ### Kennzeichenreform und Antrag an den Bund
 

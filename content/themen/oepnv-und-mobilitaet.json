@@ -7,7 +7,7 @@
   "cluster": "infrastruktur-wohnen",
   "priority": 85,
   "featured": true,
-  "updatedAt": "2026-09-12",
+  "updatedAt": "2026-12-16",
   "knowledgeProjectRefs": [
     "project-eisenbahn-verkehr",
     "project-ovv-ticket",
@@ -17,7 +17,9 @@
     "oeffentliche-wirtschaft-und-strukturwandel",
     "kommunen-regionen-und-berlin"
   ],
-  "beschlossen": [],
+  "beschlossen": [
+    "Ab 1. Januar 2027 gleicht der Freistaat dem Ostdeutschen Verkehrsverbund die Kosten des Ost-Tickets und der ermäßigten und unentgeltlichen Tarife über monatliche Abschläge aus. Die Ostticket-Ausgleichsverordnung regelt auch, wie die Grundumlage auf Freistaat, Bezirke, Landkreise und kreisfreie Städte verteilt wird."
+  ],
   "geltendesRecht": [
     "Seit dem 21. Juli 2026 gelten die Gesetze zur Ostdeutschen Eisenbahn und zur Vergesellschaftung von Verkehrsproduktionsmitteln. Sie überführen die erfassten betriebsnotwendigen Mittel der ODEG in Gemeineigentum. Die ODEG als Unternehmen bleibt davon unberührt.",
     "Private Verkehrsunternehmen mit öffentlich finanzierten Leistungen sind an den Verbundtarif, den gemeinsamen Vertrieb und die Offenlegung von Kosten und Erlösen gebunden. Die Betriebs- und Planungsgrundsätze der Ostdeutschen Eisenbahn und des Landesnetzes gelten seit dem 24. August 2026."
@@ -191,6 +193,12 @@
       "label": "Gemeinvermögensschutzgesetz",
       "normSlug": "gemeinvermoegensschutzgesetz",
       "group": "eisenbahn-und-eigentum"
+    },
+    {
+      "label": "Ostticket-Ausgleichsverordnung",
+      "normSlug": "ostticket-ausgleichsverordnung",
+      "group": "fahrgastrechte",
+      "note": "Regelt ab 1. Januar 2027, wie der Freistaat die Kosten des Ost-Tickets und der unentgeltlichen und ermäßigten Tarife ausgleicht und wie die Grundumlage des Verkehrsverbundes verteilt wird. Die Fahrpreise ändern sich dadurch nicht."
     }
   ],
   "faq": [

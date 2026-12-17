@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19",
+  "asOf": "2026-12-16",
   "editorialDateSourceId": "source-editorial-config",
   "sections": [
     {
@@ -8,8 +8,8 @@
       "status": "derived",
       "validFrom": "2023-12-01",
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Der öffentlich belegte Ausgangsbestand umfasst 666 Positionszeilen, darunter 217 unmittelbare und 449 mittelbare oder tieferliegende Positionen. Seitdem wurden bis zum 25. August 2026 neun gesamtostdeutsche Rechtsträger und zwei Sondervermögen neu errichtet; MDR und rbb gingen am 1. Mai 2026 durch Gesamtrechtsnachfolge im Ostdeutschen Fernsehfunk auf. Die am 2. September 2026 kraft Gesetzes in Gemeineigentum überführten Geschäftsanteile der Zinnwald Lithium GmbH sind seit 15. Oktober 2026 unentgeltlich auf die Ostdeutschen Rohstoffwerke übergegangen und werden unmittelbar von ihnen gehalten (§ 10 Absatz 1 ORWG, § 5 Absatz 1 ZinnVG); eine Festsetzung der Entschädigung durch Bescheid nach § 7 ZinnVG ist nicht belegt. Seit 3. September 2026 besteht die Interflug, seit 12. September 2026 der Landesbodenfonds Ostdeutschland und seit 15. Oktober 2026 die Ostdeutschen Rohstoffwerke mit Sitz in Freiberg als Anstalten des öffentlichen Rechts. Der 50Hertz-Erwerb ist noch nicht als vollzogen belegt. Der Zukunfts- und Generationenfonds Ost und der Versorgungsfonds Ost sind seit 15. Oktober gesetzlich errichtete, nicht rechtsfähige Sondervermögen.",
+      "asOf": "2026-12-16",
+      "summary": "Der öffentlich belegte Ausgangsbestand umfasst 666 Positionszeilen, darunter 217 unmittelbare und 449 mittelbare oder tieferliegende Positionen. Seitdem wurden bis zum 25. August 2026 neun gesamtostdeutsche Rechtsträger und zwei Sondervermögen neu errichtet; MDR und rbb gingen am 1. Mai 2026 durch Gesamtrechtsnachfolge im Ostdeutschen Fernsehfunk auf. Die am 2. September 2026 kraft Gesetzes in Gemeineigentum überführten Geschäftsanteile der Zinnwald Lithium GmbH sind seit 15. Oktober 2026 unentgeltlich auf die Ostdeutschen Rohstoffwerke übergegangen und werden unmittelbar von ihnen gehalten (§ 10 Absatz 1 ORWG, § 5 Absatz 1 ZinnVG); eine Festsetzung der Entschädigung durch Bescheid nach § 7 ZinnVG ist nicht belegt. Seit 3. September 2026 besteht die Interflug, seit 12. September 2026 der Landesbodenfonds Ostdeutschland und seit 15. Oktober 2026 die Ostdeutschen Rohstoffwerke mit Sitz in Freiberg als Anstalten des öffentlichen Rechts. Der 50Hertz-Erwerb ist noch nicht als vollzogen belegt. Der Zukunfts- und Generationenfonds Ost und der Versorgungsfonds Ost sind seit 15. Oktober gesetzlich errichtete, nicht rechtsfähige Sondervermögen. Am 16. Dezember 2026 hat das Staatssekretariat der Finanzen für den Versorgungsfonds Ost Einrichtung, Zuführungen und Anlagerichtlinien geregelt und für den Zukunfts- und Generationenfonds Ost einen öffentlichen Anlageauftrag erteilt; beide gelten ab 17. Dezember 2026, die operative Vermögensanlage liegt bei der Landesbank an der Elbe. Kontoeröffnung, Depoteinrichtung und Zuführungen sind nicht belegt.",
       "sourceRefs": [
         {
           "sourceId": "source-editorial-clarification-beteiligungen-2026-08-25",
@@ -45,6 +45,16 @@
           "sourceId": "source-ogvbl-2026-82",
           "locator": "Artikel 4 § 1, Artikel 5 § 1, Artikel 12 Absatz 7",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-73",
+          "locator": "Nummern 1, 3 und 5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-80",
+          "locator": "Abschnitte I und VI",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -61,7 +71,8 @@
         "inst-ostdeutsche-rohstoffwerke",
         "holding-ostdeutsche-rohstoffwerke",
         "holding-generationenfonds-ost",
-        "holding-versorgungsfonds-ost"
+        "holding-versorgungsfonds-ost",
+        "inst-landesbank-elbe"
       ],
       "tags": [
         "current-state",
@@ -81,7 +92,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-08-23",
       "validTo": null,
-      "asOf": "2026-09-01",
+      "asOf": "2026-12-16",
       "summary": "Das Ost-Ticket kostet rückwirkend seit 1. August 2026 monatlich 15 Euro. Seit 1. September gelten ein sozialer Nulltarif, grundsätzlich kostenfreie Fahrradmitnahme und verbindliche Anschlussstandards; die Betriebsgrundsätze der Ostdeutschen Eisenbahn sowie Landesnetz Ost und Ostdeutschlandtakt gelten seit 24. August.",
       "sourceRefs": [
         {
@@ -103,6 +114,16 @@
           "sourceId": "source-pm-2026-08-23-10",
           "locator": "amtliche Einordnung",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-117",
+          "locator": "§§ 1, 3 und 4",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-78",
+          "locator": "Nummern 1 bis 4, Anlage",
+          "role": "corroborating"
         }
       ],
       "relatedIds": [
@@ -119,7 +140,8 @@
         "planning"
       ],
       "notes": [
-        "Die konkret für die IC-/ICE-Anerkennung freigegebenen Verbindungen und Bedingungen werden gesondert veröffentlicht; vorgeschlagene Reaktivierungen sind damit nicht als bestellt oder in Betrieb belegt."
+        "Die konkret für die IC-/ICE-Anerkennung freigegebenen Verbindungen und Bedingungen werden gesondert veröffentlicht; vorgeschlagene Reaktivierungen sind damit nicht als bestellt oder in Betrieb belegt.",
+        "Ab 1. Januar 2027 trägt der Freistaat die tarifbedingte Unterdeckung beim Ost-Ticket und bei den Tarifen nach § 4a Absatz 2 des Ostdeutschen Personennahverkehrsgesetzes über monatliche Abschläge nach der Ostticket-Ausgleichsverordnung (OGVBl. 2026 Nr. 117, §§ 3 und 4); die Abrechnungsmuster sind in StAnzO. 2026 Nr. 78 bekannt gemacht. Ein verkündeter Haushaltsansatz für den Ausgleich ist nicht belegt."
       ],
       "normRefs": [
         {
@@ -454,9 +476,9 @@
       "title": "Geltende Verfassungsfassung",
       "status": "confirmed-primary",
       "validFrom": "2026-09-12",
-      "validTo": null,
-      "asOf": "2026-10-14",
-      "summary": "Gespeicherte Fassung der Staatsverfassung vom 12. September 2026: die Fassung vom 21. Juli 2026 (vier Gesetze zur Großen Staatsreform) geändert durch das Fünfte Gesetz zur Großen Staatsreform zur Umsetzung des Volkswillens. Ostdeutschland ist danach ein sozialistischer Freistaat; die Verfassung gliedert sich in dreizehn Abschnitte mit neuen Abschnitten über die sozialen und die ökonomischen Grundlagen der sozialistischen Gesellschaft.",
+      "validTo": "2026-12-31",
+      "asOf": "2026-12-14",
+      "summary": "Gespeicherte Fassung der Staatsverfassung vom 12. September 2026: die Fassung vom 21. Juli 2026 (vier Gesetze zur Großen Staatsreform) geändert durch das Fünfte Gesetz zur Großen Staatsreform zur Umsetzung des Volkswillens. Ostdeutschland ist danach ein sozialistischer Freistaat; die Verfassung gliedert sich in dreizehn Abschnitte mit neuen Abschnitten über die sozialen und die ökonomischen Grundlagen der sozialistischen Gesellschaft. Am 1. Januar 2027 tritt die Neufassung des Diensteids in Artikel 92 Absatz 2 in Kraft.",
       "sourceRefs": [
         {
           "sourceId": "source-constitution-meta",
@@ -476,6 +498,11 @@
         {
           "sourceId": "source-ogvbl-2026-76",
           "locator": "Artikel 1",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-constitution-history",
+          "locator": "Änderung zum 1. Januar 2027, Artikel 92 Absatz 2",
           "role": "primary"
         }
       ],
@@ -1241,8 +1268,8 @@
       "status": "confirmed-official",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-11-13",
-      "summary": "Offen sind insbesondere die befristeten Vollzugsschritte der Kreisreform (Übergangsbeauftragte, Übergangsbezirksräte, Rumpfhaushalte bis 31. Dezember 2026, erste Bezirkstagswahl spätestens am 31. März 2027), Tarifdetails der OVV-/DB-Ticketanerkennung, eine gesperrte Normkonsolidierung (Hoheitszeichenverordnung), der Aufbau der Ostdeutschen Eisenbahn mit dem am 21. August 2026 fällig gewordenen Überführungsprogramm, die Gründungsphasen des Kreislaufwirtschafts-Kombinats Ost und der Interflug, die Ablösung der Hoheitszeichenverordnung spätestens mit Ablauf des 31. Dezember 2026, das Zinnwald-Entschädigungsverfahren, die Erstaufstellung des Landesrahmenplans der öffentlichen Daseinsvorsorge, der Aufbau des Landesbodenfonds, die Ersterhebung nach dem Gemeinvermögensschutzgesetz und die Auswertung der Durchsuchungen vom 10. September 2026.",
+      "asOf": "2026-12-16",
+      "summary": "Offen sind insbesondere die befristeten Vollzugsschritte der Kreisreform (Übergangsbeauftragte, Übergangsbezirksräte, Rumpfhaushalte bis 31. Dezember 2026, erste Bezirkstagswahl am 21. März 2027), Tarifdetails der OVV-/DB-Ticketanerkennung, eine gesperrte Normkonsolidierung (historische Fortgeltungsfassung der Hoheitszeichenverordnung bis 31. Dezember 2026), der Aufbau der Ostdeutschen Eisenbahn mit dem am 21. August 2026 fällig gewordenen Überführungsprogramm, die Gründungsphasen des Kreislaufwirtschafts-Kombinats Ost und der Interflug, die am 16. Dezember 2026 verkündete Ablösung der Hoheitszeichenverordnung durch die Ostdeutsche Hoheitszeichenverordnung zum 1. Januar 2027, das Zinnwald-Entschädigungsverfahren, das Vergesellschaftungsverfahren in der Systemgastronomie (Mitteilungen bis 15. März 2027), die Erstaufstellung des Landesrahmenplans der öffentlichen Daseinsvorsorge, der Aufbau des Landesbodenfonds, die Ersterhebung nach dem Gemeinvermögensschutzgesetz und die Auswertung der Durchsuchungen vom 10. September 2026.",
       "sourceRefs": [
         {
           "sourceId": "source-editorial-clarifications-2026-07-29",
@@ -1256,7 +1283,7 @@
         },
         {
           "sourceId": "source-consolidation-manifest",
-          "locator": "Gesamtstand, counts (140/139/1)",
+          "locator": "Gesamtstand, counts (151/150/1)",
           "role": "corroborating"
         },
         {
@@ -1308,6 +1335,21 @@
           "sourceId": "source-kreis-norm",
           "locator": "Artikel 1 §§ 8 und 15 bis 19",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-110",
+          "locator": "§ 1",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-114",
+          "locator": "Eingangsformel, § 24",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-48",
+          "locator": "Abschnitt II Nummer 2, Abschnitt III Nummer 2",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1324,7 +1366,8 @@
         "proceeding-zinnwald-entschaedigung",
         "proceeding-landesrahmenplan-daseinsvorsorge",
         "question-ode-ueberfuehrungsprogramm-2026",
-        "question-kreisreform-uebergangsbeauftragte-wahltag-2026"
+        "question-kreisreform-uebergangsbeauftragte-wahltag-2026",
+        "proceeding-systemgastronomie-vergesellschaftung"
       ],
       "tags": [
         "current-state",
@@ -1342,17 +1385,18 @@
         "proceeding-interflug-gruendungsphase",
         "proceeding-hoheitszeichen-umstellung",
         "proceeding-zinnwald-entschaedigung",
-        "proceeding-landesrahmenplan-daseinsvorsorge"
+        "proceeding-landesrahmenplan-daseinsvorsorge",
+        "proceeding-systemgastronomie-vergesellschaftung"
       ]
     },
     {
       "id": "state-sicherheitsreform-2026",
       "title": "Verkündete Sicherheitsreform vom 13. November 2026",
       "status": "confirmed-primary",
-      "asOf": "2026-11-19",
+      "asOf": "2026-12-16",
       "validFrom": "2026-11-13",
       "validTo": null,
-      "summary": "Seit 14. November gelten die Terrorismusabwehr-Novelle und ausschließlich § 3 Absatz 2 des KRITIS-Gesetzes. Für den Polizeivollzugsdienst gilt bis 30. November die Übergangsfassung. Die Bezeichnung Volkspolizei, ihre Organisation neben der Kasernierten Grenzpolizei und die Fortführung der bestehenden Beschwerdestelle folgen am 1. Dezember. Das Landesamt für Staatsschutz tritt erst am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform.",
+      "summary": "Seit dem 14. November 2026 gelten die Terrorismusabwehr-Novelle und § 3 Absatz 2 des KRITIS-Gesetzes. Am 1. Dezember traten die Neufassung des Polizeivollzugsdienstgesetzes, die Organisation der Volkspolizei neben der Kasernierten Grenzpolizei und die Vorschriften zur Fortführung der Beschwerdestelle in Kraft. Das Landesamt für Staatsschutz tritt am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform. Am 16. Dezember 2026 wurden die Ostdeutsche KRITIS-Verordnung, die ab 17. Dezember 2026 kritische Infrastrukturen nach Anlagenarten und Schwellenwerten bestimmt, und die Volkspolizei-Erreichbarkeitsverordnung, die ab 1. Januar 2027 Mindeststandards der Erreichbarkeit der Volkspolizei festlegt, verkündet. Ab 17. Dezember 2026 sind die kriminalistisch ausgebildeten Beschäftigten des Ermittlungsdienstes der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle nach Maßgabe der Beschwerdestellen-Ermittlungspersonenverordnung Ermittlungspersonen der Staatsanwaltschaft; die Staatsanwaltschaften beauftragen sie in den Fällen des § 9 Absatz 1 des Polizeibeschwerdestellengesetzes vorrangig.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-85",
@@ -1433,12 +1477,50 @@
           "sourceId": "source-editorial-clarification-eingang-2026-11-13",
           "locator": "Abschnitte Gestaffelte Wirksamkeit, Reihenfolge der Änderungen und Redaktionelle Quellenentscheidung",
           "role": "context"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-111",
+          "locator": "§§ 1 bis 4, Anlage",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-115",
+          "locator": "§§ 1 bis 6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-118",
+          "locator": "§§ 1 bis 3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-76",
+          "locator": "Abschnitte I bis V",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-79",
+          "locator": "Abschnitte I, III und V",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-81",
+          "locator": "§ 8",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-82",
+          "locator": "Nummern 1 und 5",
+          "role": "primary"
         }
       ],
       "relatedIds": [
         "proceeding-kritis-schutz-2026",
         "inst-staatsschutz",
-        "inst-grenzpolizei"
+        "inst-grenzpolizei",
+        "event-ogvbl-2026-111-promulgated",
+        "event-ogvbl-2026-115-promulgated",
+        "event-ogvbl-2026-118-promulgated"
       ],
       "tags": [
         "current-state",
@@ -1448,7 +1530,10 @@
       ],
       "notes": [
         "Die Bezeichnungsänderung „Polizeidirektionen als Bezirkspolizeidirektionen“ aus OGVBl. 2026 Nr. 46 wird nach der redaktionellen Quellenentscheidung vom 13. November 2026 (polizei-direktionen-nummer-6-2026 in data/recht/consolidation-sources.json) auf die durch OGVBl. 2026 Nr. 50 nach § 97 Absatz 1 Nummer 6 OstPVDG verschobenen Polizeidirektionen angewandt; Nummer 5 bleibt die Kasernierte Grenzpolizei. Ab 1. Dezember 2026 fasst OGVBl. 2026 Nr. 86 Artikel 2 den § 97 neu.",
-        "Keine der Ausgaben bezeichnet sich als besonderes Gesetz nach Artikel 74a; mangels Beschlussunterlagen ist die Zweidrittelmehrheit nicht belegt."
+        "Keine der Ausgaben bezeichnet sich als besonderes Gesetz nach Artikel 74a; mangels Beschlussunterlagen ist die Zweidrittelmehrheit nicht belegt.",
+        "Die VwV Ausstattung Volkspolizei legt ab 17. Dezember 2026 Mindeststandards und Ersatzfristen für die Ausstattung fest (§ 14 Absatz 2 Volkspolizeiorganisationsgesetz; StAnzO. 2026 Nr. 76).",
+        "Die VwV Einsatzstatistik regelt ab 17. Dezember 2026 die jährliche, nicht personenbezogene Statistik an die Beschwerdestelle; die erste Übermittlung erfasst nur Dezember 2026 und ist bis 31. Januar 2027 vorzunehmen (StAnzO. 2026 Nr. 79).",
+        "Die Beschwerdestelle hat sich am 16. Dezember 2026 eine Geschäftsordnung gegeben, die ab 17. Dezember 2026 gilt und die bisherige, nicht veröffentlichte Geschäftsordnung ablöst (StAnzO. 2026 Nr. 81, § 8)."
       ],
       "normRefs": [
         {
@@ -1457,7 +1542,7 @@
         },
         {
           "normSlug": "ostdeutsches-polizeivollzugsdienstgesetz",
-          "versionId": "2026-11-14"
+          "versionId": "2026-12-01"
         }
       ]
     }

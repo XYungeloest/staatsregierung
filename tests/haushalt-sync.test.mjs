@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { crc32, deflateRawSync, deflateSync } from 'node:zlib';
 
 import { ARTEFAKT_KENNUNGSMUSTER, artefaktZusatzmarken, freitextSperrmarken, scanArtifact, waehleArtefakte } from '../scripts/lib/haushalt/artefakte.mjs';
+import { pruefeBindungen } from '../scripts/lib/haushalt/anlagen.mjs';
+import { ProblemCollector } from '../scripts/lib/haushalt/common.mjs';
+import { VORLAGEN } from '../scripts/lib/haushalt/legenden.mjs';
 import { parseCsv, parseCsvRows } from '../scripts/lib/haushalt/csv.mjs';
 import { validateEditorial } from '../scripts/lib/haushalt/editorial.mjs';
 import { METABEGRIFFE } from '../apps/portal/src/lib/haushalt/oeffentlich.ts';
@@ -1060,4 +1063,85 @@ test('Steuerkorrektur ist eine gesonderte geprüfte Stufe der Kapitelwirkung', (
   const invalid = sync(source.repo, source.ziel, '--dry-run');
   assert.notEqual(invalid.status, 0);
   assert.match(invalid.stderr, /k05_eur.*Summe der Titel/u);
+});
+
+test('Kapitelwirkung enthält alle vorhandenen Korrekturstufen, auch mit negativem Vorzeichen', (t) => {
+  const source = createSourceRepo();
+  t.after(source.cleanup);
+  const path = join(source.repo, aktiv, 'daten', 'personal', 'kapitelwirkung.csv');
+  updateCsv(path, (rows, header) => {
+    header.push('k05_eur', 'k07_eur', 'k10_eur');
+    for (const row of rows) Object.assign(row, { k05_eur: '0', k07_eur: '0', k10_eur: '0' });
+    Object.assign(rows[0], { k05_eur: '3', k07_eur: '-5', k10_eur: '2' });
+  });
+  rehash(source.repo);
+  commitAll(source.repo, 'Alle Korrekturstufen');
+  const result = sync(source.repo, source.ziel);
+  assert.equal(result.status, 0, result.stderr);
+  const datei = join(source.ziel, '2027-2028', 'personal.json');
+  const vorher = sha(datei);
+  const { steuerkorrektur, abschluss, einbringung } = JSON.parse(readFileSync(datei, 'utf8')).kapitelwirkung[0];
+  assert.deepEqual([steuerkorrektur, abschluss, einbringung], [3, -5, 2]);
+  updateCsv(path, (rows) => { rows[0].k07_eur = '-6'; });
+  rehash(source.repo);
+  commitAll(source.repo, 'Abweichung in der vorletzten Stufe');
+  const fehler = sync(source.repo, source.ziel);
+  assert.notEqual(fehler.status, 0);
+  assert.match(fehler.stderr, /k07_eur.*k10_eur.*Summe der Titel/u);
+  assert.equal(sha(datei), vorher);
+});
+
+test('Nur ausdrücklich freigegebene PDF-Vorlagen erscheinen unter neutralen Namen', () => {
+  const kandidaten = VORLAGEN.map(({ quelle }) => {
+    const buffer = neutralesPdf('Vorlage');
+    return { datei: quelle, buffer, sha256: createHash('sha256').update(buffer).digest('hex') };
+  });
+  const auswahl = waehleArtefakte(kandidaten);
+  const sichtbar = VORLAGEN.filter((v) => auswahl.dateien.has(`ausgabe/${v.datei}`));
+  assert.deepEqual(sichtbar.filter((v) => v.art === 'gesetzentwurf').map((v) => v.nr), ['01', '02', '03', '11', '12', '14']);
+  assert.deepEqual(sichtbar.filter((v) => v.art !== 'gesetzentwurf').map((v) => v.nr), ['04', '06', '09', '15']);
+  for (const v of VORLAGEN) {
+    const a = auswahl.artefakte.find((d) => d.quelldatei === v.quelle);
+    assert.equal(a.status, v.datei ? 'uebernommen' : 'gesperrt');
+    if (v.datei) assert.equal(a.datei, v.datei);
+  }
+  assert.equal(scanArtifact('vorlage.pdf', Buffer.from('Kein PDF')).ok, false);
+  assert.equal(scanArtifact('vorlage.pdf', neutralesPdf('K-10'), ARTEFAKT_KENNUNGSMUSTER).ok, false);
+  assert.throws(() => waehleArtefakte([{ ...kandidaten[0], datei: 'vorlagen/10_INTERN.pdf' }]), /Unbekannte Ausgabedatei/u);
+});
+
+test('Unbekannte Dateien und zusätzliche numerische Gesamtplanfelder sperren den Import', (t) => {
+  const source = createSourceRepo();
+  t.after(source.cleanup);
+  const pfad = join(source.repo, aktiv, 'daten', 'gesamtplan.json');
+  const plan = JSON.parse(readFileSync(pfad, 'utf8'));
+  plan[0].interner_wert = 0;
+  writeFileSync(pfad, JSON.stringify(plan));
+  rehash(source.repo);
+  commitAll(source.repo, 'Fremdes Feld');
+  const fehler = sync(source.repo, source.ziel, '--dry-run');
+  assert.match(fehler.stderr, /unbekannte Felder interner_wert/u);
+  delete plan[0].interner_wert;
+  writeFileSync(pfad, JSON.stringify(plan));
+  addAusgabedateien(source.repo, { 'Notiz.pdf': neutralesPdf('Anlage') });
+  commitAll(source.repo, 'Fremde Datei');
+  assert.match(sync(source.repo, source.ziel, '--dry-run').stderr, /unbekannte Ausgabedatei/u);
+});
+
+test('VE werden je Ermächtigungsjahr und Fälligkeit gegen den Titel geprüft', () => {
+  const titel = new Map([['0101/89101', { jahre: { 2091: { ve: 7 }, 2092: { ve: 2 } } }]]);
+  const ve = {
+    kapitel: '0101', titel: '89101', ve: { 2091: 7, 2092: 2 }, faelligkeiten: { 2092: 4, 2093: 5 },
+    bindungen: { 2091: { 2092: 4, 2093: 3 }, 2092: { 2092: 0, 2093: 2 } },
+  };
+  const pruefen = () => {
+    const probleme = new ProblemCollector();
+    pruefeBindungen(probleme, [ve], titel, [2091, 2092]);
+    return probleme.problems.join(' ');
+  };
+  assert.equal(pruefen(), '');
+  ve.bindungen[2092] = { 2092: 1, 2093: 1 };
+  assert.match(pruefen(), /unzulässige Bindung/u);
+  ve.bindungen[2092] = { 2092: 0, 2093: 3 };
+  assert.match(pruefen(), /Fälligkeiten/u);
 });

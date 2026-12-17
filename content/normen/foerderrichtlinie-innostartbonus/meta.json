@@ -20,17 +20,24 @@
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 19536.1, gültig ab 2022-02-04",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/19536.html",
-      "url": "https://www.revosax.sachsen.de/vorschrift/19536",
-      "retrievedAt": "2026-09-03",
-      "sha256": "b76db863ad019884dee706e4d4a4d7b3eda91d908544bd97688bcaeae0418797",
+      "label": "Amtliche REVOSax-Fassung, gültig ab 2022-02-04",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/foerderrichtlinie-innostartbonus/19536.1.html",
+      "url": "https://www.revosax.sachsen.de/vorschrift/19536.1",
+      "retrievedAt": "2026-12-16",
+      "sha256": "6f2206e3625b2278c12518f48b4adcb6603668e60f8e79292f7e5b5a58ff8d8f",
       "lawId": "19536",
       "sourceValidFrom": "2022-02-04",
-      "fsnNumber": "552-V22.1",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "552-V22.1"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Richtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 59 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 59.html"
     }
+  ],
+  "affectedByNorms": [
+    "aenderung-foerderrichtlinie-innostartbonus"
   ]
 }

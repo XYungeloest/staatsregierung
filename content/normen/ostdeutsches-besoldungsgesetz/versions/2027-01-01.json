@@ -4,14 +4,20 @@
   "validFrom": "2027-01-01",
   "validTo": null,
   "isCurrent": true,
-  "citation": "Ostdeutsches Besoldungsgesetz, geändert durch Artikel 4 Absatz 3 des Gesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 99 S. 2)",
-  "changeNote": "Änderungen nach Artikel 4 Absatz 3 des Gesetzes vom 13. November 2026.",
+  "citation": "Ostdeutsches Besoldungsgesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 1005), zuletzt geändert durch Artikel 3 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "changeNote": "Änderungen nach Artikel 4 Absatz 3 des Gesetzes vom 13. November 2026. Besoldungsordnung O eingeführt, Übergang für die Besoldungsordnungen A und B und familienbezogene Leistungen geregelt sowie die Anlagen 5, 6 und 9 ersetzt und die Anlagen 11 und 12 eingefügt.",
   "sourceReferences": [
     {
       "kind": "amendment-source",
       "label": "OGVBl. 2026 Nr. 99, Artikel 4 Absatz 3",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 99.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 3",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
     }
   ],
   "body": [
@@ -985,6 +991,58 @@
             },
             {
               "type": "paragraph",
+              "label": "§ 24a",
+              "title": "Besoldungsordnung O und Auslaufen der Besoldungsordnungen A und B",
+              "children": [
+                {
+                  "type": "item",
+                  "label": "I.",
+                  "text": "Für Beamt:innen, deren erstes Beamtenverhältnis nach dem 31. Dezember 2026 begründet wird, gelten anstelle der Besoldungsordnungen A und B die Besoldungsordnung O (Anlage 11) und deren Grundgehaltssätze (Anlage 12). Die Besoldungsordnung O umfasst die Besoldungsgruppen O 1 bis O 6.",
+                  "level": 0,
+                  "listId": "8p94mbjiwmy2",
+                  "numberingStyle": "upper-roman",
+                  "children": []
+                },
+                {
+                  "type": "item",
+                  "label": "II.",
+                  "text": "Nach dem 31. Dezember 2026 dürfen Ämter der Besoldungsordnungen A und B nicht mehr neu verliehen werden. Die statuswahrende Fortführung eines bereits verliehenen Amtes nach § 94a bleibt zulässig. Die Besoldung nach den Besoldungsordnungen R und W richtet sich weiterhin nach deren besonderen Bestimmungen.",
+                  "level": 0,
+                  "listId": "8p94mbjiwmy2",
+                  "numberingStyle": "upper-roman",
+                  "children": []
+                },
+                {
+                  "type": "item",
+                  "label": "III.",
+                  "text": "Die Besoldungsgruppe bestimmt sich ausschließlich nach der Wertigkeit des verliehenen statusrechtlichen Amtes. Für die Bewertung sind die erforderlichen hoheitlichen Befugnisse, die fachlichen Anforderungen, die rechtliche Verantwortung, die Komplexität und die Bedeutung der Entscheidungen maßgeblich. Leitungsbezeichnungen, akademische Grade, frühere Eingangsämter oder die Zugehörigkeit zu einer Fachlaufbahn begründen für sich allein keine höhere Besoldungsgruppe.",
+                  "level": 0,
+                  "listId": "8p94mbjiwmy2",
+                  "numberingStyle": "upper-roman",
+                  "children": []
+                },
+                {
+                  "type": "item",
+                  "label": "IV.",
+                  "text": "Eine Amts- oder Stellenzulage darf nicht dazu verwendet werden, ein der Wertigkeit nach höheres, nicht mehr vorgesehenes Amt der Besoldungsordnung B faktisch fortzuführen. Die §§ 44, 46 bis 53, 63, 63a, 67 bis 69, 73 und 75 bis 77 finden auf Beamt:innen der Besoldungsordnung O nicht Anwendung; § 59 und § 60 bleiben anwendbar.",
+                  "level": 0,
+                  "listId": "8p94mbjiwmy2",
+                  "numberingStyle": "upper-roman",
+                  "children": []
+                },
+                {
+                  "type": "item",
+                  "label": "V.",
+                  "text": "Die Besoldungsordnungen R und W bleiben für die nach besonderem Recht weiterhin erfassten Personen sowie für vorhandene Beamtenverhältnisse unberührt.",
+                  "level": 0,
+                  "listId": "8p94mbjiwmy2",
+                  "numberingStyle": "upper-roman",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
               "label": "§ 25",
               "title": "Eingangsämter",
               "children": [
@@ -1030,6 +1088,40 @@
                   "type": "subparagraph",
                   "label": "(2)",
                   "text": "Abweichend von Absatz 1 können besondere Eingangsämter einer höheren Besoldungsgruppe zugewiesen werden. Ein besonderes Eingangsamt ist ein solches, bei dem Anforderungen gestellt werden, die eine sich von den Ämtern nach Absatz 1 wesentlich abhebende Ausbildung und Prüfung erfordern oder die bei sachgerechter Bewertung der Funktion die Zuweisung des Eingangsamts zu einer anderen Besoldungsgruppe als nach Absatz 1 erfordern. Die Festlegung als Eingangsamt ist in den Besoldungsordnungen zu kennzeichnen.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "label": "§ 25a",
+              "title": "Eingangsämter der Besoldungsordnung O",
+              "children": [
+                {
+                  "type": "subparagraph",
+                  "label": "(1)",
+                  "text": "Das Eingangsamt ist entsprechend der für die zu besetzende Funktion nach § 24a Absatz 3 festgestellten Wertigkeit festzusetzen. Maßgeblich ist die niedrigste Besoldungsgruppe, die der sachgerechten Funktionsbewertung entspricht.",
+                  "level": 0,
+                  "listId": "ml19r82dbwcv",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(2)",
+                  "text": "Die erstmalige Verleihung eines Amtes der Besoldungsgruppen O 5 oder O 6 setzt voraus, dass die konkrete Funktion nachweislich die Anforderungen der jeweiligen Besoldungsgruppe erfüllt und ihre Besetzung im Beamtenverhältnis nach § 3a des Ostdeutschen Beamtengesetzes erforderlich ist.",
+                  "level": 0,
+                  "listId": "ml19r82dbwcv",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(3)",
+                  "text": "Eine Funktion darf nicht zur Wahrung des bisherigen Besoldungsniveaus oder zur Personalgewinnung einer höheren Besoldungsgruppe zugeordnet werden.",
+                  "level": 0,
+                  "listId": "ml19r82dbwcv",
+                  "numberingStyle": "decimal",
                   "children": []
                 }
               ]
@@ -1139,6 +1231,40 @@
             },
             {
               "type": "paragraph",
+              "label": "§ 26a",
+              "title": "Beförderungsämter der Besoldungsordnung O",
+              "children": [
+                {
+                  "type": "subparagraph",
+                  "label": "(1)",
+                  "text": "Ein Beförderungsamt darf nur eingerichtet werden, wenn ihm eine dauerhaft höherwertige Beamtenfunktion zugeordnet ist. Es darf nicht zur Abgeltung von Dienstalter, akademischen Abschlüssen oder allgemeiner Personalverantwortung eingerichtet werden.",
+                  "level": 0,
+                  "listId": "cu9p3n69cb72",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(2)",
+                  "text": "Ämter der Besoldungsgruppe O 6 dürfen nur eingerichtet werden, wenn ihre Aufgaben im Hinblick auf hoheitliche Entscheidungsbefugnisse, rechtliche Verantwortung und Bedeutung für den Freistaat die Besoldungsgruppe O 5 wesentlich übersteigen. Ihre Zahl ist auf den durch die Funktionen unabweisbar erforderlichen Umfang zu beschränken.",
+                  "level": 0,
+                  "listId": "cu9p3n69cb72",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(3)",
+                  "text": "Die Besetzung eines höherwertigen Amtes richtet sich nach Eignung, Befähigung und fachlicher Leistung. Ein Anspruch auf Beförderung aufgrund des Ablaufs einer bestimmten Zeit besteht nicht.",
+                  "level": 0,
+                  "listId": "cu9p3n69cb72",
+                  "numberingStyle": "decimal",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
               "label": "§ 27",
               "title": "Bemessung des Grundgehalts",
               "children": [
@@ -1170,6 +1296,49 @@
                   "type": "subparagraph",
                   "label": "(5)",
                   "text": "Beamte verbleiben in ihrer bisherigen Stufe, solange sie vorläufig des Dienstes enthoben sind. Führt ein Disziplinarverfahren nicht zur Entfernung aus dem Dienst oder endet das Dienstverhältnis nicht durch Entlassung auf Antrag der Beamten oder infolge strafgerichtlicher Verurteilung, so regelt sich das Aufsteigen im Zeitraum der vorläufigen Dienstenthebung nach Absatz 2.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "label": "§ 27a",
+              "title": "Festes Grundgehalt der Besoldungsordnung O",
+              "children": [
+                {
+                  "type": "subparagraph",
+                  "label": "(1)",
+                  "text": "Das Grundgehalt in den Besoldungsgruppen O 1 bis O 6 wird als fester Monatsbetrag gewährt. Erfahrungs-, Dienstalters- oder sonstige zeitabhängige Grundgehaltsstufen werden nicht gebildet.",
+                  "level": 0,
+                  "listId": "6jyfd5gxa0ts",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(2)",
+                  "text": "Die Höhe des Grundgehalts richtet sich nach dem verliehenen statusrechtlichen Amt und dem hierfür in Anlage 12 bestimmten Betrag. Die Dauer des Beamtenverhältnisses und die in einem Amt zurückgelegten Dienstjahre begründen keinen Anspruch auf ein höheres Grundgehalt.",
+                  "level": 0,
+                  "listId": "6jyfd5gxa0ts",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(3)",
+                  "text": "Die Verleihung eines Amtes mit höherem Grundgehalt richtet sich nach den beamtenrechtlichen Ernennungsvoraussetzungen. Das höhere Grundgehalt wird mit Wirksamwerden der Ernennung gewährt.",
+                  "level": 0,
+                  "listId": "6jyfd5gxa0ts",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(4)",
+                  "text": "Allgemeine gesetzliche Besoldungsanpassungen bleiben unberührt.",
+                  "level": 0,
+                  "listId": "6jyfd5gxa0ts",
+                  "numberingStyle": "decimal",
                   "children": []
                 }
               ]
@@ -2387,6 +2556,65 @@
                   "type": "subparagraph",
                   "label": "(8)",
                   "text": "Öffentlicher Dienst im Sinne der Absätze 1 und 5 bis 7 ist die Tätigkeit im Dienst eines öffentlich-rechtlichen Dienstherrn nach § 4 Abs. 1.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "label": "§ 42a",
+              "title": "Familienbezogene Besoldungsbestandteile in der Besoldungsordnung O",
+              "children": [
+                {
+                  "type": "subparagraph",
+                  "label": "(1)",
+                  "text": "Personen der Besoldungsordnung O erhalten keinen Familienzuschlag allein aufgrund einer Ehe, Lebenspartnerschaft, Verwitwung oder früheren Ehe oder Lebenspartnerschaft.",
+                  "level": 0,
+                  "listId": "oyz12w6pyki6",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(2)",
+                  "text": "Für berücksichtigungsfähige Kinder wird der jeweilige kinderbezogene Unterschiedsbetrag der Anlage 6 gewährt. § 42 Absatz 4, 6 bis 8 gilt entsprechend.",
+                  "level": 0,
+                  "listId": "oyz12w6pyki6",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(3)",
+                  "text": "Ist die Besoldung unter Berücksichtigung der persönlichen und familiären Verhältnisse nicht amtsangemessen, besteht ein Anspruch auf ergänzende Besoldung in der zur Sicherung der Anforderungen des Artikels 33 Absatz 5 des Grundgesetzes erforderlichen Höhe. Die Festsetzung erfolgt durch die Bezügestelle; Einzelheiten der Berechnung werden durch Gesetz geregelt.",
+                  "level": 0,
+                  "listId": "oyz12w6pyki6",
+                  "numberingStyle": "decimal",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "label": "§ 42b",
+              "title": "Begrenzung familienbezogener Besoldungsbestandteile bei vorhandenen Beamtenverhältnissen",
+              "children": [
+                {
+                  "type": "subparagraph",
+                  "label": "(1)",
+                  "text": "Ab dem 1. Januar 2027 entstehen für Beamt:innen der bisherigen Besoldungsordnungen A und B keine neuen Ansprüche auf einen Familienzuschlag allein wegen Eheschließung, Begründung einer Lebenspartnerschaft, Verwitwung oder einer früheren Ehe oder Lebenspartnerschaft.",
+                  "level": 0,
+                  "listId": "e6fxapsc22c5",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(2)",
+                  "text": "Vor dem 1. Januar 2027 bereits fällige Zahlungsansprüche bleiben unberührt.",
+                  "level": 0,
+                  "listId": "e6fxapsc22c5",
+                  "numberingStyle": "decimal",
                   "children": []
                 }
               ]
@@ -4814,6 +5042,101 @@
                   "text": "Lehrkräfte mit der Befähigung für das Lehramt an Oberschulen oder für das Lehramt Sonderpädagogik, denen bis zum 31. Dezember 2018 das Amt ,Lehrer‘ in der\nBesoldungsgruppe A 14 übertragen wurde, werden zum 1. Januar 2019 in das Amt ,Oberstudienrat‘ übergeleitet. Satz 1 gilt entsprechend für Lehrkräfte mit einer Lehrbefähigung\nnach dem Recht der ehemaligen Deutschen Demokratischen Republik an Oberschulen oder Förderschulen bei ständiger Wahrnehmung der Funktion als Fachberater, die am 31. Dezember 2018 nach § 93 in der am 31. Dezember 2018 geltenden Fassung entsprechend der Besoldungsgruppe A 14 gesondert eingestuft sind."
                 }
               ]
+            },
+            {
+              "type": "paragraph",
+              "label": "§ 94a",
+              "title": "Besoldung vorhandener Beamt:innen",
+              "children": [
+                {
+                  "type": "subparagraph",
+                  "label": "(1)",
+                  "text": "Vor dem 1. Januar 2027 verliehene Ämter der Besoldungsordnungen A und B bleiben bestehen. Neue Ämter dieser Besoldungsordnungen dürfen ab diesem Zeitpunkt nicht mehr verliehen werden.",
+                  "level": 0,
+                  "listId": "igr1tujou2xw",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(2)",
+                  "text": "Für Beamt:innen der Besoldungsordnung A wird die am 31. Dezember 2026 rechtmäßig erreichte Erfahrungsstufe als endgültige Überleitungsstufe festgestellt. Weitere Erfahrungs-, Dienstalters- oder sonstige zeitabhängige Stufenaufstiege finden ab dem 1. Januar 2027 nicht mehr statt. Dies gilt auch, wenn der nächste Stufenaufstieg nach bisherigem Recht bereits für das Jahr 2027 vorgesehen war.",
+                  "level": 0,
+                  "listId": "igr1tujou2xw",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(3)",
+                  "text": "Für Beamt:innen der Besoldungsordnung B bleibt das feste Grundgehalt des bereits verliehenen Amtes maßgeblich. Zusätzliche dienstzeitabhängige Erhöhungen werden nicht gewährt. Die Begründung neuer Ansprüche auf besondere Zuschläge ist ausgeschlossen.",
+                  "level": 0,
+                  "listId": "igr1tujou2xw",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(4)",
+                  "text": "Die Übertragung eines Amtes der Besoldungsordnung O auf eine:n vorhandene:n Beamt:in setzt die hierfür erforderliche Ernennung voraus. Ein Anspruch auf eine persönliche Überleitungszulage entsteht nur, soweit dies zur Wahrung des bestehenden statusrechtlichen Amtes und der amtsangemessenen Alimentation geboten ist. Eine solche Zulage ist bei späteren Erhöhungen der zustehenden Besoldung vollständig aufzuzehren. Neue Ruhegehaltfähigkeit wird durch die Überleitung nicht begründet.",
+                  "level": 0,
+                  "listId": "igr1tujou2xw",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(5)",
+                  "text": "Frei werdende Planstellen der Besoldnungsordnungen A und B sind einzuziehen oder nach sachgerechter Funktionsbewertung in Arbeitnehmerstellen beziehungsweise Planstellen der Besoldungsordnung O umzuwandeln. Eine Wiederbesetzung nach den alten Besoldungsordnungen ist ausgeschlossen.",
+                  "level": 0,
+                  "listId": "igr1tujou2xw",
+                  "numberingStyle": "decimal",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "label": "§ 94b",
+              "title": "Wegfall besonderer Besoldungsbestandteile",
+              "children": [
+                {
+                  "type": "subparagraph",
+                  "label": "(1)",
+                  "text": "Besondere Besoldungsleistungen nach den §§ 63, 63a, 67, 68 Absatz 1 bis 3 und § 73 dürfen ab dem 1. Januar 2027 nicht mehr neu bewilligt werden.",
+                  "level": 0,
+                  "listId": "yg5xkf1vw33p",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(2)",
+                  "text": "Ansprüche auf Stellen-, Amts- und sonstige besondere Zulagen nach den §§ 47 bis 53 werden ab dem 1. Januar 2027 nicht mehr gewährt. Eine Fortzahlung allein aufgrund der bisherigen Dienstzeit oder einer früheren Funktionsübertragung ist ausgeschlossen.",
+                  "level": 0,
+                  "listId": "yg5xkf1vw33p",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(3)",
+                  "text": "Die Absätze 1 und 2 gelten nicht für Richter:innen sowie Staatsanwält:innen. Durch die Begrenzung darf die amtsangemessene Alimentation nicht unterschritten werden.",
+                  "level": 0,
+                  "listId": "yg5xkf1vw33p",
+                  "numberingStyle": "decimal",
+                  "children": []
+                },
+                {
+                  "type": "subparagraph",
+                  "label": "(4)",
+                  "text": "Eine Unterschreitung der verfassungsrechtlich gebotenen amtsangemessenen Alimentation ist ausgeschlossen.",
+                  "level": 0,
+                  "listId": "yg5xkf1vw33p",
+                  "numberingStyle": "decimal",
+                  "children": []
+                }
+              ]
             }
           ]
         }
@@ -6690,15 +7013,1630 @@
     },
     {
       "type": "annex",
-      "label": "Anlage 5",
-      "title": "Grundgehaltssätze",
-      "children": []
+      "label": "Anlage 5 (zu § 24 Absatz 1 sowie den §§ 32 und 34 Absatz 1)",
+      "children": [
+        {
+          "type": "paragraphText",
+          "text": "Grundgehaltssätze (Monatsbeträge in Euro), gültig ab 1. Januar 2027"
+        },
+        {
+          "type": "section",
+          "label": "1.",
+          "title": "Besoldungsordnung A",
+          "children": [
+            {
+              "type": "item",
+              "label": "a)",
+              "text": "Besoldungsgruppen A 5 bis A 10 (Stufen als Tabellenzeilen)",
+              "level": 0,
+              "listId": "printed-outline",
+              "numberingStyle": "lower-latin",
+              "children": []
+            },
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Stufe",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 5",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 6",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 7",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 8",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 9",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 10",
+                      "scope": "col"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "1"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.600,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.650,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.750,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "2"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.650,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.700,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.850,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.200,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.400,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "3"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.700,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.750,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.850,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.300,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.500,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "4"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.750,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.950,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.400,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.600,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "5"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.850,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.950,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.500,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.700,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "6"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.850,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.050,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.600,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.800,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "7"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.950,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.050,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.100,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.700,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.900,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "8"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "2.950,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.100,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.150,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.000,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "9"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.050,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.150,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.200,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.100,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "10"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.200,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.250,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.200,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "11"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.300,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.100,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.300,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "12"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                }
+              ],
+              "columns": 7
+            },
+            {
+              "type": "item",
+              "label": "b)",
+              "text": "Besoldungsgruppen A 11 bis A 16 (Stufen als Tabellenzeilen)",
+              "level": 0,
+              "listId": "printed-outline",
+              "numberingStyle": "lower-latin",
+              "children": []
+            },
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Stufe",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 11",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 12",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 13",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 14",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 15",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "A 16",
+                      "scope": "col"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "1"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "2"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "3"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.100,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.600,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.650,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "4"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "3.950,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.300,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.950,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "5"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.100,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.500,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.250,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "6"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.250,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.700,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.250,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.500,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.700,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "7"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.400,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.500,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.750,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.350,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.000,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "8"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.550,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.600,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.600,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.300,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "9"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.700,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.200,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.750,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.150,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.850,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.600,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "10"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.850,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.300,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.850,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.350,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.100,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.900,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "11"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.950,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.400,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.550,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.350,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "8.200,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "12"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.150,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.500,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.250,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.650,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "8.600,00"
+                    }
+                  ]
+                }
+              ],
+              "columns": 7
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "2.",
+          "title": "Besoldungsordnung B",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Besoldungsgruppe",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Grundgehalt",
+                      "scope": "col"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 1"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "8.000,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 2"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "9.000,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 3"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "9.500,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 4"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "10.000,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 5"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "10.600,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 6"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "11.200,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 7"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "11.800,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 8"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "12.400,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 9"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "13.150,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 10"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "15.500,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "B 11"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "16.100,00"
+                    }
+                  ]
+                }
+              ],
+              "columns": 2
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "3.",
+          "title": "Besoldungsordnung R",
+          "children": [
+            {
+              "type": "item",
+              "label": "a)",
+              "text": "R 1 und R 2 (Stufen als Tabellenzeilen)",
+              "level": 0,
+              "listId": "printed-outline",
+              "numberingStyle": "lower-latin",
+              "children": []
+            },
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Stufe",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "R 1",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "R 2",
+                      "scope": "col"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "1"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "4.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "2"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "3"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.150,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.850,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "4"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.450,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.150,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "5"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.750,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.450,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "6"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.000,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.750,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "7"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.350,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.000,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "8"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.600,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.300,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "9"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.600,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "10"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.200,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.900,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "11"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.500,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "8.200,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "12"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.900,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "8.600,00"
+                    }
+                  ]
+                }
+              ],
+              "columns": 3
+            },
+            {
+              "type": "item",
+              "label": "b)",
+              "text": "R 3 bis R 8 (feste Grundgehälter)",
+              "level": 0,
+              "listId": "printed-outline",
+              "numberingStyle": "lower-latin",
+              "children": []
+            },
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Besoldungsgruppe",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Monatsbetrag",
+                      "scope": "col"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "R 3"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "9.500,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "R 4"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "10.000,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "R 5"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "10.600,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "R 6"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "11.200,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "R 7"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "11.800,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "R 8"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "12.400,00"
+                    }
+                  ]
+                }
+              ],
+              "columns": 2
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "4.",
+          "title": "Besoldungsordnung W",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Besoldungsgruppe",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Stufe 1",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Stufe 2",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Stufe 3",
+                      "scope": "col"
+                    },
+                    {
+                      "type": "tableHeaderCell",
+                      "text": "Stufe 4",
+                      "scope": "col"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "W 1"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.300,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "5.700,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "W 2"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.500,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "6.800,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.150,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.600,00"
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "children": [
+                    {
+                      "type": "tableCell",
+                      "text": "W 3"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.300,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "7.750,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "8.150,00"
+                    },
+                    {
+                      "type": "tableCell",
+                      "text": "8.700,00"
+                    }
+                  ]
+                }
+              ],
+              "columns": 5
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "annex",
-      "label": "Anlage 6",
-      "title": "Familienzuschlag",
-      "children": []
+      "label": "Anlage 6 (zu § 41)",
+      "children": [
+        {
+          "type": "paragraphText",
+          "text": "Familienzuschlag (Monatsbeträge in Euro), gültig ab 1. Januar 2027"
+        },
+        {
+          "type": "table",
+          "children": [
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Stufe",
+                  "scope": "col"
+                },
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Monatsbetrag",
+                  "scope": "col"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "Stufe 1"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "153,40"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "Stufe 2"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "413,40"
+                }
+              ]
+            }
+          ],
+          "columns": 2
+        },
+        {
+          "type": "paragraphText",
+          "text": "Die Stufe 3 ergibt sich durch Hinzurechnung von 260,00 Euro für das zweite zu berücksichtigende Kind. Die weiteren Stufen ergeben sich durch Hinzurechnung von 750,00 Euro für jedes weitere zu berücksichtigende Kind."
+        },
+        {
+          "type": "paragraphText",
+          "text": "Erhöhungsbeträge für die Besoldungsgruppe A 5: Der Familienzuschlag der Stufe 2 erhöht sich für das erste zu berücksichtigende Kind um 5,11 Euro und ab Stufe 3 für jedes weitere zu berücksichtigende Kind um je 20,45 Euro."
+        }
+      ]
     },
     {
       "type": "annex",
@@ -6714,15 +8652,358 @@
     },
     {
       "type": "annex",
-      "label": "Anlage 9",
-      "title": "Anwärtergrundbetrag",
-      "children": []
+      "label": "Anlage 9 (zu § 72 Absatz 1)",
+      "children": [
+        {
+          "type": "paragraphText",
+          "text": "Anwärtergrundbetrag (Monatsbeträge in Euro), gültig ab 1. Januar 2027"
+        },
+        {
+          "type": "table",
+          "children": [
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Eingangsamt",
+                  "scope": "col"
+                },
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Grundbetrag",
+                  "scope": "col"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "A 5"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "1.400,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "A 6 bis A 8"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "1.400,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "A 9 bis A 11"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "1.400,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "A 12"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "1.400,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "A 13 oder R 1"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "1.400,00"
+                }
+              ]
+            }
+          ],
+          "columns": 2
+        }
+      ]
     },
     {
       "type": "annex",
       "label": "Anlage 10",
       "title": "Bundesbesoldungsordnung C Grundgehaltssätze",
       "children": []
+    },
+    {
+      "type": "annex",
+      "label": "Anlage 11",
+      "title": "Besoldungsordnung O",
+      "children": [
+        {
+          "type": "paragraphText",
+          "text": "Die nachstehenden Amtswertigkeiten sind den Besoldungsgruppen O 1 bis O 6 zugewiesen. Die Zuordnung eines konkreten Amtes setzt eine dokumentierte Bewertung nach § 24a Absatz 3 voraus:"
+        },
+        {
+          "type": "table",
+          "children": [
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Besoldungsgruppe",
+                  "scope": "col"
+                },
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Statusrechtliche Amtsbezeichnung",
+                  "scope": "col"
+                },
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Allgemeine Amtswertigkeit",
+                  "scope": "col"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 1"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Beamt:in im hoheitlichen Dienst (O 1)"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Unmittelbare hoheitliche Vollzugs- und Unterstützungsfunktionen mit eng begrenzten eigenen Entscheidungsbefugnissen"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 2"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Beamt:in im hoheitlichen Dienst (O 2)"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Eigenständige hoheitliche Vollzugsfunktionen mit regelmäßiger Eingriffsbefugnis"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 3"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Beamt:in im hoheitlichen Dienst (O 3)"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Qualifizierte hoheitliche Fach- und Ermittlungsfunktionen mit erhöhter rechtlicher Verantwortung"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 4"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Beamt:in im hoheitlichen Dienst (O 4)"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Herausgehobene hoheitliche Fachfunktionen oder operative Leitungsfunktionen mit erheblicher Verantwortung"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 5"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Beamt:in im hoheitlichen Dienst (O 5)"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Besonders verantwortliche hoheitliche Fach- und Führungsfunktionen mit herausragender rechtlicher oder operativer Bedeutung"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 6"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Beamt:in im hoheitlichen Dienst (O 6)"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "Nur unabweisbar notwendige hoheitliche Spitzenfunktionen von außergewöhnlicher Tragweite und Verantwortung"
+                }
+              ]
+            }
+          ],
+          "columns": 3
+        },
+        {
+          "type": "paragraphText",
+          "text": "Der Amtsbezeichnung wird die Fachlaufbahn nach § 15a Absatz 2 des Ostdeutschen Beamtengesetzes als Zusatz beigefügt. Die Besoldungsgruppe ist Bestandteil des statusrechtlichen Amtes. Die bloße Leitung einer organisatorischen Einheit, die bisherige Einordnung in eine Besoldungsordnung, ein akademischer Abschluss und die Zahl unterstellter Beschäftigter begründen für sich allein keine Zuordnung zu O 5 oder O 6."
+        }
+      ]
+    },
+    {
+      "type": "annex",
+      "label": "Anlage 12",
+      "title": "Grundgehaltssätze der Besoldungsordnung O",
+      "children": [
+        {
+          "type": "paragraphText",
+          "text": "Monatliche Grundgehaltssätze in Euro; gültig ab 1. Januar 2027."
+        },
+        {
+          "type": "table",
+          "children": [
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Besoldungsgruppe",
+                  "scope": "col"
+                },
+                {
+                  "type": "tableHeaderCell",
+                  "text": "Festes Grundgehalt (Euro/Monat)",
+                  "scope": "col"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 1"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "2.800,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 2"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "3.300,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 3"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "4.000,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 4"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "5.000,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 5"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "6.000,00"
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "children": [
+                {
+                  "type": "tableCell",
+                  "text": "O 6"
+                },
+                {
+                  "type": "tableCell",
+                  "text": "7.800,00"
+                }
+              ]
+            }
+          ],
+          "columns": 2
+        }
+      ]
     }
   ]
 }

@@ -44,8 +44,17 @@
       "verifiedAt": "2026-10-14",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 84.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 6",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
     }
   ],
   "effectiveDate": "2026-10-15",
-  "enactingNorm": "neuordnung-rechnungshofwesen"
+  "enactingNorm": "neuordnung-rechnungshofwesen",
+  "affectedByNorms": [
+    "dienstrechtsneuordnungsgesetz"
+  ]
 }

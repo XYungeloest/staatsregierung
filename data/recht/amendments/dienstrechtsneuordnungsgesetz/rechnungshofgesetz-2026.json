@@ -1,0 +1,101 @@
+{
+  "amendmentAct": "dienstrechtsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Gesetz vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "resultCitation": "Rechnungshofgesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84), geändert durch Artikel 6 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
+  "changeNote": "Amtsbezüge und Absicherung der Rechnungshofleitung in § 2 Absatz 3 und § 2a geregelt.",
+  "commandCoverage": [
+    "Artikel 6 Nummer 1",
+    "Artikel 6 Nummer 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 6",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "parentLabel": "§ 2"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "199391325aead5d962e644dfef8ba9ddc4a00eedec791541fa4f405b76a7619b",
+      "value": "Der/die Präsident:in steht in einem öffentlich-rechtlichen Amtsverhältnis. Seine Amtszeit beträgt zwölf Jahre. Eine Wiederwahl ist ausgeschlossen. Soweit dieses Gesetz nichts anderes vorsieht, sind die Regelungen über Wahlbeamt:innen entsprechend anzuwenden. Für Amtsbezüge, Krankenfürsorge, Übergangsleistungen und Altersversorgung gilt abweichend von Satz 4 ausschließlich § 2a.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 6 Nummer 1",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 2",
+        "title": "Präsident des Rechnungshofes"
+      },
+      "expectedMatches": 1,
+      "expectedHash": "8430fd4e9d570bddebdfde802c1ed74a6a1a13fe195cd145c20c35114525d32a",
+      "value": {
+        "type": "paragraph",
+        "label": "§ 2a",
+        "title": "Amtsbezüge und Absicherung",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Der Präsident erhält eine monatliche Amtsvergütung in Höhe des festen Grundgehalts der Besoldungsgruppe O 6 nach Anlage 12 des Ostdeutschen Besoldungsgesetzes. Erfahrungsstufen, allgemeine Stellenzulagen und dienstzeitabhängige Zuschläge werden nicht gewährt.",
+            "level": 0,
+            "listId": "xncpg3hg228",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Die Kranken- und Pflegefürsorge richtet sich entsprechend nach § 80 Absatz 10 bis 12 des Ostdeutschen Beamtengesetzes. Die pauschale Beihilfe nach § 80 Absatz 10 wird ausschließlich auf Antrag bei Vorliegen der dort genannten Versicherungsvoraussetzungen gewährt. Soweit diese Voraussetzungen nicht erfüllt sind, gelten die Regelungen über die individuelle Beihilfe entsprechend. Sozialversicherungsrechtliche Pflichten nach Bundesrecht bleiben unberührt; Leistungen für dieselben Aufwendungen sind anzurechnen.",
+            "level": 0,
+            "listId": "xncpg3hg228",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Aus dem Amtsverhältnis entsteht kein Anspruch auf sofortige Versorgung bei Ablauf der Amtszeit, auf erhöhten Ruhegehaltssatz für Wahlbeamte oder auf besonderes Übergangsgeld. Soweit keine Versicherungspflicht in der gesetzlichen Rentenversicherung besteht, wird nach dem Ausscheiden Altersgeld in entsprechender Anwendung der §§ 92 bis 102 des Ostdeutschen Beamtenversorgungsgesetzes gewährt; die Amtsvergütung gilt als altersgeldfähiger Bezug. Der jährliche Steigerungssatz beträgt 1,5 Prozent, höchstens 60 Prozent. Leistungen aus einer bundesrechtlich vorgeschriebenen Nachversicherung gehen vor; Doppelversorgung ist ausgeschlossen.",
+            "level": 0,
+            "listId": "xncpg3hg228",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(4)",
+            "text": "Für vor dem 1. Januar 2027 zurückgelegte Amtszeiten bleiben entstandene Ansprüche und zeitanteilig erworbene Versorgungspositionen erhalten. Eine zusätzliche Versorgung derselben Amtszeit nach Absatz 3 ist ausgeschlossen.",
+            "level": 0,
+            "listId": "xncpg3hg228",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(5)",
+            "text": "Die gesetzlichen Befugnisse und die Unabhängigkeit des Präsidenten bleiben unberührt. Die vorübergehende Vertretung nach § 2 Absatz 5 begründet keinen eigenen Anspruch auf die Amtsvergütung oder eine zusätzliche Versorgung.",
+            "level": 0,
+            "listId": "xncpg3hg228",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "source": "Gesetze/OGVBl. 2026 Nr. 100.html",
+      "sourceProvision": "Artikel 6 Nummer 2",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

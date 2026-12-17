@@ -12,8 +12,8 @@ import {
   type Haushaltsperiode,
   type PeriodenStatusInfo,
 } from '../../../lib/haushalt/perioden.ts';
-import { loadImportManifest, loadPeriodMeta } from '../../../lib/haushalt/snapshot.ts';
-import type { ImportManifest, Periodenmeta } from '../../../lib/haushalt/types.ts';
+import { getDatenversion, loadPeriodMeta } from '../../../lib/haushalt/snapshot.ts';
+import type { Periodenmeta } from '../../../lib/haushalt/types.ts';
 import {
   getPeriodenBrotkrume,
   getPeriodenQuelle,
@@ -28,7 +28,6 @@ export interface PeriodenSeite {
   periode: Haushaltsperiode;
   status: PeriodenStatusInfo;
   meta: Periodenmeta;
-  manifest: ImportManifest;
   /** Haushaltsjahre als Schlüssel, z. B. ["2027", "2028"]. */
   jahre: string[];
   /** „2027/2028“. */
@@ -53,17 +52,16 @@ export function getPeriodenSeite(id: string, slug: string, seitentitel: string):
   const periode = getVisibleSnapshotPeriods().find((entry) => entry.id === id);
   if (!periode) throw new Error(`Haushaltsperiode „${id}“ ist in diesem Build nicht sichtbar.`);
   const meta = loadPeriodMeta(id);
-  const manifest = loadImportManifest(id);
+  const version = getDatenversion(id);
   return {
     periode,
     status: getPeriodeStatusInfo(periode),
     meta,
-    manifest,
     jahre: periode.jahre.map(String),
     jahreText: formatPeriodenjahre(periode),
     preview: isPreviewOnly(periode),
     datenstand: meta.stand,
-    datenversion: manifest.quelle.commit_kurz,
+    datenversion: version.kurz,
     quelle: getPeriodenQuelle(periode),
     navItems: getPeriodNavItems(periode, slug),
     otherPeriods: getWeiterePeriodenNav(id, slug),

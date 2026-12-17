@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -119,6 +120,14 @@ function loadFile<T extends SnapshotKopf>(periode: string, relativePath: string)
 
 export function loadImportManifest(periode: string): ImportManifest {
   return loadFile<ImportManifest>(periode, 'import-manifest.json');
+}
+
+// Die Revision des Quellrepos bleibt im internen Importnachweis. Die Datenversion
+// identifiziert den tatsächlich übernommenen Bestand, auch bei erneutem Import.
+export function getDatenversion(periode: string) {
+  const { snapshotdateien } = loadImportManifest(periode);
+  const vollstaendig = createHash('sha256').update(snapshotdateien.map((z) => z.sha256).join('\n')).digest('hex');
+  return { kurz: vollstaendig.slice(0, 12), vollstaendig };
 }
 
 export function loadPeriodMeta(periode: string): Periodenmeta {

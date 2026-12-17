@@ -206,4 +206,4 @@ Für Fehler, Inhaltskorrekturen und Vorschläge gibt es
 `knowledge/generated/` und `data/recht/consolidation-report.md` werden erzeugt und nicht manuell
 gepflegt. `npm run docs:check` prüft kanonische Dokumente, Links und die TODO-Hygiene.
 
-Der lokale Teilnahme- und Redaktionsweg für den Maskottchenwettbewerb steht in [docs/FRESSWUERFEL.md](docs/FRESSWUERFEL.md).
+Ergebnisseite und Löschbetrieb des abgeschlossenen Maskottchenwettbewerbs stehen in [docs/FRESSWUERFEL.md](docs/FRESSWUERFEL.md).

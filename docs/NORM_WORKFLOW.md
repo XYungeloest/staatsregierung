@@ -125,6 +125,14 @@ Dasselbe gilt für Tabellenzellen, deren Inhalt in der Quelle nur als Abbildung 
 Textalternative vorliegt: Der Parser übernimmt einen vorhandenen `alt`-Text, meldet eine Zelle
 ohne Textalternative aber als Befund, statt sie still leer zu speichern.
 
+Abweichende Exportformen einzelner Ausgaben werden nicht durch eine allgemeine Parseränderung,
+sondern dateibezogen über `publicationParserOptions` in `scripts/lib/norm-parser-contract.mjs`
+behandelt, damit der übrige Bestand unverändert gelesen wird. `flatPrintedOutline` gilt für
+Ausgaben, die Gliederungszeichen als Klartext ohne Einzug setzen (HTML und PDF gleich flach, etwa
+StAnzO. 2026 Nr. 48 bis 82): Ein „a)“ nach einer gedruckten Nummer wird deren Unterpunkt,
+angeführter Wortlaut eines Änderungsbefehls reicht bis zum schließenden Anführungszeichen, und
+„… durch die folgende Nummer 2 ersetzt:“ leitet eine zitierte Neufassung ein.
+
 Nach einer Änderung am HTML- oder Markdown-Parser werden die betroffenen eigenen Verkündungen
 gezielt neu eingelesen:
 
