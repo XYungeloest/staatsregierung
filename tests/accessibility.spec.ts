@@ -172,6 +172,12 @@ for (const target of selected(auditTargets)) {
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
     // Genau ein <main> je Seite: Hilfstechnik braucht einen eindeutigen Hauptbereich.
     expect(await page.locator('main').count(), `${url}: genau ein main`).toBe(1);
+    // Auch ohne benachbarten Querverweis müssen die Absatznummern gut zu treffen sein.
+    if (target.site === 'law') {
+      const zuKlein = await page.locator('a.norm-abs__addr:visible').evaluateAll((links) =>
+        links.filter((link) => link.getBoundingClientRect().height < 24).map((link) => link.getAttribute('href')));
+      expect(zuKlein, `${url}: Absatzlinks unter 24 px`).toEqual([]);
+    }
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
