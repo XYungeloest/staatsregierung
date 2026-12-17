@@ -243,6 +243,53 @@ test('getrennte Überschriften und Listenfortsetzungen bleiben in der geprüften
   assert.match(readingOrder(provision.children), /auf Antrag\. Ein eigener Satz\.$/u);
 });
 
+function headingFixture(title, dateLine, content, options = {}) {
+  const html = `<!doctype html><html><body>
+    <p>Staatsanzeiger für den Freistaat Ostdeutschland</p>
+    <p>Nr. 98</p><p>Ausgegeben zu Dresden am 22. Juli 2026</p>
+    <p>Inhaltsverzeichnis</p>
+    <table><tr><td>20. Juli 2026</td><td>${title}</td><td>Seite 2</td></tr></table>
+    <p>${title.replace(' ', '<br>')}<br>${dateLine}</p>
+    <p>Diese Regelung gilt ab der Veröffentlichung.</p>${content}
+  </body></html>`;
+  return parsePublicationHtml('titeltest.html', html, options);
+}
+
+test('die abschließende Datumszeile trennt Dokumentdatum, Termin im Langtitel und Kurzbezeichnung', () => {
+  const title = 'Erlass über die Versammlung am 8. Mai 2027';
+  const parsed = headingFixture(title, '(Versammlungserlass 2027)<br>Vom 20. Juli 2026', '<h3>1. Vorbereitung</h3><p>Es wird eingeladen.</p>');
+  assert.equal(parsed.documentDate, '2026-07-20');
+  assert.equal(parsed.publicationDate, '2026-07-22');
+  assert.equal(parsed.title, title);
+  assert.equal(parsed.shortTitle, 'Versammlungserlass 2027');
+  assert.equal(parsed.startPage, '2');
+});
+
+test('eine kleingeschriebene Datumszeile funktioniert mit und ohne Datum im Titel', () => {
+  for (const title of ['Bekanntmachung der Geschäftsstelle', 'Bekanntmachung zum Beschluss vom 1. Mai 2026']) {
+    const parsed = headingFixture(title, 'vom 20. Juli 2026', '<h3>1. Verfahren</h3><p>Das Verfahren beginnt.</p>');
+    assert.equal(parsed.title, title);
+    assert.equal(parsed.documentDate, '2026-07-20');
+  }
+});
+
+test('getrennte Unterschriftszeilen stehen vor der Anlage und deren Buchstaben bleiben gleichrangig', () => {
+  const data = '<p>Beispielort, den 20. Juli 2026</p>';
+  const annex = '<h2>Anlage<br>Muster</h2><h3>A. Ort</h3><p>Angabe</p><h3>B. Name</h3><p>Angabe</p><h3>C. Zeit</h3><p>Angabe</p><h3>D. Datum</h3><p>Angabe</p>';
+  for (const [lines, expected] of [
+    [['Alex Beispiel', 'D e r &nbsp; V O R S I T Z E N D E'], { text: 'Alex Beispiel', title: 'Der Vorsitzende' }],
+    [['Die Wahlleitung'], { text: 'Die Wahlleitung' }],
+    [['Beispielwerk', 'Anstalt des öffentlichen Rechts', 'Der Vorstand'], { text: 'Beispielwerk Anstalt des öffentlichen Rechts Der Vorstand' }],
+  ]) {
+    const sign = lines.map((line) => `<p style="text-align:center">${line}</p>`).join('');
+    const { body } = headingFixture('Bekanntmachung der Versammlung', 'Vom 20. Juli 2026',
+      data + sign + annex, { separateSignature: true, letterHeadings: true });
+    assert.deepEqual(body.at(-2), { type: 'signature', label: 'Beispielort, den 20. Juli 2026', ...expected });
+    assert.equal(body.at(-1).type, 'annex');
+    assert.deepEqual(body.at(-1).children.map((block) => block.label), ['A.', 'B.', 'C.', 'D.']);
+  }
+});
+
 test('gesperrt gesetzte Unterschriften werden als eigener Block erfasst, Seitenangaben entfallen', () => {
   const html = `<!doctype html><html><head><style></style></head><body>
     <p>Gesetz- und Verordnungsblatt f\u00fcr den Freistaat Ostdeutschland</p>

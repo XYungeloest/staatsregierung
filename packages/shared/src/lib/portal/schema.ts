@@ -252,6 +252,7 @@ export interface Termin {
   body: string[];
   relatedLegislationSlugs?: string[];
   relatedTopicSlugs?: string[];
+  relatedNormSlugs?: string[];
 }
 
 export interface Haushaltsseite {
@@ -1048,6 +1049,10 @@ export function parseTermin(value: unknown, path: string): Termin {
     relatedLegislationSlugs: expectOptionalSlugArray(
       entry.relatedLegislationSlugs,
       createPath(path, 'relatedLegislationSlugs'),
+    ),
+    relatedNormSlugs: expectOptionalSlugArray(
+      entry.relatedNormSlugs,
+      createPath(path, 'relatedNormSlugs'),
     ),
     relatedTopicSlugs: expectOptionalSlugArray(
       entry.relatedTopicSlugs,

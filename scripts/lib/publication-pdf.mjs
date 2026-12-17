@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { inflateSync } from 'node:zlib';
 
 export const PDF_AUDIT_VERIFIED_AT = '2026-08-28';
 
@@ -57,7 +58,22 @@ export function publicationIdentityFromPdfFileName(fileName) {
 }
 
 export function pdfPageCount(bytes) {
-  const count = (Buffer.from(bytes).toString('latin1').match(/\/Type\s*\/Page\b/gu) ?? []).length;
+  const buffer = Buffer.from(bytes);
+  const pdf = buffer.toString('latin1');
+  const pages = (text) => (text.match(/\/Type\s*\/Page\b/gu) ?? []).length;
+  let count = pages(pdf);
+  // PDF ab 1.5 kann Seitenobjekte in Objektströmen ablegen. Nur diese
+  // dekomprimieren, keine Bild-, Schrift- oder Seiteninhaltsströme.
+  for (const match of pdf.matchAll(/<<([^<>]*\/Type\s*\/ObjStm\b[^<>]*)>>\s*stream\r?\n/gu)) {
+    const dict = match[1];
+    const length = Number(dict.match(/\/Length\s+(\d+)\b(?!\s+\d+\s+R\b)/u)?.[1]);
+    const start = match.index + match[0].length;
+    if (!length || !/\/Filter\s*\/FlateDecode\b/u.test(dict) || !/^\s*endstream\b/u.test(pdf.slice(start + length))) {
+      throw new Error('Nicht unterstützter PDF-Objektstrom bei der Seitenzählung');
+    }
+    const objects = inflateSync(buffer.subarray(start, start + length), { maxOutputLength: 16 * 1024 * 1024 });
+    count += pages(objects.toString('latin1'));
+  }
   if (count < 1) throw new Error('PDF-Seitenzahl konnte nicht aus den Seitenobjekten ermittelt werden');
   return count;
 }

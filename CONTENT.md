@@ -795,6 +795,9 @@ Format:
 
 Pfad: `content/presse/termine/[slug].json`
 
+Über `relatedNormSlugs` lassen sich die Rechtsgrundlagen eines Termins verknüpfen. Die
+Terminseite zeigt die Fundstelle und verlinkt auf die jeweilige Vorschrift in OstRecht.
+
 Pflichtfelder:
 
 - `slug`

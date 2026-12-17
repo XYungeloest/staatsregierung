@@ -4,7 +4,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
-1670 eigenständige Aufträge. 389 Querverweise aus Mantelgesetzen.
+1678 eigenständige Aufträge. 389 Querverweise aus Mantelgesetzen.
 
 ## Frist verstrichen, Vollzugsbeleg offen (35)
 
@@ -44,14 +44,17 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-11-24** · Leitlinie gemeinwirtschaftlicher Eisenbahnbetrieb, Nummer 8 Absatz 3 — Erster Bericht des Vorstands an den Verwaltungsrat über den Stand der Umsetzung der Leitlinie. (nicht-pruefbar)
 - **2026-12-12** · Einführungsgesetz Gemeinvermögensschutz, Artikel 2 Absatz 3 — Übermittlung der für die Ersterhebung erforderlichen Angaben an das zuständige Staatssekretariat. (nicht-pruefbar)
 
-## Fristgebundene Aufträge (113)
+## Fristgebundene Aufträge (117)
 
+- **2026-12-21** · StAnzO. 2026 Nr. 83, Abschnitte I und III, Anlage — Jede durchzuführende Wahl örtlich öffentlich bekannt machen. In kreisfreien Städten die Fortführung der bisherigen Wahlperiode zuvor prüfen und dokumentieren. (offen) Auslöser: Geltung ab 17. Dezember 2026.
 - **2026-12-31** · OGVBl. 2026 Nr. 86, Artikel 1 § 17 Absatz 1 — Kontaktbereichsbeamt:innen bestellen. (offen) Auslöser: Inkrafttreten am 2026-12-01.
+- **2026-12-31** · StAnzO. 2026 Nr. 85, Nummern 4 und 5 — Verzeichnisse zur Einsicht bereitstellen, über Einsprüche entscheiden und die zugelassenen Vorschläge bekannt geben. (offen) Auslöser: Geltung ab 17. Dezember 2026.
 - **2027-01-01** · Gesetz über die Beteiligtentransparenzdokumentation und das Lobbyregister beim Ostdeutschen Landtag, Artikel 1 § 1 Absatz 3 und 4 in Verbindung mit § 9 Absatz 1 Satz 2 — Einrichtung des öffentlichen Verzeichnisses der Interessenvertretung (Lobbyregister) beim Landtag, maschinenlesbar und durchsuchbar im Internet veröffentlicht. (offen)
 - **2027-01-01** · Kreis- und Bezirksneuordnungsgesetz, Artikel 8 Nummer 2 (§ 35a Absatz 4 FAG) — Berücksichtigung der neuen Gebietsstruktur im Finanzausgleich ab dem Ausgleichsjahr 2027. (offen)
 - **2027-01-01** · Staatsvertrag zur Änderung des Staatsvertrages über den Norddeutschen Rundfunk und zur Überleitung der in Mecklenburg-Vorpommern belegenen NDR-Strukturen auf den Ostdeutschen Fernsehfunk, Artikel 3 Absatz 1 — Übertragung der in Mecklenburg-Vorpommern belegenen oder überwiegend dafür genutzten Vermögensgegenstände, Rechte und Vertragspositionen auf den OFF. (offen)
 - **2027-01-01** · OGVBl. 2026 Nr. 83, Artikel 1 § 10 Abs. 1, PDF S. 10; § 3 Abs. 1, PDF S. 4 — Technische und organisatorische Voraussetzungen schaffen, damit der Teilhabepass Ost ausgegeben und genutzt werden kann. (teilweise) Auslöser: Vorbereitungsvorschriften seit 15.10.2026; vorgesehener Leistungsbeginn 01.01.2027.
 - **2027-01-01** · OGVBl. 2026 Nr. 115, § 3 Absatz 1 und 2 — Je Bezirkspolizeidirektion einen zentralen elektronischen Zugang für Eingaben und Anzeigen mit unverzüglicher Eingangsbestätigung bereithalten und auf Eingaben mit Kontaktweg binnen zwei Arbeitstagen inhaltlich antworten. (offen · wirksam ab 2027-01-01) Auslöser: Inkrafttreten am 1. Januar 2027.
+- **2027-01-04** · StAnzO. 2026 Nr. 85, Nummer 6 — Beide Wahlgänge auszählen, Ergebnisse und Reihenfolge der Ersatzpersonen unverzüglich bekannt geben und das Staatssekretariat am Wahltag unterrichten. (offen) Auslöser: Geltung ab 17. Dezember 2026.
 - **2027-01-14** · OGVBl. 2026 Nr. 109, § 2 Absatz 2 Satz 1, § 8 Absatz 3 — Beide Wahlgänge (vier Beschäftigtenmitglieder, eine gemeinsame Vertretung der Gebietskörperschaften) so durchführen, dass die Ergebnisse spätestens am 14. Januar 2027 festgestellt sind, und das Staatssekretariat unterrichten. (offen) Auslöser: Geltung ab 17. Dezember 2026.
 - **2027-01-15** · BodNatVG, § 9 Absatz 3 — Zehn weitere Mitglieder des Verwaltungsrates für fünf Jahre wählen, sieben davon auf Vorschlag. (offen)
 - **2027-01-15** · OGVBl. 2026 Nr. 81, Artikel 2 Abs. 1–2 und 4–5, PDF S. 11–12; Artikel 4 — Handelsorganisation Ost zur Eintragung in das Handelsregister anmelden. (offen) Auslöser: Inkrafttreten am 15.10.2026.
@@ -85,6 +88,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-03-31** · OGVBl. 2026 Nr. 99, Artikel 5 Abs. 2, PDF S. 4 — Alte Maßnahmen der Staatsschutzkommission zur Prüfung vorlegen und nötige neue Anordnung einholen oder Maßnahme beenden. (offen · wirksam ab 2027-01-01) Auslöser: Vor Inkrafttreten des Staatsschutz- und Nachrichtendienstgesetzes rechtmäßig begonnene Maßnahme, die nach neuem § 5 Abs. 4 einer Anordnung bedarf.
 - **2027-03-31** · OGVBl. 2026 Nr. 100, Artikel 8 Absatz 3 — Sämtliche bestehenden Beamtenfunktionen auf ihre Notwendigkeit nach § 3a prüfen und dem Staatsrat das Ergebnis vorlegen. (teilweise · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 - **2027-03-31** · StAnzO. 2026 Nr. 81, § 7 — Ersten Jahresbericht nach dem Polizeibeschwerdestellengesetz bis zum 31. März 2027 der Volkskammer vorlegen und veröffentlichen; zeitliche Grenzen der Statistik und der Meldepflicht gesondert ausweisen. (offen) Auslöser: Geltung ab 17. Dezember 2026; § 17 Absatz 1 PolBeschStG seit 1. Dezember 2026.
+- **2027-03-31** · StAnzO. 2026 Nr. 87, Nummer 4 und Anlage — Laufende Verwaltungsvereinbarungen erstmals abgleichen. Ausfertigung und Erfassungsbogen sind binnen eines Monats nach Abschluss weiterzuleiten. Änderungen und Beendigungen sind entsprechend mitzuteilen. (offen · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 - **2027-04-15** · OGVBl. 2026 Nr. 80, Artikel 2 § 5 Abs. 1–3 und § 6 Abs. 1, PDF S. 34–35 — Satzungsregeln bestehender öffentlicher Unternehmen zu Kontrollorganen und Beteiligung an die WPGG-Mindestanforderungen anpassen. (offen) Auslöser: Inkrafttreten am 15.10.2026.
 - **2027-04-15** · OGVBl. 2026 Nr. 82, Artikel 1 § 11 Abs. 1, PDF S. 9; Artikel 12 Abs. 4, PDF S. 38 — Erzgebirgische Bergbaugesellschaft mbH errichten. (offen) Auslöser: Inkrafttreten am 15.10.2026.
 - **2027-05-01** · Abkommen zwischen dem Freistaat Ostdeutschland und der Republik Polen über die grenzüberschreitende Zusammenarbeit im Grenzraum, Artikel 4 Absatz 2 — Vorlage eines „Takt- und Anschlussplans Grenzraum“. (offen)
@@ -613,12 +617,12 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - NDR-Staatsvertrag (3)
 - OFFG (3)
 - OGVBl. 2026 Nr. 100 (1)
-- OGVBl. 2026 Nr. 101 (1)
 - OGVBl. 2026 Nr. 103 (1)
 - OGVBl. 2026 Nr. 104 (2)
 - OGVBl. 2026 Nr. 105 (4)
 - OGVBl. 2026 Nr. 106 (2)
 - OGVBl. 2026 Nr. 107 (2)
+- OGVBl. 2026 Nr. 109 (1)
 - OGVBl. 2026 Nr. 113 (1)
 - OGVBl. 2026 Nr. 114 (2)
 - OGVBl. 2026 Nr. 116 (1)
@@ -668,7 +672,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - WoVergSchuldV (4)
 - ZinnVG (4)
 
-## Im Bestand nicht prüfbar (520)
+## Im Bestand nicht prüfbar (524)
 
 - Abkommen zwischen dem Freistaat Ostdeutschland und der Republik Polen über die grenzüberschreitende Zusammenarbeit im Grenzraum (5)
 - Abkommen zwischen dem Freistaat Ostdeutschland und der Tschechischen Republik über die grenzüberschreitende Zusammenarbeit im Grenzraum (5)
@@ -727,7 +731,6 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - NDR-Staatsvertrag (62)
 - OFFG (9)
 - OGVBl. 2026 Nr. 108 (2)
-- OGVBl. 2026 Nr. 109 (1)
 - OGVBl. 2026 Nr. 111 (1)
 - OGVBl. 2026 Nr. 112 (2)
 - OGVBl. 2026 Nr. 113 (2)
@@ -773,6 +776,10 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - StAnzO. 2026 Nr. 74 (2)
 - StAnzO. 2026 Nr. 76 (2)
 - StAnzO. 2026 Nr. 80 (2)
+- StAnzO. 2026 Nr. 83 (1)
+- StAnzO. 2026 Nr. 84 (1)
+- StAnzO. 2026 Nr. 86 (2)
+- StAnzO. 2026 Nr. 87 (1)
 - SÜFV-O (4)
 - VergRG (1)
 - VerkBindG (1)

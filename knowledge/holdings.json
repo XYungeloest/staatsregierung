@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "holdings": [
     {
       "id": "holding-rechtsnachfolge-2023",
@@ -953,8 +953,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-09-12",
-      "summary": "Rechtsfähige AöR mit Sitz in Leipzig für gemeinwirtschaftliche Energie- und Wärmeversorgung unter Rechtsaufsicht des Staatsministeriums für Nachhaltigkeit und Energie; Trägerin des Gemeineigentums an Wärmeinfrastruktur, Erzeugungsanlagen sowie Speicher- und Systemdienstleistungsanlagen, die nach dem Energie- und Wärmevergesellschaftungsgesetz überführt werden.",
+      "asOf": "2026-12-17",
+      "summary": "Rechtsfähige AöR mit Sitz in Leipzig für gemeinwirtschaftliche Energie- und Wärmeversorgung unter Rechtsaufsicht des Staatsministeriums für Nachhaltigkeit und Energie; Trägerin des Gemeineigentums an Wärmeinfrastruktur, Erzeugungsanlagen sowie Speicher- und Systemdienstleistungsanlagen, die nach dem Energie- und Wärmevergesellschaftungsgesetz überführt werden. Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro.",
       "sourceRefs": [
         {
           "sourceId": "source-landesenergiewerke-law",
@@ -970,10 +970,17 @@
           "sourceId": "source-ogvbl-2026-79",
           "locator": "Artikel 5",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-86",
+          "locator": "S. 2 und Anlage §§ 1 bis 3",
+          "role": "primary"
         }
       ],
       "relatedIds": [
-        "inst-landesenergiewerke-ost"
+        "inst-landesenergiewerke-ost",
+        "inst-ostdeutsche-energiegesellschaft",
+        "holding-ostdeutsche-energiegesellschaft"
       ],
       "tags": [
         "holding",
@@ -1432,12 +1439,17 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-15",
       "validTo": null,
-      "asOf": "2026-11-19",
-      "summary": "Unmittelbare Trägerposition des Freistaates an der rechtsfähigen Anstalt in Freiberg. Die Anstalt hält die übertragenen Projektanteile in eigenem Namen.",
+      "asOf": "2026-12-17",
+      "summary": "Unmittelbare Trägerposition des Freistaates an der rechtsfähigen Anstalt in Freiberg. Die Anstalt hält die übertragenen Projektanteile in eigenem Namen. Die erste Wahl von fünf Mitgliedern des Verwaltungsrats ist für den 4. Januar 2027 ausgeschrieben.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-82",
           "locator": "Artikel 1 §§ 1–3, 9–11",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-85",
+          "locator": "Nummern 1 bis 3",
           "role": "primary"
         }
       ],
@@ -1564,6 +1576,44 @@
       "notes": [],
       "kind": "special-fund",
       "direct": true
+    },
+    {
+      "id": "holding-ostdeutsche-energiegesellschaft",
+      "title": "Ostdeutsche Energiegesellschaft mbH",
+      "status": "confirmed-primary",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "asOf": "2026-12-17",
+      "summary": "Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro. Die Gesellschaft mit Sitz in Leipzig entwickelt und betreibt Windenergieanlagen und Speicher. Der Netzbetrieb ist ausgeschlossen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-86",
+          "locator": "S. 2 und Anlage §§ 1 bis 4, 8 und 12",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-101",
+          "locator": "Artikel 1, § 3a",
+          "role": "corroborating"
+        }
+      ],
+      "relatedIds": [
+        "inst-landesenergiewerke-ost",
+        "holding-landesenergiewerke-ost",
+        "project-energie-waerme",
+        "inst-ostdeutsche-energiegesellschaft"
+      ],
+      "tags": [
+        "holding",
+        "energy",
+        "public-economy"
+      ],
+      "notes": [
+        "Der Freistaat ist über die Anstalt mittelbar beteiligt. Die Eintragung belegt weder die Besetzung einzelner Organe noch den Betrieb konkreter Anlagen."
+      ],
+      "kind": "company",
+      "stakePercent": 100,
+      "direct": false
     }
   ]
 }

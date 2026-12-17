@@ -3,6 +3,7 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { deflateSync } from 'node:zlib';
 
 import { findMissingPublicationPdfAssets } from '../scripts/check-deploy-assets.mjs';
 import {
@@ -83,6 +84,20 @@ test('PDF-Synchronisierung ersetzt nur Quellen derselben Ausgabe und bewahrt Ber
 test('PDF-Seitenobjekte liefern eine geprüfte Seitenzahl', () => {
   const bytes = Buffer.from('%PDF-1.7\n1 0 obj <</Type /Pages>> endobj\n2 0 obj <</Type /Page>> endobj\n3 0 obj <</Type /Page >> endobj');
   assert.equal(pdfPageCount(bytes), 2);
+});
+
+test('Seiten in komprimierten Objektströmen zählen, Inhaltsströme und den Seitenbaum auslassen', () => {
+  const stream = (type, content) => {
+    const data = deflateSync(content);
+    return Buffer.concat([Buffer.from('<<' + type + '/Filter/FlateDecode/Length ' + data.length + '>>\nstream\n'),
+      data, Buffer.from('\nendstream\nendobj\n')]);
+  };
+  const objects = stream('/Type/ObjStm/First 9/N 2', '1 0 2 15 <</Type/Pages>><</Type/Page>>');
+  const content = stream('', 'BT (/Type/Page) Tj ET');
+  assert.equal(pdfPageCount(objects), 1);
+  assert.equal(pdfPageCount(Buffer.concat([objects, content, Buffer.from('<</Type /Page>>')])), 2);
+  assert.throws(() => pdfPageCount(objects.subarray(0, -20)), /Objektstrom/u);
+  assert.throws(() => pdfPageCount(content), /Seitenzahl/u);
 });
 
 test('Deployment-Audit findet einen fehlenden und bestätigt einen vorhandenen PDF-Link', async () => {

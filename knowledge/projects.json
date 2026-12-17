@@ -191,8 +191,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Die am 20. Juli 2026 verkündete Neuordnung ist seit 1. August 2026 wirksam: Die sieben bisherigen Bezirke Brandenburg, Mecklenburg-Vorpommern, Niederlausitz, Oberlausitz, Sachsen, Sachsen-Anhalt und Thüringen wurden mit Ablauf des 31. Juli 2026 aufgehoben, vierzehn Bezirke und die nach den Anlagen 1 und 2 bestimmten Landkreise und kreisfreien Städte bilden den geltenden Gebietsstand. Das Stammgesetz regelt Rechts- und Funktionsnachfolge, Personalübergang, Übergangsbeauftragte je Bezirk außerhalb Berlins, vorläufige Kreisausschüsse und Übergangsbezirksräte, Rumpfhaushalte vom 1. August bis 31. Dezember 2026, eine Anschubfinanzierung des Freistaates sowie die ersten Bezirkstags-, Kreistags- und Stadtratswahlen; der Staatsrat hat den Wahltag mit Verordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 110) auf den 21. März 2027 bestimmt. Organisatorische Übergangsarbeiten laufen weiter.",
+      "asOf": "2026-12-17",
+      "summary": "Die am 20. Juli 2026 verkündete Neuordnung ist seit 1. August 2026 wirksam: Die sieben bisherigen Bezirke Brandenburg, Mecklenburg-Vorpommern, Niederlausitz, Oberlausitz, Sachsen, Sachsen-Anhalt und Thüringen wurden mit Ablauf des 31. Juli 2026 aufgehoben, vierzehn Bezirke und die nach den Anlagen 1 und 2 bestimmten Landkreise und kreisfreien Städte bilden den geltenden Gebietsstand. Das Stammgesetz regelt Rechts- und Funktionsnachfolge, Personalübergang, Übergangsbeauftragte je Bezirk außerhalb Berlins, vorläufige Kreisausschüsse und Übergangsbezirksräte, Rumpfhaushalte vom 1. August bis 31. Dezember 2026, eine Anschubfinanzierung des Freistaates sowie die ersten Bezirkstags-, Kreistags- und Stadtratswahlen; der Staatsrat hat den Wahltag mit Verordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 110) auf den 21. März 2027 bestimmt. Organisatorische Übergangsarbeiten laufen weiter. In 13 Bezirken wird am 21. März 2027 gewählt. In Berlin nimmt der Stadtrat die Aufgaben des Bezirkstags wahr. In kreisfreien Städten ist die Fortführung der bisherigen Wahlperiode zu prüfen. Die örtlichen Bekanntmachungen bleiben bis 21. Dezember 2026 erforderlich. Wahlvorschläge sind ab dem jeweiligen Folgetag bis 14. Januar 2027 um 18 Uhr beim Vorsitz des zuständigen Wahlausschusses einzureichen.",
       "sourceRefs": [
         {
           "sourceId": "source-kreis-norm",
@@ -207,6 +207,11 @@
         {
           "sourceId": "source-ogvbl-2026-110",
           "locator": "§ 1",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-83",
+          "locator": "S. 2–4",
           "role": "primary"
         }
       ],
@@ -243,6 +248,10 @@
         {
           "normSlug": "wahltagsverordnung-erste-bezirkstagswahl",
           "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "wahlerlass-2027",
+          "versionId": "2026-12-17"
         }
       ],
       "milestones": [
@@ -257,6 +266,18 @@
         {
           "date": "2026-12-16",
           "title": "Wahltag der ersten Bezirkstagswahl bestimmt"
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Wahlerlass 2027 verkündet und in Kraft"
+        },
+        {
+          "date": "2026-12-21",
+          "title": "Frist für die örtlichen Wahlbekanntmachungen"
+        },
+        {
+          "date": "2027-01-14",
+          "title": "Eingang der Wahlvorschläge bis 18 Uhr"
         },
         {
           "date": "2027-03-21",
@@ -689,8 +710,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Gesetzespaket zu öffentlichen Energie- und Wärmeinfrastrukturen, Finanzierung und Landesenergiewerken. Die am 22. August 2026 verkündeten gemeinwirtschaftlichen Strom- und Wärmepreisleitlinien konkretisieren die Tarifbildung und gelten seit 1. September 2026. Das Gemeinvermögensschutzgesetz vom 12. September 2026 bindet Ausnahmen vom Reprivatisierungsverbot und von den Vermögensbindungen der Landesenergiewerke und der Ostdeutschen Netze an ein besonderes Einzelfallgesetz. Ab 15. Dezember 2026 haben die Landesenergiewerke Ost nach Maßgabe ihres genehmigten Wirtschaftsplans die Ostdeutsche Energiegesellschaft mbH mit Sitz in Leipzig zu gründen. Ein Gründungsnachweis für die Gesellschaft liegt nicht vor. Der Verwaltungsrat der Landesenergiewerke Ost hat nach Anhörung des Energie- und Wärmebeirats die Leitlinie zum Windenergieausbau erlassen; sie ist am 16. Dezember 2026 bekannt gemacht und gilt ab 17. Dezember 2026. Am selben Tag hat der Vorstand die ab 17. Dezember 2026 geltende Satzung der Landesenergiewerke Ost bekannt gemacht.",
+      "asOf": "2026-12-17",
+      "summary": "Gesetzespaket zu öffentlichen Energie- und Wärmeinfrastrukturen, Finanzierung und Landesenergiewerken. Die am 22. August 2026 verkündeten gemeinwirtschaftlichen Strom- und Wärmepreisleitlinien konkretisieren die Tarifbildung und gelten seit 1. September 2026. Das Gemeinvermögensschutzgesetz vom 12. September 2026 bindet Ausnahmen vom Reprivatisierungsverbot und von den Vermögensbindungen der Landesenergiewerke und der Ostdeutschen Netze an ein besonderes Einzelfallgesetz. Ab 15. Dezember 2026 haben die Landesenergiewerke Ost nach Maßgabe ihres genehmigten Wirtschaftsplans die Ostdeutsche Energiegesellschaft mbH mit Sitz in Leipzig zu gründen. Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro. Der Verwaltungsrat der Landesenergiewerke Ost hat nach Anhörung des Energie- und Wärmebeirats die Leitlinie zum Windenergieausbau erlassen; sie ist am 16. Dezember 2026 bekannt gemacht und gilt ab 17. Dezember 2026. Am selben Tag hat der Vorstand die ab 17. Dezember 2026 geltende Satzung der Landesenergiewerke Ost bekannt gemacht.",
       "sourceRefs": [
         {
           "sourceId": "source-energy-law",
@@ -731,13 +752,20 @@
           "sourceId": "source-stanzo-2026-69",
           "locator": "Eingangsformel, Nummern 1 bis 4 und 13",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-86",
+          "locator": "S. 2–16",
+          "role": "primary"
         }
       ],
       "relatedIds": [
         "inst-landesenergiewerke-ost",
         "inst-sek-nachhaltigkeit-energie",
         "project-gemeinvermoegensschutz",
-        "proceeding-energie-anstalten-aufbau"
+        "proceeding-energie-anstalten-aufbau",
+        "inst-ostdeutsche-energiegesellschaft",
+        "holding-ostdeutsche-energiegesellschaft"
       ],
       "tags": [
         "project",
@@ -793,6 +821,10 @@
         {
           "normSlug": "leitlinie-windenergieausbau-landesenergiewerke",
           "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "bekanntmachung-eintragung-energiegesellschaft",
+          "versionId": "2026-12-17"
         }
       ],
       "milestones": [
@@ -815,6 +847,10 @@
         {
           "date": "2026-12-16",
           "title": "Ausbauleitlinie Windenergie bekannt gemacht"
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Eintragung der Ostdeutschen Energiegesellschaft mbH und Bekanntmachung ihres Gesellschaftsvertrags"
         }
       ],
       "nextSteps": [
@@ -3082,8 +3118,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Sechs Stammgesetze sind am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Sie errichten die Ostdeutschen Rohstoffwerke, übertragen Zinnwald und die bezeichneten Kupfer- und Kali-Projektanteile, sehen bedingte Übergänge von Kupfer-Bergbauberechtigungen vor und regeln Generationen- und Versorgungsfonds. Eine Altersdividende wird erstmals für 2036 gewährt.",
+      "asOf": "2026-12-17",
+      "summary": "Sechs Stammgesetze sind am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Sie errichten die Ostdeutschen Rohstoffwerke, übertragen Zinnwald und die bezeichneten Kupfer- und Kali-Projektanteile, sehen bedingte Übergänge von Kupfer-Bergbauberechtigungen vor und regeln Generationen- und Versorgungsfonds. Eine Altersdividende wird erstmals für 2036 gewährt. Das Wahlausschreiben vom 17. Dezember 2026 setzt beide Wahlgänge zum Verwaltungsrat auf den 4. Januar 2027 in Dresden fest. Die Beschäftigten wählen vier Mitglieder, die betroffenen Gebietskörperschaften gemeinsam eines. Die Wahlversammlung ist einberufen. Wahlergebnisse liegen noch nicht vor.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-82",
@@ -3109,6 +3145,11 @@
           "sourceId": "source-stanzo-2026-80",
           "locator": "Abschnitte I bis VI, Anlage",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-85",
+          "locator": "S. 2–4",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -3123,7 +3164,8 @@
       "notes": [
         "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt.",
         "Für die erste Bildung des Verwaltungsrats der Ostdeutschen Rohstoffwerke regelt die Rohstoffwerke-Erstwahlverordnung (OGVBl. 2026 Nr. 109) die Wahl von vier Beschäftigtenmitgliedern und einem Mitglied der betroffenen Gebietskörperschaften; die Wahlergebnisse sollen spätestens am 14. Januar 2027 festgestellt werden können. Wahl, Bestellungen der übrigen Mitglieder, Gründungsvorstand und Satzung sind nicht belegt.",
-        "Die laufenden Zuführungen zum Versorgungsfonds Ost beginnen am 1. Januar 2027 (Artikel 12 Absatz 8); Bemessung und Verfahren regelt ab diesem Tag die Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112). Tatsächliche Zuführungen sind gesondert zu belegen."
+        "Die laufenden Zuführungen zum Versorgungsfonds Ost beginnen am 1. Januar 2027 (Artikel 12 Absatz 8); Bemessung und Verfahren regelt ab diesem Tag die Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112). Tatsächliche Zuführungen sind gesondert zu belegen.",
+        "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr."
       ],
       "projectStage": "in-force",
       "normRefs": [
@@ -3166,6 +3208,10 @@
         {
           "normSlug": "anlageauftrag-generationenfonds-ost",
           "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+          "versionId": "2026-12-17"
         }
       ],
       "milestones": [
@@ -3188,6 +3234,14 @@
         {
           "date": "2026-12-17",
           "title": "Inkrafttreten der Erstwahlverordnung, der Anlagerichtlinien und des Anlageauftrags"
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Wahlausschreiben und Einladung zur Wahlversammlung veröffentlicht"
+        },
+        {
+          "date": "2027-01-04",
+          "title": "Angesetzte Erstwahl zum Verwaltungsrat der Ostdeutschen Rohstoffwerke"
         }
       ],
       "nextSteps": [

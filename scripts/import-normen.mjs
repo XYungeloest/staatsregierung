@@ -1092,6 +1092,92 @@ const NEW_PUBLICATION_CONFIG = {
     },
   ],
 
+  'StAnzO.|2026|83': [
+    {
+      slug: 'wahlerlass-2027',
+      shortTitle: 'Wahlerlass 2027',
+      shortTitleSource: 'official',
+      type: 'verwaltungsvorschrift',
+      pageCount: 4,
+      verifiedAt: '2026-12-17',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Kommunalrecht'],
+      summary: 'Regelt die Vorbereitung der ersten Bezirkstagswahlen und der verbundenen Kommunalwahlen. Die örtlichen Stellen müssen die Wahlen bis zum 21. Dezember 2026 öffentlich bekannt machen. Die Anlage enthält ein Muster dafür. Wahlvorschläge müssen bis zum 14. Januar 2027 um 18 Uhr eingehen.',
+      effectiveOverride: '2026-12-17',
+      relatedNorms: ['wahltagsverordnung-erste-bezirkstagswahl', 'kommunalwahlgesetz', 'ostdeutsche-kommunalwahlordnung', 'ostdeutsches-kreis-und-bezirksneuordnungsgesetz', 'ostdeutsche-bezirksordnung'],
+      keywords: ['Wahlvorschläge', 'Wahlbekanntmachung', 'Wahlkreise', 'Kreistagswahl', 'Stadtratswahl'],
+    },
+  ],
+  'StAnzO.|2026|84': [
+    {
+      slug: 'bekanntmachung-kritis-erstbestimmung',
+      shortTitle: 'KRITIS-Erstbestimmung und Registrierung',
+      type: 'bekanntmachung',
+      pageCount: 4,
+      verifiedAt: '2026-12-17',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatsrat für Frieden',
+      subjects: ['Sicherheitsrecht und Polizeirecht', 'Rettungsdienst, Katastrophenschutz, Brandschutz, Feuerwehr'],
+      summary: 'Erläutert die erstmalige Bestimmung kritischer Infrastrukturen, das nicht öffentliche Register und die Meldewege bei erheblichen Störungen. Die Anlage nennt die Angaben für die Registrierung.',
+      effectiveOverride: '2026-12-17',
+      relatedNorms: ['ostdeutsche-kritis-verordnung', 'ostdeutsches-kritis-gesetz', 'einfuehrung-ostdeutsches-kritis-gesetz'],
+      dateNote: 'Die Erstbestimmung erfolgte am 17. Dezember 2026. Das Register wird ab 1. Januar 2027 geführt. Erst dann gelten die §§ 4 bis 14 des KRITIS-Gesetzes. Für die Erstbestimmung sind die Registrierungsangaben bis zum 17. März 2027 zu übermitteln. Die erste regelmäßige Neubewertung erfolgt am 1. April 2027. Für bis Ende 2026 durch Verordnung bestimmte Infrastrukturen sind Risikoanalyse und Resilienzplan bis zum 30. Juni 2027 zu erstellen.',
+      keywords: ['Risikoanalyse', 'Resilienzplan', 'Schwellenwerte', 'Störungsmeldung'],
+    },
+  ],
+  'StAnzO.|2026|85': [
+    {
+      slug: 'bekanntmachung-erstwahl-rohstoffwerke',
+      shortTitle: 'Wahlausschreiben der Ostdeutschen Rohstoffwerke',
+      type: 'bekanntmachung',
+      pageCount: 4,
+      verifiedAt: '2026-12-17',
+      enactingBody: 'Wahlleitung für die Erstwahl der Ostdeutschen Rohstoffwerke',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Bergbau, Energiewirtschaft, Wasserwirtschaft', 'Behördenaufbau, Organisation, Geschäftsverteilung, Zuständigkeiten'],
+      summary: 'Die Beschäftigten wählen vier Mitglieder des Verwaltungsrats, die betroffenen Gebietskörperschaften ein gemeinsames Mitglied. Die Wahlleitung lädt die Gemeinden, Landkreise und Bezirke zur Wahlversammlung in Dresden ein.',
+      effectiveOverride: '2026-12-17',
+      relatedNorms: ['rohstoffwerke-erstwahlverordnung', 'ostdeutsches-rohstoffwerkegesetz', 'rohstoffwirtschafts-neuordnungsgesetz'],
+      dateNote: 'Am 17. Dezember 2026 bekannt gemacht. Einsicht vom 23. bis 27. Dezember, Einsprüche bis 27. Dezember, Entscheidungen darüber bis 28. Dezember um 12 Uhr. Wahlvorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe der zugelassenen Vorschläge bis 31. Dezember 2026. Vorzeitige persönliche Stimmabgabe für Beschäftigte am 2. Januar 2027. Beide Wahlen finden am 4. Januar 2027 statt.',
+      keywords: ['Erstwahl ORW', 'Briefwahl', 'Wahlvorschläge', 'Mitbestimmung'],
+    },
+  ],
+  'StAnzO.|2026|86': [
+    {
+      slug: 'bekanntmachung-eintragung-energiegesellschaft',
+      shortTitle: 'Eintragung und Gesellschaftsvertrag der Ostdeutschen Energiegesellschaft mbH',
+      type: 'bekanntmachung',
+      pageCount: 16,
+      verifiedAt: '2026-12-17',
+      enactingBody: 'Vorstand der Landesenergiewerke Ost',
+      responsibleMinistry: 'Landesenergiewerke Ost AöR',
+      subjects: ['Bergbau, Energiewirtschaft, Wasserwirtschaft', 'Behördenaufbau, Organisation, Geschäftsverteilung, Zuständigkeiten'],
+      summary: 'Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro. Der Gesellschaftsvertrag in der Anlage regelt den öffentlichen Auftrag, die Vermögensbindung, die Organe und die Beteiligung an Windenergieprojekten.',
+      effectiveOverride: '2026-12-17',
+      relatedNorms: ['landesenergiewerke-gesetz', 'windenergie-und-energiegesellschaft', 'satzung-landesenergiewerke-ost', 'leitlinie-windenergieausbau-landesenergiewerke', 'gemeinvermoegensschutzgesetz'],
+      dateNote: 'Die notarielle Beurkundung des Gesellschaftsvertrags, die Eintragung und die Bekanntmachung nach § 3a Absatz 5 des Landesenergiewerke-Gesetzes erfolgten am 17. Dezember 2026. Der Vertrag ist ab Seite 3 als Anlage abgedruckt.',
+      keywords: ['HRB 90270', 'Handelsregister', 'Stammkapital', 'Windenergie', 'Aufsichtsrat'],
+    },
+  ],
+  'StAnzO.|2026|87': [
+    {
+      slug: 'erlass-koordinierungsstelle-nachbarschaft',
+      shortTitle: 'Erlass zur Koordinierungsstelle Nachbarschaft',
+      type: 'verwaltungsvorschrift',
+      pageCount: 4,
+      verifiedAt: '2026-12-17',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht', 'Rettungsdienst, Katastrophenschutz, Brandschutz, Feuerwehr'],
+      summary: 'Bestimmt die Aufgaben der Koordinierungsstelle nach § 5 des Nachbarschaftsgesetzes. Sie vermittelt Kontakte zu polnischen und tschechischen Behörden und führt das Verzeichnis der Verwaltungsvereinbarungen. Die Anlage enthält den Erfassungsbogen.',
+      effectiveOverride: '2027-01-01',
+      relatedNorms: ['nachbarschaftsgesetz', 'einfuehrung-nachbarschaftsgesetz', 'staatsverfassung-des-freistaates-ostdeutschland'],
+      dateNote: 'Am 17. Dezember 2026 verkündet. Der Erlass tritt nach Nummer 6 am 1. Januar 2027 in Kraft. An diesem Tag wird die Koordinierungsstelle nach Nummer 1 eingerichtet. Der erste Abgleich der laufenden Vereinbarungen soll bis zum 31. März 2027 abgeschlossen sein.',
+      keywords: ['Verwaltungsvereinbarungen', 'Erfassungsbogen', 'Notrufe', 'Grenzlandkreise'],
+    },
+  ],
+
   'OGVBl.|2026|100': [
     {
       slug: 'dienstrechtsneuordnungsgesetz',
@@ -3101,6 +3187,11 @@ function relatedNormSlugs(meta) {
  * Regel geprüft.
  */
 const PUBLICATION_EXPIRY_CONFIG = {
+  'wahlerlass-2027': {
+    expiryDate: '2027-12-31',
+    basis: 'nach Abschnitt V bis zum Ablauf des 31. Dezember 2027',
+    dateNote: 'Nach Abschnitt V gilt der Erlass vom Tag seiner Veröffentlichung am 17. Dezember 2026 bis einschließlich 31. Dezember 2027. Die Veröffentlichung ersetzt die örtlichen Wahlbekanntmachungen nicht.',
+  },
   'sicherheitserlass-kritis-09-2026': {
     expiryDate: '2026-12-08',
     basis: 'nach Nummer 10 bis zum Ablauf des 8. Dezember 2026, soweit keine frühere Ablösung oder Verlängerung erfolgt',

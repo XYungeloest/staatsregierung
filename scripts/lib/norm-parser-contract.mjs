@@ -41,6 +41,9 @@ export function publicationParserOptions(fileName) {
   return {
     acceptedSequenceIssues: acceptedSequenceIssuesFor(fileName),
     includeDatedSignatures: DATED_SIGNATURE_SOURCES.has(fileName),
+    // Getrennte, zentrierte Unterschriftszeilen und Buchstabenüberschriften der Formulare.
+    separateSignature: /^StAnzO\. 2026 Nr\. 8[3-7]\.html$/u.test(fileName),
+    letterHeadings: /^StAnzO\. 2026 Nr\. 8[47]\.html$/u.test(fileName),
     joinWrappedLines: /^OGVBl\. 2026 Nr\. 10[5-7]\.html$/u.test(fileName),
     flatPrintedOutline: FLAT_PRINTED_OUTLINE_SOURCES.has(fileName),
   };

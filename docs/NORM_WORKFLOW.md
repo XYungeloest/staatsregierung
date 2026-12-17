@@ -133,6 +133,11 @@ StAnzO. 2026 Nr. 48 bis 82): Ein „a)“ nach einer gedruckten Nummer wird dere
 angeführter Wortlaut eines Änderungsbefehls reicht bis zum schließenden Anführungszeichen, und
 „… durch die folgende Nummer 2 ersetzt:“ leitet eine zitierte Neufassung ein.
 
+Bei einem Datum im Langtitel trennt die abschließende Datumszeile „Vom …“ oder „vom …“ den
+Titel vom Dokumentdatum. Für getrennt zentrierte Unterschriftszeilen vor der Anlage oder am
+Textende gibt es die Quelloption `separateSignature`. `letterHeadings` erhält gleichrangige
+Buchstabenüberschriften in Formularen. Beide Optionen setzen den Abgleich mit der PDF voraus.
+
 Nach einer Änderung am HTML- oder Markdown-Parser werden die betroffenen eigenen Verkündungen
 gezielt neu eingelesen:
 

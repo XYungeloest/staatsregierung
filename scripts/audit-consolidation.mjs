@@ -275,6 +275,13 @@ export function isInheritedBaselineAct(record, baselineDate = BASELINE_DATE) {
   return Boolean(effectiveDate) && effectiveDate <= baselineDate;
 }
 
+// Bericht und Manifest behalten bei einem identischen Befund denselben Stand.
+export function auditManifest(data, previous, now = new Date().toISOString()) {
+  const { generatedAt, ...priorData } = previous ?? {};
+  const unchanged = generatedAt && JSON.stringify(priorData) === JSON.stringify(data);
+  return { generatedAt: unchanged ? generatedAt : now, ...data };
+}
+
 async function main() {
   const [norms, config] = await Promise.all([
     loadNorms(),
@@ -532,11 +539,8 @@ async function main() {
     };
   }).sort((a, b) => a.title.localeCompare(b.title, 'de'));
 
-  const existingManifest = CHECK_ONLY
-    ? await readFile(MANIFEST_PATH, 'utf8').then(JSON.parse).catch(() => null)
-    : null;
-  const manifest = {
-    generatedAt: existingManifest?.generatedAt ?? new Date().toISOString(),
+  const existingManifest = await readFile(MANIFEST_PATH, 'utf8').then(JSON.parse).catch(() => null);
+  const manifest = auditManifest({
     baselineSnapshotDate: BASELINE_DATE,
     counts: {
       recognizedAmendmentActs: recognizedActs.size,
@@ -548,7 +552,7 @@ async function main() {
     templateProblems,
     ambiguousFindings,
     targets: manifestTargets,
-  };
+  }, existingManifest);
   const openTargets = manifestTargets.filter((target) => target.status !== 'complete');
   const openTargetDetails = openTargets.flatMap((target) => [
     `### ${target.title}`,

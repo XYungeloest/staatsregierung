@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-17",
   "editorialAsOf": "2026-12-17",
-  "count": 3187,
+  "count": 3207,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -2973,6 +2973,76 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-stanzo-2026-83-published",
+      "title": "Wahlerlass 2027 mit Muster für die örtliche Bekanntmachung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-17",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-17",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-84-published",
+      "title": "Erstbestimmung kritischer Infrastrukturen und Registrierung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-17",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-17",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-85-published",
+      "title": "Erstwahl der Ostdeutschen Rohstoffwerke ausgeschrieben",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-17",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-17",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-86-published",
+      "title": "Eintragung der Ostdeutschen Energiegesellschaft mbH",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-17",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-17",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-87-published",
+      "title": "Erlass zur Koordinierungsstelle Nachbarschaft verkündet",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-17",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-state-foundation",
       "title": "Entstehung des Freistaates Ostdeutschland",
       "type": "timeline-event",
@@ -3557,6 +3627,20 @@
         "key-holding"
       ],
       "validFrom": "2026-07-21",
+      "validTo": null,
+      "target": "knowledge/holdings.json"
+    },
+    {
+      "id": "holding-ostdeutsche-energiegesellschaft",
+      "title": "Ostdeutsche Energiegesellschaft mbH",
+      "type": "holding",
+      "aliases": [],
+      "tags": [
+        "holding",
+        "energy",
+        "public-economy"
+      ],
+      "validFrom": "2026-12-17",
       "validTo": null,
       "target": "knowledge/holdings.json"
     },
@@ -13037,6 +13121,19 @@
         "public-economy"
       ],
       "validFrom": "2026-07-21",
+      "validTo": null,
+      "target": "knowledge/entities/institutions.json"
+    },
+    {
+      "id": "inst-ostdeutsche-energiegesellschaft",
+      "title": "Ostdeutsche Energiegesellschaft mbH",
+      "type": "institution",
+      "aliases": [],
+      "tags": [
+        "energy",
+        "public-economy"
+      ],
+      "validFrom": "2026-12-17",
       "validTo": null,
       "target": "knowledge/entities/institutions.json"
     },
@@ -27472,23 +27569,6 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
-      "id": "mandate-ogvbl-101-energiegesellschaft",
-      "type": "implementation-mandate",
-      "title": "Ostdeutsche Energiegesellschaft mbH in Leipzig nach Maßgabe des genehmigten Wirtschaftsplans als vollständig eigene Tochter gründen.",
-      "aliases": [],
-      "tags": [
-        "landesenergiewerke-gesetz",
-        "Artikel 1, § 3a Absatz 1",
-        "vollzug",
-        "errichtungsakt"
-      ],
-      "status": "offen",
-      "validFrom": "2026-12-15",
-      "validTo": null,
-      "deadlineDate": null,
-      "target": "knowledge/implementation-mandates.json"
-    },
-    {
       "id": "mandate-ogvbl-102-selbstaendigenhilfe",
       "type": "implementation-mandate",
       "title": "Anträge schriftlich und elektronisch entgegennehmen und bescheiden. Fristen für die Löschung von Gesundheitsnachweisen beachten.",
@@ -27870,10 +27950,10 @@
       "tags": [
         "rohstoffwerke-erstwahlverordnung",
         "§ 2 Absatz 1 Satz 1",
-        "nicht-pruefbar",
+        "vollzug",
         "organbestellung"
       ],
-      "status": "nicht-pruefbar",
+      "status": "teilweise",
       "validFrom": "2026-12-17",
       "validTo": null,
       "deadlineDate": null,
@@ -27891,7 +27971,7 @@
         "register"
       ],
       "status": "nicht-pruefbar",
-      "validFrom": "2026-12-17",
+      "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": "2027-03-17",
       "target": "knowledge/implementation-mandates.json"
@@ -40100,6 +40180,159 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
+      "id": "mandate-stanzo-2026-83-aufsichtsbericht",
+      "type": "implementation-mandate",
+      "title": "Sich die Fundstellen der Wahlbekanntmachungen und etwaige Hindernisse berichten lassen. Fristprobleme sind sofort mitzuteilen.",
+      "aliases": [],
+      "tags": [
+        "wahlerlass-2027",
+        "Abschnitt IV",
+        "nicht-pruefbar",
+        "bericht"
+      ],
+      "status": "nicht-pruefbar",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "deadlineDate": "2026-12-22",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-83-wahlbekanntmachungen",
+      "type": "implementation-mandate",
+      "title": "Jede durchzuführende Wahl örtlich öffentlich bekannt machen. In kreisfreien Städten die Fortführung der bisherigen Wahlperiode zuvor prüfen und dokumentieren.",
+      "aliases": [],
+      "tags": [
+        "wahlerlass-2027",
+        "Abschnitte I und III, Anlage",
+        "fristgebunden",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "deadlineDate": "2026-12-21",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-84-register",
+      "type": "implementation-mandate",
+      "title": "Das nicht öffentliche Register führen, Kontaktangaben abgleichen und Eingänge mit Aktenzeichen bestätigen.",
+      "aliases": [],
+      "tags": [
+        "bekanntmachung-kritis-erstbestimmung",
+        "Nummer 2 und Anlage",
+        "nicht-pruefbar",
+        "register"
+      ],
+      "status": "nicht-pruefbar",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "deadlineDate": "2027-01-01",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-85-ergebnis",
+      "type": "implementation-mandate",
+      "title": "Beide Wahlgänge auszählen, Ergebnisse und Reihenfolge der Ersatzpersonen unverzüglich bekannt geben und das Staatssekretariat am Wahltag unterrichten.",
+      "aliases": [],
+      "tags": [
+        "bekanntmachung-erstwahl-rohstoffwerke",
+        "Nummer 6",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "deadlineDate": "2027-01-04",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-85-vorschlaege",
+      "type": "implementation-mandate",
+      "title": "Verzeichnisse zur Einsicht bereitstellen, über Einsprüche entscheiden und die zugelassenen Vorschläge bekannt geben.",
+      "aliases": [],
+      "tags": [
+        "bekanntmachung-erstwahl-rohstoffwerke",
+        "Nummern 4 und 5",
+        "fristgebunden",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "deadlineDate": "2026-12-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-86-aufsichtsrat",
+      "type": "implementation-mandate",
+      "title": "Drei Beschäftigtenmitglieder des Aufsichtsrats zunächst vorläufig bestellen und anschließend wählen.",
+      "aliases": [],
+      "tags": [
+        "bekanntmachung-eintragung-energiegesellschaft",
+        "Anlage § 8 Absätze 1 bis 4",
+        "nicht-pruefbar",
+        "organbestellung"
+      ],
+      "status": "nicht-pruefbar",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-86-ausbaubericht",
+      "type": "implementation-mandate",
+      "title": "Vierteljährlich über die Ausbauleitlinie berichten und dem Vorstand der Landesenergiewerke Ost die Angaben für den Ausbau- und Beteiligungsbericht des Vorjahres liefern.",
+      "aliases": [],
+      "tags": [
+        "bekanntmachung-eintragung-energiegesellschaft",
+        "Anlage § 12 Absatz 4",
+        "nicht-pruefbar",
+        "bericht"
+      ],
+      "status": "nicht-pruefbar",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "deadlineDate": "2027-03-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-87-erstabgleich",
+      "type": "implementation-mandate",
+      "title": "Laufende Verwaltungsvereinbarungen erstmals abgleichen. Ausfertigung und Erfassungsbogen sind binnen eines Monats nach Abschluss weiterzuleiten. Änderungen und Beendigungen sind entsprechend mitzuteilen.",
+      "aliases": [],
+      "tags": [
+        "erlass-koordinierungsstelle-nachbarschaft",
+        "Nummer 4 und Anlage",
+        "fristgebunden",
+        "register"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-03-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-87-loesungsvorschlaege",
+      "type": "implementation-mandate",
+      "title": "Hindernisse der Zusammenarbeit erfassen und dem zuständigen Mitglied des Staatsrates Lösungsvorschläge vorlegen.",
+      "aliases": [],
+      "tags": [
+        "erlass-koordinierungsstelle-nachbarschaft",
+        "Nummer 2",
+        "nicht-pruefbar",
+        "bericht"
+      ],
+      "status": "nicht-pruefbar",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
       "id": "mandate-vergesellschaftungsrahmengesetz-10",
       "type": "implementation-mandate",
       "title": "Anzeige- und Zustimmungsvorbehalt der Vergesellschaftungsbehörde für bestimmte Rechtsgeschäfte bei der Überführung in andere Formen der Gemeinwirtschaft.",
@@ -49305,6 +49538,71 @@
         "security"
       ],
       "validFrom": "2026-12-16",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-83",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 83",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "elections"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-84",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 84",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "security"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-85",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 85",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "public-economy"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-86",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 86",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "energy"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-87",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 87",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "international"
+      ],
+      "validFrom": "2026-12-17",
       "validTo": null,
       "target": "knowledge/sources.json"
     },
