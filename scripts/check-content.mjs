@@ -1480,6 +1480,11 @@ for (const candidates of possibleDuplicateNorms.values()) {
 
 const documentNumbers = new Set();
 const legislationSlugs = new Set();
+const julySession = legislationRecords.filter(({ json }) => json.documentNumber?.startsWith('07/'));
+const budgetRegister = byPrefix('haushalt/').filter(({ file }) => file.endsWith('/drucksachen.json'));
+const submitted = new Map(budgetRegister.flatMap(({ json }) => json.dokumente
+  .filter((d) => d.art === 'gesetzentwurf')
+  .map((d) => [d.drucksache, { datum: json.eingebrachtAm, pfad: `content/haushalt/${json.periode}/drucksachen/${d.datei}` }])));
 for (const { file, json } of legislationRecords) {
   if (legislationSlugs.has(json.slug)) addProblem(file, `doppelter Verfahrens-Slug: ${json.slug}`);
   legislationSlugs.add(json.slug);
@@ -1489,15 +1494,26 @@ for (const { file, json } of legislationRecords) {
   for (const slug of json.relatedMinistries ?? []) if (!ministrySlugs.has(slug)) addProblem(file, `relatedMinistries verweist auf unbekanntes Ressort: ${slug}`);
   for (const slug of json.relatedNorms ?? []) if (!normSlugs.has(slug)) addProblem(file, `relatedNorms verweist auf unbekannte Norm: ${slug}`);
   if ('confirmedAsOf' in json) addProblem(file, 'confirmedAsOf wird zentral aus packages/shared/src/config/editorial.json abgeleitet und darf nicht im Vorgang wiederholt werden');
-  if (json.stage !== 'in-kraft') addProblem(file, 'muss nach der belegten Verkündung und dem Inkrafttreten als in-kraft geführt werden');
-  if (json.nextScheduledReading) addProblem(file, 'darf nach Abschluss der Beratung keine nächste angesetzte Lesung mehr enthalten');
-  if (json.decidedOn !== '2026-07-20' || json.promulgatedOn !== '2026-07-20') {
-    addProblem(file, 'muss Beschluss- und Verkündungsdatum 20. Juli 2026 getrennt ausweisen');
-  }
-  const promulgationSources = (json.sources ?? []).filter((source) => source.kind === 'verkuendung');
-  if (promulgationSources.length !== 1) addProblem(file, `muss genau einen Verkündungsnachweis enthalten, gefunden: ${promulgationSources.length}`);
-  if (!publicationKeys.has(`OGVBl.:2026:${json.publicationSlug?.replace('ogvbl-2026-', '')}`)) {
-    addProblem(file, `publicationSlug verweist auf keine vorhandene OGVBl.-Ausgabe: ${json.publicationSlug}`);
+  if (json.documentNumber?.startsWith('07/')) {
+    if (json.stage !== 'in-kraft') addProblem(file, 'muss nach der belegten Verkündung und dem Inkrafttreten als in-kraft geführt werden');
+    if (json.nextScheduledReading) addProblem(file, 'darf nach Abschluss der Beratung keine nächste angesetzte Lesung mehr enthalten');
+    if (json.decidedOn !== '2026-07-20' || json.promulgatedOn !== '2026-07-20') {
+      addProblem(file, 'muss Beschluss- und Verkündungsdatum 20. Juli 2026 getrennt ausweisen');
+    }
+    const promulgationSources = (json.sources ?? []).filter((source) => source.kind === 'verkuendung');
+    if (promulgationSources.length !== 1) addProblem(file, `muss genau einen Verkündungsnachweis enthalten, gefunden: ${promulgationSources.length}`);
+    if (!publicationKeys.has(`OGVBl.:2026:${json.publicationSlug?.replace('ogvbl-2026-', '')}`)) {
+      addProblem(file, `publicationSlug verweist auf keine vorhandene OGVBl.-Ausgabe: ${json.publicationSlug}`);
+    }
+  } else if (submitted.has(json.documentNumber)) {
+    const vorlage = submitted.get(json.documentNumber);
+    if (json.introducedOn !== vorlage.datum || !json.sources?.some((q) =>
+      q.kind === 'drucksache' && q.availability === 'local' && q.localSource === vorlage.pfad)) {
+      addProblem(file, 'Drucksache oder Einbringungsdatum stimmt nicht mit dem Haushaltsverzeichnis überein');
+    }
+    if (json.stage !== 'eingebracht' || json.decidedOn || json.promulgatedOn || json.effectiveOn || json.publicationSlug) {
+      addProblem(file, 'für diesen Entwurf ist nur die Einbringung belegt');
+    }
   }
   for (const [index, source] of (json.sources ?? []).entries()) {
     const sourcePath = `sources[${index}]`;
@@ -1515,8 +1531,11 @@ for (const { file, json } of legislationRecords) {
   }
 }
 
-if (legislationRecords.length !== 12) {
-  addProblem(join(contentRoot, 'gesetzgebung'), `muss zwölf Vorgänge der dritten Plenarsitzung enthalten, gefunden: ${legislationRecords.length}`);
+for (const nummer of submitted.keys()) {
+  if (!documentNumbers.has(nummer)) addProblem(join(contentRoot, 'gesetzgebung'), `Verfahren zu Drucksache ${nummer} fehlt`);
+}
+if (julySession.length !== 12) {
+  addProblem(join(contentRoot, 'gesetzgebung'), `muss zwölf Vorgänge der dritten Plenarsitzung enthalten, gefunden: ${julySession.length}`);
 }
 
 const plenaryEvent = byPrefix('presse/termine/').find(({ json }) => json.slug === 'dritte-plenarsitzung-7-landtag');
@@ -1524,7 +1543,7 @@ if (!plenaryEvent) {
   addProblem(join(contentRoot, 'presse', 'termine'), 'Termin der dritten Plenarsitzung fehlt');
 } else {
   const linkedProcedures = new Set(plenaryEvent.json.relatedLegislationSlugs ?? []);
-  for (const { file, json } of legislationRecords) {
+  for (const { file, json } of julySession) {
     if (!linkedProcedures.has(json.slug)) addProblem(file, 'ist nicht mit dem Termin der dritten Plenarsitzung verknüpft');
   }
   if (linkedProcedures.size !== 12) {

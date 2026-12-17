@@ -1323,8 +1323,7 @@ Sitzungstermins verändert ihn nicht automatisch. Eine Annahmeempfehlung ist wed
 noch Verkündung.
 
 Pflichtangaben sind Slug, vollständiger Titel, Kurztitel, Drucksachennummer, Initiator,
-Verfahrensstufe, verständlicher Statustext, nächste angesetzte Beratung, Quellen und
-Verknüpfungen. Der zuletzt bestätigte Stand wird zentral aus `packages/shared/src/config/editorial.json` abgeleitet.
+Verfahrensstufe, verständlicher Statustext, Quellen und Verknüpfungen. Die nächste Beratung wird nur bei belegtem Termin eingetragen. Bei einer Haushaltseinbringung wird jeder Gesetzentwurf mit der Originaldrucksache verknüpft. Unterrichtungen und Anlagen sind keine eigenen Gesetzgebungsverfahren. Der zuletzt bestätigte Stand wird zentral aus `packages/shared/src/config/editorial.json` abgeleitet.
 Einbringungsdatum, Ausschuss, Beschlussempfehlung und
 Verfahrensgruppe werden nur gepflegt, wenn sie belegt sind.
 

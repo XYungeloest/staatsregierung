@@ -134,6 +134,7 @@ export interface ImportManifest extends SnapshotKopf {
   quelle: Quellangabe;
   quelldateien: Quelldatei[];
   snapshotdateien: Snapshotdatei[];
+  drucksachen?: string;
   kontrollsummen: JahresWerte<Kontrollsummen>;
   /** Titelfelder, die unter `jahre` stehen. */
   titel_jahresfelder: string[];

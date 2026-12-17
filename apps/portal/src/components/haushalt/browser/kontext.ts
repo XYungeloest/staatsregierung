@@ -35,7 +35,6 @@ import {
   loadProjektOverlays,
   publicBezeichnung,
   publicTiteltexte,
-  titelHerkunft,
   rechtsgrundlageBezuege,
   RECHTSBEZUG_ART_LABELS,
   type EinzelplanOverlay,
@@ -51,7 +50,7 @@ import {
   loadProjekte,
   loadTitelForPlan,
 } from '../../../lib/haushalt/snapshot.ts';
-import type { Einzelplan, Herkunft, Kapitel, Periodenmeta, Projekt, Qualitaetsklasse, Seite, Titel } from '../../../lib/haushalt/types.ts';
+import type { Einzelplan, Kapitel, Periodenmeta, Projekt, Seite, Titel } from '../../../lib/haushalt/types.ts';
 import type { StatusTone } from '../format.ts';
 import { getPeriodenQuelle, getPeriodNavItems, getWeiterePeriodenNav, type NavEintrag } from '../../../lib/haushalt/seite.ts';
 
@@ -458,65 +457,6 @@ export function getRechtsbezuege(
     }
   }
   return [...map.values()].sort((left, right) => left.text.localeCompare(right.text, 'de'));
-}
-
-// ---------------------------------------------------------------------------------------------
-// Herkunft und Qualität der Kapitelwerte
-
-export interface QualitaetsZeile {
-  /** Öffentliche Bezeichnung der Ansatzart oder Sammelbezeichnung. */
-  label: string;
-  herkunft: Herkunft;
-  klassen: Qualitaetsklasse[];
-  werte: Record<string, number>;
-  anteile: Record<string, number | null>;
-}
-
-/**
- * Ausgaben (bzw. Einnahmen) eines Kapitels nach Ansatzart (Qualitätsklasse der Titel) je Jahr.
- * Die Bezeichnungen stammen aus der Legende der Periode und erscheinen nur in öffentlicher
- * Fassung; Ansatzarten ohne solche Fassung werden je Herkunft zusammengefasst.
- */
-export function getQualitaetsZeilen(
-  titel: readonly Titel[],
-  seite: Seite,
-  jahre: readonly string[],
-  meta: Periodenmeta,
-  freitexte: FreitextOverlay,
-  sammelLabel: (herkunft: Herkunft) => string,
-): QualitaetsZeile[] {
-  const auswahl = titel.filter((entry) => entry.seite === seite);
-  const gesamt = Object.fromEntries(jahre.map((jahr) => [jahr, summe(auswahl.map((entry) => betrag(entry, jahr)))]));
-  const zeilen = new Map<string, QualitaetsZeile>();
-  for (const eintrag of auswahl) {
-    for (const jahr of jahre) {
-      const klasse = eintrag.jahre[jahr as `${number}`]?.qualitaet ?? eintrag.qualitaet;
-      if (!klasse) continue;
-      const legende = meta.legenden.qualitaet.find((entry) => entry.kennung === klasse);
-      // Die Spalte „Herkunft“ folgt dem Herkunftskennzeichen der Titel (wie in der Titeltabelle);
-      // die Qualitätsklasse bestimmt nur die Art des Ansatzes.
-      const herkunft = titelHerkunft(eintrag, jahr) ?? legende?.herkunft ?? 'S';
-      const oeffentlich = sichereBezeichnung(legende?.bezeichnung, freitexte);
-      const label = oeffentlich ? oeffentlich.charAt(0).toLocaleUpperCase('de-DE') + oeffentlich.slice(1) : sammelLabel(herkunft);
-      const key = `${herkunft}|${label}`;
-      let zeile = zeilen.get(key);
-      if (!zeile) {
-        zeile = { label, herkunft, klassen: [], werte: Object.fromEntries(jahre.map((jahr) => [jahr, 0])), anteile: {} };
-        zeilen.set(key, zeile);
-      }
-      if (!zeile.klassen.includes(klasse)) zeile.klassen.push(klasse);
-      zeile.werte[jahr] += betrag(eintrag, jahr);
-    }
-  }
-  const reihenfolge = meta.legenden.qualitaet.map((entry) => entry.kennung);
-  const ergebnis = [...zeilen.values()].sort(
-    (left, right) => reihenfolge.indexOf(left.klassen[0]) - reihenfolge.indexOf(right.klassen[0]),
-  );
-  for (const zeile of ergebnis) {
-    for (const jahr of jahre) zeile.anteile[jahr] = gesamt[jahr] === 0 ? null : zeile.werte[jahr] / gesamt[jahr];
-  }
-  for (const jahr of jahre) pruefeSumme(`Ansatzarten ${seite} ${jahr}`, summe(ergebnis.map((zeile) => zeile.werte[jahr])), gesamt[jahr]);
-  return ergebnis;
 }
 
 // ---------------------------------------------------------------------------------------------

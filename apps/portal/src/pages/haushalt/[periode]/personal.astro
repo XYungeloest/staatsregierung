@@ -1,4 +1,5 @@
 ---
+import DrucksachenLinks from '../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Personal und Versorgung einer Snapshot-Periode: Personalausgaben (Hauptgruppe 4) nach Arten
  * und Einzelplänen, Planäquivalente nach Personalbereichen, Bestand und Wiederbesetzung bis 2035,
@@ -188,6 +189,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     lead={`Personalausgaben, Personalstruktur und Versorgung im ${ctx.periode.bezeichnung} sowie die erwartete Wirkung des Gesetzes zur Neuordnung des öffentlichen Dienstrechts.`}
     variant="budget"
   />
+  <DrucksachenLinks periode={id} dateien={['Anlage-03.pdf', 'Dienstrechtliches-Begleitgesetz.pdf']} />
 
   <Abschnittsliste items={abschnitte} />
 
@@ -334,9 +336,9 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
         </DataTableFrame>
       </>
     )}
-    <h3 class="hh-unterueberschrift">Statistische Vergleichsrechnung zur Dienstrechtsreform</h3>
-    <DefinitionNote titel="Methodik">
-      <p>Die Planäquivalente in dieser Vergleichsrechnung beschreiben den statistischen Ausgangspunkt der Überleitung. Aus ihnen lässt sich weder die Zahl der Beschäftigten noch der Jahresbedarf ablesen. Grundlage ist der tatsächliche Personalstand vom 30. Juni 2024, fortgeschrieben auf die Haushaltsjahre und nach Aufgabenbereichen auf die Kapitel verteilt. Planäquivalente sind keine Freigabe von Planstellen.</p>
+    <h3 class="hh-unterueberschrift">Personalumfang nach Aufgabenbereichen</h3>
+    <DefinitionNote titel="Was bedeutet ein Vollzeitäquivalent?">
+      <p>Zwei halbe Stellen zählen zusammen wie eine Vollzeitstelle. Die Übersicht macht den Personalumfang der einzelnen Aufgabenbereiche vergleichbar. Wie viele Stellen der Freistaat besetzen darf, regelt der Stellenplan.</p>
     </DefinitionNote>
     <KpiGrid
       label={`Planäquivalente ${periodenjahre}`}
@@ -575,7 +577,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     </DataTableFrame>
 
     <h3 class="hh-unterueberschrift">Im Regierungsentwurf veranschlagte Wirkung</h3>
-    <p class="hh-fliesstext">Die Haushaltsansätze enthalten die erwartete Wirkung des Gesetzes als Veränderung gegenüber den bisherigen Ansätzen. Bei der Versorgung war im bisherigen Ansatz bereits eine pauschale Minderung berücksichtigt; die Neuberechnung ersetzt sie. Zusätzlich sinkt der Landesanteil an der Lohnsteuer, weil die Bezüge geringer ausfallen. Negative Beträge entlasten den Haushalt.</p>
+    <p class="hh-fliesstext">Die Übersicht zeigt, wie sich das neue Dienstrecht auf die Ausgaben für Bezüge und Versorgung auswirkt. Niedrigere Bezüge verringern zugleich die Einnahmen des Freistaates aus der Lohnsteuer. Negative Beträge zeigen eine Entlastung des Haushalts.</p>
     <TimeSeriesChart
       id="dienstrecht-wirkung-diagramm"
       caption={`Veranschlagte Nettowirkung des Gesetzes ${wirkungsjahre[0]} bis ${wirkungsjahre[wirkungsjahre.length - 1]}`}
@@ -866,7 +868,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     {fondsErstattung.length > 0 ? (
       <>
         <h3 class="hh-unterueberschrift">Erstattung aus dem Versorgungsfonds Ost</h3>
-        <p class="hh-fliesstext">Der Regierungsentwurf sieht in beiden Haushaltsjahren keine Erstattung aus dem Versorgungsfonds Ost vor. Der rechnerisch mögliche Betrag bezieht sich auf die dem Fonds zugeordneten Jahrgänge. Ein Rückgriff als letztes Mittel setzt die Änderung des Fondsrechts, die Kapitaldeckung und die Einwilligung des Haushalts- und Finanzausschusses voraus.</p>
+        <p class="hh-fliesstext">Der Regierungsentwurf sieht in beiden Haushaltsjahren keine Erstattung aus dem Versorgungsfonds Ost vor. Die Obergrenze gilt für die dem Fonds zugeordneten Jahrgänge. Ein Rückgriff als letztes Mittel setzt die Änderung des Fondsrechts, die Kapitaldeckung und die Einwilligung des Haushalts- und Finanzausschusses voraus.</p>
         <DataTableFrame
           id="versorgungsfonds"
           label="Erstattung aus dem Versorgungsfonds Ost"
@@ -881,7 +883,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
               <tr>
                 <th scope="col">Jahr</th>
                 <th scope="col" class="hh-zahl">Bisher geplante Erstattung</th>
-                <th scope="col" class="hh-zahl">Rechnerisch mögliche Erstattung</th>
+                <th scope="col" class="hh-zahl">Obergrenze der Erstattung</th>
                 <th scope="col" class="hh-zahl">Minderung</th>
                 <th scope="col" class="hh-zahl">Veranschlagte Erstattung</th>
               </tr>
@@ -908,7 +910,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     {rechtsstaende.B && rechtsstaende.C ? (
       <>
         <h3 class="hh-unterueberschrift">Barwert der Versorgungsverpflichtungen</h3>
-        <p class="hh-fliesstext">Vereinfachte versicherungsmathematische Bewertung zum 1. Januar 2027 (Schätzung) mit einem Rechnungszins von {prozentAusDezimaltext(barwerte.rechnungszins)} und einer jährlichen Dynamik von {prozentAusDezimaltext(barwerte.dynamik)}. Erfasst sind laufende Versorgungsfälle und die bis dahin erdienten Anwartschaften der vorhandenen Beamt:innen. Ein versicherungsmathematisches Gutachten liegt nicht vor.</p>
+        <p class="hh-fliesstext">Die Schätzung zum 1. Januar 2027 beruht auf einem Rechnungszins von {prozentAusDezimaltext(barwerte.rechnungszins)} und einer jährlichen Dynamik von {prozentAusDezimaltext(barwerte.dynamik)}. Erfasst sind laufende Versorgungsfälle und die bis dahin erdienten Anwartschaften der vorhandenen Beamt:innen.</p>
         <DataTableFrame
           id="versorgung-barwert"
           label="Barwert der Versorgungsverpflichtungen zum 1. Januar 2027"

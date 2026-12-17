@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "purpose": "Kanonische interne Planungs- und Gesetzgebungsagenda für die nächste Wahlperiode. Sie dokumentiert politische Vorhaben getrennt vom geltenden Rechtsstand und von förmlichen Verfahren.",
   "programmeSource": "context/programme/roter-aufbruch-2026/regierungsprogramm-roter-aufbruch-2026.md",
   "humanOverview": "knowledge/AGENDA.md",
@@ -140,18 +140,33 @@
     {
       "id": "agenda-wirtschaftsplanung-gemeinwirtschaft",
       "title": "Erster Gesellschafts- und Wirtschaftsplan und Perspektivplan Ost 2040",
-      "stage": "programme",
+      "stage": "introduced",
       "kind": "planning",
       "targetInstrument": "Plangesetz 2027–2031 und Perspektivplanbeschluss",
-      "summary": "Aufstellung des ersten fünfjährigen Gesellschafts- und Wirtschaftsplans und des Perspektivplans Ost 2040.",
+      "summary": "Der erste Gesellschafts- und Wirtschaftsplan für 2027 bis 2031 liegt der Volkskammer seit dem 17. Dezember 2026 als Drucksache 08/52 vor. Der Perspektivplan Ost 2040 bleibt ein eigener Auftrag.",
       "politicalBasis": "Bericht des Staatsrates vom 6. September 2026 (StAnzO. 2026 Nr. 41, Abschnitt VII): Nach dem Ergebnis der vierten Frage (88,24 Prozent Ja) zieht der Staatsrat die Vorbereitung eines Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes, die Errichtung einer Staatsplankommission Ost, den Aufbau eines Landeswirtschaftsrates, mittel- und langfristige Wirtschaftsplanung, eine stärkere Abstimmung öffentlicher Investitionen sowie die aktive Sicherung industrieller Standorte als politische Konsequenzen.",
-      "note": "Das WPGG ist mit OGVBl. 2026 Nr. 80 am 14. Oktober 2026 verkündet worden und seit 15. Oktober 2026 in Kraft. Das Stammgesetz ist kein offenes Vorhaben mehr. Die Erstaufstellung der Pläne, Aufbau und Besetzung von Staatsplankommission und Staatswirtschaftsrat sowie die Anpassung bestehender Kontrollorgane bleiben als Vollzugs- und Folgeaufgaben offen.",
+      "note": "Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz gilt seit dem 15. Oktober 2026. Über das Plangesetz hat die Volkskammer noch zu entscheiden. Die Besetzung der Planungsgremien und die Beteiligung sind getrennt zu prüfen.",
       "sourceRefs": [
         {
           "sourceId": "source-ra-programm-2026",
           "locator": "Aufbauprogramm 2030 und zugehöriges Fachkapitel",
           "role": "context"
+        },
+        {
+          "sourceId": "source-vk-08-52",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-80",
+          "locator": "Artikel 2 §§ 3 und 4",
+          "role": "primary"
         }
+      ],
+      "asOf": "2026-12-17",
+      "relatedIds": [
+        "proceeding-doppelhaushalt-2027-2028",
+        "project-wirtschaftsplanung-gemeinwirtschaft"
       ]
     },
     {

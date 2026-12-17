@@ -27,6 +27,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { pruefeTitelfassung } from './lib/haushalt/lesefassung.mjs';
+import { drucksachenNachweis, leseDrucksachen } from './lib/haushalt/drucksachen.mjs';
 import { artefaktZusatzmarken, sammleTitelFreitexte, waehleArtefakte } from './lib/haushalt/artefakte.mjs';
 import { HaushaltError, SNAPSHOT_SCHEMA, compareCodes, serializeJson, sha256 } from './lib/haushalt/common.mjs';
 import { QUELL_REPOSITORY } from './lib/haushalt/legenden.mjs';
@@ -200,7 +201,8 @@ export function runSync(options, log = console.log) {
     if (referenz) log('Hinweis: Die Portalkopie weicht ab. Die ergänzte öffentliche Titelfassung wurde vollständig abgeglichen.');
     else warnungen.push(kopieWarnung);
   }
-  const auswahl = waehleArtefakte(result.artefaktKandidaten, zusatzmarken);
+  const drucksachen = leseDrucksachen(contentRoot, active.periode, { snapshot: result.dateien, zusatzmarken });
+  const auswahl = waehleArtefakte(result.artefaktKandidaten, zusatzmarken, { eingebracht: drucksachen.length > 0 });
   const gesetze = result.dateien.get('gesetze.json');
   gesetze.dokumente = gesetze.dokumente.filter((d) => !d.datei || auswahl.dateien.has(`ausgabe/${d.datei}`));
   for (const [path, value] of result.dateien) outputs.set(path, Buffer.from(serializeJson(value, path), 'utf8'));
@@ -222,6 +224,7 @@ export function runSync(options, log = console.log) {
     kontrollsummen: result.kontrollsummen,
     titel_jahresfelder: result.jahresfelder,
     artefakte,
+    ...(drucksachen.length ? { drucksachen: drucksachenNachweis(drucksachen, zusatzmarken) } : {}),
     befunde: result.befunde,
     ausschluesse: result.ausschluesse,
   };

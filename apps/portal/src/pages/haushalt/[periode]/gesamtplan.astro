@@ -1,4 +1,5 @@
 ---
+import DrucksachenLinks from '../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Gesamtplan einer Snapshot-Periode (/haushalt/<periode>/gesamtplan/): Einnahmen und Ausgaben
  * nach Arten mit Abgrenzungen, Hauptgruppen 0–9, Obergruppen und Gruppen, Funktionenplan,
@@ -256,6 +257,7 @@ const hfKategorien = hfCodes.map((code) => ({ label: hfName(code), values: jahre
     lead={`Einnahmen und Ausgaben des Freistaates ${jahresText} nach Arten, Hauptgruppen, Gruppen und Aufgabenbereichen, mit Finanzierungsübersicht und Kontrollsummen.`}
     variant="budget"
   />
+  <DrucksachenLinks periode={id} dateien={[`Gesamtplan-${id}.pdf`, 'Anlage-01.pdf']} />
 
   <nav class="hh-gp-sprung" aria-label="Abschnitte des Gesamtplans">
     <ul>

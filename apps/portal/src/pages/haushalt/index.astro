@@ -187,7 +187,7 @@ function snapshotDaten(periode: Haushaltsperiode): PeriodenDaten {
       { label: 'Finanzierung', href: seite('finanzierung') },
       { label: 'Rücklagen, Fonds und Landesunternehmen', href: seite('ruecklagen') },
       { label: 'Finanzplanung', href: seite('finanzplanung') },
-      { label: 'Downloads', href: seite('downloads') },
+      { label: periode.freigabe.eingebrachtAm ? 'Drucksachen und Downloads' : 'Downloads', href: seite('downloads') },
       { label: 'Haushaltssuche', href: getBudgetSearchUrl(periode.id) },
     ],
     gesamtplan,
@@ -369,7 +369,7 @@ const weitereWege = [
     href: getBudgetPageUrl('sondervermoegen'),
   },
   ...perioden.map((entry) => entry.gesamtplan
-    ? { title: `Downloads ${formatPeriodenjahre(entry.periode)}`, text: 'Haushaltsplan, Arbeitsmappe, Vorlagen und offene Haushaltsdaten.', href: getBudgetPeriodPageUrl(entry.periode.id, 'downloads'), meta: entry.statusLabel }
+    ? { title: `Downloads ${formatPeriodenjahre(entry.periode)}`, text: 'Drucksachen, Einzelpläne, Anlagen und offene Haushaltsdaten.', href: getBudgetPeriodPageUrl(entry.periode.id, 'downloads'), meta: entry.statusLabel }
     : { title: `Haushaltsdaten ${formatPeriodenjahre(entry.periode)}`, text: 'Einzelpläne mit Einnahmen, Ausgaben und Ausgabearten als CSV-Datei.', href: `${getBudgetPeriodUrl(entry.periode.id)}daten.csv`, meta: entry.statusLabel }),
   ...snapshotPerioden.map((entry) => ({
     title: `Haushaltssuche ${formatPeriodenjahre(entry.periode)}`,

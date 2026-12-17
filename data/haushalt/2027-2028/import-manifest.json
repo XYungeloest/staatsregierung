@@ -840,64 +840,9 @@
   ],
   "snapshotdateien": [
     {
-      "pfad": "ausgabe/Beteiligungsrechte-Volkskammer.pdf",
-      "sha256": "dae6fef35f4bc059254164f7d726474c572bc1acfc7bc1bed31e61d28a1d212f",
-      "bytes": 8625
-    },
-    {
-      "pfad": "ausgabe/Dienstrechtliches-Begleitgesetz.pdf",
-      "sha256": "a12a0a14a5688a8a84b1f5936f6b601053956827829a6c30ce73c182ea019af3",
-      "bytes": 18597
-    },
-    {
-      "pfad": "ausgabe/Gesellschafts-und-Wirtschaftsplan-2027-2031.pdf",
-      "sha256": "38e3650e0f38cabe9e5699367eb47be08709ae8bef22fb5cae38de9bb6f1572c",
-      "bytes": 123615
-    },
-    {
-      "pfad": "ausgabe/Haushalt_2027_2028.pdf",
-      "sha256": "921fca288a358d6dca06b9cf3f1619dbee1b47e718a59ed5119a46fa08f6b1eb",
-      "bytes": 1257784
-    },
-    {
       "pfad": "ausgabe/Haushalt_2027_2028.xlsx",
       "sha256": "b8c8cad4a403cb64cf7599e3002e2dfe3a5a7408c01eb7e83403bcd69a4dd869",
       "bytes": 925906
-    },
-    {
-      "pfad": "ausgabe/Haushaltsbegleitgesetz.pdf",
-      "sha256": "899ade41381aa141e42f2c50eece562c41c70642664b379a1fdb3e58396f8b50",
-      "bytes": 37838
-    },
-    {
-      "pfad": "ausgabe/Haushaltsgesetz.pdf",
-      "sha256": "158754a9e13ad267108237042e8e6e9f12b6e28370547690fb8017bcda5376bf",
-      "bytes": 80599
-    },
-    {
-      "pfad": "ausgabe/Plananhoerung-2027-2031.pdf",
-      "sha256": "c839cfce49969363e55fd7b3fce9720fad527460368bab1fdba806fa272ea87b",
-      "bytes": 17979
-    },
-    {
-      "pfad": "ausgabe/Planfristgesetz.pdf",
-      "sha256": "9c6fb0b2948595203d513b8f49d83f8226b2e2710f3090e324657eb50386d0da",
-      "bytes": 8136
-    },
-    {
-      "pfad": "ausgabe/Ruecklagen-und-Fondsneuordnungsgesetz.pdf",
-      "sha256": "5d6c667426d79db8bf3707facdb041a2e29764d30a0258ec2a76284193f6574c",
-      "bytes": 49892
-    },
-    {
-      "pfad": "ausgabe/Synopse-Versorgungsfondsgesetz.pdf",
-      "sha256": "5bb16bac78fb4373ec7171e180349aebebe213a6d716385ece8f936d6050e49a",
-      "bytes": 5771
-    },
-    {
-      "pfad": "ausgabe/Verordnungen-und-Verwaltungsvorschriften.pdf",
-      "sha256": "e73a105c3285c7ccdf1c4db6cd947fbe441633f6ea1c93b1199fc093f7e21f62",
-      "bytes": 15530
     },
     {
       "pfad": "einzelplaene.json",
@@ -916,8 +861,8 @@
     },
     {
       "pfad": "gesetze.json",
-      "sha256": "2b650811927d4cf7beca955e3af983e9290e02b2e00dd0df6a7ce138032776b2",
-      "bytes": 2778
+      "sha256": "0c536bd36fcead1c612adbd9a18d04204e0211e347cdd6e33707c03e2a758967",
+      "bytes": 108
     },
     {
       "pfad": "kapitel.json",
@@ -1081,7 +1026,7 @@
       "quelldatei": "Haushalt_2027_2028.pdf",
       "status": "gesperrt",
       "sha256": "eb238f78722c78c0be3f92c771ad7d797ac0c664eb6bca0e39164a50fec8de12",
-      "grund": "enthält nicht öffentliche Abschnitte: Finanzierungsbrücke, Vergleichsrechnungen, Kurzfassung für den Staatsrat, Risiko- und Sensitivitätsanalyse, Auffälligkeiten der Reformtabellen, Quellenverzeichnis, Vollzugs- und Beschlussmatrix, Kennung des Finanzrahmens (C0), Kennungen des Entscheidungsprotokolls (D-…), Prüfkennungen (Q…), Kennungen von Korrekturvorlagen (K-…), interne Maßnahmenkennungen (F…), Bezug auf das Simulationsbundesrecht, Herleitung aus dem sächsischen Vorbild, Verweis auf die Quellenmatrix, Modellannahme („Modell: …“), interner Nachweisstand („nicht belegt“), Begriff der Datenaufbereitung (Mapping), Referenzdaten (Referenzvektor), interne Rechenschritte (Basisrun, Basisbereinigung), Name eines realen Handelsunternehmens, 1 nicht freigegebene Titeltexte (freitexte.json: anzeige null)"
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "Haushalt_2027_2028.xlsx",
@@ -1090,11 +1035,10 @@
       "grund": "enthält nicht öffentliche Abschnitte: Auffälligkeiten der Reformtabellen, Quellenverzeichnis, Kennung des Finanzrahmens (C0), Kennungen des Entscheidungsprotokolls (D-…), Prüfkennungen (Q…), Kennungen von Korrekturvorlagen (K-…), interne Maßnahmenkennungen (F…), Bezug auf das Simulationsbundesrecht, Herleitung aus dem sächsischen Vorbild, Verweis auf die Quellenmatrix, Modellannahme („Modell: …“), interner Nachweisstand („nicht belegt“), Begriff der Datenaufbereitung (Mapping), Referenzdaten (Referenzvektor), interne Rechenschritte (Basisrun, Basisbereinigung), Name eines realen Handelsunternehmens, 18 nicht freigegebene Titeltexte (freitexte.json: anzeige null)"
     },
     {
-      "datei": "Haushalt_2027_2028.pdf",
       "quelldatei": "Haushalt_2027_2028_oeffentlich.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "921fca288a358d6dca06b9cf3f1619dbee1b47e718a59ed5119a46fa08f6b1eb",
-      "bytes": 1257784
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "datei": "Haushalt_2027_2028.xlsx",
@@ -1110,11 +1054,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Haushaltsgesetz.pdf",
       "quelldatei": "vorlagen/01_HAUSHALTSGESETZ_2027_2028.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "158754a9e13ad267108237042e8e6e9f12b6e28370547690fb8017bcda5376bf",
-      "bytes": 80599
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/02_HAUSHALTSBEGLEITGESETZ_2027_2028.md",
@@ -1123,11 +1066,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Haushaltsbegleitgesetz.pdf",
       "quelldatei": "vorlagen/02_HAUSHALTSBEGLEITGESETZ_2027_2028.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "899ade41381aa141e42f2c50eece562c41c70642664b379a1fdb3e58396f8b50",
-      "bytes": 37838
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.md",
@@ -1136,11 +1078,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Ruecklagen-und-Fondsneuordnungsgesetz.pdf",
       "quelldatei": "vorlagen/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "5d6c667426d79db8bf3707facdb041a2e29764d30a0258ec2a76284193f6574c",
-      "bytes": 49892
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.md",
@@ -1149,11 +1090,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Synopse-Versorgungsfondsgesetz.pdf",
       "quelldatei": "vorlagen/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "5bb16bac78fb4373ec7171e180349aebebe213a6d716385ece8f936d6050e49a",
-      "bytes": 5771
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/05_UNTERNEHMENS_UND_BETEILIGUNGSBESCHLUESSE.md",
@@ -1174,11 +1114,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Verordnungen-und-Verwaltungsvorschriften.pdf",
       "quelldatei": "vorlagen/06_VERORDNUNGSENTWUERFE.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "e73a105c3285c7ccdf1c4db6cd947fbe441633f6ea1c93b1199fc093f7e21f62",
-      "bytes": 15530
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/07_VERWALTUNGSVEREINBARUNGEN.md",
@@ -1211,11 +1150,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Beteiligungsrechte-Volkskammer.pdf",
       "quelldatei": "vorlagen/09_BESCHLUESSE_DER_VOLKSKAMMER.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "dae6fef35f4bc059254164f7d726474c572bc1acfc7bc1bed31e61d28a1d212f",
-      "bytes": 8625
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.md",
@@ -1224,11 +1162,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Gesellschafts-und-Wirtschaftsplan-2027-2031.pdf",
       "quelldatei": "vorlagen/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "38e3650e0f38cabe9e5699367eb47be08709ae8bef22fb5cae38de9bb6f1572c",
-      "bytes": 123615
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/12_DIENSTRECHTLICHES_BEGLEITGESETZ.md",
@@ -1237,11 +1174,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Dienstrechtliches-Begleitgesetz.pdf",
       "quelldatei": "vorlagen/12_DIENSTRECHTLICHES_BEGLEITGESETZ.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "a12a0a14a5688a8a84b1f5936f6b601053956827829a6c30ce73c182ea019af3",
-      "bytes": 18597
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/13_ANHOERUNGSSCHREIBEN.md",
@@ -1262,11 +1198,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Planfristgesetz.pdf",
       "quelldatei": "vorlagen/14_PLANFRISTGESETZ.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "9c6fb0b2948595203d513b8f49d83f8226b2e2710f3090e324657eb50386d0da",
-      "bytes": 8136
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/15_PLANANHOERUNG.md",
@@ -1275,11 +1210,10 @@
       "grund": "Referenz für den Abgleich, kein Download"
     },
     {
-      "datei": "Plananhoerung-2027-2031.pdf",
       "quelldatei": "vorlagen/15_PLANANHOERUNG.pdf",
-      "status": "uebernommen",
+      "status": "gesperrt",
       "sha256": "c839cfce49969363e55fd7b3fce9720fad527460368bab1fdba806fa272ea87b",
-      "bytes": 17979
+      "grund": "Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung."
     },
     {
       "quelldatei": "vorlagen/Titel.json",
@@ -1294,6 +1228,7 @@
       "grund": "Referenz für den Abgleich, kein Download"
     }
   ],
+  "drucksachen": "2faad8d6c8d102e649c3997cdbad2294ac9654f7dad58cc175538c248798a483",
   "befunde": [
     {
       "kennung": "projektsummen",

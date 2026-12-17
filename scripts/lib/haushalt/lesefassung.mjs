@@ -22,7 +22,10 @@ export function pruefeTitelfassung(dateien, freitexte, hash) {
         if (!roh) return '';
         const eintrag = freitexte?.[feld]?.[roh];
         if (!eintrag) throw new HaushaltError(`Titel.json: ${t.kapitel}/${t.titel} ${feld} nicht klassifiziert`);
-        return [eintrag, ...(eintrag.weitere ?? [])].map((e) => e.anzeige).filter(Boolean).join('; ');
+        // Bei einer redaktionellen Kürzung oder einer geänderten Fundstelle im
+        // Einzelplan bleibt für den Abgleich der genaue Wortlaut von Titel.json erhalten.
+        return [eintrag, ...(eintrag.weitere ?? [])].filter((e) => e.anzeige)
+          .map((e) => e.titelreferenz ?? e.anzeige).join('; ');
       };
       const spalten = {
         zweckbestimmung: bezeichnung(werte.zweckbestimmung ?? t.zweckbestimmung),

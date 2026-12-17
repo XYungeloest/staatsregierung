@@ -170,11 +170,11 @@ test('Art eines Rechtsbezugs folgt bei Normverweis dem Normstatus zum Stichtag',
   assert.equal(resolveRechtsbezugArt('verkuendet', 'geltend', status, () => false), 'geltend', 'ohne künftige Fassung in Kraft');
 });
 
-test('Vorgeschriebene öffentliche Formeln gelten nur für redaktionelle Texte', () => {
+test('Interne Herkunfts- und Modellbezeichnungen sind auch in redaktionellen Texten gesperrt', () => {
   assert.deepEqual(findeMetabegriffe('Planungsannahme'), ['rechenvermerk'], 'Quelltexte bleiben streng');
-  assert.deepEqual(findeMetabegriffeOeffentlich('Herkunft: Planungsannahme.'), []);
-  assert.deepEqual(findeMetabegriffeOeffentlich('modellierte Planäquivalente (Vollzeitäquivalente), keine gezählten Beschäftigten'), []);
-  assert.deepEqual(findeMetabegriffeOeffentlich('Planungsannahme laut Modellannahme'), ['modell']);
+  assert.deepEqual(findeMetabegriffeOeffentlich('Herkunft: Planungsannahme.'), ['rechenvermerk']);
+  assert.deepEqual(findeMetabegriffeOeffentlich('modellierte Planäquivalente (Vollzeitäquivalente), keine gezählten Beschäftigten'), ['modell']);
+  assert.deepEqual(findeMetabegriffeOeffentlich('Planungsannahme laut Modellannahme'), ['modell', 'rechenvermerk']);
   assert.deepEqual(findeMetabegriffeOeffentlich('Kein zweiter Vollaufbau'), ['rechenvermerk']);
 });
 
@@ -318,7 +318,7 @@ test('haushalt:check: mehrere Rechtsbezüge je Quelltext, Entwürfe ohne Normver
   write('freitexte.json', {
     ...basis,
     rechtsgrundlage: {
-      'Gesetz A': { anzeige: 'Gesetz A', art: 'geltend', weitere: [{ anzeige: 'Entwurf eines Änderungsgesetzes', art: 'entwurf' }] },
+      'Gesetz A': { anzeige: 'Gesetz A', art: 'geltend', weitere: [{ anzeige: 'Entwurf eines Änderungsgesetzes', titelreferenz: 'Ältere Fundstelle', art: 'entwurf' }] },
       'Gesetz B': { anzeige: null },
     },
   });
@@ -327,12 +327,13 @@ test('haushalt:check: mehrere Rechtsbezüge je Quelltext, Entwürfe ohne Normver
   write('freitexte.json', {
     ...basis,
     rechtsgrundlage: {
-      'Gesetz A': { anzeige: 'Gesetz A in der Fassung des Entwurfs', art: 'entwurf', normSlug: 'muster', weitere: [{ anzeige: '', art: 'irgendwas', zusatz: 1 }] },
+      'Gesetz A': { anzeige: 'Gesetz A in der Fassung des Entwurfs', art: 'entwurf', normSlug: 'muster', weitere: [{ anzeige: '', art: 'irgendwas', titelreferenz: '', zusatz: 1 }] },
       'Gesetz B': { anzeige: null, weitere: [] },
     },
   });
   const problems = pruefe().join('\n');
   assert.match(problems, /„Gesetz A“: ein Entwurf verweist nicht auf eine Norm/u);
+  assert.match(problems, /weitere\[0\]: titelreferenz muss ein nicht leerer Text sein/u);
   assert.match(problems, /weitere\[0\] hat das unbekannte Feld „zusatz“/u);
   assert.match(problems, /weitere\[0\]: anzeige muss ein nicht leerer Text sein/u);
   assert.match(problems, /weitere\[0\]: art „irgendwas“ ist nicht zulässig/u);
@@ -342,7 +343,7 @@ test('haushalt:check: mehrere Rechtsbezüge je Quelltext, Entwürfe ohne Normver
 test('Öffentliche Rechtsgrundlage: weitere Bezüge behalten ihre eigene Art', () => {
   const overlay = normalizeFreitextOverlay({
     rechtsgrundlage: {
-      'G1; G2': { anzeige: 'Gesetz 1', art: 'haushaltsregelung', weitere: [{ anzeige: 'Entwurf Gesetz 2', art: 'entwurf' }, { anzeige: '', art: 'entwurf' }] },
+      'G1; G2': { anzeige: 'Gesetz 1', art: 'haushaltsregelung', weitere: [{ anzeige: 'Entwurf Gesetz 2', titelreferenz: 'Ältere Fundstelle', art: 'entwurf' }, { anzeige: '', art: 'entwurf' }] },
     },
   });
   const rechtsgrundlage = publicRechtsgrundlage('G1; G2', overlay);
@@ -414,7 +415,7 @@ test('haushalt:check: Finanzierungs-, Personal-, Fonds- und Suchzuordnungen verw
   });
   write('suchbegriffe.json', { begriffe: [{ woerter: ['Kantine'], ziele: [{ kapitel: '0101', titel: '42201' }, { gruppe: '999' }, { projekt: 'p9' }, { titel: '42201' }] }] });
   const problems = pruefe().join('\n');
-  assert.doesNotMatch(problems, /planungsstatus/u, 'vorgeschriebene Formel „Planungsannahme“');
+  assert.match(problems, /planungsstatus/u, 'kein interner Rechenvermerk im Planungsstatus');
   assert.match(problems, /finanzierung\.json: massnahmen\.F99 ist keine Finanzierungsmaßnahme im Snapshot/u);
   assert.match(problems, /massnahmen\.F01\.voraussetzung fehlt/u);
   assert.match(problems, /massnahmen\.F01\.titel ist eine Kennung/u);

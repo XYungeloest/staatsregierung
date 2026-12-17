@@ -35,7 +35,13 @@ if (target === 'portal') {
     },
   });
 
-  await writeFile(resolve(outputRoot, '_redirects'), buildLegacyLawRedirects(process.env.LAW_SITE_URL), 'utf8');
+  // Die Einbringungsfassung ersetzt das Sammel-PDF und die bisherigen Arbeitspapiere.
+  // Alte Direktlinks führen zum Verzeichnis, wenn kein deckungsgleiches Original vorliegt.
+  const alteDateien = ['Haushalt_2027_2028', 'Beteiligungsrechte-Volkskammer', 'Plananhoerung-2027-2031',
+    'Planfristgesetz', 'Synopse-Versorgungsfondsgesetz', 'Verordnungen-und-Verwaltungsvorschriften'];
+  const haushalt = alteDateien.map((name) =>
+    `/haushalt/2027-2028/daten/${name}.pdf /haushalt/2027-2028/downloads/ 301\n`).join('');
+  await writeFile(resolve(outputRoot, '_redirects'), buildLegacyLawRedirects(process.env.LAW_SITE_URL) + haushalt, 'utf8');
 } else {
   await Promise.all([
     copy('_headers'),

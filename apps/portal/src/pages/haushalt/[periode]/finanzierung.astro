@@ -1,4 +1,5 @@
 ---
+import DrucksachenLinks from '../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Finanzierung und Schulden einer Snapshot-Periode: Finanzierungsstruktur der Einnahmen,
  * Fondsverwendungen (nachrichtlich, mit Konsolidierungseliminierung), Finanzierungsmaßnahmen mit
@@ -17,13 +18,12 @@ import DefinitionNote from '../../../components/haushalt/DefinitionNote.astro';
 import FilterBar from '../../../components/haushalt/FilterBar.astro';
 import GroupedBarChart from '../../../components/haushalt/GroupedBarChart.astro';
 import KpiGrid from '../../../components/haushalt/KpiGrid.astro';
-import OriginBadge from '../../../components/haushalt/OriginBadge.astro';
 import SourceNote from '../../../components/haushalt/SourceNote.astro';
 import TimeSeriesChart from '../../../components/haushalt/TimeSeriesChart.astro';
 import Abschnittsliste from '../../../components/haushalt/personal/Abschnittsliste.astro';
 import Kommunen from '../../../components/haushalt/finanzierung/Kommunen.astro';
 import MassnahmeKarte from '../../../components/haushalt/finanzierung/MassnahmeKarte.astro';
-import { slugifyId, formatShare, normalizeSearch, ORIGIN_LABELS, type OriginCode } from '../../../components/haushalt/format.ts';
+import { slugifyId, formatShare, normalizeSearch } from '../../../components/haushalt/format.ts';
 import { getFachseitenKontext, getFachseitenPfade, jahresart } from '../../../components/haushalt/personal/periodenseite.ts';
 import {
   getFondsverwendungen,
@@ -101,7 +101,6 @@ const anker = (titel: string) => `#massnahme-${slugifyId(titel)}`;
 const verpflichtungen = getVerpflichtungen(id);
 const veJahre = [...new Set(verpflichtungen.flatMap((eintrag) => Object.keys(eintrag.ve)))].sort();
 const faelligkeitsJahre = [...new Set(verpflichtungen.flatMap((eintrag) => Object.keys(eintrag.faelligkeiten)))].sort();
-const isOrigin = (code: string): code is OriginCode => code in ORIGIN_LABELS;
 
 const anlagen = loadFinanzierung(id);
 const bindungen = anlagen.verpflichtungen.flatMap((zeile) => zeile.bindungen ? [zeile.bindungen] : []);
@@ -130,6 +129,7 @@ const abschnitte = [
     lead={`Woraus sich der ${ctx.periode.bezeichnung} finanziert, welche Finanzierungsmaßnahmen vorgesehen sind und wie sich Kredite, Zinsen und Schuldenstand bis zum Ende der Finanzplanung entwickeln.`}
     variant="budget"
   />
+  <DrucksachenLinks periode={id} dateien={['Anlage-04.pdf', 'Anlage-05.pdf', 'Finanzbeziehungen-Kommunen.pdf']} />
 
   <Abschnittsliste items={abschnitte} />
 
@@ -602,7 +602,6 @@ const abschnitte = [
               <th scope="col" class="hh-kennung" data-sort="text" data-export-key="kapitel_titel">Kapitel und Titel</th>
               {veJahre.map((jahr) => <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`ve_${jahr}`}>Ermächtigung {jahr}</th>)}
               {faelligkeitsJahre.map((jahr) => <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`faellig_${jahr}`}>Fällig {jahr} <span>{jahre.includes(jahr) ? 'Haushaltsjahr' : 'Finanzplanung'}</span></th>)}
-              <th scope="col" data-export-key="herkunft">Herkunft</th>
             </tr>
           </thead>
           <tbody>
@@ -618,7 +617,6 @@ const abschnitte = [
                 </td>
                 {veJahre.map((jahr) => <td class="hh-zahl" data-export-value={eintrag.ve[jahr] ?? ''}>{typeof eintrag.ve[jahr] === 'number' ? <Amount value={eintrag.ve[jahr]} /> : '–'}</td>)}
                 {faelligkeitsJahre.map((jahr) => <td class="hh-zahl" data-export-value={eintrag.faelligkeiten[jahr] ?? ''}>{typeof eintrag.faelligkeiten[jahr] === 'number' ? <Amount value={eintrag.faelligkeiten[jahr]} /> : '–'}</td>)}
-                <td data-export-value={eintrag.herkunft}>{isOrigin(eintrag.herkunft) ? <OriginBadge code={eintrag.herkunft} variante="lang" /> : '–'}</td>
               </tr>
             ))}
           </tbody>
@@ -627,7 +625,6 @@ const abschnitte = [
               <th scope="row" colspan="2">Zusammen</th>
               {veJahre.map((jahr) => <td class="hh-zahl"><Amount value={summe(verpflichtungen.map((eintrag) => eintrag.ve[jahr] ?? 0))} /></td>)}
               {faelligkeitsJahre.map((jahr) => <td class="hh-zahl"><Amount value={summe(verpflichtungen.map((eintrag) => eintrag.faelligkeiten[jahr] ?? 0))} /></td>)}
-              <td></td>
             </tr>
           </tfoot>
         </table>

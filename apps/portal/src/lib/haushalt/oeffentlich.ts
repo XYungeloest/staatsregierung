@@ -90,20 +90,8 @@ export function enthaeltMetabegriff(text: string): boolean {
   return findeMetabegriffe(text).length > 0;
 }
 
-/**
- * Vorgeschriebene öffentliche Formeln, die ein Muster der METABEGRIFFE treffen, aber ausdrücklich
- * so lauten sollen: die Herkunftsbezeichnung „Planungsannahme“ (Herkunft S, ORIGIN_LABELS) und
- * die Kennzeichnung „modellierte Planäquivalente“ der Personalangaben. Sie gelten nur für
- * redaktionelle Texte (Overlays, Seitentexte), nie für Quelltexte des Snapshots: Bezeichnungen
- * und Freitexte der Quelle prüft weiterhin `findeMetabegriffe` ohne Ausnahme.
- */
-export const OEFFENTLICHE_FORMELN: readonly RegExp[] = [/\bPlanungsannahmen?\b/gu, /\bmodellierten? Planäquivalenten?\b/gu];
-
-/** Metabegriffe eines redaktionellen öffentlichen Textes, ohne die vorgeschriebenen Formeln. */
-export function findeMetabegriffeOeffentlich(text: string): string[] {
-  const bereinigt = OEFFENTLICHE_FORMELN.reduce((rest, formel) => rest.replace(formel, ' '), text);
-  return findeMetabegriffe(bereinigt);
-}
+// Für redaktionelle Texte gelten dieselben Ausschlüsse wie für die importierten Texte.
+export const findeMetabegriffeOeffentlich = findeMetabegriffe;
 
 /**
  * Nicht zulässige Schreibweisen von Personenbezeichnungen (AGENTS.md: einheitlich mit
@@ -141,6 +129,8 @@ export const RECHTSBEZUG_ART_LABELS: Record<RechtsbezugArt, string> = {
 export interface FreitextKlassifikation {
   /** Öffentliche Formulierung oder null (nicht anzeigen). */
   anzeige: string | null;
+  /** Wortlaut für die Importprüfung, nie Anzeigetext. Nur bei Erläuterungen. */
+  titelreferenz?: string;
   hinweis?: string;
   /** Nur Rechtsgrundlagen: existierende content/normen/<slug>/; verlinkt über getNormUrl(). */
   normSlug?: string;
@@ -154,10 +144,11 @@ export interface FreitextKlassifikation {
    * verschiedenem Stand nennt (z. B. eine geltende und eine erst verkündete Norm). Jeder Bezug
    * trägt seine eigene Art und gegebenenfalls seinen eigenen Normverweis.
    */
-  weitere?: Array<{ anzeige: string; normSlug?: string; art: RechtsbezugArt }>;
+  weitere?: Array<{ anzeige: string; titelreferenz?: string; normSlug?: string; art: RechtsbezugArt }>;
 }
 
 export interface FreitextOverlay {
+  hinweisArbeitsmappe?: string;
   rechtsgrundlage: Record<string, FreitextKlassifikation>;
   finanzierung: Record<string, FreitextKlassifikation>;
   /** Jede Erläuterung des Snapshots: Quelltext → öffentliche Fassung oder null. */
@@ -255,6 +246,7 @@ export function clearOverlayCache(): void {
 /** Normalisiert ein (ggf. unvollständiges) Freitext-Overlay; fehlende Teile sind leer (= nichts freigegeben). */
 export function normalizeFreitextOverlay(value: Partial<FreitextOverlay> | null | undefined): FreitextOverlay {
   return {
+    ...(value?.hinweisArbeitsmappe ? { hinweisArbeitsmappe: value.hinweisArbeitsmappe } : {}),
     rechtsgrundlage: value?.rechtsgrundlage ?? {},
     finanzierung: value?.finanzierung ?? {},
     erlaeuterung: value?.erlaeuterung ?? {},

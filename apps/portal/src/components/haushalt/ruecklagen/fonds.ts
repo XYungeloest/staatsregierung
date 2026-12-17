@@ -39,8 +39,7 @@ import {
   loadRuecklagen,
   resolveHaushaltRepositoryRoot,
 } from '../../../lib/haushalt/snapshot.ts';
-import type { Fondsgegenposten, Titel, Wirtschaftsplanjahr } from '../../../lib/haushalt/types.ts';
-import type { OriginCode } from '../format.ts';
+import type { Titel, Wirtschaftsplanjahr } from '../../../lib/haushalt/types.ts';
 
 // ---------------------------------------------------------------------------------------------
 // Overlay
@@ -296,7 +295,6 @@ export interface FondsZeile {
   eliminierung: Record<string, number>;
   rechtsaenderung: boolean;
   zielkapitel: Array<{ kapitel: string; nummer: string; href: string }>;
-  herkunft: OriginCode[];
   /** Einnahmetitel im Kernhaushalt, nur wenn der Abgleich der Summen stimmt. */
   einnahmetitel: TitelInfo | null;
 }
@@ -308,12 +306,6 @@ function summeJe<T>(eintraege: readonly T[], schluessel: (eintrag: T) => string,
     ergebnis[key] = (ergebnis[key] ?? 0) + wert(eintrag);
   }
   return ergebnis;
-}
-
-function herkunftCodes(posten: readonly Fondsgegenposten[]): OriginCode[] {
-  const codes = new Set<string>();
-  for (const eintrag of posten) for (const code of eintrag.herkunft.split('/')) codes.add(code.trim());
-  return (['O', 'D', 'S', 'P'] as const).filter((code) => codes.has(code));
 }
 
 /**
@@ -373,7 +365,6 @@ export function getFondsZeilen(periode: string, haushaltsjahre: readonly string[
       zielkapitel: ziel
         .filter((nummer) => kapitel.has(nummer))
         .map((nummer) => ({ kapitel: nummer, nummer: formatKapitelnummer(nummer), href: getBudgetChapterUrl(periode, nummer.slice(0, 2), nummer) })),
-      herkunft: herkunftCodes(eigene),
       einnahmetitel: einnahme && bestaetigt.get(key) && kapitel.has(einnahme.kapitel) ? titelInfo(periode, einnahme, haushaltsjahre) : null,
     };
   });

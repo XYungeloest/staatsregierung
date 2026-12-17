@@ -274,6 +274,7 @@ class HaushaltTabelle {
   private statusTimer = 0;
   private lastTarget: HTMLTableRowElement | null = null;
   private lastRow: HTMLTableRowElement | null = null;
+  private readonly wideYearView: string | undefined;
   private yearViewChosen = false;
   private userSorted = false;
 
@@ -297,6 +298,11 @@ class HaushaltTabelle {
     this.explanationToggle = find<HTMLInputElement | HTMLButtonElement>('[data-erlaeuterungen-toggle]')[0] ?? null;
     this.yearButtons = find<HTMLButtonElement>('button[data-year-view-value]');
     this.yearSelect = find<HTMLSelectElement>('select[data-year-view-control]')[0] ?? null;
+    // setYearView schreibt die aktuelle Auswahl zurück. Beim Wechsel von schmal auf
+    // breit bleibt die ursprüngliche Vorgabe davon unabhängig.
+    this.wideYearView = root.dataset.yearView
+      || this.yearButtons.find((button) => button.getAttribute('aria-pressed') === 'true')?.dataset.yearViewValue
+      || this.yearSelect?.value;
     this.yearCells = Array.from(table.querySelectorAll<HTMLElement>('[data-year-col]'));
     this.explanations = Array.from(table.querySelectorAll<HTMLElement>('[data-erlaeuterung]'));
     this.urlParam = root.dataset.urlParam || undefined;
@@ -329,12 +335,7 @@ class HaushaltTabelle {
   private preferredYearView(): string | undefined {
     const narrow = this.root.dataset.yearViewSchmal;
     if (narrow && window.matchMedia(NARROW_QUERY).matches) return narrow;
-    return (
-      this.root.dataset.yearView ||
-      this.yearButtons.find((button) => button.getAttribute('aria-pressed') === 'true')?.dataset.yearViewValue ||
-      this.yearSelect?.value ||
-      undefined
-    );
+    return this.wideYearView;
   }
 
   private collectRows() {

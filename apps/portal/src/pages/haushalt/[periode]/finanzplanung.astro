@@ -1,4 +1,5 @@
 ---
+import DrucksachenLinks from '../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Finanzplanung einer Snapshot-Periode (/haushalt/<periode>/finanzplanung/): Zeitreihen aus
  * Finanzplan und Kreditfinanzierungsplan des Snapshots. Jahre nach dem letzten Haushaltsjahr der
@@ -154,6 +155,7 @@ const tabellen = [
     lead={`Mittelfristige Entwicklung von Einnahmen, Ausgaben, Zinsen, Schuldenstand und Rücklagen von ${erstesJahr} bis ${letztesJahr}.`}
     variant="budget"
   />
+  <DrucksachenLinks periode={id} dateien={['Finanzplan-2027-2031.pdf', 'Anlagen-Gesellschafts-und-Wirtschaftsplan-2027-2031.pdf']} />
 
   <section class="section hh-ue" aria-labelledby="einordnung">
     <div class="section-header">
@@ -176,8 +178,8 @@ const tabellen = [
   {wachstum.length > 0 && (
     <section class="section hh-ue" aria-labelledby="wachstum">
       <div class="section-header">
-        <h2 id="wachstum">Annahmen zur wirtschaftlichen Entwicklung</h2>
-        <p>Für die Schätzung der Steuereinnahmen unterstellt die Staatsregierung einen Anstieg der preisbereinigten Wirtschaftsleistung und der Erwerbstätigkeit. Die Werte sind Planannahmen. Ab {letztesHaushaltsjahr + 1} gehören sie zur Finanzplanung.</p>
+        <h2 id="wachstum">Wirtschaft und Beschäftigung</h2>
+        <p>Wie sich Wirtschaft und Beschäftigung entwickeln, beeinflusst die Steuereinnahmen des Freistaates. Die Staatsregierung erwartet für die kommenden Jahre ein Wachstum der Wirtschaft und mehr Erwerbstätige. Die Werte ab {letztesHaushaltsjahr + 1} gehören zur mittelfristigen Finanzplanung.</p>
       </div>
       <div class="hh-ue__raster">
         <TimeSeriesChart id="wachstumsrate" caption="Wachstum des realen Bruttoinlandsprodukts gegenüber dem Vorjahr"

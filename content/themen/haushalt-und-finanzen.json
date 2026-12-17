@@ -1,14 +1,14 @@
 {
   "slug": "haushalt-und-finanzen",
-  "title": "Finanzen mit sozialen Prioritäten",
+  "title": "Haushalt und Finanzen",
   "pageType": "application",
   "application": "budget",
-  "teaser": "Der Doppelhaushalt 2025/2026 gilt. Für 2027/2028 hat der Staatsrat einen Regierungsentwurf vorgelegt.",
-  "status": "in-umsetzung",
+  "teaser": "Was plant der Freistaat für Schulen, Nahverkehr und Gemeinden? Der Staatsrat hat den Doppelhaushalt 2027/2028 am 17. Dezember in die Volkskammer eingebracht.",
+  "status": "im-gesetzgebungsverfahren",
   "cluster": "staat-demokratie",
-  "priority": 72,
-  "featured": false,
-  "updatedAt": "2026-12-16",
+  "priority": 93,
+  "featured": true,
+  "updatedAt": "2026-12-17",
   "knowledgeProjectRefs": [
     "project-haushalt-2025-2026",
     "project-rohstoffwirtschaft-generationenfonds",
@@ -24,9 +24,11 @@
     "Generationen- und Versorgungsfonds sowie das neue Rechnungshofgesetz sind seit dem 15. Oktober 2026 gesetzlich geregelt. Das Generationenvermögen befindet sich bis Ende 2035 in der Aufbauphase.",
     "Nach der Neuordnung der Geschäftsbereiche gelten die bisherigen Haushaltsansätze und Planstellen bis zur Änderung des Haushaltsplans fort."
   ],
-  "umgesetzt": [],
+  "umgesetzt": [
+    "Die Volkskammer hat die fünf Gesetzentwürfe zum Doppelhaushalt und zur Wirtschaftsplanung erhalten. Der Staatsrat hat ihr außerdem den Finanzplan bis 2031 und den Bericht zur Finanzwirtschaft vorgelegt."
+  ],
   "naechsteSchritte": [
-    "Prüfung eines mehrjährigen Sonder-Investitionsprogramms für die zweite Aufbauphase."
+    "Die Volkskammer berät über die Entwürfe. Die Abgeordneten können die Ansätze vor der Abstimmung ändern. Für das laufende Haushaltsjahr gilt der Doppelhaushalt 2025/2026."
   ],
   "impacts": [
     {
@@ -126,12 +128,22 @@
   ],
   "faq": [
     {
-      "question": "Welche Rolle spielt die Landesbank an der Elbe?",
-      "answer": "Sie ist ein institutionelles Finanzierungsinstrument des Freistaates und Teil seiner wirtschafts- und strukturpolitischen Handlungsfähigkeit."
+      "question": "Wie finde ich die Ausgaben für eine bestimmte Aufgabe?",
+      "answer": "Suchen Sie im Haushalt nach einem Stichwort, etwa Schulverpflegung. Ein Treffer führt zum Kapitel und dort zum einzelnen Haushaltstitel. Die beiden Spalten zeigen die geplanten Beträge für 2027 und 2028."
+    },
+    {
+      "question": "Was ist der Unterschied zwischen Haushaltsplan und Finanzplan?",
+      "answer": "Der Haushaltsplan legt nach seiner Verabschiedung fest, wofür der Freistaat in den beiden Haushaltsjahren Geld ausgeben darf. Der Finanzplan bis 2031 zeigt, wie sich Einnahmen und Ausgaben voraussichtlich entwickeln. Er bewilligt keine Ausgaben."
+    },
+    {
+      "question": "Wer legt das Geld für die Altersvorsorge an?",
+      "answer": "Die Landesbank an der Elbe verwaltet das Vermögen des Versorgungsfonds Ost und des Zukunfts- und Generationenfonds Ost nach getrennten Anlagevorgaben."
     }
   ],
   "federfuehrendesRessort": "kapitalakkumulation-des-fiskus",
   "mitzeichnungsressorts": [
     "wirtschaft-arbeitsmarkt-und-beschaeftigung"
-  ]
+  ],
+  "highlightFrom": "2026-12-17",
+  "highlightUntil": "2027-01-31"
 }

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "projects": [
     {
       "id": "project-state-awards",
@@ -2866,8 +2866,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Es regelt den fünfjährigen Gesellschafts- und Wirtschaftsplan, Perspektivplan Ost, Staatsplankommission und Staatswirtschaftsrat sowie Beteiligung und Führung öffentlicher Unternehmen. Ein erster Plangesetzbeschluss oder tatsächlicher Aufbau der neuen Gremien ist noch nicht belegt.",
+      "asOf": "2026-12-17",
+      "summary": "Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Es regelt den fünfjährigen Gesellschafts- und Wirtschaftsplan, Perspektivplan Ost, Staatsplankommission und Staatswirtschaftsrat sowie Beteiligung und Führung öffentlicher Unternehmen. Der erste Entwurf für 2027 bis 2031 wurde am 17. Dezember als Drucksache 08/52 eingebracht. Die Feststellung des Plans durch Gesetz steht aus.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-80",
@@ -2883,17 +2883,23 @@
           "sourceId": "source-stanzo-2026-80",
           "locator": "Abschnitt V",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-vk-08-52",
+          "locator": "Vorblatt und Begründung, Seiten 8 und 9",
+          "role": "primary"
         }
       ],
       "relatedIds": [
-        "project-rohstoffwirtschaft-generationenfonds"
+        "project-rohstoffwirtschaft-generationenfonds",
+        "proceeding-doppelhaushalt-2027-2028"
       ],
       "tags": [
         "project",
         "law"
       ],
       "notes": [
-        "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt.",
+        "Die Einbringung belegt weder die Besetzung der Gremien noch den Abschluss der Beteiligung.",
         "Anlagerichtlinien Versorgungsfonds Ost und Anlageauftrag Zukunfts- und Generationenfonds Ost sind binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 zu überprüfen (StAnzO. 2026 Nr. 73 Nummer 4, Nr. 80 Abschnitt V)."
       ],
       "projectStage": "in-force",
@@ -2915,11 +2921,15 @@
         {
           "date": "2026-10-15",
           "title": "Inkrafttreten"
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Einbringung des ersten Plangesetzes für 2027 bis 2031"
         }
       ],
       "nextSteps": [
         "Staatsplankommission binnen vierzehn Tagen erstmals zusammentreten lassen und Geschäftsstelle binnen eines Monats einrichten (Artikel 2 §§ 1 und 2).",
-        "Entwurf des Plangesetzes 2027–2031 binnen zwölf Wochen einbringen; Perspektivplan Ost 2040 bis 31. Dezember 2027 beschließen (Artikel 2 §§ 3 und 4).",
+        "Beratung des Plangesetzes 2027–2031 verfolgen. Den gesonderten Perspektivplan Ost 2040 hat der Staatsrat bis 31. Dezember 2027 zu beschließen (Artikel 2 § 4).",
         "Kontrollorgane und Satzungen nach Artikel 2 § 5 sowie Artikel 11 anpassen; sektorale Unternehmensgesetze binnen zwölf Monaten überprüfen (Artikel 2 § 6)."
       ],
       "dependencies": [],

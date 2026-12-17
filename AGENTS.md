@@ -231,7 +231,9 @@ gepflegt; Seiten, Komponenten und Overlays enthalten keine Beträge. Status und 
 Periode stehen nur in `content/haushalt/perioden.json`; ein Entwurf erscheint nie als geltender
 Haushalt, eine nicht freigegebene Periode nirgends öffentlich. Öffentliche Texte zu Titeln kommen
 nur über `content/haushalt/<periode>/freitexte.json`; PDF und Arbeitsmappe werden nur übernommen,
-wenn sie keinen dort unterdrückten Text und keine interne Kennung enthalten.
+wenn sie keinen dort unterdrückten Text und keine interne Kennung enthalten. Nach der Einbringung
+ersetzen die geprüften Originale aus `content/haushalt/<periode>/drucksachen/` die PDF-Ausgaben
+der Aufstellung. Für den Import und den Wortlautabgleich gilt `docs/HAUSHALT.md`.
 
 ## Eingang aus `temp-neu/`
 

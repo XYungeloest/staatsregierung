@@ -226,7 +226,7 @@ function validateOverlays({ contentRoot, problems, perioden }) {
 
 const PROJEKT_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const KLASSIFIZIERTE_FREITEXTE = ['rechtsgrundlage', 'finanzierung', 'erlaeuterung', 'vermerk'];
-const FREITEXT_SCHLUESSEL = new Set([...KLASSIFIZIERTE_FREITEXTE, 'bezeichnungen']);
+const FREITEXT_SCHLUESSEL = new Set([...KLASSIFIZIERTE_FREITEXTE, 'bezeichnungen', 'hinweisArbeitsmappe']);
 /** Schlüssel, unter denen der Snapshot öffentlich angezeigte Bezeichnungen führt. */
 const BEZEICHNUNG_SCHLUESSEL = new Set([
   'bezeichnung',
@@ -287,8 +287,7 @@ export function collectSnapshotBezeichnungen(snapshotDirectory) {
 
 /**
  * Redaktionelle öffentliche Texte: keine Arbeitsvermerke, keine Paarformen (AGENTS.md:
- * Doppelpunkt). Die vorgeschriebenen Formeln „Planungsannahme“ und „modellierte
- * Planäquivalente“ (oeffentlich.ts, OEFFENTLICHE_FORMELN) sind zulässig.
+ * Doppelpunkt).
  */
 function metaProblem(problems, label, at, text) {
   if (typeof text !== 'string') return;
@@ -326,6 +325,10 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
   for (const key of Object.keys(overlay)) {
     if (!FREITEXT_SCHLUESSEL.has(key)) problems.add(`${label}: unbekannter Abschnitt „${key}“`);
   }
+  if ('hinweisArbeitsmappe' in overlay) {
+    if (!nonEmptyString(overlay.hinweisArbeitsmappe)) problems.add(`${label}: ungültiger Hinweis zur Arbeitsmappe`);
+    else metaProblem(problems, label, 'hinweisArbeitsmappe', overlay.hinweisArbeitsmappe);
+  }
   for (const feld of KLASSIFIZIERTE_FREITEXTE) {
     const klassifikation = overlay[feld] ?? {};
     if (typeof klassifikation !== 'object' || Array.isArray(klassifikation)) {
@@ -337,7 +340,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       problems.add(`${label}: ${feld} „${text.slice(0, 120)}“ ist nicht klassifiziert (anzeige: öffentliche Formulierung oder null)`);
     }
     if (fehlend.length > 20) problems.add(`${label}: … sowie ${fehlend.length - 20} weitere nicht klassifizierte ${feld}-Texte`);
-    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis'] : ['anzeige'];
+    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis'] : feld === 'erlaeuterung' ? ['anzeige', 'titelreferenz'] : ['anzeige'];
     for (const [text, eintrag] of Object.entries(klassifikation)) {
       const at = `${feld} „${text.slice(0, 120)}“`;
       if (!texte[feld].has(text)) problems.add(`${label}: ${at} kommt im Snapshot nicht vor (veraltete Klassifikation entfernen)`);
@@ -351,6 +354,9 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       if (eintrag.hinweis !== undefined) {
         if (!nonEmptyString(eintrag.hinweis) || !eintrag.anzeige) problems.add(`${label}: ${at} ungültiger Hinweis`);
         else metaProblem(problems, label, `${at} → hinweis`, eintrag.hinweis);
+      }
+      if ('titelreferenz' in eintrag && (!nonEmptyString(eintrag.titelreferenz) || !nonEmptyString(eintrag.anzeige))) {
+        problems.add(`${label}: ${at} braucht für eine abweichende Titelreferenz zwei nicht leere Texte`);
       }
       if (eintrag.anzeige === null) {
         if (eintrag.normSlug !== undefined || eintrag.art !== undefined || eintrag.weitere !== undefined) {
@@ -381,7 +387,10 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
               return;
             }
             for (const key of Object.keys(bezug)) {
-              if (!['anzeige', 'normSlug', 'art'].includes(key)) problems.add(`${label}: ${stelle} hat das unbekannte Feld „${key}“`);
+              if (!['anzeige', 'normSlug', 'art', 'titelreferenz'].includes(key)) problems.add(`${label}: ${stelle} hat das unbekannte Feld „${key}“`);
+            }
+            if ('titelreferenz' in bezug && !nonEmptyString(bezug.titelreferenz)) {
+              problems.add(`${label}: ${stelle}: titelreferenz muss ein nicht leerer Text sein`);
             }
             if (!nonEmptyString(bezug.anzeige)) problems.add(`${label}: ${stelle}: anzeige muss ein nicht leerer Text sein`);
             else metaProblem(problems, label, `${stelle} → anzeige`, bezug.anzeige);

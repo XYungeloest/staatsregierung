@@ -7,7 +7,7 @@
   "cluster": "umwelt-versorgung",
   "priority": 88,
   "featured": true,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "knowledgeProjectRefs": [
     "project-50hertz-acquisition",
     "project-energie-waerme",
@@ -26,7 +26,9 @@
   "geltendesRecht": [
     "Die Strom- und Wärmepreisleitlinien gelten für Haushaltskund:innen der Landesenergiewerke Ost seit dem 1. September 2026."
   ],
-  "umgesetzt": [],
+  "umgesetzt": [
+    "Die Satzung der Landesenergiewerke Ost und die Leitlinie zum Windenergieausbau gelten seit dem 17. Dezember. Die Leitlinie legt auch fest, wie Gemeinden und Energiegenossenschaften an Vorhaben mitwirken können."
+  ],
   "naechsteSchritte": [
     "Ostdeutsche Netze und Landesenergiewerke Ost sollen die gesetzlich erfasste Infrastruktur schrittweise übernehmen.",
     "Die Ostdeutsche Energiegesellschaft ist noch zu gründen. Nach der seit 17. Dezember 2026 geltenden Ausbauleitlinie sollen bis Ende 2035 zusätzlich 3 500 Megawatt Windenergie an Land, 1 500 Megawatt auf See und mindestens 500 Megawatt Speicherleistung in öffentlicher Hand entstehen.",
@@ -110,6 +112,10 @@
     {
       "text": "Bei der Wärmeversorgung durch die Landesenergiewerke Ost sinkt die vergleichbare Belastung für die ersten 70 Kilowattstunden je Quadratmeter beheizter Wohnfläche und Jahr um 30 Prozent gegenüber dem Tarif vom 31. August 2026. Für darüber liegenden Verbrauch beträgt die allgemeine Absenkung 25 Prozent.",
       "normSlug": "bekanntmachung-gemeinwirtschaftliche-waermepreisleitlinie"
+    },
+    {
+      "text": "Die Ostdeutsche Energiegesellschaft soll betroffenen Gemeinden, ihren Unternehmen und gemeinwohlorientierten Energiegenossenschaften frühzeitig Gespräche über eine Beteiligung anbieten. Dabei muss sie den Kapitalbedarf, Risiken und Mitwirkungsrechte offenlegen.",
+      "normSlug": "leitlinie-windenergieausbau-landesenergiewerke"
     }
   ],
   "rechtsgrundlagen": [
@@ -202,5 +208,12 @@
   "federfuehrendesRessort": "umwelt-energie-und-klimaschutz",
   "mitzeichnungsressorts": [
     "kapitalakkumulation-des-fiskus"
+  ],
+  "keyDates": [
+    {
+      "date": "2027-03-31",
+      "label": "Frist für das erste Anlagenverzeichnis der Landesenergiewerke",
+      "note": "Der Vorstand legt dem Verwaltungsrat die Bestände an Windenergieanlagen, Speichern und Beteiligungen zum 31. Dezember 2026 vor."
+    }
   ]
 }

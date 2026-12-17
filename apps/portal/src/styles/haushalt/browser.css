@@ -99,19 +99,9 @@
   overflow-wrap: break-word;
 }
 
-/* Herkunft als Text unter der Zweckbestimmung nur dort, wo die Herkunftsspalte entfällt. */
-.hh-browser-titelmeta > .hh-browser-nur-schmal {
-  display: none;
-}
-
 .hh-browser-titel td,
 .hh-browser-titel th[scope='row'] {
   vertical-align: top;
-}
-
-.hh-browser-herkunft {
-  width: 1%;
-  text-align: center;
 }
 
 .hh-browser-erlaeuterung {
@@ -289,15 +279,6 @@
   .data-table td > .hh-browser-titelmeta {
     flex-direction: column;
     gap: var(--space-hairline);
-  }
-
-  /* Titeltabelle: Herkunft steht unter der Zweckbestimmung, damit diese Platz zum Lesen hat. */
-  .hh-browser-titel .hh-browser-herkunft {
-    display: none;
-  }
-
-  .hh-browser-titelmeta > .hh-browser-nur-schmal {
-    display: block;
   }
 
   .hh-tabelle .data-table td.hh-browser-zweckzelle {

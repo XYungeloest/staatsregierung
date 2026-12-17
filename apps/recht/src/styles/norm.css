@@ -1057,6 +1057,11 @@ a.norm-timeline__date:hover {
     padding-top: 0;
   }
 
+  /* In der einspaltigen Ansicht steht der Absatzlink direkt über dem Text. */
+  a.norm-abs__addr {
+    min-height: 1.5rem;
+  }
+
   .norm-unit__tools {
     margin-left: 0;
   }

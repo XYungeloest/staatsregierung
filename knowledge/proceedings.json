@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "proceedings": [
     {
       "id": "proceeding-federal-president-dreyer-impeachment",
@@ -2181,16 +2181,46 @@
     },
     {
       "id": "proceeding-doppelhaushalt-2027-2028",
-      "title": "Doppelhaushalt 2027/2028 – veröffentlichter Regierungsentwurf",
+      "title": "Doppelhaushalt 2027/2028 – Einbringung in die Volkskammer",
       "status": "confirmed-primary",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Der Portalimport folgt dem Titelstand K-05. K-06 prüft das Bundesrecht vom 18. November und enthält eine bedingte Vollzugsvariante ohne zusätzliche Veranschlagung. Das Periodenregister weist den veröffentlichten Regierungsentwurf aus. Einbringung, Annahme oder Verkündung eines Haushaltsgesetzes für diese Periode sind gesondert zu belegen.",
+      "asOf": "2026-12-17",
+      "summary": "Der Staatsrat hat am 17. Dezember 2026 das Haushaltsgesetz, das Haushaltsbegleitgesetz, die Neuordnung der Rücklagen und Fonds, das Gesellschafts- und Wirtschaftsplangesetz sowie das Dienstrechtliche Begleitgesetz als Drucksachen 08/49 bis 08/53 eingebracht. Drucksache 08/54 unterrichtet über den Finanzplan bis 2031 und die Finanzwirtschaft. Ein Beschluss oder eine Verkündung der Entwürfe ist nicht belegt.",
       "sourceRefs": [
         {
-          "sourceId": "source-haushalt-k06",
-          "locator": "Gesamtwirkung gegenüber K-05, Zeilen Einnahmen und Ausgaben",
+          "sourceId": "source-vk-08-49",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-50",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-51",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-52",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-53",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-54",
+          "locator": "Titelseite und Gegenstand der Unterrichtung",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-haushalt-anlagen",
+          "locator": "Drucksachennummer, Dokumentart und Prüfsumme der Originale",
           "role": "primary"
         },
         {
@@ -2201,21 +2231,6 @@
         {
           "sourceId": "source-haushaltsperioden",
           "locator": "2027-2028, status und freigabe",
-          "role": "primary"
-        },
-        {
-          "sourceId": "source-haushalt-k05",
-          "locator": "Ergebnis und Berechnung je Herkunftsland",
-          "role": "primary"
-        },
-        {
-          "sourceId": "source-haushalt-sicherheitsreform",
-          "locator": "Zusatzbedarf der Sicherheitsreform",
-          "role": "primary"
-        },
-        {
-          "sourceId": "source-haushalt-endfassung",
-          "locator": "Versorgungspauschale und Entschädigungen",
           "role": "primary"
         },
         {
@@ -2238,29 +2253,33 @@
         "event-bgbl-2026-i-93",
         "event-bgbl-2026-i-94",
         "event-bgbl-2026-i-97",
-        "event-bgbl-2026-i-98"
+        "event-bgbl-2026-i-98",
+        "event-einbringung-doppelhaushalt-2027-2028",
+        "project-wirtschaftsplanung-gemeinwirtschaft"
       ],
       "tags": [],
       "notes": [
-        "Titelplan für 2027 und 2028: 139.654.073.867 und 140.169.616.651 Euro. K-05 setzt auf den K-04-Ansätzen auf. Simulationsbedingte Steuer-, FKA- und BEZ-Mehreinnahmen von 1.653.884.788 und 908.576.767 Euro sind Planwerte gegenüber der steuerlichen Vergleichsbasis. Die Gesamtvolumina ändern sich um 33.524.845 und 20.462.860 Euro. Der FKA wird je Herkunftsland gerechnet und für sechs Länder addiert.",
-        "Das Steuermodell setzt für die Biersteuer null, für die Körperschaftsteuer 15 %, für die Grunderwerbsteuer 5,5 % und für Gastronomie 19 % an. Vermögensteuerfreibeträge nach dem verkündeten Recht: 3 bzw. 5 Mio. Euro. Die BReg-Umsatzsteuerübersicht bleibt ein eigenes Szenario.",
-        "Der Entwurf sieht keine strukturelle Nettokreditaufnahme, eine Tilgung von 45.922.300 und 455.600.000 Euro und 2027 eine Zuführung von 12.339.435 Euro zur Liquiditätsrücklage vor.",
-        "K-03 modelliert für die Sicherheitsreform 52.248.095 und 119.283.826 Euro. K-04 enthält für die Versorgungspauschale 2.728.402.633 und 2.758.921.677 Euro sowie 69.129.489 und null Euro Entschädigungen. Das sind Ansätze des Entwurfs, keine Auszahlungsbelege.",
-        "Im Quellmanifest bezeichnet stand den 16. November und korrekturvorlagen endet bei K-05. Der Import-Commit vom 19. November enthält zusätzlich die Prüfanlage K-06. Die öffentliche Freigabe des Entwurfs ist auf den 11. November datiert.",
-        "Die Prüfanlage K-06 hatte für BGBl. I Nr. 93, 94, 97 und 98 noch keine Volltexte. Der Hub erschließt inzwischen die vier Originale. Daraus folgt keine neue Ausgabe- oder Einnahmebuchung im Titelplan.",
+        "Drucksache 08/49 sieht für 2027 Einnahmen und Ausgaben von je 139.623.244.734 Euro und für 2028 von je 140.163.761.125 Euro vor. Die Nettotilgung beträgt 45.922.300 und 455.600.000 Euro. Grundlage der Titel ist K-10. Für den Wortlaut der Vorlagen sind die eingebrachten Drucksachen maßgeblich.",
+        "Die in Drucksache 08/52 auf den Seiten 8 und 9 erwähnte gesonderte Verlängerung der Einbringungsfrist ist in diesen Unterlagen weder als eigene Drucksache noch als geltendes Recht belegt. Aus der Einbringung allein ergibt sich kein Abschluss des Beteiligungsverfahrens.",
         "Die im Entwurf veranschlagte Versorgungspauschale hat mit der Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112) ab 1. Januar 2027 eine Bemessungsgrundlage: Abschlagssätze von 24,9 Prozent im Jahr 2027 und 25,2 Prozent ab 2028, für ab 2027 erstmals berufene Personen der Besoldungsordnungen O und R 17,8 Prozent. Über einen Haushaltsbeschluss sagt die Verordnung nichts.",
         "Die am 16. Dezember 2026 bekannt gemachten Mittelstandsförderprogramme werden im Rahmen der verfügbaren Haushaltsmittel gewährt (StAnzO. 2026 Nr. 58 Ziffer I Nummer 3); die Aufbaubank beginnt die Ermessensförderung erst nach schriftlicher Mittelzuweisung (StAnzO. 2026 Nr. 63 Ziffer II Nummer 1 und Ziffer VI Nummer 1). Ob die Programme veranschlagt sind, ist bei Verkündung eines Haushaltsgesetzes für diese Periode zu prüfen."
       ],
       "proceedingType": "budget",
-      "stage": "government-draft-published",
-      "sourceRevision": "2548cee8a7b25196160df52988669d5e81a02e6a",
-      "titleRevision": "092cea8915d15803c708f9d242e8f75fb7577724",
+      "stage": "introduced",
+      "sourceRevision": "287fc9650b0b85cdf57cc32f1207e6256a48744f",
+      "titleRevision": "287fc9650b0b85cdf57cc32f1207e6256a48744f",
       "snapshotRef": "data/haushalt/2027-2028/import-manifest.json",
       "aliases": [
-        "K-05",
-        "K-06",
-        "Finanzkraftausgleich",
-        "BEZ"
+        "K-10",
+        "Haushaltsgesetz 2027/2028",
+        "GWPlG",
+        "Finanzplan 2027 bis 2031",
+        "08/49",
+        "08/50",
+        "08/51",
+        "08/52",
+        "08/53",
+        "08/54"
       ]
     },
     {
