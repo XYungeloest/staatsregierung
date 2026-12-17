@@ -76,6 +76,18 @@
   }
 }
 
+/* Sprungziele der Haushaltssuche unterhalb der bis zu zweizeiligen Bereichsnavigation.
+   Tabellenzeilen berücksichtigen zusätzlich ihren eigenen Tabellenkopf. */
+.hh-inhalt :is(h2, h3, section, .hh-tabelle, li)[id] {
+  scroll-margin-block-start: var(--space-5);
+}
+
+@media (min-width: 64.001rem) {
+  .hh-inhalt :is(h2, h3, section, .hh-tabelle, li)[id] {
+    scroll-margin-block-start: 8rem;
+  }
+}
+
 /* Statuszeile der Periode: schmales Band unter dem Einstieg, in derselben Breite wie die
    Bereichsnavigation darunter; keine eigene Akzentlinie. */
 .hh-periodenkopf {

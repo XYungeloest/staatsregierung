@@ -211,6 +211,12 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
 </HaushaltLayout>
 
 <style>
+  .hh-rl-hinweisliste li:target {
+    background: var(--color-highlight);
+    outline: 2px solid var(--color-primary);
+    outline-offset: var(--space-1);
+  }
+
   .hh-dokumente-nav {
     display: flex;
     flex-wrap: wrap;

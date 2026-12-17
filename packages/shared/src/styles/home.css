@@ -736,6 +736,11 @@
   border-left: 3px solid var(--color-secondary);
 }
 
+/* Fehlt ein Termin, steht dem nächsten Schritt die ganze Breite zur Verfügung. */
+.home-lead-feature__facts > :only-child {
+  grid-column: 1 / -1;
+}
+
 .home-lead-feature__facts dt {
   color: rgba(255, 255, 255, 0.7);
   font-size: var(--text-2xs);
@@ -804,24 +809,18 @@
 }
 
 .home-topic-list p {
-  display: -webkit-box;
   margin: var(--space-2) 0 0;
-  overflow: hidden;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   line-height: var(--lh-compact);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .home-topic-list .home-topic-list__date {
-  display: block;
   padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
   color: var(--color-secondary);
   font-size: var(--text-xs);
   font-weight: 680;
-  -webkit-line-clamp: initial;
 }
 
 .home-resource-section {

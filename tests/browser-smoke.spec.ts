@@ -526,6 +526,17 @@ siteTest(['portal'])('Haushalt: Tabellen, Titelanker, Suche und Fachseiten der P
     expect(response?.status(), pfad).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   }
+  // (e) Ein Direktlink aus der Suche darf nicht unter der festen Bereichsnavigation landen.
+  await page.goto(`${periode}downloads/`);
+  const dokument = page.locator('li[id^="vorlage-"] a[download]').first();
+  if (await dokument.count()) {
+    const id = await dokument.evaluate((link) => link.closest('li')!.id);
+    await page.goto(`${periode}downloads/#${id}`);
+    await expect.poll(() => dokument.evaluate((link) => {
+      const { x, y } = link.getBoundingClientRect();
+      return link.contains(document.elementFromPoint(x + 4, y + 4));
+    })).toBe(true);
+  }
   expect(fehler, fehler.join('\n')).toEqual([]);
 });
 
