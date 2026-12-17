@@ -1,4 +1,7 @@
 ---
+import { getVisibleSnapshotPeriods } from '../../lib/haushalt/perioden.ts';
+import { loadDokumente } from '../../lib/haushalt/snapshot.ts';
+import { getBudgetDataUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { publicLegalSources, type PublicLegalSource } from '../../lib/project-status.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
@@ -68,6 +71,9 @@ const [pressReleases, events, legislativeProcedures] = topic
     ])
   : [[], [], []];
 const pageType = topic?.pageType ?? 'compact';
+const drucksachen = new Map(getVisibleSnapshotPeriods().flatMap(({ id }) =>
+  loadDokumente(id).filter((d) => d.art === 'gesetzentwurf' && d.drucksache)
+    .map((d) => [d.drucksache, getBudgetDataUrl(id, d.datei)] as const)));
 const relatedProcedures = topic
   ? legislativeProcedures.filter((procedure) => procedure.relatedTopics.includes(topic.slug))
   : [];
@@ -190,8 +196,10 @@ const dossierLinks = [
             <section aria-labelledby="verfahren-title">
               <h3 id="verfahren-title"><PortalIcon name="government" /> Gesetzgebung</h3>
               <ul>
-                {relatedProcedures.slice(0, 4).map((procedure) => (
-                  <li><span>Drucksache {procedure.documentNumber}</span><strong>{procedure.shortTitle}</strong><p>{procedure.statusLabel}</p></li>
+                {relatedProcedures.map((procedure) => (
+                  <li><span>Drucksache {procedure.documentNumber}</span><strong>{drucksachen.has(procedure.documentNumber)
+                    ? <a href={drucksachen.get(procedure.documentNumber)} type="application/pdf">{procedure.shortTitle} (PDF)</a>
+                    : procedure.shortTitle}</strong><p>{procedure.statusLabel}</p></li>
                 ))}
               </ul>
             </section>

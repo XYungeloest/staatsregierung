@@ -3,7 +3,7 @@
  * Titel eines Kapitels für eine Seite (Einnahmen oder Ausgaben): je Titel Nummer mit stabilem
  * Sprungziel (`titel-<nummer>`, Zeilenanker und Link-Knopf), Zweckbestimmung mit Gruppierung,
  * Hauptgruppe, Titelgruppe, Vorhaben, Rechtsgrundlage und Mengenangaben, Beträge je Jahr mit
- * Veränderung, Herkunft sowie Erläuterung und Haushaltsvermerk als ein- und ausblendbare
+ * Veränderung sowie Erläuterung und Haushaltsvermerk als ein- und ausblendbare
  * Folgezeile. Titelgruppen sind Gruppenzeilen ohne eigene Beträge, damit nichts doppelt gezählt
  * wird; die Summenzeile ist Σ Titel und muss der Kapitelsumme entsprechen (sonst Buildabbruch).
  * Alle Freitexte erscheinen nur in ihrer öffentlichen Fassung (`lib/haushalt/oeffentlich.ts`).
@@ -12,8 +12,7 @@ import Amount from '../Amount.astro';
 import CopyLinkButton from '../CopyLinkButton.astro';
 import DataTableFrame from '../DataTableFrame.astro';
 import FilterBar from '../FilterBar.astro';
-import OriginBadge from '../OriginBadge.astro';
-import { bindeKennungen, normalizeSearch, ORIGIN_LABELS, type OriginCode } from '../format.ts';
+import { bindeKennungen, normalizeSearch } from '../format.ts';
 import { betrag, formatDezimaltext, getProjektVerweis, nachTitelnummer, pruefeSumme, summe } from './kontext.ts';
 import { HAUPTGRUPPEN } from '../../../lib/haushalt/kennzahlen.ts';
 import {
@@ -21,7 +20,6 @@ import {
   formatTitelnummer,
   publicBezeichnung,
   publicTiteltexte,
-  titelHerkunft,
   RECHTSBEZUG_ART_LABELS,
   rechtsgrundlageBezuege,
   type FreitextOverlay,
@@ -70,10 +68,6 @@ const zeilen = [...titel].sort(nachTitelnummer).map((eintrag) => {
   const menge = jeJahr(jahre.map((jahr) => [jahr, eintrag.jahre[jahr as `${number}`]?.menge ? formatDezimaltext(eintrag.jahre[jahr as `${number}`]!.menge!) : null]));
   const satz = jeJahr(jahre.map((jahr) => [jahr, eintrag.jahre[jahr as `${number}`]?.satz ? `${formatDezimaltext(eintrag.jahre[jahr as `${number}`]!.satz!)} €` : null]));
   const vorhaben = eintrag.projekt_id ? getProjektVerweis(periode, projekte.get(eintrag.projekt_id)) : null;
-  const quellen = jahre.map((jahr) => ({ jahr, code: titelHerkunft(eintrag, jahr) }));
-  const codes = [...new Set(quellen.map(({ code }) => code).filter((code): code is OriginCode => Boolean(code)))];
-  const herkunft = jeJahr(quellen.map(({ jahr, code }) => [jahr, code ?? null]));
-  const herkunftText = jeJahr(quellen.map(({ jahr, code }) => [jahr, code ? ORIGIN_LABELS[code] : null]));
   const a = betrag(eintrag, j1);
   const b = betrag(eintrag, j2);
   return {
@@ -90,10 +84,6 @@ const zeilen = [...titel].sort(nachTitelnummer).map((eintrag) => {
     menge,
     satz,
     vorhaben,
-    herkunft,
-    herkunftText,
-    quellen,
-    codes,
     a,
     b,
     search: normalizeSearch(
@@ -124,9 +114,8 @@ const gruppen = [
 ].filter((gruppe) => gruppe.zeilen.length > 0);
 const mitGruppen = gruppenCodes.length > 0;
 const hauptgruppen = [...new Set(zeilen.map((zeile) => zeile.eintrag.hauptgruppe))].sort();
-const herkuenfte = (['O', 'D', 'S', 'P'] as OriginCode[]).filter((code) => zeilen.some((zeile) => zeile.codes.includes(code)));
 const mitFolgezeilen = zeilen.some((zeile) => zeile.erlaeuterung || zeile.vermerk);
-const spalten = 6;
+const spalten = 5;
 
 const yearOptions = [
   { value: j1, label: j1 },
@@ -151,16 +140,6 @@ const filter = [
             ...(gruppen.some((gruppe) => gruppe.code === null) ? [{ value: 'ohne', label: 'ohne Titelgruppe' }] : []),
             ...gruppenCodes.map((code) => ({ value: code, label: `Titelgruppe ${code}` })),
           ],
-        },
-      ]
-    : []),
-  ...(herkuenfte.length > 1
-    ? [
-        {
-          feld: 'herkunft',
-          label: 'Herkunft',
-          alleLabel: 'Jede Herkunft',
-          options: herkuenfte.map((code) => ({ value: code, label: `${code} – ${ORIGIN_LABELS[code]}` })),
         },
       ]
     : []),
@@ -189,7 +168,6 @@ const gruppenSummen = gruppenCodes.map((code) => {
     { key: 'rechtshinweis', label: 'Hinweis zur Rechtsgrundlage' },
     ...jahre.map((jahr) => ({ key: `ve-${jahr}`, label: `Verpflichtungsermächtigung ${jahr} (Euro)` })),
     { key: 'rechtsgrundlage-art', label: 'Art der Rechtsgrundlage' },
-    { key: 'herkunft-text', label: 'Herkunft (Bedeutung)' },
     { key: 'einheit', label: 'Einheit' },
     { key: `menge-${j1}`, label: `Menge ${j1}` },
     { key: `menge-${j2}`, label: `Menge ${j2}` },
@@ -220,7 +198,6 @@ const gruppenSummen = gruppenCodes.map((code) => {
         <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`betrag-${j1}`} data-export-label={`Ansatz ${j1}`} data-year-col={`${j1} beide veraenderung`}>Ansatz <span>{j1}</span></th>
         <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`betrag-${j2}`} data-export-label={`Ansatz ${j2}`} data-year-col={`${j2} beide veraenderung`}>Ansatz <span>{j2}</span></th>
         <th scope="col" class="hh-zahl" data-sort="number" data-export-key="veraenderung" data-export-label={`Veränderung ${j2} gegenüber ${j1}`} data-year-col="veraenderung">Veränderung <span>{j2} zu {j1}</span></th>
-        <th scope="col" class="hh-browser-herkunft" data-sort="text" data-export-key="herkunft">Herkunft</th>
       </tr>
     </thead>
     {gruppen.map((gruppe) => (
@@ -237,7 +214,6 @@ const gruppenSummen = gruppenCodes.map((code) => {
               data-search={zeile.search}
               data-hauptgruppe={zeile.eintrag.hauptgruppe}
               data-titelgruppe={zeile.eintrag.titelgruppe ?? 'ohne'}
-              data-herkunft={zeile.codes.join('|') || undefined}
               data-export-gruppe={zeile.eintrag.gruppe}
               data-export-gruppe-bezeichnung={zeile.gruppeBezeichnung}
               data-export-hauptgruppe={zeile.eintrag.hauptgruppe}
@@ -246,7 +222,6 @@ const gruppenSummen = gruppenCodes.map((code) => {
               data-export-rechtsgrundlage={rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug) => bezug.text).join('; ')}
               data-export-rechtshinweis={zeile.rechtsgrundlage?.hinweis ?? ''}
               data-export-rechtsgrundlage-art={rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug) => (bezug.art ? RECHTSBEZUG_ART_LABELS[bezug.art] : '')).join('; ')}
-              data-export-herkunft-text={zeile.herkunftText ?? ''}
               data-export-einheit={zeile.einheit ?? ''}
               {...Object.fromEntries(
                 jahre.flatMap((jahr) => [
@@ -295,17 +270,11 @@ const gruppenSummen = gruppenCodes.map((code) => {
                   {zeile.finanzierung ? <span>Finanzierung: {bindeKennungen(zeile.finanzierung)}</span> : null}
                   {zeile.menge ? <span>Menge{zeile.einheit ? ` (${zeile.einheit})` : ''}: {zeile.menge}</span> : null}
                   {zeile.satz ? <span>Satz je Einheit: {zeile.satz}</span> : null}
-                  {zeile.herkunftText ? <span class="hh-browser-nur-schmal">Herkunft: {zeile.herkunftText}</span> : null}
                 </span>
               </td>
               <td class="hh-zahl" data-year-col={`${j1} beide veraenderung`} data-export-value={zeile.a}><Amount value={zeile.a} exakt /></td>
               <td class="hh-zahl" data-year-col={`${j2} beide veraenderung`} data-export-value={zeile.b}><Amount value={zeile.b} exakt /></td>
               <td class="hh-zahl" data-year-col="veraenderung" data-export-value={zeile.b - zeile.a}><Amount value={zeile.b - zeile.a} vorzeichen exakt /></td>
-              <td class="hh-browser-herkunft" data-export-value={zeile.herkunft ?? ''} data-sort={zeile.herkunft ?? ''}>
-                {zeile.codes.length === 1 ? <OriginBadge code={zeile.codes[0]} /> : zeile.quellen.map(({ jahr, code }) => (
-                  <div>{jahr} {code ? <OriginBadge code={code} /> : '–'}</div>
-                ))}
-              </td>
             </tr>
             {zeile.erlaeuterung || zeile.vermerk ? (
               <tr data-folgezeile data-erlaeuterung>
@@ -332,7 +301,6 @@ const gruppenSummen = gruppenCodes.map((code) => {
         <td class="hh-zahl" data-year-col={`${j1} beide veraenderung`}><Amount value={summen[j1]} exakt /></td>
         <td class="hh-zahl" data-year-col={`${j2} beide veraenderung`}><Amount value={summen[j2]} exakt /></td>
         <td class="hh-zahl" data-year-col="veraenderung"><Amount value={summen[j2] - summen[j1]} vorzeichen exakt /></td>
-        <td></td>
       </tr>
     </tfoot>
   </table>

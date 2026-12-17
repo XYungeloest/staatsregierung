@@ -36,7 +36,6 @@ import {
   PROJEKT_STATUS_LABELS,
   publicBezeichnung,
   publicTiteltexte,
-  titelHerkunft,
   RECHTSBEZUG_ART_LABELS,
   rechtsgrundlageBezuege,
   resolveRechtsbezugArt,
@@ -47,7 +46,8 @@ import {
   loadAllTitel,
   loadEinzelplaene,
   loadGesamtplan,
-  loadGesetze,
+  loadDokumente,
+  dokumentTitel,
   loadFinanzierung,
   getDatenversion,
   loadKapitel,
@@ -56,7 +56,6 @@ import {
   resolveHaushaltRepositoryRoot,
 } from '../../../lib/haushalt/snapshot.ts';
 import type { Hauptgruppen, JahrSchluessel } from '../../../lib/haushalt/types.ts';
-import { ORIGIN_LABELS } from '../format.ts';
 
 export type DateiFormat = 'CSV' | 'JSON' | 'PDF' | 'XLSX';
 
@@ -361,8 +360,6 @@ function titelCsv(k: Kontext): Entwurf {
     { name: 'Gruppenbezeichnung', beschreibung: 'Bezeichnung der Gruppe.' },
     { name: 'Funktion', beschreibung: 'Kennziffer der Funktion des Funktionenplans (als Text einlesen).' },
     { name: 'Funktionsbezeichnung', beschreibung: 'Bezeichnung der Funktion.' },
-    { name: 'Herkunft', beschreibung: 'Herkunft der Angabe: O, D, S oder P.' },
-    { name: 'Herkunft (Bedeutung)', beschreibung: 'O amtliche Quelle, D rechnerisch abgeleitet, S Planungsannahme, P politische Festlegung.' },
     { name: 'Bindung', beschreibung: 'Rechtliche Bindung des Ansatzes (gesetzlich, vertraglich, politisch), soweit angegeben.' },
     { name: 'Betrag (Euro)', beschreibung: 'Ansatz in ganzen Euro.' },
     ...(mitVe ? [{ name: 'Verpflichtungsermächtigung (Euro)', beschreibung: 'Verpflichtungsermächtigung in ganzen Euro. Ohne Ermächtigung steht hier 0.' }] : []),
@@ -385,7 +382,6 @@ function titelCsv(k: Kontext): Entwurf {
       const werte = eintrag.jahre[jahr as JahrSchluessel];
       if (!werte) continue;
       const texte = publicTiteltexte(eintrag, jahr, freitexte);
-      const herkunft = titelHerkunft(eintrag, jahr);
       const projekt = eintrag.projekt_id ? projektOverlays[eintrag.projekt_id] : undefined;
       const funktion = werte.funktion ?? eintrag.funktion ?? '';
       const funktionsname = funktionen.get(funktion);
@@ -405,8 +401,6 @@ function titelCsv(k: Kontext): Entwurf {
         publicBezeichnung(eintrag.gruppe_bezeichnung, freitexte),
         funktion,
         funktionsname ? publicBezeichnung(funktionsname, freitexte) : '',
-        herkunft ?? '',
-        herkunft ? ORIGIN_LABELS[herkunft] : '',
         werte.bindung ?? eintrag.bindung ?? '',
         werte.betrag,
         ...(mitVe ? [werte.ve ?? 0] : []),
@@ -429,7 +423,7 @@ function titelCsv(k: Kontext): Entwurf {
     name: 'titel.csv',
     format: 'CSV',
     titel: 'Titel (CSV)',
-    beschreibung: 'Alle Titel beider Haushaltsjahre mit Zweckbestimmung, Gruppierung, Funktion, Herkunft und Ansatz.',
+    beschreibung: 'Alle Titel beider Haushaltsjahre mit Zweckbestimmung, Gruppierung, Funktion und Ansatz.',
     contentType: 'text/csv; charset=utf-8',
     spalten,
     zeilen: zeilen.length,
@@ -618,13 +612,16 @@ function artefakte(k: Kontext): Entwurf[] {
 }
 
 function vorlagen(k: Kontext): Entwurf[] {
-  return loadGesetze(k.id).dokumente.flatMap(({ datei, titel, art }): Entwurf[] => {
+  return loadDokumente(k.id).flatMap((d): Entwurf[] => {
+    const { datei, art, drucksache } = d;
+    const titel = dokumentTitel(d);
     if (!datei) return [];
     const pfad = getArtifactPath(k.id, datei);
     if (!pfad) throw new Error(`Freigegebene Vorlage fehlt: ${datei}`);
     return [{
       name: datei, titel, format: 'PDF', contentType: 'application/pdf', spalten: [],
-      beschreibung: art === 'gesetzentwurf' ? 'Gesetzentwurf zur Einbringung.' : 'Begleitunterlage zum Regierungsentwurf.',
+      beschreibung: [art === 'gesetzentwurf' ? 'Gesetzentwurf' : art === 'unterrichtung' ? 'Unterrichtung' : 'Anlage',
+        drucksache ? `Drucksache ${drucksache}` : 'Regierungsentwurf', d.seiten && `${d.seiten} Seiten`].filter(Boolean).join(' · '),
       inhalt: new Uint8Array(readFileSync(pfad)),
     }];
   });
@@ -684,6 +681,8 @@ function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
   const meta = loadPeriodMeta(k.id);
   const version = getDatenversion(k.id);
   const status = getPeriodeStatusInfo(k.periode);
+  const original = new Map(loadDokumente(k.id).filter((d) => d.drucksache).map((d) =>
+    [d.datei, { drucksache: d.drucksache, art: d.art, seiten: d.seiten }] as const));
   const felder: Spalte[] = [
     { name: 'periode', beschreibung: 'Kennung der Haushaltsperiode.' },
     { name: 'bezeichnung', beschreibung: 'Bezeichnung der Haushaltsperiode.' },
@@ -702,7 +701,8 @@ function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
     periode: k.id,
     bezeichnung: k.periode.bezeichnung,
     haushaltsjahre: k.periode.jahre,
-    status: { kennung: k.periode.status, bezeichnung: status.label, erlaeuterung: status.text },
+    status: { kennung: k.periode.status, bezeichnung: status.label, erlaeuterung: status.text,
+      ...(k.periode.freigabe.eingebrachtAm ? { eingebrachtAm: k.periode.freigabe.eingebrachtAm } : {}) },
     datenstand: meta.stand,
     datenversion: version,
     herausgeber: herausgeber(),
@@ -717,6 +717,7 @@ function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
     dateien: dateien.map((datei) => ({
       name: datei.name,
       adresse: absolut(getBudgetDataUrl(k.id, datei.name)),
+      ...original.get(datei.name),
       format: datei.format,
       titel: datei.titel,
       beschreibung: datei.beschreibung,

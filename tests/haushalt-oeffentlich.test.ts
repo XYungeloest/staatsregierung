@@ -170,11 +170,11 @@ test('Art eines Rechtsbezugs folgt bei Normverweis dem Normstatus zum Stichtag',
   assert.equal(resolveRechtsbezugArt('verkuendet', 'geltend', status, () => false), 'geltend', 'ohne künftige Fassung in Kraft');
 });
 
-test('Vorgeschriebene öffentliche Formeln gelten nur für redaktionelle Texte', () => {
+test('Interne Herkunfts- und Modellbezeichnungen sind auch in redaktionellen Texten gesperrt', () => {
   assert.deepEqual(findeMetabegriffe('Planungsannahme'), ['rechenvermerk'], 'Quelltexte bleiben streng');
-  assert.deepEqual(findeMetabegriffeOeffentlich('Herkunft: Planungsannahme.'), []);
-  assert.deepEqual(findeMetabegriffeOeffentlich('modellierte Planäquivalente (Vollzeitäquivalente), keine gezählten Beschäftigten'), []);
-  assert.deepEqual(findeMetabegriffeOeffentlich('Planungsannahme laut Modellannahme'), ['modell']);
+  assert.deepEqual(findeMetabegriffeOeffentlich('Herkunft: Planungsannahme.'), ['rechenvermerk']);
+  assert.deepEqual(findeMetabegriffeOeffentlich('modellierte Planäquivalente (Vollzeitäquivalente), keine gezählten Beschäftigten'), ['modell']);
+  assert.deepEqual(findeMetabegriffeOeffentlich('Planungsannahme laut Modellannahme'), ['modell', 'rechenvermerk']);
   assert.deepEqual(findeMetabegriffeOeffentlich('Kein zweiter Vollaufbau'), ['rechenvermerk']);
 });
 
@@ -414,7 +414,7 @@ test('haushalt:check: Finanzierungs-, Personal-, Fonds- und Suchzuordnungen verw
   });
   write('suchbegriffe.json', { begriffe: [{ woerter: ['Kantine'], ziele: [{ kapitel: '0101', titel: '42201' }, { gruppe: '999' }, { projekt: 'p9' }, { titel: '42201' }] }] });
   const problems = pruefe().join('\n');
-  assert.doesNotMatch(problems, /planungsstatus/u, 'vorgeschriebene Formel „Planungsannahme“');
+  assert.match(problems, /planungsstatus/u, 'kein interner Rechenvermerk im Planungsstatus');
   assert.match(problems, /finanzierung\.json: massnahmen\.F99 ist keine Finanzierungsmaßnahme im Snapshot/u);
   assert.match(problems, /massnahmen\.F01\.voraussetzung fehlt/u);
   assert.match(problems, /massnahmen\.F01\.titel ist eine Kennung/u);

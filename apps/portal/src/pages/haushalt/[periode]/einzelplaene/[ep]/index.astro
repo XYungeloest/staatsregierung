@@ -1,4 +1,5 @@
 ---
+import DrucksachenLinks from '../../../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Einzelplanseite einer Snapshot-Periode: fachliche Beschreibung, Zuständigkeit, Kennzahlen,
  * Ausgaben und Einnahmen nach Hauptgruppen, Entwicklung, Kapitelübersicht, Vorhaben,
@@ -173,6 +174,7 @@ const ausgabenAnteil = (wert: number | null) => (wert === null ? undefined : `${
     lead={overlay?.beschreibung}
     variant="budget"
   />
+  <DrucksachenLinks periode={id} dateien={[`Einzelplan-${plan.ep}.pdf`]} />
 
   <section class="section hh-browser" aria-labelledby="einordnung">
     <div class="section-header"><h2 id="einordnung">Einordnung</h2></div>
@@ -485,8 +487,8 @@ const ausgabenAnteil = (wert: number | null) => (wert === null ? undefined : `${
           <p>Personalausgaben sind die Ansätze der Hauptgruppe 4 in den Kapiteln des Einzelplans.</p>
           {hatAequivalente ? (
             <p>
-              Planäquivalente sind modellierte Planäquivalente (Vollzeitäquivalente), keine gezählten Beschäftigten. Für
-              Kapitel mit „–“ liegen keine Planäquivalente vor.
+              Die Werte geben den Stellenumfang in Vollzeitstellen an. Zwei halbe Stellen entsprechen
+              einem Vollzeitäquivalent. Ein Strich kennzeichnet Kapitel ohne Angabe zum Stellenumfang.
             </p>
           ) : null}
         </DefinitionNote>

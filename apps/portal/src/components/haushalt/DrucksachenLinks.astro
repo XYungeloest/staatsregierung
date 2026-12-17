@@ -1,0 +1,30 @@
+---
+import { getBudgetDataUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { dokumentTitel, loadDokumente } from '../../lib/haushalt/snapshot.ts';
+
+interface Props {
+  periode: string;
+  dateien: string[];
+}
+
+const { periode, dateien } = Astro.props;
+const dokumente = loadDokumente(periode).filter((d) => d.drucksache && dateien.includes(d.datei));
+---
+{dokumente.length > 0 && (
+  <ul class="hh-drucksachen" aria-label="Originale der Volkskammer">
+    {dokumente.map((d) => <li>
+      <a class="inline-link" href={getBudgetDataUrl(periode, d.datei)} type="application/pdf" download={d.datei}>{dokumentTitel(d)} (PDF)</a>
+    </li>)}
+  </ul>
+)}
+<style>
+  .hh-drucksachen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin: var(--space-4) 0;
+    padding: 0;
+    font-weight: 600;
+  }
+</style>

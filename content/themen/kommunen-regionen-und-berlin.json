@@ -3,14 +3,14 @@
   "title": "Kommunen, Regionen & Berlin",
   "pageType": "application",
   "application": "territory",
-  "teaser": "Die Gebietssuche zeigt für jede Gemeinde den geltenden Kreis und Bezirk. Für Berlin gelten besondere Zuständigkeiten.",
+  "teaser": "Am 21. März 2027 wählen die Bürger:innen erstmals ihre Bezirkstage. In der Gebietssuche finden Sie den Bezirk und den Kreis Ihrer Gemeinde.",
   "status": "in-umsetzung",
   "cluster": "infrastruktur-wohnen",
   "priority": 92,
   "featured": true,
-  "highlightFrom": "2026-08-01",
-  "highlightUntil": "2026-08-31",
-  "updatedAt": "2026-12-16",
+  "highlightFrom": "2026-12-17",
+  "highlightUntil": "2027-03-21",
+  "updatedAt": "2026-12-17",
   "knowledgeProjectRefs": [
     "project-kreisreform"
   ],
@@ -28,9 +28,11 @@
     "Gemeinden bleiben Eigentümer ihrer Grundstücke und können mit dem Landesbodenfonds zusammenarbeiten. Ein kommunales Unternehmen darf durch Satzung nur im Rahmen der Verfassung und des Gemeinvermögensschutzgesetzes veräußert werden.",
     "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten müssen seit dem 1. Oktober 2026 interne Hinweisgeberstellen einrichten. Gemeinden können dafür eine gemeinsame Stelle bilden. Meldungen können in Textform oder mündlich abgegeben werden, soweit möglich auch anonym."
   ],
-  "umgesetzt": [],
+  "umgesetzt": [
+    "Seit dem 1. August 2026 ist der Freistaat in 14 Bezirke gegliedert. Für die erste Wahl der Bezirkstage steht der Termin jetzt fest."
+  ],
   "naechsteSchritte": [
-    "Am Sonntag, 21. März 2027 werden die ersten Bezirkstage gewählt. Am selben Tag finden grundsätzlich auch die ersten Kreistags- und Stadtratswahlen der neu gebildeten Landkreise und kreisfreien Städte statt.",
+    "Am Sonntag, dem 21. März 2027, werden die Bezirkstage gewählt. In den neu gebildeten Landkreisen und kreisfreien Städten finden in der Regel am selben Tag auch die Kreistags- und Stadtratswahlen statt.",
     "Der 15-Punkte-Plan II sieht vor, den kommunalen Finanzausgleich zu reformieren, einen Fonds für kommunale Souveränität zu prüfen und die soziale Infrastruktur vor Ort zu erfassen."
   ],
   "impacts": [
@@ -115,7 +117,12 @@
       "note": "Die erste Wahl der Bezirkstage findet am Sonntag, 21. März 2027 statt. Am selben Tag werden in der Regel auch die Kreistage und Stadträte der neu gebildeten Landkreise und kreisfreien Städte gewählt."
     }
   ],
-  "faq": [],
+  "faq": [
+    {
+      "question": "Was zeigt mir die Gebietssuche?",
+      "answer": "Geben Sie Ihren Wohnort ein. Sie sehen, zu welchem Kreis und Bezirk er gehört. Für die Suche müssen Sie die Karte nicht öffnen."
+    }
+  ],
   "federfuehrendesRessort": "inneres-bau-und-kommunale-angelegenheiten",
   "mitzeichnungsressorts": [
     "kapitalakkumulation-des-fiskus",

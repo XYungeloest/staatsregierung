@@ -29,7 +29,7 @@ import {
   publicBezeichnung,
   publicSuchbegriffe,
 } from './oeffentlich.ts';
-import { loadEinzelplaene, loadGesetze, loadKapitel, loadProjekte } from './snapshot.ts';
+import { loadEinzelplaene, loadDokumente, dokumentTitel, loadKapitel, loadProjekte } from './snapshot.ts';
 
 /**
  * Haushaltsrouten für das Portalinventar (apps/portal/src/lib/route-inventory.ts).
@@ -218,7 +218,7 @@ const SNAPSHOT_SEITEN: ReadonlyArray<{ slug: string; title: string; description:
     slug: 'downloads',
     title: 'Downloads',
     description: 'Haushaltswerk, Gesetzesvorlagen, Anlagen und offene Haushaltsdaten zum Herunterladen.',
-    searchText: 'Downloads Daten CSV JSON Tabellen Haushaltsdaten herunterladen PDF XLSX Gesetzentwürfe Haushaltsgesetz Haushaltsbegleitgesetz Rücklagen Fondsneuordnung Dienstrechtliches Begleitgesetz Planfristgesetz Gesellschafts- und Wirtschaftsplan Plananhörung',
+    searchText: 'Downloads Daten CSV JSON Tabellen Haushaltsdaten herunterladen PDF XLSX Gesetzentwürfe Haushaltsgesetz Haushaltsbegleitgesetz Rücklagen Fondsneuordnung Dienstrechtliches Begleitgesetz Gesellschafts- und Wirtschaftsplan Drucksachen Einzelpläne Anlagen Unterrichtung',
   },
 ];
 
@@ -227,7 +227,7 @@ function snapshotPeriode(periode: Haushaltsperiode, eingaben: HaushaltInventarEi
   const jahre = formatPeriodenjahre(periode);
   const statusLabel = getPeriodeStatusInfo(periode, eingaben.perioden).label;
   const zusatz = `${periode.bezeichnung} (${statusLabel})`;
-  const vorlagen = loadGesetze(id).dokumente.filter((d) => d.datei).map((d) => d.titel).join(' ');
+  const vorlagen = loadDokumente(id).map(dokumentTitel).join(' ');
   const plaene = loadEinzelplaene(id);
   const planOverlays = loadEinzelplanOverlays(id);
   const kapitel = loadKapitel(id);

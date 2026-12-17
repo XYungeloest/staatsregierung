@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16",
-  "editorialAsOf": "2026-12-16",
-  "count": 3180,
+  "generatedAt": "2026-12-17",
+  "editorialAsOf": "2026-12-17",
+  "count": 3187,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -407,10 +407,10 @@
       "id": "agenda-wirtschaftsplanung-gemeinwirtschaft",
       "type": "agenda",
       "title": "Erster Gesellschafts- und Wirtschaftsplan und Perspektivplan Ost 2040",
-      "stage": "programme",
+      "stage": "introduced",
       "aliases": [],
       "tags": [
-        "programme",
+        "introduced",
         "planning"
       ],
       "validFrom": null,
@@ -1123,6 +1123,21 @@
       ],
       "validFrom": "2026-09-07",
       "validTo": "2026-09-07",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-einbringung-doppelhaushalt-2027-2028",
+      "title": "Staatsrat bringt den Doppelhaushalt 2027/2028 und den ersten Gesellschafts- und Wirtschaftsplan ein",
+      "type": "timeline-event",
+      "aliases": [
+        "K-10"
+      ],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-17",
       "target": "knowledge/timeline.json"
     },
     {
@@ -17927,7 +17942,7 @@
         "vollzug",
         "plan"
       ],
-      "status": "offen",
+      "status": "teilweise",
       "validFrom": null,
       "validTo": null,
       "deadlineDate": null,
@@ -28236,23 +28251,6 @@
       "validFrom": "2026-10-15",
       "validTo": null,
       "deadlineDate": "2027-12-31",
-      "target": "knowledge/implementation-mandates.json"
-    },
-    {
-      "id": "mandate-ogvbl-80-plangesetz-2027-2031",
-      "type": "implementation-mandate",
-      "title": "Entwurf des ersten Gesellschafts- und Wirtschaftsplangesetzes 2027–2031 in die Volkskammer einbringen.",
-      "aliases": [],
-      "tags": [
-        "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
-        "Artikel 2 § 3 Absatz 8 (Vorbereitung in Absätzen 3–7), PDF S. 33–34",
-        "fristgebunden",
-        "gesetz"
-      ],
-      "status": "offen",
-      "validFrom": "2026-10-15",
-      "validTo": null,
-      "deadlineDate": "2027-01-07",
       "target": "knowledge/implementation-mandates.json"
     },
     {
@@ -38565,7 +38563,7 @@
         "vollzug",
         "plan"
       ],
-      "status": "offen",
+      "status": "teilweise",
       "validFrom": null,
       "validTo": null,
       "deadlineDate": null,
@@ -43730,13 +43728,19 @@
     },
     {
       "id": "proceeding-doppelhaushalt-2027-2028",
-      "title": "Doppelhaushalt 2027/2028 – veröffentlichter Regierungsentwurf",
+      "title": "Doppelhaushalt 2027/2028 – Einbringung in die Volkskammer",
       "type": "proceeding",
       "aliases": [
-        "K-05",
-        "K-06",
-        "Finanzkraftausgleich",
-        "BEZ"
+        "K-10",
+        "Haushaltsgesetz 2027/2028",
+        "GWPlG",
+        "Finanzplan 2027 bis 2031",
+        "08/49",
+        "08/50",
+        "08/51",
+        "08/52",
+        "08/53",
+        "08/54"
       ],
       "tags": [],
       "validFrom": null,
@@ -49399,6 +49403,96 @@
         "government"
       ],
       "validFrom": "2026-07-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-vk-08-49",
+      "title": "Volkskammer-Drucksache 08/49 – Haushaltsgesetz 2027/2028",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-vk-08-50",
+      "title": "Volkskammer-Drucksache 08/50 – Haushaltsbegleitgesetz 2027/2028",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-vk-08-51",
+      "title": "Volkskammer-Drucksache 08/51 – Rücklagen- und Fondsneuordnungsgesetz",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-vk-08-52",
+      "title": "Volkskammer-Drucksache 08/52 – Gesellschafts- und Wirtschaftsplangesetz 2027–2031",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-vk-08-53",
+      "title": "Volkskammer-Drucksache 08/53 – Dienstrechtliches Begleitgesetz 2027/2028",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-vk-08-54",
+      "title": "Volkskammer-Drucksache 08/54 – Finanzplan 2027 bis 2031 und Bericht zur Finanzwirtschaft",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-vk-haushalt-anlagen",
+      "title": "Drucksachen zum Haushalt 2027/2028 mit Anlagen und Einzelplänen",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "Haushalt"
+      ],
+      "validFrom": "2026-12-17",
       "validTo": null,
       "target": "knowledge/sources.json"
     },

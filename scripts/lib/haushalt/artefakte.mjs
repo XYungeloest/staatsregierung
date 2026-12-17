@@ -523,7 +523,7 @@ function sperrgruende(scan) {
  *   artefakte: Einträge für import-manifest.json (nach Quelldatei sortiert); dateien: Snapshotpfad
  *   `ausgabe/<veröffentlichter Name>` → unveränderter Inhalt.
  */
-export function waehleArtefakte(kandidaten, zusatzmarken = []) {
+export function waehleArtefakte(kandidaten, zusatzmarken = [], { eingebracht = false } = {}) {
   for (const { datei } of kandidaten) {
     if (!ausgaberegel(datei)) throw new Error(`Unbekannte Ausgabedatei: ${datei}`);
   }
@@ -537,6 +537,11 @@ export function waehleArtefakte(kandidaten, zusatzmarken = []) {
     const regel = ausgaberegel(kandidat.datei);
     if (regel?.grund) {
       artefakte.push({ quelldatei: kandidat.datei, status: 'gesperrt', sha256: kandidat.sha256, grund: regel.grund });
+      continue;
+    }
+    if (eingebracht && kandidat.datei.endsWith('.pdf')) {
+      artefakte.push({ quelldatei: kandidat.datei, status: 'gesperrt', sha256: kandidat.sha256,
+        grund: 'Die Drucksachen und Anlagen der Volkskammer ersetzen die PDF-Ausgaben der Haushaltsaufstellung.' });
       continue;
     }
     const scan = scans.get(kandidat.datei);

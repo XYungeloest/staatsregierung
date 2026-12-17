@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "events": [
     {
       "id": "event-off-holdings-succession-2026",
@@ -6173,6 +6173,62 @@
       ],
       "notes": [],
       "effectiveDate": "2026-12-17"
+    },
+    {
+      "id": "event-einbringung-doppelhaushalt-2027-2028",
+      "title": "Staatsrat bringt den Doppelhaushalt 2027/2028 und den ersten Gesellschafts- und Wirtschaftsplan ein",
+      "status": "confirmed-primary",
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-17",
+      "asOf": "2026-12-17",
+      "summary": "Der Staatsrat hat am 17. Dezember 2026 das Haushaltsgesetz, das Haushaltsbegleitgesetz, die Neuordnung der Rücklagen und Fonds, das Gesellschafts- und Wirtschaftsplangesetz sowie das Dienstrechtliche Begleitgesetz als Drucksachen 08/49 bis 08/53 eingebracht. Drucksache 08/54 unterrichtet über den Finanzplan bis 2031 und die Finanzwirtschaft. Ein Beschluss oder eine Verkündung der Entwürfe ist nicht belegt.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-vk-08-49",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-50",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-51",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-52",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-53",
+          "locator": "Titelseite und Vorblatt",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vk-08-54",
+          "locator": "Titelseite und Gegenstand der Unterrichtung",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "proceeding-doppelhaushalt-2027-2028",
+        "project-wirtschaftsplanung-gemeinwirtschaft"
+      ],
+      "tags": [
+        "Haushalt",
+        "Volkskammer"
+      ],
+      "notes": [],
+      "aliases": [
+        "K-10"
+      ],
+      "date": "2026-12-17",
+      "eventType": "introduction",
+      "normRefs": []
     }
   ]
 }

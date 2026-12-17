@@ -1,3 +1,4 @@
+import { leseDrucksachen } from '../../../../../scripts/lib/haushalt/drucksachen.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -125,8 +126,10 @@ export function loadImportManifest(periode: string): ImportManifest {
 // Die Revision des Quellrepos bleibt im internen Importnachweis. Die Datenversion
 // identifiziert den tatsächlich übernommenen Bestand, auch bei erneutem Import.
 export function getDatenversion(periode: string) {
-  const { snapshotdateien } = loadImportManifest(periode);
-  const vollstaendig = createHash('sha256').update(snapshotdateien.map((z) => z.sha256).join('\n')).digest('hex');
+  const { snapshotdateien, drucksachen } = loadImportManifest(periode);
+  const hashes = snapshotdateien.map((z) => z.sha256);
+  if (drucksachen) hashes.push(drucksachen);
+  const vollstaendig = createHash('sha256').update(hashes.join('\n')).digest('hex');
   return { kurz: vollstaendig.slice(0, 12), vollstaendig };
 }
 
@@ -195,6 +198,30 @@ export function loadGesetze(periode: string): GesetzeDatei {
   return loadFile<GesetzeDatei>(periode, 'gesetze.json');
 }
 
+export interface Haushaltsdokument {
+  datei: string;
+  titel: string;
+  art: string;
+  drucksache?: string;
+  seiten?: number;
+}
+
+/** Nach der Einbringung ist nur das Verzeichnis der Originale maßgeblich. */
+export function loadDokumente(periode: string): Haushaltsdokument[] {
+  const key = `${periode}/drucksachen`;
+  if (!cache.has(key)) {
+    if (!PERIODE_MUSTER.test(periode)) throw new Error('Ungültige Haushaltsperiode');
+    const original: Haushaltsdokument[] = leseDrucksachen(join(resolveHaushaltRepositoryRoot(), 'content'), periode);
+    cache.set(key, original.length ? original : loadGesetze(periode).dokumente.filter((d) => d.datei));
+  }
+  return cache.get(key) as Haushaltsdokument[];
+}
+
+export function dokumentTitel(d: Haushaltsdokument): string {
+  return d.drucksache && ['gesetzentwurf', 'unterrichtung'].includes(d.art)
+    ? `Drucksache ${d.drucksache} – ${d.titel}` : d.titel;
+}
+
 /**
  * Übernommener Artefakteintrag zu einem veröffentlichten Dateinamen (z. B. „Haushalt_2027_2028.pdf“)
  * oder `undefined`. Gesperrte und ersetzte Quelldateien tragen keinen veröffentlichten Namen.
@@ -214,6 +241,11 @@ export function findUebernommenesArtefakt(
  * (vorrangig die öffentliche Ausgabefassung), entscheidet allein der Import.
  */
 export function getArtifactPath(periode: string, datei: string): string | null {
+  if (datei.endsWith('.pdf')) {
+    const original = loadDokumente(periode).find((d) => d.drucksache && d.datei === datei);
+    if (original) return join(resolveHaushaltRepositoryRoot(), 'content', 'haushalt', periode, 'drucksachen', original.datei);
+    if (loadDokumente(periode).some((d) => d.drucksache)) return null;
+  }
   if (!findUebernommenesArtefakt(loadImportManifest(periode), datei)) return null;
   const path = join(getSnapshotDirectory(periode), 'ausgabe', datei);
   return existsSync(path) ? path : null;

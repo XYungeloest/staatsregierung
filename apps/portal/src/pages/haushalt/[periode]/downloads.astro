@@ -6,7 +6,7 @@
  * PDF und XLSX erscheinen nur, wenn der Datenbestand sie enthält.
  */
 import { getPeriodenGenitiv } from '../../../lib/haushalt/seite.ts';
-import { loadGesetze } from '../../../lib/haushalt/snapshot.ts';
+import { loadDokumente } from '../../../lib/haushalt/snapshot.ts';
 import HaushaltLayout from '../../../layouts/HaushaltLayout.astro';
 import '../../../styles/haushalt/ruecklagen.css';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
@@ -26,11 +26,17 @@ const { periode: id } = Astro.params as { periode: string };
 const seite = getPeriodenSeite(id, 'downloads', 'Downloads');
 const { periode, status } = seite;
 const dateien = getDatendateien(id);
-const vorlagen = loadGesetze(id).dokumente.filter((d) => d.datei);
+const vorlagen = loadDokumente(id);
 const gruppen = [
-  { titel: 'Gesetzentwürfe', dokumente: vorlagen.filter((d) => d.art === 'gesetzentwurf') },
-  { titel: 'Begleitunterlagen', dokumente: vorlagen.filter((d) => d.art !== 'gesetzentwurf') },
-];
+  { id: 'entwuerfe', titel: 'Gesetzentwürfe', arten: ['gesetzentwurf'] },
+  { id: 'finanzplan', titel: 'Unterrichtung der Volkskammer', arten: ['unterrichtung'] },
+  { id: 'plaene', titel: 'Gesamtplan und Einzelpläne', arten: ['gesamtplan', 'einzelplan'] },
+  { id: 'anlagen', titel: 'Anlagen und Beilage zum Haushaltsplan', arten: ['anlage', 'beilage'] },
+  { id: 'wirtschaftsplan', titel: 'Anlagen zum Gesellschafts- und Wirtschaftsplan', arten: ['plananlagen'] },
+  { id: 'begleitunterlagen', titel: 'Begleitunterlagen', arten: ['synopse', 'verordnungsentwuerfe', 'beschlussuebersicht'] },
+].map((gruppe) => ({ ...gruppe, dokumente: vorlagen.filter((d) => gruppe.arten.includes(d.art)) }))
+  .filter((gruppe) => gruppe.dokumente.length);
+if (gruppen.flatMap((gruppe) => gruppe.dokumente).length !== vorlagen.length) throw new Error('Haushaltsdokument ohne Downloadgruppe');
 const werk = dateien.filter((datei) => !vorlagen.some((d) => d.datei === datei.name));
 const tabellen = dateien.filter((datei) => datei.format === 'CSV');
 const datenstandText = formatGermanDate(seite.datenstand);
@@ -60,14 +66,41 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
     eyebrow={periode.bezeichnung}
     title="Downloads"
     status={status.label}
-    lead={`Haushaltsplan, Vorlagen und Tabellen des ${getPeriodenGenitiv(periode)} zum Herunterladen.`}
+    lead={`Haushaltsplan, Drucksachen und Tabellen des ${getPeriodenGenitiv(periode)} zum Herunterladen.`}
     variant="budget"
   />
+
+  {vorlagen.length > 0 && (
+    <section class="section hh-rl-abschnitt" aria-labelledby="vorlagen">
+      <div class="section-header">
+        <h2 id="vorlagen">{periode.freigabe.eingebrachtAm ? 'Drucksachen der Volkskammer' : 'Vorlagen zum Regierungsentwurf'}</h2>
+        {periode.freigabe.eingebrachtAm && <p>Am <time datetime={periode.freigabe.eingebrachtAm}>{formatGermanDate(periode.freigabe.eingebrachtAm)}</time> hat der Staatsrat die Gesetzentwürfe eingebracht. Der Finanzplan gibt einen Ausblick auf die folgenden Jahre. Er ermächtigt nicht zu Ausgaben.</p>}
+        <ul class="hh-dokumente-nav">
+          {gruppen.map((gruppe) => <li><a class="inline-link" href={`#${gruppe.id}`}>{gruppe.titel}</a></li>)}
+          <li><a class="inline-link" href="#dateien">Tabellen und Daten</a></li>
+        </ul>
+      </div>
+      {gruppen.map((gruppe) => (
+        <>
+          <h3 id={gruppe.id} class="hh-unterueberschrift">{gruppe.titel}</h3>
+          <ul class="hh-rl-hinweisliste">
+            {gruppe.dokumente.map((d) => {
+              const datei = dateien.find((eintrag) => eintrag.name === d.datei)!;
+              return <li id={`vorlage-${datei.name.slice(0, -4).toLowerCase()}`}>
+                <a class="inline-link" href={getBudgetDataUrl(id, datei.name)} download={datei.name} type="application/pdf">{datei.titel}</a>
+                {' '}<span class="hh-klein">(PDF, {d.seiten && `${d.seiten} ${d.seiten === 1 ? 'Seite' : 'Seiten'}, `}{formatDateigroesse(datei.bytes)})</span>
+              </li>;
+            })}
+          </ul>
+        </>
+      ))}
+    </section>
+  )}
 
   <section class="section hh-rl-abschnitt" aria-labelledby="dateien">
     <div class="section-header">
       <h2 id="dateien">Haushaltswerk und Daten</h2>
-      <p>Die Tabellen enthalten Beträge in ganzen Euro. {vorlagen.length > 0 && <a class="inline-link" href="#vorlagen">Zu den Gesetzentwürfen und Begleitunterlagen</a>}</p>
+      <p>Die Tabellen enthalten Beträge in ganzen Euro.</p>
     </div>
     <dl class="hh-rl-fakten">
       <div><dt>Haushaltsperiode</dt><dd>{periode.bezeichnung}</dd></div>
@@ -109,29 +142,6 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
       </table>
     </DataTableFrame>
   </section>
-
-  {vorlagen.length > 0 && (
-    <section class="section hh-rl-abschnitt" aria-labelledby="vorlagen">
-      <div class="section-header">
-        <h2 id="vorlagen">Vorlagen zum Regierungsentwurf</h2>
-        <p>Die Gesetzentwürfe liegen zur Einbringung vor. Die Übersicht der Beteiligungsrechte beschreibt anstehende Entscheidungen. Die Unterlage zur Plananhörung eröffnet noch kein Beteiligungsverfahren.</p>
-      </div>
-      {gruppen.filter((gruppe) => gruppe.dokumente.length).map((gruppe) => (
-        <>
-          <h3 class="hh-unterueberschrift">{gruppe.titel}</h3>
-          <ul class="hh-rl-hinweisliste">
-            {gruppe.dokumente.map((d) => {
-              const datei = dateien.find((eintrag) => eintrag.name === d.datei)!;
-              return <li id={`vorlage-${datei.name.slice(0, -4).toLowerCase()}`}>
-                <a class="inline-link" href={getBudgetDataUrl(id, datei.name)} download={datei.name} type="application/pdf">{datei.titel}</a>
-                {' '}(PDF, {formatDateigroesse(datei.bytes)})
-              </li>;
-            })}
-          </ul>
-        </>
-      ))}
-    </section>
-  )}
 
   <section class="section hh-rl-abschnitt" aria-labelledby="hinweise">
     <div class="section-header">
@@ -199,3 +209,14 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
 
   <SourceNote datenstand={seite.datenstand} datenversion={seite.datenversion} quelle={seite.quelle} />
 </HaushaltLayout>
+
+<style>
+  .hh-dokumente-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+  }
+</style>

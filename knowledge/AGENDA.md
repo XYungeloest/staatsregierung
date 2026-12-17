@@ -23,13 +23,13 @@ Alle fünf Fragen wurden mehrheitlich befürwortet: 88,89 / 76,47 / 82,35 / 88,2
 
 ### Erster Gesellschafts- und Wirtschaftsplan und Perspektivplan Ost 2040
 
-**programme** · Aufstellung des ersten fünfjährigen Gesellschafts- und Wirtschaftsplans und des Perspektivplans Ost 2040.
+**introduced** · Der erste Gesellschafts- und Wirtschaftsplan für 2027 bis 2031 liegt der Volkskammer seit dem 17. Dezember 2026 als Drucksache 08/52 vor. Der Perspektivplan Ost 2040 bleibt ein eigener Auftrag.
 
 Plangesetz 2027–2031 und Perspektivplanbeschluss
 
 Bericht des Staatsrates vom 6. September 2026 (StAnzO. 2026 Nr. 41, Abschnitt VII): Nach dem Ergebnis der vierten Frage (88,24 Prozent Ja) zieht der Staatsrat die Vorbereitung eines Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes, die Errichtung einer Staatsplankommission Ost, den Aufbau eines Landeswirtschaftsrates, mittel- und langfristige Wirtschaftsplanung, eine stärkere Abstimmung öffentlicher Investitionen sowie die aktive Sicherung industrieller Standorte als politische Konsequenzen.
 
-Das WPGG ist mit OGVBl. 2026 Nr. 80 am 14. Oktober 2026 verkündet worden und seit 15. Oktober 2026 in Kraft. Das Stammgesetz ist kein offenes Vorhaben mehr. Die Erstaufstellung der Pläne, Aufbau und Besetzung von Staatsplankommission und Staatswirtschaftsrat sowie die Anpassung bestehender Kontrollorgane bleiben als Vollzugs- und Folgeaufgaben offen.
+Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz gilt seit dem 15. Oktober 2026. Über das Plangesetz hat die Volkskammer noch zu entscheiden. Die Besetzung der Planungsgremien und die Beteiligung sind getrennt zu prüfen.
 
 ### Holding Öffentliche Hand, Industriestiftung Ost und zweite Vergesellschaftungsagenda
 

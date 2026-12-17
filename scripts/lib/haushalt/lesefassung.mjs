@@ -22,6 +22,9 @@ export function pruefeTitelfassung(dateien, freitexte, hash) {
         if (!roh) return '';
         const eintrag = freitexte?.[feld]?.[roh];
         if (!eintrag) throw new HaushaltError(`Titel.json: ${t.kapitel}/${t.titel} ${feld} nicht klassifiziert`);
+        // Die redaktionelle Lesefassung darf den Zweck kürzer erläutern. Den Wortlaut der
+        // Druckfassung dabei weiterhin bytegenau gegen die öffentliche Titel.json prüfen.
+        if (feld === 'erlaeuterung' && eintrag.anzeige && eintrag.druckfassung) return eintrag.druckfassung;
         return [eintrag, ...(eintrag.weitere ?? [])].map((e) => e.anzeige).filter(Boolean).join('; ');
       };
       const spalten = {

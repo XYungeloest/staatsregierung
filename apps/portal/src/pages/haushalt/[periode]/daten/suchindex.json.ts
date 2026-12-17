@@ -33,7 +33,8 @@ import { getVisibleSnapshotPeriods, type Haushaltsperiode } from '../../../../li
 import {
   loadEinzelplaene,
   loadGesamtplan,
-  loadGesetze,
+  loadDokumente,
+  dokumentTitel,
   loadFinanzierung,
   loadKapitel,
   loadProjekte,
@@ -213,15 +214,15 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
       w: route.path === `${periodeUrl}downloads/` ? 'Download Haushaltsplan PDF XLSX Arbeitsmappe CSV JSON' : route.searchText ?? '',
     }));
 
-  const unterlagen = loadGesetze(id).dokumente;
+  const unterlagen = loadDokumente(id);
   for (const d of unterlagen) {
     if (!d.datei) continue;
     const entwurf = d.art === 'gesetzentwurf';
     seiten.push({
-      t: d.nr === '14' ? `Planfristgesetz – ${d.titel}` : d.titel,
+      t: dokumentTitel(d),
       u: `${periodeUrl}downloads/#vorlage-${d.datei.slice(0, -4).toLowerCase()}`,
-      d: `${entwurf ? 'Gesetzentwurf' : 'Begleitunterlage'} zum ${periode.bezeichnung} (PDF)`,
-      w: d.datei.replaceAll('-', ' '),
+      d: `${entwurf ? 'Gesetzentwurf' : d.art === 'unterrichtung' ? 'Unterrichtung' : 'Anlage'} zum ${periode.bezeichnung} (PDF)`,
+      w: [d.datei.replaceAll('-', ' '), d.drucksache && `Drucksache Drs. ${d.drucksache}`].filter(Boolean).join(' '),
     });
   }
 

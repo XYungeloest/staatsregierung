@@ -16,6 +16,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { pruefeTitelfassung } from './lib/haushalt/lesefassung.mjs';
+import { drucksachenNachweis, leseDrucksachen } from './lib/haushalt/drucksachen.mjs';
 import { artefaktZusatzmarken, scanArtifact } from './lib/haushalt/artefakte.mjs';
 import { HaushaltError } from './lib/haushalt/common.mjs';
 import { collectTitelFreitexte, validateEditorial } from './lib/haushalt/editorial.mjs';
@@ -116,6 +117,17 @@ export function pruefeArtefakteGegenFreitexte({ snapshotDirectory, contentRoot, 
     }
   }
   const zusatzmarken = artefaktZusatzmarken({ texte: collectTitelFreitexte(snapshotDirectory), freitexte });
+  try {
+    const drucksachen = leseDrucksachen(contentRoot, periode);
+    if ((drucksachen.length ? drucksachenNachweis(drucksachen, zusatzmarken) : undefined) !== manifest.drucksachen) {
+      problems.push('Die Prüfung der Drucksachen ist nicht aktuell. Haushalt neu synchronisieren.');
+    }
+    if (drucksachen.length && uebernommen.some((a) => a.datei.endsWith('.pdf'))) {
+      problems.push('Neben den Drucksachen sind weitere PDF-Ausgaben freigegeben. Haushalt neu synchronisieren.');
+    }
+  } catch (error) {
+    problems.push(error.message);
+  }
   for (const artefakt of uebernommen) {
     const path = join(snapshotDirectory, 'ausgabe', artefakt.datei);
     if (!existsSync(path)) continue; // fehlende Datei meldet validateSnapshotDirectory

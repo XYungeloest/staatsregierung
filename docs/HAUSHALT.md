@@ -89,7 +89,20 @@ Kreuzprüfung der Ausgabedateien.
 
 ## Ausgabedateien (PDF, Arbeitsmappe)
 
-Haushaltsplan (PDF) und Arbeitsmappe (XLSX) stammen aus der öffentlichen Ausgabefassung des
+Die PDF-Originale einer eingebrachten Fassung stehen unter
+`content/haushalt/<periode>/drucksachen/`. Das Verzeichnis `drucksachen.json` ordnet jede Datei
+einer Drucksache zu und enthält Dokumentart, Titel, Seitenzahl und SHA-256. Das Einbringungsdatum
+muss mit `freigabe.eingebrachtAm` im Periodenregister übereinstimmen. Diese PDFs ersetzen den
+gesamten PDF-Satz der Aufstellung. Der Import fällt bei fehlenden Originalen in der parlamentarischen
+Beratung mit Fehler aus. Seiten, Suchindex und Datenpaket lesen dasselbe Verzeichnis.
+
+Für den lokalen Import dieser Fassung benötigt `haushalt:sync` zusätzlich `pdftotext` aus Poppler.
+Es prüft Struktur und lesbaren Text getrennt, gleicht die Drucksachennummern und Seitenzahlen ab
+und vergleicht jeden Titel der Einzelpläne mit Funktion und beiden Ansätzen im Snapshot.
+Der Prüfnachweis im Importmanifest bindet den Katalog samt Originalprüfsummen und die Sperrmarken.
+`haushalt:check` und der Build benötigen dafür weder Poppler noch das Nachbarrepository.
+
+Die Arbeitsmappe und vor der Einbringung auch die PDF-Ausgaben stammen aus der öffentlichen Ausgabefassung des
 Haushaltsrepos (Profil `oeffentlich`, Dateien `<name>_oeffentlich.<endung>`). Das Profil erzeugt sie
 aus denselben Beträgen wie die interne Standardausgabe, gibt Titeltexte aber nur in der
 redaktionell freigegebenen Fassung aus `content/haushalt/<periode>/freitexte.json` wieder
@@ -123,17 +136,17 @@ Die Kopien unter `oeffentlich/` können durch die geprüften Ergänzungen der Ei
 `hinweis` bei einer Rechtsgrundlage bleibt getrennt vom Wortlaut. Ohne diese Referenz bleibt die
 Warnung bei einer abweichenden Freitextkopie bestehen.
 
-Die Zuordnung `VORLAGEN` unterscheidet interne Akten aus `gesetze/` von den Ausgabefassungen
-unter `ausgabe/vorlagen/`. Sie bindet Original, Dokumentart, Status und PDF-Namen aneinander.
-Öffentlich sind die Gesetzentwürfe 01–03, 11, 12 und 14 sowie Synopse, Vorschriftenübersicht,
-Beteiligungsrechte und die öffentliche Plananhörung (04, 06, 09, 15). Beschlussvorlagen der
-Trägerorgane und des Staatsrats, Verhandlungsrahmen, Vollzugsmatrix und einzelne Anhörungsschreiben
-(05, 07, 08, 10, 13) bleiben intern. Markdown, Leseansicht und Titelreferenz dienen nur der Prüfung.
-Eine Sperre entfernt auch den zugehörigen Download und Suchverweis. Die Datenversion für öffentliche
-Seiten und Exporte ist ein SHA-256-Wert über die nach Pfad sortierten Snapshot-Prüfsummen.
-Der Quellcommit bleibt im Importmanifest.
+Bei eingebrachten Drucksachen zeigt `anzeige` die redaktionelle Erläuterung im Portal und im
+Tabellenexport. Weicht ihr Wortlaut von der öffentlichen Titelreferenz ab, hält `druckfassung`
+die ursprüngliche Erläuterung nur für den Abgleich fest. Es darf keine Sperre aufheben. Interne
+Herkunftskennzeichen und Rechenvermerke bleiben im Arbeitsbestand. Die Datenversion umfasst
+die Prüfsummen des Snapshots und gegebenenfalls den Nachweis der Drucksachen.
 
-Bei neuen oder geänderten Freitexten und bei einer neuen Quellfassung:
+Vor der Einbringung steuert `VORLAGEN` die Auswahl der Ausgabefassungen aus `ausgabe/vorlagen/`.
+Interne Akten, Markdown, Leseansicht und Titelreferenz werden nicht veröffentlicht. Eine Sperre
+entfernt auch den zugehörigen Download und Suchverweis.
+
+Für die erstmalige Abstimmung der Ausgabefassung mit dem Haushaltsrepo gelten folgende Schritte.
 
 1. `content/haushalt/<periode>/freitexte.json` im Portal pflegen, bis `npm run haushalt:check`
    besteht.

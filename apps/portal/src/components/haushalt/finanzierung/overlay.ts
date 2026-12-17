@@ -40,13 +40,11 @@ const cache = new Map<string, FinanzierungOverlay>();
 
 /** Keine Anzeigetexte: Kennungen der Quelle. */
 const KENNUNGSFELDER = new Set(['kennung', 'projekt', 'kategorie']);
-/** Der Planungsstatus benennt die Herkunftsklasse „Planungsannahme“ ausdrücklich (ORIGIN_LABELS). */
-const OHNE_METABEGRIFFPRUEFUNG = new Set(['planungsstatus']);
 
-function pruefeTexte(wert: unknown, pfad: string, datei: string, schluessel = ''): void {
+function pruefeTexte(wert: unknown, pfad: string, datei: string): void {
   if (typeof wert === 'string') {
     if (enthaeltPaarform(wert)) throw new Error(`${datei} ${pfad}: nicht zulässige Personenbezeichnung in „${wert}“.`);
-    if (!OHNE_METABEGRIFFPRUEFUNG.has(schluessel) && enthaeltMetabegriff(wert)) {
+    if (enthaeltMetabegriff(wert)) {
       throw new Error(`${datei} ${pfad}: interner Begriff in „${wert}“.`);
     }
     return;
@@ -54,7 +52,7 @@ function pruefeTexte(wert: unknown, pfad: string, datei: string, schluessel = ''
   if (wert && typeof wert === 'object') {
     for (const [key, eintrag] of Object.entries(wert)) {
       if (KENNUNGSFELDER.has(key)) continue;
-      pruefeTexte(eintrag, `${pfad}.${key}`, datei, key);
+      pruefeTexte(eintrag, `${pfad}.${key}`, datei);
     }
   }
 }

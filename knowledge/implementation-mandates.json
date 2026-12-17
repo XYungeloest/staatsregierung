@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-16",
+ "asOf": "2026-12-17",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -24,11 +24,11 @@
   "verfallen": "Kann-Befugnis, deren Zeitfenster am Stichtag abgelaufen ist; nur zur Nachvollziehbarkeit geführt."
  },
  "totals": {
-  "open": 2060,
+  "open": 2059,
   "duplicates": 389,
   "listedByTier": {
    "ueberfaellig": 35,
-   "fristgebunden": 114,
+   "fristgebunden": 113,
    "rechtsetzung": 172,
    "ermaechtigung": 215,
    "vollzug": 611,
@@ -1287,9 +1287,10 @@
    "evidence": [
     "ostdeutsches-kreis-und-bezirksneuordnungsgesetz § 16 Abs. 4 und 6",
     "kommunalwahlgesetz §§ 56a bis 56d (Fassung 2026-07-21)",
-    "source-ogvbl-2026-110"
+    "source-ogvbl-2026-110",
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
    ],
-   "note": "Der wahlrechtliche Rahmen besteht. Eine Verordnung über den Wahltag und eine durchgeführte Bezirkstagswahl sind nicht belegt. Die gesetzliche Frist für die erste Wahl endet am 31. März 2027, also nach dem Stichtag. Sie ist nicht abgelaufen. Teilweise belegt durch OGVBl. 2026 Nr. 110 vom 16. Dezember 2026.",
+   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Eine durchgeführte Wahl ist damit noch nicht belegt.",
    "quote": "Die Wahlperiode beträgt fünf Jahre. Sie endet mit dem Zusammentreten des neu gewählten Bezirkstags."
   },
   {
@@ -12082,13 +12083,14 @@
    "obligation": "muss",
    "deadline": "für einen Zeitraum von fünf Jahren",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "teilweise",
    "evidence": [
     "staatsverfassung-des-freistaates-ostdeutschland",
     "agenda-wirtschaftsplanung-gemeinwirtschaft",
-    "project-staatsreform"
+    "project-staatsreform",
+    "source-vk-08-52"
    ],
-   "note": "Ein Plangesetz gibt es weder im Normbestand noch als Verkündung. Außerhalb der Verfassung und der Gesetze vom 12. September 2026, die auf Artikel 13b verweisen, trifft die Suche nach „Gesellschafts- und Wirtschaftsplan“ keinen Plan. Der Wissenshub belegt nur eine politische Ankündigung eines Planung",
+   "note": "Drucksache 08/52 vom 17. Dezember 2026 belegt den eingebrachten Entwurf. Die Feststellung durch Gesetz steht aus.",
    "quote": "Die Volkskammer stellt durch Gesetz für einen Zeitraum von fünf Jahren einen Gesellschafts- und Wirtschaftsplan fest."
   },
   {
@@ -15837,9 +15839,10 @@
    "evidence": [
     "knowledge/agenda.json#agenda-wirtschaftsplanung-gemeinwirtschaft",
     "soziale-grundversorgungsgesetz",
-    "knowledge/projects.json#project-daseinsvorsorge"
+    "knowledge/projects.json#project-daseinsvorsorge",
+    "source-vk-08-52"
    ],
-   "note": "Weder der Landesrahmenplan noch ein Gesellschafts- und Wirtschaftsplan liegen vor; das Gesetz dazu steht nur im Programm. Eine Abstimmung ist deshalb nicht belegt. Die Verzahnung mit einem Gesellschafts- und Wirtschaftsplan greift erst, wenn es einen gibt.",
+   "note": "Das Plangesetz liegt der Volkskammer als Drucksache 08/52 vor. Weder ein festgestellter Wirtschaftsplan noch die Abstimmung mit einem Landesrahmenplan sind belegt.",
    "quote": "Der Landesrahmenplan ist mit anderen übergreifenden Planungen des Freistaates abzustimmen. Soweit ein Gesellschafts- und Wirtschaftsplan besteht, bildet der Landesrahmenplan hinsichtlich der öffentlichen Daseinsvorsorge dessen fachliche Gru"
   },
   {
@@ -17157,12 +17160,13 @@
    "obligation": "muss",
    "deadline": "für einen Zeitraum von fünf Jahren",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "teilweise",
    "evidence": [
     "project-staatsreform (knowledge/projects.json)",
-    "soziale-grundversorgungsgesetz"
+    "soziale-grundversorgungsgesetz",
+    "source-vk-08-52"
    ],
-   "note": "Ein durch Gesetz festgestellter Gesellschafts- und Wirtschaftsplan ist nicht belegt; Folgegesetze setzen ihn nur voraus.",
+   "note": "Drucksache 08/52 vom 17. Dezember 2026 belegt den eingebrachten Entwurf. Die Feststellung durch Gesetz steht aus.",
    "quote": "Die Volkskammer stellt durch Gesetz für einen Zeitraum von fünf Jahren einen Gesellschafts- und Wirtschaftsplan fest."
   },
   {
@@ -25571,9 +25575,10 @@
    "deadlineDate": "",
    "status": "nicht-pruefbar",
    "evidence": [
-    "kommunalwahlgesetz"
+    "kommunalwahlgesetz",
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
    ],
-   "note": "Wahlkreis- und Wahlbezirkseinteilungen werden nach Kreistagswahlrecht vor Ort beschlossen und nicht im Bestand veröffentlicht. Der Wahltag ist noch nicht bestimmt.",
+   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Die örtliche Einteilung der Wahlkreise und Wahlbezirke ist gesondert nachzuweisen.",
    "quote": "Die Wahl wird in Wahlkreisen durchgeführt. Bei der Abgrenzung der Wahlkreise sollen die Grenzen der Landkreise, der kreisfreien Städte und der Gemeinden, die örtlichen Verhältnisse und der räumliche Zusammenhang berücksichtigt werden."
   },
   {
@@ -25591,9 +25596,10 @@
    "deadlineDate": "",
    "status": "nicht-pruefbar",
    "evidence": [
-    "kommunalwahlgesetz"
+    "kommunalwahlgesetz",
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
    ],
-   "note": "Die Bildung von Wahlorganen liegt außerhalb des Bestands und ist mangels Wahltag noch nicht ausgelöst.",
+   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Die Bildung der örtlichen Wahlorgane ist gesondert nachzuweisen.",
    "quote": "Wahlorgane sind der Bezirkswahlausschuss, der Vorsitzende des Bezirkswahlausschusses und die Wahlvorstände."
   },
   {
@@ -31607,9 +31613,10 @@
    "deadlineDate": "",
    "status": "nicht-pruefbar",
    "evidence": [
-    "ostdeutsches-kreis-und-bezirksneuordnungsgesetz"
+    "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
    ],
-   "note": "Internetveröffentlichungen der Körperschaften liegen außerhalb des Bestands. Wahlbekanntmachungen sind mangels Wahltag ohnehin noch nicht ausgelöst.",
+   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Örtliche Bekanntmachungen sind gesondert nachzuweisen.",
    "quote": "Bekanntmachungen, die für die ersten Wahlen erforderlich sind, können zusätzlich auf den Internetseiten der betroffenen bisherigen und neuen Körperschaften veröffentlicht werden."
   },
   {
@@ -35473,36 +35480,6 @@
     {
      "sourceId": "source-ogvbl-2026-80",
      "locator": "Artikel 2 § 1 Absatz 2",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-80"
-   ],
-   "note": "Kalenderziel aus der genannten Ausgangsvorschrift. Eine Verschiebung wegen des Fristendes an einem arbeitsfreien Tag ist im Einzelfall zu prüfen."
-  },
-  {
-   "id": "mandate-ogvbl-80-plangesetz-2027-2031",
-   "tier": "fristgebunden",
-   "normSlug": "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
-   "versionId": "2026-10-15",
-   "norm": "OGVBl. 2026 Nr. 80",
-   "provision": "Artikel 2 § 3 Absatz 8 (Vorbereitung in Absätzen 3–7), PDF S. 33–34",
-   "instrument": "gesetz",
-   "instrumentLabel": "Gesetz",
-   "addressee": "Staatsrat; Vorbereitung durch Staatsplankommission",
-   "subject": "Entwurf des ersten Gesellschafts- und Wirtschaftsplangesetzes 2027–2031 in die Volkskammer einbringen.",
-   "obligation": "muss",
-   "deadline": "Spätestens zwölf Wochen nach Inkrafttreten",
-   "deadlineDate": "2027-01-07",
-   "validFrom": "2026-10-15",
-   "trigger": "Inkrafttreten am 15.10.2026",
-   "asOf": "2026-11-19",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-80",
-     "locator": "Artikel 2 § 3 Absatz 8 (Vorbereitung in Absätzen 3–7), PDF S. 33–34",
      "role": "primary"
     }
    ],

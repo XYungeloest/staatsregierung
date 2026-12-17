@@ -7,11 +7,11 @@
   "cluster": "wirtschaft-arbeit",
   "priority": 58,
   "featured": false,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "knowledgeProjectRefs": [],
   "beschlossen": [
     "Der 15-Punkte-Plan II nennt Tarifbindung, Mitbestimmung und Beratung für Beschäftigtenvertretungen als Ziele für ein Gute-Arbeit-Gesetz.",
-    "Ab 15. Dezember 2026 gelten neue Regeln für öffentliche Aufträge. Am 1. Februar 2027 ändern sich die Nachweise zur Tariftreue. Ab 1. März 2027 können Selbständige bei Mutterschaft oder vorübergehender Arbeitsunfähigkeit wegen Krankheit persönliche Sicherungshilfe und Betriebshilfe beantragen.",
+    "Seit dem 15. Dezember 2026 gelten neue Regeln für öffentliche Aufträge. Am 1. Februar 2027 ändern sich die Nachweise zur Tariftreue. Persönliche Sicherungshilfe und Betriebshilfe für Selbständige sind für die Zeit ab dem 1. März 2027 vorgesehen.",
     "Ab 1. Februar 2027 fördert der Freistaat Gründungen, Betriebsübernahmen, den Erwerb des Meistertitels sowie Handwerks- und Gewerbehöfe nach neuen Förderrichtlinien. Der InnoStartBonus steigt auf 1 500 Euro monatlich, Mikrodarlehen sind bis 50 000 Euro möglich, und ein Nachfolgedarlehen kommt hinzu."
   ],
   "geltendesRecht": [
@@ -19,12 +19,18 @@
     "Seit dem 12. September 2026 gewährleistet die Verfassung das Recht auf Arbeit, freie Wahl des Arbeitsplatzes und gleichen Lohn für gleiche und gleichwertige Arbeit. In öffentlichen und gemeinwirtschaftlichen Unternehmen sind die Beschäftigten in Aufsichts- und Kontrollorganen zu vertreten.",
     "Seit 17. Dezember 2026 erleichtert die VwV Mittelstandsvergabe kleinen und jungen Unternehmen den Zugang zu staatlichen Aufträgen. Die einheitlichen Muster für Tariftreueerklärungen sind bekannt gemacht und ab 1. Februar 2027 zu verwenden."
   ],
-  "umgesetzt": [],
+  "umgesetzt": [
+    "Die Ostdeutsche Aufbaubank hat die Antragsformulare für die Selbständigenhilfe veröffentlicht. Seit dem 17. Dezember haben die zuständigen Staatssekretariate und die Bank den Auftrag, das Verfahren vorzubereiten."
+  ],
   "naechsteSchritte": [
-    "Über die Hilfen für Selbständige entscheidet die Ostdeutsche Aufbaubank. Die Antragsvordrucke sind bekannt gemacht. Leistungen gibt es frühestens für die Zeit ab 1. März 2027; der Antrag kann schon vor Beginn des erwarteten Leistungszeitraums schriftlich oder elektronisch gestellt werden.",
+    "Die Aufbaubank kann Leistungen frühestens für die Zeit ab dem 1. März 2027 gewähren. Einen Antrag können Sie schon vor dem erwarteten Beginn stellen.",
     "Das Regierungsprogramm sieht einen Gemeinwohlbonus bei der Vergabe, die Prüfung neuer Arbeitszeitmodelle und eine ostdeutsche Tarifstrategie vor. Eine Landesarbeiterkammer und ein Landesamt für Entfristung und Gute Arbeit sind politische Vorhaben."
   ],
   "impacts": [
+    {
+      "text": "Sind Sie selbständig und fallen wegen Mutterschaft oder Krankheit aus? Reichen Sie den Antrag bei der Leistungsstelle Selbständigenhilfe der Ostdeutschen Aufbaubank in Leipzig ein. Zur Anlage 1 kommt für die persönliche Sicherungshilfe Anlage 2, für die Betriebshilfe Anlage 3. Senden Sie Gesundheitsnachweise nach Anlage 4 getrennt von den wirtschaftlichen Unterlagen.",
+      "normSlug": "bekanntmachung-antragsverfahren-selbstaendigenhilfe"
+    },
     {
       "text": "Wer im Freistaat seit mehr als sechs Monaten beim selben Arbeitgeber beschäftigt ist, kann für anerkannte Weiterbildung bezahlte Bildungsfreistellung beanspruchen. Bei einer Fünftagewoche sind es fünf Arbeitstage im Kalenderjahr, bei anderer Verteilung entsprechend mehr oder weniger.",
       "normSlug": "gesetz-uber-den-anspruch-auf-bildungsfreistellung-im-freistaat-ostdeutschland"
@@ -86,7 +92,7 @@
     {
       "label": "VwV Selbständigenhilfe",
       "normSlug": "vwv-selbstaendigenhilfe",
-      "note": "Regelt, wie die Aufbaubank Anträge prüft, Vorschüsse zahlt und Gesundheitsnachweise schützt. Gilt ab 1. März 2027."
+      "note": "Seit 17. Dezember 2026 gilt der Vorbereitungsauftrag. Die Vorschriften zur Prüfung der Anträge, zu Vorschüssen und zum Schutz der Gesundheitsdaten treten am 1. März 2027 in Kraft."
     },
     {
       "label": "Antragsvordrucke für die Selbständigenhilfe",
@@ -104,5 +110,15 @@
   "mitzeichnungsressorts": [
     "kapitalakkumulation-des-fiskus",
     "bildung-und-sportliche-ertuechtigung"
+  ],
+  "keyDates": [
+    {
+      "date": "2027-02-01",
+      "label": "Neue Nachweise zur Tariftreue"
+    },
+    {
+      "date": "2027-03-01",
+      "label": "Frühester Leistungsbeginn der Selbständigenhilfe"
+    }
   ]
 }

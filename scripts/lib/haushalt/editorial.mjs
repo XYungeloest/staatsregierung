@@ -287,8 +287,7 @@ export function collectSnapshotBezeichnungen(snapshotDirectory) {
 
 /**
  * Redaktionelle öffentliche Texte: keine Arbeitsvermerke, keine Paarformen (AGENTS.md:
- * Doppelpunkt). Die vorgeschriebenen Formeln „Planungsannahme“ und „modellierte
- * Planäquivalente“ (oeffentlich.ts, OEFFENTLICHE_FORMELN) sind zulässig.
+ * Doppelpunkt).
  */
 function metaProblem(problems, label, at, text) {
   if (typeof text !== 'string') return;
@@ -337,7 +336,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       problems.add(`${label}: ${feld} „${text.slice(0, 120)}“ ist nicht klassifiziert (anzeige: öffentliche Formulierung oder null)`);
     }
     if (fehlend.length > 20) problems.add(`${label}: … sowie ${fehlend.length - 20} weitere nicht klassifizierte ${feld}-Texte`);
-    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis'] : ['anzeige'];
+    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis'] : feld === 'erlaeuterung' ? ['anzeige', 'druckfassung'] : ['anzeige'];
     for (const [text, eintrag] of Object.entries(klassifikation)) {
       const at = `${feld} „${text.slice(0, 120)}“`;
       if (!texte[feld].has(text)) problems.add(`${label}: ${at} kommt im Snapshot nicht vor (veraltete Klassifikation entfernen)`);
@@ -351,6 +350,9 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       if (eintrag.hinweis !== undefined) {
         if (!nonEmptyString(eintrag.hinweis) || !eintrag.anzeige) problems.add(`${label}: ${at} ungültiger Hinweis`);
         else metaProblem(problems, label, `${at} → hinweis`, eintrag.hinweis);
+      }
+      if ('druckfassung' in eintrag && (!nonEmptyString(eintrag.druckfassung) || !nonEmptyString(eintrag.anzeige))) {
+        problems.add(`${label}: ${at} braucht für eine abweichende Druckfassung zwei nicht leere Texte`);
       }
       if (eintrag.anzeige === null) {
         if (eintrag.normSlug !== undefined || eintrag.art !== undefined || eintrag.weitere !== undefined) {

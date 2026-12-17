@@ -1,3 +1,4 @@
+import { pruefeEinzelplan, drucksachenNachweis, leseDrucksachen } from '../scripts/lib/haushalt/drucksachen.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -64,11 +65,13 @@ function runNode(script, args) {
 }
 
 function sync(repo, ziel, ...extra) {
-  return runNode(syncScript, ['--source', repo, '--ziel', ziel, ...extra]);
+  // Der synthetische Titelplan hat eine eigene Redaktion, auch wenn die Jahreszahlen gleich sind.
+  const content = extra.includes('--content') ? [] : ['--content', join(ziel, '..', 'content')];
+  return runNode(syncScript, ['--source', repo, '--ziel', ziel, ...content, ...extra]);
 }
 
 function check(ziel) {
-  return runNode(checkScript, ['--ziel', ziel, '--nur-snapshot']);
+  return runNode(checkScript, ['--ziel', ziel, '--content', join(ziel, '..', 'content'), '--nur-snapshot']);
 }
 
 /** SHA-256 aller Dateien eines Verzeichnisses (relativer Pfad → Hash). */
@@ -1144,4 +1147,26 @@ test('VE werden je Ermächtigungsjahr und Fälligkeit gegen den Titel geprüft',
   assert.match(pruefen(), /unzulässige Bindung/u);
   ve.bindungen[2092] = { 2092: 0, 2093: 3 };
   assert.match(pruefen(), /Fälligkeiten/u);
+});
+
+test('Einzelplan der Volkskammer: jede Funktion und beide Jahresbeträge müssen einmal vorliegen', () => {
+  const titel = [{ kapitel: '0901', titel: '12345', funktion: '067', jahre: { 2091: { betrag: 1100 }, 2092: { betrag: -200 } } }];
+  const pruefe = (text) => pruefeEinzelplan(`\fKapitel 09 01 Test\n${text}`, titel, ['2091', '2092']);
+  const zeile = '123 45   067   Sachmittel  1.100     -200';
+  pruefe(zeile);
+  for (const falsch of ['', zeile + '\n' + zeile, zeile.replace('067', '068'), zeile.replace('1.100', '1.101'), zeile.replace('-200', '200')]) {
+    assert.throws(() => pruefe(falsch), /Titel/u);
+  }
+  assert.notEqual(drucksachenNachweis([], [{ muster: /ABC/iu }]), drucksachenNachweis([], [{ muster: /ABC/u }]));
+});
+
+test('In parlamentarischer Beratung dürfen Originale nicht unbemerkt fehlen', (t) => {
+  const basis = mkdtempSync(join(tmpdir(), 'drucksachen-'));
+  t.after(() => rmSync(basis, { recursive: true, force: true }));
+  assert.deepEqual(leseDrucksachen(basis, '2091-2092'), []);
+  mkdirSync(join(basis, 'haushalt'));
+  writeFileSync(join(basis, 'haushalt', 'perioden.json'), JSON.stringify({ perioden: [
+    { id: '2091-2092', datenquelle: 'snapshot', status: 'parlamentarische-beratung' },
+  ] }));
+  assert.throws(() => leseDrucksachen(basis, '2091-2092'), /Katalog fehlt/u);
 });

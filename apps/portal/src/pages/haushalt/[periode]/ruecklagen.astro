@@ -1,4 +1,5 @@
 ---
+import DrucksachenLinks from '../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Rücklagen, Fonds und Landesunternehmen einer Snapshot-Periode (/haushalt/<periode>/ruecklagen/):
  * allgemeine Rücklage und Liquiditätsrücklage, Rücklagenbewegungen im Kernhaushalt mit Abgleich,
@@ -16,7 +17,6 @@ import DefinitionNote from '../../../components/haushalt/DefinitionNote.astro';
 import FilterBar from '../../../components/haushalt/FilterBar.astro';
 import GroupedBarChart from '../../../components/haushalt/GroupedBarChart.astro';
 import KpiGrid from '../../../components/haushalt/KpiGrid.astro';
-import OriginBadge from '../../../components/haushalt/OriginBadge.astro';
 import SourceNote from '../../../components/haushalt/SourceNote.astro';
 import StatusBadge from '../../../components/haushalt/StatusBadge.astro';
 import TimeSeriesChart from '../../../components/haushalt/TimeSeriesChart.astro';
@@ -266,6 +266,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
     lead={`Rücklagen, Zweckrücklagen, Sondervermögen und Versorgungsfonds mit ihrem Bezug zum Kernhaushalt sowie die Wirtschaftspläne der Landesunternehmen für ${jahrePaar}.`}
     variant="budget"
   />
+  <DrucksachenLinks periode={id} dateien={['Ruecklagen-und-Fondsneuordnungsgesetz.pdf', 'Anlage-06.pdf', 'Anlage-07.pdf']} />
 
   <nav class="hh-rl-sprung" aria-label="Abschnitte dieser Seite">
     <ul>
@@ -660,9 +661,6 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
                       </dd>
                     </div>
                     <div><dt>Status</dt><dd>{zeile.art.statusText}{zeile.rechtsaenderung ? ` ${zeile.art.rechtsaenderungText}` : ''}</dd></div>
-                    {zeile.herkunft.length > 0 ? (
-                      <div><dt>Herkunft der Angaben</dt><dd>{zeile.herkunft.map((code) => <OriginBadge code={code} variante="lang" />)}</dd></div>
-                    ) : null}
                   </dl>
                 </td>
               </tr>
@@ -713,11 +711,11 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
         series={[
           { label: 'Veranschlagte Erstattung', values: versorgungJahre.map((eintrag) => versorgung.betraege[String(eintrag.jahr)] ?? null) },
           {
-            label: versorgungErsteProjektion ? `Planbetrag, ab ${versorgungErsteProjektion} rechnerischer Höchstrahmen` : 'Planbetrag',
+            label: versorgungErsteProjektion ? `Planbetrag, ab ${versorgungErsteProjektion} voraussichtliche Obergrenze` : 'Planbetrag',
             values: versorgungJahre.map((eintrag) => versorgung.planbetraege[String(eintrag.jahr)] ?? null),
           },
         ]}
-        hinweis={`Veranschlagt ist nur der Deckungsbedarf; in den Haushaltsjahren ist der Planbetrag der Höchstbetrag der Erstattung.${versorgungErsteProjektion ? ' Für die Jahre der Finanzplanung zeigt die Reihe den rechnerischen Höchstrahmen der Erstattung; Planbeträge und Bewilligungen bestehen dort nicht.' : ''}`}
+        hinweis={`Der Planbetrag begrenzt die Erstattung für das jeweilige Haushaltsjahr. Veranschlagt ist nur der Deckungsbedarf.${versorgungErsteProjektion ? ' Für die Folgejahre gibt die Finanzplanung einen Ausblick. Bewilligungen stehen noch aus.' : ''}`}
       />
     </section>
   ) : null}

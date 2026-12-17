@@ -18,31 +18,19 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
   <section class="section page-header">
     <p class="eyebrow">Karriere</p>
     <h1>Arbeiten für den Staatsrat</h1>
-    <p class="lead">Der Karrierebereich informiert über Arbeitsfelder, Kontaktstellen und aktuelle Stellenangebote.</p>
-  </section>
-
-  <section class="section section-muted">
-    <div class="section-header">
-      <h2>Karriere in der Landesverwaltung</h2>
-      <p>Der Staatsrat bündelt hier Hinweise zu Aufgabenfeldern, Verfahren und ausgeschriebenen Stellen.</p>
-    </div>
-    <div class="card-grid card-grid--three">
-      <article class="panel"><h3>Öffentliche Aufgaben</h3><p>Arbeitsfelder reichen von Verwaltung und Recht bis Kultur, Mobilität und Kommunikation.</p></article>
-      <article class="panel"><h3>Klare Verfahren</h3><p>Ausschreibungen nennen Frist, Anforderungen und die zuständige Kontaktstelle.</p></article>
-      <article class="panel"><h3>Gezielt suchen</h3><p>Offene Stellen können nach Ressort, Standort und Beschäftigungsart eingegrenzt werden.</p></article>
-    </div>
+    <p class="lead">Ob Sie Zahlen prüfen, mit Gemeinden arbeiten oder technische Vorhaben begleiten möchten – in der Landesverwaltung bringen Sie Ihr Fachwissen in Entscheidungen ein, die den Alltag vor Ort prägen.</p>
   </section>
 
   <section class="section">
     <div class="section-header">
       <h2>Aktuelle Stellenangebote</h2>
-      <p>Nur Stellen mit noch offener Bewerbungsfrist werden hier als aktuell angezeigt.</p>
+      <p>Wählen Sie ein Arbeitsfeld oder einen Dienstort. Bei jeder Stelle finden Sie die Bewerbungsfrist und eine Ansprechstelle für Ihre Fragen.</p>
     </div>
     {offers.length > 0 ? (
       <Fragment>
         <form class="filter-bar" id="career-filter" data-role="career-filter">
           <div class="filter-bar__fields">
-            <label class="search-field"><span>Stichwort</span><input type="search" name="query" placeholder="z. B. Kultur, Presse oder Verwaltung" /></label>
+            <label class="search-field"><span>Stichwort</span><input type="search" name="query" placeholder="z. B. Finanzen oder Energie" /></label>
             <label class="search-field"><span>Ressort</span><select name="ressort"><option value="">Alle Ressorts</option>{ressorts.map((entry) => <option value={entry}>{entry}</option>)}</select></label>
             <label class="search-field"><span>Standort</span><select name="standort"><option value="">Alle Standorte</option>{standorte.map((entry) => <option value={entry}>{entry}</option>)}</select></label>
             <label class="search-field"><span>Beschäftigungsart</span><select name="employmentType"><option value="">Alle Arten</option>{employmentTypes.map((entry) => <option value={entry}>{entry}</option>)}</select></label>

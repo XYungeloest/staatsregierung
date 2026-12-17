@@ -40,6 +40,7 @@ export interface PeriodenFreigabe {
   grundlage: string | null;
   /** Redaktioneller Hinweis zur ausstehenden Freigabe (nicht öffentlich anzuzeigen). */
   hinweis?: string;
+  eingebrachtAm?: string;
 }
 
 export interface Nachtrag {
@@ -138,6 +139,10 @@ export function parsePeriodenRegister(value: unknown): PeriodenRegister {
     }
     if (freigabe.hinweis !== undefined && typeof freigabe.hinweis !== 'string') fehler(at, 'freigabe.hinweis ist kein Text');
 
+    if (freigabe.eingebrachtAm !== undefined && (typeof freigabe.eingebrachtAm !== 'string' || !DATUM_MUSTER.test(freigabe.eingebrachtAm))) {
+      fehler(at, 'ungültiges Einbringungsdatum');
+    }
+
     let rechtsgrundlage: Haushaltsperiode['rechtsgrundlage'];
     if (entry.rechtsgrundlage !== undefined) {
       const slug = isRecord(entry.rechtsgrundlage) ? entry.rechtsgrundlage.normSlug : undefined;
@@ -164,6 +169,7 @@ export function parsePeriodenRegister(value: unknown): PeriodenRegister {
         oeffentlich: freigabe.oeffentlich,
         datum: datum as string | null,
         grundlage: grundlage as string | null,
+        ...(typeof freigabe.eingebrachtAm === 'string' ? { eingebrachtAm: freigabe.eingebrachtAm } : {}),
         ...(typeof freigabe.hinweis === 'string' ? { hinweis: freigabe.hinweis } : {}),
       },
       ...(rechtsgrundlage ? { rechtsgrundlage } : {}),
@@ -399,7 +405,7 @@ export function getPeriodeStatusInfo(periode: Haushaltsperiode, options?: Pick<P
       info = {
         label: 'In parlamentarischer Beratung',
         tone: 'beratung',
-        text: 'Der Entwurf des Staatsrates wird in der Volkskammer beraten; die Ansätze können sich noch ändern.',
+        text: 'Der Staatsrat hat den Regierungsentwurf in die Volkskammer eingebracht. Die Abgeordneten können die Ansätze noch ändern.',
       };
       break;
     case 'beschlossen':

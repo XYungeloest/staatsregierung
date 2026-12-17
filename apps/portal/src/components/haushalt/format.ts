@@ -6,17 +6,7 @@ import { formatEuroAmount, formatEuroCompact, formatPercent } from '@ostrecht/sh
 
 export type ValueFormat = 'euro-compact' | 'euro' | 'percent' | 'number';
 
-export type OriginCode = 'O' | 'D' | 'S' | 'P';
-
 export type StatusTone = 'geltend' | 'entwurf' | 'beratung' | 'beschlossen' | 'historisch' | 'vorschau';
-
-/** Herkunftskennzeichen der Haushaltsdaten in öffentlicher Sprache. */
-export const ORIGIN_LABELS: Record<OriginCode, string> = {
-  O: 'amtliche Quelle',
-  D: 'rechnerisch abgeleitet',
-  S: 'Planungsannahme',
-  P: 'politische Festlegung',
-};
 
 const integerFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 const decimalFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });

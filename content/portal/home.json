@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Staatsportal",
     "title": "Ostdeutscher Freistaat",
-    "lead": "Informationen des Staatsrates zu Land, Behörden und politischen Vorhaben.",
+    "lead": "Finden Sie Ihre Gemeinde, informieren Sie sich über neue Regelungen und erfahren Sie, was der Staatsrat plant.",
     "image": "/images/ministerien/staatskanzlei.jpg",
     "imageAlt": "Blick über die Elbe auf das Regierungsviertel in Dresden",
     "searchLabel": "Was suchen Sie?",
@@ -35,6 +35,26 @@
     }
   ],
   "importantItems": [
+    {
+      "id": "haushalt-einbringung",
+      "title": "Doppelhaushalt 2027/2028",
+      "validFrom": "2026-12-17",
+      "validUntil": "2027-01-31",
+      "priority": 100,
+      "description": "Die Drucksachen der Volkskammer, Einzelpläne und Anlagen stehen zum Download bereit.",
+      "href": "/haushalt/2027-2028/downloads/",
+      "icon": "budget"
+    },
+    {
+      "id": "hilfe-selbstaendige",
+      "title": "Hilfe für Selbständige",
+      "validFrom": "2026-12-17",
+      "validUntil": "2027-03-31",
+      "priority": 90,
+      "description": "Welche Unterlagen Sie bei Krankheit oder Mutterschaft einreichen können und ab wann die Hilfe greift.",
+      "href": "/themen/gute-arbeit/#auswirkungen",
+      "icon": "topics"
+    },
     {
       "id": "aktuelle-regierung",
       "governmentSlug": "zweiter-staatsrat",

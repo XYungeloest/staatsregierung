@@ -68,7 +68,7 @@ export interface LegislativeProcedure {
 
 const CONTENT_ROOT = join(resolveRepositoryRoot(), 'content', 'gesetzgebung');
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
-const DOCUMENT_NUMBER_PATTERN = /^07\/\d{2}$/u;
+const DOCUMENT_NUMBER_PATTERN = /^0[78]\/\d{2}$/u;
 
 function fail(path: string, message: string): never {
   throw new PortalContentValidationError(`${path}: ${message}`);
@@ -105,7 +105,7 @@ function parseProcedure(value: unknown, path: string): LegislativeProcedure {
   const documentNumber = string(entry.documentNumber, `${path}.documentNumber`);
   const stage = string(entry.stage, `${path}.stage`) as LegislativeProcedureStage;
   if (!SLUG_PATTERN.test(slug)) fail(`${path}.slug`, 'muss ein technischer Slug sein');
-  if (!DOCUMENT_NUMBER_PATTERN.test(documentNumber)) fail(`${path}.documentNumber`, 'muss dem Muster 07/00 entsprechen');
+  if (!DOCUMENT_NUMBER_PATTERN.test(documentNumber)) fail(`${path}.documentNumber`, 'muss dem Muster 07/00 oder 08/00 entsprechen');
   if (!LEGISLATIVE_STAGES.includes(stage)) fail(`${path}.stage`, 'enthält eine unbekannte Verfahrensstufe');
 
   const scheduled = entry.nextScheduledReading
