@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 /**
  * Staging-Konfiguration für den gebauten OstRecht-Worker.
  *
- * Der Cloudflare-Adapter von Astro schreibt nach dem Build eine aufgelöste Konfiguration
+ * Der Postbuild schreibt aus der Cloudflare-Ausgabe eine aufgelöste Konfiguration
  * (apps/recht/dist/server/wrangler.json) ohne `env`-Abschnitt. `wrangler deploy --env staging`
  * fällt damit stillschweigend auf die Top-Level-Konfiguration zurück – also auf den produktiven
  * Worker `ostrecht-recht` mit produktiver D1 und R2. Dieses Skript erzeugt deshalb aus der

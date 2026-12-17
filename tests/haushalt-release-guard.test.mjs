@@ -229,8 +229,10 @@ test('Vorschau-Integration schreibt Marker und noindex-Regel und entfernt den Ma
   const logger = { info: (message) => logs.push(message) };
   const integration = haushaltVorschauIntegration({ vorschau: true, contentRoot: content });
   assert.equal(integration.name, 'haushalt-vorschau-marker');
-  integration.hooks['astro:config:done']({ config: { outDir: pathToFileURL(`${dist}/`), build: { client: pathToFileURL(`${client}/`) } } });
-  await integration.hooks['astro:build:done']({ logger });
+  const config = { outDir: pathToFileURL(`${dist}/`), build: { client: pathToFileURL(`${dist}/urspruenglich/`) } };
+  const dir = pathToFileURL(`${client}/`);
+  integration.hooks['astro:config:done']({ config });
+  await integration.hooks['astro:build:done']({ dir, logger });
   assert.deepEqual(readVorschauMarker(dist), { schema: 'haushalt-vorschau/1', vorschau: true, perioden: [GESPERRT] });
   const headers = readFileSync(join(client, '_headers'), 'utf8');
   assert.ok(headers.startsWith('/*\n  X-Content-Type-Options: nosniff\n'), 'bestehende Regeln bleiben erhalten');
@@ -244,8 +246,8 @@ test('Vorschau-Integration schreibt Marker und noindex-Regel und entfernt den Ma
   assert.equal(readFileSync(join(client, '_headers'), 'utf8').split(`/haushalt/${GESPERRT}/*`).length, 2);
 
   const ohne = haushaltVorschauIntegration({ vorschau: false, contentRoot: content });
-  ohne.hooks['astro:config:done']({ config: { outDir: pathToFileURL(`${dist}/`), build: { client: pathToFileURL(`${client}/`) } } });
-  await ohne.hooks['astro:build:done']({ logger });
+  ohne.hooks['astro:config:done']({ config });
+  await ohne.hooks['astro:build:done']({ dir, logger });
   assert.equal(existsSync(join(dist, VORSCHAU_MARKER)), false);
   assert.equal(check().modus, 'freigabe');
 });
