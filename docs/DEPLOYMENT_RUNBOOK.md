@@ -504,7 +504,9 @@ Zwei Stufen (`tests/visual.spec.ts`):
 Kanonische Plattform ist Linux: versioniert sind nur `-linux.png`-Baselines aus dem
 Playwright-Container. Auf macOS laufen dieselben Tests funktional (Seitenaufbau, Überlauf,
 Interaktion) ohne Pixelvergleich; `OSTRECHT_VISUAL_STRICT=1` erzwingt ihn. Die OstRecht-Motive
-zeigen den synthetischen Fixture-Bestand: ihre Baselines ändern sich mit dem Builder
+zeigen den synthetischen Fixture-Bestand. Beide Screenshot-Befehle wählen ihn auch lokal aus,
+einschließlich der letzten Stufe von `test:full`. Die vorangehenden Browser- und
+Barrierefreiheitstests laufen weiterhin standardmäßig am Vollbestand. Die Baselines ändern sich mit dem Builder
 `tests/helpers/fixture-corpus.ts` (dann einmal erneuern), nicht mit redaktionellen Änderungen unter
 `content/normen`. Bei einer beabsichtigten
 Oberflächenänderung wird die Suite zunächst rot – das ist ihr Zweck; die Baselines werden dann mit
