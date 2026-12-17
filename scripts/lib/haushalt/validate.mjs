@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 
+import { pruefeAnlagen } from './anlagen.mjs';
+import { ausgaberegel, VORLAGEN } from './legenden.mjs';
 import { istOeffentlicheFassung, oeffentlicheFassungVon, scanArtifact, veroeffentlichterName } from './artefakte.mjs';
 import {
   AUSGABE_HAUPTGRUPPEN,
@@ -141,7 +143,7 @@ export function validateSnapshotDirectory(directory, options = {}) {
   const gueltig = [];
   for (const [index, artefakt] of artefakte.entries()) {
     const quelldatei = artefakt?.quelldatei;
-    if (typeof quelldatei !== 'string' || quelldatei === '' || /[/\\]/u.test(quelldatei) || quelldatei.includes('..')) {
+    if (typeof quelldatei !== 'string' || !ausgaberegel(quelldatei)) {
       problems.add(`${MANIFEST_FILE}: artefakte[${index}] ohne gültige Herkunftsdatei (quelldatei)`);
       continue;
     }
@@ -152,6 +154,7 @@ export function validateSnapshotDirectory(directory, options = {}) {
     if (!quellHashes.has(quellPfad)) problems.add(`${MANIFEST_FILE}: Artefakt ${quelldatei} ist nicht als Quelldatei ${quellPfad} verzeichnet`);
     else problems.equal(artefakt.sha256, `${MANIFEST_FILE} artefakte ${quelldatei} sha256`, quellHashes.get(quellPfad), `${MANIFEST_FILE} quelldateien ${quellPfad}`, `Artefakt ${quelldatei}`);
     if (artefakt.status === 'uebernommen') {
+      if (ausgaberegel(quelldatei).grund) problems.add(`${quelldatei}: keine öffentliche Ausgabefassung`);
       const erwartet = veroeffentlichterName(quelldatei);
       if (artefakt.datei !== erwartet) {
         problems.add(`${MANIFEST_FILE}: Artefakt ${quelldatei} ist als „${String(artefakt.datei)}“ verzeichnet, veröffentlicht wird es als ${erwartet}`);
@@ -322,6 +325,20 @@ export function validateSnapshotDirectory(directory, options = {}) {
   const titelFiles = [...data.keys()].filter((path) => /^titel\/[^/]+\.json$/u.test(path));
   const fileCodes = titelFiles.map((path) => path.slice('titel/'.length, -'.json'.length)).sort();
   problems.check(deepEqual(fileCodes, [...epCodes].sort()), `titel/: Dateien ${JSON.stringify(fileCodes)} entsprechen nicht den Einzelplänen ${JSON.stringify([...epCodes].sort())}`);
+  if (manifest.quelle.korrekturvorlagen?.includes('K-10')) {
+    for (const referenz of ['vorlagen/Titel.json', 'vorlagen/index.html']) {
+      if (!quellnamen.has(referenz)) problems.add(`Referenz ${referenz} fehlt`);
+    }
+    const dokumente = data.get('gesetze.json').dokumente;
+    if (dokumente.length !== VORLAGEN.filter((v) => ziele.has(v.datei)).length) problems.add('gesetze.json: falsche Dokumentanzahl');
+    for (const v of VORLAGEN) {
+      const d = dokumente.find((entry) => entry.nr === v.nr);
+      if (!quellnamen.has(v.quelle) || !quellnamen.has(v.text) ||
+          (ziele.has(v.datei) ? d?.datei !== v.datei || d?.art !== v.art || d?.status !== v.status : d)) {
+        problems.add(`gesetze.json: Dokument ${v.nr} fehlt oder ist falsch zugeordnet`);
+      }
+    }
+  }
   const konzeptIds = new Set();
   const titelIds = new Set();
   const nummern = new Map();
@@ -459,6 +476,10 @@ function pruefeQuerverweise(problems, context) {
   const ruecklagen = data.get('ruecklagen.json');
   const personal = data.get('personal.json');
   const qualitaet = data.get('qualitaet.json');
+  if (manifest.quelle.korrekturvorlagen?.includes('K-10')) {
+    if (!manifest.artefakte.some((a) => a.quelldatei === 'vorlagen/Titel.json')) problems.add('Öffentliche Titelreferenz fehlt');
+    pruefeAnlagen(problems, context);
+  }
   const reformwirkungJahre = personal.reformwirkung?.jahre ?? [];
   const kapitelwirkung = personal.kapitelwirkung ?? [];
 
@@ -553,8 +574,8 @@ function pruefeQuerverweise(problems, context) {
   // Änderungen späterer Stufen (Sicherheitsreform, Endfassung, gegebenenfalls Steuerkorrektur) = Summe der Titel der Gruppe im Kapitel.
   for (const row of kapitelwirkung) {
     problems.equal(
-      row.nachher + row.sicherheitsreform + row.endfassung + (row.steuerkorrektur ?? 0),
-      'personal.json kapitelwirkung nachher + sicherheitsreform + endfassung und gegebenenfalls steuerkorrektur',
+      row.nachher + row.sicherheitsreform + row.endfassung + (row.steuerkorrektur ?? 0) + (row.abschluss ?? 0) + (row.einbringung ?? 0),
+      'personal.json kapitelwirkung nachher + sicherheitsreform + endfassung und alle weiteren Korrekturstufen',
       sumOf(`kg|${row.kapitel}|${row.gruppe}|${row.jahr}`),
       'Summe der Titel der Gruppe',
       `Kapitelwirkung ${row.kapitel}/${row.gruppe} ${row.jahr}`,

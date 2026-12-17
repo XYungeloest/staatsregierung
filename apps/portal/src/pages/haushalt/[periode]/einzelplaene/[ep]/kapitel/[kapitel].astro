@@ -95,7 +95,7 @@ const sammelLabel = (herkunft: OriginCode) => `${ORIGIN_LABELS[herkunft].charAt(
 const qualitaet = (['Ausgabe', 'Einnahme'] as Seite[])
   .map((seite) => ({ seite, zeilen: getQualitaetsZeilen(titel, seite, jahre, meta, freitexte, sammelLabel) }))
   .filter((gruppe) => gruppe.zeilen.length > 0);
-const herkunftCodes = (['O', 'D', 'S', 'P'] as OriginCode[]).filter((code) => titel.some((entry) => entry.herkunft === code));
+const herkunftCodes = (['O', 'D', 'S', 'P'] as OriginCode[]).filter((code) => qualitaet.some(({ zeilen }) => zeilen.some((zeile) => zeile.herkunft === code)));
 
 const exportMeta = {
   Periode: id,

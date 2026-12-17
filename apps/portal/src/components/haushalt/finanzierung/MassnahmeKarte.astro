@@ -4,6 +4,7 @@
  * Haushaltsjahre (Einnahmen, Einsparungen, Kosten, Nettoentlastung) aus dem Snapshot und der
  * Planungsstatus. Interne Kennungen erscheinen nicht.
  */
+import { slugifyId } from '../format.ts';
 import Amount from '../Amount.astro';
 import type { MassnahmeAnsicht } from './daten.ts';
 
@@ -16,7 +17,7 @@ interface Props {
 
 const { massnahme, haushaltsjahre, planungsstatus, kategorie } = Astro.props as Props;
 const { text, daten } = massnahme;
-const headingId = `massnahme-${massnahme.id.toLowerCase()}`;
+const headingId = `massnahme-${slugifyId(massnahme.text.titel)}`;
 const zeilen = [
   { key: 'einnahmen', label: 'Einnahmen' },
   { key: 'einsparungen', label: 'Einsparungen' },

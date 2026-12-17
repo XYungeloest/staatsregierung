@@ -191,6 +191,11 @@ export interface GesamtplanJahr {
   zinsen?: number;
   ruecklagenentnahme?: number;
   einnahmen_vor_finanzierung?: number;
+  einnahmen_bereinigt?: number;
+  ausgaben_bereinigt?: number;
+  saldo_vor_finanzierung?: number;
+  zweckentnahmen?: number;
+  nettokreditaufnahme?: number;
   haushaltsvolumen_baseline?: number;
   zufuehrung_baseline?: number;
   finanzierungssaldo_vor_ueberschussverwendung?: number;
@@ -432,11 +437,19 @@ export interface Verpflichtungsermaechtigung {
   ve: JahresWerte<number>;
   /** Voraussichtliche Fälligkeiten künftiger Jahre (keine Bewilligung). */
   faelligkeiten: JahresWerte<number>;
+  bindungen?: JahresWerte<JahresWerte<number>>;
   herkunft: string;
   hinweis: string;
 }
 
 export interface FinanzierungDatei extends SnapshotKopf {
+  finanzausgleich?: Array<{ jahr: number; nummer: number; kapitel: string; titel: string; zweck: string; bemessung: string; betrag: number }>;
+  durchlaufend?: Array<{ einnahme: string; ausgabe: string; teilbetrag: boolean; jahre: JahresWerte<number> }>;
+  berlin?: Array<{ jahr: number; est: number; ust: number; land: number; durchleitung: number }>;
+  ostticket?: Array<{ jahr: number; leistung: number; monat: number | null; titel: string; betrag: number }>;
+  handel?: Array<{ jahr: number; kosten: number; deckung: number; regional: number; davon_wp: number; sonstige_bestandsdeckung: number; ausgleich: number; kapital_und_investition: number }>;
+  wohnen?: Array<{ jahr: number; direkt: number; eigen: number; einbehalt: number; modernisierung: number; fertig: number }>;
+  wachstum?: Array<{ jahr: number; rate: string; index: string; erwerbstaetige: number }>;
   massnahmen: Finanzierungsmassnahme[];
   kreditfinanzierungsplan: Kreditfinanzierungsjahr[];
   finanzplan: Finanzplanjahr[];
@@ -499,6 +512,12 @@ export interface Fondsgegenposten {
 }
 
 export interface Wirtschaftsplanjahr {
+  betrieb?: number;
+  zins?: number;
+  tilgung?: number;
+  geschaeftsjahr?: number;
+  bilanzgewinn?: number;
+  gesamtdividende?: number;
   id: string;
   unternehmen: string;
   jahr: number;
@@ -592,6 +611,8 @@ export interface Kapitelwirkung {
    */
   endfassung: number;
   steuerkorrektur?: number;
+  abschluss?: number;
+  einbringung?: number;
 }
 
 /** Bezeichnung eines Rechtsstands der Vergleichs- und Versorgungsreihen (z. B. R0, A, A2, B, C). */
@@ -657,6 +678,7 @@ export interface Personalstrukturzeile {
 }
 
 export interface PersonalDatei extends SnapshotKopf {
+  stellenplan?: Array<{ kapitel: string; jahre: JahresWerte<{ stellen: number; planstellen: number; ueberleitung: number; bedarfHundertstel: number }> }>;
   stellen: {
     /** Modellierte Planäquivalente/VZÄ, keine gezählten Beschäftigten. */
     art: 'modellierte-planaequivalente';
@@ -718,6 +740,7 @@ export interface QualitaetDatei extends SnapshotKopf {
 }
 
 export interface GesetzDokument {
+  datei?: string;
   nr: string;
   titel: string;
   art: 'gesetzentwurf' | 'synopse' | 'verordnungsentwuerfe' | 'beschlussuebersicht' | string;

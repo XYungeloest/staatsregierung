@@ -278,8 +278,9 @@ export function readVerifiedSource(repoRoot, active, tracked) {
     }
   }
 
+  const anlagen = new Set(['dokumente/GESAMTPLAN.md', 'dokumente/DURCHLAUFENDE_POSTEN.md']);
   const readable = Object.keys(manifestHashes)
-    .filter((path) => path.startsWith('daten/') || path.startsWith('gesetze/') || path.startsWith('ausgabe/'))
+    .filter((path) => anlagen.has(path) || /^(?:daten|gesetze|ausgabe)\//u.test(path))
     .filter((path) => path !== datenManifestPath)
     .sort();
 

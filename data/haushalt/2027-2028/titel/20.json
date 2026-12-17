@@ -8,7 +8,7 @@
     "ve",
     "menge",
     "satz",
-    "erlaeuterung"
+    "herkunft"
   ],
   "titel": [
     {
@@ -22,18 +22,19 @@
       "gruppe": "011",
       "gruppe_bezeichnung": "Lohnsteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/01101@2027",
-          "betrag": 31790817663
+          "betrag": 31791178004,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/01101@2028",
-          "betrag": 34879671606
+          "betrag": 34944721494,
+          "herkunft": "S"
         }
       }
     },
@@ -48,18 +49,19 @@
       "gruppe": "012",
       "gruppe_bezeichnung": "Veranlagte Einkommensteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/01201@2027",
-          "betrag": 7183800462
+          "betrag": 7183800462,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/01201@2028",
-          "betrag": 7961141000
+          "betrag": 7976192859,
+          "herkunft": "S"
         }
       }
     },
@@ -74,18 +76,19 @@
       "gruppe": "013",
       "gruppe_bezeichnung": "Nicht veranlagte Steuern vom Ertrag",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/09901@2027",
-          "betrag": 2015956953
+          "betrag": 2015956953,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/09901@2028",
-          "betrag": 2172964924
+          "betrag": 2172964924,
+          "herkunft": "S"
         }
       }
     },
@@ -100,18 +103,19 @@
       "gruppe": "014",
       "gruppe_bezeichnung": "Körperschaftsteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/01401@2027",
-          "betrag": 5315040751
+          "betrag": 5314705481,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/01401@2028",
-          "betrag": 6238081055
+          "betrag": 6236923693,
+          "herkunft": "S"
         }
       }
     },
@@ -126,18 +130,19 @@
       "gruppe": "015",
       "gruppe_bezeichnung": "Umsatzsteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/01501@2027",
-          "betrag": 21636174430
+          "betrag": 21636174430,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/01501@2028",
-          "betrag": 22254294633
+          "betrag": 22254294633,
+          "herkunft": "S"
         }
       }
     },
@@ -152,20 +157,20 @@
       "gruppe": "015",
       "gruppe_bezeichnung": "Umsatzsteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "P Herkunftsländerregel; Bundesrechtsumsetzung fehlt",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Zuschläge im Rahmen der Umsatzsteuerverteilung (Finanzkraftausgleich) nach dem Referenzvektor 2025 der Herkunftsländer; die Herkunftsländer-FAG-Methode bleibt als politische Planungsannahme bestehen. Eine Änderung setzt eine Regelung des Simulationsbundes voraus.",
       "jahre": {
         "2027": {
           "id": "T.2001/01502@2027",
-          "betrag": 15304252090,
-          "erlaeuterung": "Zuschläge im Rahmen der Umsatzsteuerverteilung (Finanzkraftausgleich) nach dem Referenzvektor 2025 der Herkunftsländer; die Herkunftsländer-FAG-Methode bleibt als politische Planungsannahme bestehen. Eine Änderung setzt eine Regelung des Simulationsbundes voraus."
+          "betrag": 15475898820,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/01502@2028",
-          "betrag": 15611519527,
-          "erlaeuterung": "Zuschläge im Rahmen der Umsatzsteuerverteilung (Finanzkraftausgleich) nach dem Referenzvektor 2025 der Herkunftsländer; die Herkunftsländer-FAG-Methode bleibt als politische Planungsannahme bestehen. Eine Änderung setzt eine Regelung des Simulationsbundes voraus."
+          "betrag": 15813903012,
+          "herkunft": "S"
         }
       }
     },
@@ -180,18 +185,19 @@
       "gruppe": "017",
       "gruppe_bezeichnung": "Gewerbesteuerumlage",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/09902.g017@2027",
-          "betrag": 857697148
+          "betrag": 857697148,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2001/09902.g017@2028",
-          "betrag": 921075861
+          "betrag": 921075861,
+          "herkunft": "D"
         }
       }
     },
@@ -206,20 +212,20 @@
       "gruppe": "051",
       "gruppe_bezeichnung": "Vermögensteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Vermögensteuergesetz in der Fassung Sim-BGBl. 2026 I Nr. 86 Art. 1, Bewertungsgesetz Art. 2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Vermögensteuer nach dem verkündeten Vermögensteuergesetz (Sim-BGBl. 2026 I Nr. 86, ab 01.01.2027): 1 %, Freibeträge 3 Mio. EUR (Einzelveranlagung) bzw. 5 Mio. EUR (Zusammenveranlagung), Abschmelzung bis auf 0,5/1 Mio. EUR, produktives Betriebsvermögen bis 25 Mio. EUR außer Ansatz (§ 4d), zusätzlich 5 Mio. EUR ab 60 Jahren oder GdB 100 (§ 6 Abs. 3), Freigrenze 200.000 EUR für Körperschaften. Kasse 2027 ohne Vorauszahlung (§ 21), Rückstände 2028 ff.",
       "jahre": {
         "2027": {
           "id": "T.2001/05101@2027",
           "betrag": 441000000,
-          "erlaeuterung": "Vermögensteuer nach dem verkündeten Vermögensteuergesetz (Sim-BGBl. 2026 I Nr. 86, ab 01.01.2027): 1 %, Freibeträge 3 Mio. EUR (Einzelveranlagung) bzw. 5 Mio. EUR (Zusammenveranlagung), Abschmelzung bis auf 0,5/1 Mio. EUR, produktives Betriebsvermögen bis 25 Mio. EUR außer Ansatz (§ 4d), zusätzlich 5 Mio. EUR ab 60 Jahren oder GdB 100 (§ 6 Abs. 3), Freigrenze 200.000 EUR für Körperschaften. Kasse 2027 ohne Vorauszahlung (§ 21), Rückstände 2028 ff."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/05101@2028",
           "betrag": 1183887500,
-          "erlaeuterung": "Vermögensteuer nach dem verkündeten Vermögensteuergesetz (Sim-BGBl. 2026 I Nr. 86, ab 01.01.2027): 1 %, Freibeträge 3 Mio. EUR (Einzelveranlagung) bzw. 5 Mio. EUR (Zusammenveranlagung), Abschmelzung bis auf 0,5/1 Mio. EUR, produktives Betriebsvermögen bis 25 Mio. EUR außer Ansatz (§ 4d), zusätzlich 5 Mio. EUR ab 60 Jahren oder GdB 100 (§ 6 Abs. 3), Freigrenze 200.000 EUR für Körperschaften. Kasse 2027 ohne Vorauszahlung (§ 21), Rückstände 2028 ff."
+          "herkunft": "S"
         }
       }
     },
@@ -234,18 +240,19 @@
       "gruppe": "052",
       "gruppe_bezeichnung": "Erbschaftsteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/05201@2027",
-          "betrag": 1602774372
+          "betrag": 1602774372,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/05201@2028",
-          "betrag": 1728058453
+          "betrag": 1728058453,
+          "herkunft": "S"
         }
       }
     },
@@ -260,18 +267,19 @@
       "gruppe": "053",
       "gruppe_bezeichnung": "Grunderwerbsteuer",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/05301@2027",
-          "betrag": 3484137718
+          "betrag": 3484137718,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/05301@2028",
-          "betrag": 3785298591
+          "betrag": 3785298591,
+          "herkunft": "S"
         }
       }
     },
@@ -286,18 +294,19 @@
       "gruppe": "057",
       "gruppe_bezeichnung": "Lotteriesteuer",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/09902.g057@2027",
-          "betrag": 439028882
+          "betrag": 439028882,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2001/09902.g057@2028",
-          "betrag": 471820337
+          "betrag": 471820337,
+          "herkunft": "D"
         }
       }
     },
@@ -312,18 +321,19 @@
       "gruppe": "058",
       "gruppe_bezeichnung": "Andere Steuern nach dem Rennwett- und Lotteriegesetz",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/09902.g058@2027",
-          "betrag": 189120134
+          "betrag": 189120134,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2001/09902.g058@2028",
-          "betrag": 200166204
+          "betrag": 200166204,
+          "herkunft": "D"
         }
       }
     },
@@ -338,18 +348,19 @@
       "gruppe": "059",
       "gruppe_bezeichnung": "Feuerschutzsteuer",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/09902.g059@2027",
-          "betrag": 243154457
+          "betrag": 243154457,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2001/09902.g059@2028",
-          "betrag": 264505341
+          "betrag": 264505341,
+          "herkunft": "D"
         }
       }
     },
@@ -364,20 +375,20 @@
       "gruppe": "061",
       "gruppe_bezeichnung": "Biersteuer",
       "funktion": "821",
-      "herkunft": "O",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "Sim-BGBl. 2026 I Nr. 19 Art. 1 (Aufhebung des Biersteuergesetzes)",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Das Biersteuergesetz ist mit Wirkung vom 1. Juni 2026 aufgehoben (Sim-BGBl. 2026 I Nr. 19); der Titel bleibt nachrichtlich.",
       "jahre": {
         "2027": {
           "id": "T.2001/09902.g061@2027",
           "betrag": 0,
-          "erlaeuterung": "Das Biersteuergesetz ist mit Wirkung vom 1. Juni 2026 aufgehoben (Sim-BGBl. 2026 I Nr. 19); der Titel bleibt nachrichtlich."
+          "herkunft": "O"
         },
         "2028": {
           "id": "T.2001/09902.g061@2028",
           "betrag": 0,
-          "erlaeuterung": "Das Biersteuergesetz ist mit Wirkung vom 1. Juni 2026 aufgehoben (Sim-BGBl. 2026 I Nr. 19); der Titel bleibt nachrichtlich."
+          "herkunft": "O"
         }
       }
     },
@@ -392,18 +403,19 @@
       "gruppe": "093",
       "gruppe_bezeichnung": "Abgaben von Spielbanken",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/09902.g093@2027",
-          "betrag": 79700628
+          "betrag": 79700628,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2001/09902.g093@2028",
-          "betrag": 90074792
+          "betrag": 90074792,
+          "herkunft": "D"
         }
       }
     },
@@ -418,18 +430,19 @@
       "gruppe": "099",
       "gruppe_bezeichnung": "Sonstige steuerähnliche Abgaben",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2001/09902.g099@2027",
-          "betrag": 301241356
+          "betrag": 301241356,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2001/09902.g099@2028",
-          "betrag": 325984960
+          "betrag": 325984960,
+          "herkunft": "D"
         }
       }
     },
@@ -437,27 +450,27 @@
       "konzept_id": "T.2001/09903",
       "kapitel": "2001",
       "titel": "09903",
-      "zweckbestimmung": "Gemeindesteueranteile Berlins (Stadtstaat: Gewerbe-, Grund- und Gemeindeanteile an Gemeinschaftsteuern)",
+      "zweckbestimmung": "Anteile an der Einkommen- und Umsatzsteuer im Gebiet Berlins",
       "seite": "Einnahme",
       "hauptgruppe": "0",
       "obergruppe": "09",
       "gruppe": "099",
       "gruppe_bezeichnung": "Sonstige steuerähnliche Abgaben",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_rest",
-      "rechtsgrundlage": "Simulations-GG Art.106; jeweiliges Steuergesetz; Prognose W2",
+      "rechtsgrundlage": "Art. 106 GG, § 7 Gemeindefinanzreformgesetz",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Die Schätzung setzt die gebietsbezogene Anwendung der bundesgesetzlichen Sonderregelung auf den Freistaat als Rechtsnachfolger voraus. Die Abrechnung mit dem Bund steht aus. Die Grund- und Gewerbesteuer stehen der kreisfreien Stadt zu.",
       "jahre": {
         "2027": {
           "id": "T.2001/09903@2027",
-          "betrag": 5888500572,
-          "erlaeuterung": "Die Berliner kommunalen Steuern (Gewerbesteuer abzüglich Umlage, Grundsteuer, Gemeindeanteile an Einkommen- und Umsatzsteuer) fließen nach der Staatsfusion dem Kernhaushalt zu, weil Berlin als Stadtstaat keinen getrennten Gemeindehaushalt führt. Fortschreibung nach Steuerschätzung W2; die Berliner Bezirke werden aus dem Kernhaushalt finanziert (Kapitel 0302/0310).\n"
+          "betrag": 3280061203,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2001/09903@2028",
-          "betrag": 6380659719,
-          "erlaeuterung": "Die Berliner kommunalen Steuern (Gewerbesteuer abzüglich Umlage, Grundsteuer, Gemeindeanteile an Einkommen- und Umsatzsteuer) fließen nach der Staatsfusion dem Kernhaushalt zu, weil Berlin als Stadtstaat keinen getrennten Gemeindehaushalt führt. Fortschreibung nach Steuerschätzung W2; die Berliner Bezirke werden aus dem Kernhaushalt finanziert (Kapitel 0302/0310).\n"
+          "betrag": 3428593689,
+          "herkunft": "S"
         }
       }
     },
@@ -472,20 +485,20 @@
       "gruppe": "211",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen vom Bund",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Reales FAG als Referenz; Überleitung im Simulationsbundesrecht nicht nachgewiesen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Allgemeine BEZ nach dem Finanzausgleichsgesetz des Simulationsbundes; Fortführung der Ansprüche der Herkunftsländer für den gemeinsamen Empfänger (D-57, volle fiskalische Kontinuität).",
       "jahre": {
         "2027": {
           "id": "T.2002/21101@2027",
-          "betrag": 7087631831,
-          "erlaeuterung": "Allgemeine BEZ nach dem Finanzausgleichsgesetz des Simulationsbundes; Fortführung der Ansprüche der Herkunftsländer für den gemeinsamen Empfänger (D-57, volle fiskalische Kontinuität)."
+          "betrag": 7168417217,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2002/21101@2028",
-          "betrag": 7250774563,
-          "erlaeuterung": "Allgemeine BEZ nach dem Finanzausgleichsgesetz des Simulationsbundes; Fortführung der Ansprüche der Herkunftsländer für den gemeinsamen Empfänger (D-57, volle fiskalische Kontinuität)."
+          "betrag": 7345731653,
+          "herkunft": "S"
         }
       }
     },
@@ -500,18 +513,19 @@
       "gruppe": "211",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen vom Bund",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Reales FAG als Referenz; Überleitung im Simulationsbundesrecht nicht nachgewiesen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2002/21102@2027",
-          "betrag": 1456093025
+          "betrag": 1480981908,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2002/21102@2028",
-          "betrag": 1463530968
+          "betrag": 1491388637,
+          "herkunft": "S"
         }
       }
     },
@@ -526,18 +540,19 @@
       "gruppe": "211",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen vom Bund",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Reales FAG als Referenz; Überleitung im Simulationsbundesrecht nicht nachgewiesen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2002/21103@2027",
-          "betrag": 47334000
+          "betrag": 47334000,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2002/21103@2028",
-          "betrag": 47334000
+          "betrag": 47334000,
+          "herkunft": "S"
         }
       }
     },
@@ -552,18 +567,19 @@
       "gruppe": "211",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen vom Bund",
       "funktion": "821",
-      "herkunft": "O",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Finanzausgleichsgesetz (Sim) § 11 Abs. 3",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2002/21104@2027",
-          "betrag": 268000000
+          "betrag": 268000000,
+          "herkunft": "O"
         },
         "2028": {
           "id": "T.2002/21104@2028",
-          "betrag": 268000000
+          "betrag": 268000000,
+          "herkunft": "O"
         }
       }
     },
@@ -578,20 +594,21 @@
       "gruppe": "211",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen vom Bund",
       "funktion": "821",
-      "herkunft": "O",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Finanzausgleichsgesetz (Sim) § 11 Abs. 4",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Der Ansatz setzt die Fortführung der Zuweisungen für die bisherigen Länder voraus. Die Abstimmung mit dem Bund steht aus.",
+      "vermerk": "Die Sicherung des Ansatzes richtet sich nach § 11 Absatz 1 Nummer 12 und Absatz 5 und 6 des Haushaltsgesetzes.",
       "jahre": {
         "2027": {
           "id": "T.2002/21105@2027",
           "betrag": 401100000,
-          "erlaeuterung": "Einschließlich der Führungs-Sonder-BEZ von 401,1 Mio. EUR (D-57): Bestandsschutz bis 2031 ist Verhandlungsziel gegenüber dem Simulationsbund, keine behauptete Bundeszusage."
+          "herkunft": "O"
         },
         "2028": {
           "id": "T.2002/21105@2028",
           "betrag": 401100000,
-          "erlaeuterung": "Einschließlich der Führungs-Sonder-BEZ von 401,1 Mio. EUR (D-57): Bestandsschutz bis 2031 ist Verhandlungsziel gegenüber dem Simulationsbund, keine behauptete Bundeszusage."
+          "herkunft": "O"
         }
       }
     },
@@ -606,18 +623,19 @@
       "gruppe": "211",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen vom Bund",
       "funktion": "821",
-      "herkunft": "O",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Finanzausgleichsgesetz (Sim), Wortlaut 2022",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2002/21106@2027",
-          "betrag": 0
+          "betrag": 0,
+          "herkunft": "O"
         },
         "2028": {
           "id": "T.2002/21106@2028",
-          "betrag": 0
+          "betrag": 0,
+          "herkunft": "O"
         }
       }
     },
@@ -632,20 +650,20 @@
       "gruppe": "231",
       "gruppe_bezeichnung": "Sonstige Zuweisungen vom Bund",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Fortgeführte laufende Bundeszuweisungen der Herkunftsländer außerhalb der BEZ, insbesondere Kompensations- und Erstattungsleistungen; Einzelnachweis nach Bundesbescheiden.",
       "jahre": {
         "2027": {
           "id": "T.2002/23101@2027",
           "betrag": 720074041,
-          "erlaeuterung": "Fortgeführte laufende Bundeszuweisungen der Herkunftsländer außerhalb der BEZ, insbesondere Kompensations- und Erstattungsleistungen; Einzelnachweis nach Bundesbescheiden."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2002/23101@2028",
           "betrag": 656178122,
-          "erlaeuterung": "Fortgeführte laufende Bundeszuweisungen der Herkunftsländer außerhalb der BEZ, insbesondere Kompensations- und Erstattungsleistungen; Einzelnachweis nach Bundesbescheiden."
+          "herkunft": "S"
         }
       }
     },
@@ -653,25 +671,123 @@
       "konzept_id": "T.2003/11901",
       "kapitel": "2003",
       "titel": "11901",
-      "zweckbestimmung": "Erstattungen und Rückflüsse aus Bundes- und EU-Programmen",
+      "zweckbestimmung": "Rückflüsse aus abgeschlossenen Förderprogrammen",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Für Rückzahlungen außerhalb der laufenden Programmabrechnung.",
       "jahre": {
         "2027": {
           "id": "T.2003/11901@2027",
-          "betrag": 75600000
+          "betrag": 0,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2003/11901@2028",
-          "betrag": 80136000
+          "betrag": 0,
+          "herkunft": "S"
+        }
+      }
+    },
+    {
+      "konzept_id": "T.2003/23101",
+      "kapitel": "2003",
+      "titel": "23101",
+      "zweckbestimmung": "Laufende Zahlungen des Bundes für ressortübergreifende Programme",
+      "seite": "Einnahme",
+      "hauptgruppe": "2",
+      "obergruppe": "23",
+      "gruppe": "231",
+      "gruppe_bezeichnung": "Sonstige Zuweisungen vom Bund",
+      "funktion": "821",
+      "qualitaet": "S_rest",
+      "bindung": "zweckgebunden",
+      "rechtsgrundlage": "§§ 13, 17 LHO",
+      "finanzierung": "Abrechnung laufender Programme der Herkunftsländer nach Mittelgeber",
+      "erlaeuterung": "Zentrale Abrechnung fortgeführter Verwaltungs- und Förderaufgaben der Herkunftsländer, soweit keinem einzelnen Fachprogramm zuzurechnen. Die Abrechnung mit dem Mittelgeber steht aus.",
+      "vermerk": "Einnahmen sind je Programm nachzuweisen. Die für die einzelnen Leistungen geltenden Zweckbindungen und Rückzahlungsverpflichtungen sind zu beachten.",
+      "jahre": {
+        "2027": {
+          "id": "T.2003/23101@2027",
+          "betrag": 796854934,
+          "ve": 0,
+          "herkunft": "S"
+        },
+        "2028": {
+          "id": "T.2003/23101@2028",
+          "betrag": 710036725,
+          "ve": 0,
+          "herkunft": "S"
+        }
+      }
+    },
+    {
+      "konzept_id": "T.2003/23301",
+      "kapitel": "2003",
+      "titel": "23301",
+      "zweckbestimmung": "Eigenmittel der Stadt Berlin für gemeinsam abgerechnete Leistungen",
+      "seite": "Einnahme",
+      "hauptgruppe": "2",
+      "obergruppe": "23",
+      "gruppe": "233",
+      "gruppe_bezeichnung": "Sonstige Zuweisungen von Gemeinden und Gemeindeverbänden",
+      "funktion": "821",
+      "qualitaet": "S_rest",
+      "bindung": "zweckgebunden",
+      "rechtsgrundlage": "§ 4a Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO",
+      "finanzierung": "Berliner Eigenanteile nach Maßgabe der Verwaltungsvereinbarung.",
+      "erlaeuterung": "Kostenanteile der Stadt für Schulen, Kindertagesbetreuung und soziale Leistungen. Die Stadt behält die Realsteuern und stellt nur den nachgewiesenen Bedarf für die Auftragsabrechnung bereit.",
+      "vermerk": "Die Einnahmen sind für die in der Übersicht der durchlaufenden Posten ausgewiesenen Berliner Kostenanteile zweckgebunden. Nicht verbrauchte Beträge sind zurückzuzahlen.",
+      "jahre": {
+        "2027": {
+          "id": "T.2003/23301@2027",
+          "betrag": 2570877510,
+          "ve": 0,
+          "herkunft": "S"
+        },
+        "2028": {
+          "id": "T.2003/23301@2028",
+          "betrag": 2922092368,
+          "ve": 0,
+          "herkunft": "S"
+        }
+      }
+    },
+    {
+      "konzept_id": "T.2003/27101",
+      "kapitel": "2003",
+      "titel": "27101",
+      "zweckbestimmung": "Laufende Zahlungen der Europäischen Union für ressortübergreifende Programme",
+      "seite": "Einnahme",
+      "hauptgruppe": "2",
+      "obergruppe": "27",
+      "gruppe": "271",
+      "gruppe_bezeichnung": "Erstattungen von der EU",
+      "funktion": "821",
+      "qualitaet": "S_rest",
+      "bindung": "zweckgebunden",
+      "rechtsgrundlage": "§§ 13, 17 LHO",
+      "finanzierung": "Abrechnung laufender Programme der Herkunftsländer nach Mittelgeber",
+      "erlaeuterung": "Zentrale Abrechnung fortgeführter Verwaltungs- und Förderaufgaben der Herkunftsländer, soweit keinem einzelnen Fachprogramm zuzurechnen. Die Abrechnung mit dem Mittelgeber steht aus.",
+      "vermerk": "Einnahmen sind je Programm nachzuweisen. Die für die einzelnen Leistungen geltenden Zweckbindungen und Rückzahlungsverpflichtungen sind zu beachten.",
+      "jahre": {
+        "2027": {
+          "id": "T.2003/27101@2027",
+          "betrag": 100897548,
+          "ve": 0,
+          "herkunft": "S"
+        },
+        "2028": {
+          "id": "T.2003/27101@2028",
+          "betrag": 92480738,
+          "ve": 0,
+          "herkunft": "S"
         }
       }
     },
@@ -686,20 +802,20 @@
       "gruppe": "331",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen vom Bund",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "politisch",
-      "rechtsgrundlage": "Verwaltungsvereinbarungen mit dem Simulationsbund (Entwurf, Anlage Gesetzgebungspaket)",
+      "rechtsgrundlage": "Art. 104b, 104c, 104d und 91b GG; Verwaltungsvereinbarungen mit dem Bund (Entwurf, Anlage Gesetzgebungspaket)",
+      "erlaeuterung": "Prognose der investiven Bundesmittel aus fortgeführten Programmen der Herkunftsgebiete Berlin, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen nach Abzug bereits im Basishaushalt enthaltener Mittel (Altfinanzierung). Politisch akzeptierte Planungsgrundlage; die Zahlung setzt Verwaltungsvereinbarungen, Programmfortführung und förderfähige Mittelabrufe voraus (Verhandlungsrahmen im Gesetzgebungspaket). Den Einnahmen stehen bereits veranschlagte Investitionen gegenüber (Schulbau, Krankenhausfonds, Straßen); keine zweite Ausgabe. Ohne Mittel eines Sondervermögens Infrastruktur und Klimaneutralität, das im geltenden Bundesrecht nicht besteht (kein Art. 143h GG); die Minderung ist mit der Abschlussfassung veranschlagt.\n",
       "jahre": {
         "2027": {
           "id": "T.2003/33101@2027",
-          "betrag": 1729813129,
-          "erlaeuterung": "Prognose der investiven Bundesmittel aus fortgeführten Programmen der Herkunftsgebiete Berlin, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen nach Abzug bereits im Basishaushalt enthaltener Mittel (Altfinanzierung). Politisch akzeptierte Planungsgrundlage; die Zahlung setzt Verwaltungsvereinbarungen, Programmfortführung und förderfähige Mittelabrufe voraus (Verhandlungsrahmen im Gesetzgebungspaket). Den Einnahmen stehen bereits veranschlagte Investitionen gegenüber (Schulbau, Krankenhausfonds, Straßen); keine zweite Ausgabe.\n"
+          "betrag": 873893629,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2003/33101@2028",
-          "betrag": 1816388718,
-          "erlaeuterung": "Prognose der investiven Bundesmittel aus fortgeführten Programmen der Herkunftsgebiete Berlin, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen nach Abzug bereits im Basishaushalt enthaltener Mittel (Altfinanzierung). Politisch akzeptierte Planungsgrundlage; die Zahlung setzt Verwaltungsvereinbarungen, Programmfortführung und förderfähige Mittelabrufe voraus (Verhandlungsrahmen im Gesetzgebungspaket). Den Einnahmen stehen bereits veranschlagte Investitionen gegenüber (Schulbau, Krankenhausfonds, Straßen); keine zweite Ausgabe.\n"
+          "betrag": 960469218,
+          "herkunft": "S"
         }
       }
     },
@@ -714,20 +830,20 @@
       "gruppe": "331",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen vom Bund",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "politisch",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
+      "erlaeuterung": "Investive Bundesmittel aus den Brandenburger Originaltiteln (Gruppe 331) ohne Darlehen und ohne bereits im Basishaushalt verbliebene Anteile; titelgenaue Herleitung aus dem Regierungsentwurf 2027/28.",
       "jahre": {
         "2027": {
           "id": "T.2003/33102@2027",
           "betrag": 130876485,
-          "erlaeuterung": "Investive Bundesmittel aus den Brandenburger Originaltiteln (Gruppe 331) ohne Darlehen und ohne bereits im Basishaushalt verbliebene Anteile; titelgenaue Herleitung aus dem Regierungsentwurf 2027/28."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2003/33102@2028",
           "betrag": 143352602,
-          "erlaeuterung": "Investive Bundesmittel aus den Brandenburger Originaltiteln (Gruppe 331) ohne Darlehen und ohne bereits im Basishaushalt verbliebene Anteile; titelgenaue Herleitung aus dem Regierungsentwurf 2027/28."
+          "herkunft": "S"
         }
       }
     },
@@ -742,20 +858,20 @@
       "gruppe": "346",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen von der EU",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "politisch",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
+      "erlaeuterung": "EU- und Drittmittel (EFRE, ELER und sonstige Programme) der fünf Herkunftsgebiete nach Quellenmatrix; Abruf nach Programmvereinbarungen und Förderfähigkeitsnachweis.",
       "jahre": {
         "2027": {
           "id": "T.2003/34901@2027",
           "betrag": 512408823,
-          "erlaeuterung": "EU- und Drittmittel (EFRE, ELER und sonstige Programme) der fünf Herkunftsgebiete nach Quellenmatrix; Abruf nach Programmvereinbarungen und Förderfähigkeitsnachweis."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2003/34901@2028",
           "betrag": 437953609,
-          "erlaeuterung": "EU- und Drittmittel (EFRE, ELER und sonstige Programme) der fünf Herkunftsgebiete nach Quellenmatrix; Abruf nach Programmvereinbarungen und Förderfähigkeitsnachweis."
+          "herkunft": "S"
         }
       }
     },
@@ -770,18 +886,19 @@
       "gruppe": "346",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen von der EU",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "politisch",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
       "jahre": {
         "2027": {
           "id": "T.2003/34902@2027",
-          "betrag": 28110362
+          "betrag": 28110362,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2003/34902@2028",
-          "betrag": 23316377
+          "betrag": 23316377,
+          "herkunft": "S"
         }
       }
     },
@@ -796,19 +913,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
+      "erlaeuterung": "Verwaltungs-, Prüf- und Abrechnungskosten für den Mittelabruf der fortgeführten Bundes- und EU-Programme (1,5 % der Bruttoeinnahme).",
       "jahre": {
         "2027": {
           "id": "T.2003/54701@2027",
-          "betrag": 33633329,
-          "erlaeuterung": "Verwaltungs-, Prüf- und Abrechnungskosten für den Mittelabruf der fortgeführten Bundes- und EU-Programme (1,5 % der Bruttoeinnahme)."
+          "betrag": 20794537,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2003/54701@2028",
-          "betrag": 33815135,
-          "erlaeuterung": "Verwaltungs-, Prüf- und Abrechnungskosten für den Mittelabruf der fortgeführten Bundes- und EU-Programme (1,5 % der Bruttoeinnahme)."
+          "betrag": 20976342,
+          "herkunft": "S"
         }
       }
     },
@@ -823,17 +940,18 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "821",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
       "jahre": {
         "2027": {
           "id": "T.2003/54702@2027",
-          "betrag": 2384803
+          "betrag": 2384803,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2003/54702@2028",
-          "betrag": 2500035
+          "betrag": 2500035,
+          "herkunft": "S"
         }
       }
     },
@@ -848,20 +966,20 @@
       "gruppe": "546",
       "gruppe_bezeichnung": "Sonstige sächliche Ausgaben",
       "funktion": "831",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Verbleibender Sachausgabenanteil des Kapitels nach Veranschlagung der Zinsen. Er umfasst Kreditnebenkosten, Entgelte für Wertpapierverwahrung und Emission sowie die Zinsen für Kassenkredite. Im sächsischen Regierungsentwurf 2027/28 betragen allein die Zinsen für Kassenkredite und Darlehen öffentlicher Einrichtungen (Gruppe 571) rd. 8 % der Kreditmarktzinsen; der Ansatz ist im Einzelnen noch nicht nachgewiesen und darf nur für Ausgaben der Schuldenverwaltung verwendet werden.\n",
       "jahre": {
         "2027": {
           "id": "T.2005/54701.nebenkosten@2027",
           "betrag": 116576979,
-          "erlaeuterung": "Verbleibender Sachausgabenanteil des Kapitels nach Veranschlagung der Zinsen. Er umfasst Kreditnebenkosten, Entgelte für Wertpapierverwahrung und Emission sowie die Zinsen für Kassenkredite. Im sächsischen Regierungsentwurf 2027/28 betragen allein die Zinsen für Kassenkredite und Darlehen öffentlicher Einrichtungen (Gruppe 571) rd. 8 % der Kreditmarktzinsen; der Ansatz ist im Einzelnen noch nicht nachgewiesen und darf nur für Ausgaben der Schuldenverwaltung verwendet werden.\n"
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2005/54701.nebenkosten@2028",
           "betrag": 92237632,
-          "erlaeuterung": "Verbleibender Sachausgabenanteil des Kapitels nach Veranschlagung der Zinsen. Er umfasst Kreditnebenkosten, Entgelte für Wertpapierverwahrung und Emission sowie die Zinsen für Kassenkredite. Im sächsischen Regierungsentwurf 2027/28 betragen allein die Zinsen für Kassenkredite und Darlehen öffentlicher Einrichtungen (Gruppe 571) rd. 8 % der Kreditmarktzinsen; der Ansatz ist im Einzelnen noch nicht nachgewiesen und darf nur für Ausgaben der Schuldenverwaltung verwendet werden.\n"
+          "herkunft": "S"
         }
       }
     },
@@ -876,19 +994,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "831",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
+      "erlaeuterung": "Einmalige Umstellungskosten der gemeinsamen Anschlussfinanzierung und Laufzeitsteuerung (F12); die Zinsentlastung ist im Titel 575 01 enthalten.",
       "jahre": {
         "2027": {
           "id": "T.2005/54702@2027",
           "betrag": 3000000,
-          "erlaeuterung": "Einmalige Umstellungskosten der gemeinsamen Anschlussfinanzierung und Laufzeitsteuerung (F12); die Zinsentlastung ist im Titel 575 01 enthalten."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2005/54702@2028",
           "betrag": 1000000,
-          "erlaeuterung": "Einmalige Umstellungskosten der gemeinsamen Anschlussfinanzierung und Laufzeitsteuerung (F12); die Zinsentlastung ist im Titel 575 01 enthalten."
+          "herkunft": "S"
         }
       }
     },
@@ -903,22 +1021,22 @@
       "gruppe": "575",
       "gruppe_bezeichnung": "Zinsausgaben an sonstigen inländischen Kreditmarkt",
       "funktion": "831",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "vertraglich",
       "rechtsgrundlage": "LHO § 18; bestehende Kreditverträge und Wertpapiere",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Zinsausgaben für die Kreditmarktverschuldung des Kernhaushalts (Schuldenstand Ende 2027 rd. 150,0 Mrd. EUR, Ende 2028 rd. 149,5 Mrd. EUR). Grundlage sind die Zinsausgaben der sechs Herkunftshaushalte (3,308/3,797 Mrd. EUR), vermindert um die Wirkung der im Plan vermiedenen Anschlusskredite und um die Einsparung aus der gemeinsamen Liquiditäts- und Zinssteuerung (F12: 7,2 Mio. EUR jährlich). Die Zinsen wurden bisher anteilig in den Sachausgaben der Fachressorts geführt und sind mit der Umgliederung K-01 vollständig hier veranschlagt.\nDer Anstieg 2028 beruht auf den Zinsprofilen der Herkunftsländer (Anschlussfinanzierung zu höheren Marktzinsen); strukturelle Neuverschuldung entsteht nicht.\n",
       "vermerk": "Mehrausgaben dürfen aus Minderausgaben bei Titel 546 01 gedeckt werden; Einsparungen aus der Liquiditäts- und Zinssteuerung (F12) sind enthalten.",
       "jahre": {
         "2027": {
           "id": "T.2005/54701.zinsen@2027",
           "betrag": 3170260314,
-          "erlaeuterung": "Zinsausgaben für die Kreditmarktverschuldung des Kernhaushalts (Schuldenstand Ende 2027 rd. 150,0 Mrd. EUR, Ende 2028 rd. 149,5 Mrd. EUR). Grundlage sind die Zinsausgaben der sechs Herkunftshaushalte (3,308/3,797 Mrd. EUR), vermindert um die Wirkung der im Plan vermiedenen Anschlusskredite und um die Einsparung aus der gemeinsamen Liquiditäts- und Zinssteuerung (F12: 7,2 Mio. EUR jährlich). Die Zinsen wurden bisher anteilig in den Sachausgaben der Fachressorts geführt und sind mit der Umgliederung K-01 vollständig hier veranschlagt.\nDer Anstieg 2028 beruht auf den Zinsprofilen der Herkunftsländer (Anschlussfinanzierung zu höheren Marktzinsen); strukturelle Neuverschuldung entsteht nicht.\n"
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2005/54701.zinsen@2028",
           "betrag": 3442950653,
-          "erlaeuterung": "Zinsausgaben für die Kreditmarktverschuldung des Kernhaushalts (Schuldenstand Ende 2027 rd. 150,0 Mrd. EUR, Ende 2028 rd. 149,5 Mrd. EUR). Grundlage sind die Zinsausgaben der sechs Herkunftshaushalte (3,308/3,797 Mrd. EUR), vermindert um die Wirkung der im Plan vermiedenen Anschlusskredite und um die Einsparung aus der gemeinsamen Liquiditäts- und Zinssteuerung (F12: 7,2 Mio. EUR jährlich). Die Zinsen wurden bisher anteilig in den Sachausgaben der Fachressorts geführt und sind mit der Umgliederung K-01 vollständig hier veranschlagt.\nDer Anstieg 2028 beruht auf den Zinsprofilen der Herkunftsländer (Anschlussfinanzierung zu höheren Marktzinsen); strukturelle Neuverschuldung entsteht nicht.\n"
+          "herkunft": "D"
         }
       }
     },
@@ -933,20 +1051,20 @@
       "gruppe": "595",
       "gruppe_bezeichnung": "Tilgung von Kreditmarktmitteln",
       "funktion": "831",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "LHO § 18; Doppelhaushaltsgesetz § 2 Abs. 2",
+      "erlaeuterung": "Planmäßige Tilgung der übergegangenen Kreditmarktverbindlichkeiten; sie wird aus laufenden Einnahmen geleistet (Nettotilgung). Eine Anschlussfinanzierung ist nicht veranschlagt (Kapitel 2007 Titel 325 01); die gewöhnliche Umschuldung fälliger Altkredite steht nachrichtlich im Kreditfinanzierungsplan.",
       "jahre": {
         "2027": {
           "id": "T.K-04.2005.59501@2027",
           "betrag": 45922300,
-          "erlaeuterung": "Planmäßige Tilgung der übergegangenen Kreditmarktverbindlichkeiten; sie wird aus laufenden Einnahmen geleistet (Nettotilgung). Eine Anschlussfinanzierung ist nicht veranschlagt (Kapitel 2007 Titel 325 01); die gewöhnliche Umschuldung fälliger Altkredite steht nachrichtlich im Kreditfinanzierungsplan."
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.K-04.2005.59501@2028",
           "betrag": 455600000,
-          "erlaeuterung": "Planmäßige Tilgung der übergegangenen Kreditmarktverbindlichkeiten; sie wird aus laufenden Einnahmen geleistet (Nettotilgung). Eine Anschlussfinanzierung ist nicht veranschlagt (Kapitel 2007 Titel 325 01); die gewöhnliche Umschuldung fälliger Altkredite steht nachrichtlich im Kreditfinanzierungsplan."
+          "herkunft": "D"
         }
       }
     },
@@ -954,25 +1072,27 @@
       "konzept_id": "T.2007/11901.g111",
       "kapitel": "2007",
       "titel": "11101",
-      "zweckbestimmung": "Gebühren, sonstige Entgelte",
+      "zweckbestimmung": "Gebühren und Entgelte – Kredite, Rücklagen und Vorsorge",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "111",
       "gruppe_bezeichnung": "Gebühren, sonstige Entgelte",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für unvorhergesehene Einzelfälle.",
       "jahre": {
         "2027": {
           "id": "T.2007/11901.g111@2027",
-          "betrag": 346853324
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/11901.g111@2028",
-          "betrag": 326622973
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -980,25 +1100,27 @@
       "konzept_id": "T.2007/11901.g112",
       "kapitel": "2007",
       "titel": "11201",
-      "zweckbestimmung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
+      "zweckbestimmung": "Geldstrafen, Buß- und Zwangsgelder – Kredite, Rücklagen und Vorsorge",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "112",
       "gruppe_bezeichnung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für unvorhergesehene Einzelfälle.",
       "jahre": {
         "2027": {
           "id": "T.2007/11901.g112@2027",
-          "betrag": 111299019
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/11901.g112@2028",
-          "betrag": 105400133
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1006,25 +1128,27 @@
       "konzept_id": "T.2007/11901.g119",
       "kapitel": "2007",
       "titel": "11901",
-      "zweckbestimmung": "Sonstige Verwaltungseinnahmen",
+      "zweckbestimmung": "Zentrale Rückflüsse der Landeskasse",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Rückzahlungen aus abgeschlossenen Haushaltsjahren und Kostenersatz aus der zentralen Abwicklung der Landesfinanzen, soweit keinem Fachkapitel zuzuordnen. Einnahmen aus Glücksspielen sind gesondert ausgewiesen.",
       "jahre": {
         "2027": {
           "id": "T.2007/11901.g119@2027",
-          "betrag": 204646583
+          "betrag": 662798926,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/11901.g119@2028",
-          "betrag": 199350111
+          "betrag": 631373217,
+          "herkunft": "D"
         }
       }
     },
@@ -1039,18 +1163,19 @@
       "gruppe": "123",
       "gruppe_bezeichnung": "Einnahmen aus staatlichen Glücksspielen",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2007/11901.g123@2027",
-          "betrag": 98498851
+          "betrag": 98498851,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/11901.g123@2028",
-          "betrag": 95271150
+          "betrag": 95271150,
+          "herkunft": "D"
         }
       }
     },
@@ -1065,21 +1190,21 @@
       "gruppe": "234",
       "gruppe_bezeichnung": "Sonstige Zuweisungen von Sondervermögen",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "Versorgungsfondsgesetz Ost § 6 Abs. 6 bis 8 in der Fassung des RFNG Art. 2",
-      "vermerk": "Die Einnahme ist mit den Titeln 432 01 und 446 01 des Kapitels 2070/2071 verbunden; Vollzug erst nach Inkrafttreten des RFNG Art. 2 und Vorlage des versicherungsmathematischen Gutachtens (§ 6 Abs. 7 VFOG-E).",
+      "erlaeuterung": "Erstattung bereits im Kernhaushalt veranschlagter Versorgungs- und Beihilfeausgaben der dem Fonds zugeordneten Versorgungskohorten, nur in Höhe des Deckungsbedarfs des Haushaltsjahres (HG § 4 Abs. 2 und 3); nur als letztes Mittel, wenn übertragbare Rücklagen- und Fondsmittel nicht ausreichen (HG § 4 Abs. 3). Höchstens 750 Mio. EUR und die zugeordneten Ausgaben der Kohorte; nach geltendem Recht (§ 6 Abs. 1 VersFOG) bis 2035 ausgeschlossen. Voraussetzung ist der Nachweis der auskömmlichen Kapitaldeckung einschließlich 10 % Sicherheitsmarge; die Versorgungsreform (1,5 % je Dienstjahr, höchstens 60 %) ist in der Bewertung berücksichtigt. Erstattungen gehen nur zu Lasten des übergeleiteten Altvermögens.\n",
+      "vermerk": "Die Einnahme ist mit den Titeln 432 01 und 446 01 des Kapitels 2070/2071 verbunden; Vollzug erst nach Inkrafttreten des RFNG Art. 2 und Vorlage des versicherungsmathematischen Gutachtens (§ 6 Abs. 7 VersFOG in der Fassung des Rücklagen- und Fondsneuordnungsgesetzes).",
       "jahre": {
         "2027": {
           "id": "T.2007/23201@2027",
           "betrag": 0,
-          "erlaeuterung": "Erstattung bereits im Kernhaushalt veranschlagter Versorgungs- und Beihilfeausgaben der dem Fonds zugeordneten Versorgungskohorten, nur in Höhe des Deckungsbedarfs des Haushaltsjahres (HG § 4 Abs. 2 und 3); nur als letztes Mittel, wenn übertragbare Rücklagen- und Fondsmittel nicht ausreichen (HG § 4 Abs. 3). Höchstens 750 Mio. EUR und die zugeordneten Ausgaben der Kohorte; nach geltendem Recht (§ 6 Abs. 1 VersFOG) bis 2035 ausgeschlossen. Voraussetzung ist der Nachweis der auskömmlichen Kapitaldeckung einschließlich 10 % Sicherheitsmarge; die Versorgungsreform (1,5 % je Dienstjahr, höchstens 60 %) ist in der Bewertung berücksichtigt. Erstattungen gehen nur zu Lasten des übergeleiteten Altvermögens.\n"
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/23201@2028",
           "betrag": 0,
-          "erlaeuterung": "Erstattung bereits im Kernhaushalt veranschlagter Versorgungs- und Beihilfeausgaben der dem Fonds zugeordneten Versorgungskohorten, nur in Höhe des Deckungsbedarfs des Haushaltsjahres (HG § 4 Abs. 2 und 3); nur als letztes Mittel, wenn übertragbare Rücklagen- und Fondsmittel nicht ausreichen (HG § 4 Abs. 3). Höchstens 750 Mio. EUR und die zugeordneten Ausgaben der Kohorte; nach geltendem Recht (§ 6 Abs. 1 VersFOG) bis 2035 ausgeschlossen. Voraussetzung ist der Nachweis der auskömmlichen Kapitaldeckung einschließlich 10 % Sicherheitsmarge; die Versorgungsreform (1,5 % je Dienstjahr, höchstens 60 %) ist in der Bewertung berücksichtigt. Erstattungen gehen nur zu Lasten des übergeleiteten Altvermögens.\n"
+          "herkunft": "D"
         }
       }
     },
@@ -1094,21 +1219,21 @@
       "gruppe": "325",
       "gruppe_bezeichnung": "Schuldenaufnahmen auf dem sonstigen Kreditmarkt im Inland",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "Doppelhaushaltsgesetz 2027/2028 § 3 Abs. 2; LHO § 18",
       "finanzierung": "Vermögensbestand / Refinanzierung",
+      "erlaeuterung": "Nur die tatsächlich erforderliche Anschlussaufnahme nach der aktiven Finanzrechnung. Im Finanzrahmen c0-20261108-v2 waren 29.232.180 EUR (2027) vorgesehen; mit der Personalneuberechnung (K-02) entfällt die Anschlussaufnahme 2027, 2028 ist keine vorgesehen. Die planmäßigen Tilgungen (45.922.300 EUR 2027; 455.600.000 EUR 2028) werden vollständig aus laufenden Mitteln geleistet (Nettotilgung). Eine strukturelle Nettokreditaufnahme ist nicht veranschlagt. Die gewöhnliche Umschuldung fälliger Altkredite (rd. 12 Mrd. EUR jährlich) wird nachrichtlich im Kreditfinanzierungsplan dargestellt und ist nicht Teil der Einnahmen.\n",
       "jahre": {
         "2027": {
           "id": "T.2007/32501@2027",
           "betrag": 0,
-          "erlaeuterung": "Nur die tatsächlich erforderliche Anschlussaufnahme nach der aktiven Finanzrechnung. Im Finanzrahmen c0-20261108-v2 waren 29.232.180 EUR (2027) vorgesehen; mit der Personalneuberechnung (K-02) entfällt die Anschlussaufnahme 2027, 2028 ist keine vorgesehen. Die planmäßigen Tilgungen (45.922.300 EUR 2027; 455.600.000 EUR 2028) werden vollständig aus laufenden Mitteln geleistet (Nettotilgung). Eine strukturelle Nettokreditaufnahme ist nicht veranschlagt. Die gewöhnliche Umschuldung fälliger Altkredite (rd. 12 Mrd. EUR jährlich) wird nachrichtlich im Kreditfinanzierungsplan dargestellt und ist nicht Teil der Einnahmen.\n"
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/32501@2028",
           "betrag": 0,
-          "erlaeuterung": "Nur die tatsächlich erforderliche Anschlussaufnahme nach der aktiven Finanzrechnung. Im Finanzrahmen c0-20261108-v2 waren 29.232.180 EUR (2027) vorgesehen; mit der Personalneuberechnung (K-02) entfällt die Anschlussaufnahme 2027, 2028 ist keine vorgesehen. Die planmäßigen Tilgungen (45.922.300 EUR 2027; 455.600.000 EUR 2028) werden vollständig aus laufenden Mitteln geleistet (Nettotilgung). Eine strukturelle Nettokreditaufnahme ist nicht veranschlagt. Die gewöhnliche Umschuldung fälliger Altkredite (rd. 12 Mrd. EUR jährlich) wird nachrichtlich im Kreditfinanzierungsplan dargestellt und ist nicht Teil der Einnahmen.\n"
+          "herkunft": "D"
         }
       }
     },
@@ -1123,21 +1248,21 @@
       "gruppe": "356",
       "gruppe_bezeichnung": "Entnahmen aus Fonds und Stöcken",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "RFNG Art. 1 § 4 Abs. 3",
       "finanzierung": "Vermögensbestand / Refinanzierung",
+      "erlaeuterung": "Erstattungen aus übergeleiteten Sondervermögen (u. a. Schulbau-, Investitions- und Breitbandsondervermögen) für zweckgleiche, im Kernhaushalt veranschlagte Ausgaben; doppelte Verausgabung ist durch Sperre des Kernhaushaltsansatzes bei unmittelbarer Zahlung ausgeschlossen.",
       "jahre": {
         "2027": {
           "id": "T.2007/35601@2027",
-          "betrag": 688160132,
-          "erlaeuterung": "Erstattungen aus übergeleiteten Sondervermögen (u. a. Schulbau-, Investitions- und Breitbandsondervermögen) für zweckgleiche, im Kernhaushalt veranschlagte Ausgaben; doppelte Verausgabung ist durch Sperre des Kernhaushaltsansatzes bei unmittelbarer Zahlung ausgeschlossen."
+          "betrag": 955559495,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/35601@2028",
           "betrag": 609872935,
-          "erlaeuterung": "Erstattungen aus übergeleiteten Sondervermögen (u. a. Schulbau-, Investitions- und Breitbandsondervermögen) für zweckgleiche, im Kernhaushalt veranschlagte Ausgaben; doppelte Verausgabung ist durch Sperre des Kernhaushaltsansatzes bei unmittelbarer Zahlung ausgeschlossen."
+          "herkunft": "D"
         }
       }
     },
@@ -1152,18 +1277,19 @@
       "gruppe": "356",
       "gruppe_bezeichnung": "Entnahmen aus Fonds und Stöcken",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "RFNG Art. 1 § 4 Abs. 4",
       "jahre": {
         "2027": {
           "id": "T.2007/35602@2027",
-          "betrag": 0
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/35602@2028",
-          "betrag": 0
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1178,21 +1304,21 @@
       "gruppe": "359",
       "gruppe_bezeichnung": "Entnahmen aus sonstigen Rücklagen",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "Rücklagen- und Fondsneuordnungsgesetz Art. 1 § 3; Doppelhaushaltsgesetz § 4 Abs. 1",
       "finanzierung": "Vermögensbestand / Refinanzierung",
+      "erlaeuterung": "Entnahme der übergeleiteten allgemeinen Rücklagen der Herkunftsländer bis auf die Mindestliquidität von 1 Mrd. EUR (Anfangsbestand 2027 nach Rücklagenrevision 6,039 Mrd. EUR). 2028 keine weitere Entnahme. Der Vollzug setzt den Bestands- und Verpflichtungsabgleich nach § 2 RFNG voraus; der Ansatz ist eine Planungsannahme, kein Ist-Kassenbestand.\n",
       "jahre": {
         "2027": {
           "id": "T.2007/35901@2027",
           "betrag": 5039046889,
-          "erlaeuterung": "Entnahme der übergeleiteten allgemeinen Rücklagen der Herkunftsländer bis auf die Mindestliquidität von 1 Mrd. EUR (Anfangsbestand 2027 nach Rücklagenrevision 6,039 Mrd. EUR). 2028 keine weitere Entnahme. Der Vollzug setzt den Bestands- und Verpflichtungsabgleich nach § 2 RFNG voraus; der Ansatz ist eine Planungsannahme, kein Ist-Kassenbestand.\n"
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/35901@2028",
           "betrag": 0,
-          "erlaeuterung": "Entnahme der übergeleiteten allgemeinen Rücklagen der Herkunftsländer bis auf die Mindestliquidität von 1 Mrd. EUR (Anfangsbestand 2027 nach Rücklagenrevision 6,039 Mrd. EUR). 2028 keine weitere Entnahme. Der Vollzug setzt den Bestands- und Verpflichtungsabgleich nach § 2 RFNG voraus; der Ansatz ist eine Planungsannahme, kein Ist-Kassenbestand.\n"
+          "herkunft": "D"
         }
       }
     },
@@ -1207,21 +1333,21 @@
       "gruppe": "359",
       "gruppe_bezeichnung": "Entnahmen aus sonstigen Rücklagen",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "RFNG Art. 1 § 4; Anlage 2",
       "finanzierung": "Vermögensbestand / Refinanzierung",
+      "erlaeuterung": "Zweckgleiche Finanzierung bereits veranschlagter Ausgaben aus übergeleiteten Zweckrücklagen der Herkunftsländer; positionsgenau im Verwendungsplan (Anlage Rücklagen und Fonds) mit Zielkapitel und Gegenposten nachgewiesen.",
       "jahre": {
         "2027": {
           "id": "T.2007/35902@2027",
           "betrag": 1391763476,
-          "erlaeuterung": "Zweckgleiche Finanzierung bereits veranschlagter Ausgaben aus übergeleiteten Zweckrücklagen der Herkunftsländer; positionsgenau im Verwendungsplan (Anlage Rücklagen und Fonds) mit Zielkapitel und Gegenposten nachgewiesen."
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/35902@2028",
-          "betrag": 373071280,
-          "erlaeuterung": "Zweckgleiche Finanzierung bereits veranschlagter Ausgaben aus übergeleiteten Zweckrücklagen der Herkunftsländer; positionsgenau im Verwendungsplan (Anlage Rücklagen und Fonds) mit Zielkapitel und Gegenposten nachgewiesen."
+          "betrag": 736514495,
+          "herkunft": "D"
         }
       }
     },
@@ -1236,20 +1362,78 @@
       "gruppe": "359",
       "gruppe_bezeichnung": "Entnahmen aus sonstigen Rücklagen",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "RFNG Art. 1 § 5",
+      "erlaeuterung": "Nach Aufhebung erledigter landesrechtlicher Zweckbindungen frei gewordene Reste (Fondsneuordnung); Freigabe nach schriftlicher Feststellung und Zustimmung des Haushaltsausschusses.",
       "jahre": {
         "2027": {
           "id": "T.2007/35903@2027",
           "betrag": 0,
-          "erlaeuterung": "Nach Aufhebung erledigter landesrechtlicher Zweckbindungen frei gewordene Reste (Fondsneuordnung); Freigabe nach schriftlicher Feststellung und Zustimmung des Haushaltsausschusses."
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/35903@2028",
+          "betrag": 48253528,
+          "herkunft": "D"
+        }
+      }
+    },
+    {
+      "konzept_id": "T.K-08.2007.88399",
+      "kapitel": "2007",
+      "titel": "88399",
+      "zweckbestimmung": "Konjunkturpolitische Investitionszuweisungen an Gemeinden und Gemeindeverbände",
+      "seite": "Ausgabe",
+      "hauptgruppe": "8",
+      "obergruppe": "88",
+      "gruppe": "883",
+      "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
+      "funktion": "851",
+      "qualitaet": "S_fachmodell",
+      "bindung": "gesetzlich",
+      "rechtsgrundlage": "§ 42 der Ostdeutschen Haushaltsordnung",
+      "finanzierung": "Keine eigenständige Kreditermächtigung.",
+      "vermerk": "Ausgaben nur mit Zustimmung der Volkskammer nach § 42 der Ostdeutschen Haushaltsordnung und bis zur Höhe tatsächlich verfügbarer Einnahmen aus der Konjunkturausgleichsrücklage oder zulässiger Kredite.",
+      "jahre": {
+        "2027": {
+          "id": "T.K-08.2007.88399@2027",
           "betrag": 0,
-          "erlaeuterung": "Nach Aufhebung erledigter landesrechtlicher Zweckbindungen frei gewordene Reste (Fondsneuordnung); Freigabe nach schriftlicher Feststellung und Zustimmung des Haushaltsausschusses."
+          "herkunft": "D"
+        },
+        "2028": {
+          "id": "T.K-08.2007.88399@2028",
+          "betrag": 0,
+          "herkunft": "D"
+        }
+      }
+    },
+    {
+      "konzept_id": "T.K-08.2007.89199",
+      "kapitel": "2007",
+      "titel": "89199",
+      "zweckbestimmung": "Konjunkturpolitische Investitionszuschüsse an öffentliche Unternehmen",
+      "seite": "Ausgabe",
+      "hauptgruppe": "8",
+      "obergruppe": "89",
+      "gruppe": "891",
+      "gruppe_bezeichnung": "Zuschüsse für Investitionen an öffentliche Unternehmen",
+      "funktion": "851",
+      "qualitaet": "S_fachmodell",
+      "bindung": "gesetzlich",
+      "rechtsgrundlage": "§ 42 der Ostdeutschen Haushaltsordnung",
+      "finanzierung": "Keine eigenständige Kreditermächtigung.",
+      "vermerk": "Ausgaben nur mit Zustimmung der Volkskammer nach § 42 der Ostdeutschen Haushaltsordnung und bis zur Höhe tatsächlich verfügbarer Einnahmen aus der Konjunkturausgleichsrücklage oder zulässiger Kredite.",
+      "jahre": {
+        "2027": {
+          "id": "T.K-08.2007.89199@2027",
+          "betrag": 0,
+          "herkunft": "D"
+        },
+        "2028": {
+          "id": "T.K-08.2007.89199@2028",
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1264,20 +1448,20 @@
       "gruppe": "919",
       "gruppe_bezeichnung": "Zuführungen an sonstige Rücklagen",
       "funktion": "851",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Besondere Finanzierungsausgaben der Herkunftshaushalte (überwiegend Berlin, Sachsen-Anhalt und Mecklenburg-Vorpommern): Zuführungen an Rücklagen und Vorsorgemittel sowie die Rücknahme nicht konkretisierter globaler Minderausgaben (D-34), bisher 2,186 Mrd. EUR (2027) und 1,005 Mrd. EUR (2028). Der Sammelansatz enthielt zudem die planmäßige Tilgung (HG 9 der Herkunftshaushalte einschließlich Tilgung); sie ist im Kapitel 2005 Titel 595 01 veranschlagt. Die übrigen Mittel werden für die gesetzliche Vorsorgezuführung benötigt und gehen vollständig in der Versorgungspauschale nach § 4 VersFOG auf (Kapitel 2070 Titel 634 01, HG § 4 Abs. 3a); kein Ansatz mehr.\n",
       "jahre": {
         "2027": {
           "id": "T.2007/91901@2027",
           "betrag": 0,
-          "erlaeuterung": "Besondere Finanzierungsausgaben der Herkunftshaushalte (überwiegend Berlin, Sachsen-Anhalt und Mecklenburg-Vorpommern): Zuführungen an Rücklagen und Vorsorgemittel sowie die Rücknahme nicht konkretisierter globaler Minderausgaben (D-34), bisher 2,186 Mrd. EUR (2027) und 1,005 Mrd. EUR (2028). Der Sammelansatz enthielt zudem die planmäßige Tilgung (HG 9 der Herkunftshaushalte einschließlich Tilgung); sie ist im Kapitel 2005 Titel 595 01 veranschlagt. Die übrigen Mittel werden für die gesetzliche Vorsorgezuführung benötigt und gehen vollständig in der Versorgungspauschale nach § 4 VersFOG auf (Kapitel 2070 Titel 634 01, HG § 4 Abs. 3a); kein Ansatz mehr.\n"
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2007/91901@2028",
           "betrag": 0,
-          "erlaeuterung": "Besondere Finanzierungsausgaben der Herkunftshaushalte (überwiegend Berlin, Sachsen-Anhalt und Mecklenburg-Vorpommern): Zuführungen an Rücklagen und Vorsorgemittel sowie die Rücknahme nicht konkretisierter globaler Minderausgaben (D-34), bisher 2,186 Mrd. EUR (2027) und 1,005 Mrd. EUR (2028). Der Sammelansatz enthielt zudem die planmäßige Tilgung (HG 9 der Herkunftshaushalte einschließlich Tilgung); sie ist im Kapitel 2005 Titel 595 01 veranschlagt. Die übrigen Mittel werden für die gesetzliche Vorsorgezuführung benötigt und gehen vollständig in der Versorgungspauschale nach § 4 VersFOG auf (Kapitel 2070 Titel 634 01, HG § 4 Abs. 3a); kein Ansatz mehr.\n"
+          "herkunft": "S"
         }
       }
     },
@@ -1292,20 +1476,20 @@
       "gruppe": "919",
       "gruppe_bezeichnung": "Zuführungen an sonstige Rücklagen",
       "funktion": "851",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
       "rechtsgrundlage": "Doppelhaushaltsgesetz § 4 Abs. 5, § 7 Abs. 4",
-      "vermerk": "Ein im Vollzug entstehender Überschuss vermindert vorrangig die Entnahmen nach § 4 Abs. 2 und 3 HG (§ 4 Abs. 5 HG).",
+      "erlaeuterung": "Zuführung eines rechnerischen Planüberschusses an die Liquiditätsrücklage nach der Finanzierungsregel des Finanzrahmens (c0-v2: 311.191.306 EUR 2028). Weil Entnahmen aus Rücklagen, Sondervermögen und dem Versorgungsfonds nur in Höhe des Deckungsbedarfs veranschlagt sind (HG § 4 Abs. 2 und 3), entsteht 2027 und 2028 kein aus Entnahmen finanzierter Überschuss; die Risikovorsorge nach § 7 Abs. 4 HG bilden die nicht veranschlagten Entnahmereserven (§ 4 Abs. 2a HG).",
+      "vermerk": "Ein Überschuss im Vollzug mindert vorrangig die Entnahmen aus der allgemeinen Rücklage, den Zweckrücklagen und den Sondervermögen (§ 4 Abs. 1 und 2 HG) und dient der Tilgung; der Rest fließt der allgemeinen Rücklage zu (§ 4 Abs. 5 HG).",
       "jahre": {
         "2027": {
           "id": "T.2007/91902@2027",
-          "betrag": 12339435,
-          "erlaeuterung": "Planüberschuss 2027 aus Steuermehreinnahmen nach Wegfall aller kürzbaren Entnahmen (HG § 4 Abs. 5); Entnahme der allgemeinen Rücklage nach der Finanzierungsregel des Finanzrahmens."
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2007/91902@2028",
           "betrag": 0,
-          "erlaeuterung": "Zuführung eines rechnerischen Planüberschusses an die Liquiditätsrücklage nach der Finanzierungsregel des Finanzrahmens (c0-v2: 311.191.306 EUR 2028). Weil Entnahmen aus Rücklagen, Sondervermögen und dem Versorgungsfonds nur in Höhe des Deckungsbedarfs veranschlagt sind (HG § 4 Abs. 2 und 3), entsteht 2027 und 2028 kein aus Entnahmen finanzierter Überschuss; die Risikovorsorge nach § 7 Abs. 4 HG bilden die nicht veranschlagten Entnahmereserven (§ 4 Abs. 2a HG)."
+          "herkunft": "D"
         }
       }
     },
@@ -1320,22 +1504,22 @@
       "gruppe": "432",
       "gruppe_bezeichnung": "Versorgungsbezüge der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "018",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Ostdeutsches Beamtenversorgungsgesetz; Entwurf Drs. 08/13 (§ 107: 1,5 % je Dienstjahr, höchstens 60 %, auch laufende Versorgung)",
+      "rechtsgrundlage": "Ostdeutsches Beamtenversorgungsgesetz in der Fassung des Dienstrechtsneuordnungsgesetzes vom 14.12.2026 (OGVBl. 2026 Nr. 100), insbesondere § 107 (1,5 % je Dienstjahr, höchstens 60 %, auch laufende Versorgung)",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Ruhegehälter und Hinterbliebenenbezüge der übergeleiteten Versorgungsempfängerinnen und -empfänger aller Herkunftsländer. Basis sind die Versorgungsansätze der Herkunftshaushalte (Basisbereinigung K-02a). Die Neuberechnung nach dem Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100) (neue Grundgehaltstabellen, § 107: 1,5 % je Dienstjahr, höchstens 60 %, Mindestversorgung, laufende Hinterbliebenenbezüge ohne Neuberechnung) ist im Versorgungsmodell enthalten (K-02b); die bisherige pauschale 60-%-Vorbuchung ist ersetzt, nicht zusätzlich abgezogen. Eine Erstattung aus dem Versorgungsfonds Ost (Kapitel 2007 Titel 234 01) ist nicht veranschlagt; sie ist nur nach HG § 4 Abs. 2a Satz 2 als letztes Mittel zulässig (HG § 4 Abs. 3; § 6 Abs. 6 bis 8 VersFOG in der Fassung des RFNG).\n",
       "vermerk": "Mehreinnahmen aus der Erstattung des Versorgungsfonds (Kapitel 2007 Titel 234 01) dienen der Deckung dieses Titels.",
       "jahre": {
         "2027": {
           "id": "T.2070/43201@2027",
           "betrag": 4434139635,
-          "erlaeuterung": "Ruhegehälter und Hinterbliebenenbezüge der übergeleiteten Versorgungsempfängerinnen und -empfänger aller Herkunftsländer. Basis sind die Versorgungsansätze der Herkunftshaushalte (Basisbereinigung K-02a). Die Neuberechnung nach dem Entwurf Drs. 08/13 (neue Grundgehaltstabellen, § 107: 1,5 % je Dienstjahr, höchstens 60 %, Mindestversorgung, laufende Hinterbliebenenbezüge ohne Neuberechnung) ist im Versorgungsmodell enthalten (K-02b); die bisherige pauschale 60-%-Vorbuchung ist ersetzt, nicht zusätzlich abgezogen. Eine Erstattung aus dem Versorgungsfonds Ost (Kapitel 2007 Titel 234 01) ist nur als letztes Mittel nach Bedarf veranschlagt (HG § 4 Abs. 3; § 6 Abs. 6 bis 8 VersFOG in der Fassung des RFNG).\n"
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2070/43201@2028",
           "betrag": 4768511190,
-          "erlaeuterung": "Ruhegehälter und Hinterbliebenenbezüge der übergeleiteten Versorgungsempfängerinnen und -empfänger aller Herkunftsländer. Basis sind die Versorgungsansätze der Herkunftshaushalte (Basisbereinigung K-02a). Die Neuberechnung nach dem Entwurf Drs. 08/13 (neue Grundgehaltstabellen, § 107: 1,5 % je Dienstjahr, höchstens 60 %, Mindestversorgung, laufende Hinterbliebenenbezüge ohne Neuberechnung) ist im Versorgungsmodell enthalten (K-02b); die bisherige pauschale 60-%-Vorbuchung ist ersetzt, nicht zusätzlich abgezogen. Eine Erstattung aus dem Versorgungsfonds Ost (Kapitel 2007 Titel 234 01) ist nur als letztes Mittel nach Bedarf veranschlagt (HG § 4 Abs. 3; § 6 Abs. 6 bis 8 VersFOG in der Fassung des RFNG).\n"
+          "herkunft": "S"
         }
       }
     },
@@ -1350,21 +1534,50 @@
       "gruppe": "634",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Sondervermögen",
       "funktion": "018",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "Versorgungsfondsgesetz Ost § 4 (OGVBl. 2026 Nr. 82 Art. 5, Art. 12)",
-      "vermerk": "Ausgabebefugnis nach der Rechtsverordnung nach § 4 Abs. 3 VersFOG; bis zu ihrem Erlass nach der Quote dieses Ansatzes. Interne Zuweisung, in der konsolidierten Darstellung zu eliminieren (Gegenposten Wirtschaftsplan Versorgungsfonds Ost).",
+      "erlaeuterung": "Abschläge nach § 3 Abs. 3 der Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112): 24,9 % (2027) bzw. 25,2 % (ab 2028) der ruhegehaltfähigen Dienstbezüge, 17,8 % für ab 2027 erstmals nach den Besoldungsordnungen O und R Berufene; einschließlich der Beamtinnen und Beamten auf Widerruf mit versorgungswirksamem Vorbereitungsdienst. Jahresabrechnung nach § 4 Abs. 2 (Fehlbeträge bis 31. Juli des Folgejahres, Überzahlungen werden verrechnet); 2028 einschließlich der Verrechnung der Überzahlung 2027.",
+      "vermerk": "Ausgabebefugnis nach der Versorgungspauschalenverordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 112). Abschläge auf im Voraus gezahlte Januarbezüge werden für das neue Haushaltsjahr gebucht (§ 72 Abs. 4 Nr. 3 und Abs. 6 der Haushaltsordnung). Interne Zuweisung, in der konsolidierten Darstellung zu eliminieren (Gegenposten Wirtschaftsplan Versorgungsfonds Ost).",
       "jahre": {
         "2027": {
           "id": "T.K-04.2070.63401@2027",
-          "betrag": 2728402633,
-          "erlaeuterung": "Pflichtzuführung für alle aktiven Beamtinnen, Beamten, Richterinnen und Richter ab 1. Januar 2027 (§ 4 Abs. 1 VersFOG, Art. 12 OGVBl. 2026 Nr. 82). Bemessung nach den Normalkosten der ab 2027 erdienten Anwartschaften einschließlich Beihilfe (§ 4 Abs. 2 VersFOG) auf Grundlage der Dienstrechtsneuordnung (Drs. 08/13: 1,5 % je Dienstjahr, höchstens 60 %). Die fortgeführten Vorsorgezuführungen der Herkunftshaushalte (bisher 2007/919 01) gehen in der Pauschale auf."
+          "betrag": 2749783711,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.K-04.2070.63401@2028",
-          "betrag": 2758921677,
-          "erlaeuterung": "Pflichtzuführung für alle aktiven Beamtinnen, Beamten, Richterinnen und Richter ab 1. Januar 2027 (§ 4 Abs. 1 VersFOG, Art. 12 OGVBl. 2026 Nr. 82). Bemessung nach den Normalkosten der ab 2027 erdienten Anwartschaften einschließlich Beihilfe (§ 4 Abs. 2 VersFOG) auf Grundlage der Dienstrechtsneuordnung (Drs. 08/13: 1,5 % je Dienstjahr, höchstens 60 %). Die fortgeführten Vorsorgezuführungen der Herkunftshaushalte (bisher 2007/919 01) gehen in der Pauschale auf."
+          "betrag": 2750992230,
+          "herkunft": "S"
+        }
+      }
+    },
+    {
+      "konzept_id": "T.K-07.2070.63402",
+      "kapitel": "2070",
+      "titel": "63402",
+      "zweckbestimmung": "Nachzuführung der Versorgungspauschale für Dienstzeiten vom 15. Oktober bis 31. Dezember 2026",
+      "seite": "Ausgabe",
+      "hauptgruppe": "6",
+      "obergruppe": "63",
+      "gruppe": "634",
+      "gruppe_bezeichnung": "Sonstige Zuweisungen an Sondervermögen",
+      "funktion": "018",
+      "qualitaet": "S_fachmodell",
+      "bindung": "gesetzlich",
+      "rechtsgrundlage": "§ 1 Abs. 3 Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112); § 4 Versorgungsfondsgesetz Ost",
+      "erlaeuterung": "Bewertung zum 31. Dezember 2026, Zuführung bis 31. Juli 2027; durch Zuführungen nach bisherigem Recht im Jahr 2026 gedeckte Beträge sind angerechnet.",
+      "vermerk": "Interne Zuweisung, in der konsolidierten Darstellung zu eliminieren (Gegenposten Wirtschaftsplan Versorgungsfonds Ost).",
+      "jahre": {
+        "2027": {
+          "id": "T.K-07.2070.63402@2027",
+          "betrag": 109808781,
+          "herkunft": "D"
+        },
+        "2028": {
+          "id": "T.K-07.2070.63402@2028",
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1379,21 +1592,21 @@
       "gruppe": "446",
       "gruppe_bezeichnung": "Beihilfen für Versorgungsempfängerinnen, Versorgungsempfänger und dergleichen",
       "funktion": "018",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "P: 1,5% je Dienstjahr, höchstens60% auch Bestand; Beihilfe ungekürzt",
+      "rechtsgrundlage": "§ 80 Abs. 12 OstBG; Art. 9 Abs. 6 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); Ostdeutsche Beihilfeverordnung",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Beihilfen nach den Beihilfevorschriften für Versorgungsempfängerinnen und -empfänger. Basis sind die Beihilfeansätze der Herkunftshaushalte (Basisbereinigung K-02a); Eigenbeteiligung 20 % nach § 80 Abs. 12 OstBG mit gesetzlicher Belastungsgrenze von 1,5 % der Versorgungsbezüge (Art. 9 Abs. 6 Dienstrechtsneuordnungsgesetz, K-02b); Wegfall der bisherigen Eigenbeteiligungen und des Selbstbehalts sowie Belastungsgrenze für schwerwiegend chronisch Kranke nach der zur Verkündung vorgesehenen Änderung der Ostdeutschen Beihilfeverordnung (K-07).",
       "jahre": {
         "2027": {
           "id": "T.2071/44601@2027",
-          "betrag": 1091546615,
-          "erlaeuterung": "Beihilfen nach den Beihilfevorschriften für Versorgungsempfängerinnen und -empfänger. Basis sind die Beihilfeansätze der Herkunftshaushalte (Basisbereinigung K-02a); Eigenbeteiligung 20 % nach § 80 Abs. 12 OstBG-E mit Belastungshöchstbetrag (Modellannahme 1,5 % der Versorgungsbezüge, K-02b)."
+          "betrag": 1107059753,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2071/44601@2028",
-          "betrag": 1164107823,
-          "erlaeuterung": "Beihilfen nach den Beihilfevorschriften für Versorgungsempfängerinnen und -empfänger. Basis sind die Beihilfeansätze der Herkunftshaushalte (Basisbereinigung K-02a); Eigenbeteiligung 20 % nach § 80 Abs. 12 OstBG-E mit Belastungshöchstbetrag (Modellannahme 1,5 % der Versorgungsbezüge, K-02b)."
+          "betrag": 1185352088,
+          "herkunft": "S"
         }
       }
     },
@@ -1408,17 +1621,18 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "019",
-      "herkunft": "D",
       "qualitaet": "D_ableitung",
-      "rechtsgrundlage": "Entwurf Drs. 08/13 (nicht verkündet); Korrekturvorlage K-02",
+      "rechtsgrundlage": "§ 80 Abs. 10 bis 12 OstBG; Art. 9 Abs. 6 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); Ostdeutsche Beihilfeverordnung",
       "jahre": {
         "2027": {
           "id": "T.K-02.2072.44101@2027",
-          "betrag": 200668055
+          "betrag": 206805276,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.K-02.2072.44101@2028",
-          "betrag": 157967675
+          "betrag": 160824639,
+          "herkunft": "D"
         }
       }
     },
@@ -1433,17 +1647,47 @@
       "gruppe": "452",
       "gruppe_bezeichnung": "Personalbezogene Zahlungen an die Sozialversicherungsträger, soweit nicht unter Obergruppen 41 bis 44 erfasst",
       "funktion": "019",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
-      "rechtsgrundlage": "Entwurf Drs. 08/13 (nicht verkündet); Korrekturvorlage K-02",
+      "rechtsgrundlage": "§ 8 Abs. 2 SGB VI (Nachversicherung); §§ 92 ff. OstBeamtVG (Altersgeld); Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100)",
       "jahre": {
         "2027": {
           "id": "T.K-02.2072.45201@2027",
-          "betrag": 18296781
+          "betrag": 18296781,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.K-02.2072.45201@2028",
-          "betrag": 19416593
+          "betrag": 19416593,
+          "herkunft": "S"
+        }
+      }
+    },
+    {
+      "konzept_id": "T.K-07.2072.46101",
+      "kapitel": "2072",
+      "titel": "46101",
+      "zweckbestimmung": "Ergänzende Besoldung nach § 42a Abs. 3 des Ostdeutschen Besoldungsgesetzes (zentral veranschlagt)",
+      "seite": "Ausgabe",
+      "hauptgruppe": "4",
+      "obergruppe": "46",
+      "gruppe": "461",
+      "gruppe_bezeichnung": "Globale Mehrausgaben für Personalausgaben",
+      "funktion": "881",
+      "qualitaet": "S_fachmodell",
+      "bindung": "gesetzlich",
+      "rechtsgrundlage": "§ 42a Abs. 3 Ostdeutsches Besoldungsgesetz (OGVBl. 2026 Nr. 100); Ergänzungsbesoldungsgesetz",
+      "erlaeuterung": "Ergänzende Besoldung für Beamtinnen und Beamte der Besoldungsordnung O, deren Vergleichsbezüge den Mindestbetrag nicht erreichen; Verteilung auf die Personaltitel der Kapitel im Vollzug.",
+      "vermerk": "Die Mittel dürfen auf die Titel der Gruppe 422 aller Einzelpläne umgesetzt werden. Mehrausgaben dürfen nach § 37 der Haushaltsordnung geleistet werden.",
+      "jahre": {
+        "2027": {
+          "id": "T.K-07.2072.46101@2027",
+          "betrag": 250708,
+          "herkunft": "S"
+        },
+        "2028": {
+          "id": "T.K-07.2072.46101@2028",
+          "betrag": 1602137,
+          "herkunft": "S"
         }
       }
     },
@@ -1458,21 +1702,21 @@
       "gruppe": "461",
       "gruppe_bezeichnung": "Globale Mehrausgaben für Personalausgaben",
       "funktion": "881",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Noch nicht auf die Fachkapitel verteilte aktive Personalausgaben der Herkunftshaushalte. Der bisherige Ansatz (2,04/2,05 Mrd. EUR) war ein Mapping-Rest (Einzelplan-20-Personalausgaben der Länder abzüglich einer zu niedrigen Versorgungsschätzung). Mit der Basisbereinigung K-02a sind daraus die Versorgung, die Beihilfe der Versorgungsempfänger und die zentral veranschlagte Beihilfe der Aktiven auf die Planwerte der Herkunftshaushalte gesetzt worden (Doppelzählungsprüfung Q37). Der verbleibende Betrag umfasst vor allem die Brandenburger Vorsorge für Tarif- und Besoldungsanpassungen und dient der Verstärkung der Personalausgaben aller Einzelpläne. Veranschlagung nach dem Vorbild des sächsischen Titels 15 03/461 02; keine zusätzliche Stellenermächtigung.\n",
       "vermerk": "Die Mittel dürfen zur Verstärkung der Personalausgaben (Hauptgruppe 4) in allen Einzelplänen verwendet werden. Neue Stellen werden dadurch nicht geschaffen; Stellenmehrungen bedürfen der Änderung der Stellenübersicht.",
       "jahre": {
         "2027": {
           "id": "T.2072/42901.g461@2027",
-          "betrag": 737874513,
-          "erlaeuterung": "Noch nicht auf die Fachkapitel verteilte aktive Personalausgaben der Herkunftshaushalte. Der bisherige Ansatz (2,04/2,05 Mrd. EUR) war ein Mapping-Rest (Einzelplan-20-Personalausgaben der Länder abzüglich einer zu niedrigen Versorgungsschätzung). Mit der Basisbereinigung K-02a sind daraus die Versorgung, die Beihilfe der Versorgungsempfänger und die zentral veranschlagte Beihilfe der Aktiven auf die Planwerte der Herkunftshaushalte gesetzt worden (Doppelzählungsprüfung Q37). Der verbleibende Betrag umfasst vor allem die Brandenburger Vorsorge für Tarif- und Besoldungsanpassungen und dient der Verstärkung der Personalausgaben aller Einzelpläne. Veranschlagung nach dem Vorbild des sächsischen Titels 15 03/461 02; keine zusätzliche Stellenermächtigung.\n"
+          "betrag": 734920513,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2072/42901.g461@2028",
-          "betrag": 698652879,
-          "erlaeuterung": "Noch nicht auf die Fachkapitel verteilte aktive Personalausgaben der Herkunftshaushalte. Der bisherige Ansatz (2,04/2,05 Mrd. EUR) war ein Mapping-Rest (Einzelplan-20-Personalausgaben der Länder abzüglich einer zu niedrigen Versorgungsschätzung). Mit der Basisbereinigung K-02a sind daraus die Versorgung, die Beihilfe der Versorgungsempfänger und die zentral veranschlagte Beihilfe der Aktiven auf die Planwerte der Herkunftshaushalte gesetzt worden (Doppelzählungsprüfung Q37). Der verbleibende Betrag umfasst vor allem die Brandenburger Vorsorge für Tarif- und Besoldungsanpassungen und dient der Verstärkung der Personalausgaben aller Einzelpläne. Veranschlagung nach dem Vorbild des sächsischen Titels 15 03/461 02; keine zusätzliche Stellenermächtigung.\n"
+          "betrag": 669233082,
+          "herkunft": "S"
         }
       }
     },
@@ -1487,20 +1731,20 @@
       "gruppe": "613",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 1 und §§ 4 bis 9 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
+      "erlaeuterung": "Allgemeine Finanzzuweisungen nach Steuerkraft und Bedarf (Hauptansatz Einwohner). Die Gesamtmasse des Finanzausgleichs folgt den fortgeführten Ansätzen der Herkunftsländer; die Gliederung auf die Ausgleichsinstrumente entspricht der sächsischen Systematik.",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-61301@2027",
           "betrag": 4123091065,
-          "erlaeuterung": "Allgemeine Finanzzuweisungen nach Steuerkraft und Bedarf (Hauptansatz Einwohner). Die Gesamtmasse des Finanzausgleichs folgt den fortgeführten Ansätzen der Herkunftsländer; die Gliederung auf die Ausgleichsinstrumente entspricht der sächsischen Systematik."
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-61301@2028",
           "betrag": 4113434780,
-          "erlaeuterung": "Allgemeine Finanzzuweisungen nach Steuerkraft und Bedarf (Hauptansatz Einwohner). Die Gesamtmasse des Finanzausgleichs folgt den fortgeführten Ansätzen der Herkunftsländer; die Gliederung auf die Ausgleichsinstrumente entspricht der sächsischen Systematik."
+          "herkunft": "D"
         }
       }
     },
@@ -1508,27 +1752,27 @@
       "konzept_id": "T.SN.kfa.1530-61302",
       "kapitel": "2080",
       "titel": "61302",
-      "zweckbestimmung": "Schlüsselzuweisungen an die Bezirke",
+      "zweckbestimmung": "Schlüsselzuweisungen an die Landkreise",
       "seite": "Ausgabe",
       "hauptgruppe": "6",
       "obergruppe": "61",
       "gruppe": "613",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 2 und §§ 4, 5, 11 bis 14 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
+      "erlaeuterung": "Schlüsselzuweisungen an die Landkreise nach den §§ 5 bis 15 OstFAG; ab dem Ausgleichsjahr 2027 nach der Gebietsstruktur des Kreis- und Bezirksneuordnungsgesetzes (§ 35a Abs. 4 OstFAG).",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-61302@2027",
           "betrag": 2817825105,
-          "erlaeuterung": "Schlüsselzuweisungen an die 14 Bezirke als Träger der Kreisaufgaben (sächsisches Vorbild: Landkreise)."
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-61302@2028",
           "betrag": 2811225684,
-          "erlaeuterung": "Schlüsselzuweisungen an die 14 Bezirke als Träger der Kreisaufgaben (sächsisches Vorbild: Landkreise)."
+          "herkunft": "D"
         }
       }
     },
@@ -1543,18 +1787,19 @@
       "gruppe": "613",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 3 und §§ 4, 5, 10 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-61303@2027",
-          "betrag": 5208307489
+          "betrag": 5208307489,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-61303@2028",
-          "betrag": 5196109650
+          "betrag": 5196109650,
+          "herkunft": "D"
         }
       }
     },
@@ -1569,18 +1814,19 @@
       "gruppe": "613",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 15 und §§ 22, 22a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-61332@2027",
-          "betrag": 145661073
+          "betrag": 145661073,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-61332@2028",
-          "betrag": 146023218
+          "betrag": 146023218,
+          "herkunft": "D"
         }
       }
     },
@@ -1595,18 +1841,19 @@
       "gruppe": "613",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 19 und § 29, § 34 Abs. 4 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-61338@2027",
-          "betrag": 70164291
+          "betrag": 70164291,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-61338@2028",
-          "betrag": 70225161
+          "betrag": 70225161,
+          "herkunft": "D"
         }
       }
     },
@@ -1621,18 +1868,19 @@
       "gruppe": "613",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 5 und § 16 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-61305@2027",
-          "betrag": 902451268
+          "betrag": 902451268,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-61305@2028",
-          "betrag": 904694958
+          "betrag": 904694958,
+          "herkunft": "D"
         }
       }
     },
@@ -1647,18 +1895,19 @@
       "gruppe": "613",
       "gruppe_bezeichnung": "Allgemeine Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 18 und § 29 Abs. 2 Nr. 4 Buchst. c OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-61336@2027",
-          "betrag": 15375335
+          "betrag": 15375335,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-61336@2028",
-          "betrag": 15413562
+          "betrag": 15413562,
+          "herkunft": "D"
         }
       }
     },
@@ -1666,25 +1915,26 @@
       "konzept_id": "T.SN.kfa.1530-63313",
       "kapitel": "2081",
       "titel": "63313",
-      "zweckbestimmung": "Zuweisungen an die Bezirke als Baulastträger der Kreisstraßen",
+      "zweckbestimmung": "Zuweisungen an Landkreise und kreisfreie Städte als Baulastträger der Kreisstraßen",
       "seite": "Ausgabe",
       "hauptgruppe": "6",
       "obergruppe": "63",
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 6 und § 17 Abs. 1 Nr. 1, § 18 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-63313@2027",
-          "betrag": 103904899
+          "betrag": 103904899,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-63313@2028",
-          "betrag": 104163229
+          "betrag": 104163229,
+          "herkunft": "D"
         }
       }
     },
@@ -1699,18 +1949,19 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 7 und § 17 Abs. 1 Nr. 1, § 19 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-63314@2027",
-          "betrag": 10196275
+          "betrag": 10196275,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-63314@2028",
-          "betrag": 10221625
+          "betrag": 10221625,
+          "herkunft": "D"
         }
       }
     },
@@ -1725,18 +1976,19 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 8 und § 17 Abs. 1 Nr. 1, § 20 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-63316@2027",
-          "betrag": 251184428
+          "betrag": 251184428,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-63316@2028",
-          "betrag": 251808927
+          "betrag": 251808927,
+          "herkunft": "D"
         }
       }
     },
@@ -1751,18 +2003,19 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 11 und § 17 Abs. 1 Nr. 3, § 20c OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-63318@2027",
-          "betrag": 16184564
+          "betrag": 16184564,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-63318@2028",
-          "betrag": 16224802
+          "betrag": 16224802,
+          "herkunft": "D"
         }
       }
     },
@@ -1777,18 +2030,19 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 12 und § 17 Abs. 1 Nr. 4, § 21 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-63320@2027",
-          "betrag": 99300390
+          "betrag": 99300390,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-63320@2028",
-          "betrag": 99547272
+          "betrag": 99547272,
+          "herkunft": "D"
         }
       }
     },
@@ -1803,18 +2057,19 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 13 und § 17, § 35b Abs. 6 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-63321@2027",
-          "betrag": 11329194
+          "betrag": 11329194,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-63321@2028",
-          "betrag": 11357361
+          "betrag": 11357361,
+          "herkunft": "D"
         }
       }
     },
@@ -1829,18 +2084,19 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost) in der Fassung des Haushaltsbegleitgesetzes",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 14 und § 17, § 35b Abs. 6 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.1530-63322@2027",
-          "betrag": 961363080
+          "betrag": 961363080,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.1530-63322@2028",
-          "betrag": 963753237
+          "betrag": 963753237,
+          "herkunft": "D"
         }
       }
     },
@@ -1848,27 +2104,27 @@
       "konzept_id": "T.SN.kfa.0304-63352",
       "kapitel": "2081",
       "titel": "63352",
-      "zweckbestimmung": "Erstattung der Leistungen für Geflüchtete während des Aufenthalts in den Bezirken und kreisfreien Städten",
+      "zweckbestimmung": "Erstattung der Leistungen für Geflüchtete während des Aufenthalts in den Landkreisen und kreisfreien Städten",
       "seite": "Ausgabe",
       "hauptgruppe": "6",
       "obergruppe": "63",
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
       "rechtsgrundlage": "Flüchtlingsaufnahmegesetz Ost (OstFlüAG); AsylbLG",
+      "erlaeuterung": "Pauschalierte Erstattung der Unterbringungs- und Versorgungsleistungen nach dem Asylbewerberleistungsgesetz an die Landkreise und kreisfreien Städte (§ 10a OstFlüAG; sächsisches Vorbild Kapitel 03 04 Titel 633 52).",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa.0304-63352@2027",
           "betrag": 1168578904,
-          "erlaeuterung": "Pauschalierte Erstattung der Unterbringungs- und Versorgungsleistungen nach dem Asylbewerberleistungsgesetz an die Bezirke und kreisfreien Städte (sächsisches Vorbild Kapitel 03 04 Titel 633 52)."
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa.0304-63352@2028",
           "betrag": 1140107749,
-          "erlaeuterung": "Pauschalierte Erstattung der Unterbringungs- und Versorgungsleistungen nach dem Asylbewerberleistungsgesetz an die Bezirke und kreisfreien Städte (sächsisches Vorbild Kapitel 03 04 Titel 633 52)."
+          "herkunft": "D"
         }
       }
     },
@@ -1883,18 +2139,19 @@
       "gruppe": "631",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Bund",
       "funktion": "229",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2082/63101@2027",
-          "betrag": 830874974
+          "betrag": 830874974,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2082/63101@2028",
-          "betrag": 858067286
+          "betrag": 858067286,
+          "herkunft": "D"
         }
       }
     },
@@ -1909,18 +2166,19 @@
       "gruppe": "631",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Bund",
       "funktion": "229",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2082/63102@2027",
-          "betrag": 1287910785
+          "betrag": 1287910785,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2082/63102@2028",
-          "betrag": 1317288112
+          "betrag": 1317288112,
+          "herkunft": "D"
         }
       }
     },
@@ -1935,18 +2193,19 @@
       "gruppe": "624",
       "gruppe_bezeichnung": "Schuldendiensthilfen an Sondervermögen",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/62401@2027",
-          "betrag": 22630483
+          "betrag": 22630483,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/62401@2028",
-          "betrag": 22571502
+          "betrag": 22571502,
+          "herkunft": "D"
         }
       }
     },
@@ -1961,18 +2220,19 @@
       "gruppe": "632",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Länder",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/63201@2027",
-          "betrag": 293170070
+          "betrag": 293170070,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/63201@2028",
-          "betrag": 400155075
+          "betrag": 400155075,
+          "herkunft": "D"
         }
       }
     },
@@ -1987,18 +2247,19 @@
       "gruppe": "632",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Länder",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/63202@2027",
-          "betrag": 15666087
+          "betrag": 15666087,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/63202@2028",
-          "betrag": 15625259
+          "betrag": 15625259,
+          "herkunft": "D"
         }
       }
     },
@@ -2013,18 +2274,19 @@
       "gruppe": "636",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Sozialversicherungsträger sowie an die Bundesagentur für Arbeit",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/63601@2027",
-          "betrag": 123316251
+          "betrag": 123316251,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/63601@2028",
-          "betrag": 131746854
+          "betrag": 131746854,
+          "herkunft": "D"
         }
       }
     },
@@ -2039,18 +2301,19 @@
       "gruppe": "671",
       "gruppe_bezeichnung": "Erstattungen an Sonstige im Inland",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/67101@2027",
-          "betrag": 334172756
+          "betrag": 334172756,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/67101@2028",
-          "betrag": 336831445
+          "betrag": 336831445,
+          "herkunft": "D"
         }
       }
     },
@@ -2065,18 +2328,19 @@
       "gruppe": "682",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an öffentliche Unternehmen, soweit nicht Gruppe 661",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/68201@2027",
-          "betrag": 45688521
+          "betrag": 45688521,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/68201@2028",
-          "betrag": 41187866
+          "betrag": 41187866,
+          "herkunft": "D"
         }
       }
     },
@@ -2091,18 +2355,19 @@
       "gruppe": "684",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an soziale oder ähnliche Einrichtungen (ohne öffentliche Einrichtungen)",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/68401@2027",
-          "betrag": 6061279
+          "betrag": 6061279,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/68401@2028",
-          "betrag": 6045481
+          "betrag": 6045481,
+          "herkunft": "D"
         }
       }
     },
@@ -2117,18 +2382,19 @@
       "gruppe": "684",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an soziale oder ähnliche Einrichtungen (ohne öffentliche Einrichtungen)",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/68402@2027",
-          "betrag": 22416008
+          "betrag": 22416008,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/68402@2028",
-          "betrag": 22357585
+          "betrag": 22357585,
+          "herkunft": "D"
         }
       }
     },
@@ -2143,18 +2409,19 @@
       "gruppe": "698",
       "gruppe_bezeichnung": "Vermögensübertragungen an Sonstige im Inland, soweit nicht Investitionszuschüsse",
       "funktion": "861",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2088/69801@2027",
-          "betrag": 9325044
+          "betrag": 9325044,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2088/69801@2028",
-          "betrag": 9300741
+          "betrag": 9300741,
+          "herkunft": "D"
         }
       }
     },
@@ -2169,18 +2436,19 @@
       "gruppe": "821",
       "gruppe_bezeichnung": "Erwerb von Grundstücken",
       "funktion": "812",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2090/82101@2027",
-          "betrag": 72338554
+          "betrag": 72338554,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2090/82101@2028",
-          "betrag": 0
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -2195,21 +2463,21 @@
       "gruppe": "831",
       "gruppe_bezeichnung": "Erwerb von Beteiligungen und dergleichen im Inland",
       "funktion": "812",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
-      "vermerk": "Ausgaben setzen einen Einzelbeschluss nach § 65 LHO und die Zustimmung des Haushaltsausschusses voraus. Kapitalzuführungen an ElbeLB, Landesenergiewerke, HO, Rohstoffwerke und Gemeingut Wohnen sind in den Fachkapiteln veranschlagt und werden hieraus nicht zusätzlich geleistet.",
+      "erlaeuterung": "Für Beteiligungen an Infrastruktur-, Flughafen- und Messegesellschaften. Im zweiten Jahr sinkt der Bedarf nach den ersten Kapitalleistungen. Vorrang haben fällige Entschädigungen. Vor der Bindung sind Kapitalbedarf und Wirtschaftlichkeit für jede Gesellschaft nachzuweisen.",
+      "vermerk": "Eine Inanspruchnahme setzt einen Einzelbeschluss unter Beachtung des § 65 LHO und die Zustimmung des Haushalts- und Finanzausschusses voraus. Kapitalzuführungen an die Landesbank an der Elbe sind nicht veranschlagt. Für die Landesenergiewerke Ost, die Handelsorganisation Ost, die Rohstoffwerke und Gemeingut Wohnen gelten ausschließlich die Ansätze der Fachkapitel. Für neue Bindungen gilt die Sperre nach § 11 Absatz 5 und 6 des Haushaltsgesetzes.",
       "jahre": {
         "2027": {
           "id": "T.2090/83101@2027",
-          "betrag": 1853679662,
-          "erlaeuterung": "Fortgeführte Kapitalzuführungen und Beteiligungserwerbe der Allgemeinen Finanzverwaltungen der Herkunftsländer (u. a. Flughafen- und Infrastrukturgesellschaften, Förderinstitute, Messe- und Wirtschaftsgesellschaften). Fortschreibung des Basisruns c0-v2; Einzelvorhaben werden mit der Beteiligungsanlage vorgelegt. Eine neue Kapitalausstattung der ElbeLB ist ausgeschlossen.\n"
+          "betrag": 1789105697,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2090/83101@2028",
-          "betrag": 1530689780,
-          "erlaeuterung": "Fortgeführte Kapitalzuführungen und Beteiligungserwerbe der Allgemeinen Finanzverwaltungen der Herkunftsländer (u. a. Flughafen- und Infrastrukturgesellschaften, Förderinstitute, Messe- und Wirtschaftsgesellschaften). Fortschreibung des Basisruns c0-v2; Einzelvorhaben werden mit der Beteiligungsanlage vorgelegt. Eine neue Kapitalausstattung der ElbeLB ist ausgeschlossen.\n"
+          "betrag": 1457475048,
+          "herkunft": "D"
         }
       }
     },
@@ -2224,18 +2492,19 @@
       "gruppe": "812",
       "gruppe_bezeichnung": "Erwerb von Geräten und sonstigen beweglichen Sachen",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2091/81201@2027",
-          "betrag": 7879441
+          "betrag": 7879441,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2091/81201@2028",
-          "betrag": 0
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -2250,18 +2519,19 @@
       "gruppe": "823",
       "gruppe_bezeichnung": "Erwerb von sonstigem unbeweglichen Vermögen",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2091/82301@2027",
-          "betrag": 15747859
+          "betrag": 15747859,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2091/82301@2028",
-          "betrag": 16062482
+          "betrag": 16062482,
+          "herkunft": "D"
         }
       }
     },
@@ -2276,18 +2546,19 @@
       "gruppe": "871",
       "gruppe_bezeichnung": "Ausgaben für die Inanspruchnahme aus Gewährleistungen an das Inland",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2091/87101@2027",
-          "betrag": 26264805
+          "betrag": 26264805,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2091/87101@2028",
-          "betrag": 25786605
+          "betrag": 25786605,
+          "herkunft": "D"
         }
       }
     },
@@ -2302,18 +2573,19 @@
       "gruppe": "883",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost)",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 17 und § 24, § 35b Abs. 8 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa-investiv.0319-88309@2027",
-          "betrag": 121649222
+          "betrag": 121649222,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa-investiv.0319-88309@2028",
-          "betrag": 128813571
+          "betrag": 128813571,
+          "herkunft": "D"
         }
       }
     },
@@ -2321,25 +2593,26 @@
       "konzept_id": "T.SN.kfa-investiv.1530-88313",
       "kapitel": "2091",
       "titel": "88313",
-      "zweckbestimmung": "Investive (zweckgebundene) Schlüsselzuweisungen an Gemeinden, kreisfreie Städte und Bezirke",
+      "zweckbestimmung": "Investive (zweckgebundene) Schlüsselzuweisungen an Gemeinden, Landkreise und kreisfreie Städte",
       "seite": "Ausgabe",
       "hauptgruppe": "8",
       "obergruppe": "88",
       "gruppe": "883",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost)",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 4 und § 4 Abs. 5, § 15 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa-investiv.1530-88313@2027",
-          "betrag": 405514779
+          "betrag": 405514779,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa-investiv.1530-88313@2028",
-          "betrag": 401402329
+          "betrag": 401402329,
+          "herkunft": "D"
         }
       }
     },
@@ -2354,18 +2627,19 @@
       "gruppe": "883",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost)",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 16 und §§ 22, 22a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa-investiv.1530-88315@2027",
-          "betrag": 19741840
+          "betrag": 19741840,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa-investiv.1530-88315@2028",
-          "betrag": 19636215
+          "betrag": 19636215,
+          "herkunft": "D"
         }
       }
     },
@@ -2380,18 +2654,19 @@
       "gruppe": "883",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost)",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 9 und § 17 Abs. 1 Nr. 2, § 20a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa-investiv.1530-88324@2027",
-          "betrag": 236902087
+          "betrag": 236902087,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa-investiv.1530-88324@2028",
-          "betrag": 235634580
+          "betrag": 235634580,
+          "herkunft": "D"
         }
       }
     },
@@ -2399,25 +2674,26 @@
       "konzept_id": "T.SN.kfa-investiv.1530-88325",
       "kapitel": "2091",
       "titel": "88325",
-      "zweckbestimmung": "Pauschale Zuweisungen für den kommunalen Straßen- und Brückenbau (Ergänzungspauschale)",
+      "zweckbestimmung": "Kommunalbudgets für den kommunalen Straßen- und Brückenbau",
       "seite": "Ausgabe",
       "hauptgruppe": "8",
       "obergruppe": "88",
       "gruppe": "883",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "bindung": "gesetzlich",
-      "rechtsgrundlage": "Finanzausgleichsgesetz Ost (FAG Ost)",
+      "rechtsgrundlage": "§ 35b Abs. 1 Nr. 10 und § 17 Abs. 1 Nr. 2a, § 20b OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
       "jahre": {
         "2027": {
           "id": "T.SN.kfa-investiv.1530-88325@2027",
-          "betrag": 454062334
+          "betrag": 454062334,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.SN.kfa-investiv.1530-88325@2028",
-          "betrag": 451632945
+          "betrag": 451632945,
+          "herkunft": "D"
         }
       }
     },
@@ -2432,18 +2708,19 @@
       "gruppe": "891",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen an öffentliche Unternehmen",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2091/89101@2027",
-          "betrag": 405917316
+          "betrag": 405917316,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2091/89101@2028",
-          "betrag": 360327075
+          "betrag": 360327075,
+          "herkunft": "D"
         }
       }
     },
@@ -2458,18 +2735,19 @@
       "gruppe": "891",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen an öffentliche Unternehmen",
       "funktion": "821",
-      "herkunft": "D",
       "qualitaet": "D_quellgewicht",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.2091/89102@2027",
-          "betrag": 22592460
+          "betrag": 22592460,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.2091/89102@2028",
-          "betrag": 5789607
+          "betrag": 5789607,
+          "herkunft": "D"
         }
       }
     },
@@ -2484,20 +2762,21 @@
       "gruppe": "712",
       "gruppe_bezeichnung": "Große Neu-, Um- und Erweiterungsbauten",
       "funktion": "016",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Hochschul-, Forschungs- und Kulturbauten; Umsetzung nach Genehmigung der Bauunterlagen.",
+      "vermerk": "Für neue Bindungen gilt die Sperre nach § 11 Absatz 5 und 6 des Haushaltsgesetzes.",
       "jahre": {
         "2027": {
           "id": "T.2007/79901.hochschule@2027",
           "betrag": 458894423,
-          "erlaeuterung": "Hochschul-, Forschungs- und Kulturbauten; Umsetzung nach Genehmigung der Bauunterlagen."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2007/79901.hochschule@2028",
           "betrag": 340919419,
-          "erlaeuterung": "Hochschul-, Forschungs- und Kulturbauten; Umsetzung nach Genehmigung der Bauunterlagen."
+          "herkunft": "S"
         }
       }
     },
@@ -2512,20 +2791,23 @@
       "gruppe": "712",
       "gruppe_bezeichnung": "Große Neu-, Um- und Erweiterungsbauten",
       "funktion": "016",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Neu-, Um- und Erweiterungsbauten für Gerichte, Justizvollzug, Polizei und Grenzsicherheit. Die Mittel werden nach Genehmigung der Bauunterlagen (LHO § 24) in die Fachkapitel umgesetzt.",
+      "vermerk": "Für neue Bindungen gilt die Sperre nach § 11 Absatz 5 und 6 des Haushaltsgesetzes.",
       "jahre": {
         "2027": {
           "id": "T.2007/79901.justiz@2027",
           "betrag": 524450770,
-          "erlaeuterung": "Neu-, Um- und Erweiterungsbauten für Gerichte, Justizvollzug, Polizei und Grenzsicherheit. Die Mittel werden nach Genehmigung der Bauunterlagen (LHO § 24) in die Fachkapitel umgesetzt."
+          "ve": 3875000,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2007/79901.justiz@2028",
           "betrag": 389622193,
-          "erlaeuterung": "Neu-, Um- und Erweiterungsbauten für Gerichte, Justizvollzug, Polizei und Grenzsicherheit. Die Mittel werden nach Genehmigung der Bauunterlagen (LHO § 24) in die Fachkapitel umgesetzt."
+          "ve": 2000000,
+          "herkunft": "S"
         }
       }
     },
@@ -2540,20 +2822,21 @@
       "gruppe": "712",
       "gruppe_bezeichnung": "Große Neu-, Um- und Erweiterungsbauten",
       "funktion": "016",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Verwaltungsbauten, insbesondere Zusammenlegung frei gewordener Ministerial- und Behördengebäude nach der Staatsfusion (Q35/Q36).",
+      "vermerk": "Für neue Bindungen gilt die Sperre nach § 11 Absatz 5 und 6 des Haushaltsgesetzes.",
       "jahre": {
         "2027": {
           "id": "T.2007/79901.verwaltung@2027",
           "betrag": 327781731,
-          "erlaeuterung": "Verwaltungsbauten, insbesondere Zusammenlegung frei gewordener Ministerial- und Behördengebäude nach der Staatsfusion (Q35/Q36)."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2007/79901.verwaltung@2028",
           "betrag": 243513870,
-          "erlaeuterung": "Verwaltungsbauten, insbesondere Zusammenlegung frei gewordener Ministerial- und Behördengebäude nach der Staatsfusion (Q35/Q36)."
+          "herkunft": "S"
         }
       }
     },
@@ -2568,21 +2851,21 @@
       "gruppe": "686",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für laufende Zwecke im Inland",
       "funktion": "881",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Rest der aus den Allgemeinen Finanzverwaltungen der fünf weiteren Herkunftsländer übernommenen laufenden Leistungen, für die keine titelgenauen Originaldaten vorliegen. Inhaltlich handelt es sich nach der Struktur der Herkunftshaushalte überwiegend um kommunale Finanzausgleichsleistungen, Erstattungen an den Bund und sonstige gesetzliche Leistungen. Der Ansatz wurde gegenüber C0 v2 um 80 % auf die Fachkapitel aufgelöst; der verbleibende Betrag ist gesperrt.\n",
       "vermerk": "Die Mittel sind gesperrt, bis die Zuordnung zu Rechtsansprüchen der Kapitel 2080 bis 2088 nachgewiesen ist (Freigabe durch den Haushaltsausschuss).",
       "jahre": {
         "2027": {
           "id": "T.2099/68601.vorbehalt@2027",
           "betrag": 994534190,
-          "erlaeuterung": "Rest der aus den Allgemeinen Finanzverwaltungen der fünf weiteren Herkunftsländer übernommenen laufenden Leistungen, für die keine titelgenauen Originaldaten vorliegen. Inhaltlich handelt es sich nach der Struktur der Herkunftshaushalte überwiegend um kommunale Finanzausgleichsleistungen, Erstattungen an den Bund und sonstige gesetzliche Leistungen. Der Ansatz wurde gegenüber C0 v2 um 80 % auf die Fachkapitel aufgelöst; der verbleibende Betrag ist gesperrt.\n"
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2099/68601.vorbehalt@2028",
           "betrag": 1000815180,
-          "erlaeuterung": "Rest der aus den Allgemeinen Finanzverwaltungen der fünf weiteren Herkunftsländer übernommenen laufenden Leistungen, für die keine titelgenauen Originaldaten vorliegen. Inhaltlich handelt es sich nach der Struktur der Herkunftshaushalte überwiegend um kommunale Finanzausgleichsleistungen, Erstattungen an den Bund und sonstige gesetzliche Leistungen. Der Ansatz wurde gegenüber C0 v2 um 80 % auf die Fachkapitel aufgelöst; der verbleibende Betrag ist gesperrt.\n"
+          "herkunft": "S"
         }
       }
     },
@@ -2597,21 +2880,21 @@
       "gruppe": "899",
       "gruppe_bezeichnung": "Nicht aufteilbare Investitionsausgaben",
       "funktion": "881",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Rest der investiven Zuweisungen und Kapitalzuführungen der Herkunfts-Finanzverwaltungen ohne titelgenaue Originaldaten; 80 % gegenüber C0 v2 aufgelöst, verbleibender Betrag gesperrt.",
       "vermerk": "Gesperrt bis zum Nachweis der Zuordnung zu den Kapiteln 2090/2091.",
       "jahre": {
         "2027": {
           "id": "T.2099/89901.vorbehalt@2027",
           "betrag": 195337887,
-          "erlaeuterung": "Rest der investiven Zuweisungen und Kapitalzuführungen der Herkunfts-Finanzverwaltungen ohne titelgenaue Originaldaten; 80 % gegenüber C0 v2 aufgelöst, verbleibender Betrag gesperrt."
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.2099/89901.vorbehalt@2028",
           "betrag": 167146063,
-          "erlaeuterung": "Rest der investiven Zuweisungen und Kapitalzuführungen der Herkunfts-Finanzverwaltungen ohne titelgenaue Originaldaten; 80 % gegenüber C0 v2 aufgelöst, verbleibender Betrag gesperrt."
+          "herkunft": "S"
         }
       }
     }

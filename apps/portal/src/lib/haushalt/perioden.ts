@@ -392,7 +392,7 @@ export function getPeriodeStatusInfo(periode: Haushaltsperiode, options?: Pick<P
       info = {
         label: 'Regierungsentwurf',
         tone: 'entwurf',
-        text: 'Entwurf der Haushaltsaufstellung; die Volkskammer hat den Haushalt noch nicht beschlossen.',
+        text: 'Der Regierungsentwurf liegt zur Einbringung vor. Die Volkskammer hat den Haushalt noch nicht beschlossen.',
       };
       break;
     case 'parlamentarische-beratung':

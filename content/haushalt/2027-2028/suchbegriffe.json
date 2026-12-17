@@ -28,13 +28,7 @@
     },
     {
       "woerter": ["Polizeibesoldung", "Polizeigehälter", "Polizeibeamte", "Polizeibeamter", "Polizeivollzugsbeamte"],
-      "ziele": [
-        { "gruppe": "422", "kapitel": ["1310", "1311", "1312", "1313"] },
-        { "kapitel": "1310" },
-        { "kapitel": "1311" },
-        { "kapitel": "1312" },
-        { "kapitel": "1313" }
-      ]
+      "ziele": [{ "gruppe": "422", "kapitel": ["1310", "1311", "1312", "1313"] }, { "kapitel": "1310" }, { "kapitel": "1311" }, { "kapitel": "1312" }, { "kapitel": "1313" }]
     },
     {
       "woerter": ["Polizei", "Polizisten", "Polizistin"],
@@ -86,12 +80,7 @@
     },
     {
       "woerter": ["Feuerwehr", "Feuerwehren", "Brandschutz", "Feuerwehrfahrzeuge"],
-      "ziele": [
-        { "kapitel": "1304" },
-        { "kapitel": "1304", "titel": "63301" },
-        { "kapitel": "1304", "titel": "88301" },
-        { "kapitel": "2091", "titel": "88309" }
-      ]
+      "ziele": [{ "kapitel": "1304" }, { "kapitel": "1304", "titel": "63301" }, { "kapitel": "1304", "titel": "88301" }, { "kapitel": "2091", "titel": "88309" }]
     },
     {
       "woerter": ["Breitband", "Glasfaser", "schnelles Internet"],
@@ -133,6 +122,78 @@
     {
       "woerter": ["Steuereinnahmen", "Steuern"],
       "ziele": [{ "kapitel": "2001" }, { "einzelplan": "20" }]
+    },
+    {
+      "woerter": ["Berlin", "Gemeindeanteile", "Einkommensteuer", "Umsatzsteuer", "Landesanteil"],
+      "ziele": [{ "kapitel": "2001", "titel": "09903" }]
+    },
+    {
+      "woerter": ["Berlin", "Durchlaufende Posten", "Auftragsabrechnung", "Stadtanteil", "Vorauszahlung"],
+      "ziele": [
+        { "kapitel": "2003", "titel": "23301" },
+        { "kapitel": "0411", "titel": "67101" },
+        { "kapitel": "0412", "titel": "67101" },
+        { "kapitel": "0414", "titel": "67101" },
+        { "kapitel": "0416", "titel": "67101" },
+        { "kapitel": "0417", "titel": "67101" },
+        { "kapitel": "0450", "titel": "67101" },
+        { "kapitel": "0451", "titel": "67101" },
+        { "kapitel": "0452", "titel": "67101" },
+        { "kapitel": "0810", "titel": "67101" },
+        { "kapitel": "0811", "titel": "67101" },
+        { "kapitel": "0820", "titel": "67101" }
+      ]
+    },
+    {
+      "woerter": ["ElbeLB", "Landesbank", "Dividende", "Ausschüttung", "Gewinnanteil"],
+      "ziele": [{ "kapitel": "0604", "titel": "12101" }, { "projekt": "bank" }]
+    },
+    {
+      "woerter": ["Nettotilgung", "Schuldenabbau", "Tilgung"],
+      "ziele": [{ "kapitel": "2005", "titel": "59501" }]
+    },
+    {
+      "woerter": ["Deckungsbedarf", "Haushaltsausgleich", "Entnahme", "Rücklagen"],
+      "ziele": [
+        { "kapitel": "2007", "titel": "35901" },
+        { "kapitel": "2007", "titel": "35902" },
+        { "kapitel": "2007", "titel": "35903" },
+        { "kapitel": "2007", "titel": "35601" },
+        { "kapitel": "2007", "titel": "35602" },
+        { "kapitel": "2007", "titel": "23401" }
+      ]
+    },
+    {
+      "woerter": ["HO", "Versorgungsaufträge", "Regionalversorgung", "Mahlzeiten"],
+      "ziele": [{ "projekt": "ho" }, { "kapitel": "0705", "titel": "68275" }]
+    },
+    {
+      "woerter": ["Ergänzungsbesoldung", "Dienstrecht", "Dienstrechtliches Begleitgesetz"],
+      "ziele": [{ "kapitel": "2072", "titel": "46101" }]
+    },
+    {
+      "woerter": ["FAG", "OstFAG", "Kommunaler Finanzausgleich", "Ausgleichsmasse"],
+      "ziele": [
+        { "kapitel": "2080", "titel": "61301" },
+        { "kapitel": "2080", "titel": "61302" },
+        { "kapitel": "2080", "titel": "61303" },
+        { "kapitel": "2091", "titel": "88313" },
+        { "kapitel": "2081", "titel": "61305" },
+        { "kapitel": "2081", "titel": "63313" },
+        { "kapitel": "2081", "titel": "63314" },
+        { "kapitel": "2081", "titel": "63316" },
+        { "kapitel": "2091", "titel": "88324" },
+        { "kapitel": "2091", "titel": "88325" },
+        { "kapitel": "2081", "titel": "63318" },
+        { "kapitel": "2081", "titel": "63320" },
+        { "kapitel": "2081", "titel": "63321" },
+        { "kapitel": "2081", "titel": "63322" },
+        { "kapitel": "2080", "titel": "61332" },
+        { "kapitel": "2091", "titel": "88315" },
+        { "kapitel": "2091", "titel": "88309" },
+        { "kapitel": "2081", "titel": "61336" },
+        { "kapitel": "2080", "titel": "61338" }
+      ]
     }
   ]
 }

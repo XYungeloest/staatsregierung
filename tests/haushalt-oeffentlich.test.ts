@@ -21,6 +21,7 @@ import {
   publicRechtsgrundlage,
   publicSuchbegriffe,
   publicTiteltexte,
+  titelHerkunft,
   publicVermerk,
   rechtsgrundlageBezuege,
   resolveRechtsbezugArt,
@@ -175,6 +176,13 @@ test('Vorgeschriebene öffentliche Formeln gelten nur für redaktionelle Texte',
   assert.deepEqual(findeMetabegriffeOeffentlich('modellierte Planäquivalente (Vollzeitäquivalente), keine gezählten Beschäftigten'), []);
   assert.deepEqual(findeMetabegriffeOeffentlich('Planungsannahme laut Modellannahme'), ['modell']);
   assert.deepEqual(findeMetabegriffeOeffentlich('Kein zweiter Vollaufbau'), ['rechenvermerk']);
+});
+
+test('Die Titelherkunft folgt dem jeweiligen Jahr und unterstützt gemeinsame Angaben älterer Fassungen', () => {
+  const titel = { jahre: { '2091': { herkunft: 'D' }, '2092': { herkunft: 'O' } } } as Titel;
+  assert.equal(titelHerkunft(titel, '2091'), 'D');
+  assert.equal(titelHerkunft(titel, '2092'), 'O');
+  assert.equal(titelHerkunft({ ...titel, jahre: {}, herkunft: 'S' }, '2091'), 'S');
 });
 
 test('Titeltexte: jahresabhängige Felder gehen den jahresinvarianten vor', () => {
