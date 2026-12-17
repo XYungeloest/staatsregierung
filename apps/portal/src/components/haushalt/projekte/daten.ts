@@ -52,7 +52,7 @@ import {
 import {
   loadEinzelplaene,
   loadFinanzierung,
-  loadImportManifest,
+  getDatenversion,
   loadKapitel,
   loadPeriodMeta,
   loadProjekte,
@@ -90,7 +90,7 @@ export interface PeriodenRahmen {
 export function getPeriodenRahmen(periode: Haushaltsperiode, aktuell: string): PeriodenRahmen {
   const id = periode.id;
   const meta = loadPeriodMeta(id);
-  const manifest = loadImportManifest(id);
+  const version = getDatenversion(id);
   const status = getPeriodeStatusInfo(periode);
   const jahreText = formatPeriodenjahre(periode);
   return {
@@ -104,7 +104,7 @@ export function getPeriodenRahmen(periode: Haushaltsperiode, aktuell: string): P
     statusTone: status.tone,
     statusText: status.text,
     datenstand: meta.stand,
-    datenversion: manifest.quelle.commit_kurz,
+    datenversion: version.kurz,
     navItems: getPeriodNavItems(periode, aktuell === '' ? null : aktuell),
     otherPeriods: getWeiterePeriodenNav(id, aktuell === '' ? null : aktuell),
     quelle: getPeriodenQuelle(periode),

@@ -15,7 +15,7 @@ import {
   type Haushaltsperiode,
   type PeriodenStatusInfo,
 } from '../../../lib/haushalt/perioden.ts';
-import { loadImportManifest, loadPeriodMeta } from '../../../lib/haushalt/snapshot.ts';
+import { getDatenversion, loadPeriodMeta } from '../../../lib/haushalt/snapshot.ts';
 import {
   getPeriodenBrotkrume,
   getPeriodenQuelle,
@@ -62,7 +62,7 @@ export function getFachseitenKontext(id: string, slug: string, seitentitel: stri
   }
   const status = getPeriodeStatusInfo(periode);
   const meta = loadPeriodMeta(id);
-  const manifest = loadImportManifest(id);
+  const version = getDatenversion(id);
   const jahre = periode.jahre.map(String);
   for (const jahr of jahre) {
     if (!meta.jahre.map(String).includes(jahr)) throw new Error(`Haushaltsperiode ${id}: Jahr ${jahr} fehlt im Datenbestand.`);
@@ -73,7 +73,7 @@ export function getFachseitenKontext(id: string, slug: string, seitentitel: stri
     status,
     jahre,
     datenstand: meta.stand,
-    datenversion: manifest.quelle.commit_kurz,
+    datenversion: version.kurz,
     quelle: getPeriodenQuelle(periode),
     layout: {
       periodLabel: periode.bezeichnung,
@@ -81,7 +81,7 @@ export function getFachseitenKontext(id: string, slug: string, seitentitel: stri
       statusTone: status.tone,
       statusText: status.text,
       datenstand: meta.stand,
-      datenversion: manifest.quelle.commit_kurz,
+      datenversion: version.kurz,
       preview: isPreviewOnly(periode),
       navItems: getPeriodNavItems(periode, slug),
       otherPeriods: getWeiterePeriodenNav(id, slug),

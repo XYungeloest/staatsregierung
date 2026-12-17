@@ -44,7 +44,7 @@ import {
 } from '../../../lib/haushalt/oeffentlich.ts';
 import {
   loadEinzelplaene,
-  loadImportManifest,
+  getDatenversion,
   loadKapitelForPlan,
   loadPeriodMeta,
   loadProjekte,
@@ -137,7 +137,7 @@ export interface SeitenKontext {
 export function getSeitenKontext(periode: Haushaltsperiode, andere: 'einzelplaene' | 'start'): SeitenKontext {
   const id = periode.id;
   const meta = loadPeriodMeta(id);
-  const manifest = loadImportManifest(id);
+  const version = getDatenversion(id);
   const status = getPeriodeStatusInfo(periode);
   const jahre = meta.jahre.map(String);
   const seite = (slug: string) => getBudgetPeriodPageUrl(id, slug);
@@ -154,7 +154,7 @@ export function getSeitenKontext(periode: Haushaltsperiode, andere: 'einzelplaen
       statusTone: status.tone,
       statusText: status.text,
       datenstand: meta.stand,
-      datenversion: manifest.quelle.commit_kurz,
+      datenversion: version.kurz,
       preview: isPreviewOnly(periode),
       navItems: getPeriodNavItems(periode, 'einzelplaene'),
       otherPeriods: getWeiterePeriodenNav(id, andere === 'einzelplaene' ? 'einzelplaene' : null),

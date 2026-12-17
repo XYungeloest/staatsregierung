@@ -29,7 +29,7 @@ import {
   publicBezeichnung,
   publicSuchbegriffe,
 } from './oeffentlich.ts';
-import { loadEinzelplaene, loadKapitel, loadProjekte } from './snapshot.ts';
+import { loadEinzelplaene, loadGesetze, loadKapitel, loadProjekte } from './snapshot.ts';
 
 /**
  * Haushaltsrouten für das Portalinventar (apps/portal/src/lib/route-inventory.ts).
@@ -194,31 +194,31 @@ const SNAPSHOT_SEITEN: ReadonlyArray<{ slug: string; title: string; description:
     slug: 'personal',
     title: 'Personal und Versorgung',
     description: 'Personalausgaben, Planäquivalente, Versorgung und die Wirkung der Personalreform im Überblick.',
-    searchText: 'Personal Personalausgaben Stellen Planäquivalente Vollzeitäquivalente Beamte Tarifbeschäftigte Versorgung Beihilfe Besoldung Personalreform',
+    searchText: 'Personal Personalausgaben Stellenplan Stellenüberleitung Planstellen Sicherheitsreform Dienstrecht Planäquivalente Vollzeitäquivalente Beamte Tarifbeschäftigte Versorgung Beihilfe Besoldung Personalreform',
   },
   {
     slug: 'finanzierung',
     title: 'Finanzierung und Schulden',
     description: 'Finanzierungsmaßnahmen, Kreditfinanzierungsplan und Verpflichtungsermächtigungen.',
-    searchText: 'Finanzierung Finanzierungsmaßnahmen Kredit Kreditaufnahme Tilgung Nettotilgung Zinsen Schuldenstand Verpflichtungsermächtigungen',
+    searchText: 'Finanzierung Finanzierungsmaßnahmen Kredit Kreditaufnahme Tilgung Nettotilgung Zinsen Schuldenstand Verpflichtungsermächtigungen Fälligkeiten Deckungsbedarf Finanzierungssaldo Berlin Durchlaufende Posten kommunaler Finanzausgleich FAG',
   },
   {
     slug: 'ruecklagen',
     title: 'Rücklagen, Fonds und Landesunternehmen',
     description: 'Allgemeine Rücklage und Liquiditätsrücklage, Fonds und Sondervermögen sowie Wirtschaftspläne der Landesunternehmen.',
-    searchText: 'Rücklagen Liquiditätsrücklage Fonds Sondervermögen Landesunternehmen Wirtschaftspläne Konsolidierung',
+    searchText: 'Rücklagen Liquiditätsrücklage Fonds Sondervermögen Landesunternehmen Wirtschaftspläne Konsolidierung ElbeLB Landesbank Ausschüttung Gemeingut Wohnen Modernisierung Handelsorganisation Versorgungsaufträge HO',
   },
   {
     slug: 'finanzplanung',
     title: 'Finanzplanung',
     description: 'Mittelfristige Finanzplanung über die Haushaltsjahre hinaus; spätere Jahre sind Planungswerte und nicht bewilligt.',
-    searchText: 'Finanzplanung Finanzplan mittelfristig Projektion Planungswerte Haushaltsvolumen Schuldenstand',
+    searchText: 'Finanzplanung Finanzplan Wachstum Bruttoinlandsprodukt Erwerbstätige mittelfristig Projektion Planungswerte Haushaltsvolumen Schuldenstand',
   },
   {
     slug: 'downloads',
     title: 'Downloads',
-    description: 'Haushaltsdaten zum Herunterladen.',
-    searchText: 'Downloads Daten CSV JSON Tabellen Haushaltsdaten herunterladen',
+    description: 'Haushaltswerk, Gesetzesvorlagen, Anlagen und offene Haushaltsdaten zum Herunterladen.',
+    searchText: 'Downloads Daten CSV JSON Tabellen Haushaltsdaten herunterladen PDF XLSX Gesetzentwürfe Haushaltsgesetz Haushaltsbegleitgesetz Rücklagen Fondsneuordnung Dienstrechtliches Begleitgesetz Planfristgesetz Gesellschafts- und Wirtschaftsplan Plananhörung',
   },
 ];
 
@@ -227,6 +227,7 @@ function snapshotPeriode(periode: Haushaltsperiode, eingaben: HaushaltInventarEi
   const jahre = formatPeriodenjahre(periode);
   const statusLabel = getPeriodeStatusInfo(periode, eingaben.perioden).label;
   const zusatz = `${periode.bezeichnung} (${statusLabel})`;
+  const vorlagen = loadGesetze(id).dokumente.filter((d) => d.datei).map((d) => d.titel).join(' ');
   const plaene = loadEinzelplaene(id);
   const planOverlays = loadEinzelplanOverlays(id);
   const kapitel = loadKapitel(id);
@@ -252,7 +253,7 @@ function snapshotPeriode(periode: Haushaltsperiode, eingaben: HaushaltInventarEi
       title: `${seite.title} – ${periode.bezeichnung}`,
       section: 'budget',
       description: `${seite.description} ${zusatz}.`,
-      searchText: `${seite.searchText} ${jahre}`,
+      searchText: `${seite.searchText} ${jahre}${seite.slug === 'downloads' ? ` ${vorlagen}` : ''}`,
       ...sichtbarkeit(periode, true),
     })),
     ...plaene.map((plan): HaushaltRoute => {

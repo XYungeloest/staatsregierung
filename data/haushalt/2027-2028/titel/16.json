@@ -8,7 +8,7 @@
     "ve",
     "menge",
     "satz",
-    "erlaeuterung"
+    "herkunft"
   ],
   "titel": [
     {
@@ -22,18 +22,19 @@
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1601/11901@2027",
-          "betrag": 1690
+          "betrag": 1690,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1601/11901@2028",
-          "betrag": 1724
+          "betrag": 1724,
+          "herkunft": "S"
         }
       }
     },
@@ -48,7 +49,6 @@
       "gruppe": "412",
       "gruppe_bezeichnung": "Aufwendungen für ehrenamtlich Tätige",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
@@ -57,13 +57,15 @@
           "id": "T.1601/41201@2027",
           "betrag": 1976078,
           "menge": "23.25",
-          "satz": "85000"
+          "satz": "85000",
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1601/41201@2028",
           "betrag": 2061776,
           "menge": "24.26",
-          "satz": "85000"
+          "satz": "85000",
+          "herkunft": "S"
         }
       }
     },
@@ -78,18 +80,19 @@
       "gruppe": "429",
       "gruppe_bezeichnung": "Nicht aufteilbare Bezüge, Entgelte und Nebenleistungen",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1601/42901@2027",
-          "betrag": 348720
+          "betrag": 348720,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1601/42901@2028",
-          "betrag": 363843
+          "betrag": 363843,
+          "herkunft": "S"
         }
       }
     },
@@ -104,18 +107,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1601/54701@2027",
-          "betrag": 599623
+          "betrag": 599623,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1601/54701@2028",
-          "betrag": 590469
+          "betrag": 590469,
+          "herkunft": "S"
         }
       }
     },
@@ -130,18 +134,19 @@
       "gruppe": "899",
       "gruppe_bezeichnung": "Nicht aufteilbare Investitionsausgaben",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1601/89901@2027",
-          "betrag": 49218
+          "betrag": 49218,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1601/89901@2028",
-          "betrag": 36516
+          "betrag": 36516,
+          "herkunft": "S"
         }
       }
     },
@@ -156,18 +161,19 @@
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1602/11901@2027",
-          "betrag": 298
+          "betrag": 298,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1602/11901@2028",
-          "betrag": 304
+          "betrag": 304,
+          "herkunft": "S"
         }
       }
     },
@@ -182,7 +188,6 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
@@ -191,13 +196,15 @@
           "id": "T.1602/42201@2027",
           "betrag": 443824,
           "menge": "5.81",
-          "satz": "85000"
+          "satz": "85000",
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1602/42201@2028",
           "betrag": 462417,
           "menge": "6.06",
-          "satz": "85000"
+          "satz": "85000",
+          "herkunft": "S"
         }
       }
     },
@@ -212,18 +219,19 @@
       "gruppe": "429",
       "gruppe_bezeichnung": "Nicht aufteilbare Bezüge, Entgelte und Nebenleistungen",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1602/42901@2027",
-          "betrag": 87180
+          "betrag": 87180,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1602/42901@2028",
-          "betrag": 90961
+          "betrag": 90961,
+          "herkunft": "S"
         }
       }
     },
@@ -238,18 +246,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1602/54701@2027",
-          "betrag": 149906
+          "betrag": 149906,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1602/54701@2028",
-          "betrag": 147618
+          "betrag": 147618,
+          "herkunft": "S"
         }
       }
     },
@@ -264,18 +273,19 @@
       "gruppe": "899",
       "gruppe_bezeichnung": "Nicht aufteilbare Investitionsausgaben",
       "funktion": "051",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.1602/89901@2027",
-          "betrag": 8685
+          "betrag": 8685,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.1602/89901@2028",
-          "betrag": 6444
+          "betrag": 6444,
+          "herkunft": "S"
         }
       }
     }

@@ -25,7 +25,7 @@ import {
   type Haushaltsperiode,
 } from '../../../lib/haushalt/perioden.ts';
 import { formatKapitelnummer, formatTitelnummer, loadEinzelplanOverlays, loadFreitextOverlay, loadProjektOverlays, publicBezeichnung } from '../../../lib/haushalt/oeffentlich.ts';
-import { loadEinzelplaene, loadImportManifest, loadPeriodMeta, loadProjekte, loadTitelForKapitel, resolveHaushaltRepositoryRoot } from '../../../lib/haushalt/snapshot.ts';
+import { loadEinzelplaene, getDatenversion, loadPeriodMeta, loadProjekte, loadTitelForKapitel, resolveHaushaltRepositoryRoot } from '../../../lib/haushalt/snapshot.ts';
 
 export function getStaticPaths() {
   return getVisibleSnapshotPeriods().map((periode) => ({ params: { periode: periode.id }, props: { periode } }));
@@ -35,7 +35,7 @@ const { periode } = Astro.props as { periode: Haushaltsperiode };
 const id = periode.id;
 const status = getPeriodeStatusInfo(periode);
 const meta = loadPeriodMeta(id);
-const manifest = loadImportManifest(id);
+const version = getDatenversion(id);
 const freitexte = loadFreitextOverlay(id);
 const planOverlays = loadEinzelplanOverlays(id);
 const projektOverlays = loadProjektOverlays(id);
@@ -91,7 +91,7 @@ const breadcrumbs = getPeriodenBrotkrume(periode, [{ label: 'Suche' }]);
   statusTone={status.tone}
   statusText={status.text}
   datenstand={meta.stand}
-  datenversion={manifest.quelle.commit_kurz}
+  datenversion={version.kurz}
   preview={isPreviewOnly(periode)}
   navItems={navItems}
   otherPeriods={otherPeriods}
@@ -138,7 +138,7 @@ const breadcrumbs = getPeriodenBrotkrume(periode, [{ label: 'Suche' }]);
         <li><a class="inline-link" href={plan.href}><span class="hh-kennung">Einzelplan {plan.ep}</span>: {plan.titel}</a></li>
       ))}
     </ul>
-    <SourceNote datenstand={meta.stand} datenversion={manifest.quelle.commit_kurz} quelle={getPeriodenQuelle(periode)} downloadsHref={getBudgetPeriodPageUrl(id, 'downloads')} />
+    <SourceNote datenstand={meta.stand} datenversion={version.kurz} quelle={getPeriodenQuelle(periode)} downloadsHref={getBudgetPeriodPageUrl(id, 'downloads')} />
   </section>
 
   <script>

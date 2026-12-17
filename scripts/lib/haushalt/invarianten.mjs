@@ -219,7 +219,7 @@ export function pruefeRechenidentitaeten(problems, data, labels) {
   }
 
   for (const row of kapitelwirkung) {
-    for (const feld of ['sicherheitsreform', 'endfassung']) {
+    for (const feld of ['sicherheitsreform', 'endfassung', ...['steuerkorrektur', 'abschluss', 'einbringung'].filter((key) => key in row)]) {
       if (!Number.isSafeInteger(row[feld])) problems.add(`Kapitelwirkung ${row.kapitel}/${row.gruppe} ${row.jahr}: ${labels.kapitelwirkung} ${feld} = ${formatValue(row[feld])} ist kein ganzzahliger Betrag`);
     }
     problems.equal(

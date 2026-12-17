@@ -35,8 +35,8 @@ import {
   type TitelInfo,
 } from '../../../components/haushalt/ruecklagen/fonds.ts';
 import { getPeriodenSeite, getSnapshotPeriodenPfade, jahresart } from '../../../components/haushalt/ruecklagen/seite.ts';
-import { loadGesamtplan, loadRuecklagen } from '../../../lib/haushalt/snapshot.ts';
-import { getBudgetPeriodPageUrl, getHoldingsUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { loadFinanzierung, loadGesamtplan, loadRuecklagen } from '../../../lib/haushalt/snapshot.ts';
+import { getBudgetTitleUrl, getBudgetPeriodPageUrl, getHoldingsUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 
 export function getStaticPaths() {
   return getSnapshotPeriodenPfade();
@@ -161,6 +161,11 @@ const abgleich = [
 // ------------------------------------------------------------------ Landesunternehmen
 const unternehmen = getUnternehmen(id, jahre);
 const planJahre = [...new Set(ruecklagen.wirtschaftsplaene.map((plan) => plan.jahr))].sort((a, b) => a - b);
+const { handel = [], wohnen = [] } = loadFinanzierung(id);
+const bank = ruecklagen.wirtschaftsplaene.filter((z) => z.id === 'bank' && z.geschaeftsjahr !== undefined).sort((a, b) => a.jahr - b.jahr);
+const betriebsdaten = (['betrieb', 'zins', 'tilgung'] as const).filter((feld) =>
+  ruecklagen.wirtschaftsplaene.some((plan) => plan[feld] != null));
+const betriebsart = { betrieb: 'Betrieb', zins: 'Zinsen', tilgung: 'Tilgung' };
 const planJahrArt = planJahre.map((jahr) => ({ jahr, art: jahresart(periode, jahr) }));
 const zufuehrungen = unternehmen
   .filter((eintrag) => eintrag.jahre.some((plan) => plan.kernhaushalt !== 0))
@@ -724,7 +729,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
     </div>
 
     <DefinitionNote titel="Nicht mit dem Kernhaushalt addieren" id="abgrenzung-unternehmen">
-      <p>Umsatz, Investitionen, neue Kredite, Schuldenstand und Ausschüttung sind Werte der Unternehmen und keine Ansätze des Haushaltsplans. Die Zuführung laut Wirtschaftsplan ist in den Ausgaben des Kernhaushalts bereits enthalten (Gegenbuchung); sie umfasst nicht alle Ansätze der Einzelpläne zugunsten der Unternehmen. Maßgeblich für den Kernhaushalt sind die Einzelpläne. Zuführungen und Investitionen der Unternehmen werden nicht addiert. Werte nach {j2} sind Unternehmensplanung.</p>
+      <p>Umsatz, Investitionen, neue Kredite, Schuldenstand und Ausschüttung sind Werte der Unternehmen und keine Ansätze des Haushaltsplans. Die Zuführung laut Wirtschaftsplan ist in den Ausgaben des Kernhaushalts bereits enthalten (Gegenbuchung); sie umfasst nicht alle Ansätze der Einzelpläne zugunsten der Unternehmen. Maßgeblich für den Kernhaushalt sind die Einzelpläne. Bei der ElbeLB zeigt die Spalte zur Ausschüttung den Landesanteil. Die Investitionen der Unternehmen enthalten auch eigenfinanzierte Beträge. Werte nach {j2} sind Projektionen der Unternehmens- und Finanzplanung.</p>
     </DefinitionNote>
 
     {zufuehrungen.length > 0 ? (
@@ -755,7 +760,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
         id="tabelle-wirtschaftsplaene"
         suche={false}
         filter={[
-          { feld: 'unternehmen', label: 'Unternehmen', alleLabel: 'Alle Unternehmen', options: unternehmen.map((eintrag) => ({ value: eintrag.id, label: eintrag.overlay.name })) },
+          { feld: 'unternehmen', label: 'Unternehmen', alleLabel: 'Alle Unternehmen', options: unternehmen.map((eintrag) => ({ value: unternehmenAnker(eintrag.id), label: eintrag.overlay.name })) },
           { feld: 'jahresart', label: 'Jahre', alleLabel: 'Alle Jahre', options: [{ value: 'haushaltsjahr', label: 'Haushaltsjahre' }, { value: 'projektion', label: 'Unternehmensplanung' }] },
         ]}
         export={{}}
@@ -766,21 +771,22 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
             <th scope="col" data-export-key="jahr">Jahr</th>
             <th scope="col" class="hh-zahl" data-export-key="umsatz">Umsatz</th>
             <th scope="col" class="hh-zahl" data-export-key="investitionen">Investitionen</th>
-            <th scope="col" class="hh-zahl" data-export-key="zufuehrung">Zuführung aus dem Kern&shy;haushalt</th>
+            <th scope="col" class="hh-zahl" data-export-key="zufuehrung">Zuführung laut Wirtschafts&shy;plan</th>
             <th scope="col" class="hh-zahl" data-export-key="kredite">Neue Kredite</th>
             <th scope="col" class="hh-zahl" data-export-key="schuldenstand">Schulden&shy;stand</th>
-            <th scope="col" class="hh-zahl" data-export-key="ausschuettung">Ausschüttung</th>
+            <th scope="col" class="hh-zahl" data-export-key="ausschuettung">Landesanteil an der Ausschüttung</th>
+            {betriebsdaten.map((feld) => <th scope="col" class="hh-zahl" data-export-key={feld}>{betriebsart[feld]}</th>)}
           </tr>
         </thead>
         {unternehmen.map((eintrag) => (
           <tbody>
             <tr data-gruppenkopf>
-              <th scope="rowgroup" colspan="7">{eintrag.overlay.name}{eintrag.overlay.status === 'option' ? ` (${INSTRUMENT_STATUS_LABELS.option})` : ''}</th>
+              <th scope="rowgroup" colspan={7 + betriebsdaten.length}>{eintrag.overlay.name}{eintrag.overlay.status === 'option' ? ` (${INSTRUMENT_STATUS_LABELS.option})` : ''}</th>
             </tr>
             {eintrag.jahre.map((plan) => {
               const art = jahresart(periode, plan.jahr);
               return (
-                <tr class:list={[art === 'projektion' && 'hh-zeile--projektion']} data-unternehmen={eintrag.id} data-jahresart={art} data-export-unternehmen={eintrag.overlay.name} data-export-jahresart={art === 'projektion' ? 'Unternehmensplanung' : 'Haushaltsjahr'}>
+                <tr class:list={[art === 'projektion' && 'hh-zeile--projektion']} data-unternehmen={unternehmenAnker(eintrag.id)} data-jahresart={art} data-export-unternehmen={eintrag.overlay.name} data-export-jahresart={art === 'projektion' ? 'Unternehmensplanung' : 'Haushaltsjahr'}>
                   <th scope="row" class="hh-kennung" data-export-value={String(plan.jahr)}>{plan.jahr}{art === 'projektion' ? <> <span class="hh-rl-nebenzeile">Planung</span></> : null}</th>
                   <td class="hh-zahl" data-export-value={plan.umsatz}><Amount value={plan.umsatz} exakt /></td>
                   <td class="hh-zahl" data-export-value={plan.investitionen}><Amount value={plan.investitionen} exakt /></td>
@@ -788,6 +794,10 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
                   <td class="hh-zahl" data-export-value={plan.neue_kredite}><Amount value={plan.neue_kredite} exakt /></td>
                   <td class="hh-zahl" data-export-value={plan.schuldenstand}><Amount value={plan.schuldenstand} exakt /></td>
                   <td class="hh-zahl" data-export-value={plan.ausschuettung}><Amount value={plan.ausschuettung} exakt /></td>
+                  {betriebsdaten.map((feld) => {
+                    const wert = plan[feld];
+                    return <td class="hh-zahl" data-export-value={wert ?? ''}>{wert == null ? '–' : <Amount value={wert} exakt />}</td>;
+                  })}
                 </tr>
               );
             })}
@@ -795,6 +805,55 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
         ))}
       </table>
     </DataTableFrame>
+
+    {bank.length > 0 && (
+      <>
+        <h3 class="hh-rl-h3" id="landesbank">ElbeLB und Gewinnanteil des Freistaates</h3>
+        <p>Für jedes Zuflussjahr sind 40 Prozent des Bilanzgewinns des Vorjahres zur Ausschüttung vorgesehen. Auf den Freistaat entfallen davon 75 Prozent. Die Auszahlung setzt den festgestellten Abschluss, den Beschluss der Hauptversammlung und ausreichende Eigenmittel und Liquidität voraus.</p>
+        <TimeSeriesChart id="bankgewinn" caption="Vom Vorjahresgewinn zum Landesanteil nach Zuflussjahr"
+          jahre={bank.map(({ jahr }) => ({ jahr, art: jahresart(periode, jahr) }))}
+          series={[
+            { label: 'Bilanzgewinn im Vorjahr', values: bank.map((z) => z.bilanzgewinn ?? null) },
+            { label: 'Ausschüttung insgesamt', values: bank.map((z) => z.gesamtdividende ?? null) },
+            { label: 'Anteil des Freistaates', values: bank.map((z) => z.ausschuettung) },
+          ]} />
+        <p><a class="inline-link" href={getBudgetTitleUrl(id, '06', '0604', '12101')}>Gewinnanteil im Kapitel 06 04 Titel 121 01</a></p>
+      </>
+    )}
+    {handel.length > 0 && (
+      <>
+        <h3 class="hh-rl-h3" id="versorgungsauftraege">Handelsorganisation Ost und Versorgungsaufträge</h3>
+        <p>Die Aufträge für Handel und bezahlbare Mahlzeiten sind vom Ausbau der Filialen, der Logistik und der Kapitalausstattung getrennt. Nach schriftlicher Betrauung gleicht der Freistaat nur nachgewiesene ungedeckte Kosten bis zur vereinbarten Obergrenze aus.</p>
+        <GroupedBarChart id="ho-auftraege" caption="Vom Aufwand zum Ausgleich für Versorgungsaufträge"
+          series={handel.map((z) => ({ label: String(z.jahr) }))}
+          categories={[
+            { label: 'Bruttokosten', values: handel.map((z) => z.kosten) },
+            { label: 'Erlöse und Leistungen Dritter', values: handel.map((z) => z.deckung) },
+            { label: 'Bestehende Regionalversorgung', values: handel.map((z) => z.regional) },
+            { label: 'Davon aus dem Wirtschaftsplan', values: handel.map((z) => z.davon_wp) },
+            { label: 'Davon aus vorhandenen Betriebsmitteln', values: handel.map((z) => z.sonstige_bestandsdeckung) },
+            { label: 'Verbleibender Ausgleich', values: handel.map((z) => z.ausgleich), href: getBudgetTitleUrl(id, '07', '0705', '68275') },
+          ]} />
+        <p>Für Kapital und Investitionen sind gesondert {handel.map((z, i) => <>{i > 0 && ' und '}{z.jahr} <Amount value={z.kapital_und_investition} exakt /></>)} vorgesehen.</p>
+      </>
+    )}
+    {wohnen.length > 0 && (
+      <>
+        <h3 class="hh-rl-h3" id="wohnungswirtschaft">Investitionen von Gemeingut Wohnen</h3>
+        <p>Die direkten Landesmittel und die Eigenmittel der Anstalt finanzieren gemeinsam die Investitionen. Die einbehaltenen Erträge sind in den Eigenmitteln enthalten. Zum Investitionsprogramm gehören neben der Modernisierung auch Neubau und Aufbau der Bestandsverwaltung.</p>
+        <TimeSeriesChart id="wohnungsinvestitionen" caption="Finanzierung der Investitionen und Ausgaben für Modernisierung"
+          jahre={wohnen.map(({ jahr }) => ({ jahr, art: jahresart(periode, jahr) }))}
+          series={[
+            { label: 'Direkte Landesmittel', values: wohnen.map((z) => z.direkt) },
+            { label: 'Eigenmittel', values: wohnen.map((z) => z.eigen) },
+            { label: 'Davon einbehaltene Erträge', values: wohnen.map((z) => z.einbehalt) },
+            { label: 'Ausgaben für Modernisierung', values: wohnen.map((z) => z.modernisierung) },
+          ]} />
+        <TimeSeriesChart id="modernisierungen" caption="Geplante Zahl der fertig modernisierten Wohnungen" format="number"
+          jahre={wohnen.map(({ jahr }) => ({ jahr, art: jahresart(periode, jahr) }))}
+          series={[{ label: 'Modernisierte Wohnungen', values: wohnen.map((z) => z.fertig) }]} />
+      </>
+    )}
 
     <h3 class="hh-rl-h3" id="unternehmen-angaben">Rechtsgrundlagen und Status</h3>
     <ul class="hh-rl-unternehmen" role="list">

@@ -179,6 +179,8 @@ const gruppenSummen = gruppenCodes.map((code) => {
     { key: 'titelgruppe', label: 'Titelgruppe' },
     { key: 'vorhaben', label: 'Vorhaben' },
     { key: 'rechtsgrundlage', label: 'Rechtsgrundlage' },
+    { key: 'rechtshinweis', label: 'Hinweis zur Rechtsgrundlage' },
+    ...jahre.map((jahr) => ({ key: `ve-${jahr}`, label: `Verpflichtungsermächtigung ${jahr} (Euro)` })),
     { key: 'rechtsgrundlage-art', label: 'Art der Rechtsgrundlage' },
     { key: 'herkunft-text', label: 'Herkunft (Bedeutung)' },
     { key: 'einheit', label: 'Einheit' },
@@ -235,11 +237,13 @@ const gruppenSummen = gruppenCodes.map((code) => {
               data-export-titelgruppe={zeile.eintrag.titelgruppe ?? ''}
               data-export-vorhaben={zeile.vorhaben?.titel ?? ''}
               data-export-rechtsgrundlage={rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug) => bezug.text).join('; ')}
+              data-export-rechtshinweis={zeile.rechtsgrundlage?.hinweis ?? ''}
               data-export-rechtsgrundlage-art={rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug) => (bezug.art ? RECHTSBEZUG_ART_LABELS[bezug.art] : '')).join('; ')}
               data-export-herkunft-text={zeile.herkunft ? ORIGIN_LABELS[zeile.herkunft] : ''}
               data-export-einheit={zeile.einheit ?? ''}
               {...Object.fromEntries(
                 jahre.flatMap((jahr) => [
+                  [`data-export-ve-${jahr}`, zeile.eintrag.jahre[jahr as `${number}`]?.ve ?? 0],
                   [`data-export-menge-${jahr}`, zeile.eintrag.jahre[jahr as `${number}`]?.menge ?? ''],
                   [`data-export-satz-${jahr}`, zeile.eintrag.jahre[jahr as `${number}`]?.satz ?? ''],
                 ]),
@@ -276,6 +280,11 @@ const gruppenSummen = gruppenCodes.map((code) => {
                       ))}
                     </span>
                   ) : null}
+                  {zeile.rechtsgrundlage?.hinweis && <span><strong>Hinweis zur Vorlage</strong> {zeile.rechtsgrundlage.hinweis}</span>}
+                  {jahre.map((jahr) => {
+                    const ve = zeile.eintrag.jahre[jahr as `${number}`]?.ve;
+                    return ve ? <span>Verpflichtungsermächtigung {jahr} <Amount value={ve} /></span> : null;
+                  })}
                   {zeile.finanzierung ? <span>Finanzierung: {bindeKennungen(zeile.finanzierung)}</span> : null}
                   {zeile.menge ? <span>Menge{zeile.einheit ? ` (${zeile.einheit})` : ''}: {zeile.menge}</span> : null}
                   {zeile.satz ? <span>Satz je Einheit: {zeile.satz}</span> : null}

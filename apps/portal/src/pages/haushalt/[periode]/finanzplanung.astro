@@ -32,6 +32,7 @@ const { periode } = ctx;
 const haushaltsjahre = new Set(periode.jahre);
 const letztesHaushaltsjahr = Math.max(...periode.jahre);
 const finanzierung = loadFinanzierung(id);
+const wachstum = (finanzierung.wachstum ?? []).filter((z) => z.jahr >= periode.jahre[0]);
 const finanzplan: Finanzplanjahr[] = [...finanzierung.finanzplan].sort((left, right) => left.jahr - right.jahr);
 const kreditplan: Kreditfinanzierungsjahr[] = [...finanzierung.kreditfinanzierungsplan].sort((left, right) => left.jahr - right.jahr);
 if (finanzplan.length === 0) throw new Error(`Finanzplanung ${id}: Der Finanzplan enthält keine Jahre.`);
@@ -87,7 +88,7 @@ if (mitPersonalreform) {
     }
   }
 }
-const REFORMENTWURF = 'Entwurf eines Gesetzes zur Neuordnung des öffentlichen Dienstrechts (Drucksache 08/13)';
+const REFORMGESETZ = 'Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026';
 
 const exportMeta = { Periode: id, Status: ctx.status.label, Datenstand: ctx.datenstand };
 const artZelle = (jahr: number) => (art(jahr) === 'projektion' ? YEAR_KIND_LABELS.projektion : YEAR_KIND_LABELS.haushaltsjahr);
@@ -96,9 +97,9 @@ const finanzplanSpalten: Array<{ key: string; label: string; sub?: string; wert:
   { key: 'einnahmen', label: 'Einnahmen', wert: (eintrag) => eintrag.einnahmen },
   { key: 'ausgaben_ohne_zufuehrung', label: 'Ausgaben', sub: 'ohne Zuführung an die Liquiditätsrücklage', wert: (eintrag) => eintrag.ausgaben },
   { key: 'haushaltsvolumen', label: 'Haushaltsvolumen', wert: (eintrag) => eintrag.haushaltsvolumen },
-  { key: 'ungedeckt', label: 'Ungedeckter Bedarf', wert: (eintrag) => eintrag.ungedeckt },
+  { key: 'ungedeckt', label: 'Verbleibender Deckungsbedarf', wert: (eintrag) => eintrag.ungedeckt },
   ...(mitPersonalreform
-    ? [{ key: 'personalreform_netto', label: 'Nettoentlastung Personalreform', sub: 'Planungsannahme des Reformentwurfs', wert: (eintrag: Finanzplanjahr) => eintrag.personalreform_netto }]
+    ? [{ key: 'personalreform_netto', label: 'Nettoentlastung Personalreform', sub: 'Wirkung des Gesetzes ab 2027', wert: (eintrag: Finanzplanjahr) => eintrag.personalreform_netto }]
     : []),
 ];
 const bestandSpalten: Array<{ key: string; label: string; sub?: string; wert: (eintrag: Finanzplanjahr) => number | undefined }> = [
@@ -108,7 +109,7 @@ const bestandSpalten: Array<{ key: string; label: string; sub?: string; wert: (e
   { key: 'liquiditaet_ende', label: liquiditaetIstRuecklage ? 'Liquiditätsrücklage' : 'Liquidität', sub: 'am Jahresende', wert: (eintrag) => eintrag.liquiditaet_ende },
 ];
 const kreditSpalten: Array<{ key: keyof Omit<Kreditfinanzierungsjahr, 'jahr'>; label: string; sub?: string }> = [
-  { key: 'kreditaufnahme', label: 'Kreditaufnahme' },
+  { key: 'kreditaufnahme', label: 'Deckungskredite' },
   { key: 'umschuldung_nachrichtlich', label: 'Anschlussfinanzierung', sub: 'nachrichtlich' },
   { key: 'tilgung', label: 'Tilgung' },
   { key: 'nettokreditaufnahme', label: 'Nettokreditaufnahme', sub: 'negativ: Nettotilgung' },
@@ -172,6 +173,24 @@ const tabellen = [
     </div>
   </section>
 
+  {wachstum.length > 0 && (
+    <section class="section hh-ue" aria-labelledby="wachstum">
+      <div class="section-header">
+        <h2 id="wachstum">Annahmen zur wirtschaftlichen Entwicklung</h2>
+        <p>Für die Schätzung der Steuereinnahmen unterstellt die Staatsregierung einen Anstieg der preisbereinigten Wirtschaftsleistung und der Erwerbstätigkeit. Die Werte sind Planannahmen. Ab {letztesHaushaltsjahr + 1} gehören sie zur Finanzplanung.</p>
+      </div>
+      <div class="hh-ue__raster">
+        <TimeSeriesChart id="wachstumsrate" caption="Wachstum des realen Bruttoinlandsprodukts gegenüber dem Vorjahr"
+          jahre={wachstum.map(({ jahr }) => ({ jahr, art: art(jahr) }))} format="percent"
+          series={[{ label: 'Reales Wachstum', values: wachstum.map((z) => Number(z.rate)) }]} />
+        <TimeSeriesChart id="erwerbstaetigkeit" caption="Erwartete Zahl der Erwerbstätigen"
+          jahre={wachstum.map(({ jahr }) => ({ jahr, art: art(jahr) }))} format="number" typ="linie"
+          series={[{ label: 'Erwerbstätige', values: wachstum.map((z) => z.erwerbstaetige) }]} />
+      </div>
+      <p><a class="inline-link" href={getBudgetPeriodPageUrl(id, 'downloads') + '#vorlagen'}>Gesetzentwurf zum Gesellschafts- und Wirtschaftsplan und Begleitunterlagen</a></p>
+    </section>
+  )}
+
   <section class="section hh-ue" aria-labelledby="einnahmen-ausgaben">
     <div class="section-header">
       <h2 id="einnahmen-ausgaben">Einnahmen und Ausgaben</h2>
@@ -205,7 +224,7 @@ const tabellen = [
           caption={`Nettoentlastung durch die Personalreform ${erstesJahr} bis ${letztesJahr}`}
           jahre={jahre}
           series={[{ label: 'Nettoentlastung durch die Personalreform', values: reihe((eintrag) => eintrag.personalreform_netto) }]}
-          hinweis={`Planungsannahme des Reformentwurfs (${REFORMENTWURF}); der Entwurf ist kein geltendes Recht. Positive Werte bedeuten eine Entlastung des Haushalts.`}
+          hinweis={`${REFORMGESETZ}, in Kraft ab 1. Januar 2027. Positive Werte bedeuten eine Entlastung des Haushalts.`}
         />
       ) : null}
     </div>
@@ -216,7 +235,7 @@ const tabellen = [
         id="ungedeckt-diagramm"
         caption={`Ungedeckter Bedarf ${erstesJahr} bis ${letztesJahr}`}
         jahre={jahre}
-        series={[{ label: 'Ungedeckter Bedarf', values: reihe((eintrag) => eintrag.ungedeckt) }]}
+        series={[{ label: 'Verbleibender Deckungsbedarf', values: reihe((eintrag) => eintrag.ungedeckt) }]}
       />
     )}
     {mitPersonalreform ? (
