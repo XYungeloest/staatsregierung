@@ -318,7 +318,7 @@ test('haushalt:check: mehrere Rechtsbezüge je Quelltext, Entwürfe ohne Normver
   write('freitexte.json', {
     ...basis,
     rechtsgrundlage: {
-      'Gesetz A': { anzeige: 'Gesetz A', art: 'geltend', weitere: [{ anzeige: 'Entwurf eines Änderungsgesetzes', art: 'entwurf' }] },
+      'Gesetz A': { anzeige: 'Gesetz A', art: 'geltend', weitere: [{ anzeige: 'Entwurf eines Änderungsgesetzes', titelreferenz: 'Ältere Fundstelle', art: 'entwurf' }] },
       'Gesetz B': { anzeige: null },
     },
   });
@@ -327,12 +327,13 @@ test('haushalt:check: mehrere Rechtsbezüge je Quelltext, Entwürfe ohne Normver
   write('freitexte.json', {
     ...basis,
     rechtsgrundlage: {
-      'Gesetz A': { anzeige: 'Gesetz A in der Fassung des Entwurfs', art: 'entwurf', normSlug: 'muster', weitere: [{ anzeige: '', art: 'irgendwas', zusatz: 1 }] },
+      'Gesetz A': { anzeige: 'Gesetz A in der Fassung des Entwurfs', art: 'entwurf', normSlug: 'muster', weitere: [{ anzeige: '', art: 'irgendwas', titelreferenz: '', zusatz: 1 }] },
       'Gesetz B': { anzeige: null, weitere: [] },
     },
   });
   const problems = pruefe().join('\n');
   assert.match(problems, /„Gesetz A“: ein Entwurf verweist nicht auf eine Norm/u);
+  assert.match(problems, /weitere\[0\]: titelreferenz muss ein nicht leerer Text sein/u);
   assert.match(problems, /weitere\[0\] hat das unbekannte Feld „zusatz“/u);
   assert.match(problems, /weitere\[0\]: anzeige muss ein nicht leerer Text sein/u);
   assert.match(problems, /weitere\[0\]: art „irgendwas“ ist nicht zulässig/u);
@@ -342,7 +343,7 @@ test('haushalt:check: mehrere Rechtsbezüge je Quelltext, Entwürfe ohne Normver
 test('Öffentliche Rechtsgrundlage: weitere Bezüge behalten ihre eigene Art', () => {
   const overlay = normalizeFreitextOverlay({
     rechtsgrundlage: {
-      'G1; G2': { anzeige: 'Gesetz 1', art: 'haushaltsregelung', weitere: [{ anzeige: 'Entwurf Gesetz 2', art: 'entwurf' }, { anzeige: '', art: 'entwurf' }] },
+      'G1; G2': { anzeige: 'Gesetz 1', art: 'haushaltsregelung', weitere: [{ anzeige: 'Entwurf Gesetz 2', titelreferenz: 'Ältere Fundstelle', art: 'entwurf' }, { anzeige: '', art: 'entwurf' }] },
     },
   });
   const rechtsgrundlage = publicRechtsgrundlage('G1; G2', overlay);

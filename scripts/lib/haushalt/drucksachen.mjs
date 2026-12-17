@@ -34,7 +34,9 @@ export function leseDrucksachen(contentRoot, periode, { snapshot, zusatzmarken =
   pruefe(existsSync(katalog) && existsSync(ordner), 'Verzeichnis oder Katalog fehlt');
   const daten = JSON.parse(readFileSync(katalog, 'utf8'));
   const soll = fassungen[periode];
-  pruefe(soll && daten.periode === periode && daten.eingebrachtAm === eintrag?.freigabe?.eingebrachtAm, 'Periode oder Einbringungsdatum falsch');
+  pruefe(soll && daten.periode === periode && /^\d{4}-\d{2}-\d{2}$/u.test(daten.eingebrachtAm)
+    && daten.eingebrachtAm === eintrag?.freigabe?.eingebrachtAm, 'Periode oder Einbringungsdatum falsch');
+  const datum = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(daten.eingebrachtAm));
   const dokumente = daten.dokumente;
   pruefe(Array.isArray(dokumente), 'Dokumentliste fehlt');
   const namen = new Set(readdirSync(ordner));
@@ -68,6 +70,7 @@ export function leseDrucksachen(contentRoot, periode, { snapshot, zusatzmarken =
       const seiten = text.trimEnd().split('\f');
       pruefe(seiten.length === d.seiten && seiten.every((s) => s.trim()), `${d.datei}: Seitenzahl oder Text fehlt`);
       if (['gesetzentwurf', 'unterrichtung'].includes(d.art)) {
+        pruefe(seiten[0].includes(datum), `${d.datei}: abweichendes Einbringungsdatum`);
         pruefe(seiten[0].includes(`Drucksache ${d.drucksache}`), `${d.datei}: abweichende Drucksachennummer`);
       }
       if (d.art === 'einzelplan') {

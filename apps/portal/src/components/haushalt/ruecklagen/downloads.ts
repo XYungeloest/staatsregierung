@@ -607,7 +607,9 @@ function artefakte(k: Kontext): Entwurf[] {
     const name = artefaktName(k.id, artefakt.endung);
     const pfad = getArtifactPath(k.id, name);
     if (!pfad) return [];
-    return [{ name, format: artefakt.format, titel: artefakt.titel, beschreibung: artefakt.beschreibung, contentType: artefakt.contentType, spalten: [], inhalt: new Uint8Array(readFileSync(pfad)) }];
+    const hinweis = artefakt.endung === 'xlsx' && loadFreitextOverlay(k.id).hinweisArbeitsmappe;
+    const beschreibung = [artefakt.beschreibung, hinweis].filter(Boolean).join(' ');
+    return [{ name, format: artefakt.format, titel: artefakt.titel, beschreibung, contentType: artefakt.contentType, spalten: [], inhalt: new Uint8Array(readFileSync(pfad)) }];
   });
 }
 

@@ -136,9 +136,11 @@ Die Kopien unter `oeffentlich/` können durch die geprüften Ergänzungen der Ei
 `hinweis` bei einer Rechtsgrundlage bleibt getrennt vom Wortlaut. Ohne diese Referenz bleibt die
 Warnung bei einer abweichenden Freitextkopie bestehen.
 
-Bei eingebrachten Drucksachen zeigt `anzeige` die redaktionelle Erläuterung im Portal und im
-Tabellenexport. Weicht ihr Wortlaut von der öffentlichen Titelreferenz ab, hält `druckfassung`
-die ursprüngliche Erläuterung nur für den Abgleich fest. Es darf keine Sperre aufheben. Interne
+`anzeige` bestimmt den Wortlaut im Portal und im Tabellenexport. Bei gekürzten Erläuterungen
+und abweichenden weiteren Rechtsbezügen hält `titelreferenz` den ursprünglichen Wortlaut für
+den Abgleich mit `Titel.json` fest. Eine Sperre bleibt wirksam. Bei abweichenden Fundstellen
+in der unverändert übernommenen Arbeitsmappe steht `hinweisArbeitsmappe` direkt am Download.
+Interne
 Herkunftskennzeichen und Rechenvermerke bleiben im Arbeitsbestand. Die Datenversion umfasst
 die Prüfsummen des Snapshots und gegebenenfalls den Nachweis der Drucksachen.
 

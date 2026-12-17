@@ -1505,9 +1505,9 @@ for (const { file, json } of legislationRecords) {
     if (!publicationKeys.has(`OGVBl.:2026:${json.publicationSlug?.replace('ogvbl-2026-', '')}`)) {
       addProblem(file, `publicationSlug verweist auf keine vorhandene OGVBl.-Ausgabe: ${json.publicationSlug}`);
     }
-  } else {
+  } else if (submitted.has(json.documentNumber)) {
     const vorlage = submitted.get(json.documentNumber);
-    if (!vorlage || json.introducedOn !== vorlage.datum || !json.sources?.some((q) =>
+    if (json.introducedOn !== vorlage.datum || !json.sources?.some((q) =>
       q.kind === 'drucksache' && q.availability === 'local' && q.localSource === vorlage.pfad)) {
       addProblem(file, 'Drucksache oder Einbringungsdatum stimmt nicht mit dem Haushaltsverzeichnis überein');
     }

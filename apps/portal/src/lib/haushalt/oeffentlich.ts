@@ -130,7 +130,7 @@ export interface FreitextKlassifikation {
   /** Öffentliche Formulierung oder null (nicht anzeigen). */
   anzeige: string | null;
   /** Wortlaut für die Importprüfung, nie Anzeigetext. Nur bei Erläuterungen. */
-  druckfassung?: string;
+  titelreferenz?: string;
   hinweis?: string;
   /** Nur Rechtsgrundlagen: existierende content/normen/<slug>/; verlinkt über getNormUrl(). */
   normSlug?: string;
@@ -144,10 +144,11 @@ export interface FreitextKlassifikation {
    * verschiedenem Stand nennt (z. B. eine geltende und eine erst verkündete Norm). Jeder Bezug
    * trägt seine eigene Art und gegebenenfalls seinen eigenen Normverweis.
    */
-  weitere?: Array<{ anzeige: string; normSlug?: string; art: RechtsbezugArt }>;
+  weitere?: Array<{ anzeige: string; titelreferenz?: string; normSlug?: string; art: RechtsbezugArt }>;
 }
 
 export interface FreitextOverlay {
+  hinweisArbeitsmappe?: string;
   rechtsgrundlage: Record<string, FreitextKlassifikation>;
   finanzierung: Record<string, FreitextKlassifikation>;
   /** Jede Erläuterung des Snapshots: Quelltext → öffentliche Fassung oder null. */
@@ -245,6 +246,7 @@ export function clearOverlayCache(): void {
 /** Normalisiert ein (ggf. unvollständiges) Freitext-Overlay; fehlende Teile sind leer (= nichts freigegeben). */
 export function normalizeFreitextOverlay(value: Partial<FreitextOverlay> | null | undefined): FreitextOverlay {
   return {
+    ...(value?.hinweisArbeitsmappe ? { hinweisArbeitsmappe: value.hinweisArbeitsmappe } : {}),
     rechtsgrundlage: value?.rechtsgrundlage ?? {},
     finanzierung: value?.finanzierung ?? {},
     erlaeuterung: value?.erlaeuterung ?? {},
