@@ -36,6 +36,7 @@ import {
   PROJEKT_STATUS_LABELS,
   publicBezeichnung,
   publicTiteltexte,
+  titelHerkunft,
   RECHTSBEZUG_ART_LABELS,
   rechtsgrundlageBezuege,
   resolveRechtsbezugArt,
@@ -54,7 +55,7 @@ import {
   loadProjekte,
   resolveHaushaltRepositoryRoot,
 } from '../../../lib/haushalt/snapshot.ts';
-import type { Hauptgruppen, Herkunft, JahrSchluessel } from '../../../lib/haushalt/types.ts';
+import type { Hauptgruppen, JahrSchluessel } from '../../../lib/haushalt/types.ts';
 import { ORIGIN_LABELS } from '../format.ts';
 
 export type DateiFormat = 'CSV' | 'JSON' | 'PDF' | 'XLSX';
@@ -384,7 +385,7 @@ function titelCsv(k: Kontext): Entwurf {
       const werte = eintrag.jahre[jahr as JahrSchluessel];
       if (!werte) continue;
       const texte = publicTiteltexte(eintrag, jahr, freitexte);
-      const herkunft = (werte.herkunft ?? eintrag.herkunft) as Herkunft | undefined;
+      const herkunft = titelHerkunft(eintrag, jahr);
       const projekt = eintrag.projekt_id ? projektOverlays[eintrag.projekt_id] : undefined;
       const funktion = werte.funktion ?? eintrag.funktion ?? '';
       const funktionsname = funktionen.get(funktion);

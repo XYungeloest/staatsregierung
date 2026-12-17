@@ -456,6 +456,11 @@ export function publicBezeichnung(text: string | undefined, overlay: FreitextOve
   return text;
 }
 
+/** Sobald ein Ansatz die Herkunft wechselt, führt der Import sie für alle Titel je Jahr. */
+export function titelHerkunft(titel: Titel, jahr: string): Titel['herkunft'] {
+  return titel.jahre[jahr as `${number}`]?.herkunft ?? titel.herkunft;
+}
+
 export interface OeffentlicheTiteltexte {
   rechtsgrundlage: OeffentlicheRechtsgrundlage | null;
   finanzierung: string | null;
