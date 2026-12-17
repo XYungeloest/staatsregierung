@@ -2,7 +2,7 @@
 /**
  * Vergleich eines Ausgabenblocks nach Rechtsständen je Jahr: geltendes Recht, bisheriges
  * Planniveau und Gesetzentwurf als eigene Spalten, dazu die Änderung des Entwurfs gegenüber dem
- * Planniveau und gegenüber dem geltenden Recht (Differenzen der angezeigten Werte). Jahre nach
+ * Planniveau und gegenüber dem Recht bis Ende 2026 (Differenzen der angezeigten Werte). Jahre nach
  * den Haushaltsjahren sind als Finanzplanung gekennzeichnet.
  */
 import Amount from '../Amount.astro';
@@ -30,7 +30,7 @@ const hatR0 = Boolean(block.werte.R0);
         <th scope="col" class="hh-zahl">{labels.B}</th>
         <th scope="col" class="hh-zahl">{labels.C}</th>
         <th scope="col" class="hh-zahl">Änderung gegenüber dem bisherigen Planniveau</th>
-        {hatR0 ? <th scope="col" class="hh-zahl">Änderung gegenüber dem geltenden Recht</th> : null}
+        {hatR0 ? <th scope="col" class="hh-zahl">Änderung gegenüber dem Recht bis Ende 2026</th> : null}
       </tr>
     </thead>
     <tbody>

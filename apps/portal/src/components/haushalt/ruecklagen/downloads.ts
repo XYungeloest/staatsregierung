@@ -36,6 +36,7 @@ import {
   PROJEKT_STATUS_LABELS,
   publicBezeichnung,
   publicTiteltexte,
+  titelHerkunft,
   RECHTSBEZUG_ART_LABELS,
   rechtsgrundlageBezuege,
   resolveRechtsbezugArt,
@@ -46,13 +47,15 @@ import {
   loadAllTitel,
   loadEinzelplaene,
   loadGesamtplan,
-  loadImportManifest,
+  loadGesetze,
+  loadFinanzierung,
+  getDatenversion,
   loadKapitel,
   loadPeriodMeta,
   loadProjekte,
   resolveHaushaltRepositoryRoot,
 } from '../../../lib/haushalt/snapshot.ts';
-import type { Hauptgruppen, Herkunft, JahrSchluessel } from '../../../lib/haushalt/types.ts';
+import type { Hauptgruppen, JahrSchluessel } from '../../../lib/haushalt/types.ts';
 import { ORIGIN_LABELS } from '../format.ts';
 
 export type DateiFormat = 'CSV' | 'JSON' | 'PDF' | 'XLSX';
@@ -143,7 +146,7 @@ function kontext(id: string): Kontext {
     periode,
     id,
     status: getPeriodeStatusInfo(periode).label,
-    datenversion: loadImportManifest(id).quelle.commit_kurz,
+    datenversion: getDatenversion(id).kurz,
     jahre: periode.jahre.map(String),
   };
 }
@@ -190,7 +193,15 @@ function gesamtplanCsv(k: Kontext): Entwurf {
       block.ausgaben,
       block.haushaltsvolumen,
       block.zahlungenOhneZufuehrung,
+      block.bereinigteEinnahmen,
+      block.bereinigteAusgaben,
       block.finanzierungssaldo,
+      block.zweckentnahmen,
+      block.einnahmenOhneAllgemeineRuecklage,
+      block.nettokreditaufnahme,
+      block.planueberschuss,
+      block.deckungsbedarf,
+      block.entnahmenGesamt,
       block.zinsen,
       block.tilgung,
       block.nettotilgung,
@@ -198,7 +209,7 @@ function gesamtplanCsv(k: Kontext): Entwurf {
       block.strukturelleNettokreditaufnahme,
       block.ruecklagenentnahme,
       block.zufuehrungLiquiditaetsruecklage,
-    ].filter((kennzahl): kennzahl is Kennzahl => kennzahl !== null && kennzahl.quelle === 'gesamtplan');
+    ].filter((kennzahl): kennzahl is Kennzahl => kennzahl !== null);
     for (const kennzahl of eckwerte) {
       zeilen.push([...kopfwerte(k), jahr, 'Eckwert', kennzahl.id, '', '', '', '', kennzahl.label, kennzahl.betrag, kennzahl.definition]);
     }
@@ -354,13 +365,14 @@ function titelCsv(k: Kontext): Entwurf {
     { name: 'Herkunft (Bedeutung)', beschreibung: 'O amtliche Quelle, D rechnerisch abgeleitet, S Planungsannahme, P politische Festlegung.' },
     { name: 'Bindung', beschreibung: 'Rechtliche Bindung des Ansatzes (gesetzlich, vertraglich, politisch), soweit angegeben.' },
     { name: 'Betrag (Euro)', beschreibung: 'Ansatz in ganzen Euro.' },
-    ...(mitVe ? [{ name: 'Verpflichtungsermächtigung (Euro)', beschreibung: 'Verpflichtungsermächtigung in ganzen Euro, soweit veranschlagt.' }] : []),
+    ...(mitVe ? [{ name: 'Verpflichtungsermächtigung (Euro)', beschreibung: 'Verpflichtungsermächtigung in ganzen Euro. Ohne Ermächtigung steht hier 0.' }] : []),
     { name: 'Menge', beschreibung: 'Mengenangabe der Veranschlagung (Dezimalkomma), soweit angegeben.' },
     { name: 'Einheit', beschreibung: 'Einheit der Mengenangabe.' },
     { name: 'Satz (Euro)', beschreibung: 'Betrag je Einheit in Euro (Dezimalkomma, kann Cent enthalten).' },
     { name: 'Rechtsgrundlage', beschreibung: 'Rechtsgrundlage des Titels, soweit veröffentlicht.' },
     { name: 'Rechtsgrundlage (Art)', beschreibung: 'Geltendes Recht, verkündet, Entwurf, haushaltsrechtliche Regelung oder Verwaltungsabkommen.' },
     { name: 'Rechtsgrundlage (Adresse)', beschreibung: 'Adresse der Vorschrift im Rechtsportal, soweit vorhanden.' },
+    { name: 'Hinweis zur Rechtsgrundlage', beschreibung: 'Redaktionelle Einordnung des Verweises in der Vorlage.' },
     { name: 'Finanzierung', beschreibung: 'Finanzierungsvermerk, soweit veröffentlicht.' },
     { name: 'Erläuterung', beschreibung: 'Erläuterung zum Titel, soweit veröffentlicht.' },
     { name: 'Haushaltsvermerk', beschreibung: 'Haushaltsvermerk, soweit veröffentlicht.' },
@@ -373,7 +385,7 @@ function titelCsv(k: Kontext): Entwurf {
       const werte = eintrag.jahre[jahr as JahrSchluessel];
       if (!werte) continue;
       const texte = publicTiteltexte(eintrag, jahr, freitexte);
-      const herkunft = (werte.herkunft ?? eintrag.herkunft) as Herkunft | undefined;
+      const herkunft = titelHerkunft(eintrag, jahr);
       const projekt = eintrag.projekt_id ? projektOverlays[eintrag.projekt_id] : undefined;
       const funktion = werte.funktion ?? eintrag.funktion ?? '';
       const funktionsname = funktionen.get(funktion);
@@ -397,13 +409,14 @@ function titelCsv(k: Kontext): Entwurf {
         herkunft ? ORIGIN_LABELS[herkunft] : '',
         werte.bindung ?? eintrag.bindung ?? '',
         werte.betrag,
-        ...(mitVe ? [typeof werte.ve === 'number' ? werte.ve : ''] : []),
+        ...(mitVe ? [werte.ve ?? 0] : []),
         dezimal(werte.menge),
         einheit ? publicBezeichnung(einheit, freitexte) : '',
         dezimal(werte.satz),
         rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => bezug.text).join('; '),
         rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.art ? RECHTSBEZUG_ART_LABELS[bezug.art] : '')).join('; '),
         rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.normSlug ? getNormUrl(bezug.normSlug) : '')).join('; '),
+        texte.rechtsgrundlage?.hinweis ?? '',
         texte.finanzierung ?? '',
         texte.erlaeuterung ?? '',
         texte.vermerk ?? '',
@@ -604,6 +617,41 @@ function artefakte(k: Kontext): Entwurf[] {
   });
 }
 
+function vorlagen(k: Kontext): Entwurf[] {
+  return loadGesetze(k.id).dokumente.flatMap(({ datei, titel, art }): Entwurf[] => {
+    if (!datei) return [];
+    const pfad = getArtifactPath(k.id, datei);
+    if (!pfad) throw new Error(`Freigegebene Vorlage fehlt: ${datei}`);
+    return [{
+      name: datei, titel, format: 'PDF', contentType: 'application/pdf', spalten: [],
+      beschreibung: art === 'gesetzentwurf' ? 'Gesetzentwurf zur Einbringung.' : 'Begleitunterlage zum Regierungsentwurf.',
+      inhalt: new Uint8Array(readFileSync(pfad)),
+    }];
+  });
+}
+
+function bindungenCsv(k: Kontext): Entwurf[] {
+  const ve = loadFinanzierung(k.id).verpflichtungen;
+  if (!ve.some((zeile) => zeile.bindungen)) return [];
+  const spalten = [
+    ...GEMEINSAME_SPALTEN,
+    { name: 'Kapitel', beschreibung: 'Kapitelnummer.' },
+    { name: 'Titel', beschreibung: 'Titelnummer.' },
+    { name: 'Jahr', beschreibung: 'Haushaltsjahr der Verpflichtungsermächtigung.' },
+    { name: 'Fälligkeitsjahr', beschreibung: 'Jahr der voraussichtlichen Zahlung.' },
+    { name: 'Betrag (Euro)', beschreibung: 'Teilbetrag der Verpflichtungsermächtigung in ganzen Euro.' },
+  ];
+  const zeilen = ve.flatMap(({ kapitel, titel, bindungen }) =>
+    Object.entries(bindungen ?? {}).flatMap(([jahr, folge]) =>
+      Object.entries(folge).filter(([ziel]) => Number(ziel) > Number(jahr))
+        .map(([ziel, betrag]) => [...kopfwerte(k), kapitel, titel, jahr, ziel, betrag])));
+  return [{
+    name: 'verpflichtungen.csv', format: 'CSV', titel: 'Verpflichtungsermächtigungen (CSV)',
+    beschreibung: 'Voraussichtliche Fälligkeiten nach Titel und Jahr der Ermächtigung. Die Beträge sind keine Bewilligungen künftiger Ausgaben.',
+    contentType: 'text/csv; charset=utf-8', spalten, zeilen: zeilen.length, inhalt: csv(spalten, zeilen),
+  }];
+}
+
 function fertig(entwurf: Entwurf): Datendatei {
   const body = typeof entwurf.inhalt === 'string' ? encoder.encode(entwurf.inhalt) : entwurf.inhalt;
   return {
@@ -634,7 +682,7 @@ const NUTZUNGSHINWEIS =
 
 function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
   const meta = loadPeriodMeta(k.id);
-  const manifest = loadImportManifest(k.id);
+  const version = getDatenversion(k.id);
   const status = getPeriodeStatusInfo(k.periode);
   const felder: Spalte[] = [
     { name: 'periode', beschreibung: 'Kennung der Haushaltsperiode.' },
@@ -656,7 +704,7 @@ function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
     haushaltsjahre: k.periode.jahre,
     status: { kennung: k.periode.status, bezeichnung: status.label, erlaeuterung: status.text },
     datenstand: meta.stand,
-    datenversion: { kurz: manifest.quelle.commit_kurz, vollstaendig: manifest.quelle.commit },
+    datenversion: version,
     herausgeber: herausgeber(),
     quelle: `${status.label} zum ${k.periode.bezeichnung}, ${herausgeber()}`,
     hinweis: siteConfig.simulationNotice,
@@ -696,7 +744,7 @@ export function getDatendateien(periode: string): Datendatei[] {
   const cached = cache.get(periode);
   if (cached) return cached;
   const k = kontext(periode);
-  const dateien = [gesamtplanCsv(k), einzelplaeneCsv(k), kapitelCsv(k), titelCsv(k), projekteCsv(k), projekteJson(k), ...artefakte(k)].map(fertig);
+  const dateien = [gesamtplanCsv(k), einzelplaeneCsv(k), kapitelCsv(k), titelCsv(k), projekteCsv(k), projekteJson(k), ...bindungenCsv(k), ...artefakte(k), ...vorlagen(k)].map(fertig);
   const alle = [...dateien, fertig(datenpaketJson(k, dateien))];
   cache.set(periode, alle);
   return alle;

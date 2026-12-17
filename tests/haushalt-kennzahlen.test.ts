@@ -202,7 +202,15 @@ test('Kennzahlenblock: Quellfelder, Investitionen und Schuldendienst mit Definit
   assert.equal(kennzahlen.steuern.betrag, 400);
   assert.equal(kennzahlen.personal.betrag, 310);
   assert.equal(kennzahlen.zuweisungen.betrag, 160);
-  assert.equal(kennzahlen.finanzierungssaldo?.label, 'Finanzierungssaldo vor Überschussverwendung');
+  assert.equal(kennzahlen.finanzierungssaldo, null);
+  assert.equal(kennzahlen.planueberschuss?.betrag, plan.jahre['2091'].finanzierungssaldo_vor_ueberschussverwendung);
+  assert.equal(kennzahlen.entnahmenGesamt, null);
+  const neu = gesamtplan();
+  Object.assign(neu.jahre['2091'], { saldo_vor_finanzierung: -66, zweckentnahmen: 6, ungedeckt: 0 });
+  const vergleich = getKennzahlen(neu, '2091');
+  assert.equal(vergleich.finanzierungssaldo?.betrag, -66);
+  assert.equal(vergleich.entnahmenGesamt?.betrag, 66);
+  assert.equal(vergleich.deckungsbedarf?.betrag, 0);
   assert.equal(kennzahlen.kreditaufnahmeBrutto, null, 'fehlendes Quellfeld bleibt leer statt geschätzt');
   assert.ok('strukturelleNettokreditaufnahme' in kennzahlen);
   assert.equal(kennzahlen.ruecklagenentnahme?.label, 'Entnahme aus der allgemeinen Rücklage');

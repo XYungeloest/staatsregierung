@@ -64,8 +64,21 @@ Stufen der Haushaltsaufstellung werden gegen die Teilwerte der Quelle geprüft, 
   Finanzplanung trägt `planbetrag` nur den rechnerischen Höchstrahmen (kein Planbetrag, keine
   Bewilligung, keine Entnahmereserve); Seiten zeigen ihn nicht als Planbetrag.
 - Kapitelwirkung der Personalreform (`personal.json`): `nachher` ist der Stand nach der
-  Dienstrechtsneuordnung; erst zuzüglich `sicherheitsreform` und `endfassung` sowie der ab K-05 ausgewiesenen `steuerkorrektur` ergibt sich die
-  Titelsumme der Gruppe im Kapitel.
+  Dienstrechtsneuordnung. Addiert werden je Kapitel, Gruppe und Jahr `sicherheitsreform` (K-03),
+  `endfassung` (K-04), `steuerkorrektur` (K-05), `abschluss` (K-07) und `einbringung` (K-10).
+  Jede aktive Stufe braucht ihre Spalte. Die Summe muss dem Titelstand entsprechen.
+- Im Stellenplan sind ganze Stellen maßgeblich. Die Überleitung muss dieselben Obergrenzen ergeben.
+  Der Jahresbedarf steht in Hundertsteln eines Vollzeitäquivalents. Kapitel 13 06 bleibt aus
+  allen Personalübersichten und deren Summen ausgeschlossen. Nur die vier Sammelansätze gehen in
+  die Gliederungen ein. Querschnitt und Verpflichtungsermächtigungen werden je Titel abgeglichen.
+- Die Finanzierungsübersicht aus `dokumente/GESAMTPLAN.md` liefert den Saldo vor besonderen
+  Finanzierungsvorgängen. Die Entnahmen setzen sich aus allgemeiner Rücklage und Zweckentnahmen
+  zusammen. `einnahmen_vor_finanzierung` enthält die Zweckentnahmen bereits. Der Planüberschuss
+  vor Überschussverwendung ist ein Ergebnis nach Finanzierung.
+- `scripts/lib/haushalt/anlagen.mjs` prüft die durchlaufenden Posten, die Berliner Aufträge,
+  den kommunalen Finanzausgleich, Wirtschaftspläne, Ostticket-Zahlungen und VE-Fälligkeiten.
+  Neue Daten- und Ausgabedateien erfordern eine explizite Verarbeitung oder einen begründeten
+  Ausschluss in `scripts/lib/haushalt/legenden.mjs`.
 - Stellen der Sicherheitsreform sind davon-Angaben der Planäquivalente; der Import prüft sie gegen
   die in der Quelle auf 0,1 VZÄ gerundeten Jahresdurchschnitte (jeder Teil und die Gesamtzahl
   müssen eine mögliche Rundung innerhalb des Rundungsbereichs sein).
@@ -103,8 +116,22 @@ Eine gesperrte öffentliche Fassung führt nie zum Rückgriff auf die interne St
 Downloadseite und `datenpaket.json` lassen die Datei dann weg. Status und Sperrgrund jeder Datei
 stehen in `import-manifest.json` unter `artefakte`. `haushalt:check` wiederholt die Kreuzprüfung für
 jede als übernommen verzeichnete Datei, sodass auch ein manuell eingespielter Snapshot auffällt.
-Beruht die Ausgabefassung auf einer anderen Fassung von `freitexte.json` als der im Portal, warnt
-`haushalt:sync`; die Dateien können dann überholte öffentliche Fassungen enthalten.
+Die Kopien unter `oeffentlich/` können durch die geprüften Ergänzungen der Einbringungsfassung
+überholt sein. Bei einem Paket mit `ausgabe/vorlagen/Titel.json` vergleicht der Import die vollständige
+öffentliche Titelfassung einschließlich Nullansätzen, Texten, Beträgen und VE mit dieser Referenz.
+`haushalt:check` wiederholt den Abgleich über den gespeicherten SHA-256-Wert. Ein erläuternder
+`hinweis` bei einer Rechtsgrundlage bleibt getrennt vom Wortlaut. Ohne diese Referenz bleibt die
+Warnung bei einer abweichenden Freitextkopie bestehen.
+
+Die Zuordnung `VORLAGEN` unterscheidet interne Akten aus `gesetze/` von den Ausgabefassungen
+unter `ausgabe/vorlagen/`. Sie bindet Original, Dokumentart, Status und PDF-Namen aneinander.
+Öffentlich sind die Gesetzentwürfe 01–03, 11, 12 und 14 sowie Synopse, Vorschriftenübersicht,
+Beteiligungsrechte und die öffentliche Plananhörung (04, 06, 09, 15). Beschlussvorlagen der
+Trägerorgane und des Staatsrats, Verhandlungsrahmen, Vollzugsmatrix und einzelne Anhörungsschreiben
+(05, 07, 08, 10, 13) bleiben intern. Markdown, Leseansicht und Titelreferenz dienen nur der Prüfung.
+Eine Sperre entfernt auch den zugehörigen Download und Suchverweis. Die Datenversion für öffentliche
+Seiten und Exporte ist ein SHA-256-Wert über die nach Pfad sortierten Snapshot-Prüfsummen.
+Der Quellcommit bleibt im Importmanifest.
 
 Bei neuen oder geänderten Freitexten und bei einer neuen Quellfassung:
 
@@ -150,10 +177,10 @@ dem Snapshot, die einen solchen Begriff enthalten, entfallen in Suche und Suchin
 ## Neue Periode, Aktualisierung und Nachtrag
 
 1. Im Haushaltsrepo den neuen Stand committen (aktive Fassung in `haushalt/VERSIONEN.json`).
-2. `npm run haushalt:sync -- --source <pfad>`; Warnungen zu gesperrten Ausgabedateien lesen.
-3. Neue Freitexte und Bezeichnungen in `freitexte.json` klassifizieren, Overlays ergänzen, bis
-   `npm run haushalt:check` besteht; danach die Ausgabefassung wie unter „Ausgabedateien“
-   beschrieben neu erzeugen und erneut synchronisieren.
+2. `npm run haushalt:sync -- --source <pfad> --dry-run` ausführen. Freitexte und Bezeichnungen
+   einzeln klassifizieren, Overlays ergänzen, Ausgabesperren und Dokumentfreigaben prüfen.
+3. Nach erfolgreichem Prüflauf `npm run haushalt:sync -- --source <pfad>` und `npm run haushalt:check`
+   ausführen. Der anschließende Prüflauf mit `--dry-run` muss einen unveränderten Snapshot melden.
 4. Eine neue Periode zunächst mit `freigabe.oeffentlich: false` eintragen und mit
    `HAUSHALT_VORSCHAU=1` sichten; freigeben erst nach redaktioneller Entscheidung.
 5. Status (z. B. `parlamentarische-beratung`, `beschlossen`, `verkuendet`) und `nachtrag` nur im

@@ -3,23 +3,27 @@
   "periode": "2027-2028",
   "quelle": {
     "repository": "osthaushalt-2027-2028",
-    "commit": "2548cee8a7b25196160df52988669d5e81a02e6a",
-    "commit_kurz": "2548cee",
-    "commitdatum": "2026-11-19T21:55:14+01:00",
+    "commit": "287fc9650b0b85cdf57cc32f1207e6256a48744f",
+    "commit_kurz": "287fc96",
+    "commitdatum": "2026-12-17T10:34:31+01:00",
     "fassung": "haushalt-2027-2028",
     "pfad": "haushalt/2027-2028",
     "basisrun": "c0-20261108-v2",
-    "stand": "2026-11-16",
+    "stand": "2026-12-17",
     "korrekturvorlagen": [
       "K-01",
       "K-02",
       "K-03",
       "K-04",
-      "K-05"
+      "K-05",
+      "K-07",
+      "K-08",
+      "K-09",
+      "K-10"
     ],
     "pruefstand": {
-      "bestanden": 400,
-      "gesamt": 400
+      "bestanden": 780,
+      "gesamt": 780
     }
   },
   "quelldateien": [
@@ -30,27 +34,217 @@
     },
     {
       "pfad": "haushalt/2027-2028/MANIFEST.json",
-      "sha256": "66d600f9999ccac4635ec0c240a63ad1e0fa8be085387b6d6ae40bb1cc069e26",
+      "sha256": "f246327bfc666fe3ee1fc80ccd4627e57cd27c48bc262be08e2e81386d2ac5fc",
       "pruefung": "git"
     },
     {
       "pfad": "haushalt/2027-2028/ausgabe/Haushalt_2027_2028.pdf",
-      "sha256": "d4f90b74a281f25b71032bf20e8e59cbd0626a00e5e36f45bc8af3b526808dc4",
+      "sha256": "eb238f78722c78c0be3f92c771ad7d797ac0c664eb6bca0e39164a50fec8de12",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/ausgabe/Haushalt_2027_2028.xlsx",
-      "sha256": "6aab0ce6f5a0b28d0f1244ea2e925f02769fd868742f7fd2ba28a8d939331b02",
+      "sha256": "db8eb8a3631fb8584e9991cd2e326229185e4324539844be203688aa1d98e2ca",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/ausgabe/Haushalt_2027_2028_oeffentlich.pdf",
-      "sha256": "58ef9edab4c6e0eb07f44291d18e2d59826d7262271983bb30df1a0aeaa42611",
+      "sha256": "921fca288a358d6dca06b9cf3f1619dbee1b47e718a59ed5119a46fa08f6b1eb",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/ausgabe/Haushalt_2027_2028_oeffentlich.xlsx",
-      "sha256": "deb76bddb2b62815051e2409fd234a5d20ba563e4a04bdcfd577e46a75963760",
+      "sha256": "b8c8cad4a403cb64cf7599e3002e2dfe3a5a7408c01eb7e83403bcd69a4dd869",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/01_HAUSHALTSGESETZ_2027_2028.md",
+      "sha256": "cf9b58d20fb269f346d89cbaa167ff6edcc537db1e0a31b906e0fab8c7732d45",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/01_HAUSHALTSGESETZ_2027_2028.pdf",
+      "sha256": "158754a9e13ad267108237042e8e6e9f12b6e28370547690fb8017bcda5376bf",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/02_HAUSHALTSBEGLEITGESETZ_2027_2028.md",
+      "sha256": "5117e9ec41cfb7658400937ad277eab2dc065e0b5e2cf6fe5152e8f0de8d2c97",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/02_HAUSHALTSBEGLEITGESETZ_2027_2028.pdf",
+      "sha256": "899ade41381aa141e42f2c50eece562c41c70642664b379a1fdb3e58396f8b50",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.md",
+      "sha256": "20c5e82e1d0cae5a6d51ed14d9124497f6d59fd895f1901eb01c40f0744d6195",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.pdf",
+      "sha256": "5d6c667426d79db8bf3707facdb041a2e29764d30a0258ec2a76284193f6574c",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.md",
+      "sha256": "0bc0211e01aa8b43cc18a13636669aff6db4672029b7cdaee5bbbd04e1224de4",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.pdf",
+      "sha256": "5bb16bac78fb4373ec7171e180349aebebe213a6d716385ece8f936d6050e49a",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/05_UNTERNEHMENS_UND_BETEILIGUNGSBESCHLUESSE.md",
+      "sha256": "16b0af280953687c6cdabe020e4709bf67e681d6794f089e7aa097d51cd947e5",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/05_UNTERNEHMENS_UND_BETEILIGUNGSBESCHLUESSE.pdf",
+      "sha256": "7540d3fe5a4ddad1fe07d19863e5003c3e9744da84bfa6955e9093942ab91044",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/06_VERORDNUNGSENTWUERFE.md",
+      "sha256": "8d82f6c661215b609bd0d899aaf3e81efa10cb34038488e3e178cdd3101924bc",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/06_VERORDNUNGSENTWUERFE.pdf",
+      "sha256": "e73a105c3285c7ccdf1c4db6cd947fbe441633f6ea1c93b1199fc093f7e21f62",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/07_VERWALTUNGSVEREINBARUNGEN.md",
+      "sha256": "12d96d8d770cb70f1562c4c87900bb6dde053b57d3b9bf6486b34134ab03a818",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/07_VERWALTUNGSVEREINBARUNGEN.pdf",
+      "sha256": "a190fff836abe5d6ecc42fb091752e12887b8e51dda7db605087b00c2939c859",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/08_BESCHLUSSVORLAGE_STAATSRAT.md",
+      "sha256": "988b5bbbf48c6cf37b1ee2f11dba77a77bfff3889e91f0cd68474080ffafe2fc",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/08_BESCHLUSSVORLAGE_STAATSRAT.pdf",
+      "sha256": "f3794b3974e364ddd9a66c89479e23af66859e5709b8ae1739855266e20ee5eb",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/09_BESCHLUESSE_DER_VOLKSKAMMER.md",
+      "sha256": "94b578964ed156262c4fdfb377dfdad0a29ace938fbee29ceba1db94f053e973",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/09_BESCHLUESSE_DER_VOLKSKAMMER.pdf",
+      "sha256": "dae6fef35f4bc059254164f7d726474c572bc1acfc7bc1bed31e61d28a1d212f",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.md",
+      "sha256": "cb7feeb2d8232cbc077245061c096a0ae7adfe377a9bbd7caff0d86a295d72bb",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.pdf",
+      "sha256": "38e3650e0f38cabe9e5699367eb47be08709ae8bef22fb5cae38de9bb6f1572c",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/12_DIENSTRECHTLICHES_BEGLEITGESETZ.md",
+      "sha256": "baa8b140c833aab1d016ce77e219c09712cab9aa2c1875c4bfa0ab334efed7d4",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/12_DIENSTRECHTLICHES_BEGLEITGESETZ.pdf",
+      "sha256": "a12a0a14a5688a8a84b1f5936f6b601053956827829a6c30ce73c182ea019af3",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/13_ANHOERUNGSSCHREIBEN.md",
+      "sha256": "1c51291d189e461a3ae4d80b1c1145b5664bde1fbfeed2a483e450489aca9ce7",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/13_ANHOERUNGSSCHREIBEN.pdf",
+      "sha256": "3fd80b5e17adfab93150f471d3314c7f5c9a278f76d52d19e8c04ca3d7d3d5c5",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/14_PLANFRISTGESETZ.md",
+      "sha256": "a36509c000f6fa7a0e89a2e82c71895745c9ac303eb9f1e38d097e4dc3b6cc45",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/14_PLANFRISTGESETZ.pdf",
+      "sha256": "9c6fb0b2948595203d513b8f49d83f8226b2e2710f3090e324657eb50386d0da",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/15_PLANANHOERUNG.md",
+      "sha256": "82056d8a896efb0a0a2275fb61160bf9627038a55a0d38bdaa53c2bcb01893ed",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/15_PLANANHOERUNG.pdf",
+      "sha256": "c839cfce49969363e55fd7b3fce9720fad527460368bab1fdba806fa272ea87b",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/Titel.json",
+      "sha256": "5019205ff0856bfd3d59067c71b528d34f52da43530326eeaec9708fe242729c",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/ausgabe/vorlagen/index.html",
+      "sha256": "5c8b84a317af598cd931d237265e100e92d584d56a4643813ddb2481c4ee53e3",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/allgemeine_ruecklage.json",
+      "sha256": "0c0b257ea8ae2361d8eb135507ee10713a5b3cc83210ad843335ecf13d9ecf86",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/entnahmen_bedarf.csv",
+      "sha256": "c6f8f5b163ef000baae54d09926d5e997894033e3d904d51e96c73c7162fb88a",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/finanzfolgen.csv",
+      "sha256": "e833de5604b6cb5eba6d32d8e67a946a563e3c3919a45710c71ce34b85de3c68",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/gesamtplan_k05.json",
+      "sha256": "6507a3503896232b7867e2600ac15ef86a5485f456538ac12837c5b13849daac",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/k07_journal.csv",
+      "sha256": "280f0a40ea4eb1ab4fa94535af51f7fedb97f956ddc38eba1bc25af4f84a52dc",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/massnahmen.csv",
+      "sha256": "abbb66de1c3aab2df10e01c93e6ae4b4417ac01b22a232b4c1350bfe6799adcd",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/verkehr.csv",
+      "sha256": "fe65e8e3c401713b87047debd4167d863fe15ffe7260983fa0fb1b973e52bbeb",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/abschluss/wirkungen.csv",
+      "sha256": "2cde30e571d193496376602cdd00ae81f009e11ca8557eb9ef4505ffa9977e4a",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -75,7 +269,7 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/bundesrecht/titel.csv",
-      "sha256": "b3d371657aca9e5e06bc13aa14a10a12be70838e6c17f7a197bc66dce5dd664c",
+      "sha256": "707d0278d2f3fe52659c6e38a325282c20d79d9c1cff1d8273ab8db4455ffc82",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -84,18 +278,83 @@
       "pruefung": "MANIFEST.json"
     },
     {
+      "pfad": "haushalt/2027-2028/daten/einbringung/auftraege.csv",
+      "sha256": "b4a746d440b0e82d7106f1a9ce6b5aa7ae5666919378c32579098b8d430317d7",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/bank.csv",
+      "sha256": "74df8ef1a48bf50ced5779d03af3f86fa5241b228c6a8c9e989c7f55faee22a4",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/berlin.csv",
+      "sha256": "a512902541601c92ae1a7a543aadd084f317e8dedbf88f7e7a7c54369fb5ad7e",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/gastronomie.csv",
+      "sha256": "5b89285c920a16dc9cd8fe2093d88af6e6baea5a1b038dad16a28396eb23d9e3",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/gebuehren.csv",
+      "sha256": "b09383c56b3db5cc3a47d4d2d163cf0cf0bfbca254cce546d135993446636551",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/handel.csv",
+      "sha256": "df74ca0d8d9a955f8fcd19bbf37c949306fde05373c235814ae4a6e06372d6c5",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/journal.csv",
+      "sha256": "85354e29fd63077db3e004bfdc4097d50d4149f5349a2c7dd5ef1ed84e3a7a3b",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/normallage.csv",
+      "sha256": "7d4be7217dee9a67fc15a932343619fa61f279d0f9cba03ac524a0bbfb95b750",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/ostticket.csv",
+      "sha256": "66b6badbbecc467609f5d449a26a884965ea21759735404b0b14933ba5484a28",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/steuern.csv",
+      "sha256": "8f0068e67f2bd076c639a6e9894d809d5a300c9e01dc314da317e8afca6849ed",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/wachstum.csv",
+      "sha256": "3947971f0831d6db9cd7940f334367ba89b460969edfdce11eff0f35866e68b9",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/wohnen.csv",
+      "sha256": "54cfecf785164eceec542f2360620dfbf290bd30387bf5e45cb193739147f4ca",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/einbringung/zuweisungen.csv",
+      "sha256": "0566f88ec04ccbd87fe12f409c42b8f7847d114a1f39c87d979b530b49d5aa03",
+      "pruefung": "MANIFEST.json"
+    },
+    {
       "pfad": "haushalt/2027-2028/daten/einzelplaene.csv",
-      "sha256": "5e96439cf2737d65b0fb4f918c6563102b4963f739840781b589326803ccbe12",
+      "sha256": "41de6cc4f8c834be2c066fe016f1b0871d89b0c6d85a2416d55228f9076345a3",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/endfassung/bestaende_lose.csv",
-      "sha256": "4b218f039062ba55769d1d371fe53f9eb09590661702b8e23e838d0308b87a22",
+      "sha256": "ba470c0cd3ccaee8bf1eeb9b3f64d6ab6b72772fe8fc2e3e14da6ed3f9d71194",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/endfassung/bestaende_versorgungsfonds.csv",
-      "sha256": "ba1a044e9ec9e0f83e3a7a11c4d0fd3e7c75b0b7d89b1ed848c814e37df98249",
+      "sha256": "eed56214d5d84bcb5ad192489cd1211a26f05820acccc0c150706e5e09ec429b",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -115,7 +374,7 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/endfassung/restansaetze.csv",
-      "sha256": "c46b01493303df040f393f6dfbed9ccb021102ff1a865a6d3baf2fbfe9766751",
+      "sha256": "8b80388816873245e10bb069eb0aa3f6ae4e521f9f29b304c7eb762284dd1e91",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -129,24 +388,49 @@
       "pruefung": "MANIFEST.json"
     },
     {
+      "pfad": "haushalt/2027-2028/daten/finanzausgleich.csv",
+      "sha256": "89bb1f89cf68287fd0bcc6aabeceb2d4a159451e3445160cba05e57851ee8d0c",
+      "pruefung": "daten/manifest.json"
+    },
+    {
       "pfad": "haushalt/2027-2028/daten/finanzierung.json",
-      "sha256": "f692f712a38344e3f61c13106dc05cca1fa34fffcbdf988ff7ae85fa1e2e2f44",
+      "sha256": "bd77e32106a94943129358d56e305ec6894da893b5a9a3eb701c30ca494ed9a6",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/finanzplan_2027_2035.csv",
-      "sha256": "b54f22df190f010abe56f879f2f703bace472bd7d65782ba3a3a336239d3915f",
+      "sha256": "f11d1a583dd2dce98023606abdd5976f707bac30d84d8298b380088fd6cc0ee3",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/fonds_gegenposten.csv",
-      "sha256": "7b814537ba63dc540c64cdd6f30ae15b734649b5bb33849d70a20c452a5f2c55",
+      "sha256": "dd6b2da945c3f89e214d6983f93cded751aaa95da14fa2e9564edc5c801aa995",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/funktionen.csv",
-      "sha256": "661e16e1774ef50baa7ce6c9f52fb065155bcc564c24dc100b1ef1c37af32400",
+      "sha256": "739fe7c6e6f4bd9aa9487e5138dd5b29d43574858ad6ef5acf78d8f8ae1a41b7",
       "pruefung": "daten/manifest.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/geheim/stellen_1306.csv",
+      "sha256": "afe084dedbfeba837514ec78a70e1bbb66cf280a50979b86264a93800e4d01cf",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/geheim/stellenplan_1306.csv",
+      "sha256": "3955d0aeba226ac2aacab0e7fbeb3ad229461d93bf8e0e4347d29e3208f8723d",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/geheim/stellenueberleitung_1306.csv",
+      "sha256": "7a48b97f3b9434cae109a88d5174343e19ff49e85aa3e70dc24536dd99248752",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/geheim/stellenumsetzung.csv",
+      "sha256": "b9b188942f74fc7416e83a645ba5a0c84be5dc35b3713b12499382141b27d43a",
+      "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/geheim/titel_1306.csv",
@@ -155,22 +439,27 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/gesamtplan.json",
-      "sha256": "6507a3503896232b7867e2600ac15ef86a5485f456538ac12837c5b13849daac",
+      "sha256": "42f125f51a557333fed94ca0c45750c73a3351fe7a87499f24f0b7e0e7a2dae1",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/gruppierung.csv",
-      "sha256": "7169deaa065889ed748f0cf0f371b19df90f57523352641c148899e13afd315a",
+      "sha256": "63622d6023a4005214a4790dcfa6580b5a27d233f207b17cf8778660faeb7e4d",
+      "pruefung": "daten/manifest.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/haushaltsquerschnitt.csv",
+      "sha256": "cee990fdf447fffca06175299507bdb58432c0b1bc5b525e9d2a8073ae6e63e8",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/kapitel.csv",
-      "sha256": "aa2b3d908b967aa7e71e2b2e89846164c02b3063bf61da3c6ae7544f8c274f22",
+      "sha256": "ddb3e38b39f010baf8a7eb9031f0189f9e071ff6757e1b8d45d11af04a27d681",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/korrekturen.json",
-      "sha256": "31802989d0665258b8ea8b4becd218265f2d250f22491057c597598b7d526d91",
+      "sha256": "e312b2945910321523c057ca62621d71936ef7eff86892be76854e2a501714c9",
       "pruefung": "daten/manifest.json"
     },
     {
@@ -180,27 +469,27 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/manifest.json",
-      "sha256": "857c755f8994b270c10fc25755313b0d8d8ee776d638e96594126041c852e515",
+      "sha256": "c3fa02c7614b64090cbf6b3daeb0f2d24b4431ae567eb8206aa695eb5030a4b1",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/massnahmen.csv",
-      "sha256": "f65544b201ccaaef81989cfa006f3d205463646a8bf8abf5592a88a912212169",
+      "sha256": "cc3884f2b4f1f6991e160dae2b848a4582f01262c9d28d621cf19f963c67669d",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/meta.json",
-      "sha256": "73a19ab715cc8c45d0c42046bc8a912409a826084eb798eef48a8879415fb68e",
+      "sha256": "2bbbe9f49e1b285b2c592c58e28e9af3e06c769b8a90a9f15618f61682a59557",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/annahmen.csv",
-      "sha256": "5f5e4277db825d8b6958922fc8dabf1b7b0ba952aa2f94aca5e25e11a54c0df9",
+      "sha256": "ac51c9908906c9c96842fa62468b89cacd6934bd0af4928b37be4054be120cc4",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/auffaelligkeiten.csv",
-      "sha256": "af7ef29f86ebb263f257c91c6bb16ab9abedad9173efbef38b6ed24a12c07233",
+      "sha256": "d1794dfaae0babbd4385144fa5c019d65f72d2aeaa9d3a671e85c917cd7e66c1",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -220,7 +509,7 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/kapitelwirkung.csv",
-      "sha256": "08e09c3179609e4e22c75e307aa1680ff80925f106839047345341d397c5d122",
+      "sha256": "e71d36f7babcf6a007c328cab71501ce8fabea9b36cb437c3fec404d016bf76a",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -230,7 +519,7 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/normen.csv",
-      "sha256": "ec5ac3b46485becec993fe12821ef32de52af25c2c516b0fc515aca3729754a3",
+      "sha256": "d59046fd7bc00feba9294a13fa1d667bae6fffffa4482788481dca5983e1be2e",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -245,7 +534,7 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/reformwirkung.json",
-      "sha256": "562c738da522ec3b64ffc3bb167f2cc94f137ad218f1d8f0ecfac1dd1daf2d02",
+      "sha256": "d1a9feb9997f946ecfdc03f0654f32d37e131ee056f3d10d6f038731ac749d34",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -255,17 +544,17 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/reformwirkung_komponenten.csv",
-      "sha256": "c2f57e2d5826928db4abab3f5f316ab9d0bb6b90ebd4fac412e523fb95ca56a8",
+      "sha256": "e98d105fc67d1bcc63d64d887f9bb150c81cb6991ead6b7a274b5e420cd29116",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/regimevergleich.csv",
-      "sha256": "40954a42b7de8c83a4ce7c8e9e6317729135498b4fc643fbcffe8ca72fd8847d",
+      "sha256": "76c53c2a47f5e4a6bf7ef4764a6cfd48068b87612a85c0c94d15bb199e52fd04",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/personal/szenarien.csv",
-      "sha256": "eb090d598b13068ac33dc2400b6534a001dba2544161255aa16394a55cca800d",
+      "sha256": "48af08c8247c3d175a76177f24d5ac42b5baf5594adff5f4e237459ec4dcee02",
       "pruefung": "MANIFEST.json"
     },
     {
@@ -290,22 +579,22 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/projekte.json",
-      "sha256": "c5a1e57fb685e27ac0f079c3fa9c07aeccfc625152d96951228c4d86237fa029",
+      "sha256": "6cf5f25a73b54f6885a59b099ca617a97fe652f7cfb526799e1e4f2381e45555",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/pruefungen.csv",
-      "sha256": "0ffb272876b9486db0156cf10b8f47f71f6d6d4d975423a9a88073dd81f1567b",
+      "sha256": "bf25053d4517dc3886f2cc58a7f09de804fc2956e4a8d4a6e34129d4977dfaea",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/qualitaet.json",
-      "sha256": "9ef6cd6f8b05449969e86898b3f92ade194e4d361183a180a58d0543449aaa2c",
+      "sha256": "876d68deb93f752fd1cc33f7f5637fa50667c9a1791ca17aca583d821599aaae",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/ruecklagen.json",
-      "sha256": "ffa53fccf55bc53e93261b095fb5be58b76f34eebd97ea8ac2df08fc0de19c7c",
+      "sha256": "a43efe5822874ed9026825fcbc652828bb885c131b90103f60293c8161319fb2",
       "pruefung": "daten/manifest.json"
     },
     {
@@ -335,12 +624,22 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/sondervermoegen.json",
-      "sha256": "e5db398e553e1f77dcd73f8dc1fac0d4aff8bf117facd60f52a9b66d29c4fdc5",
+      "sha256": "cd09b0279afdb76c0a21ca264e928fcb14ee2274a0ae529f3687d5c096eda66d",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/stellen.csv",
-      "sha256": "41c858e8ef0575fe7947ff67c5651f6a99355cf701ac507596f5bc4bb60e291e",
+      "sha256": "9e1e98d4d3364f3db91054b3e973e01e12d16cee8a57d46313f84737b8a65900",
+      "pruefung": "daten/manifest.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/stellenplan.csv",
+      "sha256": "3e35b45c12400df3505afb498f3ab49148685f0487b83abe6dd9ec848ab7f876",
+      "pruefung": "daten/manifest.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/daten/stellenueberleitung.csv",
+      "sha256": "16b7b555bd1cfcc7a3aab5b681ea42337cf9a3f341b95b47ccfeeaf1c0944629",
       "pruefung": "daten/manifest.json"
     },
     {
@@ -405,22 +704,22 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/titel.csv",
-      "sha256": "db9589e687b2bba699fd7f11aa2b4b87c1013796535e25080c00fa8cf4a1fec6",
+      "sha256": "97e6759d6255b9abc5921b5a80c81b0120431363ea05c9b2a05464dfd6def7f2",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/titel.json",
-      "sha256": "ee134450ddc437f7a3b5bc3614a225d39e3036e342d2d9302d8fb605460f9bfc",
+      "sha256": "79b586e4b1e0bbd3c456748ac65365034f4bbb8bac6d64befb05ca6e5ba772bf",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/ueberleitung.json",
-      "sha256": "45c707589c5fa48743ba551877b7eeb732a1c7a8f87a2401d6ee0c238d508646",
+      "sha256": "d5bbb77cc0a299e28fa81587826549bdfbb29a1fb0fa260e43b55f37b4fb95d5",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/ueberleitungsbruecke.csv",
-      "sha256": "b7d74a102b2d3a9676d4c94fb4a79c345673a12ba717c251b61c5f6ffb5890c9",
+      "sha256": "251aa339243c2cdfa1aec2bd6573d891c3af5e2a02e35449606d74d08f08ac0d",
       "pruefung": "daten/manifest.json"
     },
     {
@@ -430,261 +729,343 @@
     },
     {
       "pfad": "haushalt/2027-2028/daten/verpflichtungen.csv",
-      "sha256": "7e179119230fe65ef9244d919dec15639d35c3305ab37a8b9f4817ae0e97a7e3",
+      "sha256": "c4b37447be10831eff7707c7219587c4fc4a0506e1e9b53cadd48e56cac4131b",
       "pruefung": "daten/manifest.json"
     },
     {
       "pfad": "haushalt/2027-2028/daten/wirtschaftsplaene.csv",
-      "sha256": "7f17980fb15e6c0de8fc58305f970a26e871c1f310bebd8fdbbdcda0b177fd53",
+      "sha256": "f4bb9106c97c974d1aa7e32516956282adbad4059ac8778ea7793ed30b055dae",
       "pruefung": "daten/manifest.json"
     },
     {
+      "pfad": "haushalt/2027-2028/daten/wirtschaftsplaene_26.csv",
+      "sha256": "5bd7be9518afb50ae207cb0872820da2c60b3fc7cef245641464fa932738d3d6",
+      "pruefung": "daten/manifest.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/dokumente/DURCHLAUFENDE_POSTEN.md",
+      "sha256": "4b675625dc3964b9d4f3b75be5e9a2cd9b919cc20a5a2a402e721ef3b11fb2bf",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/dokumente/GESAMTPLAN.md",
+      "sha256": "6a7b23796ea859b0a73a651a3b1e894a50e1295f28ee80cc27fa1a78ca58706d",
+      "pruefung": "MANIFEST.json"
+    },
+    {
       "pfad": "haushalt/2027-2028/gesetze/01_HAUSHALTSGESETZ_2027_2028.md",
-      "sha256": "faf8f26a31d8e7a6e33a5a9522de31d59af9a74893e7e363a1e6a76b82c07ebe",
+      "sha256": "6c33b9abb7657281e846e60616df6c44c615f672a03a6d79718ffcfee5509a5e",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/02_HAUSHALTSBEGLEITGESETZ_2027_2028.md",
-      "sha256": "3edf701440cbe06017f65daf03a0d5dc3f5c562df21ce02576c99c7bc59fff94",
+      "sha256": "3c0f0db4bc3aa2d720ddab3dbc8fec953c48402b7f5bb3542055e4802022c3e4",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.md",
-      "sha256": "de935f8bb0a9f8cfa114c5df13df722025bc538316e7a64fbb6d82ffddbf5bc3",
+      "sha256": "2c3b4a0cccb31a2eeccea2feddfc54efd92ad7f7b76a0a7e5ba7fa0d8b6bb72e",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.md",
-      "sha256": "ae85e5cf5bcf7c20469024f639548e21f151403e39b0274c556f987d5f440ee4",
+      "sha256": "017596f04491766b08dc6bce98d2a7b15bae1d2525254dfd264332c960f346ed",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/05_UNTERNEHMENS_UND_BETEILIGUNGSBESCHLUESSE.md",
-      "sha256": "e4e4f03bc2607892f7fa1a692862e2d277bd5cea6022cf04aa0a43b0ed68d079",
+      "sha256": "79559b40d3b047a41c2aafbd41bdcf31d5466929a5745e6ffa84a57933d27c7b",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/06_VERORDNUNGSENTWUERFE.md",
-      "sha256": "d0a7a7b08b6500908cd393ec4ef87359a8dcf693ff582ff2ba0db7ab443bc866",
+      "sha256": "9e0f58c403351b2d21165e4997033879b219a63e27dca2b331c659a90566b92d",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/07_VERWALTUNGSVEREINBARUNGEN.md",
-      "sha256": "09b8b561fd740c69b50cfb14e7cae6834a02875a2147e2fca27cb3d8a823ffd2",
+      "sha256": "80c7c49ffc57f6cb29f291a98e1082caf19ac830cc699f1781c98d208f14acee",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/08_BESCHLUSSVORLAGE_STAATSRAT.md",
-      "sha256": "bc1c6a6533591b51824ebd24f499abefddd86234380097e2f60d56c1a0309e2a",
+      "sha256": "5a0fce1b34c20be471cc5103541323180b85a44082d8348ec786224f51a8a04e",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/09_BESCHLUESSE_DER_VOLKSKAMMER.md",
-      "sha256": "0e7c99250f28645c16a9e00846f013b26c570ab0cf317a4e774dc4be99b28855",
+      "sha256": "a641e2b1126d02867742ac6987041e4bb4cbf8158ca397b4973d3cc5eae8d685",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/10_VOLLZUGS_UND_BESCHLUSSMATRIX.md",
-      "sha256": "c559f652ee6f99535d7c5260cc48b84aca23260c1af0abe8d3d5a72325fabcd7",
+      "sha256": "c408c5b808b27805d1b44e4c2cc4200617d7fec311e2bbf755baf8f1dfe58dcd",
       "pruefung": "MANIFEST.json"
     },
     {
-      "pfad": "haushalt/2027-2028/gesetze/11_AENDERUNGSEMPFEHLUNGEN_DIENSTRECHT.md",
-      "sha256": "7a845f6a9c66e65fb564bbecb4723d62b5d94193dea5392eea3d7365d9195172",
+      "pfad": "haushalt/2027-2028/gesetze/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.md",
+      "sha256": "9dfefd000aab588083725d8db0d03d25b99a8735ae1e2a55de989d1779713a7f",
       "pruefung": "MANIFEST.json"
     },
     {
-      "pfad": "haushalt/2027-2028/gesetze/12_VORBLATT_KOSTEN_DIENSTRECHT.md",
-      "sha256": "fcccec028186996c73d3f87da96b3c43b4042b707f31dcf782b9cbce0fff264b",
+      "pfad": "haushalt/2027-2028/gesetze/12_DIENSTRECHTLICHES_BEGLEITGESETZ.md",
+      "sha256": "d77499c6d2177dd20242e531df175574ee497798ad1e7b7abca7bf1d9d1675f1",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/gesetze/13_EINBRINGUNG_UND_BETEILIGUNG.md",
+      "sha256": "f463d52800dd7514ac4dc8d01ac75c4b512cda848cde5e10c2f22f92df52d433",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/gesetze/14_PLANFRISTGESETZ.md",
+      "sha256": "af01d9de4e506e0c0c64d4068d9ee35f6471ce6cef569827b09b29e39dae2435",
+      "pruefung": "MANIFEST.json"
+    },
+    {
+      "pfad": "haushalt/2027-2028/gesetze/15_PLANBETEILIGUNG.md",
+      "sha256": "c5464e3a64030ccaf1d8039915ea3bce41748cc092750925dc90091d15d2ebf4",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/2027-2028/gesetze/README.md",
-      "sha256": "ba346c1268c92f05f9fd44033d6e206fee6564d5e0bebf1a780a5c111ba5d042",
+      "sha256": "031e2faf8717cf6ea45d8e1d32673352ddc9e117ad13eab7513e307afde93671",
       "pruefung": "MANIFEST.json"
     },
     {
       "pfad": "haushalt/VERSIONEN.json",
-      "sha256": "064d6b16dce3e920066e0ea4125bd667989724c35b7a7f4345075cf3294fb5f6",
+      "sha256": "a56c16cb6bec2b10b018c36d6d87775c899d6ffa71853e8b1fef455342059367",
       "pruefung": "git"
     }
   ],
   "snapshotdateien": [
     {
+      "pfad": "ausgabe/Beteiligungsrechte-Volkskammer.pdf",
+      "sha256": "dae6fef35f4bc059254164f7d726474c572bc1acfc7bc1bed31e61d28a1d212f",
+      "bytes": 8625
+    },
+    {
+      "pfad": "ausgabe/Dienstrechtliches-Begleitgesetz.pdf",
+      "sha256": "a12a0a14a5688a8a84b1f5936f6b601053956827829a6c30ce73c182ea019af3",
+      "bytes": 18597
+    },
+    {
+      "pfad": "ausgabe/Gesellschafts-und-Wirtschaftsplan-2027-2031.pdf",
+      "sha256": "38e3650e0f38cabe9e5699367eb47be08709ae8bef22fb5cae38de9bb6f1572c",
+      "bytes": 123615
+    },
+    {
       "pfad": "ausgabe/Haushalt_2027_2028.pdf",
-      "sha256": "58ef9edab4c6e0eb07f44291d18e2d59826d7262271983bb30df1a0aeaa42611",
-      "bytes": 706363
+      "sha256": "921fca288a358d6dca06b9cf3f1619dbee1b47e718a59ed5119a46fa08f6b1eb",
+      "bytes": 1257784
     },
     {
       "pfad": "ausgabe/Haushalt_2027_2028.xlsx",
-      "sha256": "deb76bddb2b62815051e2409fd234a5d20ba563e4a04bdcfd577e46a75963760",
-      "bytes": 376813
+      "sha256": "b8c8cad4a403cb64cf7599e3002e2dfe3a5a7408c01eb7e83403bcd69a4dd869",
+      "bytes": 925906
+    },
+    {
+      "pfad": "ausgabe/Haushaltsbegleitgesetz.pdf",
+      "sha256": "899ade41381aa141e42f2c50eece562c41c70642664b379a1fdb3e58396f8b50",
+      "bytes": 37838
+    },
+    {
+      "pfad": "ausgabe/Haushaltsgesetz.pdf",
+      "sha256": "158754a9e13ad267108237042e8e6e9f12b6e28370547690fb8017bcda5376bf",
+      "bytes": 80599
+    },
+    {
+      "pfad": "ausgabe/Plananhoerung-2027-2031.pdf",
+      "sha256": "c839cfce49969363e55fd7b3fce9720fad527460368bab1fdba806fa272ea87b",
+      "bytes": 17979
+    },
+    {
+      "pfad": "ausgabe/Planfristgesetz.pdf",
+      "sha256": "9c6fb0b2948595203d513b8f49d83f8226b2e2710f3090e324657eb50386d0da",
+      "bytes": 8136
+    },
+    {
+      "pfad": "ausgabe/Ruecklagen-und-Fondsneuordnungsgesetz.pdf",
+      "sha256": "5d6c667426d79db8bf3707facdb041a2e29764d30a0258ec2a76284193f6574c",
+      "bytes": 49892
+    },
+    {
+      "pfad": "ausgabe/Synopse-Versorgungsfondsgesetz.pdf",
+      "sha256": "5bb16bac78fb4373ec7171e180349aebebe213a6d716385ece8f936d6050e49a",
+      "bytes": 5771
+    },
+    {
+      "pfad": "ausgabe/Verordnungen-und-Verwaltungsvorschriften.pdf",
+      "sha256": "e73a105c3285c7ccdf1c4db6cd947fbe441633f6ea1c93b1199fc093f7e21f62",
+      "bytes": 15530
     },
     {
       "pfad": "einzelplaene.json",
-      "sha256": "a706cd9b9fcc55fb24ae8051758c0d19dfe8ada2fc37161dbd41c20a87ffa232",
-      "bytes": 24320
+      "sha256": "54bcb0e7199fbff271444c711cc54bbf2756af75f9a5ebdc37a860bd8919a886",
+      "bytes": 24273
     },
     {
       "pfad": "finanzierung.json",
-      "sha256": "28c1ea188e38a8fe0abeb247afe04a978e3751b18b69bf51bb927e14ce5ca92d",
-      "bytes": 45874
+      "sha256": "6ebf9364025c4c392025174f31c2d6a4055895ab8eeaa9bdb6dbad6aa3184548",
+      "bytes": 82488
     },
     {
       "pfad": "gesamtplan.json",
-      "sha256": "11fd1f9d36e21f7754aefa66d7f753ced341071caacda340e5ab8e4c121f5a89",
-      "bytes": 46624
+      "sha256": "98deb531acfe1e2a869d6a89c775bc78fe225b8c2e5f1dbc0e5be62c3470c007",
+      "bytes": 47247
     },
     {
       "pfad": "gesetze.json",
-      "sha256": "1e121130f053ebaf9e57130a5ad7a61612e1b62f33e7ab05f3fe10820c740b69",
-      "bytes": 1261
+      "sha256": "2b650811927d4cf7beca955e3af983e9290e02b2e00dd0df6a7ce138032776b2",
+      "bytes": 2778
     },
     {
       "pfad": "kapitel.json",
-      "sha256": "1686e29b2cf26dcca9600e9969e9148993f653006bf3dbf6188c9ede5cf2cf5d",
-      "bytes": 213547
+      "sha256": "a6a6e9bbb813c7732a4fb23e8e7d4c75ccf0bb8b8f358c1110c20226abc8ada7",
+      "bytes": 213568
     },
     {
       "pfad": "periode.json",
-      "sha256": "3f97597d2f4464315219b24632d573ba65e8e3d73dddcd059feb0dd066678f83",
-      "bytes": 3730
+      "sha256": "bb6e4d5a6502a9829f3e9c95b06bda3947d6ceb229ca87385db7031f508a5a59",
+      "bytes": 4723
     },
     {
       "pfad": "personal.json",
-      "sha256": "8869682108a31dc6f45bf825ab18aa5bda75f5c9aa7dd4c984b6ff82e0417ad9",
-      "bytes": 588241
+      "sha256": "25b95cfdd86f016bd5513d21c96486a95fd6cb326343c8a9fc11a8b16c7e810d",
+      "bytes": 669413
     },
     {
       "pfad": "projekte.json",
-      "sha256": "900f1310d7c415b0ac12f4cc74e594f5b97eeb3da6a4673f50d0079a458c689a",
-      "bytes": 42574
+      "sha256": "78bc8320041c7773b61067e7143b555632fad7802536aacaf47e9d0c0083c69b",
+      "bytes": 43130
     },
     {
       "pfad": "qualitaet.json",
-      "sha256": "f00142d0e4fb9a29e9db604c50e42fbde79486fe2c115dd58aa59c65497c4c56",
-      "bytes": 55222
+      "sha256": "7985a1c0b66afeff0c55bc0812db3800e85e489ef63935ff0cde9734a4b9d8cb",
+      "bytes": 99925
     },
     {
       "pfad": "ruecklagen.json",
-      "sha256": "a9490dcac90e3a9f7e4f6fe753533a7cb210e28e0d97dff83433530204f18c48",
-      "bytes": 50597
+      "sha256": "81346a233e0a02322dd4e0e035610452404c83a26708c2452c1992c97a241ee2",
+      "bytes": 63039
     },
     {
       "pfad": "titel/01.json",
-      "sha256": "4feb752ef3b05527e184141548c37cebb120e52b08abaff676f7c62e65f54a6e",
-      "bytes": 51203
+      "sha256": "f0e6346b656513c578fb1af8eae40cbbeb8247ec7394e756a3fa4ed56f23db0e",
+      "bytes": 53091
     },
     {
       "pfad": "titel/02.json",
-      "sha256": "3c979e4499464008651b87e040e43e65745fb6ed77960eff736c11081618d331",
-      "bytes": 32112
+      "sha256": "e4939be9d2007fe5329c9f5686950ab515e7701520f2bd561d1ce015a65d4c1e",
+      "bytes": 33653
     },
     {
       "pfad": "titel/03.json",
-      "sha256": "bcfb790af666c875cea525816448b77f046287665fc5d113507b4c67638e8e4e",
-      "bytes": 110305
+      "sha256": "1fc05d48c2f7507534e7d440fdda2656fd988902d7542981fd2073e7a7e7f5a5",
+      "bytes": 119800
     },
     {
       "pfad": "titel/04.json",
-      "sha256": "d992e730ea2cc8c2ce755a7d0adf638f180eda000a1a81481191ad80aa08f635",
-      "bytes": 365409
+      "sha256": "889317cd1037a5309c35dc6715c97467882f4771f0b229be57024ade75e92e50",
+      "bytes": 387464
     },
     {
       "pfad": "titel/05.json",
-      "sha256": "5edf590fbadd9ea87f02e3cdc721f28524f6c732cff8d21710d40f2be8dbec4e",
-      "bytes": 141244
+      "sha256": "5f77a04dbf9620e746fed2dc3d01b7023b567cbb0f38f28647075ef8c5b907fa",
+      "bytes": 148160
     },
     {
       "pfad": "titel/06.json",
-      "sha256": "7f802d3e43f179b914b8ecbe7c82f58c3e256003b3797275e38b6d81b5b58484",
-      "bytes": 96318
+      "sha256": "84cf18aac1ab1c094f4433f6db9bf4926db4a1c87a279454bb48a8753c6260f0",
+      "bytes": 101812
     },
     {
       "pfad": "titel/07.json",
-      "sha256": "f5d2e069b0b33d9adf65a9bd49a23a1ed4fd583844e8f7a75a1fa9d6013c5509",
-      "bytes": 167768
+      "sha256": "13643c212df7869446e49d9f522ccc0f4769cf9a279669a3b73033d084d614e7",
+      "bytes": 180356
     },
     {
       "pfad": "titel/08.json",
-      "sha256": "1d5b085d6d08699e3d218c0f976eddb6d1ab61a4a2bb14735c2a23cf7a175de0",
-      "bytes": 159977
+      "sha256": "bc5d4930756d83b2b2972475ad4566f2a5c145718715905d50276981637f3689",
+      "bytes": 174194
     },
     {
       "pfad": "titel/09.json",
-      "sha256": "90b9ebee2e85d18bbc91e0764f58486fb25b34bb558e7b481be0f2ed92368b39",
-      "bytes": 140277
+      "sha256": "a414d0bef4fd056ca9d108c5f6a970e49a2272f18cf896ce222d660bfeefdaa8",
+      "bytes": 148002
     },
     {
       "pfad": "titel/10.json",
-      "sha256": "b3bfe142ffb41ce35865cd077f0d97d0750a1f4aecd9f28f21a1806604f37346",
-      "bytes": 96377
+      "sha256": "428491b6215760cf90f78ae37fe9900e9517a720087fe34f7e86ac7fdd0479e2",
+      "bytes": 99075
     },
     {
       "pfad": "titel/11.json",
-      "sha256": "c3167c879bbe8245356951a98481958929d8d3cfe0b3d26ad90c7020275fa006",
-      "bytes": 107746
+      "sha256": "3418fa7c870fb5022fdfe6b2057ba086a293931e4f37b0b2ce9840c56e5e9009",
+      "bytes": 113642
     },
     {
       "pfad": "titel/12.json",
-      "sha256": "6ef2b2d2b70efb86891086f547db2f6361155361a90001e7a75efa62abb4eee9",
-      "bytes": 19323
+      "sha256": "5a6eba1ea8b77eab32ee90338c68987123361629396c52a13c6deb39cd607476",
+      "bytes": 20292
     },
     {
       "pfad": "titel/13.json",
-      "sha256": "59cfd96297e16b413fe669a8dcb4fe8c4cfe8e85a9060dcf60100f8989f44b6a",
-      "bytes": 172920
+      "sha256": "33cb57ef39588997e53fe5b660213dae1d000e042852ab5f51046ebd1d84e7b1",
+      "bytes": 181769
     },
     {
       "pfad": "titel/14.json",
-      "sha256": "92ea04dd7e34038825fa0f38920b7aaeac37e3eb87a4906d5a54aba68f42d7b0",
-      "bytes": 133253
+      "sha256": "06b751ac33a5bb245c7bf00c112fc2479735f19bab7accf3f66a6ed72d6dab9c",
+      "bytes": 140824
     },
     {
       "pfad": "titel/15.json",
-      "sha256": "c2d88ac602cbc2e7ece7b4b9d916a0e70c2b6c932f56f053dc2fd4f1fdd0138e",
-      "bytes": 5352
+      "sha256": "09012b3d068fae6cbc209a530f1e735f5968ec3908991e9e468f4c905faf112d",
+      "bytes": 5534
     },
     {
       "pfad": "titel/16.json",
-      "sha256": "1e929ec2161b6d6a555222076d89ea893d3644e738cacbe7056225c1157b1cb7",
-      "bytes": 8398
+      "sha256": "97b5be45f20dcfc7d6dcc051b2efad725874e2bd491af756255d0e14808883a4",
+      "bytes": 8704
     },
     {
       "pfad": "titel/17.json",
-      "sha256": "34549f74d9b5437045d2749693d55901051425086961b8264f23e5adaaadd6f8",
-      "bytes": 77742
+      "sha256": "369438da4183932105af0354761df365492203290d9d9032b3482c5d3ae3266b",
+      "bytes": 81816
     },
     {
       "pfad": "titel/18.json",
-      "sha256": "3498ec66e04b135b088909e08fbd495981ead0f8337367ced0a6dd262d4dc740",
-      "bytes": 25402
+      "sha256": "d1cd50e26c64812a75052283b389fbbb720ebdb9250ab6acd735cdd618c97b14",
+      "bytes": 26328
     },
     {
       "pfad": "titel/19.json",
-      "sha256": "10644845bac95605b170e6c91a4b2fd45d5806a1b2e5ac2d5c539391e464f339",
-      "bytes": 73192
+      "sha256": "90c4bcb4272933bb4d0b0530a088be0c352f6f628209bf0c98199ba308a410e7",
+      "bytes": 76451
     },
     {
       "pfad": "titel/20.json",
-      "sha256": "3d36ee248ae80a6f6f79af64a7d57082d2d9b2f654ba9e62c7c1ab1a5c9955d7",
-      "bytes": 108435
+      "sha256": "38d5fe78ec9a7f91d4406b62702131110105ddabb875b54fa9ff69a49dc249b8",
+      "bytes": 109639
     }
   ],
   "kontrollsummen": {
     "2027": {
-      "einnahmen": 139654073867,
-      "ausgaben": 139654073867,
+      "ve": 2490597616,
+      "einnahmen": 139623244734,
+      "ausgaben": 139623244734,
       "einzelplaene": 20,
       "kapitel": 208,
-      "titel": 2382
+      "titel": 2411
     },
     "2028": {
-      "einnahmen": 140169616651,
-      "ausgaben": 140169616651,
+      "ve": 2415526416,
+      "einnahmen": 140163761125,
+      "ausgaben": 140163761125,
       "einzelplaene": 20,
       "kapitel": 208,
-      "titel": 2382
+      "titel": 2411
     }
   },
   "titel_jahresfelder": [
@@ -693,34 +1074,224 @@
     "ve",
     "menge",
     "satz",
-    "erlaeuterung"
+    "herkunft"
   ],
   "artefakte": [
     {
       "quelldatei": "Haushalt_2027_2028.pdf",
       "status": "gesperrt",
-      "sha256": "d4f90b74a281f25b71032bf20e8e59cbd0626a00e5e36f45bc8af3b526808dc4",
-      "grund": "enthält nicht öffentliche Abschnitte: Finanzierungsbrücke, Vergleichsrechnungen, Kurzfassung für den Staatsrat, Risiko- und Sensitivitätsanalyse, Auffälligkeiten der Reformtabellen, Quellenverzeichnis, Vollzugs- und Beschlussmatrix, Änderungsempfehlungen, Verweise auf interne Dateien des Datenpakets, Kennung des Finanzrahmens (C0), Kennungen des Entscheidungsprotokolls (D-…), Prüfkennungen (Q…), Kennungen von Korrekturvorlagen (K-0…), interne Maßnahmenkennungen (F…), Bezug auf das Simulationsbundesrecht, Herleitung aus dem sächsischen Vorbild, Verweis auf die Quellenmatrix, Verhandlungsposition, Modellannahme („Modell: …“), interner Nachweisstand („nicht belegt“), Begriff der Datenaufbereitung (Mapping), Referenzdaten (Referenzvektor), interne Rechenschritte (Basisrun, Basisbereinigung), unbelegter Staatsratsbeschluss zur Planungsfassung, Name eines realen Handelsunternehmens, 1 nicht freigegebene Titeltexte (freitexte.json: anzeige null)"
+      "sha256": "eb238f78722c78c0be3f92c771ad7d797ac0c664eb6bca0e39164a50fec8de12",
+      "grund": "enthält nicht öffentliche Abschnitte: Finanzierungsbrücke, Vergleichsrechnungen, Kurzfassung für den Staatsrat, Risiko- und Sensitivitätsanalyse, Auffälligkeiten der Reformtabellen, Quellenverzeichnis, Vollzugs- und Beschlussmatrix, Kennung des Finanzrahmens (C0), Kennungen des Entscheidungsprotokolls (D-…), Prüfkennungen (Q…), Kennungen von Korrekturvorlagen (K-…), interne Maßnahmenkennungen (F…), Bezug auf das Simulationsbundesrecht, Herleitung aus dem sächsischen Vorbild, Verweis auf die Quellenmatrix, Modellannahme („Modell: …“), interner Nachweisstand („nicht belegt“), Begriff der Datenaufbereitung (Mapping), Referenzdaten (Referenzvektor), interne Rechenschritte (Basisrun, Basisbereinigung), Name eines realen Handelsunternehmens, 1 nicht freigegebene Titeltexte (freitexte.json: anzeige null)"
     },
     {
       "quelldatei": "Haushalt_2027_2028.xlsx",
       "status": "gesperrt",
-      "sha256": "6aab0ce6f5a0b28d0f1244ea2e925f02769fd868742f7fd2ba28a8d939331b02",
-      "grund": "enthält nicht öffentliche Abschnitte: Auffälligkeiten der Reformtabellen, Quellenverzeichnis, Kennung des Finanzrahmens (C0), Kennungen des Entscheidungsprotokolls (D-…), Prüfkennungen (Q…), Kennungen von Korrekturvorlagen (K-0…), interne Maßnahmenkennungen (F…), Bezug auf das Simulationsbundesrecht, Herleitung aus dem sächsischen Vorbild, Verweis auf die Quellenmatrix, Verhandlungsposition, Modellannahme („Modell: …“), interner Nachweisstand („nicht belegt“), Begriff der Datenaufbereitung (Mapping), Referenzdaten (Referenzvektor), interne Rechenschritte (Basisrun, Basisbereinigung), Name eines realen Handelsunternehmens, 19 nicht freigegebene Titeltexte (freitexte.json: anzeige null)"
+      "sha256": "db8eb8a3631fb8584e9991cd2e326229185e4324539844be203688aa1d98e2ca",
+      "grund": "enthält nicht öffentliche Abschnitte: Auffälligkeiten der Reformtabellen, Quellenverzeichnis, Kennung des Finanzrahmens (C0), Kennungen des Entscheidungsprotokolls (D-…), Prüfkennungen (Q…), Kennungen von Korrekturvorlagen (K-…), interne Maßnahmenkennungen (F…), Bezug auf das Simulationsbundesrecht, Herleitung aus dem sächsischen Vorbild, Verweis auf die Quellenmatrix, Modellannahme („Modell: …“), interner Nachweisstand („nicht belegt“), Begriff der Datenaufbereitung (Mapping), Referenzdaten (Referenzvektor), interne Rechenschritte (Basisrun, Basisbereinigung), Name eines realen Handelsunternehmens, 18 nicht freigegebene Titeltexte (freitexte.json: anzeige null)"
     },
     {
       "datei": "Haushalt_2027_2028.pdf",
       "quelldatei": "Haushalt_2027_2028_oeffentlich.pdf",
       "status": "uebernommen",
-      "sha256": "58ef9edab4c6e0eb07f44291d18e2d59826d7262271983bb30df1a0aeaa42611",
-      "bytes": 706363
+      "sha256": "921fca288a358d6dca06b9cf3f1619dbee1b47e718a59ed5119a46fa08f6b1eb",
+      "bytes": 1257784
     },
     {
       "datei": "Haushalt_2027_2028.xlsx",
       "quelldatei": "Haushalt_2027_2028_oeffentlich.xlsx",
       "status": "uebernommen",
-      "sha256": "deb76bddb2b62815051e2409fd234a5d20ba563e4a04bdcfd577e46a75963760",
-      "bytes": 376813
+      "sha256": "b8c8cad4a403cb64cf7599e3002e2dfe3a5a7408c01eb7e83403bcd69a4dd869",
+      "bytes": 925906
+    },
+    {
+      "quelldatei": "vorlagen/01_HAUSHALTSGESETZ_2027_2028.md",
+      "status": "gesperrt",
+      "sha256": "cf9b58d20fb269f346d89cbaa167ff6edcc537db1e0a31b906e0fab8c7732d45",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Haushaltsgesetz.pdf",
+      "quelldatei": "vorlagen/01_HAUSHALTSGESETZ_2027_2028.pdf",
+      "status": "uebernommen",
+      "sha256": "158754a9e13ad267108237042e8e6e9f12b6e28370547690fb8017bcda5376bf",
+      "bytes": 80599
+    },
+    {
+      "quelldatei": "vorlagen/02_HAUSHALTSBEGLEITGESETZ_2027_2028.md",
+      "status": "gesperrt",
+      "sha256": "5117e9ec41cfb7658400937ad277eab2dc065e0b5e2cf6fe5152e8f0de8d2c97",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Haushaltsbegleitgesetz.pdf",
+      "quelldatei": "vorlagen/02_HAUSHALTSBEGLEITGESETZ_2027_2028.pdf",
+      "status": "uebernommen",
+      "sha256": "899ade41381aa141e42f2c50eece562c41c70642664b379a1fdb3e58396f8b50",
+      "bytes": 37838
+    },
+    {
+      "quelldatei": "vorlagen/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.md",
+      "status": "gesperrt",
+      "sha256": "20c5e82e1d0cae5a6d51ed14d9124497f6d59fd895f1901eb01c40f0744d6195",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Ruecklagen-und-Fondsneuordnungsgesetz.pdf",
+      "quelldatei": "vorlagen/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.pdf",
+      "status": "uebernommen",
+      "sha256": "5d6c667426d79db8bf3707facdb041a2e29764d30a0258ec2a76284193f6574c",
+      "bytes": 49892
+    },
+    {
+      "quelldatei": "vorlagen/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.md",
+      "status": "gesperrt",
+      "sha256": "0bc0211e01aa8b43cc18a13636669aff6db4672029b7cdaee5bbbd04e1224de4",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Synopse-Versorgungsfondsgesetz.pdf",
+      "quelldatei": "vorlagen/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.pdf",
+      "status": "uebernommen",
+      "sha256": "5bb16bac78fb4373ec7171e180349aebebe213a6d716385ece8f936d6050e49a",
+      "bytes": 5771
+    },
+    {
+      "quelldatei": "vorlagen/05_UNTERNEHMENS_UND_BETEILIGUNGSBESCHLUESSE.md",
+      "status": "gesperrt",
+      "sha256": "16b0af280953687c6cdabe020e4709bf67e681d6794f089e7aa097d51cd947e5",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "quelldatei": "vorlagen/05_UNTERNEHMENS_UND_BETEILIGUNGSBESCHLUESSE.pdf",
+      "status": "gesperrt",
+      "sha256": "7540d3fe5a4ddad1fe07d19863e5003c3e9744da84bfa6955e9093942ab91044",
+      "grund": "interne Beschlüsse der Trägerorgane"
+    },
+    {
+      "quelldatei": "vorlagen/06_VERORDNUNGSENTWUERFE.md",
+      "status": "gesperrt",
+      "sha256": "8d82f6c661215b609bd0d899aaf3e81efa10cb34038488e3e178cdd3101924bc",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Verordnungen-und-Verwaltungsvorschriften.pdf",
+      "quelldatei": "vorlagen/06_VERORDNUNGSENTWUERFE.pdf",
+      "status": "uebernommen",
+      "sha256": "e73a105c3285c7ccdf1c4db6cd947fbe441633f6ea1c93b1199fc093f7e21f62",
+      "bytes": 15530
+    },
+    {
+      "quelldatei": "vorlagen/07_VERWALTUNGSVEREINBARUNGEN.md",
+      "status": "gesperrt",
+      "sha256": "12d96d8d770cb70f1562c4c87900bb6dde053b57d3b9bf6486b34134ab03a818",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "quelldatei": "vorlagen/07_VERWALTUNGSVEREINBARUNGEN.pdf",
+      "status": "gesperrt",
+      "sha256": "a190fff836abe5d6ecc42fb091752e12887b8e51dda7db605087b00c2939c859",
+      "grund": "interner Verhandlungsrahmen"
+    },
+    {
+      "quelldatei": "vorlagen/08_BESCHLUSSVORLAGE_STAATSRAT.md",
+      "status": "gesperrt",
+      "sha256": "988b5bbbf48c6cf37b1ee2f11dba77a77bfff3889e91f0cd68474080ffafe2fc",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "quelldatei": "vorlagen/08_BESCHLUSSVORLAGE_STAATSRAT.pdf",
+      "status": "gesperrt",
+      "sha256": "f3794b3974e364ddd9a66c89479e23af66859e5709b8ae1739855266e20ee5eb",
+      "grund": "interne Beschlussvorlage des Staatsrats"
+    },
+    {
+      "quelldatei": "vorlagen/09_BESCHLUESSE_DER_VOLKSKAMMER.md",
+      "status": "gesperrt",
+      "sha256": "94b578964ed156262c4fdfb377dfdad0a29ace938fbee29ceba1db94f053e973",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Beteiligungsrechte-Volkskammer.pdf",
+      "quelldatei": "vorlagen/09_BESCHLUESSE_DER_VOLKSKAMMER.pdf",
+      "status": "uebernommen",
+      "sha256": "dae6fef35f4bc059254164f7d726474c572bc1acfc7bc1bed31e61d28a1d212f",
+      "bytes": 8625
+    },
+    {
+      "quelldatei": "vorlagen/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.md",
+      "status": "gesperrt",
+      "sha256": "cb7feeb2d8232cbc077245061c096a0ae7adfe377a9bbd7caff0d86a295d72bb",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Gesellschafts-und-Wirtschaftsplan-2027-2031.pdf",
+      "quelldatei": "vorlagen/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.pdf",
+      "status": "uebernommen",
+      "sha256": "38e3650e0f38cabe9e5699367eb47be08709ae8bef22fb5cae38de9bb6f1572c",
+      "bytes": 123615
+    },
+    {
+      "quelldatei": "vorlagen/12_DIENSTRECHTLICHES_BEGLEITGESETZ.md",
+      "status": "gesperrt",
+      "sha256": "baa8b140c833aab1d016ce77e219c09712cab9aa2c1875c4bfa0ab334efed7d4",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Dienstrechtliches-Begleitgesetz.pdf",
+      "quelldatei": "vorlagen/12_DIENSTRECHTLICHES_BEGLEITGESETZ.pdf",
+      "status": "uebernommen",
+      "sha256": "a12a0a14a5688a8a84b1f5936f6b601053956827829a6c30ce73c182ea019af3",
+      "bytes": 18597
+    },
+    {
+      "quelldatei": "vorlagen/13_ANHOERUNGSSCHREIBEN.md",
+      "status": "gesperrt",
+      "sha256": "1c51291d189e461a3ae4d80b1c1145b5664bde1fbfeed2a483e450489aca9ce7",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "quelldatei": "vorlagen/13_ANHOERUNGSSCHREIBEN.pdf",
+      "status": "gesperrt",
+      "sha256": "3fd80b5e17adfab93150f471d3314c7f5c9a278f76d52d19e8c04ca3d7d3d5c5",
+      "grund": "Schreiben an einzelne Stellen einschließlich interner Prüfaufträge"
+    },
+    {
+      "quelldatei": "vorlagen/14_PLANFRISTGESETZ.md",
+      "status": "gesperrt",
+      "sha256": "a36509c000f6fa7a0e89a2e82c71895745c9ac303eb9f1e38d097e4dc3b6cc45",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Planfristgesetz.pdf",
+      "quelldatei": "vorlagen/14_PLANFRISTGESETZ.pdf",
+      "status": "uebernommen",
+      "sha256": "9c6fb0b2948595203d513b8f49d83f8226b2e2710f3090e324657eb50386d0da",
+      "bytes": 8136
+    },
+    {
+      "quelldatei": "vorlagen/15_PLANANHOERUNG.md",
+      "status": "gesperrt",
+      "sha256": "82056d8a896efb0a0a2275fb61160bf9627038a55a0d38bdaa53c2bcb01893ed",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "datei": "Plananhoerung-2027-2031.pdf",
+      "quelldatei": "vorlagen/15_PLANANHOERUNG.pdf",
+      "status": "uebernommen",
+      "sha256": "c839cfce49969363e55fd7b3fce9720fad527460368bab1fdba806fa272ea87b",
+      "bytes": 17979
+    },
+    {
+      "quelldatei": "vorlagen/Titel.json",
+      "status": "gesperrt",
+      "sha256": "5019205ff0856bfd3d59067c71b528d34f52da43530326eeaec9708fe242729c",
+      "grund": "Referenz für den Abgleich, kein Download"
+    },
+    {
+      "quelldatei": "vorlagen/index.html",
+      "status": "gesperrt",
+      "sha256": "5c8b84a317af598cd931d237265e100e92d584d56a4643813ddb2481c4ee53e3",
+      "grund": "Referenz für den Abgleich, kein Download"
     }
   ],
   "befunde": [
@@ -729,55 +1300,6 @@
       "beschreibung": "Abgleich der Projektbeträge (kernhaushalt_<jahr>, einnahmen_<jahr>) mit der Summe der referenzierten Ausgabe- bzw. Einnahmetitel; Abweichungen werden nicht korrigiert.",
       "geprueft": 32,
       "abweichungen": []
-    },
-    {
-      "kennung": "fonds-kapitelbezuege",
-      "beschreibung": "Fondsgegenposten verweisen auf Kapitel, die im Kapitelplan der Periode nicht vorkommen; die Angaben werden unverändert übernommen.",
-      "kapitel": [
-        "2004"
-      ]
-    },
-    {
-      "kennung": "fonds-einnahmetitel",
-      "beschreibung": "Fondsgegenposten der Haushaltsjahre nennen Einnahmetitel des Kernhaushalts, die im Titelplan in keinem Kapitel vorkommen; einnahmetitel_kernhaushalt ist daher kein auflösbarer Titelbezug. Die Angaben werden unverändert übernommen.",
-      "abweichungen": [
-        {
-          "jahr": 2027,
-          "einnahmetitel": "23273",
-          "zeilen": 1,
-          "konsolidierungseliminierung": 0
-        },
-        {
-          "jahr": 2027,
-          "einnahmetitel": "35920",
-          "zeilen": 18,
-          "konsolidierungseliminierung": 1391763476
-        },
-        {
-          "jahr": 2027,
-          "einnahmetitel": "35930",
-          "zeilen": 9,
-          "konsolidierungseliminierung": 688160132
-        },
-        {
-          "jahr": 2028,
-          "einnahmetitel": "23273",
-          "zeilen": 1,
-          "konsolidierungseliminierung": 0
-        },
-        {
-          "jahr": 2028,
-          "einnahmetitel": "35920",
-          "zeilen": 4,
-          "konsolidierungseliminierung": 373071280
-        },
-        {
-          "jahr": 2028,
-          "einnahmetitel": "35930",
-          "zeilen": 4,
-          "konsolidierungseliminierung": 609872935
-        }
-      ]
     }
   ],
   "ausschluesse": [
@@ -814,6 +1336,16 @@
         "risiko"
       ],
       "grund": "interne Risikobewertung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/fonds_gegenposten.csv",
+      "felder": [
+        "core_revenue_title_c0",
+        "zielkapitel_c0",
+        "chapter_c0",
+        "title_c0"
+      ],
+      "grund": "frühere Titel- und Kapitelzuordnung"
     },
     {
       "quelle": "haushalt/2027-2028/daten/ruecklagen.json",
@@ -894,10 +1426,6 @@
       "grund": "interne Herleitung der Verpflichtungsermächtigungen (Ergebnis in daten/verpflichtungen.csv)"
     },
     {
-      "quelle": "haushalt/2027-2028/daten/endfassung",
-      "grund": "internes Buchungsjournal und Herleitungstabellen der Endfassung (Bestände, Entnahmen, Entschädigungen, Restansätze, Pauschale)"
-    },
-    {
       "quelle": "haushalt/2027-2028/daten/geheim/titel_1306.csv",
       "grund": "Titelgliederung des Kapitels 13 06; veröffentlicht wird nur die Ausweisung nach Hauptgruppen"
     },
@@ -906,8 +1434,28 @@
       "grund": "Wirtschaftspläne der Sondervermögen; nicht Teil des Snapshots"
     },
     {
+      "quelle": "haushalt/2027-2028/gesetze/01_HAUSHALTSGESETZ_2027_2028.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/02_HAUSHALTSBEGLEITGESETZ_2027_2028.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/03_RUECKLAGEN_UND_FONDSNEUORDNUNGSGESETZ.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/04_SYNOPSE_VERSORGUNGSFONDSGESETZ.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
+    },
+    {
       "quelle": "haushalt/2027-2028/gesetze/05_UNTERNEHMENS_UND_BETEILIGUNGSBESCHLUESSE.md",
-      "grund": "interne Beschlussentwürfe der Trägerorgane"
+      "grund": "interne Beschlüsse der Trägerorgane"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/06_VERORDNUNGSENTWUERFE.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
     },
     {
       "quelle": "haushalt/2027-2028/gesetze/07_VERWALTUNGSVEREINBARUNGEN.md",
@@ -915,19 +1463,239 @@
     },
     {
       "quelle": "haushalt/2027-2028/gesetze/08_BESCHLUSSVORLAGE_STAATSRAT.md",
-      "grund": "interne Kabinettsvorlage"
+      "grund": "interne Beschlussvorlage des Staatsrats"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/09_BESCHLUESSE_DER_VOLKSKAMMER.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
     },
     {
       "quelle": "haushalt/2027-2028/gesetze/10_VOLLZUGS_UND_BESCHLUSSMATRIX.md",
       "grund": "internes Vollzugsdokument"
     },
     {
-      "quelle": "haushalt/2027-2028/gesetze/11_AENDERUNGSEMPFEHLUNGEN_DIENSTRECHT.md",
-      "grund": "interne Stellungnahme"
+      "quelle": "haushalt/2027-2028/gesetze/11_GESELLSCHAFTS_UND_WIRTSCHAFTSPLAN_2027_2031.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
     },
     {
-      "quelle": "haushalt/2027-2028/gesetze/12_VORBLATT_KOSTEN_DIENSTRECHT.md",
-      "grund": "interne Formulierungshilfe"
+      "quelle": "haushalt/2027-2028/gesetze/12_DIENSTRECHTLICHES_BEGLEITGESETZ.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/13_EINBRINGUNG_UND_BETEILIGUNG.md",
+      "grund": "Schreiben an einzelne Stellen einschließlich interner Prüfaufträge"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/14_PLANFRISTGESETZ.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
+    },
+    {
+      "quelle": "haushalt/2027-2028/gesetze/15_PLANBETEILIGUNG.md",
+      "grund": "Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/allgemeine_ruecklage.json",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/entnahmen_bedarf.csv",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/finanzfolgen.csv",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/gesamtplan_k05.json",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/k07_journal.csv",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/massnahmen.csv",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/verkehr.csv",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/abschluss/wirkungen.csv",
+      "grund": "interne Abschlussrechnung und frühere Planstände"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/bundesrecht/bau.csv",
+      "grund": "interne Herleitung der Bundesrechtsfolgen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/bundesrecht/ergebnis.csv",
+      "grund": "interne Herleitung der Bundesrechtsfolgen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/bundesrecht/jahre.csv",
+      "grund": "interne Herleitung der Bundesrechtsfolgen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/bundesrecht/schwammstadt.csv",
+      "grund": "interne Herleitung der Bundesrechtsfolgen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/bundesrecht/titel.csv",
+      "grund": "interne Herleitung der Bundesrechtsfolgen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/bundesrecht/vollzug.csv",
+      "grund": "interne Herleitung der Bundesrechtsfolgen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/einbringung/gastronomie.csv",
+      "grund": "interne Berechnungen und Einzelbuchungen zur Einbringung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/einbringung/gebuehren.csv",
+      "grund": "interne Berechnungen und Einzelbuchungen zur Einbringung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/einbringung/journal.csv",
+      "grund": "interne Berechnungen und Einzelbuchungen zur Einbringung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/einbringung/normallage.csv",
+      "grund": "interne Berechnungen und Einzelbuchungen zur Einbringung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/einbringung/steuern.csv",
+      "grund": "interne Berechnungen und Einzelbuchungen zur Einbringung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/einbringung/zuweisungen.csv",
+      "grund": "interne Berechnungen und Einzelbuchungen zur Einbringung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/bestaende_lose.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/bestaende_versorgungsfonds.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/entnahmen_bedarf.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/entschaedigungen.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/k04_journal.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/restansaetze.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/ueberleitung_k03_endfassung.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/endfassung/versorgungspauschale.csv",
+      "grund": "interne Herleitung der Endfassung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/geheim/stellen_1306.csv",
+      "grund": "vertrauliche Stellen und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/geheim/stellenplan_1306.csv",
+      "grund": "vertrauliche Stellen und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/geheim/stellenueberleitung_1306.csv",
+      "grund": "vertrauliche Stellen und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/geheim/stellenumsetzung.csv",
+      "grund": "vertrauliche Stellen und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/personal/annahmen.csv",
+      "grund": "interne Personalannahmen und Vergleichsrechnungen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/personal/familienzuschlag.csv",
+      "grund": "interne Personalannahmen und Vergleichsrechnungen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/personal/szenarien.csv",
+      "grund": "interne Personalannahmen und Vergleichsrechnungen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/personal/tabellenvergleich.csv",
+      "grund": "interne Personalannahmen und Vergleichsrechnungen"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/berlin_gemeindesteuern.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/effekte.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/entnahmen_bedarf.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/finanzausgleich.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/finanzfolgen.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/k05_journal.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/p04.json",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/tarif_wirkung.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/tarif_zonen.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/titelueberleitung.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/vermoegensteuer_fallgruppen.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/steuern/vermoegensteuer_kasse.csv",
+      "grund": "interne Steuerberechnung und Überleitung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/ueberleitung.json",
+      "grund": "interne Überleitung und Vergleichsrechnung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/umgliederungen.csv",
+      "grund": "interne Überleitung und Vergleichsrechnung"
+    },
+    {
+      "quelle": "haushalt/2027-2028/daten/wirtschaftsplaene_26.csv",
+      "grund": "interne Überleitung und Vergleichsrechnung"
     }
   ]
 }

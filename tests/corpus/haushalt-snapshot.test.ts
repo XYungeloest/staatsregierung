@@ -10,6 +10,10 @@ import {
   loadAllTitel,
   loadEinzelplaene,
   loadGesamtplan,
+  loadFinanzierung,
+  loadGesetze,
+  loadPersonal,
+  getDatenversion,
   loadImportManifest,
   loadKapitel,
   loadPeriodMeta,
@@ -88,6 +92,39 @@ for (const periode of perioden) {
         vergeben.add(bezug.konzept_id);
       }
     }
+  });
+
+  test(`${periode}: öffentliche Anlagen stimmen mit Titeln, Stellenplan und Ausgabedateien überein`, () => {
+    const manifest = loadImportManifest(periode);
+    if (!manifest.quelle.korrekturvorlagen.includes('K-10')) return;
+    const anlagen = loadFinanzierung(periode);
+    const personal = loadPersonal(periode);
+    const titel = loadAllTitel(periode);
+    const oeffentlich = titel.filter((z) => z.kapitel === '1306');
+    assert.deepEqual(oeffentlich.map((z) => z.titel).sort(), ['42901', '54701', '68601', '89901']);
+    for (const z of oeffentlich) {
+      assert.equal(z.funktion, '043');
+      assert.ok(Object.values(z.jahre).every((j) => !j.ve && j.menge == null && j.satz == null));
+    }
+    assert.ok(personal.stellenplan?.length);
+    assert.ok(personal.stellenplan.every((z) => z.kapitel !== '1306' && Object.values(z.jahre).every((j) => j.stellen === j.ueberleitung)));
+    assert.ok(personal.kapitelwirkung.every((z) => z.kapitel !== '1306'));
+    assert.ok(anlagen.verpflichtungen.every((z) => z.kapitel !== '1306' && z.bindungen));
+    for (const jahr of Object.keys(loadGesamtplan(periode).jahre)) {
+      const fag = anlagen.finanzausgleich?.filter((z) => String(z.jahr) === jahr) ?? [];
+      assert.equal(new Set(fag.map((z) => z.nummer)).size, 19);
+      const paare = anlagen.durchlaufend ?? [];
+      assert.equal(new Set(paare.map((z) => z.ausgabe)).size, paare.length);
+      assert.ok(paare.every((z) => ![z.einnahme, z.ausgabe].some((nr) => nr.startsWith('1306/'))));
+    }
+    const vorlagen = loadGesetze(periode).dokumente;
+    const uebernommen = manifest.artefakte.filter((eintrag) => eintrag.quelldatei.startsWith('vorlagen/') && eintrag.status === 'uebernommen');
+    assert.equal(vorlagen.length, uebernommen.length);
+    for (const v of vorlagen) {
+      assert.ok(v.datei && getArtifactPath(periode, v.datei));
+      assert.equal(v.status, v.art === 'gesetzentwurf' ? 'regierungsentwurf' : 'entwurf');
+    }
+    assert.notEqual(getDatenversion(periode).vollstaendig, manifest.quelle.commit);
   });
 
   test(`${periode}: Ausgabedateien nur, wenn im Manifest als übernommen verzeichnet`, () => {

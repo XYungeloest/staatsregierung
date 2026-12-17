@@ -35,6 +35,7 @@ import {
   loadProjektOverlays,
   publicBezeichnung,
   publicTiteltexte,
+  titelHerkunft,
   rechtsgrundlageBezuege,
   RECHTSBEZUG_ART_LABELS,
   type EinzelplanOverlay,
@@ -44,7 +45,7 @@ import {
 } from '../../../lib/haushalt/oeffentlich.ts';
 import {
   loadEinzelplaene,
-  loadImportManifest,
+  getDatenversion,
   loadKapitelForPlan,
   loadPeriodMeta,
   loadProjekte,
@@ -137,7 +138,7 @@ export interface SeitenKontext {
 export function getSeitenKontext(periode: Haushaltsperiode, andere: 'einzelplaene' | 'start'): SeitenKontext {
   const id = periode.id;
   const meta = loadPeriodMeta(id);
-  const manifest = loadImportManifest(id);
+  const version = getDatenversion(id);
   const status = getPeriodeStatusInfo(periode);
   const jahre = meta.jahre.map(String);
   const seite = (slug: string) => getBudgetPeriodPageUrl(id, slug);
@@ -154,7 +155,7 @@ export function getSeitenKontext(periode: Haushaltsperiode, andere: 'einzelplaen
       statusTone: status.tone,
       statusText: status.text,
       datenstand: meta.stand,
-      datenversion: manifest.quelle.commit_kurz,
+      datenversion: version.kurz,
       preview: isPreviewOnly(periode),
       navItems: getPeriodNavItems(periode, 'einzelplaene'),
       otherPeriods: getWeiterePeriodenNav(id, andere === 'einzelplaene' ? 'einzelplaene' : null),
@@ -488,22 +489,24 @@ export function getQualitaetsZeilen(
   const gesamt = Object.fromEntries(jahre.map((jahr) => [jahr, summe(auswahl.map((entry) => betrag(entry, jahr)))]));
   const zeilen = new Map<string, QualitaetsZeile>();
   for (const eintrag of auswahl) {
-    const klasse = eintrag.qualitaet;
-    if (!klasse) continue;
-    const legende = meta.legenden.qualitaet.find((entry) => entry.kennung === klasse);
-    // Die Spalte „Herkunft“ folgt dem Herkunftskennzeichen der Titel (wie in der Titeltabelle);
-    // die Qualitätsklasse bestimmt nur die Art des Ansatzes.
-    const herkunft = (eintrag.herkunft ?? legende?.herkunft ?? 'S') as Herkunft;
-    const oeffentlich = sichereBezeichnung(legende?.bezeichnung, freitexte);
-    const label = oeffentlich ? oeffentlich.charAt(0).toLocaleUpperCase('de-DE') + oeffentlich.slice(1) : sammelLabel(herkunft);
-    const key = `${herkunft}|${label}`;
-    let zeile = zeilen.get(key);
-    if (!zeile) {
-      zeile = { label, herkunft, klassen: [], werte: Object.fromEntries(jahre.map((jahr) => [jahr, 0])), anteile: {} };
-      zeilen.set(key, zeile);
+    for (const jahr of jahre) {
+      const klasse = eintrag.jahre[jahr as `${number}`]?.qualitaet ?? eintrag.qualitaet;
+      if (!klasse) continue;
+      const legende = meta.legenden.qualitaet.find((entry) => entry.kennung === klasse);
+      // Die Spalte „Herkunft“ folgt dem Herkunftskennzeichen der Titel (wie in der Titeltabelle);
+      // die Qualitätsklasse bestimmt nur die Art des Ansatzes.
+      const herkunft = titelHerkunft(eintrag, jahr) ?? legende?.herkunft ?? 'S';
+      const oeffentlich = sichereBezeichnung(legende?.bezeichnung, freitexte);
+      const label = oeffentlich ? oeffentlich.charAt(0).toLocaleUpperCase('de-DE') + oeffentlich.slice(1) : sammelLabel(herkunft);
+      const key = `${herkunft}|${label}`;
+      let zeile = zeilen.get(key);
+      if (!zeile) {
+        zeile = { label, herkunft, klassen: [], werte: Object.fromEntries(jahre.map((jahr) => [jahr, 0])), anteile: {} };
+        zeilen.set(key, zeile);
+      }
+      if (!zeile.klassen.includes(klasse)) zeile.klassen.push(klasse);
+      zeile.werte[jahr] += betrag(eintrag, jahr);
     }
-    if (!zeile.klassen.includes(klasse)) zeile.klassen.push(klasse);
-    for (const jahr of jahre) zeile.werte[jahr] += betrag(eintrag, jahr);
   }
   const reihenfolge = meta.legenden.qualitaet.map((entry) => entry.kennung);
   const ergebnis = [...zeilen.values()].sort(
