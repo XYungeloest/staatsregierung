@@ -118,15 +118,14 @@ export async function schreibeVorschauArtefakte({ outDir, clientDir, vorschau, c
  */
 export function haushaltVorschauIntegration({ vorschau, contentRoot }) {
   let outDir;
-  let clientDir;
   return {
     name: 'haushalt-vorschau-marker',
     hooks: {
       'astro:config:done': ({ config }) => {
         outDir = config.outDir;
-        clientDir = config.build?.client ?? config.outDir;
       },
-      'astro:build:done': async ({ logger }) => {
+      // Der Adapter kann die Assets außerhalb des ursprünglich konfigurierten Client-Verzeichnisses erzeugen.
+      'astro:build:done': async ({ dir: clientDir, logger }) => {
         const result = await schreibeVorschauArtefakte({ outDir, clientDir, vorschau, contentRoot });
         if (result.marker) {
           logger.info(
