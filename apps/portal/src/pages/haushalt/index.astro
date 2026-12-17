@@ -32,7 +32,7 @@ import {
   isPreviewOnly,
   type Haushaltsperiode,
 } from '../../lib/haushalt/perioden.ts';
-import { loadEinzelplaene, loadGesamtplan, loadImportManifest, loadPeriodMeta, loadProjekte } from '../../lib/haushalt/snapshot.ts';
+import { loadEinzelplaene, loadGesamtplan, getDatenversion, loadPeriodMeta, loadProjekte } from '../../lib/haushalt/snapshot.ts';
 import {
   AUSGABE_HAUPTGRUPPEN,
   DEFINITION_INVESTITIONEN,
@@ -156,7 +156,7 @@ function legacyDaten(periode: Haushaltsperiode): PeriodenDaten {
 function snapshotDaten(periode: Haushaltsperiode): PeriodenDaten {
   const gesamtplan = loadGesamtplan(periode.id);
   const meta = loadPeriodMeta(periode.id);
-  const manifest = loadImportManifest(periode.id);
+  const version = getDatenversion(periode.id);
   const jahre = getJahre(gesamtplan);
   pruefeJahre(periode, jahre);
   const status = getPeriodeStatusInfo(periode);
@@ -176,7 +176,7 @@ function snapshotDaten(periode: Haushaltsperiode): PeriodenDaten {
     bezugsjahr: bezugsjahr(periode),
     einzelplaene: loadEinzelplaene(periode.id).length,
     datenstand: meta.stand,
-    datenversion: manifest.quelle.commit_kurz,
+    datenversion: version.kurz,
     quelle: `${periode.bezeichnung} (${status.label})`,
     wege: [
       { label: 'Überblick', href: getBudgetPeriodUrl(periode.id) },
@@ -254,7 +254,9 @@ function hauptgruppenBalken(jahr: JahrDaten, schluessel: readonly HauptgruppenSc
 /** Finanzierungskennzahlen des Gesamtplans (ohne leere Angaben). */
 function finanzierungsKennzahlen(block: Kennzahlenblock): Kennzahl[] {
   return [
-    block.ruecklagenentnahme,
+    block.finanzierungssaldo,
+    block.entnahmenGesamt ?? block.ruecklagenentnahme,
+    block.deckungsbedarf,
     block.kreditaufnahmeBrutto,
     block.nettotilgung,
     block.zinsen,
@@ -367,7 +369,7 @@ const weitereWege = [
     href: getBudgetPageUrl('sondervermoegen'),
   },
   ...perioden.map((entry) => entry.gesamtplan
-    ? { title: `Downloads ${formatPeriodenjahre(entry.periode)}`, text: `Haushaltsdaten des ${entry.statusLabel === 'Regierungsentwurf' ? 'Regierungsentwurfs' : 'Haushalts'} als Tabellen.`, href: getBudgetPeriodPageUrl(entry.periode.id, 'downloads'), meta: entry.statusLabel }
+    ? { title: `Downloads ${formatPeriodenjahre(entry.periode)}`, text: 'Haushaltsplan, Arbeitsmappe, Vorlagen und offene Haushaltsdaten.', href: getBudgetPeriodPageUrl(entry.periode.id, 'downloads'), meta: entry.statusLabel }
     : { title: `Haushaltsdaten ${formatPeriodenjahre(entry.periode)}`, text: 'Einzelpläne mit Einnahmen, Ausgaben und Ausgabearten als CSV-Datei.', href: `${getBudgetPeriodUrl(entry.periode.id)}daten.csv`, meta: entry.statusLabel }),
   ...snapshotPerioden.map((entry) => ({
     title: `Haushaltssuche ${formatPeriodenjahre(entry.periode)}`,

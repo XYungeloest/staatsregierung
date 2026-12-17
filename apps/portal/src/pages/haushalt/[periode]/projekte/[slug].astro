@@ -6,6 +6,8 @@
  * ermächtigungen mit Fälligkeiten, Folgejahre als Finanzplanung, Rechtsgrundlagen und Themen.
  * Projektbeträge sind eine Sicht auf dieselben Titel und werden nie zum Gesamtplan addiert.
  */
+import { loadFinanzierung } from '../../../../lib/haushalt/snapshot.ts';
+import GroupedBarChart from '../../../../components/haushalt/GroupedBarChart.astro';
 import HaushaltLayout from '../../../../layouts/HaushaltLayout.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import Amount from '../../../../components/haushalt/Amount.astro';
@@ -19,7 +21,7 @@ import ProjektBetraege from '../../../../components/haushalt/projekte/ProjektBet
 import ProjektStatus from '../../../../components/haushalt/projekte/ProjektStatus.astro';
 import Rechtsbezuege from '../../../../components/haushalt/projekte/Rechtsbezuege.astro';
 import '../../../../styles/haushalt/projekte.css';
-import { formatEuroExact, formatGermanDate, formatShare, kuerzeBeschreibung, shareOf } from '../../../../components/haushalt/format.ts';
+import { slugifyId, formatEuroExact, formatGermanDate, formatShare, kuerzeBeschreibung, shareOf } from '../../../../components/haushalt/format.ts';
 import { getRedaktionellerStichtag } from '../../../../lib/haushalt/perioden.ts';
 import {
   getBeschaffung,
@@ -58,6 +60,8 @@ const themen = projekt.topicSlugs.flatMap((slug) => {
 const [erstesJahr, letztesJahr] = [jahre[0], jahre[jahre.length - 1]];
 const mitBetraegen = projekt.betragsArt === 'betraege';
 const titel = getProjektTitel(id, projekt.projekt, jahre);
+const ticket = projektId === 'ticket' ? loadFinanzierung(id).ostticket ?? [] : [];
+const zahlungsjahre = [...new Set(ticket.map((z) => z.jahr))].sort();
 const ausgabeTitel = titel.filter((zeile) => zeile.seite === 'Ausgabe');
 const einnahmeTitel = titel.filter((zeile) => zeile.seite === 'Einnahme');
 const summe = (zeilen: typeof titel, jahr: string) => zeilen.reduce((wert, zeile) => wert + zeile.betraege[jahr], 0);
@@ -278,6 +282,23 @@ const breadcrumbs = [
     </section>
   ) : null}
 
+  {ticket.length > 0 && (
+    <section class="section" aria-labelledby="ostticket">
+      <div class="section-header">
+        <h2 id="ostticket">Wann wird das Ostticket abgerechnet?</h2>
+        <p>Die monatliche Zahlung folgt im nächsten Monat. Im Folgejahr kommen die Dezemberabrechnung und gegebenenfalls eine Schlusszahlung hinzu. Schülerticket und Deutschlandticket haben eigene Ansätze und sind hier ausgeklammert.</p>
+      </div>
+      <GroupedBarChart id="ostticket-zahlungen" caption="Zahlungen für die Leistungsjahre des Doppelhaushalts"
+        series={zahlungsjahre.map((jahr) => ({ label: `Zahlung ${jahr}`, art: jahre.includes(String(jahr)) ? 'haushaltsjahr' as const : 'projektion' as const }))}
+        categories={['68201', '68271'].flatMap((nr) => jahre.map((jahr) => ({
+          label: `${nr === '68201' ? 'Ermäßigte Zeitkarten' : 'Unentgeltliche Fahrten'} ${jahr}`,
+          href: getBudgetTitleUrl(id, '10', '1007', nr),
+          values: zahlungsjahre.map((ziel) => ticket.filter((z) => z.titel === nr && String(z.leistung) === jahr && z.jahr === ziel).reduce((s, z) => s + z.betrag, 0)),
+        })))}
+        hinweis={`Für ${Number(letztesJahr) + 1} sind nur Zahlungen aus früheren Leistungsjahren enthalten. Sie gehören zur Finanzplanung.`} />
+    </section>
+  )}
+
   {mitBetraegen && kapitelZeilen.length > 0 ? (
     <section class="section" aria-labelledby="kapitel">
       <div class="section-header">
@@ -354,7 +375,7 @@ const breadcrumbs = [
         <ul class="hh-projektposten" role="list">
           {massnahmen.map((massnahme) => (
             <li>
-              <a href={getBudgetPeriodPageUrl(id, 'finanzierung')}>{massnahme.titel}</a>
+              <a href={`${getBudgetPeriodPageUrl(id, 'finanzierung')}#massnahme-${slugifyId(massnahme.titel)}`}>{massnahme.titel}</a>
               {massnahme.erlaeuterung ? <span class="hh-projektposten__text">{massnahme.erlaeuterung}</span> : null}
               <span class="hh-projektposten__werte">
                 {jahre.map((jahr) => (
@@ -423,7 +444,7 @@ const breadcrumbs = [
         <p>
           Verpflichtungsermächtigungen erlauben, im Haushaltsjahr Verpflichtungen für Ausgaben späterer Jahre einzugehen. Sie
           sind keine Bewilligung künftiger Haushaltsjahre. Die Fälligkeiten nennen die voraussichtliche Belastung der
-          Folgejahre nach der Finanzplanung.
+          Folgejahre. Die Jahre ab {Number(letztesJahr) + 1} gehören zur Finanzplanung.
         </p>
       </DefinitionNote>
       <DataTableFrame
@@ -441,7 +462,7 @@ const breadcrumbs = [
               <th scope="col" class="hh-kennung">Kapitel / Titel</th>
               <th scope="col">Gegenstand</th>
               {veJahre.map((jahr) => <th scope="col" class="hh-zahl">Ermächtigung {jahr}</th>)}
-              {faelligkeitsJahre.map((jahr) => <th scope="col" class="hh-zahl">Fällig {jahr} <span>Planung</span></th>)}
+              {faelligkeitsJahre.map((jahr) => <th scope="col" class="hh-zahl">Fällig {jahr} <span>{jahre.includes(jahr) ? 'Haushaltsjahr' : 'Finanzplanung'}</span></th>)}
             </tr>
           </thead>
           <tbody>

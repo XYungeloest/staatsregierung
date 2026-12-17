@@ -1,3 +1,4 @@
+import { liesAnlagen, liesStellenplan, pruefeGliederung } from './anlagen.mjs';
 import { parseCsv } from './csv.mjs';
 import {
   AUSGABE_HAUPTGRUPPEN,
@@ -27,6 +28,9 @@ import {
 import {
   BESOLDUNG_RECHTSSTAENDE,
   GESETZ_DOKUMENT_REGELN,
+  INTERNE_DATEN,
+  VORLAGEN,
+  ausgaberegel,
   HERKUNFT_LEGENDE,
   QUALITAET_LEGENDE,
   QUELL_REPOSITORY,
@@ -72,6 +76,12 @@ const PROJEKT_FELDER = new Set([
   'titel', 'kapitel', 'folgejahre', 'folgejahre_investiv', 'gegenstand', 'hinweis_kredit', 'stueckzahl',
   'gesamtkosten_eur', 'bisher_gezahlt', 'unternehmensinvestition', 'projektkredit',
 ]);
+
+function pruefeFelder(row, erlaubt, label) {
+  const bekannt = new Set(erlaubt.split(' '));
+  const unbekannt = Object.keys(row).filter((feld) => !bekannt.has(feld));
+  if (unbekannt.length) throw new HaushaltError(`${label}: unbekannte Felder ${unbekannt.join(', ')}`);
+}
 
 function header(periode) {
   return { schema: SNAPSHOT_SCHEMA, periode };
@@ -179,7 +189,9 @@ export function transformSource(context) {
   const ausschluesse = [];
 
   const sourceLabel = (relative) => `${active.pfad}/${relative}`;
+  const gelesen = new Set();
   const raw = (relative) => {
+    gelesen.add(relative);
     const entry = files.get(relative);
     if (!entry) {
       throw new HaushaltError(`Benötigte Quelldatei ${sourceLabel(relative)} ist in MANIFEST.json nicht verzeichnet.`);
@@ -248,6 +260,7 @@ export function transformSource(context) {
   }
   for (const row of gesamtplanQuelle) {
     const year = String(row.jahr);
+    pruefeFelder(row, 'jahr einnahmen ausgaben haushaltsvolumen zahlungen_ohne_zufuehrung zufuehrung_liquiditaetsruecklage ungedeckt strukturelle_nka kredit_brutto tilgung nettotilgung zinsen ruecklagenentnahme einnahmen_vor_finanzierung haushaltsvolumen_baseline zufuehrung_baseline finanzierungssaldo_vor_ueberschussverwendung hg0 hg1 hg2 hg3 hg4 hg5 hg6 hg7 hg8 hg9', 'daten/gesamtplan.json');
     const values = {};
     const hauptgruppen = {};
     for (const [key, value] of Object.entries(row)) {
@@ -280,8 +293,11 @@ export function transformSource(context) {
   }
 
   // Gruppierung und Funktionen
+  const erweitert = meta.korrekturvorlagen.includes('K-10') || files.has('daten/haushaltsquerschnitt.csv');
+  const veSpalten = erweitert ? years.map((y) => `ve_${y}`) : [];
+  const seiten = erweitert ? years.flatMap((y) => [`einnahmen_${y}`, `ausgaben_${y}`, `ve_${y}`]) : [];
   const gruppierungCsv = csv('daten/gruppierung.csv');
-  requireColumns(gruppierungCsv, ['hauptgruppe', 'obergruppe', 'gruppe', 'bezeichnung', ...years.map((year) => `betrag_${year}`)], 'daten/gruppierung.csv');
+  requireColumns(gruppierungCsv, ['hauptgruppe', 'obergruppe', 'gruppe', 'bezeichnung', ...years.map((year) => `betrag_${year}`), ...seiten], 'daten/gruppierung.csv');
   const gruppierung = gruppierungCsv.records.map((record, index) => {
     const label = `daten/gruppierung.csv Zeile ${index + 1}`;
     if (!/^\d$/u.test(record.hauptgruppe) || !/^\d{2}$/u.test(record.obergruppe) || !/^\d{3}$/u.test(record.gruppe)) {
@@ -316,7 +332,7 @@ export function transformSource(context) {
   }
 
   const funktionenCsv = csv('daten/funktionen.csv');
-  requireColumns(funktionenCsv, ['hauptfunktion', 'hauptfunktion_bezeichnung', 'funktion', 'bezeichnung', ...years.map((year) => `ausgaben_${year}`)], 'daten/funktionen.csv');
+  requireColumns(funktionenCsv, ['hauptfunktion', 'hauptfunktion_bezeichnung', 'funktion', 'bezeichnung', ...(erweitert ? seiten : years.map((year) => `ausgaben_${year}`))], 'daten/funktionen.csv');
   const funktionen = funktionenCsv.records.map((record, index) => {
     const label = `daten/funktionen.csv Zeile ${index + 1}`;
     if (!/^\d{3}$/u.test(record.funktion) || !record.funktion.startsWith(record.hauptfunktion)) {
@@ -345,12 +361,12 @@ export function transformSource(context) {
   const epCsv = csv('daten/einzelplaene.csv');
   const epColumns = ['ep', 'bezeichnung', 'ressort', 'kapitel', 'titel'];
   for (const year of years) epColumns.push(`einnahmen_${year}`, `ausgaben_${year}`, ...HAUPTGRUPPEN.map((hg) => `hg${hg}_${year}`));
-  requireColumns(epCsv, epColumns, 'daten/einzelplaene.csv');
+  requireColumns(epCsv, [...epColumns, ...veSpalten], 'daten/einzelplaene.csv');
 
   const kapitelCsv = csv('daten/kapitel.csv');
   const kapitelColumns = ['kapitel', 'einzelplan', 'bezeichnung', 'funktion', 'funktion_bezeichnung', 'titel'];
   for (const year of years) kapitelColumns.push(`einnahmen_${year}`, `ausgaben_${year}`, `rest_${year}`, ...HAUPTGRUPPEN.map((hg) => `hg${hg}_${year}`));
-  requireColumns(kapitelCsv, kapitelColumns, 'daten/kapitel.csv');
+  requireColumns(kapitelCsv, [...kapitelColumns, ...veSpalten], 'daten/kapitel.csv');
 
   const kapitel = kapitelCsv.records.map((record, index) => {
     const label = `daten/kapitel.csv Kapitel ${record.kapitel}`;
@@ -563,6 +579,16 @@ export function transformSource(context) {
   }
   problems.throwIfAny('Die Titelsummen stimmen nicht mit Kapiteln, Gruppierung oder Funktionen überein:');
 
+  if (erweitert) {
+    for (const [tabelle, feld, name] of [[epCsv, 'einzelplan', 'Einzelpläne'], [kapitelCsv, 'kapitel', 'Kapitel'],
+      [gruppierungCsv, 'gruppe', 'Gruppierung'], [funktionenCsv, 'funktion', 'Funktionen']]) {
+      pruefeGliederung(problems, tabelle.records, titelJson, (row) => row[feld] ?? row.ep, years, name);
+    }
+  }
+  const { bank = [], ...anlagen } = erweitert ? liesAnlagen({ raw, csv, requireColumns, years, gesamtplanJahre, titelJson, problems }) : {};
+  const stellenplan = erweitert ? liesStellenplan({ csv, requireColumns, years }) : null;
+  problems.throwIfAny('Der Abgleich der Anlagen mit den öffentlichen Titeln ist fehlgeschlagen:');
+
   // Jahresabhängige Felder bestimmen
   const variierend = new Set();
   for (const group of konzepte.values()) {
@@ -736,6 +762,7 @@ export function transformSource(context) {
   // Finanzierung, Kreditfinanzierungsplan, Finanzplan, Verpflichtungen
 
   const finanzierungQuelle = json('daten/finanzierung.json');
+  pruefeFelder(finanzierungQuelle, 'massnahmen finanzplan kreditfinanzierungsplan bruecke entscheidungen vergleich', 'daten/finanzierung.json');
   const massnahmenCsv = csv('daten/massnahmen.csv');
   requireColumns(massnahmenCsv, ['id', 'bezeichnung', 'jahr', 'einnahmen', 'einsparungen', 'kosten', 'nettoentlastung', 'bedingung', 'rechtsgrundlage', 'risiko', 'status'], 'daten/massnahmen.csv');
   compareJsonWithCsv(problems, finanzierungQuelle.massnahmen, massnahmenCsv, 'daten/finanzierung.json massnahmen ↔ daten/massnahmen.csv');
@@ -751,6 +778,7 @@ export function transformSource(context) {
 
   const massnahmenGruppen = new Map();
   for (const row of finanzierungQuelle.massnahmen) {
+    pruefeFelder(row, 'id bezeichnung jahr einnahmen einsparungen kosten nettoentlastung bedingung rechtsgrundlage risiko status', 'Finanzierungsmaßnahme');
     const list = massnahmenGruppen.get(row.id) ?? [];
     list.push(row);
     massnahmenGruppen.set(row.id, list);
@@ -791,12 +819,14 @@ export function transformSource(context) {
     }
   };
   const kreditfinanzierungsplan = finanzierungQuelle.kreditfinanzierungsplan.map((row) => {
+    pruefeFelder(row, 'jahr kreditaufnahme tilgung nettokreditaufnahme strukturelle_nka strukturgrenze umschuldung_nachrichtlich schuldenstand_ende zinsen', 'Kreditfinanzierungsplan');
     const entry = {};
     for (const [key, value] of Object.entries(row)) entry[key] = requireInteger(value, `Kreditfinanzierungsplan ${row.jahr} ${key}`);
     return entry;
   });
   planJahre(kreditfinanzierungsplan, 'daten/kreditfinanzierungsplan.csv');
   const finanzplan = finanzierungQuelle.finanzplan.map((row) => {
+    pruefeFelder(row, 'jahr einnahmen ausgaben haushaltsvolumen ungedeckt zinsen ruecklage_ende liquiditaet_ende schuldenstand status personalreform_netto sicherheitsreform_netto endfassung_netto steuern_netto abschluss_netto haushaltsvolumen_baseline liquiditaet_ende_baseline ruecklage_ende_baseline schuldenstand_baseline', 'Finanzplan');
     const entry = {};
     for (const [key, value] of Object.entries(row)) {
       entry[key] = key === 'status' ? String(value) : requireInteger(value, `Finanzplan ${row.jahr} ${key}`);
@@ -811,9 +841,11 @@ export function transformSource(context) {
   const verpflichtungenCsv = csv('daten/verpflichtungen.csv');
   const veJahre = yearColumns(verpflichtungenCsv.header, 've');
   const faelligJahre = yearColumns(verpflichtungenCsv.header, 'faellig');
+  const mitBindung = verpflichtungenCsv.header.includes('titel_k05') || erweitert;
+  const bindungsspalten = mitBindung ? ['titel_k05', ...veJahre.flatMap((jahr) => faelligJahre.map((ziel) => `bindung_${jahr}_faellig_${ziel}`))] : [];
   requireColumns(
     verpflichtungenCsv,
-    ['projekt', 'bezeichnung', 'kapitel', 'titel', 'quote', 'begruendung', 'herkunft', 'hinweis', ...veJahre.map((year) => `ve_${year}`), ...faelligJahre.map((year) => `faellig_${year}`)],
+    [...bindungsspalten, 'projekt', 'bezeichnung', 'kapitel', 'titel', 'quote', 'begruendung', 'herkunft', 'hinweis', ...veJahre.map((year) => `ve_${year}`), ...faelligJahre.map((year) => `faellig_${year}`)],
     'daten/verpflichtungen.csv',
   );
   if (!deepEqual(veJahre, years)) problems.add(`daten/verpflichtungen.csv: Verpflichtungsermächtigungen für ${JSON.stringify(veJahre)} statt ${JSON.stringify(years)}`);
@@ -834,6 +866,10 @@ export function transformSource(context) {
       begruendung: record.begruendung,
       ve,
       faelligkeiten,
+      ...(mitBindung ? { bindungen: yearMap(veJahre, (jahr) => yearMap(faelligJahre, (ziel) => {
+        const feld = `bindung_${jahr}_faellig_${ziel}`;
+        return parseIntegerField(record[feld], `${label} ${feld}`);
+      })) } : {}),
       herkunft: record.herkunft,
       hinweis: record.hinweis,
     };
@@ -848,6 +884,7 @@ export function transformSource(context) {
   // Rücklagen, Fonds, Wirtschaftspläne
 
   const ruecklagenQuelle = json('daten/ruecklagen.json');
+  pruefeFelder(ruecklagenQuelle, 'allgemeine_ruecklage gegenposten lose', 'daten/ruecklagen.json');
   const gegenpostenCsv = csv('daten/fonds_gegenposten.csv');
   // Verwendungsplan (Anlage 2 RFNG-E) nach der Endfassung, Bedeutung laut Haushaltsrepo
   // (scripts/haushaltsplan/anlagen.py, ruecklagen()): amount_eur = ursprünglicher Planbetrag des
@@ -862,9 +899,15 @@ export function transformSource(context) {
     'consolidation_elimination_eur', 'certificate', 'legal_change', 'new_target_chapters',
     'planbetrag_eur', 'kuerzung_k04_eur', 'betrag_aktiv_eur', uebertragungsfeld, 'uebertragen_aus', 'consolidation_elimination_basis_eur',
   ];
+  if (erweitert || gegenpostenCsv.header.includes('core_revenue_title_c0')) {
+    const alt = ['core_revenue_title_c0', 'zielkapitel_c0', 'chapter_c0', 'title_c0'];
+    gegenpostenFelder.push(...alt);
+    ausschluesse.push({ quelle: 'daten/fonds_gegenposten.csv', felder: alt, grund: 'frühere Titel- und Kapitelzuordnung' });
+  }
   requireColumns(gegenpostenCsv, gegenpostenFelder, 'daten/fonds_gegenposten.csv');
   compareJsonWithCsv(problems, ruecklagenQuelle.gegenposten, gegenpostenCsv, 'daten/ruecklagen.json gegenposten ↔ daten/fonds_gegenposten.csv');
   const allgemeineRuecklage = (ruecklagenQuelle.allgemeine_ruecklage ?? []).map((row) => {
+    pruefeFelder(row, 'jahr anfang ende entnahme zufuehrung liquiditaetsruecklage_ende mindestliquiditaet zufuehrung_liquiditaetsruecklage', 'Allgemeine Rücklage');
     const entry = {};
     for (const [key, value] of Object.entries(row)) entry[key] = requireInteger(value, `Allgemeine Rücklage ${row.jahr} ${key}`);
     return entry;
@@ -878,7 +921,9 @@ export function transformSource(context) {
       if (!/^\d{4}$/u.test(code)) problems.add(`${label}: Zielkapitel „${code}“ ist kein Kapitelschlüssel`);
       else if (!kapitelIndex.has(code)) unbekannteKapitel.add(code);
     }
-    if (!kapitelIndex.has(record.chapter)) unbekannteKapitel.add(record.chapter);
+    // Die Ausgangszuordnung kann mehrere oder historische Kapitel nennen.
+    // Verweise im aktuellen Plan richten sich nach den geprüften Zielkapiteln.
+    if (!zielkapitel.length && !kapitelIndex.has(record.chapter)) unbekannteKapitel.add(record.chapter);
     const jahr = parseIntegerField(record.year, `${label} year`);
     const ursprung = parseIntegerField(record.amount_eur, `${label} amount_eur`);
     const planbetrag = parseIntegerField(record.planbetrag_eur, `${label} planbetrag_eur`);
@@ -943,7 +988,8 @@ export function transformSource(context) {
   }
 
   const wpCsv = csv('daten/wirtschaftsplaene.csv');
-  requireColumns(wpCsv, ['unternehmen', 'id', 'jahr', 'umsatz', 'investitionen', 'kernhaushalt', 'neue_kredite', 'schuldenstand', 'ausschuettung', 'status', 'rechtsgrundlage', 'statistik'], 'daten/wirtschaftsplaene.csv');
+  const wpZusatz = erweitert || wpCsv.header.includes('betrieb') ? ['betrieb', 'zins', 'tilgung', 'bilanzgewinn', 'gesamtdividende', 'geschaeftsjahr'] : [];
+  requireColumns(wpCsv, [...wpZusatz, 'unternehmen', 'id', 'jahr', 'umsatz', 'investitionen', 'kernhaushalt', 'neue_kredite', 'schuldenstand', 'ausschuettung', 'status', 'rechtsgrundlage', 'statistik'], 'daten/wirtschaftsplaene.csv');
   const wpSeen = new Set();
   const wirtschaftsplaene = wpCsv.records.map((record, index) => {
     const label = `daten/wirtschaftsplaene.csv Zeile ${index + 1}`;
@@ -953,6 +999,8 @@ export function transformSource(context) {
     return {
       id: record.id,
       unternehmen: record.unternehmen,
+      ...Object.fromEntries(wpZusatz.filter((feld) => record.id === 'bank' || !['bilanzgewinn', 'gesamtdividende', 'geschaeftsjahr'].includes(feld) || record[feld] !== '')
+        .map((feld) => [feld, parseIntegerField(record[feld], `${label} ${feld}`)])),
       jahr: parseIntegerField(record.jahr, `${label} jahr`),
       umsatz: parseIntegerField(record.umsatz, `${label} umsatz`),
       investitionen: parseIntegerField(record.investitionen, `${label} investitionen`),
@@ -973,6 +1021,12 @@ export function transformSource(context) {
     },
     { quelle: 'daten/wirtschaftsplaene.csv', felder: ['status', 'statistik'], grund: 'interne Status- und Statistiknotizen' },
   );
+  for (const z of bank) {
+    const plan = wirtschaftsplaene.find((r) => r.id === 'bank' && r.jahr === z.jahr);
+    for (const [feld, ziel] of [['abschluss', 'geschaeftsjahr'], ['land', 'ausschuettung'], ['bilanzgewinn', 'bilanzgewinn'], ['gesamtdividende', 'gesamtdividende']]) {
+      problems.equal(z[feld], 'Gewinnverwendung', plan?.[ziel], 'Wirtschaftsplan', `ElbeLB ${z.jahr} ${feld}`);
+    }
+  }
   problems.throwIfAny('Rücklagen, Fonds und Wirtschaftspläne sind nicht widerspruchsfrei:');
 
   // -----------------------------------------------------------------------------------------
@@ -1014,16 +1068,18 @@ export function transformSource(context) {
   // jeder Teil und die Gesamtzahl müssen eine mögliche Rundung innerhalb des Rundungsbereichs sein.
   const sicherheitsreformCsv = csv('daten/sicherheitsreform/stellen.csv');
   requireColumns(sicherheitsreformCsv, ['kapitel', 'stellenart', 'jahr', 'vzae_jahresdurchschnitt'], 'daten/sicherheitsreform/stellen.csv');
-  pruefeSicherheitsreformStellen(problems, stellen, sicherheitsreformCsv.records, years, 'daten/sicherheitsreform/stellen.csv');
+  pruefeSicherheitsreformStellen(problems, stellen, sicherheitsreformCsv.records.filter((row) => row.kapitel !== '1306'), years, 'daten/sicherheitsreform/stellen.csv');
 
   // Kapitelwirkung der Personalreform (Dienstrechtsneuordnung): nachher_eur ist der Stand nach der
   // Dienstrechtsneuordnung; k03_eur (Vollzug der Sicherheitsreform) und k04_eur (Endfassung des
-  // Regierungsentwurfs) und ab K-05 die Steuerkorrektur sind spätere Stufen derselben Gruppe. Ihre Summe ergibt
+  // Regierungsentwurfs) sowie Steuerkorrektur, Abschluss und Einbringung sind spätere Stufen derselben Gruppe. Ihre Summe ergibt
   // den Ansatz der Titel (Haushaltsrepo, scripts/haushaltsplan/personal/ausgabe.py).
   const kapitelwirkungCsv = csv('daten/personal/kapitelwirkung.csv');
   const kapitelwirkungFelder = ['vorher', 'basisbereinigung', 'reformwirkung', 'finanzfolge', 'nachher'];
   const kapitelwirkungStufen = [['sicherheitsreform', 'k03_eur'], ['endfassung', 'k04_eur']];
-  if (kapitelwirkungCsv.header.includes('k05_eur')) kapitelwirkungStufen.push(['steuerkorrektur', 'k05_eur']);
+  for (const [feld, spalte, korrektur] of [['steuerkorrektur', 'k05_eur', 'K-05'], ['abschluss', 'k07_eur', 'K-07'], ['einbringung', 'k10_eur', 'K-10']]) {
+    if (kapitelwirkungCsv.header.includes(spalte) || meta.korrekturvorlagen.includes(korrektur)) kapitelwirkungStufen.push([feld, spalte]);
+  }
   requireColumns(
     kapitelwirkungCsv,
     ['jahr', 'einzelplan', 'kapitel', 'kapitel_bezeichnung', 'bereich', 'gruppe', ...kapitelwirkungFelder.map((field) => `${field}_eur`), ...kapitelwirkungStufen.map(([, column]) => column)],
@@ -1214,7 +1270,6 @@ export function transformSource(context) {
     { quelle: 'daten/sicherheitsreform/deckung.csv', grund: 'interne Deckungsrechnung' },
     { quelle: 'daten/sicherheitsreform/vollzugsmatrix.csv', grund: 'interne Vollzugs- und Kostenmatrix' },
     { quelle: 'daten/sicherheitsreform/verpflichtungen.csv', grund: 'interne Herleitung der Verpflichtungsermächtigungen (Ergebnis in daten/verpflichtungen.csv)' },
-    { quelle: 'daten/endfassung', grund: 'internes Buchungsjournal und Herleitungstabellen der Endfassung (Bestände, Entnahmen, Entschädigungen, Restansätze, Pauschale)' },
     { quelle: 'daten/geheim/titel_1306.csv', grund: 'Titelgliederung des Kapitels 13 06; veröffentlicht wird nur die Ausweisung nach Hauptgruppen' },
     { quelle: 'daten/sondervermoegen.json', grund: 'Wirtschaftspläne der Sondervermögen; nicht Teil des Snapshots' },
   );
@@ -1296,7 +1351,7 @@ export function transformSource(context) {
   problems.throwIfAny('Qualitäts- und Prüfangaben sind nicht widerspruchsfrei:');
 
   // -----------------------------------------------------------------------------------------
-  // Gesetzgebungspaket (nur Metadaten)
+  // Gesetzgebungspaket und gesonderte Ausgabefassungen
 
   const gesetzReadme = raw('gesetze/README.md').toString('utf8');
   const dokumente = [];
@@ -1315,17 +1370,55 @@ export function transformSource(context) {
     const text = raw(`gesetze/${dokument.datei}`).toString('utf8');
     const heading = /^# (.+)$/mu.exec(text)?.[1]?.trim();
     problems.equal(heading, `Überschrift in ${label}`, dokument.titel, 'Titel in gesetze/README.md', `Dokument ${dokument.nr}`);
-    if (!/^> \*\*Entwurf\*\*/u.test(text)) problems.add(`${label}: Kopfvermerk „Entwurf“ fehlt; das Paket darf nicht als geltendes Recht übernommen werden`);
+    const kopf = /^> \*\*([^*]+)\*\*/u.exec(text)?.[1];
+    const sollKopf = erweitert ? (dokument.nr === '15' ? 'Entwurf für den Staatsrat und die Staatsplankommission' : 'Regierungsentwurf') : 'Entwurf';
+    if (kopf !== sollKopf) problems.add(`${label}: Kopfvermerk „${sollKopf}“ fehlt. Das Paket darf nicht als geltendes Recht übernommen werden.`);
     const regel = GESETZ_DOKUMENT_REGELN.find((entry) => entry.muster.test(dokument.titel));
     if (!regel) {
       problems.add(`${label}: Dokument „${dokument.titel}“ ist keiner Veröffentlichungsregel zugeordnet`);
       continue;
     }
-    if (regel.oeffentlich) {
+    const vorlage = erweitert && VORLAGEN.find((v) => v.nr === dokument.nr);
+    if (erweitert && !vorlage && (dokument.datei !== '10_VOLLZUGS_UND_BESCHLUSSMATRIX.md' || regel.art !== 'vollzugsmatrix')) {
+      problems.add(`${label}: unbekannte interne Anlage`);
+    }
+    if (vorlage) {
+      problems.equal(dokument.datei, label, vorlage.original, 'Dokumentzuordnung', dokument.nr);
+      const ausgabe = raw(`ausgabe/${vorlage.text}`).toString('utf8');
+      raw(`ausgabe/${vorlage.quelle}`);
+      problems.equal(regel.art, label, vorlage.art, vorlage.text, 'Dokumentart');
+      const titel = /^# (.+)$/mu.exec(ausgabe)?.[1]?.trim();
+      const erwartet = ({ '13': 'Beteiligung zum Doppelhaushalt 2027/2028', '15': 'Beteiligung zum Gesellschafts- und Wirtschaftsplan 2027 bis 2031' })[dokument.nr] ?? heading;
+      problems.equal(titel, vorlage.text, erwartet, label, 'Titel der Ausgabefassung');
+      const status = vorlage.art === 'gesetzentwurf' ? 'Regierungsentwurf' : 'Entwurf';
+      if (!ausgabe.startsWith(`> Freistaat Ostdeutschland – **${status}**\n`)) problems.add(`${vorlage.text}: Kopfvermerk „${status}“ fehlt`);
+      if (vorlage.datei) {
+        gesetze.push({ nr: dokument.nr, titel, art: vorlage.art, status: vorlage.status, datei: vorlage.datei });
+      }
+      ausschluesse.push({ quelle: label, grund: vorlage.grund ?? 'Nur die gesonderte öffentliche PDF-Fassung kommt als Download in Betracht' });
+    } else if (regel.oeffentlich) {
       gesetze.push({ nr: dokument.nr, titel: dokument.titel, art: regel.art, status: regel.status });
     } else {
       ausschluesse.push({ quelle: `gesetze/${dokument.datei}`, grund: regel.grund });
     }
+  }
+  if (erweitert) {
+    const erwartet = [...VORLAGEN.map((v) => v.nr), '10'].sort();
+    if (!deepEqual(dokumente.map((d) => d.nr).sort(), erwartet)) problems.add('gesetze/README.md: unvollständiges oder unbekanntes Paket');
+    raw('ausgabe/vorlagen/Titel.json');
+    raw('ausgabe/vorlagen/index.html');
+    for (const endung of ['pdf', 'xlsx']) raw(`ausgabe/Haushalt_${years.join('_')}_oeffentlich.${endung}`);
+  }
+  for (const path of files.keys()) {
+    if (path.startsWith('daten/') && !gelesen.has(path) && !ausschluesse.some((e) => e.quelle === path)) {
+      const grund = INTERNE_DATEN.get(path);
+      if (grund) ausschluesse.push({ quelle: path, grund });
+      else problems.add(`${path}: unbekannte Datendatei`);
+    }
+    if (path.startsWith('ausgabe/') && (!ausgaberegel(path.slice(8), years) || (!erweitert && path.startsWith('ausgabe/vorlagen/')))) {
+      problems.add(`${path}: unbekannte Ausgabedatei`);
+    }
+    if (path.startsWith('gesetze/') && path !== 'gesetze/README.md' && !dokumente.some((d) => path === `gesetze/${d.datei}`)) problems.add(`${path}: unbekannte Gesetzesunterlage`);
   }
   problems.throwIfAny('Das Gesetzgebungspaket ist nicht eindeutig einzuordnen:');
 
@@ -1363,7 +1456,7 @@ export function transformSource(context) {
     });
   }
   dateien.set('projekte.json', { ...header(periode), projekte });
-  dateien.set('finanzierung.json', { ...header(periode), massnahmen, kreditfinanzierungsplan, finanzplan, verpflichtungen });
+  dateien.set('finanzierung.json', { ...header(periode), massnahmen, kreditfinanzierungsplan, finanzplan, verpflichtungen, ...anlagen });
   dateien.set('ruecklagen.json', {
     ...header(periode),
     allgemeine_ruecklage: allgemeineRuecklage,
@@ -1372,6 +1465,7 @@ export function transformSource(context) {
   });
   dateien.set('personal.json', {
     ...header(periode),
+    ...(stellenplan ? { stellenplan } : {}),
     stellen: { art: 'modellierte-planaequivalente', kapitel: stellen },
     rechtsstaende,
     reformwirkung: { jahre: reformJahre, komponenten },
@@ -1393,6 +1487,7 @@ export function transformSource(context) {
   dateien.set('gesetze.json', { ...header(periode), stand: meta.stand, dokumente: gesetze });
 
   const kontrollsummen = yearMap(years, (year) => ({
+    ...(erweitert ? { ve: sumBy(titelJson.filter((t) => t.jahr === year), (t) => t.ve_eur ?? 0) } : {}),
     einnahmen: gesamtplanJahre[String(year)].einnahmen,
     ausgaben: gesamtplanJahre[String(year)].ausgaben,
     einzelplaene: einzelplaene.length,

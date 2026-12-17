@@ -58,7 +58,7 @@ export const METABEGRIFFE: readonly Metabegriff[] = [
   { id: 'real', muster: /\bReal(?:e[snr]?)?\b/u, begruendung: 'Bezug auf reale Vorbilder („Reales FAG“).' },
   { id: 'datenstand', muster: /Datenpaket|Solver|\bRun\b|Basisrun|Quell(?:en)?matrix|Quellgewicht|Mapping/iu, begruendung: 'Begriffe der Datenaufbereitung.' },
   { id: 'rechenstand', muster: /\bc0\b|c0-|\bC0\b/u, begruendung: 'Interne Kennung des Finanzrahmens („c0-v2“).' },
-  { id: 'korrekturvorlage', muster: /\bK-0\d/u, begruendung: 'Interne Korrekturvorlagen („K-01“, „K-02a“).' },
+  { id: 'korrekturvorlage', muster: /\bK-\d{2}/u, begruendung: 'Interne Korrekturvorlagen („K-01“, „K-02a“).' },
   {
     id: 'kennung',
     muster: /\b[FQDV]-?\d{2}\b/u,
@@ -141,6 +141,7 @@ export const RECHTSBEZUG_ART_LABELS: Record<RechtsbezugArt, string> = {
 export interface FreitextKlassifikation {
   /** Öffentliche Formulierung oder null (nicht anzeigen). */
   anzeige: string | null;
+  hinweis?: string;
   /** Nur Rechtsgrundlagen: existierende content/normen/<slug>/; verlinkt über getNormUrl(). */
   normSlug?: string;
   /**
@@ -305,6 +306,7 @@ export function hasProjektseite(projekt: Pick<Projekt, 'titel'>, overlay: Projek
 // Öffentliche Texte
 
 export interface OeffentlicheRechtsgrundlage {
+  hinweis?: string;
   text: string;
   normSlug?: string;
   art?: RechtsbezugArt;
@@ -322,6 +324,13 @@ export function rechtsgrundlageBezuege(rechtsgrundlage: OeffentlicheRechtsgrundl
 const normStatusCache = new Map<string, string | null>();
 const kuenftigeFassungCache = new Map<string, boolean>();
 
+// Einmalgesetze haben einen eigenen Dokumentstatus. Vor ihrem Inkrafttreten
+// ist für den Haushaltsbezug das belegte Wirksamkeitsdatum maßgeblich.
+export function haushaltsNormstatus(meta: { status?: unknown; effectiveDate?: unknown }): string | null {
+  if (meta.status === 'one-time-act' && typeof meta.effectiveDate === 'string' && meta.effectiveDate > getRedaktionellerStichtag()) return 'future-effective';
+  return typeof meta.status === 'string' ? meta.status : null;
+}
+
 /** Status einer Norm laut content/normen/<slug>/meta.json (z. B. „in-force“, „future-effective“) oder null. */
 export function getNormStatus(normSlug: string): string | null {
   if (normStatusCache.has(normSlug)) return normStatusCache.get(normSlug) ?? null;
@@ -330,7 +339,7 @@ export function getNormStatus(normSlug: string): string | null {
     const pfad = join(resolveHaushaltRepositoryRoot(), 'content', 'normen', normSlug, 'meta.json');
     if (existsSync(pfad)) {
       const meta = JSON.parse(readFileSync(pfad, 'utf8')) as { status?: unknown };
-      status = typeof meta.status === 'string' ? meta.status : null;
+      status = haushaltsNormstatus(meta);
     }
   }
   normStatusCache.set(normSlug, status);
@@ -396,6 +405,7 @@ export function publicRechtsgrundlage(quelltext: string | undefined, overlay: Fr
     });
   return {
     text: eintrag.anzeige,
+    ...(eintrag.hinweis ? { hinweis: eintrag.hinweis } : {}),
     ...(eintrag.normSlug ? { normSlug: eintrag.normSlug } : {}),
     ...(art ? { art } : {}),
     ...(weitere.length > 0 ? { weitere } : {}),
@@ -444,6 +454,11 @@ export function publicBezeichnung(text: string | undefined, overlay: FreitextOve
     throw new Error(`Haushaltsbezeichnung ohne öffentliche Fassung (freitexte.json, Abschnitt „bezeichnungen“): „${text}“`);
   }
   return text;
+}
+
+/** Sobald ein Ansatz die Herkunft wechselt, führt der Import sie für alle Titel je Jahr. */
+export function titelHerkunft(titel: Titel, jahr: string): Titel['herkunft'] {
+  return titel.jahre[jahr as `${number}`]?.herkunft ?? titel.herkunft;
 }
 
 export interface OeffentlicheTiteltexte {

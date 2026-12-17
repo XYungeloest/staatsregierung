@@ -1,8 +1,8 @@
 {
   "rechtsstaende": {
     "R0": {
-      "kurz": "Geltendes Recht",
-      "bezeichnung": "Geltendes Recht",
+      "kurz": "Recht bis Ende 2026",
+      "bezeichnung": "Recht bis Ende 2026",
       "erlaeuterung": "Besoldungs- und Versorgungsrecht des Freistaates in der am 31. Dezember 2026 geltenden Fassung; die Grundgehaltstabellen gelten unverändert seit dem 1. August 2023."
     },
     "B": {
@@ -11,9 +11,9 @@
       "erlaeuterung": "Vergleichsmaßstab ohne das Gesetz: die bisherigen Planwerte der Herkunftsländer einschließlich der dort beschlossenen Besoldungs- und Versorgungsanpassungen."
     },
     "C": {
-      "kurz": "Gesetzentwurf",
-      "bezeichnung": "Gesetzentwurf Drucksache 08/13",
-      "erlaeuterung": "Rechtslage nach dem Entwurf eines Gesetzes zur Neuordnung des öffentlichen Dienstrechts (Drucksache 08/13) mit dem vorgesehenen Inkrafttreten am 1. Januar 2027. Der Staatsrat hat den Entwurf vom 11. November 2026 beschlossen."
+      "kurz": "Recht ab 2027",
+      "bezeichnung": "Dienstrechtsneuordnung ab 2027",
+      "erlaeuterung": "Das Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2) tritt am 1. Januar 2027 in Kraft."
     }
   },
   "bloecke": {
@@ -36,15 +36,15 @@
   },
   "komponenten": {
     "tabellen": { "gruppe": "besoldung", "bezeichnung": "Neue Grundgehalts-, Familienzuschlags- und Amtszulagentabellen für die vorhandenen Beamt:innen" },
-    "stufenstopp": { "gruppe": "besoldung", "bezeichnung": "Wegfall der Aufstiege in den Erfahrungsstufen ab 2027 (§ 94a Abs. 2 OstBesG-E)" },
-    "stellenzulagen": { "gruppe": "besoldung", "bezeichnung": "Wegfall der Stellenzulagen (§ 94b Abs. 2 OstBesG-E)" },
-    "familienzuschlag_ehe": { "gruppe": "besoldung", "bezeichnung": "Keine neuen ehebezogenen Familienzuschläge (§ 42b OstBesG-E)" },
-    "ergaenzungszuschlag": { "gruppe": "besoldung", "bezeichnung": "Keine Neubewilligung des Ergänzungszuschlags (§ 94b Abs. 1 OstBesG-E)" },
+    "stufenstopp": { "gruppe": "besoldung", "bezeichnung": "Wegfall der Aufstiege in den Erfahrungsstufen ab 2027 (§ 94a Abs. 2 OstBesG)" },
+    "stellenzulagen": { "gruppe": "besoldung", "bezeichnung": "Wegfall der Stellenzulagen (§ 94b Abs. 2 OstBesG)" },
+    "familienzuschlag_ehe": { "gruppe": "besoldung", "bezeichnung": "Keine neuen ehebezogenen Familienzuschläge (§ 42b OstBesG)" },
+    "ergaenzungszuschlag": { "gruppe": "besoldung", "bezeichnung": "Keine Neubewilligung des Ergänzungszuschlags (§ 94b Abs. 1 OstBesG)" },
     "einstellung_o": { "gruppe": "besoldung", "bezeichnung": "Neue Beamt:innen in der Besoldungsordnung O statt im Eingangsamt der Besoldungsordnung A" },
-    "einstellung_r": { "gruppe": "besoldung", "bezeichnung": "Neue Richter:innen und Staatsanwält:innen nach der Besoldungstabelle R des Entwurfs" },
-    "anwaerter": { "gruppe": "besoldung", "bezeichnung": "Einheitlicher Anwärtergrundbetrag (Anlage 9 OstBesG-E)" },
+    "einstellung_r": { "gruppe": "besoldung", "bezeichnung": "Neue Richter:innen und Staatsanwält:innen nach der Besoldungstabelle R des Gesetzes" },
+    "anwaerter": { "gruppe": "besoldung", "bezeichnung": "Einheitlicher Anwärtergrundbetrag (Anlage 9 OstBesG)" },
     "ausbildung_bezuege": { "gruppe": "besoldung", "bezeichnung": "Vorbereitungsdienst im Ausbildungsverhältnis: Wegfall der Anwärterbezüge" },
-    "sonderfaelle": { "gruppe": "besoldung", "bezeichnung": "Staatssekretär:innen sowie Präsident:in des Rechnungshofs (Artikel 6 und 7 des Entwurfs)" },
+    "sonderfaelle": { "gruppe": "besoldung", "bezeichnung": "Staatssekretär:innen sowie Präsident:in des Rechnungshofs (Artikel 6 und 7 des Gesetzes)" },
     "einstellung_tarif_beamte": { "gruppe": "arbeitsverhaeltnis", "bezeichnung": "Wiederbesetzung im Arbeitsverhältnis: Wegfall von Beamtenbezügen" },
     "einstellung_tarif_entgelt": { "gruppe": "arbeitsverhaeltnis", "bezeichnung": "Wiederbesetzung im Arbeitsverhältnis: Entgelte einschließlich Arbeitgeberanteilen" },
     "umwandlung_beamte": { "gruppe": "arbeitsverhaeltnis", "bezeichnung": "Keine Verbeamtung angestellter Lehrkräfte: Wegfall der vorgesehenen Beamtenbezüge" },
@@ -53,12 +53,12 @@
     "statuswechsel_entgelt": { "gruppe": "arbeitsverhaeltnis", "bezeichnung": "Freiwilliger Wechsel vorhandener Beamt:innen in das Arbeitsverhältnis: Entgelte" },
     "ausbildung_entgelt": { "gruppe": "arbeitsverhaeltnis", "bezeichnung": "Vorbereitungsdienst im Ausbildungsverhältnis: Unterhaltsbeihilfe und Arbeitgeberanteile" },
     "nachversicherung": { "gruppe": "arbeitsverhaeltnis", "bezeichnung": "Nachversicherung bei Statuswechsel und bei Entlassung in der verlängerten Probezeit" },
-    "beihilfe_eigenbeteiligung": { "gruppe": "beihilfe", "bezeichnung": "Eigenbeteiligung an der Beihilfe der aktiven Beamt:innen (§ 80 Abs. 12 OstBG-E)" },
-    "beihilfe_pauschal": { "gruppe": "beihilfe", "bezeichnung": "Pauschale Beihilfe für gesetzlich Versicherte auf Antrag (§ 80 Abs. 10 und 11 OstBG-E)" },
+    "beihilfe_eigenbeteiligung": { "gruppe": "beihilfe", "bezeichnung": "Eigenbeteiligung an der Beihilfe der aktiven Beamt:innen (§ 80 Abs. 12 OstBG)" },
+    "beihilfe_pauschal": { "gruppe": "beihilfe", "bezeichnung": "Pauschale Beihilfe für gesetzlich Versicherte auf Antrag (§ 80 Abs. 10 und 11 OstBG)" },
     "beihilfe_tarif": { "gruppe": "beihilfe", "bezeichnung": "Wegfall der Beihilfe bei Wiederbesetzung im Arbeitsverhältnis" },
     "beihilfe_versorgung": { "gruppe": "beihilfe", "bezeichnung": "Eigenbeteiligung an der Beihilfe der Versorgungsempfänger:innen" },
     "versorgung_tabellen": { "gruppe": "versorgung", "bezeichnung": "Versorgung: Niveau der neuen Grundgehaltstabellen" },
-    "versorgung_p107_bestand": { "gruppe": "versorgung", "bezeichnung": "Versorgung: Neuberechnung der laufenden Ruhegehälter (§ 107 OstBeamtVG-E)" },
+    "versorgung_p107_bestand": { "gruppe": "versorgung", "bezeichnung": "Versorgung: Neuberechnung der laufenden Ruhegehälter (§ 107 OstBeamtVG)" },
     "versorgung_neuzugaenge": { "gruppe": "versorgung", "bezeichnung": "Versorgung: neue Ruhestandsfälle ab 2027" },
     "versorgung_hinterbliebene": { "gruppe": "versorgung", "bezeichnung": "Versorgung: neue Hinterbliebenenfälle ab 2027" },
     "umstellung": { "gruppe": "verwaltung", "bezeichnung": "Verwaltungs- und Umstellungskosten" }
@@ -89,19 +89,18 @@
     "justizvollzug": "Justizvollzug und Abschiebungshaft",
     "steuer": "Steuer- und Finanzverwaltung",
     "polizei": "Polizeivollzug einschließlich Grenzpolizei",
-    "staatsschutz": "Landesamt für Staatsschutz",
     "katastrophenschutz": "Brand-, Katastrophen- und Bevölkerungsschutz"
   },
   "besoldungstabellen": {
     "geltend": {
       "schluessel": "ost_2023",
-      "bezeichnung": "Geltendes Recht",
+      "bezeichnung": "Recht bis Ende 2026",
       "erlaeuterung": "Ostdeutsches Besoldungsgesetz, Tabellen gültig seit dem 1. August 2023"
     },
     "entwurf": {
       "schluessel": "reform_2027",
-      "bezeichnung": "Gesetzentwurf",
-      "erlaeuterung": "Drucksache 08/13, vorgesehen ab dem 1. Januar 2027"
+      "bezeichnung": "Recht ab 2027",
+      "erlaeuterung": "Gesetz vom 14. Dezember 2026, gültig ab 1. Januar 2027"
     },
     "gruppen": [
       { "ordnung": "A", "gruppe": "A 5" },
@@ -122,22 +121,23 @@
       { "tabelle": "anwaerter", "schluessel": "A 9 bis A 11", "bezeichnung": "Anwärtergrundbetrag, Eingangsämter A 9 bis A 11" },
       { "tabelle": "anwaerter", "schluessel": "A 13 oder R 1", "bezeichnung": "Anwärtergrundbetrag, Eingangsamt A 13 oder R 1" }
     ],
-    "besoldungsordnungO": "Die Besoldungsordnung O mit festen Grundgehältern ohne Erfahrungsstufen ist neu; sie gilt nach dem Entwurf für neu eingestellte Beamt:innen."
+    "besoldungsordnungO": "Die Besoldungsordnung O mit festen Grundgehältern ohne Erfahrungsstufen ist neu; sie gilt ab 2027 für neu eingestellte Beamt:innen."
   },
   "reformpunkte": [
-    "Bei Neu- und Wiederbesetzungen hat das Arbeitsverhältnis Vorrang; eine Verbeamtung setzt einen Funktionsvorbehalt voraus (§ 3a OstBG-E).",
-    "Der Vorbereitungsdienst wird grundsätzlich im öffentlich-rechtlichen Ausbildungsverhältnis abgeleistet (§ 18 OstBG-E).",
-    "Lehrkräfte werden nicht mehr erstmals verbeamtet (§ 144a OstBG-E).",
-    "Neu eingestellte Beamt:innen erhalten feste Grundgehälter der neuen Besoldungsordnung O (§§ 24a, 27a OstBesG-E).",
-    "Neue Grundgehaltstabellen A, B, R und W sowie neue Beträge für Familienzuschlag und Anwärtergrundbetrag; für die vorhandenen Beamt:innen entfallen weitere Stufenaufstiege und die Stellenzulagen (§§ 94a, 94b OstBesG-E).",
-    "Zur Beihilfe wird eine Eigenbeteiligung mit Belastungsgrenze eingeführt; gesetzlich Versicherte können eine pauschale Beihilfe beantragen (§ 80 Abs. 10 bis 12 OstBG-E).",
-    "Ruhegehälter betragen 1,5 Prozent der ruhegehaltfähigen Dienstbezüge je Dienstjahr, höchstens 60 Prozent; die Neuberechnung erfasst auch laufende Ruhegehälter (§ 107 OstBeamtVG-E)."
+    "Bei Neu- und Wiederbesetzungen hat das Arbeitsverhältnis Vorrang; eine Verbeamtung setzt einen Funktionsvorbehalt voraus (§ 3a OstBG).",
+    "Der Vorbereitungsdienst wird grundsätzlich im öffentlich-rechtlichen Ausbildungsverhältnis abgeleistet (§ 18 OstBG).",
+    "Lehrkräfte werden nicht mehr erstmals verbeamtet (§ 144a OstBG).",
+    "Neu eingestellte Beamt:innen erhalten feste Grundgehälter der neuen Besoldungsordnung O (§§ 24a, 27a OstBesG).",
+    "Neue Grundgehaltstabellen A, B, R und W sowie neue Beträge für Familienzuschlag und Anwärtergrundbetrag; für die vorhandenen Beamt:innen entfallen weitere Stufenaufstiege und die Stellenzulagen (§§ 94a, 94b OstBesG).",
+    "Zur Beihilfe wird eine Eigenbeteiligung mit Belastungsgrenze eingeführt; gesetzlich Versicherte können eine pauschale Beihilfe beantragen (§ 80 Abs. 10 bis 12 OstBG).",
+    "Ruhegehälter betragen 1,5 Prozent der ruhegehaltfähigen Dienstbezüge je Dienstjahr, höchstens 60 Prozent; die Neuberechnung erfasst auch laufende Ruhegehälter (§ 107 OstBeamtVG)."
   ],
   "rechtsbezuege": [
     { "normSlug": "landesbeamtengesetz", "label": "Ostdeutsches Beamtengesetz", "art": "geltend" },
     { "normSlug": "ostdeutsches-besoldungsgesetz", "label": "Ostdeutsches Besoldungsgesetz", "art": "geltend" },
     { "normSlug": "ostdeutsches-beamtenversorgungsgesetz", "label": "Ostdeutsches Beamtenversorgungsgesetz", "art": "geltend" },
     { "normSlug": "ostdeutsche-beihilfeverordnung", "label": "Ostdeutsche Beihilfeverordnung", "art": "geltend" },
-    { "label": "Entwurf eines Gesetzes zur Neuordnung des öffentlichen Dienstrechts (Drucksache 08/13)", "art": "entwurf" }
+    { "normSlug": "dienstrechtsneuordnungsgesetz", "label": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)", "art": "verkuendet" },
+    { "label": "Dienstrechtliches Begleitgesetz 2027/2028", "art": "entwurf" }
   ]
 }

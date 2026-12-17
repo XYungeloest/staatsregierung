@@ -1,7 +1,7 @@
 import { inflateRawSync, inflateSync } from 'node:zlib';
 
 import { findLocalPathPatterns } from './common.mjs';
-import { ARTEFAKT_SPERRMARKEN } from './legenden.mjs';
+import { ARTEFAKT_SPERRMARKEN, ausgaberegel } from './legenden.mjs';
 
 /**
  * Prüft Ausgabedateien (PDF, XLSX) auf lokale Pfade und auf nicht öffentliche Abschnitte.
@@ -26,6 +26,8 @@ export function scanArtifact(fileName, buffer, zusatzmarken = []) {
   } else {
     result = { ...scanText('Datei', buffer), texts: textVariants(buffer) };
   }
+  if (lower.endsWith('.pdf') && !buffer.subarray(0, 5).equals(Buffer.from('%PDF-'))) result.findings.push('PDF-Signatur fehlt');
+  if (lower.endsWith('.xlsx') && !buffer.subarray(0, 4).equals(Buffer.from([80, 75, 3, 4]))) result.findings.push('XLSX-Signatur fehlt');
   const inhaltsbefunde = findBlockedSections(result.texts ?? [], zusatzmarken);
   return {
     ok: result.findings.length === 0 && inhaltsbefunde.length === 0,
@@ -89,9 +91,9 @@ export function kanonischerText(text) {
  */
 export const ARTEFAKT_KENNUNGSMUSTER = [
   { muster: /\bC0\b/iu, bezeichnung: 'Kennung des Finanzrahmens (C0)' },
-  { muster: /\bD-\d{2}\b/u, bezeichnung: 'Kennungen des Entscheidungsprotokolls (D-…)' },
+  { muster: /\bD-\d{2,3}\b/u, bezeichnung: 'Kennungen des Entscheidungsprotokolls (D-…)' },
   { muster: /\bQ\d{2}\b/u, bezeichnung: 'Prüfkennungen (Q…)' },
-  { muster: /\bK-0\d/u, bezeichnung: 'Kennungen von Korrekturvorlagen (K-0…)' },
+  { muster: /\bK-\d{2}/u, bezeichnung: 'Kennungen von Korrekturvorlagen (K-…)' },
   { muster: /\bF(?:0[1-9]|[1-9]\d)\b/u, bezeichnung: 'interne Maßnahmenkennungen (F…)' },
   { muster: /Simulationsbund|Simulations-GG|Simulationsbundesrecht/u, bezeichnung: 'Bezug auf das Simulationsbundesrecht' },
   { muster: /Vorbild|sächsische[nrs]?\s+(?:Vorbild|Regierungsentwurf|Titel|Zuschüsse|Systematik)/iu, bezeichnung: 'Herleitung aus dem sächsischen Vorbild' },
@@ -481,7 +483,7 @@ export function istOeffentlicheFassung(quelldatei) {
 
 /** Veröffentlichter Dateiname: öffentliche Ausgabefassung ohne Namenszusatz, sonst unverändert. */
 export function veroeffentlichterName(quelldatei) {
-  return quelldatei.replace(OEFFENTLICH_MUSTER, '$1');
+  return ausgaberegel(quelldatei)?.datei ?? quelldatei.replace(OEFFENTLICH_MUSTER, '$1');
 }
 
 /** Name der öffentlichen Ausgabefassung zu einer Standardausgabe (`<name>.<endung>` → `<name>_oeffentlich.<endung>`). */
@@ -522,13 +524,21 @@ function sperrgruende(scan) {
  *   `ausgabe/<veröffentlichter Name>` → unveränderter Inhalt.
  */
 export function waehleArtefakte(kandidaten, zusatzmarken = []) {
+  for (const { datei } of kandidaten) {
+    if (!ausgaberegel(datei)) throw new Error(`Unbekannte Ausgabedatei: ${datei}`);
+  }
   const sortiert = [...kandidaten].sort((left, right) => (left.datei < right.datei ? -1 : left.datei > right.datei ? 1 : 0));
-  const scans = new Map(sortiert.map((kandidat) => [kandidat.datei, scanArtifact(kandidat.datei, kandidat.buffer, zusatzmarken)]));
+  const scans = new Map(sortiert.filter((k) => !ausgaberegel(k.datei)?.grund).map((kandidat) => [kandidat.datei, scanArtifact(kandidat.datei, kandidat.buffer, zusatzmarken)]));
   const oeffentlich = new Set(sortiert.filter((kandidat) => istOeffentlicheFassung(kandidat.datei)).map((kandidat) => kandidat.datei));
   const artefakte = [];
   const dateien = new Map();
   const meldungen = [];
   for (const kandidat of sortiert) {
+    const regel = ausgaberegel(kandidat.datei);
+    if (regel?.grund) {
+      artefakte.push({ quelldatei: kandidat.datei, status: 'gesperrt', sha256: kandidat.sha256, grund: regel.grund });
+      continue;
+    }
     const scan = scans.get(kandidat.datei);
     const ziel = veroeffentlichterName(kandidat.datei);
     const oeffentlicheFassung = istOeffentlicheFassung(kandidat.datei) ? null : oeffentlicheFassungVon(kandidat.datei);

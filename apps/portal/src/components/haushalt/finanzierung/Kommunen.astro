@@ -1,0 +1,79 @@
+---
+import '../../../styles/haushalt/uebersicht.css';
+import { getBudgetTitleUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { loadAllTitel, loadFinanzierung } from '../../../lib/haushalt/snapshot.ts';
+import { formatKapitelnummer, formatTitelnummer, loadFreitextOverlay, publicBezeichnung } from '../../../lib/haushalt/oeffentlich.ts';
+import JahresTabelle from '../gesamtplan/JahresTabelle.astro';
+
+interface Props { periode: string; jahre: string[]; exportMeta: Record<string, string> }
+const { periode, jahre, exportMeta } = Astro.props;
+const { finanzausgleich = [], berlin = [], durchlaufend = [] } = loadFinanzierung(periode);
+const freitext = loadFreitextOverlay(periode);
+const titel = new Map(loadAllTitel(periode).map((t) => [`${t.kapitel}/${t.titel}`, t]));
+const adresse = (k: string, t: string) => getBudgetTitleUrl(periode, k.slice(0, 2), k, t);
+const kennung = (k: string, t: string) => `${formatKapitelnummer(k)}/${formatTitelnummer(t)}`;
+const werte = (wert: (jahr: number) => number) => Object.fromEntries(jahre.map((j) => [j, wert(Number(j))]));
+const verwendungen = finanzausgleich.filter((r) => String(r.jahr) === jahre[0]).map((r) => ({
+  id: String(r.nummer), kennung: String(r.nummer).padStart(2, '0'),
+  label: `${r.zweck} (${kennung(r.kapitel, r.titel)})`,
+  href: adresse(r.kapitel, r.titel), umfang: r.bemessung,
+  werte: werte((jahr) => finanzausgleich.find((zeile) => zeile.nummer === r.nummer && zeile.jahr === jahr)!.betrag),
+}));
+const anteil = (feld: 'est' | 'ust' | 'land' | 'durchleitung', label: string, href?: string) => ({
+  id: feld, label, href, werte: Object.fromEntries(berlin.map((zeile) => [zeile.jahr, zeile[feld]])),
+});
+const paare = durchlaufend.map((paar) => {
+  const aus = titel.get(paar.ausgabe)!;
+  const ein = titel.get(paar.einnahme)!;
+  return {
+    id: `${aus.kapitel}-${aus.titel}`,
+    label: `${kennung(aus.kapitel, aus.titel)} – ${publicBezeichnung(aus.zweckbestimmung, freitext)}`,
+    href: adresse(aus.kapitel, aus.titel), umfang: kennung(ein.kapitel, ein.titel) + (paar.teilbetrag ? ' (Teilbetrag)' : ''), werte: paar.jahre,
+  };
+});
+const tabelle = { jahre, exportMeta, exakt: true, jahresansicht: true };
+const zusammen = (zeilen: Array<{ werte: Record<string, number> }>) => [
+  { label: 'Zusammen', werte: werte((jahr) => zeilen.reduce((summe, z) => summe + z.werte[jahr], 0)) },
+];
+---
+{verwendungen.length > 0 && (
+  <section class="section hh-fachabschnitt" aria-labelledby="finanzausgleich">
+    <div class="section-header">
+      <h2 id="finanzausgleich">Kommunaler Finanzausgleich</h2>
+      <p>Der Freistaat verteilt die Mittel nach Finanzkraft, Bedarf und besonderen Aufgaben der Gemeinden und Landkreise. Jede Verwendung führt zum zugehörigen Haushaltstitel.</p>
+    </div>
+    <JahresTabelle {...tabelle} id="verwendungen" label="Verwendungen des Finanzausgleichs"
+      caption="Kommunaler Finanzausgleich nach Verwendung in Euro" abschnitte={[{ zeilen: verwendungen }]}
+      kennungSpalte="Nr." labelSpalte="Verwendung" umfangSpalte="Bemessung" summen={zusammen(verwendungen)}
+      sortierbar exportFilename={`finanzausgleich-${periode}.csv`} />
+  </section>
+)}
+{berlin.length > 0 && (
+  <section class="section hh-fachabschnitt" aria-labelledby="berlin">
+    <div class="section-header">
+      <h2 id="berlin">Gemeinde- und Landesanteile in Berlin</h2>
+      <p>Grundsteuer und Gewerbesteuer stehen der kreisfreien Stadt Berlin zu. Der Entwurf setzt die Gemeindeanteile an der Einkommen- und Umsatzsteuer beim Land an. Er legt § 7 des Gemeindefinanzreformgesetzes als Sonderregel für das Gebiet des früheren Landes Berlin aus. Die Abrechnung mit dem Bund steht noch aus.</p>
+    </div>
+    <p class="hh-fliesstext">Für Schule, Kindertagesbetreuung und soziale Leistungen ist eine gesonderte Abrechnung vorgesehen. Die Stadt stellt dafür eigene Mittel bereit. Der Freistaat darf diese nur im Rahmen der Vereinbarung und bei entsprechender Deckung weiterleiten.</p>
+    <JahresTabelle {...tabelle} id="berliner-anteile" label="Berliner Steueranteile und Aufträge"
+      caption="Steueranteile und gesondert abgerechnete Aufträge in Euro" abschnitte={[
+        { titel: 'Im Landeshaushalt veranschlagte Gemeindeanteile', zeilen: [
+          anteil('est', 'Einkommensteuer'), anteil('ust', 'Umsatzsteuer'),
+          anteil('land', 'Zusammen im Landeshaushalt', adresse('2001', '09903')),
+        ] },
+        { titel: 'Durchlaufende Mittel der Stadt', zeilen: [anteil('durchleitung', 'Auftragsabrechnung', adresse('2003', '23301'))] },
+      ]} exportFilename={`berlin-${periode}.csv`} />
+  </section>
+)}
+{paare.length > 0 && (
+  <section class="section hh-fachabschnitt" aria-labelledby="durchlaufende-posten">
+    <div class="section-header">
+      <h2 id="durchlaufende-posten">Durchlaufende Posten</h2>
+      <p>Der Freistaat nimmt diese Gelder für Dritte ein und leitet sie in gleicher Höhe weiter. Über ihre Verwendung entscheidet er nicht. Die Beträge sind im Gesamtplan bereits auf beiden Seiten enthalten.</p>
+    </div>
+    <p class="hh-fliesstext">Aus <a class="inline-link" href={adresse('0802', '23101')}>Kapitel 08 02 Titel 231 01</a> fließen nur die Anteile für Grundsicherung und Unterkunft weiter. Die übrigen Bundeszuweisungen dieses Titels sind hier ausgeklammert.</p>
+    <JahresTabelle {...tabelle} id="durchleitung" label="Einnahme- und Ausgabetitel" caption="Betrag je Weiterleitung in Euro"
+      abschnitte={[{ zeilen: paare }]} labelSpalte="Ausgabetitel" umfangSpalte="Einnahmetitel" summen={zusammen(paare)}
+      exportFilename={`durchlaufende-posten-${periode}.csv`} />
+  </section>
+)}

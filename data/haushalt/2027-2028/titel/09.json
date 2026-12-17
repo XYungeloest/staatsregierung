@@ -8,32 +8,33 @@
     "ve",
     "menge",
     "satz",
-    "erlaeuterung"
+    "herkunft"
   ],
   "titel": [
     {
       "konzept_id": "T.0901/09901",
       "kapitel": "0901",
       "titel": "09901",
-      "zweckbestimmung": "Weitere Steuerprognose und bereits gebuchte Vollzugs-/Pensionsrückwirkungen",
+      "zweckbestimmung": "Sonstige steuerähnliche Abgaben – Nachhaltigkeits- und Energieverwaltung",
       "seite": "Einnahme",
       "hauptgruppe": "0",
       "obergruppe": "09",
       "gruppe": "099",
       "gruppe_bezeichnung": "Sonstige steuerähnliche Abgaben",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/09901@2027",
-          "betrag": 4789363
+          "betrag": 4789363,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/09901@2028",
-          "betrag": 4870020
+          "betrag": 4870020,
+          "herkunft": "S"
         }
       }
     },
@@ -41,25 +42,26 @@
       "konzept_id": "T.0901/11901.g111",
       "kapitel": "0901",
       "titel": "11101",
-      "zweckbestimmung": "Gebühren, sonstige Entgelte",
+      "zweckbestimmung": "Gebühren und Entgelte – Nachhaltigkeits- und Energieverwaltung",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "111",
       "gruppe_bezeichnung": "Gebühren, sonstige Entgelte",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/11901.g111@2027",
-          "betrag": 6658724
+          "betrag": 8409710,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/11901.g111@2028",
-          "betrag": 6919259
+          "betrag": 8744389,
+          "herkunft": "D"
         }
       }
     },
@@ -67,25 +69,27 @@
       "konzept_id": "T.0901/11901.g112",
       "kapitel": "0901",
       "titel": "11201",
-      "zweckbestimmung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
+      "zweckbestimmung": "Geldstrafen, Buß- und Zwangsgelder – Nachhaltigkeits- und Energieverwaltung",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "112",
       "gruppe_bezeichnung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für unvorhergesehene Einzelfälle.",
       "jahre": {
         "2027": {
           "id": "T.0901/11901.g112@2027",
-          "betrag": 2136665
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/11901.g112@2028",
-          "betrag": 2232822
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -93,25 +97,26 @@
       "konzept_id": "T.0901/11901.g119",
       "kapitel": "0901",
       "titel": "11901",
-      "zweckbestimmung": "Sonstige Verwaltungseinnahmen",
+      "zweckbestimmung": "Kostenersatz und sonstige Rückflüsse – Nachhaltigkeits- und Energieverwaltung",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/11901.g119@2027",
-          "betrag": 3218483
+          "betrag": 3604162,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/11901.g119@2028",
-          "betrag": 3339903
+          "betrag": 3747595,
+          "herkunft": "D"
         }
       }
     },
@@ -119,25 +124,27 @@
       "konzept_id": "T.0901/23101.g231",
       "kapitel": "0901",
       "titel": "23101",
-      "zweckbestimmung": "Sonstige Zuweisungen vom Bund",
+      "zweckbestimmung": "Bundesbeteiligung für Einzelmaßnahmen – Nachhaltigkeits- und Energieverwaltung",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "23",
       "gruppe": "231",
       "gruppe_bezeichnung": "Sonstige Zuweisungen vom Bund",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für gesondert bewilligte Einzelmaßnahmen. Gemeinsame Abrechnungen sind in Kapitel 2003 veranschlagt.",
       "jahre": {
         "2027": {
           "id": "T.0901/23101.g231@2027",
-          "betrag": 6878578
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/23101.g231@2028",
-          "betrag": 5997194
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -145,25 +152,27 @@
       "konzept_id": "T.0901/23101.g271",
       "kapitel": "0901",
       "titel": "27101",
-      "zweckbestimmung": "Erstattungen von der EU",
+      "zweckbestimmung": "EU-Erstattungen für Einzelmaßnahmen – Nachhaltigkeits- und Energieverwaltung",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "27",
       "gruppe": "271",
       "gruppe_bezeichnung": "Erstattungen von der EU",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für gesondert bewilligte Einzelmaßnahmen. Gemeinsame Abrechnungen sind in Kapitel 2003 veranschlagt.",
       "jahre": {
         "2027": {
           "id": "T.0901/23101.g271@2027",
-          "betrag": 870963
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/23101.g271@2028",
-          "betrag": 781122
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -178,18 +187,19 @@
       "gruppe": "281",
       "gruppe_bezeichnung": "Sonstige Erstattungen aus dem Inland",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/23101.g281@2027",
-          "betrag": 1255583
+          "betrag": 1255583,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/23101.g281@2028",
-          "betrag": 1203432
+          "betrag": 1203432,
+          "herkunft": "D"
         }
       }
     },
@@ -204,18 +214,19 @@
       "gruppe": "282",
       "gruppe_bezeichnung": "Sonstige Zuschüsse aus dem Inland",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/23101.g282@2027",
-          "betrag": 271268
+          "betrag": 271268,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/23101.g282@2028",
-          "betrag": 231813
+          "betrag": 231813,
+          "herkunft": "D"
         }
       }
     },
@@ -230,18 +241,19 @@
       "gruppe": "349",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für Investitionen von anderen Bereichen",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/35901@2027",
-          "betrag": 873056
+          "betrag": 873056,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/35901@2028",
-          "betrag": 771938
+          "betrag": 771938,
+          "herkunft": "S"
         }
       }
     },
@@ -256,18 +268,19 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/42901.g422@2027",
-          "betrag": 14922726
+          "betrag": 14922726,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/42901.g422@2028",
-          "betrag": 14959502
+          "betrag": 14959502,
+          "herkunft": "S"
         }
       }
     },
@@ -282,18 +295,19 @@
       "gruppe": "428",
       "gruppe_bezeichnung": "Entgelte der Arbeitnehmerinnen und Arbeitnehmer",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/42901.g428@2027",
-          "betrag": 25528733
+          "betrag": 25528733,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/42901.g428@2028",
-          "betrag": 26691683
+          "betrag": 26691683,
+          "herkunft": "S"
         }
       }
     },
@@ -308,18 +322,19 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/42901.g441@2027",
-          "betrag": 872757
+          "betrag": 872757,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/42901.g441@2028",
-          "betrag": 955201
+          "betrag": 955201,
+          "herkunft": "S"
         }
       }
     },
@@ -334,18 +349,19 @@
       "gruppe": "459",
       "gruppe_bezeichnung": "Sonstige personalbezogene Ausgaben",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/42901.g459@2027",
-          "betrag": 694819
+          "betrag": 694819,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/42901.g459@2028",
-          "betrag": 698133
+          "betrag": 698133,
+          "herkunft": "S"
         }
       }
     },
@@ -360,18 +376,19 @@
       "gruppe": "511",
       "gruppe_bezeichnung": "Geschäftsbedarf und Kommunikation sowie Geräte, Ausstattungs- und Ausrüstungsgegenstände, sonstige Gebrauchsgegenstände",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g511@2027",
-          "betrag": 280999
+          "betrag": 280999,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g511@2028",
-          "betrag": 198381
+          "betrag": 198381,
+          "herkunft": "D"
         }
       }
     },
@@ -386,18 +403,19 @@
       "gruppe": "517",
       "gruppe_bezeichnung": "Bewirtschaftung der Grundstücke, Gebäude und Räume",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g517@2027",
-          "betrag": 993116
+          "betrag": 952526,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g517@2028",
-          "betrag": 720923
+          "betrag": 691259,
+          "herkunft": "D"
         }
       }
     },
@@ -412,18 +430,19 @@
       "gruppe": "518",
       "gruppe_bezeichnung": "Mieten und Pachten",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g518@2027",
-          "betrag": 306229
+          "betrag": 306229,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g518@2028",
-          "betrag": 218241
+          "betrag": 218241,
+          "herkunft": "D"
         }
       }
     },
@@ -438,18 +457,19 @@
       "gruppe": "519",
       "gruppe_bezeichnung": "Unterhaltung der Grundstücke und baulichen Anlagen",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g519@2027",
-          "betrag": 311906
+          "betrag": 311906,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g519@2028",
-          "betrag": 223316
+          "betrag": 223316,
+          "herkunft": "D"
         }
       }
     },
@@ -464,18 +484,19 @@
       "gruppe": "526",
       "gruppe_bezeichnung": "Gerichts- und ähnliche Kosten, Sachverständige",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g526@2027",
-          "betrag": 690987
+          "betrag": 690987,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g526@2028",
-          "betrag": 482822
+          "betrag": 482822,
+          "herkunft": "D"
         }
       }
     },
@@ -490,18 +511,19 @@
       "gruppe": "534",
       "gruppe_bezeichnung": "Dienstleistungen Externer und IT-Dienstleistungen",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g534@2027",
-          "betrag": 622550
+          "betrag": 622550,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g534@2028",
-          "betrag": 471347
+          "betrag": 471347,
+          "herkunft": "D"
         }
       }
     },
@@ -516,18 +538,19 @@
       "gruppe": "545",
       "gruppe_bezeichnung": "Besondere sächliche Fachausgaben",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g545@2027",
-          "betrag": 575875
+          "betrag": 575875,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g545@2028",
-          "betrag": 363882
+          "betrag": 363882,
+          "herkunft": "D"
         }
       }
     },
@@ -542,18 +565,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "331",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/54701.g547@2027",
-          "betrag": 1291145
+          "betrag": 1291145,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0901/54701.g547@2028",
-          "betrag": 846924
+          "betrag": 846924,
+          "herkunft": "D"
         }
       }
     },
@@ -568,18 +592,19 @@
       "gruppe": "686",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für laufende Zwecke im Inland",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/68601@2027",
-          "betrag": 42759081
+          "betrag": 42759081,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/68601@2028",
-          "betrag": 43355347
+          "betrag": 43355347,
+          "herkunft": "S"
         }
       }
     },
@@ -594,18 +619,19 @@
       "gruppe": "799",
       "gruppe_bezeichnung": "Nicht aufteilbare Baumaßnahmen",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/79901@2027",
-          "betrag": 1773750
+          "betrag": 1773750,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/79901@2028",
-          "betrag": 1813645
+          "betrag": 1813645,
+          "herkunft": "S"
         }
       }
     },
@@ -620,18 +646,19 @@
       "gruppe": "899",
       "gruppe_bezeichnung": "Nicht aufteilbare Investitionsausgaben",
       "funktion": "331",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0901/89901@2027",
-          "betrag": 16726407
+          "betrag": 16726407,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0901/89901@2028",
-          "betrag": 10868881
+          "betrag": 10868881,
+          "herkunft": "S"
         }
       }
     },
@@ -639,25 +666,26 @@
       "konzept_id": "T.0902/09901",
       "kapitel": "0902",
       "titel": "09901",
-      "zweckbestimmung": "Weitere Steuerprognose und bereits gebuchte Vollzugs-/Pensionsrückwirkungen",
+      "zweckbestimmung": "Sonstige steuerähnliche Abgaben – Naturschutz und Gewässer",
       "seite": "Einnahme",
       "hauptgruppe": "0",
       "obergruppe": "09",
       "gruppe": "099",
       "gruppe_bezeichnung": "Sonstige steuerähnliche Abgaben",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/09901@2027",
-          "betrag": 38314900
+          "betrag": 38314900,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0902/09901@2028",
-          "betrag": 38960161
+          "betrag": 38960161,
+          "herkunft": "S"
         }
       }
     },
@@ -665,25 +693,26 @@
       "konzept_id": "T.0902/11901.g111",
       "kapitel": "0902",
       "titel": "11101",
-      "zweckbestimmung": "Gebühren, sonstige Entgelte",
+      "zweckbestimmung": "Gebühren und Entgelte – Naturschutz und Gewässer",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "111",
       "gruppe_bezeichnung": "Gebühren, sonstige Entgelte",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/11901.g111@2027",
-          "betrag": 53269788
+          "betrag": 57666583,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/11901.g111@2028",
-          "betrag": 55354074
+          "betrag": 59961523,
+          "herkunft": "D"
         }
       }
     },
@@ -691,25 +720,26 @@
       "konzept_id": "T.0902/11901.g112",
       "kapitel": "0902",
       "titel": "11201",
-      "zweckbestimmung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
+      "zweckbestimmung": "Geldstrafen, Buß- und Zwangsgelder – Naturschutz und Gewässer",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "112",
       "gruppe_bezeichnung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/11901.g112@2027",
-          "betrag": 17093321
+          "betrag": 9611097,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/11901.g112@2028",
-          "betrag": 17862573
+          "betrag": 9993587,
+          "herkunft": "D"
         }
       }
     },
@@ -717,25 +747,26 @@
       "konzept_id": "T.0902/11901.g119",
       "kapitel": "0902",
       "titel": "11901",
-      "zweckbestimmung": "Sonstige Verwaltungseinnahmen",
+      "zweckbestimmung": "Kostenersatz und sonstige Rückflüsse – Naturschutz und Gewässer",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/11901.g119@2027",
-          "betrag": 25747863
+          "betrag": 28833292,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/11901.g119@2028",
-          "betrag": 26719225
+          "betrag": 29980762,
+          "herkunft": "D"
         }
       }
     },
@@ -743,25 +774,27 @@
       "konzept_id": "T.0902/23101.g231",
       "kapitel": "0902",
       "titel": "23101",
-      "zweckbestimmung": "Sonstige Zuweisungen vom Bund",
+      "zweckbestimmung": "Laufende Bundesbeteiligung – Naturschutz und Gewässer",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "23",
       "gruppe": "231",
       "gruppe_bezeichnung": "Sonstige Zuweisungen vom Bund",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erwartete Beteiligung an laufenden Aufgaben und Projektkosten. Maßgeblich sind die Abrechnungen mit dem Bund. Zweckgebundene Leistungen nur für anerkannte Ausgaben.",
       "jahre": {
         "2027": {
           "id": "T.0902/23101.g231@2027",
-          "betrag": 55028621
+          "betrag": 43397431,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/23101.g231@2028",
-          "betrag": 47977554
+          "betrag": 37958568,
+          "herkunft": "D"
         }
       }
     },
@@ -769,25 +802,27 @@
       "konzept_id": "T.0902/23101.g271",
       "kapitel": "0902",
       "titel": "27101",
-      "zweckbestimmung": "Erstattungen von der EU",
+      "zweckbestimmung": "Laufende EU-Erstattungen – Naturschutz und Gewässer",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "27",
       "gruppe": "271",
       "gruppe_bezeichnung": "Erstattungen von der EU",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erstattung anteiliger Projektkosten nach Prüfung der förderfähigen Ausgaben. Bundesanteile und Investitionszuschüsse sind abzusetzen.",
       "jahre": {
         "2027": {
           "id": "T.0902/23101.g271@2027",
-          "betrag": 6967709
+          "betrag": 18598899,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/23101.g271@2028",
-          "betrag": 6248972
+          "betrag": 16267958,
+          "herkunft": "D"
         }
       }
     },
@@ -802,18 +837,19 @@
       "gruppe": "281",
       "gruppe_bezeichnung": "Sonstige Erstattungen aus dem Inland",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/23101.g281@2027",
-          "betrag": 10044661
+          "betrag": 10044661,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/23101.g281@2028",
-          "betrag": 9627454
+          "betrag": 9627454,
+          "herkunft": "D"
         }
       }
     },
@@ -828,18 +864,19 @@
       "gruppe": "282",
       "gruppe_bezeichnung": "Sonstige Zuschüsse aus dem Inland",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/23101.g282@2027",
-          "betrag": 2170143
+          "betrag": 2170143,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/23101.g282@2028",
-          "betrag": 1854505
+          "betrag": 1854505,
+          "herkunft": "D"
         }
       }
     },
@@ -854,18 +891,19 @@
       "gruppe": "331",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen vom Bund",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/35901.g331@2027",
-          "betrag": 4360392
+          "betrag": 4360392,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/35901.g331@2028",
-          "betrag": 4118899
+          "betrag": 4118899,
+          "herkunft": "D"
         }
       }
     },
@@ -880,18 +918,19 @@
       "gruppe": "342",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für Investitionen aus dem Inland",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/35901.g342@2027",
-          "betrag": 572937
+          "betrag": 572937,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/35901.g342@2028",
-          "betrag": 31592
+          "betrag": 31592,
+          "herkunft": "D"
         }
       }
     },
@@ -906,18 +945,19 @@
       "gruppe": "346",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen von der EU",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/35901.g346@2027",
-          "betrag": 1793632
+          "betrag": 1793632,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/35901.g346@2028",
-          "betrag": 1683827
+          "betrag": 1683827,
+          "herkunft": "D"
         }
       }
     },
@@ -932,18 +972,19 @@
       "gruppe": "349",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für Investitionen von anderen Bereichen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0902/35901.g349@2027",
-          "betrag": 257485
+          "betrag": 257485,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0902/35901.g349@2028",
-          "betrag": 341188
+          "betrag": 341188,
+          "herkunft": "D"
         }
       }
     },
@@ -951,25 +992,26 @@
       "konzept_id": "T.0903/09901",
       "kapitel": "0903",
       "titel": "09901",
-      "zweckbestimmung": "Weitere Steuerprognose und bereits gebuchte Vollzugs-/Pensionsrückwirkungen",
+      "zweckbestimmung": "Sonstige steuerähnliche Abgaben – Klima und Wärmewende",
       "seite": "Einnahme",
       "hauptgruppe": "0",
       "obergruppe": "09",
       "gruppe": "099",
       "gruppe_bezeichnung": "Sonstige steuerähnliche Abgaben",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/09901@2027",
-          "betrag": 28736175
+          "betrag": 28736175,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/09901@2028",
-          "betrag": 29220121
+          "betrag": 29220121,
+          "herkunft": "S"
         }
       }
     },
@@ -977,25 +1019,27 @@
       "konzept_id": "T.0903/11901.g111",
       "kapitel": "0903",
       "titel": "11101",
-      "zweckbestimmung": "Gebühren, sonstige Entgelte",
+      "zweckbestimmung": "Gebühren und Entgelte – Klima und Wärmewende",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "111",
       "gruppe_bezeichnung": "Gebühren, sonstige Entgelte",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für unvorhergesehene Einzelfälle.",
       "jahre": {
         "2027": {
           "id": "T.0903/11901.g111@2027",
-          "betrag": 39952341
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/11901.g111@2028",
-          "betrag": 41515555
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1003,25 +1047,27 @@
       "konzept_id": "T.0903/11901.g112",
       "kapitel": "0903",
       "titel": "11201",
-      "zweckbestimmung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
+      "zweckbestimmung": "Geldstrafen, Buß- und Zwangsgelder – Klima und Wärmewende",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "112",
       "gruppe_bezeichnung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für unvorhergesehene Einzelfälle.",
       "jahre": {
         "2027": {
           "id": "T.0903/11901.g112@2027",
-          "betrag": 12819991
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/11901.g112@2028",
-          "betrag": 13396930
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1029,25 +1075,26 @@
       "konzept_id": "T.0903/11901.g119",
       "kapitel": "0903",
       "titel": "11901",
-      "zweckbestimmung": "Sonstige Verwaltungseinnahmen",
+      "zweckbestimmung": "Kostenersatz und sonstige Rückflüsse – Klima und Wärmewende",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/11901.g119@2027",
-          "betrag": 19310897
+          "betrag": 72083229,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/11901.g119@2028",
-          "betrag": 20039419
+          "betrag": 74951904,
+          "herkunft": "D"
         }
       }
     },
@@ -1055,25 +1102,27 @@
       "konzept_id": "T.0903/23101.g231",
       "kapitel": "0903",
       "titel": "23101",
-      "zweckbestimmung": "Sonstige Zuweisungen vom Bund",
+      "zweckbestimmung": "Laufende Bundesbeteiligung – Klima und Wärmewende",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "23",
       "gruppe": "231",
       "gruppe_bezeichnung": "Sonstige Zuweisungen vom Bund",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erwartete Beteiligung an laufenden Aufgaben und Projektkosten. Maßgeblich sind die Abrechnungen mit dem Bund. Zweckgebundene Leistungen nur für anerkannte Ausgaben.",
       "jahre": {
         "2027": {
           "id": "T.0903/23101.g231@2027",
-          "betrag": 41271466
+          "betrag": 32548073,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/23101.g231@2028",
-          "betrag": 35983164
+          "betrag": 28468925,
+          "herkunft": "D"
         }
       }
     },
@@ -1081,25 +1130,27 @@
       "konzept_id": "T.0903/23101.g271",
       "kapitel": "0903",
       "titel": "27101",
-      "zweckbestimmung": "Erstattungen von der EU",
+      "zweckbestimmung": "Laufende EU-Erstattungen – Klima und Wärmewende",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "27",
       "gruppe": "271",
       "gruppe_bezeichnung": "Erstattungen von der EU",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erstattung anteiliger Projektkosten nach Prüfung der förderfähigen Ausgaben. Bundesanteile und Investitionszuschüsse sind abzusetzen.",
       "jahre": {
         "2027": {
           "id": "T.0903/23101.g271@2027",
-          "betrag": 5225781
+          "betrag": 13949174,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/23101.g271@2028",
-          "betrag": 4686729
+          "betrag": 12200968,
+          "herkunft": "D"
         }
       }
     },
@@ -1114,18 +1165,19 @@
       "gruppe": "281",
       "gruppe_bezeichnung": "Sonstige Erstattungen aus dem Inland",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/23101.g281@2027",
-          "betrag": 7533496
+          "betrag": 7533496,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/23101.g281@2028",
-          "betrag": 7220591
+          "betrag": 7220591,
+          "herkunft": "D"
         }
       }
     },
@@ -1140,18 +1192,19 @@
       "gruppe": "282",
       "gruppe_bezeichnung": "Sonstige Zuschüsse aus dem Inland",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/23101.g282@2027",
-          "betrag": 1627607
+          "betrag": 1627607,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/23101.g282@2028",
-          "betrag": 1390879
+          "betrag": 1390879,
+          "herkunft": "D"
         }
       }
     },
@@ -1166,18 +1219,19 @@
       "gruppe": "331",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen vom Bund",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/35901.g331@2027",
-          "betrag": 3270294
+          "betrag": 3270294,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/35901.g331@2028",
-          "betrag": 3089174
+          "betrag": 3089174,
+          "herkunft": "D"
         }
       }
     },
@@ -1192,18 +1246,19 @@
       "gruppe": "342",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für Investitionen aus dem Inland",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/35901.g342@2027",
-          "betrag": 429703
+          "betrag": 429703,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/35901.g342@2028",
-          "betrag": 23694
+          "betrag": 23694,
+          "herkunft": "D"
         }
       }
     },
@@ -1218,18 +1273,19 @@
       "gruppe": "346",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen von der EU",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/35901.g346@2027",
-          "betrag": 1345223
+          "betrag": 1345223,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/35901.g346@2028",
-          "betrag": 1262870
+          "betrag": 1262870,
+          "herkunft": "D"
         }
       }
     },
@@ -1244,18 +1300,19 @@
       "gruppe": "349",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für Investitionen von anderen Bereichen",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/35901.g349@2027",
-          "betrag": 193114
+          "betrag": 193114,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/35901.g349@2028",
-          "betrag": 255891
+          "betrag": 255891,
+          "herkunft": "D"
         }
       }
     },
@@ -1270,18 +1327,19 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/42901.g422@2027",
-          "betrag": 42642834
+          "betrag": 42642834,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/42901.g422@2028",
-          "betrag": 42773808
+          "betrag": 42773808,
+          "herkunft": "S"
         }
       }
     },
@@ -1296,18 +1354,19 @@
       "gruppe": "428",
       "gruppe_bezeichnung": "Entgelte der Arbeitnehmerinnen und Arbeitnehmer",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/42901.g428@2027",
-          "betrag": 59440995
+          "betrag": 59440995,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/42901.g428@2028",
-          "betrag": 62186430
+          "betrag": 62186430,
+          "herkunft": "S"
         }
       }
     },
@@ -1322,18 +1381,19 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/42901.g441@2027",
-          "betrag": 2216862
+          "betrag": 2216862,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/42901.g441@2028",
-          "betrag": 2427744
+          "betrag": 2427744,
+          "herkunft": "S"
         }
       }
     },
@@ -1348,18 +1408,19 @@
       "gruppe": "459",
       "gruppe_bezeichnung": "Sonstige personalbezogene Ausgaben",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/42901.g459@2027",
-          "betrag": 1764887
+          "betrag": 1764887,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/42901.g459@2028",
-          "betrag": 1774379
+          "betrag": 1774379,
+          "herkunft": "S"
         }
       }
     },
@@ -1374,18 +1435,19 @@
       "gruppe": "511",
       "gruppe_bezeichnung": "Geschäftsbedarf und Kommunikation sowie Geräte, Ausstattungs- und Ausrüstungsgegenstände, sonstige Gebrauchsgegenstände",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g511@2027",
-          "betrag": 4845924
+          "betrag": 4845924,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g511@2028",
-          "betrag": 4778315
+          "betrag": 4778315,
+          "herkunft": "D"
         }
       }
     },
@@ -1400,18 +1462,19 @@
       "gruppe": "517",
       "gruppe_bezeichnung": "Bewirtschaftung der Grundstücke, Gebäude und Räume",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g517@2027",
-          "betrag": 17126616
+          "betrag": 16426632,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g517@2028",
-          "betrag": 17364578
+          "betrag": 16650084,
+          "herkunft": "D"
         }
       }
     },
@@ -1426,18 +1489,19 @@
       "gruppe": "518",
       "gruppe_bezeichnung": "Mieten und Pachten",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g518@2027",
-          "betrag": 5281024
+          "betrag": 5281024,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g518@2028",
-          "betrag": 5256678
+          "betrag": 5256678,
+          "herkunft": "D"
         }
       }
     },
@@ -1452,18 +1516,19 @@
       "gruppe": "519",
       "gruppe_bezeichnung": "Unterhaltung der Grundstücke und baulichen Anlagen",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g519@2027",
-          "betrag": 5378921
+          "betrag": 5378921,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g519@2028",
-          "betrag": 5378927
+          "betrag": 5378927,
+          "herkunft": "D"
         }
       }
     },
@@ -1478,18 +1543,19 @@
       "gruppe": "526",
       "gruppe_bezeichnung": "Gerichts- und ähnliche Kosten, Sachverständige",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g526@2027",
-          "betrag": 11916295
+          "betrag": 11916295,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g526@2028",
-          "betrag": 11629537
+          "betrag": 11629537,
+          "herkunft": "D"
         }
       }
     },
@@ -1504,18 +1570,19 @@
       "gruppe": "534",
       "gruppe_bezeichnung": "Dienstleistungen Externer und IT-Dienstleistungen",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g534@2027",
-          "betrag": 10736087
+          "betrag": 10736087,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g534@2028",
-          "betrag": 11353150
+          "betrag": 11353150,
+          "herkunft": "D"
         }
       }
     },
@@ -1530,18 +1597,19 @@
       "gruppe": "545",
       "gruppe_bezeichnung": "Besondere sächliche Fachausgaben",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g545@2027",
-          "betrag": 9931153
+          "betrag": 9931153,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g545@2028",
-          "betrag": 8764674
+          "betrag": 8764674,
+          "herkunft": "D"
         }
       }
     },
@@ -1556,18 +1624,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/54701.g547@2027",
-          "betrag": 22266232
+          "betrag": 22266232,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0903/54701.g547@2028",
-          "betrag": 20399526
+          "betrag": 20399526,
+          "herkunft": "D"
         }
       }
     },
@@ -1582,18 +1651,19 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/68601.kommunal@2027",
-          "betrag": 70621793
+          "betrag": 70621793,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/68601.kommunal@2028",
-          "betrag": 68052832
+          "betrag": 68052832,
+          "herkunft": "S"
         }
       }
     },
@@ -1608,18 +1678,19 @@
       "gruppe": "682",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an öffentliche Unternehmen, soweit nicht Gruppe 661",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/68601.energieagentur@2027",
-          "betrag": 70621794
+          "betrag": 70621794,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/68601.energieagentur@2028",
-          "betrag": 68052832
+          "betrag": 68052832,
+          "herkunft": "S"
         }
       }
     },
@@ -1634,18 +1705,19 @@
       "gruppe": "685",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an öffentliche Einrichtungen",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/68601.sonstige@2027",
-          "betrag": 35310897
+          "betrag": 35310897,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/68601.sonstige@2028",
-          "betrag": 34026416
+          "betrag": 34026416,
+          "herkunft": "S"
         }
       }
     },
@@ -1660,18 +1732,19 @@
       "gruppe": "799",
       "gruppe_bezeichnung": "Nicht aufteilbare Baumaßnahmen",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/79901@2027",
-          "betrag": 10642499
+          "betrag": 10642499,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/79901@2028",
-          "betrag": 10881872
+          "betrag": 10881872,
+          "herkunft": "S"
         }
       }
     },
@@ -1686,18 +1759,19 @@
       "gruppe": "883",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/89901.waermenetze@2027",
-          "betrag": 135161297
+          "betrag": 135161297,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/89901.waermenetze@2028",
-          "betrag": 141845979
+          "betrag": 141845979,
+          "herkunft": "S"
         }
       }
     },
@@ -1712,18 +1786,19 @@
       "gruppe": "892",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen an private Unternehmen",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/89901.unternehmen@2027",
-          "betrag": 105125453
+          "betrag": 105125453,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/89901.unternehmen@2028",
-          "betrag": 110324651
+          "betrag": 110324651,
+          "herkunft": "S"
         }
       }
     },
@@ -1738,18 +1813,19 @@
       "gruppe": "893",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen an Sonstige im Inland",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0903/89901.private@2027",
-          "betrag": 60071688
+          "betrag": 60071688,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0903/89901.private@2028",
-          "betrag": 63042657
+          "betrag": 63042657,
+          "herkunft": "S"
         }
       }
     },
@@ -1765,7 +1841,6 @@
       "gruppe": "682",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an öffentliche Unternehmen, soweit nicht Gruppe 661",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Projekt-/Spezialrecht gemäß Projektregister; Planungsszenario im vorhandenen Energie-Investitionsrahmen, kein gesetzlich belegter Standort-/MW-Auftrag. Option200/300/400/500/600MW in2027–31; keine verkauften Anlagen fingieren.",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
@@ -1773,11 +1848,13 @@
       "jahre": {
         "2027": {
           "id": "T.0904/68201@2027",
-          "betrag": 30000000
+          "betrag": 30000000,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0904/68201@2028",
-          "betrag": 35000000
+          "betrag": 35000000,
+          "herkunft": "S"
         }
       }
     },
@@ -1793,22 +1870,24 @@
       "gruppe": "831",
       "gruppe_bezeichnung": "Erwerb von Beteiligungen und dergleichen im Inland",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "bindung": "politisch",
-      "rechtsgrundlage": "Landesenergiewerke-Gesetz; Haushaltsbegleitgesetz Art. 3 (Beteiligungsrecht)",
+      "rechtsgrundlage": "Landesenergiewerke-Gesetz § 11; Haushaltsgesetz 2027/2028 § 8 Abs. 1 und 2",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "projekt_id": "energy",
+      "erlaeuterung": "Werthaltige Eigenkapitalzuführung an die Landesenergiewerke für Wind- und Offshore-Projekte von 300 MW (2027) und 400 MW (2028) zu 1,5 Mio. EUR/MW: Investitionen 450/600 Mio. EUR, davon 35 % Eigenkapital aus dem Kernhaushalt (157,5/210 Mio. EUR), 50 Mio. EUR Eigenmittel und eigenwirtschaftliche Projektkredite 242,5/340 Mio. EUR (F06; Kreditnehmer sind die Ostdeutsche Energiegesellschaft mbH und ihre Projektgesellschaften nach § 11 Abs. 6 des Landesenergiewerke-Gesetzes und § 8 Abs. 2 HG; keine Kredite der Landesenergiewerke Ost, keine Landesbürgschaft). Wirtschaftlichkeit: 2.500 Volllaststunden, 70 EUR/MWh, Betriebskosten 45.000 EUR/MW; Schuldendienstdeckungsgrad 3,2 (2027) bzw. 2,3 (2028). Einlagen und Gesellschafterdarlehen an die Ostdeutsche Energiegesellschaft mbH richten sich nach § 11 Abs. 5 des Landesenergiewerke-Gesetzes in der Fassung des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 101); der Freistaat haftet nicht, Ausbauziele und Finanzierungspläne begründen keinen Anspruch auf Haushaltsmittel (§ 3c Abs. 2).\n",
       "jahre": {
         "2027": {
           "id": "T.0904/83101@2027",
           "betrag": 157500000,
-          "erlaeuterung": "Werthaltige Eigenkapitalzuführung an die Landesenergiewerke für Wind- und Offshore-Projekte von 300 MW (2027) und 400 MW (2028) zu 1,5 Mio. EUR/MW: Investitionen 450/600 Mio. EUR, davon 35 % Eigenkapital aus dem Kernhaushalt (157,5/210 Mio. EUR), 50 Mio. EUR Eigenmittel und eigenwirtschaftliche Projektkredite 242,5/340 Mio. EUR (F06; Kreditnehmer LEW, keine Landesbürgschaft). Wirtschaftlichkeit: 2.500 Volllaststunden, 70 EUR/MWh, Betriebskosten 45.000 EUR/MW; Schuldendienstdeckungsgrad 3,2 (2027) bzw. 2,3 (2028).\n"
+          "ve": 165507071,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0904/83101@2028",
           "betrag": 210000000,
-          "erlaeuterung": "Werthaltige Eigenkapitalzuführung an die Landesenergiewerke für Wind- und Offshore-Projekte von 300 MW (2027) und 400 MW (2028) zu 1,5 Mio. EUR/MW: Investitionen 450/600 Mio. EUR, davon 35 % Eigenkapital aus dem Kernhaushalt (157,5/210 Mio. EUR), 50 Mio. EUR Eigenmittel und eigenwirtschaftliche Projektkredite 242,5/340 Mio. EUR (F06; Kreditnehmer LEW, keine Landesbürgschaft). Wirtschaftlichkeit: 2.500 Volllaststunden, 70 EUR/MWh, Betriebskosten 45.000 EUR/MW; Schuldendienstdeckungsgrad 3,2 (2027) bzw. 2,3 (2028).\n"
+          "ve": 165507070,
+          "herkunft": "S"
         }
       }
     },
@@ -1816,25 +1895,26 @@
       "konzept_id": "T.0905/09901",
       "kapitel": "0905",
       "titel": "09901",
-      "zweckbestimmung": "Weitere Steuerprognose und bereits gebuchte Vollzugs-/Pensionsrückwirkungen",
+      "zweckbestimmung": "Sonstige steuerähnliche Abgaben – Öffentliche Netze",
       "seite": "Einnahme",
       "hauptgruppe": "0",
       "obergruppe": "09",
       "gruppe": "099",
       "gruppe_bezeichnung": "Sonstige steuerähnliche Abgaben",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/09901@2027",
-          "betrag": 14368087
+          "betrag": 14368087,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/09901@2028",
-          "betrag": 14610061
+          "betrag": 14610061,
+          "herkunft": "S"
         }
       }
     },
@@ -1842,25 +1922,27 @@
       "konzept_id": "T.0905/11901.g111",
       "kapitel": "0905",
       "titel": "11101",
-      "zweckbestimmung": "Gebühren, sonstige Entgelte",
+      "zweckbestimmung": "Gebühren und Entgelte – Öffentliche Netze",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "111",
       "gruppe_bezeichnung": "Gebühren, sonstige Entgelte",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für unvorhergesehene Einzelfälle.",
       "jahre": {
         "2027": {
           "id": "T.0905/11901.g111@2027",
-          "betrag": 19976171
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/11901.g111@2028",
-          "betrag": 20757778
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1868,25 +1950,27 @@
       "konzept_id": "T.0905/11901.g112",
       "kapitel": "0905",
       "titel": "11201",
-      "zweckbestimmung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
+      "zweckbestimmung": "Geldstrafen, Buß- und Zwangsgelder – Öffentliche Netze",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "112",
       "gruppe_bezeichnung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Nur für unvorhergesehene Einzelfälle.",
       "jahre": {
         "2027": {
           "id": "T.0905/11901.g112@2027",
-          "betrag": 6409995
+          "betrag": 0,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/11901.g112@2028",
-          "betrag": 6698465
+          "betrag": 0,
+          "herkunft": "D"
         }
       }
     },
@@ -1894,25 +1978,26 @@
       "konzept_id": "T.0905/11901.g119",
       "kapitel": "0905",
       "titel": "11901",
-      "zweckbestimmung": "Sonstige Verwaltungseinnahmen",
+      "zweckbestimmung": "Kostenersatz und sonstige Rückflüsse – Öffentliche Netze",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/11901.g119@2027",
-          "betrag": 9655449
+          "betrag": 36041615,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/11901.g119@2028",
-          "betrag": 10019709
+          "betrag": 37475952,
+          "herkunft": "D"
         }
       }
     },
@@ -1920,25 +2005,27 @@
       "konzept_id": "T.0905/23101.g231",
       "kapitel": "0905",
       "titel": "23101",
-      "zweckbestimmung": "Sonstige Zuweisungen vom Bund",
+      "zweckbestimmung": "Laufende Bundesbeteiligung – Öffentliche Netze",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "23",
       "gruppe": "231",
       "gruppe_bezeichnung": "Sonstige Zuweisungen vom Bund",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erwartete Beteiligung an laufenden Aufgaben und Projektkosten. Maßgeblich sind die Abrechnungen mit dem Bund. Zweckgebundene Leistungen nur für anerkannte Ausgaben.",
       "jahre": {
         "2027": {
           "id": "T.0905/23101.g231@2027",
-          "betrag": 20635733
+          "betrag": 16274037,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/23101.g231@2028",
-          "betrag": 17991583
+          "betrag": 14234464,
+          "herkunft": "D"
         }
       }
     },
@@ -1946,25 +2033,27 @@
       "konzept_id": "T.0905/23101.g271",
       "kapitel": "0905",
       "titel": "27101",
-      "zweckbestimmung": "Erstattungen von der EU",
+      "zweckbestimmung": "Laufende EU-Erstattungen – Öffentliche Netze",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "27",
       "gruppe": "271",
       "gruppe_bezeichnung": "Erstattungen von der EU",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erstattung anteiliger Projektkosten nach Prüfung der förderfähigen Ausgaben. Bundesanteile und Investitionszuschüsse sind abzusetzen.",
       "jahre": {
         "2027": {
           "id": "T.0905/23101.g271@2027",
-          "betrag": 2612891
+          "betrag": 6974587,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/23101.g271@2028",
-          "betrag": 2343365
+          "betrag": 6100484,
+          "herkunft": "D"
         }
       }
     },
@@ -1979,18 +2068,19 @@
       "gruppe": "281",
       "gruppe_bezeichnung": "Sonstige Erstattungen aus dem Inland",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/23101.g281@2027",
-          "betrag": 3766748
+          "betrag": 3766748,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/23101.g281@2028",
-          "betrag": 3610295
+          "betrag": 3610295,
+          "herkunft": "D"
         }
       }
     },
@@ -2005,18 +2095,19 @@
       "gruppe": "282",
       "gruppe_bezeichnung": "Sonstige Zuschüsse aus dem Inland",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/23101.g282@2027",
-          "betrag": 813803
+          "betrag": 813803,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/23101.g282@2028",
-          "betrag": 695439
+          "betrag": 695439,
+          "herkunft": "D"
         }
       }
     },
@@ -2031,18 +2122,19 @@
       "gruppe": "349",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für Investitionen von anderen Bereichen",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/35901@2027",
-          "betrag": 2619167
+          "betrag": 2619167,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/35901@2028",
-          "betrag": 2315815
+          "betrag": 2315815,
+          "herkunft": "S"
         }
       }
     },
@@ -2057,18 +2149,19 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/42901.g422@2027",
-          "betrag": 14924991
+          "betrag": 14924991,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/42901.g422@2028",
-          "betrag": 14970832
+          "betrag": 14970832,
+          "herkunft": "S"
         }
       }
     },
@@ -2083,18 +2176,19 @@
       "gruppe": "428",
       "gruppe_bezeichnung": "Entgelte der Arbeitnehmerinnen und Arbeitnehmer",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/42901.g428@2027",
-          "betrag": 20804349
+          "betrag": 20804349,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/42901.g428@2028",
-          "betrag": 21765251
+          "betrag": 21765251,
+          "herkunft": "S"
         }
       }
     },
@@ -2109,18 +2203,19 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/42901.g441@2027",
-          "betrag": 775902
+          "betrag": 775902,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/42901.g441@2028",
-          "betrag": 849711
+          "betrag": 849711,
+          "herkunft": "S"
         }
       }
     },
@@ -2135,18 +2230,19 @@
       "gruppe": "459",
       "gruppe_bezeichnung": "Sonstige personalbezogene Ausgaben",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/42901.g459@2027",
-          "betrag": 617710
+          "betrag": 617710,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/42901.g459@2028",
-          "betrag": 621033
+          "betrag": 621033,
+          "herkunft": "S"
         }
       }
     },
@@ -2161,18 +2257,19 @@
       "gruppe": "511",
       "gruppe_bezeichnung": "Geschäftsbedarf und Kommunikation sowie Geräte, Ausstattungs- und Ausrüstungsgegenstände, sonstige Gebrauchsgegenstände",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g511@2027",
-          "betrag": 1696073
+          "betrag": 1696073,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g511@2028",
-          "betrag": 1672410
+          "betrag": 1672410,
+          "herkunft": "D"
         }
       }
     },
@@ -2187,18 +2284,19 @@
       "gruppe": "517",
       "gruppe_bezeichnung": "Bewirtschaftung der Grundstücke, Gebäude und Räume",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g517@2027",
-          "betrag": 5994315
+          "betrag": 5749321,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g517@2028",
-          "betrag": 6077603
+          "betrag": 5827530,
+          "herkunft": "D"
         }
       }
     },
@@ -2213,18 +2311,19 @@
       "gruppe": "518",
       "gruppe_bezeichnung": "Mieten und Pachten",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g518@2027",
-          "betrag": 1848358
+          "betrag": 1848358,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g518@2028",
-          "betrag": 1839838
+          "betrag": 1839838,
+          "herkunft": "D"
         }
       }
     },
@@ -2239,18 +2338,19 @@
       "gruppe": "519",
       "gruppe_bezeichnung": "Unterhaltung der Grundstücke und baulichen Anlagen",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g519@2027",
-          "betrag": 1882622
+          "betrag": 1882622,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g519@2028",
-          "betrag": 1882624
+          "betrag": 1882624,
+          "herkunft": "D"
         }
       }
     },
@@ -2265,18 +2365,19 @@
       "gruppe": "526",
       "gruppe_bezeichnung": "Gerichts- und ähnliche Kosten, Sachverständige",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g526@2027",
-          "betrag": 4170704
+          "betrag": 4170704,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g526@2028",
-          "betrag": 4070338
+          "betrag": 4070338,
+          "herkunft": "D"
         }
       }
     },
@@ -2291,18 +2392,19 @@
       "gruppe": "534",
       "gruppe_bezeichnung": "Dienstleistungen Externer und IT-Dienstleistungen",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g534@2027",
-          "betrag": 3757631
+          "betrag": 3757631,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g534@2028",
-          "betrag": 3973602
+          "betrag": 3973602,
+          "herkunft": "D"
         }
       }
     },
@@ -2317,18 +2419,19 @@
       "gruppe": "545",
       "gruppe_bezeichnung": "Besondere sächliche Fachausgaben",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g545@2027",
-          "betrag": 3475904
+          "betrag": 3475904,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g545@2028",
-          "betrag": 3067636
+          "betrag": 3067636,
+          "herkunft": "D"
         }
       }
     },
@@ -2343,18 +2446,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "649",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/54701.g547@2027",
-          "betrag": 7793181
+          "betrag": 7793181,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0905/54701.g547@2028",
-          "betrag": 7139834
+          "betrag": 7139834,
+          "herkunft": "D"
         }
       }
     },
@@ -2369,18 +2473,19 @@
       "gruppe": "682",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an öffentliche Unternehmen, soweit nicht Gruppe 661",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/68601@2027",
-          "betrag": 128277242
+          "betrag": 128277242,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/68601@2028",
-          "betrag": 130066040
+          "betrag": 130066040,
+          "herkunft": "S"
         }
       }
     },
@@ -2395,18 +2500,19 @@
       "gruppe": "799",
       "gruppe_bezeichnung": "Nicht aufteilbare Baumaßnahmen",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/79901@2027",
-          "betrag": 5321249
+          "betrag": 5321249,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/79901@2028",
-          "betrag": 5440936
+          "betrag": 5440936,
+          "herkunft": "S"
         }
       }
     },
@@ -2421,18 +2527,19 @@
       "gruppe": "899",
       "gruppe_bezeichnung": "Nicht aufteilbare Investitionsausgaben",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0905/89901@2027",
-          "betrag": 179219
+          "betrag": 179219,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0905/89901@2028",
-          "betrag": 0
+          "betrag": 0,
+          "herkunft": "S"
         }
       }
     },
@@ -2440,25 +2547,26 @@
       "konzept_id": "T.0906/09901",
       "kapitel": "0906",
       "titel": "09901",
-      "zweckbestimmung": "Weitere Steuerprognose und bereits gebuchte Vollzugs-/Pensionsrückwirkungen",
+      "zweckbestimmung": "Sonstige steuerähnliche Abgaben – SERO und Kreislaufwirtschaft",
       "seite": "Einnahme",
       "hauptgruppe": "0",
       "obergruppe": "09",
       "gruppe": "099",
       "gruppe_bezeichnung": "Sonstige steuerähnliche Abgaben",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/09901@2027",
-          "betrag": 9578725
+          "betrag": 9578725,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/09901@2028",
-          "betrag": 9740040
+          "betrag": 9740040,
+          "herkunft": "S"
         }
       }
     },
@@ -2466,25 +2574,26 @@
       "konzept_id": "T.0906/11901.g111",
       "kapitel": "0906",
       "titel": "11101",
-      "zweckbestimmung": "Gebühren, sonstige Entgelte",
+      "zweckbestimmung": "Gebühren und Entgelte – SERO und Kreislaufwirtschaft",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "111",
       "gruppe_bezeichnung": "Gebühren, sonstige Entgelte",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/11901.g111@2027",
-          "betrag": 13317447
+          "betrag": 14416646,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/11901.g111@2028",
-          "betrag": 13838519
+          "betrag": 14990381,
+          "herkunft": "D"
         }
       }
     },
@@ -2492,25 +2601,26 @@
       "konzept_id": "T.0906/11901.g112",
       "kapitel": "0906",
       "titel": "11201",
-      "zweckbestimmung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
+      "zweckbestimmung": "Geldstrafen, Buß- und Zwangsgelder – SERO und Kreislaufwirtschaft",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "112",
       "gruppe_bezeichnung": "Geldstrafen, Geldbußen und Zwangsgelder (einschließlich der damit zusammenhängenden Gerichts- und Verwaltungskosten)",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/11901.g112@2027",
-          "betrag": 4273330
+          "betrag": 2402774,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/11901.g112@2028",
-          "betrag": 4465643
+          "betrag": 2498397,
+          "herkunft": "D"
         }
       }
     },
@@ -2518,25 +2628,26 @@
       "konzept_id": "T.0906/11901.g119",
       "kapitel": "0906",
       "titel": "11901",
-      "zweckbestimmung": "Sonstige Verwaltungseinnahmen",
+      "zweckbestimmung": "Kostenersatz und sonstige Rückflüsse – SERO und Kreislaufwirtschaft",
       "seite": "Einnahme",
       "hauptgruppe": "1",
       "obergruppe": "11",
       "gruppe": "119",
       "gruppe_bezeichnung": "Sonstige Verwaltungseinnahmen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/11901.g119@2027",
-          "betrag": 6436966
+          "betrag": 7208323,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/11901.g119@2028",
-          "betrag": 6679806
+          "betrag": 7495190,
+          "herkunft": "D"
         }
       }
     },
@@ -2544,25 +2655,27 @@
       "konzept_id": "T.0906/23101.g231",
       "kapitel": "0906",
       "titel": "23101",
-      "zweckbestimmung": "Sonstige Zuweisungen vom Bund",
+      "zweckbestimmung": "Laufende Bundesbeteiligung – SERO und Kreislaufwirtschaft",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "23",
       "gruppe": "231",
       "gruppe_bezeichnung": "Sonstige Zuweisungen vom Bund",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erwartete Beteiligung an laufenden Aufgaben und Projektkosten. Maßgeblich sind die Abrechnungen mit dem Bund. Zweckgebundene Leistungen nur für anerkannte Ausgaben.",
       "jahre": {
         "2027": {
           "id": "T.0906/23101.g231@2027",
-          "betrag": 13757155
+          "betrag": 10849357,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/23101.g231@2028",
-          "betrag": 11994388
+          "betrag": 9489642,
+          "herkunft": "D"
         }
       }
     },
@@ -2570,25 +2683,27 @@
       "konzept_id": "T.0906/23101.g271",
       "kapitel": "0906",
       "titel": "27101",
-      "zweckbestimmung": "Erstattungen von der EU",
+      "zweckbestimmung": "Laufende EU-Erstattungen – SERO und Kreislaufwirtschaft",
       "seite": "Einnahme",
       "hauptgruppe": "2",
       "obergruppe": "27",
       "gruppe": "271",
       "gruppe_bezeichnung": "Erstattungen von der EU",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
+      "erlaeuterung": "Erstattung anteiliger Projektkosten nach Prüfung der förderfähigen Ausgaben. Bundesanteile und Investitionszuschüsse sind abzusetzen.",
       "jahre": {
         "2027": {
           "id": "T.0906/23101.g271@2027",
-          "betrag": 1741927
+          "betrag": 4649725,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/23101.g271@2028",
-          "betrag": 1562243
+          "betrag": 4066989,
+          "herkunft": "D"
         }
       }
     },
@@ -2603,18 +2718,19 @@
       "gruppe": "281",
       "gruppe_bezeichnung": "Sonstige Erstattungen aus dem Inland",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/23101.g281@2027",
-          "betrag": 2511165
+          "betrag": 2511165,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/23101.g281@2028",
-          "betrag": 2406864
+          "betrag": 2406864,
+          "herkunft": "D"
         }
       }
     },
@@ -2629,18 +2745,19 @@
       "gruppe": "282",
       "gruppe_bezeichnung": "Sonstige Zuschüsse aus dem Inland",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/23101.g282@2027",
-          "betrag": 542536
+          "betrag": 542536,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/23101.g282@2028",
-          "betrag": 463626
+          "betrag": 463626,
+          "herkunft": "D"
         }
       }
     },
@@ -2655,18 +2772,19 @@
       "gruppe": "349",
       "gruppe_bezeichnung": "Sonstige Zuschüsse für Investitionen von anderen Bereichen",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/35901@2027",
-          "betrag": 1746111
+          "betrag": 1746111,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/35901@2028",
-          "betrag": 1543876
+          "betrag": 1543876,
+          "herkunft": "S"
         }
       }
     },
@@ -2681,18 +2799,19 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/42901.g422@2027",
-          "betrag": 18952370
+          "betrag": 18952370,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/42901.g422@2028",
-          "betrag": 19010582
+          "betrag": 19010582,
+          "herkunft": "S"
         }
       }
     },
@@ -2707,18 +2826,19 @@
       "gruppe": "428",
       "gruppe_bezeichnung": "Entgelte der Arbeitnehmerinnen und Arbeitnehmer",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/42901.g428@2027",
-          "betrag": 32422361
+          "betrag": 32422361,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/42901.g428@2028",
-          "betrag": 33919871
+          "betrag": 33919871,
+          "herkunft": "S"
         }
       }
     },
@@ -2733,18 +2853,19 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/42901.g441@2027",
-          "betrag": 1108432
+          "betrag": 1108432,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/42901.g441@2028",
-          "betrag": 1213872
+          "betrag": 1213872,
+          "herkunft": "S"
         }
       }
     },
@@ -2759,18 +2880,19 @@
       "gruppe": "459",
       "gruppe_bezeichnung": "Sonstige personalbezogene Ausgaben",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/42901.g459@2027",
-          "betrag": 882443
+          "betrag": 882443,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/42901.g459@2028",
-          "betrag": 887190
+          "betrag": 887190,
+          "herkunft": "S"
         }
       }
     },
@@ -2785,18 +2907,19 @@
       "gruppe": "511",
       "gruppe_bezeichnung": "Geschäftsbedarf und Kommunikation sowie Geräte, Ausstattungs- und Ausrüstungsgegenstände, sonstige Gebrauchsgegenstände",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g511@2027",
-          "betrag": 2422962
+          "betrag": 2422962,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g511@2028",
-          "betrag": 2389158
+          "betrag": 2389158,
+          "herkunft": "D"
         }
       }
     },
@@ -2811,18 +2934,19 @@
       "gruppe": "517",
       "gruppe_bezeichnung": "Bewirtschaftung der Grundstücke, Gebäude und Räume",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g517@2027",
-          "betrag": 8563308
+          "betrag": 8213316,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g517@2028",
-          "betrag": 8682289
+          "betrag": 8325042,
+          "herkunft": "D"
         }
       }
     },
@@ -2837,18 +2961,19 @@
       "gruppe": "518",
       "gruppe_bezeichnung": "Mieten und Pachten",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g518@2027",
-          "betrag": 2640512
+          "betrag": 2640512,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g518@2028",
-          "betrag": 2628339
+          "betrag": 2628339,
+          "herkunft": "D"
         }
       }
     },
@@ -2863,18 +2988,19 @@
       "gruppe": "519",
       "gruppe_bezeichnung": "Unterhaltung der Grundstücke und baulichen Anlagen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g519@2027",
-          "betrag": 2689460
+          "betrag": 2689460,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g519@2028",
-          "betrag": 2689463
+          "betrag": 2689463,
+          "herkunft": "D"
         }
       }
     },
@@ -2889,18 +3015,19 @@
       "gruppe": "526",
       "gruppe_bezeichnung": "Gerichts- und ähnliche Kosten, Sachverständige",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g526@2027",
-          "betrag": 5958148
+          "betrag": 5958148,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g526@2028",
-          "betrag": 5814769
+          "betrag": 5814769,
+          "herkunft": "D"
         }
       }
     },
@@ -2915,18 +3042,19 @@
       "gruppe": "534",
       "gruppe_bezeichnung": "Dienstleistungen Externer und IT-Dienstleistungen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g534@2027",
-          "betrag": 5368044
+          "betrag": 5368044,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g534@2028",
-          "betrag": 5676575
+          "betrag": 5676575,
+          "herkunft": "D"
         }
       }
     },
@@ -2941,18 +3069,19 @@
       "gruppe": "545",
       "gruppe_bezeichnung": "Besondere sächliche Fachausgaben",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g545@2027",
-          "betrag": 4965576
+          "betrag": 4965576,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g545@2028",
-          "betrag": 4382337
+          "betrag": 4382337,
+          "herkunft": "D"
         }
       }
     },
@@ -2967,18 +3096,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/54701.g547@2027",
-          "betrag": 11133116
+          "betrag": 11133116,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0906/54701.g547@2028",
-          "betrag": 10199763
+          "betrag": 10199763,
+          "herkunft": "D"
         }
       }
     },
@@ -2993,18 +3123,19 @@
       "gruppe": "682",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an öffentliche Unternehmen, soweit nicht Gruppe 661",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/68601@2027",
-          "betrag": 85518161
+          "betrag": 85518161,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/68601@2028",
-          "betrag": 86710693
+          "betrag": 86710693,
+          "herkunft": "S"
         }
       }
     },
@@ -3019,18 +3150,19 @@
       "gruppe": "799",
       "gruppe_bezeichnung": "Nicht aufteilbare Baumaßnahmen",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/79901@2027",
-          "betrag": 3547500
+          "betrag": 3547500,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/79901@2028",
-          "betrag": 3627290
+          "betrag": 3627290,
+          "herkunft": "S"
         }
       }
     },
@@ -3045,18 +3177,19 @@
       "gruppe": "899",
       "gruppe_bezeichnung": "Nicht aufteilbare Investitionsausgaben",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0906/89901@2027",
-          "betrag": 33452813
+          "betrag": 33452813,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0906/89901@2028",
-          "betrag": 21737762
+          "betrag": 21737762,
+          "herkunft": "S"
         }
       }
     },
@@ -3071,18 +3204,19 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "623",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/42901.g422@2027",
-          "betrag": 58633895
+          "betrag": 58633895,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0910/42901.g422@2028",
-          "betrag": 58813987
+          "betrag": 58813987,
+          "herkunft": "S"
         }
       }
     },
@@ -3097,18 +3231,19 @@
       "gruppe": "428",
       "gruppe_bezeichnung": "Entgelte der Arbeitnehmerinnen und Arbeitnehmer",
       "funktion": "623",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/42901.g428@2027",
-          "betrag": 81731367
+          "betrag": 81731367,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0910/42901.g428@2028",
-          "betrag": 85506340
+          "betrag": 85506340,
+          "herkunft": "S"
         }
       }
     },
@@ -3123,18 +3258,19 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "623",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/42901.g441@2027",
-          "betrag": 3048184
+          "betrag": 3048184,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0910/42901.g441@2028",
-          "betrag": 3338148
+          "betrag": 3338148,
+          "herkunft": "S"
         }
       }
     },
@@ -3149,18 +3285,19 @@
       "gruppe": "459",
       "gruppe_bezeichnung": "Sonstige personalbezogene Ausgaben",
       "funktion": "623",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/42901.g459@2027",
-          "betrag": 2426720
+          "betrag": 2426720,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0910/42901.g459@2028",
-          "betrag": 2439772
+          "betrag": 2439772,
+          "herkunft": "S"
         }
       }
     },
@@ -3175,18 +3312,19 @@
       "gruppe": "511",
       "gruppe_bezeichnung": "Geschäftsbedarf und Kommunikation sowie Geräte, Ausstattungs- und Ausrüstungsgegenstände, sonstige Gebrauchsgegenstände",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g511@2027",
-          "betrag": 6663145
+          "betrag": 6663145,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g511@2028",
-          "betrag": 6570184
+          "betrag": 6570184,
+          "herkunft": "D"
         }
       }
     },
@@ -3201,18 +3339,19 @@
       "gruppe": "517",
       "gruppe_bezeichnung": "Bewirtschaftung der Grundstücke, Gebäude und Räume",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g517@2027",
-          "betrag": 23549096
+          "betrag": 22586618,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g517@2028",
-          "betrag": 23876295
+          "betrag": 22893866,
+          "herkunft": "D"
         }
       }
     },
@@ -3227,18 +3366,19 @@
       "gruppe": "518",
       "gruppe_bezeichnung": "Mieten und Pachten",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g518@2027",
-          "betrag": 7261408
+          "betrag": 7261408,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g518@2028",
-          "betrag": 7227933
+          "betrag": 7227933,
+          "herkunft": "D"
         }
       }
     },
@@ -3253,18 +3393,19 @@
       "gruppe": "519",
       "gruppe_bezeichnung": "Unterhaltung der Grundstücke und baulichen Anlagen",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g519@2027",
-          "betrag": 7396017
+          "betrag": 7396017,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g519@2028",
-          "betrag": 7396024
+          "betrag": 7396024,
+          "herkunft": "D"
         }
       }
     },
@@ -3279,18 +3420,19 @@
       "gruppe": "526",
       "gruppe_bezeichnung": "Gerichts- und ähnliche Kosten, Sachverständige",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g526@2027",
-          "betrag": 16384906
+          "betrag": 16384906,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g526@2028",
-          "betrag": 15990613
+          "betrag": 15990613,
+          "herkunft": "D"
         }
       }
     },
@@ -3305,18 +3447,19 @@
       "gruppe": "534",
       "gruppe_bezeichnung": "Dienstleistungen Externer und IT-Dienstleistungen",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g534@2027",
-          "betrag": 14762120
+          "betrag": 14762120,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g534@2028",
-          "betrag": 15610581
+          "betrag": 15610581,
+          "herkunft": "D"
         }
       }
     },
@@ -3331,18 +3474,19 @@
       "gruppe": "545",
       "gruppe_bezeichnung": "Besondere sächliche Fachausgaben",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g545@2027",
-          "betrag": 13655335
+          "betrag": 13655335,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g545@2028",
-          "betrag": 12051427
+          "betrag": 12051427,
+          "herkunft": "D"
         }
       }
     },
@@ -3357,18 +3501,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "623",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/51101.g547@2027",
-          "betrag": 30616068
+          "betrag": 30616068,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0910/51101.g547@2028",
-          "betrag": 28049348
+          "betrag": 28049348,
+          "herkunft": "D"
         }
       }
     },
@@ -3383,18 +3528,19 @@
       "gruppe": "684",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an soziale oder ähnliche Einrichtungen (ohne öffentliche Einrichtungen)",
       "funktion": "623",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/68401@2027",
-          "betrag": 171036322
+          "betrag": 171036322,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0910/68401@2028",
-          "betrag": 173421387
+          "betrag": 173421387,
+          "herkunft": "S"
         }
       }
     },
@@ -3409,18 +3555,19 @@
       "gruppe": "711",
       "gruppe_bezeichnung": "Kleine Neu-, Um- und Erweiterungsbauten",
       "funktion": "623",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/71101@2027",
-          "betrag": 5094999
+          "betrag": 5094999,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0910/71101@2028",
-          "betrag": 5754581
+          "betrag": 5754581,
+          "herkunft": "S"
         }
       }
     },
@@ -3435,18 +3582,19 @@
       "gruppe": "891",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen an öffentliche Unternehmen",
       "funktion": "623",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0910/89101@2027",
-          "betrag": 66905625
+          "betrag": 66905625,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0910/89101@2028",
-          "betrag": 43475524
+          "betrag": 43475524,
+          "herkunft": "S"
         }
       }
     },
@@ -3461,18 +3609,19 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/42901.g422@2027",
-          "betrag": 41695215
+          "betrag": 41695215,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0911/42901.g422@2028",
-          "betrag": 41823279
+          "betrag": 41823279,
+          "herkunft": "S"
         }
       }
     },
@@ -3487,18 +3636,19 @@
       "gruppe": "428",
       "gruppe_bezeichnung": "Entgelte der Arbeitnehmerinnen und Arbeitnehmer",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/42901.g428@2027",
-          "betrag": 71329195
+          "betrag": 71329195,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0911/42901.g428@2028",
-          "betrag": 74623716
+          "betrag": 74623716,
+          "herkunft": "S"
         }
       }
     },
@@ -3513,18 +3663,19 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/42901.g441@2027",
-          "betrag": 2438548
+          "betrag": 2438548,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0911/42901.g441@2028",
-          "betrag": 2670517
+          "betrag": 2670517,
+          "herkunft": "S"
         }
       }
     },
@@ -3539,18 +3690,19 @@
       "gruppe": "459",
       "gruppe_bezeichnung": "Sonstige personalbezogene Ausgaben",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/42901.g459@2027",
-          "betrag": 1941375
+          "betrag": 1941375,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0911/42901.g459@2028",
-          "betrag": 1951817
+          "betrag": 1951817,
+          "herkunft": "S"
         }
       }
     },
@@ -3565,18 +3717,19 @@
       "gruppe": "511",
       "gruppe_bezeichnung": "Geschäftsbedarf und Kommunikation sowie Geräte, Ausstattungs- und Ausrüstungsgegenstände, sonstige Gebrauchsgegenstände",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g511@2027",
-          "betrag": 5330516
+          "betrag": 5330516,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g511@2028",
-          "betrag": 5256147
+          "betrag": 5256147,
+          "herkunft": "D"
         }
       }
     },
@@ -3591,18 +3744,19 @@
       "gruppe": "517",
       "gruppe_bezeichnung": "Bewirtschaftung der Grundstücke, Gebäude und Räume",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g517@2027",
-          "betrag": 18839277
+          "betrag": 18069295,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g517@2028",
-          "betrag": 19101036
+          "betrag": 18315093,
+          "herkunft": "D"
         }
       }
     },
@@ -3617,18 +3771,19 @@
       "gruppe": "518",
       "gruppe_bezeichnung": "Mieten und Pachten",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g518@2027",
-          "betrag": 5809126
+          "betrag": 5809126,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g518@2028",
-          "betrag": 5782346
+          "betrag": 5782346,
+          "herkunft": "D"
         }
       }
     },
@@ -3643,18 +3798,19 @@
       "gruppe": "519",
       "gruppe_bezeichnung": "Unterhaltung der Grundstücke und baulichen Anlagen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g519@2027",
-          "betrag": 5916813
+          "betrag": 5916813,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g519@2028",
-          "betrag": 5916819
+          "betrag": 5916819,
+          "herkunft": "D"
         }
       }
     },
@@ -3669,18 +3825,19 @@
       "gruppe": "526",
       "gruppe_bezeichnung": "Gerichts- und ähnliche Kosten, Sachverständige",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g526@2027",
-          "betrag": 13107925
+          "betrag": 13107925,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g526@2028",
-          "betrag": 12792491
+          "betrag": 12792491,
+          "herkunft": "D"
         }
       }
     },
@@ -3695,18 +3852,19 @@
       "gruppe": "534",
       "gruppe_bezeichnung": "Dienstleistungen Externer und IT-Dienstleistungen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g534@2027",
-          "betrag": 11809696
+          "betrag": 11809696,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g534@2028",
-          "betrag": 12488465
+          "betrag": 12488465,
+          "herkunft": "D"
         }
       }
     },
@@ -3721,18 +3879,19 @@
       "gruppe": "545",
       "gruppe_bezeichnung": "Besondere sächliche Fachausgaben",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g545@2027",
-          "betrag": 10924268
+          "betrag": 10924268,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g545@2028",
-          "betrag": 9641141
+          "betrag": 9641141,
+          "herkunft": "D"
         }
       }
     },
@@ -3747,18 +3906,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/51101.g547@2027",
-          "betrag": 24492855
+          "betrag": 24492855,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0911/51101.g547@2028",
-          "betrag": 22439479
+          "betrag": 22439479,
+          "herkunft": "D"
         }
       }
     },
@@ -3773,18 +3933,19 @@
       "gruppe": "684",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an soziale oder ähnliche Einrichtungen (ohne öffentliche Einrichtungen)",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/68401@2027",
-          "betrag": 136829058
+          "betrag": 136829058,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0911/68401@2028",
-          "betrag": 138737109
+          "betrag": 138737109,
+          "herkunft": "S"
         }
       }
     },
@@ -3799,18 +3960,19 @@
       "gruppe": "711",
       "gruppe_bezeichnung": "Kleine Neu-, Um- und Erweiterungsbauten",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/71101@2027",
-          "betrag": 5675999
+          "betrag": 5675999,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0911/71101@2028",
-          "betrag": 5803664
+          "betrag": 5803664,
+          "herkunft": "S"
         }
       }
     },
@@ -3825,18 +3987,19 @@
       "gruppe": "891",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen an öffentliche Unternehmen",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0911/89101@2027",
-          "betrag": 53524500
+          "betrag": 53524500,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0911/89101@2028",
-          "betrag": 34780419
+          "betrag": 34780419,
+          "herkunft": "S"
         }
       }
     },
@@ -3851,18 +4014,19 @@
       "gruppe": "422",
       "gruppe_bezeichnung": "Bezüge und Nebenleistungen der Beamtinnen, Beamten, Richterinnen und Richter",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/42901.g422@2027",
-          "betrag": 10423803
+          "betrag": 10423803,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0919/42901.g422@2028",
-          "betrag": 10455819
+          "betrag": 10455819,
+          "herkunft": "S"
         }
       }
     },
@@ -3877,18 +4041,19 @@
       "gruppe": "428",
       "gruppe_bezeichnung": "Entgelte der Arbeitnehmerinnen und Arbeitnehmer",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/42901.g428@2027",
-          "betrag": 17832299
+          "betrag": 17832299,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0919/42901.g428@2028",
-          "betrag": 18655929
+          "betrag": 18655929,
+          "herkunft": "S"
         }
       }
     },
@@ -3903,18 +4068,19 @@
       "gruppe": "441",
       "gruppe_bezeichnung": "Beihilfen, soweit nicht für Versorgungsempfängerinnen und Versorgungsempfänger",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/42901.g441@2027",
-          "betrag": 609638
+          "betrag": 609638,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0919/42901.g441@2028",
-          "betrag": 667629
+          "betrag": 667629,
+          "herkunft": "S"
         }
       }
     },
@@ -3929,18 +4095,19 @@
       "gruppe": "459",
       "gruppe_bezeichnung": "Sonstige personalbezogene Ausgaben",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_statusmodell",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/42901.g459@2027",
-          "betrag": 485344
+          "betrag": 485344,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0919/42901.g459@2028",
-          "betrag": 487954
+          "betrag": 487954,
+          "herkunft": "S"
         }
       }
     },
@@ -3955,18 +4122,19 @@
       "gruppe": "511",
       "gruppe_bezeichnung": "Geschäftsbedarf und Kommunikation sowie Geräte, Ausstattungs- und Ausrüstungsgegenstände, sonstige Gebrauchsgegenstände",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g511@2027",
-          "betrag": 1332629
+          "betrag": 1332629,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g511@2028",
-          "betrag": 1314037
+          "betrag": 1314037,
+          "herkunft": "D"
         }
       }
     },
@@ -3981,18 +4149,19 @@
       "gruppe": "517",
       "gruppe_bezeichnung": "Bewirtschaftung der Grundstücke, Gebäude und Räume",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g517@2027",
-          "betrag": 4709820
+          "betrag": 4517324,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g517@2028",
-          "betrag": 4775259
+          "betrag": 4578773,
+          "herkunft": "D"
         }
       }
     },
@@ -4007,18 +4176,19 @@
       "gruppe": "518",
       "gruppe_bezeichnung": "Mieten und Pachten",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g518@2027",
-          "betrag": 1452282
+          "betrag": 1452282,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g518@2028",
-          "betrag": 1445586
+          "betrag": 1445586,
+          "herkunft": "D"
         }
       }
     },
@@ -4033,18 +4203,19 @@
       "gruppe": "519",
       "gruppe_bezeichnung": "Unterhaltung der Grundstücke und baulichen Anlagen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g519@2027",
-          "betrag": 1479203
+          "betrag": 1479203,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g519@2028",
-          "betrag": 1479205
+          "betrag": 1479205,
+          "herkunft": "D"
         }
       }
     },
@@ -4059,18 +4230,19 @@
       "gruppe": "526",
       "gruppe_bezeichnung": "Gerichts- und ähnliche Kosten, Sachverständige",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g526@2027",
-          "betrag": 3276981
+          "betrag": 3276981,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g526@2028",
-          "betrag": 3198123
+          "betrag": 3198123,
+          "herkunft": "D"
         }
       }
     },
@@ -4085,18 +4257,19 @@
       "gruppe": "534",
       "gruppe_bezeichnung": "Dienstleistungen Externer und IT-Dienstleistungen",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g534@2027",
-          "betrag": 2952424
+          "betrag": 2952424,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g534@2028",
-          "betrag": 3122116
+          "betrag": 3122116,
+          "herkunft": "D"
         }
       }
     },
@@ -4111,18 +4284,19 @@
       "gruppe": "545",
       "gruppe_bezeichnung": "Besondere sächliche Fachausgaben",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g545@2027",
-          "betrag": 2731067
+          "betrag": 2731067,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g545@2028",
-          "betrag": 2410285
+          "betrag": 2410285,
+          "herkunft": "D"
         }
       }
     },
@@ -4137,18 +4311,19 @@
       "gruppe": "547",
       "gruppe_bezeichnung": "Nicht aufteilbare sächliche Verwaltungsausgaben",
       "funktion": "332",
-      "herkunft": "D",
       "qualitaet": "D_struktur",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/51101.g547@2027",
-          "betrag": 6123214
+          "betrag": 6123214,
+          "herkunft": "D"
         },
         "2028": {
           "id": "T.0919/51101.g547@2028",
-          "betrag": 5609870
+          "betrag": 5609870,
+          "herkunft": "D"
         }
       }
     },
@@ -4163,18 +4338,19 @@
       "gruppe": "684",
       "gruppe_bezeichnung": "Zuschüsse für laufende Zwecke an soziale oder ähnliche Einrichtungen (ohne öffentliche Einrichtungen)",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/68401@2027",
-          "betrag": 34207265
+          "betrag": 34207265,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0919/68401@2028",
-          "betrag": 34684278
+          "betrag": 34684278,
+          "herkunft": "S"
         }
       }
     },
@@ -4189,18 +4365,19 @@
       "gruppe": "711",
       "gruppe_bezeichnung": "Kleine Neu-, Um- und Erweiterungsbauten",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/71101@2027",
-          "betrag": 1419001
+          "betrag": 1419001,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0919/71101@2028",
-          "betrag": 1450917
+          "betrag": 1450917,
+          "herkunft": "S"
         }
       }
     },
@@ -4215,18 +4392,19 @@
       "gruppe": "891",
       "gruppe_bezeichnung": "Zuschüsse für Investitionen an öffentliche Unternehmen",
       "funktion": "332",
-      "herkunft": "S",
       "qualitaet": "S_rest",
       "rechtsgrundlage": "LHO §§11–17; Aufgabenrecht und Empfängeruntersetzung offen",
       "finanzierung": "Gesamtdeckung; Deckungslücke gesondert ausgewiesen",
       "jahre": {
         "2027": {
           "id": "T.0919/89101@2027",
-          "betrag": 13381126
+          "betrag": 13381126,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0919/89101@2028",
-          "betrag": 8695106
+          "betrag": 8695106,
+          "herkunft": "S"
         }
       }
     },
@@ -4241,19 +4419,21 @@
       "gruppe": "633",
       "gruppe_bezeichnung": "Sonstige Zuweisungen an Gemeinden und Gemeindeverbände",
       "funktion": "649",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
+      "einheit": "GWh",
       "jahre": {
         "2027": {
           "id": "T.0920/63301@2027",
           "betrag": 80000000,
-          "menge": "1800"
+          "menge": "1800",
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0920/63301@2028",
           "betrag": 90000000,
-          "menge": "1800"
+          "menge": "1800",
+          "herkunft": "S"
         }
       }
     },
@@ -4268,17 +4448,18 @@
       "gruppe": "711",
       "gruppe_bezeichnung": "Kleine Neu-, Um- und Erweiterungsbauten",
       "funktion": "645",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
       "jahre": {
         "2027": {
           "id": "T.0922/71101@2027",
-          "betrag": 2000000
+          "betrag": 2000000,
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0922/71101@2028",
-          "betrag": 1500000
+          "betrag": 1500000,
+          "herkunft": "S"
         }
       }
     },
@@ -4286,27 +4467,30 @@
       "konzept_id": "T.0923/89101",
       "kapitel": "0923",
       "titel": "88301",
-      "zweckbestimmung": "Breitbandausbau: Anschluss der letzten Meile (20.000 Adressen × 2.500 EUR)",
+      "zweckbestimmung": "Breitbandausbau auf der letzten Meile durch die Gemeinden",
       "seite": "Ausgabe",
       "hauptgruppe": "8",
       "obergruppe": "88",
       "gruppe": "883",
       "gruppe_bezeichnung": "Zuweisungen für Investitionen an Gemeinden und Gemeindeverbände",
       "funktion": "692",
-      "herkunft": "S",
       "qualitaet": "S_fachmodell",
       "rechtsgrundlage": "Voraussetzungen der Finanzierungsakte",
-      "projekt_id": "digital",
+      "einheit": "Adressen",
+      "erlaeuterung": "Bei rund 2.500 Euro je Adresse sind 2027 rund 20.000 und 2028 rund 13.042 Anschlüsse vorgesehen. Die Zubringernetze im Kapitel 1411 werden getrennt abgerechnet.",
+      "vermerk": "Erstattung aus Mitteln für den öffentlichen Breitbandausbau nur für getrennte, förderfähige Baulose ohne anderweitige Finanzierung.",
       "jahre": {
         "2027": {
           "id": "T.0923/89101@2027",
           "betrag": 50000000,
-          "menge": "20000"
+          "menge": "20000",
+          "herkunft": "S"
         },
         "2028": {
           "id": "T.0923/89101@2028",
           "betrag": 32606644,
-          "menge": "20000"
+          "menge": "13042",
+          "herkunft": "S"
         }
       }
     }

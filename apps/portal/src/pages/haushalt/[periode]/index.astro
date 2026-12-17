@@ -123,6 +123,10 @@ const eckwertFelder: Array<[Feld, string?]> = [
   ['zuweisungen'],
   ['schuldendienst'],
   ['ruecklagenentnahme'],
+  ['zweckentnahmen'],
+  ['entnahmenGesamt'],
+  ['kreditaufnahmeBrutto'],
+  ['deckungsbedarf'],
   ['strukturelleNettokreditaufnahme'],
   ['nettotilgung'],
 ];
@@ -178,10 +182,10 @@ const wege = [
   { slug: 'einzelplaene', title: 'Einzelpläne', text: 'Die Haushalte der Ressorts, Verfassungsorgane und der zentralen Verwaltung bis zum einzelnen Titel.' },
   { slug: 'projekte', title: 'Vorhaben und Projekte', text: 'Programme und Investitionsvorhaben mit ihren Haushaltstiteln als eigene Sicht auf den Haushalt.' },
   { slug: 'personal', title: 'Personal und Versorgung', text: 'Personalausgaben, Versorgung und die Wirkung der vorgesehenen Dienstrechtsreform.' },
-  { slug: 'finanzierung', title: 'Finanzierung und Schulden', text: 'Finanzierungsmaßnahmen, Kredite, Tilgung, Zinsen und Verpflichtungsermächtigungen.' },
+  { slug: 'finanzierung', title: 'Finanzierung und Schulden', text: 'Haushaltsausgleich, Finanzausgleich, Berliner Gemeindeanteile, Kredite und Verpflichtungsermächtigungen.' },
   { slug: 'ruecklagen', title: 'Rücklagen, Fonds und Landesunternehmen', text: 'Allgemeine Rücklage, Liquiditätsrücklage, Fonds, Sondervermögen und Landesunternehmen.' },
   { slug: 'finanzplanung', title: 'Finanzplanung', text: `Entwicklung von Einnahmen, Ausgaben und Schuldenstand bis ${planungsEnde}; die Jahre nach ${letztesJahr} sind nicht bewilligt.`, meta: 'Mittelfristige Planung' },
-  { slug: 'downloads', title: 'Downloads', text: 'Haushaltsdaten zum Herunterladen.' },
+  { slug: 'downloads', title: 'Downloads', text: 'Haushaltsplan, Arbeitsmappe, Gesetzentwürfe, Begleitunterlagen und offene Daten.' },
 ].map((weg) => ({ title: weg.title, text: weg.text, href: getBudgetPeriodPageUrl(id, weg.slug), meta: weg.meta }));
 wege.push({ title: 'Haushaltssuche', text: 'Titel, Kapitel, Einzelpläne und Vorhaben nach Stichworten finden.', href: getBudgetSearchUrl(id), meta: undefined });
 ---

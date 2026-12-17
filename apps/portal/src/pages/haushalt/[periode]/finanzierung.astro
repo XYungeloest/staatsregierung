@@ -3,7 +3,7 @@
  * Finanzierung und Schulden einer Snapshot-Periode: Finanzierungsstruktur der Einnahmen,
  * Fondsverwendungen (nachrichtlich, mit Konsolidierungseliminierung), Finanzierungsmaßnahmen mit
  * öffentlichen Texten aus content/haushalt/<periode>/finanzierung.json, Kredite und Schulden
- * (Bruttokreditaufnahme, Tilgung, Nettokreditaufnahme, Anschlussfinanzierung, Zinsen,
+ * (Deckungskredite, Tilgung, Nettokreditaufnahme, Anschlussfinanzierung, Zinsen,
  * Schuldenstand, strukturelle Nettokreditaufnahme) und Verpflichtungsermächtigungen.
  *
  * Alle Beträge kommen aus dem Snapshot; die Seite gruppiert, vergleicht und beschriftet nur.
@@ -21,8 +21,9 @@ import OriginBadge from '../../../components/haushalt/OriginBadge.astro';
 import SourceNote from '../../../components/haushalt/SourceNote.astro';
 import TimeSeriesChart from '../../../components/haushalt/TimeSeriesChart.astro';
 import Abschnittsliste from '../../../components/haushalt/personal/Abschnittsliste.astro';
+import Kommunen from '../../../components/haushalt/finanzierung/Kommunen.astro';
 import MassnahmeKarte from '../../../components/haushalt/finanzierung/MassnahmeKarte.astro';
-import { formatShare, normalizeSearch, ORIGIN_LABELS, type OriginCode } from '../../../components/haushalt/format.ts';
+import { slugifyId, formatShare, normalizeSearch, ORIGIN_LABELS, type OriginCode } from '../../../components/haushalt/format.ts';
 import { getFachseitenKontext, getFachseitenPfade, jahresart } from '../../../components/haushalt/personal/periodenseite.ts';
 import {
   getFondsverwendungen,
@@ -34,7 +35,7 @@ import {
 } from '../../../components/haushalt/finanzierung/daten.ts';
 import { getBundesmittel, getEinnahmeKategorien, getKennzahlen } from '../../../lib/haushalt/kennzahlen.ts';
 import { formatKapitelnummer, formatTitelnummer, loadFreitextOverlay, publicBezeichnung } from '../../../lib/haushalt/oeffentlich.ts';
-import { loadGesamtplan } from '../../../lib/haushalt/snapshot.ts';
+import { loadGesamtplan, loadFinanzierung } from '../../../lib/haushalt/snapshot.ts';
 import { getBudgetPeriodPageUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 
 export function getStaticPaths() {
@@ -94,7 +95,7 @@ const jahresansichtOptionen = (planung: string[]) => [
   { value: 'alle', label: 'Alle Jahre' },
 ];
 const nachKategorie = (kategorie: string) => massnahmen.filter((massnahme) => massnahme.text.kategorie === kategorie);
-const anker = (massnahmeId: string) => `#massnahme-${massnahmeId.toLowerCase()}`;
+const anker = (titel: string) => `#massnahme-${slugifyId(titel)}`;
 
 // Verpflichtungsermächtigungen
 const verpflichtungen = getVerpflichtungen(id);
@@ -102,8 +103,13 @@ const veJahre = [...new Set(verpflichtungen.flatMap((eintrag) => Object.keys(ein
 const faelligkeitsJahre = [...new Set(verpflichtungen.flatMap((eintrag) => Object.keys(eintrag.faelligkeiten)))].sort();
 const isOrigin = (code: string): code is OriginCode => code in ORIGIN_LABELS;
 
+const anlagen = loadFinanzierung(id);
+const bindungen = anlagen.verpflichtungen.flatMap((zeile) => zeile.bindungen ? [zeile.bindungen] : []);
 const abschnitte = [
   { id: 'struktur', label: 'Finanzierungsstruktur' },
+  ...(anlagen.finanzausgleich ? [{ id: 'finanzausgleich', label: 'Kommunaler Finanzausgleich' }] : []),
+  ...(anlagen.berlin ? [{ id: 'berlin', label: 'Berlin' }] : []),
+  ...(anlagen.durchlaufend ? [{ id: 'durchlaufende-posten', label: 'Durchlaufende Posten' }] : []),
   { id: 'fonds', label: 'Fondsverwendungen' },
   { id: 'massnahmen', label: 'Finanzierungsmaßnahmen' },
   { id: 'schulden', label: 'Kredite und Schulden' },
@@ -198,20 +204,23 @@ const abschnitte = [
       </table>
     </DataTableFrame>
 
-    <h3 class="hh-unterueberschrift">Rücklagenentnahme</h3>
-    {kennzahlen[0].ruecklagenentnahme ? <p class="hh-fliesstext">{kennzahlen[0].ruecklagenentnahme.definition}</p> : null}
-    <dl class="hh-wertliste">
-      {kennzahlen.map((block) => (
-        <div>
-          <dt>Entnahme aus der allgemeinen Rücklage {block.jahr}</dt>
-          <dd>{block.ruecklagenentnahme ? <Amount value={block.ruecklagenentnahme.betrag} /> : 'keine Angabe'}</dd>
-        </div>
-      ))}
-    </dl>
+    <h3 class="hh-unterueberschrift">Ausgleich des Haushalts</h3>
+    <p class="hh-fliesstext">Die Entnahmen aus der allgemeinen Rücklage und aus zweckgebundenen Mitteln gleichen den Fehlbetrag vor Finanzierung aus. Der darüber hinausgehende Betrag fließt in die Nettotilgung.</p>
+    <GroupedBarChart
+      id="ausgleich"
+      caption="Finanzierungsbedarf und Deckung in Euro"
+      series={jahre.map((label) => ({ label }))}
+      categories={(['finanzierungssaldo', 'ruecklagenentnahme', 'zweckentnahmen', 'entnahmenGesamt', 'nettotilgung', 'deckungsbedarf'] as const).flatMap((key) => {
+        const kennzahl = kennzahlen[0][key];
+        return kennzahl ? [{ label: kennzahl.label, values: kennzahlen.map((block) => block[key]?.betrag ?? null) }] : [];
+      })}
+      hinweis="Alle Positionen der Finanzierungsübersicht im Gesamtplan"
+      hinweisHref={getBudgetPeriodPageUrl(id, 'gesamtplan') + '#finanzierungsuebersicht'}
+    />
     <p class="hh-fliesstext hh-klein">Bestand und Entwicklung der Rücklagen zeigt die Seite <a class="inline-link" href={getBudgetPeriodPageUrl(id, 'ruecklagen')}>Rücklagen und Fonds</a>.</p>
 
     <h3 class="hh-unterueberschrift">Investitionsfinanzierung</h3>
-    <p class="hh-fliesstext">{kennzahlen[0].investitionen.definition} Ihnen stehen zweckgebundene Zuweisungen und Zuschüsse für Investitionen gegenüber; im Übrigen werden Investitionen aus den allgemeinen Deckungsmitteln finanziert.{ohneBruttokredit ? ` Eine Kreditaufnahme ist ${jahre.length > 1 ? 'in beiden Haushaltsjahren' : 'im Haushaltsjahr'} nicht veranschlagt.` : ''}</p>
+    <p class="hh-fliesstext">{kennzahlen[0].investitionen.definition} Ihnen stehen zweckgebundene Zuweisungen und Zuschüsse für Investitionen gegenüber; im Übrigen werden Investitionen aus den allgemeinen Deckungsmitteln finanziert.{ohneBruttokredit ? ` Die Aufnahme von Deckungskrediten ist ${jahre.length > 1 ? 'in beiden Haushaltsjahren' : 'im Haushaltsjahr'} nicht veranschlagt.` : ''}</p>
     <DataTableFrame id="finanzierung-investitionen" label="Investitionen und Investitionszuweisungen" caption="Investitionen und Investitionszuweisungen, Beträge in Euro" nomenSingular="Position" nomenPlural="Positionen" seitengroesse={false} breite="mittel">
       <table class="data-table hh-datentabelle">
         <thead>
@@ -236,7 +245,7 @@ const abschnitte = [
             {investitionszuweisungen.map((wert) => <td class="hh-zahl"><Amount value={wert} /></td>)}
           </tr>
           <tr>
-            <th scope="row">Bruttokreditaufnahme</th>
+            <th scope="row">Deckungskredite</th>
             {jahre.map((jahr) => {
               const eintrag = kreditAusHaushalt(jahr);
               return <td class="hh-zahl">{eintrag ? <Amount value={eintrag.kreditaufnahme} /> : '–'}</td>;
@@ -247,7 +256,7 @@ const abschnitte = [
     </DataTableFrame>
     {nachKategorie('investitionsfinanzierung').length > 0 ? (
       <p class="hh-fliesstext hh-klein">Dazu gehören die Finanzierungsmaßnahmen {nachKategorie('investitionsfinanzierung').map((massnahme, index, liste) => (
-        <>{index > 0 ? (index === liste.length - 1 ? ' und ' : ', ') : ''}<a class="inline-link" href={anker(massnahme.id)}>{massnahme.text.titel}</a></>
+        <>{index > 0 ? (index === liste.length - 1 ? ' und ' : ', ') : ''}<a class="inline-link" href={anker(massnahme.text.titel)}>{massnahme.text.titel}</a></>
       ))}.</p>
     ) : null}
 
@@ -258,7 +267,7 @@ const abschnitte = [
         <ul class="hh-aufzaehlung">
           {nachKategorie('unternehmensgewinne').map((massnahme) => (
             <li>
-              <a class="inline-link" href={anker(massnahme.id)}>{massnahme.text.titel}</a>:
+              <a class="inline-link" href={anker(massnahme.text.titel)}>{massnahme.text.titel}</a>:
               {jahre.map((jahr, index) => (
                 <>{index > 0 ? ', ' : ' '}{jahr} <Amount value={massnahme.daten.jahre[jahr as `${number}`]?.einnahmen ?? 0} /></>
               ))}
@@ -268,6 +277,8 @@ const abschnitte = [
       </>
     ) : null}
   </section>
+
+  <Kommunen periode={id} jahre={jahre} exportMeta={exportMeta} />
 
   {fonds.length > 0 ? (
     <section class="section hh-fachabschnitt" aria-labelledby="fonds">
@@ -328,7 +339,7 @@ const abschnitte = [
 
   <section class="section hh-fachabschnitt" aria-labelledby="massnahmen">
     <div class="section-header"><h2 id="massnahmen">Finanzierungsmaßnahmen</h2></div>
-    <p class="hh-fliesstext">Der Regierungsentwurf sieht Finanzierungsmaßnahmen vor, die zusätzliche Einnahmen erschließen oder Ausgaben senken. Die Beträge sind in den Haushaltsansätzen enthalten. Es handelt sich um Planungsannahmen: Die Einnahmen sind noch nicht eingegangen, und jede Maßnahme hängt von der genannten Voraussetzung ab. Die Nettoentlastung ergibt sich aus Einnahmen und Einsparungen abzüglich der Kosten.</p>
+    <p class="hh-fliesstext">Die Maßnahmen zeigen, wie sich erwartete Einnahmen, Einsparungen und zusätzliche Kosten gegenüber den bisherigen Planungen verändern. Einnahmen und Einsparungen abzüglich der Kosten ergeben die Nettoentlastung. Negative Werte bedeuten eine Mehrbelastung. Änderungen können sich überlagern. Verbindlich für die Höhe der Ansätze im Entwurf sind die einzelnen Haushaltstitel.</p>
     {massnahmen.length > 0 ? (
       <ul class="hh-massnahmen">
         {massnahmen.map((massnahme) => (
@@ -366,7 +377,7 @@ const abschnitte = [
             <tbody>
               {massnahmen.map((massnahme) => (
                 <tr>
-                  <th scope="row"><a class="inline-link" href={anker(massnahme.id)}>{massnahme.text.titel}</a></th>
+                  <th scope="row"><a class="inline-link" href={anker(massnahme.text.titel)}>{massnahme.text.titel}</a></th>
                   {massnahmenJahre.map((jahr) => {
                     const wert = massnahme.daten.jahre[jahr as `${number}`]?.nettoentlastung;
                     return <td class="hh-zahl" data-year-col={jahrCol(jahr)} data-export-value={wert ?? ''}>{typeof wert === 'number' ? <Amount value={wert} /> : '–'}</td>;
@@ -402,7 +413,7 @@ const abschnitte = [
             );
           })}
         </dl>
-        <p><a class="inline-link" href={`${getBudgetPeriodPageUrl(id, 'personal')}#dienstrecht`}>Wirkung des Gesetzentwurfs im Einzelnen</a></p>
+        <p><a class="inline-link" href={`${getBudgetPeriodPageUrl(id, 'personal')}#dienstrecht`}>Wirkung der Dienstrechtsneuordnung im Einzelnen</a></p>
       </aside>
     ) : null}
   </section>
@@ -411,10 +422,10 @@ const abschnitte = [
     <div class="section-header"><h2 id="schulden">Kredite und Schulden</h2></div>
     <DefinitionNote titel="Begriffe">
       <dl class="hh-begriffe">
-        <div><dt>Bruttokreditaufnahme</dt><dd>Neue Kredite am Kreditmarkt, die im Haushaltsjahr als Einnahme veranschlagt sind.</dd></div>
+        <div><dt>Deckungskredite</dt><dd>Neue Kredite am Kreditmarkt, die im Haushaltsjahr als Einnahme veranschlagt sind.</dd></div>
         <div><dt>Tilgung</dt><dd>Planmäßige Rückzahlung von Kreditmarktschulden.</dd></div>
-        <div><dt>Nettokreditaufnahme</dt><dd>Bruttokreditaufnahme abzüglich Tilgung. Ein negativer Wert bedeutet, dass mehr getilgt als neu aufgenommen wird (Nettotilgung).</dd></div>
-        <div><dt>Anschlussfinanzierung (nachrichtlich)</dt><dd>Ablösung fällig werdender Kredite durch neue Kredite. Sie verändert den Schuldenstand nicht, ist nicht Teil der Bruttokreditaufnahme und wird nur nachrichtlich genannt.</dd></div>
+        <div><dt>Nettokreditaufnahme</dt><dd>Deckungskredite abzüglich Tilgung. Ein negativer Wert bedeutet, dass mehr getilgt als neu aufgenommen wird (Nettotilgung).</dd></div>
+        <div><dt>Anschlussfinanzierung (nachrichtlich)</dt><dd>Ablösung fällig werdender Kredite durch neue Kredite. Sie verändert den Schuldenstand nicht, zählt nicht zu den Deckungskrediten und wird nur nachrichtlich genannt.</dd></div>
         <div><dt>Zinsausgaben</dt><dd>Zinsen für die Kreditmarktschulden laut Kreditfinanzierungsplan.</dd></div>
         <div><dt>Schuldenstand</dt><dd>Kreditmarktschulden am Ende des Jahres.</dd></div>
         <div><dt>Strukturelle Nettokreditaufnahme</dt><dd>Rechengröße der Schuldenregel, bereinigt um konjunkturelle Einflüsse und finanzielle Transaktionen. Sie ist keine Kreditbewegung des Jahres und wird mit der Strukturgrenze verglichen.</dd></div>
@@ -440,7 +451,7 @@ const abschnitte = [
           {
             label: `Nettokreditaufnahme ${eintrag.jahr}`,
             value: eintrag.nettokreditaufnahme,
-            hint: eintrag.nettokreditaufnahme < 0 ? 'negativ: Nettotilgung' : 'Bruttokreditaufnahme abzüglich Tilgung',
+            hint: eintrag.nettokreditaufnahme < 0 ? 'negativ: Nettotilgung' : 'Deckungskredite abzüglich Tilgung',
           },
         ];
       })}
@@ -492,7 +503,7 @@ const abschnitte = [
         <thead>
           <tr>
             <th scope="col" data-export-key="jahr">Jahr</th>
-            <th scope="col" class="hh-zahl" data-export-key="bruttokreditaufnahme">Bruttokreditaufnahme</th>
+            <th scope="col" class="hh-zahl" data-export-key="bruttokreditaufnahme">Deckungskredite</th>
             <th scope="col" class="hh-zahl" data-export-key="tilgung">Tilgung</th>
             <th scope="col" class="hh-zahl" data-export-key="nettokreditaufnahme">Nettokreditaufnahme</th>
             <th scope="col" class="hh-zahl" data-export-key="zinsausgaben">Zinsausgaben</th>
@@ -559,7 +570,19 @@ const abschnitte = [
   {verpflichtungen.length > 0 ? (
     <section class="section hh-fachabschnitt" aria-labelledby="verpflichtungen">
       <div class="section-header"><h2 id="verpflichtungen">Verpflichtungsermächtigungen</h2></div>
-      <p class="hh-fliesstext">Verpflichtungsermächtigungen erlauben es, im Haushaltsjahr Verträge und Bewilligungen einzugehen, die erst in späteren Jahren zu Zahlungen führen. Sie sind keine Jahresausgabe. Die Fälligkeiten nennen die voraussichtlichen Zahlungen späterer Jahre; diese Jahre sind Finanzplanung und noch nicht bewilligt.</p>
+      <p class="hh-fliesstext">Verpflichtungsermächtigungen erlauben es, im Haushaltsjahr Verträge und Bewilligungen einzugehen, die erst in späteren Jahren zu Zahlungen führen. Sie sind keine Jahresausgabe. Die Fälligkeiten zeigen, wann Zahlungen voraussichtlich anstehen. Ab {Number(letztesJahr) + 1} handelt es sich um Finanzplanung. Die Ausgaben dieser Jahre sind noch nicht bewilligt.</p>
+      {bindungen.length > 0 && (
+        <GroupedBarChart
+          id="ve-faelligkeiten"
+          caption="Voraussichtliche Fälligkeiten nach Jahr der Ermächtigung"
+          series={veJahre.map((jahr) => ({ label: `Ermächtigung ${jahr}` }))}
+          categories={faelligkeitsJahre.map((ziel) => ({
+            label: `Fällig ${ziel}`,
+            note: jahre.includes(ziel) ? 'Haushaltsjahr' : 'Finanzplanung',
+            values: veJahre.map((jahr) => summe(bindungen.map((z) => z[jahr as `${number}`]?.[ziel as `${number}`] ?? 0))),
+          }))}
+        />
+      )}
       <DataTableFrame
         id="verpflichtungsermaechtigungen"
         label={`Verpflichtungsermächtigungen ${periodenjahre}`}
@@ -578,7 +601,7 @@ const abschnitte = [
               <th scope="col" data-sort="text" data-export-key="vorhaben">Vorhaben</th>
               <th scope="col" class="hh-kennung" data-sort="text" data-export-key="kapitel_titel">Kapitel und Titel</th>
               {veJahre.map((jahr) => <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`ve_${jahr}`}>Ermächtigung {jahr}</th>)}
-              {faelligkeitsJahre.map((jahr) => <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`faellig_${jahr}`}>Fällig {jahr} <span>Finanzplanung</span></th>)}
+              {faelligkeitsJahre.map((jahr) => <th scope="col" class="hh-zahl" data-sort="number" data-export-key={`faellig_${jahr}`}>Fällig {jahr} <span>{jahre.includes(jahr) ? 'Haushaltsjahr' : 'Finanzplanung'}</span></th>)}
               <th scope="col" data-export-key="herkunft">Herkunft</th>
             </tr>
           </thead>

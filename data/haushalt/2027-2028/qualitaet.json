@@ -3,29 +3,29 @@
   "periode": "2027-2028",
   "klassen": {
     "2027": {
-      "D_ableitung": 3429190104,
-      "D_quellgewicht": 6402240975,
-      "D_struktur": 24638502703,
-      "S_statusmodell": 16626748845,
+      "D_ableitung": 4629987890,
+      "D_quellgewicht": 6337667010,
+      "D_struktur": 24578526230,
+      "S_statusmodell": 16628236141,
       "S_mengenmodell": 2209600000,
-      "S_fachmodell": 76203029458,
-      "S_rest": 10144761782
+      "S_fachmodell": 75134359937,
+      "S_rest": 10104867526
     },
     "2028": {
-      "D_ableitung": 4056518328,
-      "D_quellgewicht": 6147211617,
-      "D_struktur": 24219705562,
-      "S_statusmodell": 17223906000,
+      "D_ableitung": 5266375292,
+      "D_quellgewicht": 6073996885,
+      "D_struktur": 24159734002,
+      "S_statusmodell": 17233707605,
       "S_mengenmodell": 2323180000,
-      "S_fachmodell": 76686876670,
-      "S_rest": 9512218474
+      "S_fachmodell": 75608985272,
+      "S_rest": 9497782069
     }
   },
   "groesste_restansaetze": [
     {
       "kapitel": "0302",
       "titel": "61301",
-      "zweckbestimmung": "Globalzuweisungen an die Bezirke für laufende Aufgaben (einschließlich Berliner Bezirke)",
+      "zweckbestimmung": "Allgemeine Zuweisungen an die 14 Bezirke einschließlich des Bezirks Berlin",
       "jahr": 2027,
       "betrag": 1090358403
     },
@@ -135,18 +135,18 @@
       "betrag": 150000000
     },
     {
-      "kapitel": "0739",
-      "titel": "68301",
-      "zweckbestimmung": "Wirtschaftsförderung: weitere Projektförderung (Programmreserve)",
-      "jahr": 2027,
-      "betrag": 149064282
-    },
-    {
       "kapitel": "1002",
       "titel": "71201",
       "zweckbestimmung": "Baumaßnahmen an Verknüpfungspunkten und Park-and-Ride-Anlagen",
       "jahr": 2027,
       "betrag": 145188881
+    },
+    {
+      "kapitel": "0739",
+      "titel": "68301",
+      "zweckbestimmung": "Wirtschaftsförderung: weitere Projektförderung (Programmreserve)",
+      "jahr": 2027,
+      "betrag": 141670026
     },
     {
       "kapitel": "0604",
@@ -349,11 +349,11 @@
       "ok": true
     },
     {
-      "name": "2027: Haushaltsvolumen = Baseline + Summe K-02- bis K-05-Journal (Ausgaben)",
+      "name": "2027: Haushaltsvolumen = Baseline + Summe K-02- bis K-07-Journal (Ausgaben)",
       "ok": true
     },
     {
-      "name": "2027: Einnahmen = Baseline + Summe K-02- bis K-05-Journal (Einnahmen)",
+      "name": "2027: Einnahmen = Baseline + Summe K-02- bis K-07-Journal (Einnahmen)",
       "ok": true
     },
     {
@@ -405,11 +405,11 @@
       "ok": true
     },
     {
-      "name": "2028: Haushaltsvolumen = Baseline + Summe K-02- bis K-05-Journal (Ausgaben)",
+      "name": "2028: Haushaltsvolumen = Baseline + Summe K-02- bis K-07-Journal (Ausgaben)",
       "ok": true
     },
     {
-      "name": "2028: Einnahmen = Baseline + Summe K-02- bis K-05-Journal (Einnahmen)",
+      "name": "2028: Einnahmen = Baseline + Summe K-02- bis K-07-Journal (Einnahmen)",
       "ok": true
     },
     {
@@ -449,7 +449,7 @@
       "ok": true
     },
     {
-      "name": "K-02 bis K-05: Maßnahmenauswahl = Baseline + P01 + P02 + P03 + P04",
+      "name": "K-02 bis K-07: Maßnahmenauswahl = Baseline + P01 + P02 + P03 + P04 + P05",
       "ok": true
     },
     {
@@ -989,7 +989,7 @@
       "ok": true
     },
     {
-      "name": "K-04 2027: Versorgungspauschale 2070/63401 = Rechenkern § 4 VersFOG",
+      "name": "K-04 2027: Versorgungspauschale 2070/63401 = Rechenkern § 4 VersFOG (Stand vor K-07)",
       "ok": true
     },
     {
@@ -1001,7 +1001,7 @@
       "ok": true
     },
     {
-      "name": "K-04 2027: Wirtschaftsplan Versorgungsfonds: Einnahme Pauschale = Kernhaushalt 2070/634 01",
+      "name": "K-04 2027: Wirtschaftsplan Versorgungsfonds: Einnahme Pauschale = Kernhaushalt 2070/634 01 und 634 02",
       "ok": true
     },
     {
@@ -1085,7 +1085,7 @@
       "ok": true
     },
     {
-      "name": "K-04 2028: Versorgungspauschale 2070/63401 = Rechenkern § 4 VersFOG",
+      "name": "K-04 2028: Versorgungspauschale 2070/63401 = Rechenkern § 4 VersFOG (Stand vor K-07)",
       "ok": true
     },
     {
@@ -1097,7 +1097,7 @@
       "ok": true
     },
     {
-      "name": "K-04 2028: Wirtschaftsplan Versorgungsfonds: Einnahme Pauschale = Kernhaushalt 2070/634 01",
+      "name": "K-04 2028: Wirtschaftsplan Versorgungsfonds: Einnahme Pauschale = Kernhaushalt 2070/634 01 und 634 02",
       "ok": true
     },
     {
@@ -1321,6 +1321,30 @@
       "ok": true
     },
     {
+      "name": "VersPauschV § 2 Abs. 3: Rechnungszins des Rechenkerns = 3,96 % – Verordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 112 S. 2)",
+      "ok": true
+    },
+    {
+      "name": "VersPauschV § 3 Abs. 3 Nr. 2: Abschlag 2027 (übrige Personen) des Rechenkerns = 24,9 %",
+      "ok": true
+    },
+    {
+      "name": "VersPauschV § 3 Abs. 3 Nr. 1: Abschlag 2027 (seit 1.1.2027 berufene O/R) des Rechenkerns = 17,8 %",
+      "ok": true
+    },
+    {
+      "name": "VersPauschV § 3 Abs. 3 Nr. 2: Abschlag 2028 (übrige Personen) des Rechenkerns = 25,2 %",
+      "ok": true
+    },
+    {
+      "name": "VersPauschV § 3 Abs. 3 Nr. 1: Abschlag 2028 (seit 1.1.2027 berufene O/R) des Rechenkerns = 17,8 %",
+      "ok": true
+    },
+    {
+      "name": "VersPauschV § 1 Abs. 3: Nachzuführung 15.10.–31.12.2026 nur im Haushaltsjahr 2027 veranschlagt (2070/63402)",
+      "ok": true
+    },
+    {
       "name": "K-05 2027: Titeländerungen Steuern/FAG/BEZ + Entnahmen = Einnahmewirkung der Modellzeile P04",
       "ok": true
     },
@@ -1349,67 +1373,67 @@
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/01101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/01101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/01201 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/01201 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/01301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/01301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/01401 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/01401 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/01501 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/01501 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/01701 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/01701 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/05301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/05301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/09903 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/09903 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/05101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/05101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/06101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/06101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2001/01502 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2001/01502 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2002/21101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2002/21101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2002/21102 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2002/21102 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2002/21104 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2002/21104 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2002/21105 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2002/21105 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2027: 2002/21106 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2027: 2002/21106 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
@@ -1441,7 +1465,7 @@
       "ok": true
     },
     {
-      "name": "K-05 2027: Zuführung 919 02 nur, wenn alle kürzbaren Entnahmen entfallen sind (Endstand)",
+      "name": "K-05 2027: Zuführung 919 02 nur, wenn alle kürzbaren Entnahmen entfallen sind (Stand K-05)",
       "ok": true
     },
     {
@@ -1473,67 +1497,67 @@
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/01101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/01101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/01201 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/01201 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/01301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/01301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/01401 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/01401 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/01501 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/01501 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/01701 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/01701 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/05301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/05301 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/09903 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/09903 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/05101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/05101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/06101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/06101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2001/01502 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2001/01502 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2002/21101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2002/21101 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2002/21102 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2002/21102 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2002/21104 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2002/21104 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2002/21105 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2002/21105 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "K-05 2028: 2002/21106 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur",
+      "name": "K-05 2028: 2002/21106 = K-04-Ansatz + Simulationswirkung + FAG-Rückwirkung + Rechtskorrektur (Stand vor K-07)",
       "ok": true
     },
     {
@@ -1565,35 +1589,35 @@
       "ok": true
     },
     {
-      "name": "K-05 2028: Zuführung 919 02 nur, wenn alle kürzbaren Entnahmen entfallen sind (Endstand)",
+      "name": "K-05 2028: Zuführung 919 02 nur, wenn alle kürzbaren Entnahmen entfallen sind (Stand K-05)",
       "ok": true
     },
     {
-      "name": "K-05 2029: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "name": "K-05 2029: Finanzplanung (Stand K-05) ohne Deckungslücke und ohne Nettokreditaufnahme",
       "ok": true
     },
     {
-      "name": "K-05 2030: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "name": "K-05 2030: Finanzplanung (Stand K-05) ohne Deckungslücke und ohne Nettokreditaufnahme",
       "ok": true
     },
     {
-      "name": "K-05 2031: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "name": "K-05 2031: Finanzplanung (Stand K-05) ohne Deckungslücke und ohne Nettokreditaufnahme",
       "ok": true
     },
     {
-      "name": "K-05 2032: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "name": "K-05 2032: Finanzplanung (Stand K-05) ohne Deckungslücke und ohne Nettokreditaufnahme",
       "ok": true
     },
     {
-      "name": "K-05 2033: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "name": "K-05 2033: Finanzplanung (Stand K-05) ohne Deckungslücke und ohne Nettokreditaufnahme",
       "ok": true
     },
     {
-      "name": "K-05 2034: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "name": "K-05 2034: Finanzplanung (Stand K-05) ohne Deckungslücke und ohne Nettokreditaufnahme",
       "ok": true
     },
     {
-      "name": "K-05 2035: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "name": "K-05 2035: Finanzplanung (Stand K-05) ohne Deckungslücke und ohne Nettokreditaufnahme",
       "ok": true
     },
     {
@@ -1653,11 +1677,315 @@
       "ok": true
     },
     {
-      "name": "Einzelplan × Hauptgruppe = c0-v2 + Umgliederungsjournal (K-01) + Korrekturjournale (K-02 bis K-05)",
+      "name": "K-08: eindeutige Mittelgeber und Gruppierung (HG 2/3, 104 Mischangaben gesondert abgegrenzt)",
       "ok": true
     },
     {
-      "name": "Hauptgruppensummen = c0-v2 + dokumentierte K-02- bis K-05-Wirkung",
+      "name": "K-08: Anfangsbestand ohne Ticket-Nachzahlung",
+      "ok": true
+    },
+    {
+      "name": "K-08: keine Rücklagenfinanzierung der Ticket-Titel",
+      "ok": true
+    },
+    {
+      "name": "K-08: Altbestand ST für SPNV beim laufenden Betriebskostenausgleich",
+      "ok": true
+    },
+    {
+      "name": "K-08: Altbestand TH für SPNV beim laufenden Betriebskostenausgleich",
+      "ok": true
+    },
+    {
+      "name": "K-08: Ost-Anteile laut §§ 9 und 10 RegG",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: EP 10 HG 2 = Herkunft abzüglich Innenverrechnung plus Nettomehrbetrag und Nachzahlung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: Altanteil deckt Ländervergleich, Ersatz genau einmal",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: 1002/231 01 ohne §§ 5, 9 und 10 RegG",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: § 5 RegG nur 1002/231 11, getrennt von den §§ 9 und 10",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: Anlagen 1–4 abzüglich §-5-Prognose in Cent",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: Regionalisierung und zweckgleiche Altbestände passen getrennt in SPNV und Verbundfinanzierung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: B-01 nur nach Abschluss 2026, nur einmal",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: 1007/23171 Bundeszuweisung, TG 71, Jahresansatz plus B-01",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: 1007/23171 Journal und Nachzahlung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: 1007/68203 Eigenanteil ohne § 5 und ohne erneute Auszahlung für 2026",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: 1007/23172 Bundeszuweisung, TG 71, Jahresansatz plus B-01",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: 1007/23172 Journal und Nachzahlung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027: 1007/68202 Eigenanteil ohne § 5 und ohne erneute Auszahlung für 2026",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: EP 10 HG 2 = Herkunft abzüglich Innenverrechnung plus Nettomehrbetrag und Nachzahlung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: Altanteil deckt Ländervergleich, Ersatz genau einmal",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: 1002/231 01 ohne §§ 5, 9 und 10 RegG",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: § 5 RegG nur 1002/231 11, getrennt von den §§ 9 und 10",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: Anlagen 1–4 abzüglich §-5-Prognose in Cent",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: Regionalisierung und zweckgleiche Altbestände passen getrennt in SPNV und Verbundfinanzierung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: B-01 nur nach Abschluss 2026, nur einmal",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: 1007/23171 Bundeszuweisung, TG 71, Jahresansatz plus B-01",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: 1007/23171 Journal und Nachzahlung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: 1007/68203 Eigenanteil ohne § 5 und ohne erneute Auszahlung für 2026",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: 1007/23172 Bundeszuweisung, TG 71, Jahresansatz plus B-01",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: 1007/23172 Journal und Nachzahlung",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028: 1007/68202 Eigenanteil ohne § 5 und ohne erneute Auszahlung für 2026",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Maßnahmen (Einnahmen) + Entnahmen = Einnahmewirkung der Modellzeile P05",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Mehr- und Minderausgaben der Maßnahmen = Kosten − Einsparungen der Modellzeile P05",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Finanzfolge total_interest_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Finanzfolge credit_cash_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Finanzfolge appropriation_surplus_to_liquidity_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Finanzfolge reserve_draw_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: keine Kreditaufnahme und keine Deckungslücke",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: keine Entnahme aus der allgemeinen Rücklage zur Finanzierung einer Zuführung an die Liquiditätsrücklage",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Zuführung 919 02 nur, wenn alle kürzbaren Entnahmen entfallen sind",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Versorgungsfondsentnahme höchstens wie nach K-04 (§ 6 Abs. 1 VersFOG)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: allgemeine Rücklage nicht unter der Mindestliquidität",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Maßnahmen (Einnahmen) + Entnahmen = Einnahmewirkung der Modellzeile P05",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Mehr- und Minderausgaben der Maßnahmen = Kosten − Einsparungen der Modellzeile P05",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Finanzfolge total_interest_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Finanzfolge credit_cash_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Finanzfolge appropriation_surplus_to_liquidity_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Finanzfolge reserve_draw_eur = Solverdifferenz Gesamtlauf gegenüber P01–P04",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: keine Kreditaufnahme und keine Deckungslücke",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: keine Entnahme aus der allgemeinen Rücklage zur Finanzierung einer Zuführung an die Liquiditätsrücklage",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Zuführung 919 02 nur, wenn alle kürzbaren Entnahmen entfallen sind",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Versorgungsfondsentnahme höchstens wie nach K-04 (§ 6 Abs. 1 VersFOG)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: allgemeine Rücklage nicht unter der Mindestliquidität",
+      "ok": true
+    },
+    {
+      "name": "K-07 2029: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "ok": true
+    },
+    {
+      "name": "K-07 2030: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "ok": true
+    },
+    {
+      "name": "K-07 2031: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "ok": true
+    },
+    {
+      "name": "K-07 2032: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "ok": true
+    },
+    {
+      "name": "K-07 2033: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "ok": true
+    },
+    {
+      "name": "K-07 2034: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "ok": true
+    },
+    {
+      "name": "K-07 2035: Finanzplanung (Endstand) ohne Deckungslücke und ohne Nettokreditaufnahme",
+      "ok": true
+    },
+    {
+      "name": "K-07: Minderentnahme der allgemeinen Rücklage 2027 = Planüberschuss nach Maßnahmen und Entnahmen (nicht negativ)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: L-02 summenneutral (Gegenfinanzierung aus vorhandenem Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: L-02 summenneutral (Gegenfinanzierung aus vorhandenem Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: L-04 summenneutral (Gegenfinanzierung aus vorhandenem Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: L-04 summenneutral (Gegenfinanzierung aus vorhandenem Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: L-07 summenneutral (Gegenfinanzierung aus vorhandenem Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: L-07 summenneutral (Gegenfinanzierung aus vorhandenem Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: Schwammstadt-Finanzhilfen Einnahme 0321/331 91 = Weiterleitung 0321/883 91",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: Schwammstadt-Finanzhilfen Einnahme 0321/331 91 = Weiterleitung 0321/883 91",
+      "ok": true
+    },
+    {
+      "name": "K-07 2027: FKA/BEZ-Rückwirkung der Dienstrechtsneuordnung = FAG-Rechenkern (Zuschlag, BEZ, Gemeinde-BEZ, Gemeindeanteil Berlin)",
+      "ok": true
+    },
+    {
+      "name": "K-07 2028: FKA/BEZ-Rückwirkung der Dienstrechtsneuordnung = FAG-Rechenkern (Zuschlag, BEZ, Gemeinde-BEZ, Gemeindeanteil Berlin)",
+      "ok": true
+    },
+    {
+      "name": "K-07: keine Maßnahme doppelt, jede Buchung mit Herkunft O/D/S/P",
+      "ok": true
+    },
+    {
+      "name": "K-07: VE-Fälligkeiten nur nach dem Bindungsjahr und in Höhe der VE",
+      "ok": true
+    },
+    {
+      "name": "K-07: keine negativen Titel",
+      "ok": true
+    },
+    {
+      "name": "K-07: archivierte Quellen (Bundeshaushalt 2027, Normpakete, Bundesrecht) unverändert (SHA-256)",
+      "ok": true
+    },
+    {
+      "name": "Einzelplan × Hauptgruppe = c0-v2 + Umgliederungsjournal (K-01) + Korrekturjournale (K-02 bis K-07)",
+      "ok": true
+    },
+    {
+      "name": "Hauptgruppensummen = c0-v2 + dokumentierte K-02- bis K-07-Wirkung",
       "ok": true
     },
     {
@@ -1833,39 +2161,451 @@
       "ok": true
     },
     {
-      "name": "F04 2027: Einnahmewirkung im Titelplan",
+      "name": "F04 2027: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "F04 2028: Einnahmewirkung im Titelplan",
+      "name": "F04 2028: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "F09 2027: Einnahmewirkung im Titelplan",
+      "name": "F09 2027: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "F10 2027: Einnahmewirkung im Titelplan",
+      "name": "F10 2027: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "F13 2027: Einnahmewirkung im Titelplan",
+      "name": "F13 2027: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "F09 2028: Einnahmewirkung im Titelplan",
+      "name": "F09 2028: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "F10 2028: Einnahmewirkung im Titelplan",
+      "name": "F10 2028: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
-      "name": "F13 2028: Einnahmewirkung im Titelplan",
+      "name": "F13 2028: Einnahmewirkung im Titelplan (Stand vor K-07)",
       "ok": true
     },
     {
       "name": "Keine stillschweigend gestrichenen Projekte (Optionen ohne Ansatz gekennzeichnet)",
+      "ok": true
+    },
+    {
+      "name": "Normtext 2027: Finanzausgleichsmasse HG § 9 Abs. 1 = FAMG § 1 = Übersicht kommunaler Bereich (innerhalb des Finanzausgleichs)",
+      "ok": true
+    },
+    {
+      "name": "Normtext 2028: Finanzausgleichsmasse HG § 9 Abs. 1 = FAMG § 2 = Übersicht kommunaler Bereich (innerhalb des Finanzausgleichs)",
+      "ok": true
+    },
+    {
+      "name": "Normtext: HG § 9 Abs. 1 und FAMG ohne Tausenderpunkte (HdR Rn. 342)",
+      "ok": true
+    },
+    {
+      "name": "Normtext: HG § 9 Abs. 1 nennt die Erstattungen nach § 10a OstFlüAG außerhalb der Finanzausgleichsmasse",
+      "ok": true
+    },
+    {
+      "name": "GWP: Festlegungsnummern eindeutig",
+      "ok": true
+    },
+    {
+      "name": "GWP: Rechtswirkung jeder Festlegung nach § 9 Abs. 1 WPGG bestimmt",
+      "ok": true
+    },
+    {
+      "name": "GWP: verbindliche Planaufträge mit Adressat, Gegenstand, Ergebnis und Zeitraum (§ 9 Abs. 2 WPGG)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Mindestinhalt nach § 8 Nr. 1 bis 16 WPGG abgedeckt",
+      "ok": true
+    },
+    {
+      "name": "GWP: jedes Vorhaben des Projektregisters genau einer Festlegung zugeordnet",
+      "ok": true
+    },
+    {
+      "name": "GWP: keine Doppelzuordnung eines Titels zu zwei Festlegungen",
+      "ok": true
+    },
+    {
+      "name": "GWP: jede Kapitel-, Gruppen- und Zweckzuordnung trifft veranschlagte Titel",
+      "ok": true
+    },
+    {
+      "name": "GWP: keine leere Haushaltszuordnung (Festlegung mit Haushaltsbezug ohne Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Haushaltsbeträge 2027/2028 = Titelplan (Projekt- und Kapitelsummen)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Investitionsprogramm 2027/2028 = Ansätze der Vorhaben im Titelplan",
+      "ok": true
+    },
+    {
+      "name": "GWP 2027: zugeordnete + nicht planbezogene Ansätze = Haushaltsvolumen",
+      "ok": true
+    },
+    {
+      "name": "GWP 2027: zugeordnete Ansätze höchstens Ausgaben insgesamt",
+      "ok": true
+    },
+    {
+      "name": "GWP 2028: zugeordnete + nicht planbezogene Ansätze = Haushaltsvolumen",
+      "ok": true
+    },
+    {
+      "name": "GWP 2028: zugeordnete Ansätze höchstens Ausgaben insgesamt",
+      "ok": true
+    },
+    {
+      "name": "GWP: Finanzplanung 2029–2031 nur für Vorhabenzuordnungen (Projektion, keine Ermächtigung)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Finanzplanung 2029–2031 der Festlegungen höchstens Ausgaben der Finanzplanung",
+      "ok": true
+    },
+    {
+      "name": "GWP: Unternehmensinvestitionen ohne Doppelzählung der Mittel des Staatshaushalts",
+      "ok": true
+    },
+    {
+      "name": "GWP 2027: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2028: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2029: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2030: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2031: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Unternehmensschlüssel der Vorhaben in der Wirtschaftsplanübersicht",
+      "ok": true
+    },
+    {
+      "name": "GWP: Investitionsausgaben der Unternehmensvorhaben vollständig im Investitionsprogramm",
+      "ok": true
+    },
+    {
+      "name": "GWP: Vorhaben der Landesunternehmen im Projektregister",
+      "ok": true
+    },
+    {
+      "name": "GWP: jedes Vorhaben einer Festlegung zugeordnet; Stufe 1/2 = priorisiertes Vorhaben, Stufe 3 = Orientierungswert",
+      "ok": true
+    },
+    {
+      "name": "GWP: jedes priorisierte Investitionsvorhaben im Investitionsprogramm",
+      "ok": true
+    },
+    {
+      "name": "GWP: Planindikatoren eindeutig und einer Festlegung zugeordnet",
+      "ok": true
+    },
+    {
+      "name": "GWP: jede verbindliche Zielkennzahl mit Planindikator",
+      "ok": true
+    },
+    {
+      "name": "GWP: Planindikatoren verbindlicher Zielkennzahlen verbindlich; Herabstufung nur zum Orientierungswert",
+      "ok": true
+    },
+    {
+      "name": "GWP: Planindikatoren mit Angaben nach § 57 Abs. 2 WPGG und Werten 2027–2031",
+      "ok": true
+    },
+    {
+      "name": "GWP: Staatssekretariate mit amtlichem Namen",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0302 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0321,0322,0329 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0408 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0430,0431,0432,0433,0434,0435,0436,0437,0438,0439,0440,0441,0442,0443,0444,0445,0446 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0704 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0730,0731,0732,0739 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0805 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0810,0811,0812,0819 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0903 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0910,0911,0919 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0923,1411 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1002 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1304 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1703 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1910,1911,1912 HG 7",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 2070,2071 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 2072 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0321,0322,0329 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0430,0431,0432,0433,0434,0435,0436,0437,0438,0439,0440,0441,0442,0443,0444,0445,0446 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0730,0731,0732,0739 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0903 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0910,0911,0919 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0923,1411 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 1703 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 1910,1911,1912 HG 7",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 2070,2071 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 2072 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "2027: VE am Titel (Summe ve_eur) = Übersicht der Verpflichtungsermächtigungen (§ 5 Abs. 1 HG)",
+      "ok": true
+    },
+    {
+      "name": "2028: VE am Titel (Summe ve_eur) = Übersicht der Verpflichtungsermächtigungen (§ 5 Abs. 1 HG)",
+      "ok": true
+    },
+    {
+      "name": "§ 16 LHO: VE nach Titel, Bindungsjahr und Zahlungsjahr",
+      "ok": true
+    },
+    {
+      "name": "VE nur an Ausgabetiteln mit Ansatz (fachlich zuständiger Titel)",
       "ok": true
     },
     {
@@ -1903,10 +2643,790 @@
     {
       "name": "Bundesrecht: Herkunft, nichtnegative Eurobeträge und finanzierte Bestandsarbeit je Titel",
       "ok": true
+    },
+    {
+      "name": "2027: Verwendungsplan nur mit aktiven Entnahmetiteln des Kapitels 2007",
+      "ok": true
+    },
+    {
+      "name": "2027: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/234 01",
+      "ok": true
+    },
+    {
+      "name": "2027: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/356 01",
+      "ok": true
+    },
+    {
+      "name": "2027: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/356 02",
+      "ok": true
+    },
+    {
+      "name": "2027: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/359 02",
+      "ok": true
+    },
+    {
+      "name": "2027: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/359 03",
+      "ok": true
+    },
+    {
+      "name": "2028: Verwendungsplan nur mit aktiven Entnahmetiteln des Kapitels 2007",
+      "ok": true
+    },
+    {
+      "name": "2028: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/234 01",
+      "ok": true
+    },
+    {
+      "name": "2028: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/356 01",
+      "ok": true
+    },
+    {
+      "name": "2028: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/356 02",
+      "ok": true
+    },
+    {
+      "name": "2028: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/359 02",
+      "ok": true
+    },
+    {
+      "name": "2028: Verwendungsplan veranschlagt je Einnahmetitel = Titel 2007/359 03",
+      "ok": true
+    },
+    {
+      "name": "Rücklagen- und Fondsentnahmen (Gruppen 356, 359) nur im Kapitel 2007",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan: eindeutige Zeilen nach Kapitel, Art, Gruppe, Amt, Mittelherkunft und Vermerk",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan: Status, Amts- oder Funktionsbezeichnung und Herkunft",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan: beide Jahre, Veränderungen und ganze Stellen",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan: A/B und W nur im Bestand, Wegfall oder Umwandlung",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan: Besoldungsordnung O mit Amtswertigkeit und Fachlaufbahn",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan: TV-L-Entgeltgruppen belegt",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan: Umwandlungen innerhalb der Zielgruppe und des Kapitels",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: alle Kapitel mit Bezügen, Entgelten oder nicht aufgeteilten Personalausgaben",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: Richtkosten je Kapitel und Gruppe innerhalb der Ansätze 422, 428, 429",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: Zeitanteile und Kostensätze",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: Richter:innen in Gerichtskapiteln",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: Staatsanwält:innen nur im Kapitel 0511",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: P-06 zeitanteilige Ausbildungsplätze ohne zusätzliche Einsatzkohorte",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: reguläre Polizeiausbildung im Kapitel 1305",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2027: zusätzliche Ausbildung und befristete Entlastung aus der Sicherheitsreform",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: alle Kapitel mit Bezügen, Entgelten oder nicht aufgeteilten Personalausgaben",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: Richtkosten je Kapitel und Gruppe innerhalb der Ansätze 422, 428, 429",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: Zeitanteile und Kostensätze",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: Richter:innen in Gerichtskapiteln",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: Staatsanwält:innen nur im Kapitel 0511",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: P-06 zeitanteilige Ausbildungsplätze ohne zusätzliche Einsatzkohorte",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: reguläre Polizeiausbildung im Kapitel 1305",
+      "ok": true
+    },
+    {
+      "name": "Stellenplan 2028: zusätzliche Ausbildung und befristete Entlastung aus der Sicherheitsreform",
+      "ok": true
+    },
+    {
+      "name": "K-09 ku aus unbesetzten und frei werdenden Stellen derselben Zeile",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: eindeutige Personalgruppen",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Köpfe 2024",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Statistik bis Stellenobergrenze",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Umbuchungen und Ausbildung saldiert",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Fortführung nur im Bestand",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Jahresbedarf und Finanzierung",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Deckung je Kapitel und Bezügegruppe",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Stellen je Kapitel und Bezügegruppe",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2027: Vergleichsbestand je Kapitel",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: eindeutige Personalgruppen",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Köpfe 2024",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Statistik bis Stellenobergrenze",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Umbuchungen und Ausbildung saldiert",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Fortführung nur im Bestand",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Jahresbedarf und Finanzierung",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Deckung je Kapitel und Bezügegruppe",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Stellen je Kapitel und Bezügegruppe",
+      "ok": true
+    },
+    {
+      "name": "K-09 Personal 2028: Vergleichsbestand je Kapitel",
+      "ok": true
+    },
+    {
+      "name": "K-09 FAG: je ein Jahresbetrag pro Nummer und Titel",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 § 35b: jede Nummer entspricht dem Titel",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 § 3: Masse nach allen Vorwegentnahmen und Schlüsseln",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 Untersetzung ohne Überbuchung",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 Mindestvolumen Brandschutz",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 § 35b: jede Nummer entspricht dem Titel",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 § 3: Masse nach allen Vorwegentnahmen und Schlüsseln",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 Untersetzung ohne Überbuchung",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 Mindestvolumen Brandschutz",
+      "ok": true
+    },
+    {
+      "name": "K-10 Kapitaldeckung 2027",
+      "ok": true
+    },
+    {
+      "name": "K-10 Kapitaldeckung 2028",
+      "ok": true
+    },
+    {
+      "name": "K-10 Kapitaldeckung 2029",
+      "ok": true
+    },
+    {
+      "name": "K-10 Kapitaldeckung 2030",
+      "ok": true
+    },
+    {
+      "name": "K-10 Kapitaldeckung 2031",
+      "ok": true
+    },
+    {
+      "name": "GWP: Festlegungsnummern eindeutig",
+      "ok": true
+    },
+    {
+      "name": "GWP: Rechtswirkung jeder Festlegung nach § 9 Abs. 1 WPGG bestimmt",
+      "ok": true
+    },
+    {
+      "name": "GWP: verbindliche Planaufträge mit Adressat, Gegenstand, Ergebnis und Zeitraum (§ 9 Abs. 2 WPGG)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Mindestinhalt nach § 8 Nr. 1 bis 16 WPGG abgedeckt",
+      "ok": true
+    },
+    {
+      "name": "GWP: jedes Vorhaben des Projektregisters genau einer Festlegung zugeordnet",
+      "ok": true
+    },
+    {
+      "name": "GWP: keine Doppelzuordnung eines Titels zu zwei Festlegungen",
+      "ok": true
+    },
+    {
+      "name": "GWP: jede Kapitel-, Gruppen- und Zweckzuordnung trifft veranschlagte Titel",
+      "ok": true
+    },
+    {
+      "name": "GWP: keine leere Haushaltszuordnung (Festlegung mit Haushaltsbezug ohne Ansatz)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Haushaltsbeträge 2027/2028 = Titelplan (Projekt- und Kapitelsummen)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Investitionsprogramm 2027/2028 = Ansätze der Vorhaben im Titelplan",
+      "ok": true
+    },
+    {
+      "name": "GWP 2027: zugeordnete + nicht planbezogene Ansätze = Haushaltsvolumen",
+      "ok": true
+    },
+    {
+      "name": "GWP 2027: zugeordnete Ansätze höchstens Ausgaben insgesamt",
+      "ok": true
+    },
+    {
+      "name": "GWP 2028: zugeordnete + nicht planbezogene Ansätze = Haushaltsvolumen",
+      "ok": true
+    },
+    {
+      "name": "GWP 2028: zugeordnete Ansätze höchstens Ausgaben insgesamt",
+      "ok": true
+    },
+    {
+      "name": "GWP: Finanzplanung 2029–2031 nur für Vorhabenzuordnungen (Projektion, keine Ermächtigung)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Finanzplanung 2029–2031 der Festlegungen höchstens Ausgaben der Finanzplanung",
+      "ok": true
+    },
+    {
+      "name": "GWP: Unternehmensinvestitionen ohne Doppelzählung der Mittel des Staatshaushalts",
+      "ok": true
+    },
+    {
+      "name": "GWP 2027: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2028: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2029: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2030: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP 2031: öffentliches Investitionsvolumen = Staatshaushalt + ergänzende Unternehmensmittel (einmal gezählt)",
+      "ok": true
+    },
+    {
+      "name": "GWP: Unternehmensschlüssel der Vorhaben in der Wirtschaftsplanübersicht",
+      "ok": true
+    },
+    {
+      "name": "GWP: Investitionsausgaben der Unternehmensvorhaben vollständig im Investitionsprogramm",
+      "ok": true
+    },
+    {
+      "name": "GWP: Vorhaben der Landesunternehmen im Projektregister",
+      "ok": true
+    },
+    {
+      "name": "GWP: jedes Vorhaben einer Festlegung zugeordnet; Stufe 1/2 = priorisiertes Vorhaben, Stufe 3 = Orientierungswert",
+      "ok": true
+    },
+    {
+      "name": "GWP: jedes priorisierte Investitionsvorhaben im Investitionsprogramm",
+      "ok": true
+    },
+    {
+      "name": "GWP: Planindikatoren eindeutig und einer Festlegung zugeordnet",
+      "ok": true
+    },
+    {
+      "name": "GWP: jede verbindliche Zielkennzahl mit Planindikator",
+      "ok": true
+    },
+    {
+      "name": "GWP: Planindikatoren verbindlicher Zielkennzahlen verbindlich; Herabstufung nur zum Orientierungswert",
+      "ok": true
+    },
+    {
+      "name": "GWP: Planindikatoren mit Angaben nach § 57 Abs. 2 WPGG und Werten 2027–2031",
+      "ok": true
+    },
+    {
+      "name": "GWP: Staatssekretariate mit amtlichem Namen",
+      "ok": true
+    },
+    {
+      "name": "K-09 FAG: je ein Jahresbetrag pro Nummer und Titel",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 § 35b: jede Nummer entspricht dem Titel",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 § 3: Masse nach allen Vorwegentnahmen und Schlüsseln",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 Untersetzung ohne Überbuchung",
+      "ok": true
+    },
+    {
+      "name": "K-09 2027 Mindestvolumen Brandschutz",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 § 35b: jede Nummer entspricht dem Titel",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 § 3: Masse nach allen Vorwegentnahmen und Schlüsseln",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 Untersetzung ohne Überbuchung",
+      "ok": true
+    },
+    {
+      "name": "K-09 2028 Mindestvolumen Brandschutz",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0302 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0321,0322,0329 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0408 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0430,0431,0432,0433,0434,0435,0436,0437,0438,0439,0440,0441,0442,0443,0444,0445,0446 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0704 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0730,0731,0732,0739 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0805 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0810,0811,0812,0819 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0903 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0910,0911,0919 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 0923,1411 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1002 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1304 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1703 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 1910,1911,1912 HG 7",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 2070,2071 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 Verwendung der Entnahmen 2072 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 einnahmen: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ausgaben: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2027 ve: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0321,0322,0329 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0430,0431,0432,0433,0434,0435,0436,0437,0438,0439,0440,0441,0442,0443,0444,0445,0446 HG 6",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0730,0731,0732,0739 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0903 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0910,0911,0919 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 0923,1411 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 1703 HG 8",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 1910,1911,1912 HG 7",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 2070,2071 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 Verwendung der Entnahmen 2072 HG 4",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 einnahmen: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ausgaben: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: Titel = Gesamtplan bzw. VE-Übersicht",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: einzelplaene vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: kapitel vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: gruppierung vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: funktionen vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "K-08 2028 ve: haushaltsquerschnitt vollständig, eindeutig und titelgenau",
+      "ok": true
+    },
+    {
+      "name": "2027: VE am Titel (Summe ve_eur) = Übersicht der Verpflichtungsermächtigungen (§ 5 Abs. 1 HG)",
+      "ok": true
+    },
+    {
+      "name": "2028: VE am Titel (Summe ve_eur) = Übersicht der Verpflichtungsermächtigungen (§ 5 Abs. 1 HG)",
+      "ok": true
+    },
+    {
+      "name": "§ 16 LHO: VE nach Titel, Bindungsjahr und Zahlungsjahr",
+      "ok": true
+    },
+    {
+      "name": "VE nur an Ausgabetiteln mit Ansatz (fachlich zuständiger Titel)",
+      "ok": true
+    },
+    {
+      "name": "K-10 2027 einnahmen",
+      "ok": true
+    },
+    {
+      "name": "K-10 2027 ausgaben",
+      "ok": true
+    },
+    {
+      "name": "K-10 2027 gebuehren",
+      "ok": true
+    },
+    {
+      "name": "K-10 2027 zuweisungen",
+      "ok": true
+    },
+    {
+      "name": "K-10 2028 einnahmen",
+      "ok": true
+    },
+    {
+      "name": "K-10 2028 ausgaben",
+      "ok": true
+    },
+    {
+      "name": "K-10 2028 gebuehren",
+      "ok": true
+    },
+    {
+      "name": "K-10 2028 zuweisungen",
+      "ok": true
+    },
+    {
+      "name": "K-10 HG 0 Ausgangsvergleich",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: Freitext-Ergänzung ohne interne Kennungen, Pfade und Arbeitsvermerke",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: jeder Haushaltsvermerk in der Freitext-Klassifikation (Portalkopie oder Ergänzung)",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: jede Erläuterung in der Freitext-Klassifikation (Portalkopie oder Ergänzung)",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: jede Rechtsgrundlage in der Freitext-Klassifikation (Portalkopie oder Ergänzung)",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: jeder Finanzierungsvermerk in der Freitext-Klassifikation (Portalkopie oder Ergänzung)",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: jedes Vorhaben mit öffentlicher Fassung",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: Titelzahl der Einzelplanübersicht = veröffentlichte Titel",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: Titelzahl der Kapitelübersicht = veröffentlichte Titel",
+      "ok": true
+    },
+    {
+      "name": "Öffentliche Ausgabe: Kapitel 1306 nur mit den Hauptgruppen-Titeln gezählt (§ 6 Abs. 6 HG)",
+      "ok": true
     }
   ],
   "pruefstand": {
-    "bestanden": 400,
-    "gesamt": 400
+    "bestanden": 780,
+    "gesamt": 780
   }
 }

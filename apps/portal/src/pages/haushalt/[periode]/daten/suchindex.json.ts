@@ -33,6 +33,8 @@ import { getVisibleSnapshotPeriods, type Haushaltsperiode } from '../../../../li
 import {
   loadEinzelplaene,
   loadGesamtplan,
+  loadGesetze,
+  loadFinanzierung,
   loadKapitel,
   loadProjekte,
   loadTitelForPlan,
@@ -208,8 +210,31 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
       t: route.title.replace(` – ${periode.bezeichnung}`, ''),
       u: route.path,
       d: route.description,
-      w: route.searchText ?? '',
+      w: route.path === `${periodeUrl}downloads/` ? 'Download Haushaltsplan PDF XLSX Arbeitsmappe CSV JSON' : route.searchText ?? '',
     }));
+
+  const unterlagen = loadGesetze(id).dokumente;
+  for (const d of unterlagen) {
+    if (!d.datei) continue;
+    const entwurf = d.art === 'gesetzentwurf';
+    seiten.push({
+      t: d.nr === '14' ? `Planfristgesetz – ${d.titel}` : d.titel,
+      u: `${periodeUrl}downloads/#vorlage-${d.datei.slice(0, -4).toLowerCase()}`,
+      d: `${entwurf ? 'Gesetzentwurf' : 'Begleitunterlage'} zum ${periode.bezeichnung} (PDF)`,
+      w: d.datei.replaceAll('-', ' '),
+    });
+  }
+
+  const anlagen = loadFinanzierung(id);
+  for (const [vorhanden, t, pfad, d] of [
+    [anlagen.finanzausgleich, 'Kommunaler Finanzausgleich', 'finanzierung/#finanzausgleich', 'Verwendungen und Bemessung der Zuweisungen an die Kommunen'],
+    [anlagen.berlin, 'Berliner Gemeinde- und Landesanteile', 'finanzierung/#berlin', 'Steueranteile und gesondert abgerechnete Aufträge der Stadt Berlin'],
+    [anlagen.durchlaufend, 'Durchlaufende Posten', 'finanzierung/#durchlaufende-posten', 'Einnahmen und Weiterleitungen für Dritte'],
+    [anlagen.handel, 'Versorgungsaufträge der Handelsorganisation Ost', 'ruecklagen/#versorgungsauftraege', 'Kosten und Ausgleich bei der HO'],
+    [anlagen.wohnen, 'Gemeingut Wohnen', 'ruecklagen/#wohnungswirtschaft', 'Eigenmittel und Modernisierung von Wohnungen'],
+  ] as const) {
+    if (vorhanden?.length) seiten.push({ t, u: periodeUrl + pfad, d, w: '' });
+  }
 
   return {
     schema: 'haushalt-suchindex/1',
