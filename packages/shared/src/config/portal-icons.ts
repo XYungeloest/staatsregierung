@@ -14,7 +14,7 @@ import Rss from '@lucide/astro/icons/rss';
 import CalendarDays from '@lucide/astro/icons/calendar-days';
 import BookOpenText from '@lucide/astro/icons/book-open-text';
 import Hand from '@lucide/astro/icons/hand';
-import Accessibility from '@lucide/astro/icons/accessibility';
+import Accessibility from '@lucide/astro/icons/person-wheelchair-mobility';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 

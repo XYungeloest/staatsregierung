@@ -19,7 +19,7 @@ const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 // Die Encoderparameter und die gebündelte Version bleiben auch für die lesende Prüfung
 // eindeutig. Bereits geprüfte Varianten aus früheren Encodern behalten ihre eigenen Hashes.
-const toolchain = { sharp: '0.35.5', vips: '8.18.7' };
+const toolchain = { sharp: '0.35.6', vips: '8.18.8' };
 const imageRecipe = digest(JSON.stringify({ ...toolchain, rotate: true, formats }));
 
 async function atomicWrite(file, bytes) {
