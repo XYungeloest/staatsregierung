@@ -3,7 +3,7 @@
   "title": "Kommunen, Regionen & Berlin",
   "pageType": "application",
   "application": "territory",
-  "teaser": "Am 21. März 2027 wählen die Bürger:innen erstmals ihre Bezirkstage. In der Gebietssuche finden Sie den Bezirk und den Kreis Ihrer Gemeinde.",
+  "teaser": "Am 21. März 2027 wählen die Bürger:innen in 13 Bezirken erstmals ihre Bezirkstage. In der Gebietssuche finden Sie den Bezirk und den Kreis Ihrer Gemeinde.",
   "status": "in-umsetzung",
   "cluster": "infrastruktur-wohnen",
   "priority": 92,
@@ -32,7 +32,7 @@
     "Seit dem 1. August 2026 ist der Freistaat in 14 Bezirke gegliedert. Für die erste Wahl der Bezirkstage steht der Termin jetzt fest."
   ],
   "naechsteSchritte": [
-    "Am Sonntag, dem 21. März 2027, werden die Bezirkstage gewählt. In den neu gebildeten Landkreisen und kreisfreien Städten finden in der Regel am selben Tag auch die Kreistags- und Stadtratswahlen statt.",
+    "Am Sonntag, dem 21. März 2027, werden die Bezirkstage gewählt. In den neu gebildeten Landkreisen und kreisfreien Städten finden in der Regel am selben Tag auch die Kreistags- und Stadtratswahlen statt. In Berlin übernimmt der Stadtrat die Aufgaben des Bezirkstags. Dort wird keine zusätzliche Vertretung gewählt.",
     "Der 15-Punkte-Plan II sieht vor, den kommunalen Finanzausgleich zu reformieren, einen Fonds für kommunale Souveränität zu prüfen und die soziale Infrastruktur vor Ort zu erfassen."
   ],
   "impacts": [
@@ -50,6 +50,16 @@
       "date": "2026-08-01",
       "label": "Neue Kreis- und Bezirksstruktur wird wirksam",
       "note": "Vierzehn Bezirke bilden seitdem den geltenden Gebietsstand."
+    },
+    {
+      "date": "2026-12-21",
+      "label": "Frist für die örtlichen Wahlbekanntmachungen",
+      "note": "Die Veröffentlichung im Staatsanzeiger ersetzt die örtliche Bekanntmachung nicht. In kreisfreien Städten ist vorher zu prüfen, ob die bisherige Wahlperiode weiterläuft."
+    },
+    {
+      "date": "2027-01-14",
+      "label": "Wahlvorschläge bis 18 Uhr",
+      "note": "Wahlvorschläge können ab dem Tag nach der jeweiligen örtlichen Bekanntmachung eingereicht werden. Sie müssen bis zum 14. Januar 2027 um 18 Uhr beim Vorsitz des zuständigen Wahlausschusses eingehen."
     },
     {
       "date": "2027-03-21",
@@ -115,6 +125,11 @@
       "label": "Wahltagsverordnung zur ersten Bezirkstagswahl",
       "normSlug": "wahltagsverordnung-erste-bezirkstagswahl",
       "note": "Die erste Wahl der Bezirkstage findet am Sonntag, 21. März 2027 statt. Am selben Tag werden in der Regel auch die Kreistage und Stadträte der neu gebildeten Landkreise und kreisfreien Städte gewählt."
+    },
+    {
+      "label": "Wahlerlass 2027",
+      "normSlug": "wahlerlass-2027",
+      "note": "Wahlvorschläge können ab dem Tag nach der örtlichen Bekanntmachung bis zum 14. Januar 2027 um 18 Uhr eingereicht werden. Die Anlage enthält ein Muster für die örtliche Bekanntmachung."
     }
   ],
   "faq": [

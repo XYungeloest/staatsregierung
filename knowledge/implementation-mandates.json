@@ -24,15 +24,15 @@
   "verfallen": "Kann-Befugnis, deren Zeitfenster am Stichtag abgelaufen ist; nur zur Nachvollziehbarkeit geführt."
  },
  "totals": {
-  "open": 2059,
+  "open": 2067,
   "duplicates": 389,
   "listedByTier": {
    "ueberfaellig": 35,
-   "fristgebunden": 113,
+   "fristgebunden": 117,
    "rechtsetzung": 172,
    "ermaechtigung": 215,
    "vollzug": 611,
-   "nicht-pruefbar": 520,
+   "nicht-pruefbar": 524,
    "verfallen": 4
   }
  },
@@ -1288,9 +1288,10 @@
     "ostdeutsches-kreis-und-bezirksneuordnungsgesetz § 16 Abs. 4 und 6",
     "kommunalwahlgesetz §§ 56a bis 56d (Fassung 2026-07-21)",
     "source-ogvbl-2026-110",
-    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json",
+    "StAnzO. 2026 Nr. 83, Abschnitte I bis III"
    ],
-   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Eine durchgeführte Wahl ist damit noch nicht belegt.",
+   "note": "In 13 Bezirken wird am 21. März 2027 gewählt. In Berlin nimmt der Stadtrat die Aufgaben des Bezirkstags wahr. In kreisfreien Städten ist die Fortführung der bisherigen Wahlperiode zu prüfen. Örtliche Bekanntmachungen, Wahldurchführung und Ergebnisse bedürfen gesonderter Nachweise.",
    "quote": "Die Wahlperiode beträgt fünf Jahre. Sie endet mit dem Zusammentreten des neu gewählten Bezirkstags."
   },
   {
@@ -14790,9 +14791,10 @@
    "deadlineDate": "",
    "status": "offen",
    "evidence": [
-    "haushaltsgesetz-2023-2024"
+    "haushaltsgesetz-2023-2024",
+    "StAnzO. 2026 Nr. 83, Abschnitt IV"
    ],
-   "note": "Die Kostenübernahme ist haushaltsrechtlich nicht belegt.",
+   "note": "Der Wahlerlass verlangt einen gesonderten Nachweis der zusätzlich entstandenen Wahlkosten. Der örtliche Vollzug ist gesondert nachzuweisen.",
    "quote": "Die Kosten der ersten Bezirkstagswahl trägt der Freistaat Ostdeutschland, soweit sie nicht zugleich Kosten einer allgemeinen Kommunalwahl sind."
   },
   {
@@ -25576,9 +25578,10 @@
    "status": "nicht-pruefbar",
    "evidence": [
     "kommunalwahlgesetz",
-    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json",
+    "StAnzO. 2026 Nr. 83, Abschnitt II"
    ],
-   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Die örtliche Einteilung der Wahlkreise und Wahlbezirke ist gesondert nachzuweisen.",
+   "note": "Der Ausschussvorsitz veranlasst die Feststellung der Wahlkreise. Die Gemeinden bilden die Wahlbezirke. Der örtliche Vollzug ist gesondert nachzuweisen.",
    "quote": "Die Wahl wird in Wahlkreisen durchgeführt. Bei der Abgrenzung der Wahlkreise sollen die Grenzen der Landkreise, der kreisfreien Städte und der Gemeinden, die örtlichen Verhältnisse und der räumliche Zusammenhang berücksichtigt werden."
   },
   {
@@ -25597,9 +25600,10 @@
    "status": "nicht-pruefbar",
    "evidence": [
     "kommunalwahlgesetz",
-    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json",
+    "StAnzO. 2026 Nr. 83, Abschnitt II"
    ],
-   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Die Bildung der örtlichen Wahlorgane ist gesondert nachzuweisen.",
+   "note": "Der Wahlerlass bezeichnet den Vorsitz im Bezirkswahlausschuss in der Übergangszeit. Der örtliche Vollzug ist gesondert nachzuweisen.",
    "quote": "Wahlorgane sind der Bezirkswahlausschuss, der Vorsitzende des Bezirkswahlausschusses und die Wahlvorstände."
   },
   {
@@ -35654,7 +35658,7 @@
    "deadlineDate": "2027-01-15",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 15.10.2026",
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-17",
    "status": "teilweise",
    "sourceRefs": [
     {
@@ -35666,13 +35670,19 @@
      "sourceId": "source-ogvbl-2026-109",
      "locator": "§ 1, § 2 Absatz 2 Satz 1 und § 10, PDF S. 2–3 und 6",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummern 1 bis 3",
+     "role": "corroborating"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-82",
-    "source-ogvbl-2026-109"
+    "source-ogvbl-2026-109",
+    "source-stanzo-2026-85"
    ],
-   "note": "Kalenderziel aus der genannten Ausgangsvorschrift. Eine Verschiebung wegen des Fristendes an einem arbeitsfreien Tag ist im Einzelfall zu prüfen. Teilweise belegt durch OGVBl. 2026 Nr. 109 vom 16. Dezember 2026."
+   "note": "Erstwahlverordnung und Wahlausschreiben liegen vor. Beide Wahlgänge finden am 4. Januar 2027 statt. Damit sind weder die Ergebnisse noch die vollständige Besetzung belegt."
   },
   {
    "id": "mandate-ogvbl-82-rohstoffwerke-satzung",
@@ -36062,19 +36072,25 @@
    "deadlineDate": "2027-06-30",
    "validFrom": "2027-01-01",
    "trigger": "Kritische Infrastruktur wurde bis zum 31.12.2026 durch Rechtsverordnung bestimmt",
-   "asOf": "2026-11-19",
+   "asOf": "2026-12-17",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-94",
      "locator": "Artikel 2, PDF S. 6; Artikel 1 §§ 5–6",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-84",
+     "locator": "Nummern 1 und 3",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-94"
+    "source-ogvbl-2026-94",
+    "source-stanzo-2026-84"
    ],
-   "note": "Sonderfrist nur bei Bestimmung durch Rechtsverordnung bis 31. Dezember 2026. Die derzeitige Ermächtigung allein löst sie nicht aus."
+   "note": "Die Erstbestimmung vom 17. Dezember 2026 erfüllt die zeitliche Voraussetzung. Für diesen Bestand gilt der 30. Juni 2027, vorbehaltlich der Ausnahme für gleichwertige bundesrechtliche Pflichten. Vorlage auf Verlangen, unabhängig von der Registrierung."
   },
   {
    "id": "mandate-ogvbl-99-altmassnahmen-kontrolle",
@@ -36921,36 +36937,6 @@
    "note": "Teilweise belegt durch StAnzO. 2026 Nr. 72 vom 16. Dezember 2026."
   },
   {
-   "id": "mandate-ogvbl-101-energiegesellschaft",
-   "tier": "vollzug",
-   "normSlug": "landesenergiewerke-gesetz",
-   "versionId": "2026-12-15",
-   "norm": "OGVBl. 2026 Nr. 101",
-   "provision": "Artikel 1, § 3a Absatz 1",
-   "instrument": "errichtungsakt",
-   "instrumentLabel": "Errichtungs-/Aufbauakt",
-   "addressee": "Landesenergiewerke Ost",
-   "subject": "Ostdeutsche Energiegesellschaft mbH in Leipzig nach Maßgabe des genehmigten Wirtschaftsplans als vollständig eigene Tochter gründen.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "validFrom": "2026-12-15",
-   "trigger": "Geltung ab 15. Dezember 2026",
-   "asOf": "2026-12-14",
-   "status": "offen",
-   "sourceRefs": [
-    {
-     "sourceId": "source-ogvbl-2026-101",
-     "locator": "Artikel 1, § 3a Absatz 1",
-     "role": "primary"
-    }
-   ],
-   "evidence": [
-    "source-ogvbl-2026-101"
-   ],
-   "note": ""
-  },
-  {
    "id": "mandate-ogvbl-102-vergabebericht",
    "tier": "fristgebunden",
    "normSlug": "ostdeutsches-vergabegesetz",
@@ -37500,19 +37486,25 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Geltung ab 1. Januar 2027",
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-17",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-107",
      "locator": "Artikel 1 § 3",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-87",
+     "locator": "Nummern 5 und 6",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-107"
+    "source-ogvbl-2026-107",
+    "source-stanzo-2026-87"
    ],
-   "note": ""
+   "note": "Der Erlass sieht ab 1. Januar 2027 Unterstützung bei der Abstimmung durch die Koordinierungsstelle vor. Er belegt weder die tatsächliche Sprachbereitschaft noch eine Übernahme der Einsatzentscheidung."
   },
   {
    "id": "mandate-ogvbl-107-koordinierungsstelle",
@@ -37530,19 +37522,25 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Geltung ab 1. Januar 2027",
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-17",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-107",
      "locator": "Artikel 1 § 5",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-87",
+     "locator": "Nummern 1 bis 4 und 6 sowie Anlage",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-107"
+    "source-ogvbl-2026-107",
+    "source-stanzo-2026-87"
    ],
-   "note": ""
+   "note": "Der am 17. Dezember 2026 verkündete Erlass nach § 5 des Nachbarschaftsgesetzes tritt am 1. Januar 2027 in Kraft. Erst dann wird die Koordinierungsstelle Nachbarschaft im Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik eingerichtet. Die Einrichtung und das Verzeichnis sind am Stichtag noch nicht vollzogen."
   },
   {
    "id": "mandate-ogvbl-108-abrechnung",
@@ -37606,7 +37604,7 @@
   },
   {
    "id": "mandate-ogvbl-109-wahlleitung",
-   "tier": "nicht-pruefbar",
+   "tier": "vollzug",
    "normSlug": "rohstoffwerke-erstwahlverordnung",
    "versionId": "2026-12-17",
    "norm": "OGVBl. 2026 Nr. 109",
@@ -37620,19 +37618,25 @@
    "deadlineDate": "",
    "validFrom": "2026-12-17",
    "trigger": "Geltung ab 17. Dezember 2026",
-   "asOf": "2026-12-16",
-   "status": "nicht-pruefbar",
+   "asOf": "2026-12-17",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-109",
      "locator": "§ 2 Absatz 1 Satz 1",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Eingang und Nummern 1 bis 6",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-109"
+    "source-ogvbl-2026-109",
+    "source-stanzo-2026-85"
    ],
-   "note": "Die Bestellung ist nicht bekannt zu machen. Mittelbarer Beleg wäre erst die Bekanntmachung der Wahl durch die Wahlleitung nach § 2 Absatz 2 Satz 2 und Absatz 3, die nur betriebsöffentlich und gegenüber den Gebietskörperschaften erfolgt."
+   "note": "Die Wahlleitung handelt und hat die Wahlversammlung einberufen. Bestellungsakt, Personen und Stellvertretung sind nicht gesondert nachgewiesen."
   },
   {
    "id": "mandate-ogvbl-109-wahlergebnisse",
@@ -37650,7 +37654,7 @@
    "deadlineDate": "2027-01-14",
    "validFrom": "2026-12-17",
    "trigger": "Geltung ab 17. Dezember 2026",
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-17",
    "status": "offen",
    "sourceRefs": [
     {
@@ -37662,12 +37666,18 @@
      "sourceId": "source-ogvbl-2026-82",
      "locator": "Artikel 12 Absatz 2",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummern 1 bis 6",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-109"
+    "source-ogvbl-2026-109",
+    "source-stanzo-2026-85"
    ],
-   "note": "Teilschritt zu mandate-ogvbl-82-verwaltungsrat-und-fonds (Bildung des gesamten Verwaltungsrats bis 15. Januar 2027). Das Ergebnis wird nach § 8 Absatz 3 nur den Gewählten, den Wahlberechtigten und dem Staatssekretariat mitgeteilt, nicht amtlich bekannt gemacht; ein Beleg im Bestand ergibt sich voraussichtlich erst mittelbar aus späteren Beschlüssen des Verwaltungsrats, etwa der im Staatsanzeiger bekannt zu machenden Satzung (§ 8 Absatz 3 ORWG). Wegen der 14-Tage-Frist des § 2 Absatz 2 Satz 2 kann der Wahltag frühestens auf den 31. Dezember 2026 fallen."
+   "note": "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr. Sofortige Auszählung und Unterrichtung des Staatssekretariats noch am Wahltag. Der 14. Januar 2027 bleibt die äußere Frist aus der Verordnung. Ergebnisse sind gesondert nachzuweisen."
   },
   {
    "id": "mandate-ogvbl-111-registrierung",
@@ -37681,11 +37691,11 @@
    "addressee": "Betreiber:innen der nach der Anlage bestimmten kritischen Infrastrukturen (Registrierung bei der Zentralen KRITIS-Stelle)",
    "subject": "Die am 17. Dezember 2026 erstmals bestimmten kritischen Infrastrukturen innerhalb von drei Monaten unter Angabe einer Kontaktstelle bei der Zentralen KRITIS-Stelle registrieren.",
    "obligation": "muss",
-   "deadline": "innerhalb von drei Monaten nach der Bestimmung (erstmalige Bestimmung am 17. Dezember 2026)",
+   "deadline": "bis 17. März 2027 für die Erstbestimmung vom 17. Dezember 2026",
    "deadlineDate": "2027-03-17",
-   "validFrom": "2026-12-17",
+   "validFrom": "2027-01-01",
    "trigger": "Erstmalige Bestimmung am Tag des Inkrafttretens (17. Dezember 2026); § 4 OstKRITISG gilt ab 1. Januar 2027",
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-17",
    "status": "nicht-pruefbar",
    "sourceRefs": [
     {
@@ -37697,12 +37707,18 @@
      "sourceId": "source-ogvbl-2026-94",
      "locator": "Artikel 1 § 4",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-84",
+     "locator": "Nummern 1 und 2 sowie Anlage",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-111"
+    "source-ogvbl-2026-111",
+    "source-stanzo-2026-84"
    ],
-   "note": "Das Register der Zentralen KRITIS-Stelle ist nach § 11 OstKRITISG vertraulich; ein Beleg läge außerhalb des Bestands. Der Fristbeginn ist offen: Die Bestimmung wirkt ab 17. Dezember 2026, die Registrierungspflicht des § 4 OstKRITISG gilt erst ab 1. Januar 2027 (dann Fristende 31. März 2027)."
+   "note": "Die Bekanntmachung bestätigt das Fristende 17. März 2027. Das Register wird ab 1. Januar 2027 nicht öffentlich geführt. Einzelnachweise liegen außerhalb des Bestands."
   },
   {
    "id": "mandate-ogvbl-112-nachholbetrag",
@@ -39573,6 +39589,276 @@
     "source-stanzo-2026-81"
    ],
    "note": "Inhaltsgleich mit § 17 Absatz 1 PolBeschStG (Bericht über das vorangegangene Kalenderjahr). Der ältere Auftrag mandate-gesetz-uber-die-unabhangige-polizei-beschwerdeund-ermittlung-1e9bzwo-5 (Tätigkeitsbericht nach § 98 Absatz 2 Satz 3 OstPVDG a. F.) sollte als Duplikat hierauf verweisen."
+  },
+  {
+   "id": "mandate-stanzo-2026-83-wahlbekanntmachungen",
+   "tier": "fristgebunden",
+   "normSlug": "wahlerlass-2027",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 83",
+   "provision": "Abschnitte I und III, Anlage",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Örtlich zuständige Stellen",
+   "subject": "Jede durchzuführende Wahl örtlich öffentlich bekannt machen. In kreisfreien Städten die Fortführung der bisherigen Wahlperiode zuvor prüfen und dokumentieren.",
+   "obligation": "muss",
+   "deadline": "spätestens am 21. Dezember 2026",
+   "deadlineDate": "2026-12-21",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I und III, Anlage",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-83"
+   ],
+   "note": "Der Staatsanzeiger ersetzt die örtlichen Bekanntmachungen nicht. Die örtlichen Bekanntmachungen bleiben bis 21. Dezember 2026 erforderlich. Wahlvorschläge sind ab dem jeweiligen Folgetag bis 14. Januar 2027 um 18 Uhr beim Vorsitz des zuständigen Wahlausschusses einzureichen."
+  },
+  {
+   "id": "mandate-stanzo-2026-83-aufsichtsbericht",
+   "tier": "nicht-pruefbar",
+   "normSlug": "wahlerlass-2027",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 83",
+   "provision": "Abschnitt IV",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatliche Aufsichtsbehörden",
+   "subject": "Sich die Fundstellen der Wahlbekanntmachungen und etwaige Hindernisse berichten lassen. Fristprobleme sind sofort mitzuteilen.",
+   "obligation": "muss",
+   "deadline": "bis 22. Dezember 2026",
+   "deadlineDate": "2026-12-22",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitt IV",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-83"
+   ],
+   "note": "Ein behördeninterner Bericht ist im Bestand regelmäßig nicht nachweisbar."
+  },
+  {
+   "id": "mandate-stanzo-2026-84-register",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-kritis-erstbestimmung",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 84",
+   "provision": "Nummer 2 und Anlage",
+   "instrument": "register",
+   "instrumentLabel": "Register",
+   "addressee": "Zentrale KRITIS-Stelle beim Staatsrat für Frieden",
+   "subject": "Das nicht öffentliche Register führen, Kontaktangaben abgleichen und Eingänge mit Aktenzeichen bestätigen.",
+   "obligation": "muss",
+   "deadline": "ab 1. Januar 2027",
+   "deadlineDate": "2027-01-01",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-84",
+     "locator": "Nummer 2 und Anlage",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-84"
+   ],
+   "note": "Die erste Registrierungsfrist für Betreiber:innen endet am 17. März 2027."
+  },
+  {
+   "id": "mandate-stanzo-2026-85-vorschlaege",
+   "tier": "fristgebunden",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummern 4 und 5",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Verzeichnisse zur Einsicht bereitstellen, über Einsprüche entscheiden und die zugelassenen Vorschläge bekannt geben.",
+   "obligation": "muss",
+   "deadline": "Bekanntgabe bis 31. Dezember 2026",
+   "deadlineDate": "2026-12-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummern 4 und 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85"
+   ],
+   "note": "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr."
+  },
+  {
+   "id": "mandate-stanzo-2026-85-ergebnis",
+   "tier": "fristgebunden",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 6",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Beide Wahlgänge auszählen, Ergebnisse und Reihenfolge der Ersatzpersonen unverzüglich bekannt geben und das Staatssekretariat am Wahltag unterrichten.",
+   "obligation": "muss",
+   "deadline": "noch am 4. Januar 2027",
+   "deadlineDate": "2027-01-04",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 6",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85"
+   ],
+   "note": "Die äußere Frist nach der Erstwahlverordnung bleibt unberührt."
+  },
+  {
+   "id": "mandate-stanzo-2026-86-aufsichtsrat",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-eintragung-energiegesellschaft",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 86",
+   "provision": "Anlage § 8 Absätze 1 bis 4",
+   "instrument": "organbestellung",
+   "instrumentLabel": "Organbestellung/Wahl",
+   "addressee": "Gesellschafterversammlung und Beschäftigte der Ostdeutschen Energiegesellschaft mbH",
+   "subject": "Drei Beschäftigtenmitglieder des Aufsichtsrats zunächst vorläufig bestellen und anschließend wählen.",
+   "obligation": "muss",
+   "deadline": "spätestens sechs Monate nach der erstmaligen Beschäftigung von mindestens drei wählbaren Beschäftigten",
+   "deadlineDate": "",
+   "validFrom": "2026-12-17",
+   "trigger": "Erstmalige Beschäftigung von mindestens drei wählbaren Beschäftigten der Gesellschaft",
+   "asOf": "2026-12-17",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-86",
+     "locator": "Anlage § 8 Absätze 1 bis 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-86"
+   ],
+   "note": "Der Auslöser ist nicht belegt. Die Frist beginnt nicht mit der Eintragung."
+  },
+  {
+   "id": "mandate-stanzo-2026-86-ausbaubericht",
+   "tier": "nicht-pruefbar",
+   "normSlug": "bekanntmachung-eintragung-energiegesellschaft",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 86",
+   "provision": "Anlage § 12 Absatz 4",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Geschäftsführung der Ostdeutschen Energiegesellschaft mbH",
+   "subject": "Vierteljährlich über die Ausbauleitlinie berichten und dem Vorstand der Landesenergiewerke Ost die Angaben für den Ausbau- und Beteiligungsbericht des Vorjahres liefern.",
+   "obligation": "muss",
+   "deadline": "jährlich bis 31. März",
+   "deadlineDate": "2027-03-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-86",
+     "locator": "Anlage § 12 Absatz 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-86"
+   ],
+   "note": "Die öffentliche Berichterstattung der Anstalt ist ein eigener Auftrag."
+  },
+  {
+   "id": "mandate-stanzo-2026-87-erstabgleich",
+   "tier": "fristgebunden",
+   "normSlug": "erlass-koordinierungsstelle-nachbarschaft",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 87",
+   "provision": "Nummer 4 und Anlage",
+   "instrument": "register",
+   "instrumentLabel": "Register",
+   "addressee": "Koordinierungsstelle Nachbarschaft und Stellen des Geschäftsbereichs",
+   "subject": "Laufende Verwaltungsvereinbarungen erstmals abgleichen. Ausfertigung und Erfassungsbogen sind binnen eines Monats nach Abschluss weiterzuleiten. Änderungen und Beendigungen sind entsprechend mitzuteilen.",
+   "obligation": "soll",
+   "deadline": "Erstabgleich bis 31. März 2027",
+   "deadlineDate": "2027-03-31",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-17",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-87",
+     "locator": "Nummer 4 und Anlage",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-87"
+   ],
+   "note": "Das Datum bezeichnet eine Sollfrist für den Erstabgleich."
+  },
+  {
+   "id": "mandate-stanzo-2026-87-loesungsvorschlaege",
+   "tier": "nicht-pruefbar",
+   "normSlug": "erlass-koordinierungsstelle-nachbarschaft",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 87",
+   "provision": "Nummer 2",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Koordinierungsstelle Nachbarschaft",
+   "subject": "Hindernisse der Zusammenarbeit erfassen und dem zuständigen Mitglied des Staatsrates Lösungsvorschläge vorlegen.",
+   "obligation": "muss",
+   "deadline": "halbjährlich",
+   "deadlineDate": "",
+   "validFrom": "2027-01-01",
+   "trigger": "Geltung ab 1. Januar 2027",
+   "asOf": "2026-12-17",
+   "status": "nicht-pruefbar",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-87",
+     "locator": "Nummer 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-87"
+   ],
+   "note": "Für die Eingangsbestätigung einzelner Anliegen gelten fünf Arbeitstage."
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -39595,7 +39881,6 @@
   "verfassungstreuepruefungsgesetz/2027-01-01": "83edc009a505c9767235835e89c5546fbda01cda5dc4ce6bb591b3170331da85",
   "sicherheitsbehoerden-zusammenarbeitsgesetz/2027-01-01": "707ae609af2afd3b482119621fb997adda40d91a93d4af29a814b093f5ada222",
   "dienstrechtsneuordnungsgesetz/2027-01-01": "23d94fc88046936c2c44c243eb1fbb580653c36c736f87de33f93a166b3f460d",
-  "landesenergiewerke-gesetz/2026-12-15": "b2b887352fa70b6c5779c2fd7ade9ee526ab7d7c6023926882dd678912c25eac",
   "ostdeutsches-vergabegesetz/2026-12-15": "72d2fe77c2b670fd86d997450b45b07b721759fc3899fafcd2a724296283a3bc",
   "selbstaendigenhilfegesetz/2027-03-01": "61a0cde519bd78424b3f7c6445eeb079befc89497bf4a2c39406214abda6d905",
   "volkspolizeiorganisationsgesetz/2026-12-15": "776fc4754b63f8bb56caea2a309e47810da2ca4ccff10c94a2dc4c3dfe2a2c07",
@@ -39635,6 +39920,11 @@
   "vwv-ausstattung-volkspolizei/2026-12-17": "1df8761fc4dd259d090ff19e4e1f1358801518914d7a6eb285d991145aec41ae",
   "vwv-einsatzstatistik/2026-12-17": "b952031be5a9195e8075dbb6d1789a9f42363250ce4c81c942188e970c0ec665",
   "anlageauftrag-generationenfonds-ost/2026-12-17": "f658c8086c4f695a719502bad2b0ebe7c2e650703f26d23d9d462a884c0c0448",
-  "go-beschwerdestelle/2026-12-17": "b0944bb7b7d21a3f78d91d5909faa1408e3bdec63833d7d291fc0a049e3d1a7e"
+  "go-beschwerdestelle/2026-12-17": "b0944bb7b7d21a3f78d91d5909faa1408e3bdec63833d7d291fc0a049e3d1a7e",
+  "bekanntmachung-eintragung-energiegesellschaft/2026-12-17": "1dfe6351dd12a0240b62cdcce9fc9ad6a3d236c741c85fec65aa09aa805b18a7",
+  "bekanntmachung-erstwahl-rohstoffwerke/2026-12-17": "24d62adc36f1258e6f1ac3eb184050bf720dd6e8939b99a970bdce5cd1e72a7a",
+  "bekanntmachung-kritis-erstbestimmung/2026-12-17": "7711012a8ccd0e1b7adc26dfcb1263979ae42246dcdb694918a6f9c054672bcf",
+  "erlass-koordinierungsstelle-nachbarschaft/2027-01-01": "e13580e0c951a0f02149f5fce3768ba1b2ce027b1763937841049cd54cdd1f68",
+  "wahlerlass-2027/2026-12-17": "602772300774bedb48313a3e7f6ee210873e414e502820e89043e1b6792c1672"
  }
 }

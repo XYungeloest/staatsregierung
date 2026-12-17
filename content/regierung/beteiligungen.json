@@ -1,14 +1,14 @@
 {
   "slug": "beteiligungen",
   "title": "Beteiligungen und öffentliche Träger",
-  "lead": "Die Übersicht zeigt den zum 1. Dezember 2023 übernommenen Bestand und ordnet ein, welche Rechtsträger bis zum 12. September 2026 neu errichtet, zusammengeführt, aufgelöst oder noch nicht vollständig vollzogen wurden.",
-  "asOf": "2026-09-12",
+  "lead": "Die Übersicht zeigt den zum 1. Dezember 2023 übernommenen Bestand und ausgewählte spätere Veränderungen bei öffentlichen Unternehmen, Anstalten und Sondervermögen.",
+  "asOf": "2026-12-17",
   "inheritanceDate": "2023-12-01",
   "facts": [
     {
-      "label": "Neu seit dem Stichtag",
-      "value": "12 Träger + 3 Sondervermögen",
-      "note": "Durch ostdeutsches Recht errichtet"
+      "label": "Neu errichtet (Auswahl)",
+      "value": "17 Beispiele",
+      "note": "Einschließlich Sondervermögen und mittelbarer Beteiligungen"
     }
   ],
   "introduction": [
@@ -174,7 +174,7 @@
     {
       "id": "neu-errichtet",
       "title": "Seitdem neu errichtet",
-      "intro": "Zwölf gesamtostdeutsche Rechtsträger und drei Sondervermögen wurden durch ostdeutsches Recht geschaffen. Ältere Einrichtungen enden nur bei ausdrücklicher Aufhebung oder Rechtsnachfolge.",
+      "intro": "Die Auswahl umfasst neu errichtete Träger und Sondervermögen sowie mittelbare Beteiligungen über öffentliche Anstalten. Ältere Einrichtungen enden nur bei ausdrücklicher Aufhebung oder Rechtsnachfolge.",
       "items": [
         {
           "title": "Landesbank an der Elbe",
@@ -265,6 +265,18 @@
           "label": "Seit 12. September 2026",
           "text": "Rechtsfähige Anstalt mit Sitz in Magdeburg für Erwerb, Bevorratung und gemeinwohlgebundene Überlassung öffentlichen Bodens, den Volksacker und das öffentliche Naturvermögen. Verwaltungsrat, Vorstand und Geschäftsbetrieb werden in den ersten neun Monaten aufgebaut.",
           "normSlug": "boden-und-naturvermoegensgesetz"
+        },
+        {
+          "title": "Ostdeutsche Rohstoffwerke",
+          "label": "Seit 15. Oktober 2026",
+          "text": "Die Anstalt hält unter anderem die Geschäftsanteile der Zinnwald Lithium GmbH. Die erste Wahl zum Verwaltungsrat ist für den 4. Januar 2027 ausgeschrieben.",
+          "normSlug": "bekanntmachung-erstwahl-rohstoffwerke"
+        },
+        {
+          "title": "Ostdeutsche Energiegesellschaft mbH",
+          "label": "Seit 17. Dezember 2026",
+          "text": "Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro. Der Freistaat ist über die Anstalt mittelbar beteiligt.",
+          "normSlug": "bekanntmachung-eintragung-energiegesellschaft"
         }
       ]
     }
@@ -335,6 +347,13 @@
       "title": "Landesbodenfonds Ostdeutschland",
       "text": "Die Anstalt ist errichtet. Verwaltungsrat und Vorstand sind noch zu bestellen; bis zum Amtsantritt des Vorstandes bestellt das Finanzressort einen Gründungsbeauftragten für die Errichtungsgeschäfte. Den vollständigen Geschäftsbetrieb nimmt der Landesbodenfonds spätestens neun Monate nach Inkrafttreten auf.",
       "normSlug": "boden-und-naturvermoegensgesetz"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Ins Handelsregister eingetragen",
+      "title": "Ostdeutsche Energiegesellschaft mbH",
+      "text": "Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Das Stammkapital beträgt 1.000.000 Euro. Alleinige Gesellschafterin ist die Anstalt Landesenergiewerke Ost.",
+      "normSlug": "bekanntmachung-eintragung-energiegesellschaft"
     }
   ],
   "continuingTitle": "Was parallel fortbesteht",
@@ -400,6 +419,14 @@
     {
       "label": "Gemeinvermögensschutzgesetz",
       "normSlug": "gemeinvermoegensschutzgesetz"
+    },
+    {
+      "label": "Ostdeutsches Rohstoffwerkegesetz",
+      "normSlug": "ostdeutsches-rohstoffwerkegesetz"
+    },
+    {
+      "label": "Gesellschaftsvertrag der Ostdeutschen Energiegesellschaft mbH",
+      "normSlug": "bekanntmachung-eintragung-energiegesellschaft"
     }
   ]
 }

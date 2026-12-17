@@ -1,6 +1,7 @@
 import { parse } from 'parse5';
 
 const DATE_PATTERN = /(\d{1,2})\.\s*(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(\d{4})/iu;
+const HEADING_DATE = new RegExp(String.raw`\bvom\s+${DATE_PATTERN.source}$`, 'iu');
 const PARTIAL_DATE_PATTERN = /(\d{1,2})\.\s*(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b(?!\s+\d{4})/iu;
 const GERMAN_MONTHS = {
   januar: '01', februar: '02', märz: '03', maerz: '03', april: '04', mai: '05', juni: '06',
@@ -800,7 +801,7 @@ function joinWrappedLines(tokens) {
 // Bezeichnung der Neufassung zwischen Gliederungswort und Verb.
 const FLAT_OUTLINE_QUOTE_TRIGGER_PATTERN = /(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Nummer|Nummern|Buchstabe|Buchstaben|Ziffer|Ziffern|Absatz|Absätze|Satz|Sätze|Anlage)\s+[\p{L}\d.]+\s+ersetzt\s*:\s*$/iu;
 
-function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false } = {}) {
+function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, letterHeadings = false } = {}) {
   const counters = new Map();
   // Untergeordnete Listenebenen, die ein Punkt der übergeordneten Ebene beendet hat, und die Zahl
   // der je Ebene ungebrochen weitergezählten Punkte (Zählung des Google-Docs-Exports).
@@ -1064,7 +1065,7 @@ function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false } =
     }
     const rawText = normalizeHtmlText(textWithBreaks(node));
     const numberedHeading = /^h[1-6]$/u.test(node.tagName)
-      ? rawText.match(/^(\d+)\.\s+(.+)$/u)
+      ? rawText.match(letterHeadings ? /^(\d+|[A-Z])\.\s+(.+)$/u : /^(\d+)\.\s+(.+)$/u)
       : null;
     const nodeAttrs = attrs(node);
     const explicitStructureType = STRUCTURE_RANK[nodeAttrs['data-structure-type']];
@@ -1113,7 +1114,7 @@ function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false } =
         text: headingText, rawText: headingText,
         tagName: node.tagName, bold: isBold(node, css), centered: isCentered(node, css),
         opensQuote: OPENING_QUOTE_PATTERN.test(rawText),
-        ...(numberedHeading ? { numberedHeading: true } : {}),
+        ...(numberedHeading && /^\d/u.test(numberedHeading[1]) ? { numberedHeading: true } : {}),
       });
       // Der Satz hinter einer römischen Ordnungszahl wird ihr erster Absatz.
       if (leadSentence) {
@@ -2503,6 +2504,30 @@ function sanitizeNormNodes(nodes, { includeDatedSignatures = false } = {}) {
   return result;
 }
 
+// Ein eigener zentrierter Absatz je Unterschriftszeile zwischen Datumszeile
+// und Anlage. Nur für geprüfte Exporte mit genau einem solchen Block.
+function separateSignature(nodes, css, fileName) {
+  const start = nodes.findIndex((node) => SIGNATURE_PATTERN.test(textOf(node)));
+  if (start < 0) throw new NormHtmlParseError(fileName, 'Datumszeile der Unterschrift fehlt');
+  const lines = [];
+  for (const node of nodes.slice(start + 1)) {
+    const text = textOf(node);
+    if (!text || isPageFurniture(text)) continue;
+    if (parseHtmlStructureMarker(text)?.type === 'annex') break;
+    if (node.tagName !== 'p' || !isCentered(node, css)) {
+      throw new NormHtmlParseError(fileName, 'unerwarteter Absatz in der Unterschrift');
+    }
+    lines.push(...spacedLinesOf(node));
+  }
+  if (!lines.length) throw new NormHtmlParseError(fileName, 'Unterschrift fehlt');
+  const office = lines.findIndex(isSpacedOfficeLine);
+  return {
+    kind: 'signature', place: textOf(nodes[start]),
+    name: normalizeHtmlText((office < 0 ? lines : lines.slice(0, office)).join(' ')),
+    officeParts: office < 0 ? [] : lines.slice(office),
+  };
+}
+
 function headingRanges(nodes, tocIndex, css, publicationDate) {
   const ranges = [];
   let floor = tocIndex + 1;
@@ -2517,7 +2542,10 @@ function headingRanges(nodes, tocIndex, css, publicationDate) {
         /^h[1-6]$/u.test(node.tagName) || linesOf(node).length > 1 || isBold(node, css) || isCentered(node, css)
       );
       if ((ranges.length > 0 && !presentedAsHeading) || !SOURCE_HEADING_START_PATTERN.test(text) || !/\bvom\s+\d{1,2}\./iu.test(text)) continue;
-      ranges.push({ start, end, text, documentDate });
+      // Ein im Langtitel genannter Termin gehört zum Titel. Die abschließende
+      // „Vom …“-Zeile bestimmt sowohl das Datum als auch die Titelgrenze.
+      const dateLine = text.match(HEADING_DATE);
+      ranges.push({ start, end, text, documentDate: dateLine ? parseGermanDate(dateLine[0]) : documentDate, titleEnd: dateLine?.index });
       floor = end + 1;
       break;
     }
@@ -2706,7 +2734,7 @@ function parseHeadingRange(range, fileName) {
   const documentDate = range.documentDate ?? parseGermanDate(range.text);
   if (!documentDate) throw new NormHtmlParseError(fileName, 'Dokumentdatum in der Normüberschrift fehlt');
   const dateMatch = range.text.match(DATE_PATTERN) ?? range.text.match(PARTIAL_DATE_PATTERN);
-  const rawTitle = range.text.slice(0, dateMatch?.index ?? range.text.length).replace(/\s+vom\s*$/iu, '').trim();
+  const rawTitle = range.text.slice(0, range.titleEnd ?? dateMatch?.index ?? range.text.length).replace(/\s+vom\s*$/iu, '').trim();
   const heading = rawTitle.match(SOURCE_HEADING_START_PATTERN)?.[0]?.trim();
   if (!heading) throw new NormHtmlParseError(fileName, `Dokumenttyp in der Normüberschrift „${rawTitle}“ fehlt`);
   return { heading, documentDate, ...parseIdentity(heading, rawTitle) };
@@ -2741,6 +2769,10 @@ function preferTocTitle(identity, tocTitle) {
   if (!tocTitle || identity.title === tocTitle) return identity;
   const normalizedTitle = identity.title.replace(/\s+/gu, ' ').trim();
   const normalizedTocTitle = tocTitle.replace(/\s+/gu, ' ').trim();
+  const suffix = normalizedTitle.slice(normalizedTocTitle.length).match(/^ \(([^()]+)\)$/u);
+  if (suffix && normalizedTitle.startsWith(normalizedTocTitle) && DATE_PATTERN.test(normalizedTocTitle)) {
+    return { ...identity, title: normalizedTocTitle, shortTitle: suffix[1] };
+  }
   if (normalizedTitle.endsWith(normalizedTocTitle)) {
     return { ...identity, title: normalizedTocTitle, shortTitle: normalizedTocTitle };
   }
@@ -2867,8 +2899,13 @@ export function parsePublicationHtml(fileName, html, options = {}) {
     ? nodes.findIndex((node, index) => index > mainRange.end && /^(?:CONVENTION|ABKOMMEN|ÜBEREINKOMMEN)\b/iu.test(textOf(node)))
     : -1;
   const mainEnd = ranges[1]?.start ?? (undatedPublishedStart >= 0 ? undatedPublishedStart : nodes.length);
-  const bodyNodes = sanitizeNormNodes(nodes.slice(mainRange.end + 1, mainEnd), options);
-  const tokens = makeAtomicTokens(bodyNodes, css, fileName, { flatPrintedOutline: Boolean(options.flatPrintedOutline) });
+  const sourceNodes = nodes.slice(mainRange.end + 1, mainEnd);
+  const bodyNodes = sanitizeNormNodes(sourceNodes, options);
+  const tokens = makeAtomicTokens(bodyNodes, css, fileName, options);
+  if (options.separateSignature) {
+    const annex = tokens.findIndex((token) => token.marker?.type === 'annex');
+    tokens.splice(annex < 0 ? tokens.length : annex, 0, separateSignature(sourceNodes, css, fileName));
+  }
   const rawTokens = options.joinWrappedLines ? joinWrappedLines(tokens) : tokens;
   const parsedBody = parseTokens(rawTokens, fileName, {
     parseAmendmentQuotes: sourceTypeFromHeading(mainIdentity.heading, mainIdentity.title) !== 'berichtigung',

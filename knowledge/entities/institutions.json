@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "institutions": [
     {
       "id": "inst-bundeswahlleiter",
@@ -102,8 +102,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Landesunmittelbare Anstalt des öffentlichen Rechts für gemeinwirtschaftliche Energie- und Wärmeversorgung. Ihr Verwaltungsrat beschloss die seit 1. September 2026 geltenden Strom- und Wärmepreisleitlinien. Errichtet durch das Landesenergiewerke-Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 49), steht sie nach § 1 Absatz 3 unter der Rechtsaufsicht des nach dem Organisationserlass 09/2026 zuständigen Staatssekretariats für Nachhaltigkeit, Energie und Land-, Forst- und Küstenwirtschaft. Sie führt das Landeswärmebüro als fachlich verselbständigten Geschäftsbereich; ein Energie- und Wärmebeirat ist vor wesentlichen Entscheidungen über Wärmeplanung, Erzeugungsstrategie, Investitionsplanung, Stilllegung fossiler Anlagen und erneuerbare Großanlagen anzuhören. Seit 12. September 2026 ist eine Übertragung wesentlicher betriebsnotwendiger Vermögensgegenstände an private Dritte nach § 8 Absatz 4 nur zulässig, soweit Artikel 95a der Staatsverfassung dies zulässt und ein besonderes Einzelfallgesetz nach § 19 des Gemeinvermögensschutzgesetzes sie ausdrücklich gestattet. Ab 17. Dezember 2026 gilt die vom Vorstand am 16. Dezember 2026 bekannt gemachte Satzung: Der Verwaltungsrat hat 15 stimmberechtigte Mitglieder, nämlich fünf Vertreter:innen des Freistaates, ein:e Vertreter:in der Bezirke, drei Vertreter:innen der Kommunen, fünf von den Beschäftigten gewählte Mitglieder und eine unabhängige sachkundige Person; dem Energie- und Wärmebeirat gehört je eine Person aus zwölf Bereichen an. Ein Vorstand ist bestellt, Datum der Bestellung und Personen sind nicht belegt. Verwaltungsrat und Beirat sind innerhalb von drei Monaten nach Inkrafttreten der Satzung neu zu bilden. Der Verwaltungsrat hat nach Anhörung des Beirats die ab 17. Dezember 2026 geltende Ausbauleitlinie Windenergie erlassen.",
+      "asOf": "2026-12-17",
+      "summary": "Landesunmittelbare Anstalt des öffentlichen Rechts für gemeinwirtschaftliche Energie- und Wärmeversorgung. Ihr Verwaltungsrat beschloss die seit 1. September 2026 geltenden Strom- und Wärmepreisleitlinien. Errichtet durch das Landesenergiewerke-Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 49), steht sie nach § 1 Absatz 3 unter der Rechtsaufsicht des nach dem Organisationserlass 09/2026 zuständigen Staatssekretariats für Nachhaltigkeit, Energie und Land-, Forst- und Küstenwirtschaft. Sie führt das Landeswärmebüro als fachlich verselbständigten Geschäftsbereich; ein Energie- und Wärmebeirat ist vor wesentlichen Entscheidungen über Wärmeplanung, Erzeugungsstrategie, Investitionsplanung, Stilllegung fossiler Anlagen und erneuerbare Großanlagen anzuhören. Seit 12. September 2026 ist eine Übertragung wesentlicher betriebsnotwendiger Vermögensgegenstände an private Dritte nach § 8 Absatz 4 nur zulässig, soweit Artikel 95a der Staatsverfassung dies zulässt und ein besonderes Einzelfallgesetz nach § 19 des Gemeinvermögensschutzgesetzes sie ausdrücklich gestattet. Ab 17. Dezember 2026 gilt die vom Vorstand am 16. Dezember 2026 bekannt gemachte Satzung: Der Verwaltungsrat hat 15 stimmberechtigte Mitglieder, nämlich fünf Vertreter:innen des Freistaates, ein:e Vertreter:in der Bezirke, drei Vertreter:innen der Kommunen, fünf von den Beschäftigten gewählte Mitglieder und eine unabhängige sachkundige Person; dem Energie- und Wärmebeirat gehört je eine Person aus zwölf Bereichen an. Ein Vorstand ist bestellt, Datum der Bestellung und Personen sind nicht belegt. Verwaltungsrat und Beirat sind innerhalb von drei Monaten nach Inkrafttreten der Satzung neu zu bilden. Der Verwaltungsrat hat nach Anhörung des Beirats die ab 17. Dezember 2026 geltende Ausbauleitlinie Windenergie erlassen. Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro.",
       "sourceRefs": [
         {
           "sourceId": "source-energy-law",
@@ -144,6 +144,11 @@
           "sourceId": "source-stanzo-2026-69",
           "locator": "Eingangsformel, Nummer 13",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-86",
+          "locator": "S. 2 und Anlage §§ 1 bis 3",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -151,7 +156,9 @@
         "inst-sek-nachhaltigkeit-energie",
         "project-gemeinvermoegensschutz",
         "inst-ostdeutsche-netze",
-        "proceeding-energie-anstalten-aufbau"
+        "proceeding-energie-anstalten-aufbau",
+        "inst-ostdeutsche-energiegesellschaft",
+        "holding-ostdeutsche-energiegesellschaft"
       ],
       "tags": [
         "institution",
@@ -771,8 +778,8 @@
       "status": "confirmed-official",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-09-12",
-      "summary": "Oberste Landesbehörde für Völkerfreundschaft und Nachbarschaftspolitik; dem Geschäftsbereich Frieden beigeordnet, dem unter anderem die Beziehungen zum Bund, zu den Ländern, zur Europäischen Union und zu den Nachbarstaaten, die Zusammenarbeit mit Polen, Tschechien und den übrigen Nachbarn, die Ostsee- und Grenzraumpolitik sowie die Verbindungsbüros zugeordnet sind, und nach Abschnitt VII des Organisationserlasses 09/2026 unverändert fortbestehend. Die verfassungsmäßigen Befugnisse des Staatspräsidenten und seine Aufgaben als Vertreter des Freistaates nach außen bleiben unberührt.",
+      "asOf": "2026-12-17",
+      "summary": "Oberste Landesbehörde für Völkerfreundschaft und Nachbarschaftspolitik; dem Geschäftsbereich Frieden beigeordnet, dem unter anderem die Beziehungen zum Bund, zu den Ländern, zur Europäischen Union und zu den Nachbarstaaten, die Zusammenarbeit mit Polen, Tschechien und den übrigen Nachbarn, die Ostsee- und Grenzraumpolitik sowie die Verbindungsbüros zugeordnet sind, und nach Abschnitt VII des Organisationserlasses 09/2026 unverändert fortbestehend. Die verfassungsmäßigen Befugnisse des Staatspräsidenten und seine Aufgaben als Vertreter des Freistaates nach außen bleiben unberührt. Der am 17. Dezember 2026 verkündete Erlass nach § 5 des Nachbarschaftsgesetzes tritt am 1. Januar 2027 in Kraft. Erst dann wird die Koordinierungsstelle Nachbarschaft im Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik eingerichtet. Sie vermittelt Kontakte nach Polen und Tschechien und führt das Verzeichnis der Verwaltungsvereinbarungen. Der Erstabgleich soll bis 31. März 2027 abgeschlossen sein.",
       "sourceRefs": [
         {
           "sourceId": "source-organization-assignments",
@@ -787,6 +794,11 @@
         {
           "sourceId": "source-ogvbl-2026-75",
           "locator": "Abschnitt III; Abschnitt VII Absatz 8",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-87",
+          "locator": "S. 2–4",
           "role": "primary"
         }
       ],
@@ -2688,8 +2700,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-15",
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Freiberg. Seit dem 15. Oktober hält sie die Zinnwald-Anteile unmittelbar. Der Verwaltungsrat ist nach Artikel 12 Absatz 2 innerhalb von drei Monaten nach dem Inkrafttreten am 15. Oktober 2026 zu bilden; ab 17. Dezember 2026 regelt die Rohstoffwerke-Erstwahlverordnung (OGVBl. 2026 Nr. 109) die erste Wahl von vier Beschäftigtenmitgliedern und einem Mitglied der Versammlung der betroffenen Gebietskörperschaften, deren Ergebnisse spätestens am 14. Januar 2027 festgestellt werden können sollen. Organbestellung, Satzung, Genehmigungen und Betriebsaufnahme sind gesondert nachzuweisen.",
+      "asOf": "2026-12-17",
+      "summary": "Rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Freiberg. Seit dem 15. Oktober hält sie die Zinnwald-Anteile unmittelbar. Der Verwaltungsrat ist nach Artikel 12 Absatz 2 innerhalb von drei Monaten nach dem Inkrafttreten am 15. Oktober 2026 zu bilden; ab 17. Dezember 2026 regelt die Rohstoffwerke-Erstwahlverordnung (OGVBl. 2026 Nr. 109) die erste Wahl von vier Beschäftigtenmitgliedern und einem Mitglied der Versammlung der betroffenen Gebietskörperschaften, deren Ergebnisse spätestens am 14. Januar 2027 festgestellt werden können sollen. Organbestellung, Satzung, Genehmigungen und Betriebsaufnahme sind gesondert nachzuweisen. Das Wahlausschreiben vom 17. Dezember 2026 setzt beide Wahlgänge zum Verwaltungsrat auf den 4. Januar 2027 in Dresden fest. Die Beschäftigten wählen vier Mitglieder, die betroffenen Gebietskörperschaften gemeinsam eines. Die Wahlversammlung ist einberufen. Wahlergebnisse liegen noch nicht vor.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-82",
@@ -2699,6 +2711,11 @@
         {
           "sourceId": "source-ogvbl-2026-109",
           "locator": "§§ 1, 2 und 10",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-85",
+          "locator": "S. 2–4",
           "role": "primary"
         }
       ],
@@ -2713,6 +2730,42 @@
       "aliases": [
         "ORW"
       ]
+    },
+    {
+      "id": "inst-ostdeutsche-energiegesellschaft",
+      "title": "Ostdeutsche Energiegesellschaft mbH",
+      "status": "confirmed-primary",
+      "validFrom": "2026-12-17",
+      "validTo": null,
+      "asOf": "2026-12-17",
+      "summary": "Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro. Die Gesellschaft mit Sitz in Leipzig entwickelt und betreibt Windenergieanlagen und Speicher. Der Netzbetrieb ist ausgeschlossen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-86",
+          "locator": "S. 2 und Anlage §§ 1 bis 4, 8 und 12",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-101",
+          "locator": "Artikel 1, § 3a",
+          "role": "corroborating"
+        }
+      ],
+      "relatedIds": [
+        "inst-landesenergiewerke-ost",
+        "holding-landesenergiewerke-ost",
+        "project-energie-waerme",
+        "holding-ostdeutsche-energiegesellschaft"
+      ],
+      "tags": [
+        "energy",
+        "public-economy"
+      ],
+      "notes": [
+        "Der Freistaat ist über die Anstalt mittelbar beteiligt. Die Eintragung belegt weder die Besetzung einzelner Organe noch den Betrieb konkreter Anlagen."
+      ],
+      "type": "company",
+      "aliases": []
     }
   ]
 }

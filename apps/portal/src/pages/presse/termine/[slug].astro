@@ -3,6 +3,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { loadEvents } from '@ostrecht/shared/lib/portal/content.ts';
+import { loadNormMeta } from '@ostrecht/shared/lib/norms/loader.ts';
+import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
 import { loadLegislativeProcedures } from '@ostrecht/shared/lib/portal/legislation.ts';
 import { isPast } from '@ostrecht/shared/lib/portal/dates.ts';
 import { buildEventJsonLd } from '@ostrecht/shared/lib/seo/index.ts';
@@ -29,6 +32,7 @@ const { event } = Astro.props as { event: Termin };
 const allEvents = await loadEvents();
 const relatedEvents = allEvents.filter((entry) => entry.slug !== event.slug).slice(0, 3);
 const isArchivedEvent = isPast(event.date);
+const relatedNorms = await Promise.all((event.relatedNormSlugs ?? []).map(loadNormMeta));
 const relatedLegislation = event.relatedLegislationSlugs?.length
   ? (await loadLegislativeProcedures()).filter((procedure) =>
       event.relatedLegislationSlugs?.includes(procedure.slug),
@@ -91,6 +95,21 @@ const relatedLegislation = event.relatedLegislationSlugs?.length
               <p>{paragraph}</p>
             ))}
           </div>
+          {relatedNorms.length > 0 && (
+            <section aria-labelledby="termin-rechtsgrundlagen">
+              <div class="section-header section-header--compact">
+                <h2 id="termin-rechtsgrundlagen">Rechtsgrundlagen</h2>
+              </div>
+              <ul class="record-list">
+                {relatedNorms.map((norm) => (
+                  <li class="record-list__item">
+                    <strong><a class="inline-link" href={getNormUrl(norm.slug)}>{toDisplayText(norm.shortTitle || norm.title)}</a></strong>
+                    <span>{norm.initialCitation}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {relatedLegislation.length > 0 ? (
             <section aria-labelledby="termin-verfahren">
               <div class="section-header section-header--compact">

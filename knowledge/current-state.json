@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "editorialDateSourceId": "source-editorial-config",
   "sections": [
     {
@@ -8,8 +8,8 @@
       "status": "derived",
       "validFrom": "2023-12-01",
       "validTo": null,
-      "asOf": "2026-12-16",
-      "summary": "Der öffentlich belegte Ausgangsbestand umfasst 666 Positionszeilen, darunter 217 unmittelbare und 449 mittelbare oder tieferliegende Positionen. Seitdem wurden bis zum 25. August 2026 neun gesamtostdeutsche Rechtsträger und zwei Sondervermögen neu errichtet; MDR und rbb gingen am 1. Mai 2026 durch Gesamtrechtsnachfolge im Ostdeutschen Fernsehfunk auf. Die am 2. September 2026 kraft Gesetzes in Gemeineigentum überführten Geschäftsanteile der Zinnwald Lithium GmbH sind seit 15. Oktober 2026 unentgeltlich auf die Ostdeutschen Rohstoffwerke übergegangen und werden unmittelbar von ihnen gehalten (§ 10 Absatz 1 ORWG, § 5 Absatz 1 ZinnVG); eine Festsetzung der Entschädigung durch Bescheid nach § 7 ZinnVG ist nicht belegt. Seit 3. September 2026 besteht die Interflug, seit 12. September 2026 der Landesbodenfonds Ostdeutschland und seit 15. Oktober 2026 die Ostdeutschen Rohstoffwerke mit Sitz in Freiberg als Anstalten des öffentlichen Rechts. Der 50Hertz-Erwerb ist noch nicht als vollzogen belegt. Der Zukunfts- und Generationenfonds Ost und der Versorgungsfonds Ost sind seit 15. Oktober gesetzlich errichtete, nicht rechtsfähige Sondervermögen. Am 16. Dezember 2026 hat das Staatssekretariat der Finanzen für den Versorgungsfonds Ost Einrichtung, Zuführungen und Anlagerichtlinien geregelt und für den Zukunfts- und Generationenfonds Ost einen öffentlichen Anlageauftrag erteilt; beide gelten ab 17. Dezember 2026, die operative Vermögensanlage liegt bei der Landesbank an der Elbe. Kontoeröffnung, Depoteinrichtung und Zuführungen sind nicht belegt.",
+      "asOf": "2026-12-17",
+      "summary": "Der öffentlich belegte Ausgangsbestand umfasst 666 Positionszeilen, darunter 217 unmittelbare und 449 mittelbare oder tieferliegende Positionen. Seitdem wurden bis zum 25. August 2026 neun gesamtostdeutsche Rechtsträger und zwei Sondervermögen neu errichtet; MDR und rbb gingen am 1. Mai 2026 durch Gesamtrechtsnachfolge im Ostdeutschen Fernsehfunk auf. Die am 2. September 2026 kraft Gesetzes in Gemeineigentum überführten Geschäftsanteile der Zinnwald Lithium GmbH sind seit 15. Oktober 2026 unentgeltlich auf die Ostdeutschen Rohstoffwerke übergegangen und werden unmittelbar von ihnen gehalten (§ 10 Absatz 1 ORWG, § 5 Absatz 1 ZinnVG); eine Festsetzung der Entschädigung durch Bescheid nach § 7 ZinnVG ist nicht belegt. Seit 3. September 2026 besteht die Interflug, seit 12. September 2026 der Landesbodenfonds Ostdeutschland und seit 15. Oktober 2026 die Ostdeutschen Rohstoffwerke mit Sitz in Freiberg als Anstalten des öffentlichen Rechts. Der 50Hertz-Erwerb ist noch nicht als vollzogen belegt. Der Zukunfts- und Generationenfonds Ost und der Versorgungsfonds Ost sind seit 15. Oktober gesetzlich errichtete, nicht rechtsfähige Sondervermögen. Am 16. Dezember 2026 hat das Staatssekretariat der Finanzen für den Versorgungsfonds Ost Einrichtung, Zuführungen und Anlagerichtlinien geregelt und für den Zukunfts- und Generationenfonds Ost einen öffentlichen Anlageauftrag erteilt; beide gelten ab 17. Dezember 2026, die operative Vermögensanlage liegt bei der Landesbank an der Elbe. Kontoeröffnung, Depoteinrichtung und Zuführungen sind nicht belegt. Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro.",
       "sourceRefs": [
         {
           "sourceId": "source-editorial-clarification-beteiligungen-2026-08-25",
@@ -55,6 +55,11 @@
           "sourceId": "source-stanzo-2026-80",
           "locator": "Abschnitte I und VI",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-86",
+          "locator": "S. 2 und Anlage §§ 1 bis 3",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -72,7 +77,9 @@
         "holding-ostdeutsche-rohstoffwerke",
         "holding-generationenfonds-ost",
         "holding-versorgungsfonds-ost",
-        "inst-landesbank-elbe"
+        "inst-landesbank-elbe",
+        "inst-ostdeutsche-energiegesellschaft",
+        "holding-ostdeutsche-energiegesellschaft"
       ],
       "tags": [
         "current-state",
@@ -1393,10 +1400,10 @@
       "id": "state-sicherheitsreform-2026",
       "title": "Verkündete Sicherheitsreform vom 13. November 2026",
       "status": "confirmed-primary",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "validFrom": "2026-11-13",
       "validTo": null,
-      "summary": "Seit dem 14. November 2026 gelten die Terrorismusabwehr-Novelle und § 3 Absatz 2 des KRITIS-Gesetzes. Am 1. Dezember traten die Neufassung des Polizeivollzugsdienstgesetzes, die Organisation der Volkspolizei neben der Kasernierten Grenzpolizei und die Vorschriften zur Fortführung der Beschwerdestelle in Kraft. Das Landesamt für Staatsschutz tritt am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform. Am 16. Dezember 2026 wurden die Ostdeutsche KRITIS-Verordnung, die ab 17. Dezember 2026 kritische Infrastrukturen nach Anlagenarten und Schwellenwerten bestimmt, und die Volkspolizei-Erreichbarkeitsverordnung, die ab 1. Januar 2027 Mindeststandards der Erreichbarkeit der Volkspolizei festlegt, verkündet. Ab 17. Dezember 2026 sind die kriminalistisch ausgebildeten Beschäftigten des Ermittlungsdienstes der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle nach Maßgabe der Beschwerdestellen-Ermittlungspersonenverordnung Ermittlungspersonen der Staatsanwaltschaft; die Staatsanwaltschaften beauftragen sie in den Fällen des § 9 Absatz 1 des Polizeibeschwerdestellengesetzes vorrangig.",
+      "summary": "Seit dem 14. November 2026 gelten die Terrorismusabwehr-Novelle und § 3 Absatz 2 des KRITIS-Gesetzes. Am 1. Dezember traten die Neufassung des Polizeivollzugsdienstgesetzes, die Organisation der Volkspolizei neben der Kasernierten Grenzpolizei und die Vorschriften zur Fortführung der Beschwerdestelle in Kraft. Das Landesamt für Staatsschutz tritt am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform. Am 16. Dezember 2026 wurden die Ostdeutsche KRITIS-Verordnung, die ab 17. Dezember 2026 kritische Infrastrukturen nach Anlagenarten und Schwellenwerten bestimmt, und die Volkspolizei-Erreichbarkeitsverordnung, die ab 1. Januar 2027 Mindeststandards der Erreichbarkeit der Volkspolizei festlegt, verkündet. Ab 17. Dezember 2026 sind die kriminalistisch ausgebildeten Beschäftigten des Ermittlungsdienstes der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle nach Maßgabe der Beschwerdestellen-Ermittlungspersonenverordnung Ermittlungspersonen der Staatsanwaltschaft; die Staatsanwaltschaften beauftragen sie in den Fällen des § 9 Absatz 1 des Polizeibeschwerdestellengesetzes vorrangig. Die Erstbestimmung vom 17. Dezember 2026 zieht keine Betreiberpflichten vor. Die §§ 4 bis 14 OstKRITISG gelten ab 1. Januar 2027. Ab dann führt die Zentrale KRITIS-Stelle das nicht öffentliche Register. Die ersten Registrierungsangaben sind bis 17. März 2027 zu übermitteln. Die erste regelmäßige Neubewertung erfolgt am 1. April 2027. Für den bis Ende 2026 bestimmten Bestand sind Risikoanalyse und Resilienzplan bis 30. Juni 2027 zu erstellen.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-85",
@@ -1512,6 +1519,11 @@
           "sourceId": "source-stanzo-2026-82",
           "locator": "Nummern 1 und 5",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-84",
+          "locator": "S. 2–4",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1543,6 +1555,10 @@
         {
           "normSlug": "ostdeutsches-polizeivollzugsdienstgesetz",
           "versionId": "2026-12-01"
+        },
+        {
+          "normSlug": "bekanntmachung-kritis-erstbestimmung",
+          "versionId": "2026-12-17"
         }
       ]
     }

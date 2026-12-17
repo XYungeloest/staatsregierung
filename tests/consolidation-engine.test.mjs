@@ -241,7 +241,18 @@ test('eine verkündete Aufhebung lässt die Norm am letzten Geltungstag in Kraft
   assert.equal(repealStatusAt('2030-06-02', '2030-06-03'), 'repealed');
 });
 
-import { completeIntervals, configuredTargetFor } from '../scripts/audit-consolidation.mjs';
+import { auditManifest, completeIntervals, configuredTargetFor } from '../scripts/audit-consolidation.mjs';
+
+test('nur ein geänderter Konsolidierungsbefund erhält einen neuen Zeitstempel', () => {
+  const start = '2030-01-01T00:00:00.000Z';
+  const later = '2030-01-02T00:00:00.000Z';
+  const initial = auditManifest({ targets: [{ status: 'complete' }] }, null, start);
+  assert.equal(initial.generatedAt, start);
+  assert.deepEqual(auditManifest({ targets: [{ status: 'complete' }] }, initial, later), initial);
+  const changed = auditManifest({ targets: [{ status: 'missing-baseline' }] }, initial, later);
+  assert.equal(changed.generatedAt, later);
+  assert.equal(changed.targets[0].status, 'missing-baseline');
+});
 
 test('gleichnamige Stammnormen benötigen genau ein ausdrücklich bezeichnetes Änderungsziel', () => {
   const sources = {

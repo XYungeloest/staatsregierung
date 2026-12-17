@@ -87,6 +87,16 @@
           "value": "Der vorläufige Sicherheitserlass endete mit Ablauf des 8. Dezember 2026. Die Pflichten zur Registrierung und zur Meldung erheblicher Störungen nach dem KRITIS-Gesetz gelten ab 1. Januar 2027."
         },
         {
+          "label": "Erste Registrierung bis 17. März 2027",
+          "value": "Für die am 17. Dezember 2026 bestimmten Anlagen gilt diese Frist. Die Zentrale KRITIS-Stelle führt das nicht öffentliche Register ab 1. Januar 2027.",
+          "note": "Übermitteln Sie die Angaben aus der Anlage über den gesicherten Behördenzugang oder im verschlossenen Umschlag mit dem Zusatz „Vertraulich, Zentrale KRITIS-Stelle“ an das Staatssekretariat des Innern und für Staats- und Grenzsicherheit in Dresden."
+        },
+        {
+          "label": "Neubewertung und Schutzpläne",
+          "value": "Die erste regelmäßige Neubewertung erfolgt am 1. April 2027 anhand der Jahreswerte 2026.",
+          "note": "Für bis Ende 2026 bestimmte Anlagen sind Risikoanalyse und Resilienzplan grundsätzlich bis zum 30. Juni 2027 zu erstellen. Sie sind nur auf Verlangen vorzulegen."
+        },
+        {
           "label": "Sicherheitsüberprüfungen",
           "value": "Für sicherheitsempfindliche Tätigkeiten gelten das Sicherheitsüberprüfungsgesetz und die Verordnung zu lebens- und verteidigungswichtigen Einrichtungen."
         },
@@ -429,6 +439,12 @@
       "normSlug": "weisung-ermittlungspersonen",
       "group": "polizeibeschwerden",
       "note": "Staatsanwaltschaften beauftragen bei schweren Vorfällen im Polizeidienst vorrangig die Ermittler:innen der Beschwerdestelle."
+    },
+    {
+      "label": "Erstbestimmung und Registrierung kritischer Infrastrukturen",
+      "normSlug": "bekanntmachung-kritis-erstbestimmung",
+      "group": "kritische-infrastruktur",
+      "note": "Die Anlage nennt die Registrierungsangaben. Ab 1. Januar 2027 müssen Betreiber:innen erhebliche Störungen unverzüglich, spätestens binnen 24 Stunden nach Kenntnis melden und binnen eines Monats den Abschlussbericht vorlegen."
     }
   ],
   "faq": [],

@@ -134,6 +134,7 @@ const allowedEnactingBodies = new Set([
   'Staatsrätin für Liebe und Staatsräte für Überfluss, Frieden und Wahrheit',
   'Ostdeutsche Aufbaubank – Förderbank –',
   'Vorstand der Landesenergiewerke Ost',
+  'Wahlleitung für die Erstwahl der Ostdeutschen Rohstoffwerke',
   'Leitung der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle',
 ]);
 const execFileAsync = promisify(execFile);
@@ -669,7 +670,7 @@ for (const { file, json } of records) {
     }
   }
 
-  if (rel.startsWith('presse/mitteilungen/')) {
+  if (rel.startsWith('presse/mitteilungen/') || rel.startsWith('presse/termine/')) {
     for (const slug of json.relatedTopicSlugs ?? []) {
       if (!topicSlugs.has(slug)) {
         addProblem(file, `relatedTopicSlugs verweist auf unbekanntes Thema: ${slug}`);
@@ -680,17 +681,12 @@ for (const { file, json } of records) {
         addProblem(file, `relatedNormSlugs verweist auf unbekannte Norm: ${slug}`);
       }
     }
+  }
+
+  if (rel.startsWith('presse/mitteilungen/')) {
     for (const slug of json.relatedPressSlugs ?? []) {
       if (!pressSlugs.has(slug)) {
         addProblem(file, `relatedPressSlugs verweist auf unbekannte Pressemitteilung: ${slug}`);
-      }
-    }
-  }
-
-  if (rel.startsWith('presse/termine/')) {
-    for (const slug of json.relatedTopicSlugs ?? []) {
-      if (!topicSlugs.has(slug)) {
-        addProblem(file, `relatedTopicSlugs verweist auf unbekanntes Thema: ${slug}`);
       }
     }
   }
