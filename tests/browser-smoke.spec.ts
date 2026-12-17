@@ -507,6 +507,22 @@ siteTest(['portal'])('Haushalt: Tabellen, Titelanker, Suche und Fachseiten der P
   await page.goto(`${kapitel}${titelAnker}`);
   await expect(page.locator(titelAnker!)).toBeVisible();
 
+  // Die breite Ansicht kehrt nach dem Drehen zurück. Eine ausdrückliche Auswahl bleibt bestehen.
+  const jahrestabelle = page.locator('[data-haushalt-tabelle][data-year-view-schmal]').first();
+  const schmal = await jahrestabelle.getAttribute('data-year-view-schmal');
+  const aktiv = jahrestabelle.locator('button[data-year-view-value][aria-pressed="true"]');
+  const viewport = page.viewportSize()!;
+  const mobil = { width: 390, height: 844 };
+  await expect(aktiv).toHaveAttribute('data-year-view-value', 'beide');
+  await page.setViewportSize(mobil);
+  await expect(aktiv).toHaveAttribute('data-year-view-value', schmal!);
+  await page.setViewportSize(viewport);
+  await expect(aktiv).toHaveAttribute('data-year-view-value', 'beide');
+  await jahrestabelle.locator('button[data-year-view-value="veraenderung"]').click();
+  await page.setViewportSize(mobil);
+  await expect(aktiv).toHaveAttribute('data-year-view-value', 'veraenderung');
+  await page.setViewportSize(viewport);
+
   // (c) Haushaltssuche: das Beispielwort der Seite liefert Treffer mit erreichbarem Ziel.
   await page.goto(`${periode}suche/`);
   const beispiel = page.locator('[data-haushalt-suche-beispiel]').first();
@@ -2277,10 +2293,9 @@ siteTest(['law'])('Restpunkte Richtung E: die verkündete Änderung im Normkopf 
   await expect(future).toHaveCount(1);
   const text = ((await future.textContent()) ?? '').replace(/\s+/gu, ' ').trim();
   const cited = text.match(/verkündet \(([^()]*)\)$/u)?.[1];
-  expect(cited, text).toBeTruthy();
-  // Nicht die Stammfundstelle der Kopfzeile …
+  if (!cited) throw new Error(`Fundstelle fehlt in „${text}“`);
+  // Bei gestaffeltem Inkrafttreten kann dieselbe Ausgabe beide Fassungen begründen.
   const stem = ((await page.locator('.r-kicker span', { hasText: /^Stammfundstelle/u }).textContent()) ?? '').replace(/^Stammfundstelle\s*/u, '').trim();
-  expect(cited).not.toBe(stem);
   // Die Suche kann bei mehreren künftigen Fassungen eine spätere Fassung liefern.
   // Maßgeblich ist hier genau die im Normkopf verlinkte nächste Fassung.
   const nextHref = await future.getAttribute('href');
@@ -2288,7 +2303,16 @@ siteTest(['law'])('Restpunkte Richtung E: die verkündete Änderung im Normkopf 
   await page.goto(lawUrl(nextHref!));
   const citation = (await page.locator('#norm-full-citation').textContent()) ?? '';
   const lastParenthesis = [...citation.matchAll(/\(([^()]*)\)/gu)].at(-1)?.[1]?.trim();
-  expect(cited).toBe(lastParenthesis);
+  if (cited === stem) {
+    // Das Vollzitat kann zusätzlich die Anfangsseite des Mantelgesetzes nennen.
+    // Verifiziere in diesem Fall auch den konkreten Eintrag im Änderungsprotokoll.
+    expect(lastParenthesis === cited || lastParenthesis?.replace(/\s+S\.\s+\d+$/u, '') === cited, citation).toBe(true);
+    await page.goto(lawUrl(`/norm/${slug}/history/`));
+    const eintrag = page.locator('tr.is-future').filter({ has: page.locator(`a[href="${nextHref}"]`) });
+    await expect(eintrag.locator('.r-inline-list > span').first()).toHaveText(cited);
+  } else {
+    expect(cited).toBe(lastParenthesis);
+  }
 });
 
 siteTest(['law'])('Restpunkte Richtung E: der Normkopf nennt den Änderungsakteur auf allen vier Ansichten gleich', async ({ page, request }) => {
