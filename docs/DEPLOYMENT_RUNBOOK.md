@@ -156,6 +156,12 @@ standardmäßig `staging` (vollständige `portal_site_url` und `law_site_url` er
 OstRecht verwendet `npm run deploy:recht:staging` mit der fail-closed erzeugten
 `wrangler.staging.json` (`scripts/write-staging-wrangler-config.mjs`).
 
+Die app-lokale `wrangler.jsonc` liefert über `cloudflare.config.ts` auch die Bindungen für Astro.
+Der Postbuild prüft die Cloudflare-Ausgabe gegen diese Quelle und überführt die Assets nach
+`dist/client`, bei OstRecht zusätzlich die Worker-Module und die aufgelöste
+`wrangler.json` nach `dist/server`. Die Release-Prüfungen und Wrangler verwenden genau diese
+Artefakte. Die Staging-Bindungen kommen weiterhin ausschließlich aus `env.staging`.
+
 ## Pull-Request-Prüfung
 
 `classify`, `quality` (wie `build`, mit PR-Artefakt), `accessibility_smoke` und `browser_smoke`

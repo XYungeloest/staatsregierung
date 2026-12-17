@@ -4,6 +4,7 @@ dist/
 .site-public/
 .astro/
 .wrangler/
+apps/*/.cloudflare/
 
 # Logs und Caches
 *.log

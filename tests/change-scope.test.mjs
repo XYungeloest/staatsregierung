@@ -219,6 +219,8 @@ test('Vollbestand-Smoke nur bei Laufzeit-, Projektions- oder umfangreichen Besta
     { label: 'OstRecht-Komponente: Fixture genügt', paths: ['apps/recht/src/components/norms/NormOriginBadge.astro'], scope: 'law', fullCorpus: false, visual: true },
     { label: 'OstRecht-Layout und Browserskript: Fixture genügt', paths: ['apps/recht/src/layouts/LawLayout.astro', 'apps/recht/src/scripts/search-page.ts'], scope: 'law', fullCorpus: false, visual: true },
     { label: 'statische Hilfe- und Fehlerseite: Fixture genügt', paths: ['apps/recht/src/pages/hilfe/index.astro', 'apps/recht/src/pages/404.astro'], scope: 'law', fullCorpus: false, visual: true },
+    { label: 'Cloudflare-Konfiguration: Vollbestand', paths: ['apps/recht/cloudflare.config.ts'], scope: 'law', fullCorpus: true },
+    { label: 'Cloudflare-Build: beide Anwendungen', paths: ['scripts/lib/cloudflare-output.mjs'], scope: 'shared', fullCorpus: true },
     { label: 'Runtime-Store: Vollbestand', paths: ['apps/recht/src/lib/runtime/store.ts'], scope: 'law', fullCorpus: true, visual: true },
     { label: 'Runtime-Route mit Datenbankzugriff: Vollbestand', paths: ['apps/recht/src/pages/api/suche.json.ts'], scope: 'law', fullCorpus: true },
     { label: 'Normseite: Vollbestand', paths: ['apps/recht/src/pages/norm/[slug]/index.astro'], scope: 'law', fullCorpus: true },

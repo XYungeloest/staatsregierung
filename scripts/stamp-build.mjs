@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 
-import { access, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { resolveBuildCommit, withBuildCommitHeader } from './lib/build-commit.mjs';
+import { prepareWranglerOutput } from './lib/cloudflare-output.mjs';
 import { checkKnowledgeAssets } from './lib/internal-knowledge.mjs';
 import { validateBuildInfo } from './lib/release-info.mjs';
 
@@ -17,16 +18,8 @@ const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 const targetRoot = target === 'portal'
   ? resolve(repositoryRoot, 'apps', 'portal', 'dist')
   : resolve(repositoryRoot, 'apps', 'recht', 'dist');
-const candidates = [resolve(targetRoot, 'client/_headers'), resolve(targetRoot, '_headers')];
-let headerPath = null;
-for (const candidate of candidates) {
-  if (await access(candidate).then(() => true).catch(() => false)) {
-    headerPath = candidate;
-    break;
-  }
-}
-
-if (!headerPath) throw new Error('Erzeugte Cloudflare-_headers-Datei wurde nicht gefunden.');
+await prepareWranglerOutput(dirname(targetRoot), target);
+const headerPath = resolve(targetRoot, 'client/_headers');
 await checkKnowledgeAssets(dirname(headerPath));
 const headers = await readFile(headerPath, 'utf8');
 const infoPath = resolve(dirname(headerPath), 'build-info.json');

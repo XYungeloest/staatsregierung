@@ -50,6 +50,8 @@ export const CONTENT_PIPELINE_SCRIPTS = scriptsReferencedBy(CONTENT_PIPELINE_PRE
 const RUNTIME_BUILD_SCRIPTS = new Set([
   'scripts/prepare-site-public.mjs',
   'scripts/stamp-build.mjs',
+  'scripts/lib/cloudflare-config.mjs',
+  'scripts/lib/cloudflare-output.mjs',
   'scripts/lib/build-commit.mjs',
   'scripts/lib/release-info.mjs',
   'scripts/lib/internal-knowledge.mjs',
@@ -217,6 +219,9 @@ export function isFullCorpusPath(path, logicPaths = null) {
   }
   if (isProjectionLogicPath(path, logicPaths) || LAW_RUNTIME_QUERY_PATHS.has(path)) return true;
   return path === 'apps/recht/wrangler.jsonc'
+    || path === 'apps/recht/cloudflare.config.ts'
+    || path === 'scripts/lib/cloudflare-config.mjs'
+    || path === 'scripts/lib/cloudflare-output.mjs'
     || path === 'apps/recht/astro.config.mjs'
     || path === 'apps/recht/package.json'
     || path === 'package-lock.json';
