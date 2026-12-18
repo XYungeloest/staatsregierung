@@ -50,7 +50,7 @@ export function partitionDatedEntries<T extends { date: string }>(
  * Berichtigungshinweis (`notice`) verändert den Rechtsstand nicht und zählt deshalb nicht als
  * Rechtsänderung.
  */
-export const LEGAL_CHANGE_ENTRY_TYPES: readonly HistoryEntryType[] = ['initial', 'amendment', 'repeal'];
+export const LEGAL_CHANGE_ENTRY_TYPES: readonly HistoryEntryType[] = ['initial', 'commencement', 'amendment', 'repeal'];
 
 function latestDateUpTo(dates: Array<string | null | undefined>, asOf: string): string | null {
   const known = dates.filter((date): date is string => typeof date === 'string' && date !== '' && date <= asOf);

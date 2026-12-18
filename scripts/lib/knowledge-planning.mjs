@@ -6,8 +6,15 @@ const agendaGroups = {
   majorProjects: 'Politische Vorhaben und Projekte',
 };
 const agendaStages = new Set(['idea', 'programme', 'conditional-programme', 'concept', 'drafting', 'introduced']);
-const tiers = ['ueberfaellig', 'fristgebunden', 'rechtsetzung', 'ermaechtigung', 'vollzug', 'nicht-pruefbar', 'verfallen'];
+const tiers = ['ueberfaellig', 'fristgebunden', 'rechtsetzung', 'ermaechtigung', 'vollzug', 'nicht-pruefbar', 'verfallen', 'information'];
+// Fristen bleiben auch außerhalb der persönlichen Arbeitsliste recherchierbar.
+export function isOpenMandate(row) {
+  return !row.duplicateOf && !['information', 'ermaechtigung', 'verfallen', 'nicht-pruefbar'].includes(row.tier)
+    && row.obligation !== 'kann' && ['offen', 'teilweise'].includes(row.status);
+}
+
 const heading = {
+  information: 'Fristen, Verfahrensannahmen und erfüllte Teilaufträge',
   ueberfaellig: 'Frist verstrichen, Vollzugsbeleg offen', fristgebunden: 'Fristgebundene Aufträge',
   rechtsetzung: 'Rechtsetzungsaufträge', ermaechtigung: 'Ermächtigungen', vollzug: 'Weitere Vollzugsaufträge',
   'nicht-pruefbar': 'Im Bestand nicht prüfbar', verfallen: 'Abgelaufene Ermächtigungen',
@@ -95,7 +102,9 @@ export function validatePlanning({ agenda, mandates, sources, ids, hasNorm, load
       continue;
     }
     counts.set(x.tier, (counts.get(x.tier) ?? 0) + 1);
-    if (!['offen','teilweise','nicht-pruefbar'].includes(x.status) || !['kann','soll','muss'].includes(x.obligation) ||
+    const statuses = x.tier === 'information' ? ['extern-fristgerecht', 'erfuellt', 'termin', 'formvorgabe'] : ['offen', 'teilweise', 'nicht-pruefbar'];
+    const permission = x.tier === 'ermaechtigung' && x.obligation === 'kann' && x.status === 'befugnis';
+    if ((!permission && !statuses.includes(x.status)) || !['kann','soll','muss'].includes(x.obligation) ||
         !x.subject || !x.addressee || !x.instrument || !x.evidence?.length) errors.push(x.id + ': unvollständiger Vollzugsbefund.');
     // Ältere Belege enthalten neben Freitext auch vollständige Pfade zu gespeicherten Fassungen.
     for (const evidence of Array.isArray(x.evidence) ? x.evidence : []) {
@@ -110,6 +119,7 @@ export function validatePlanning({ agenda, mandates, sources, ids, hasNorm, load
       }
     }
     if (x.sourceRefs || x.asOf) refs(x.id, x.sourceRefs);
+    if (x.startDate && (!validDate(x.startDate) || !x.deadlineDate || x.startDate > x.deadlineDate)) errors.push(x.id + ': Fristbeginn ist ungültig.');
     if (x.deadlineDate && (!validDate(x.deadlineDate) || !x.deadline)) errors.push(x.id + ': Frist ist ungültig.');
     if ((x.tier === 'fristgebunden' && x.deadlineDate && x.deadlineDate < referenceDate) ||
         (x.tier === 'ueberfaellig' && x.deadlineDate && x.deadlineDate >= referenceDate)) errors.push(x.id + ': Friststufe am Stichtag prüfen.');
@@ -126,7 +136,7 @@ export function validatePlanning({ agenda, mandates, sources, ids, hasNorm, load
     if (!proofs.has(key) || !version || version.versionId !== parts[1] || bodyDigest(version) !== hash ||
         (version.validTo && version.validTo < referenceDate)) errors.push('Vollzugsaufträge: Normfassung erneut prüfen: ' + key);
   }
-  if (mandates.totals?.open !== rows.length || mandates.totals?.duplicates !== duplicates ||
+  if (mandates.totals?.open !== rows.filter(isOpenMandate).length || mandates.totals?.duplicates !== duplicates ||
       tiers.some((tier) => (mandates.totals?.listedByTier?.[tier] ?? 0) !== counts.get(tier))) errors.push('implementation-mandates.json: Summen weichen ab.');
   return errors;
 }
@@ -148,7 +158,7 @@ export function planningIndex(agenda, mandates) {
   for (const x of mandates.mandates.filter((x) => !x.duplicateOf)) items.push({
     id: x.id, type: 'implementation-mandate', title: x.subject, aliases: aliases.get(x.id) ?? [],
     tags: [x.normSlug ?? x.norm, x.provision, x.tier, x.instrument], status: x.status,
-    validFrom: x.validFrom ?? null, validTo: null, deadlineDate: x.deadlineDate || null, target: 'knowledge/implementation-mandates.json',
+    validFrom: x.validFrom ?? null, validTo: null, deadlineDate: x.deadlineDate || null, ...(x.startDate && { startDate: x.startDate }), target: 'knowledge/implementation-mandates.json',
   });
   return items;
 }
@@ -185,21 +195,25 @@ export function renderMandates(doc, referenceDate) {
   const lines = ['# Vollzugsaufträge', '', 'Rechtsstand ' + referenceDate + '. ' + doc.method, '',
     '„Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. ' +
     'Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).', '',
-    rows.length + ' eigenständige Aufträge. ' + doc.totals.duplicates + ' Querverweise aus Mantelgesetzen.', ''];
+    rows.length + ' eigenständige Befunde, davon ' + doc.totals.open + ' offene Aufträge. ' +
+    doc.totals.duplicates + ' Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.', ''];
   for (const tier of tiers) {
     const group = rows.filter((x) => x.tier === tier);
     lines.push('## ' + heading[tier] + ' (' + group.length + ')', '');
-    if (['ueberfaellig','fristgebunden','rechtsetzung','ermaechtigung'].includes(tier)) {
-      for (const x of group.sort((a,b) => (a.deadlineDate || '9999').localeCompare(b.deadlineDate || '9999'))) {
-        const future = x.validFrom > referenceDate ? ' · wirksam ab ' + x.validFrom : '';
-        lines.push('- ' + (x.deadlineDate || x.deadline ? '**' + (x.deadlineDate || x.deadline) + '** · ' : '') + x.norm + ', ' + x.provision +
-          ' — ' + x.subject + ' (' + x.status + future + ')' + (x.trigger ? ' Auslöser: ' + x.trigger + '.' : ''));
+    const compact = ['vollzug', 'nicht-pruefbar', 'verfallen'].includes(tier);
+    const byNorm = new Map();
+    for (const x of group.sort((a,b) => (a.deadlineDate || '9999').localeCompare(b.deadlineDate || '9999'))) {
+      if (compact && !x.deadlineDate) {
+        byNorm.set(x.norm, (byNorm.get(x.norm) ?? 0) + 1);
+        continue;
       }
-    } else {
-      const byNorm = new Map();
-      for (const x of group) byNorm.set(x.norm, (byNorm.get(x.norm) ?? 0) + 1);
-      for (const [name, count] of [...byNorm].sort(([a],[b]) => a.localeCompare(b,'de'))) lines.push('- ' + name + ' (' + count + ')');
+      const future = x.validFrom > referenceDate ? ' · wirksam ab ' + x.validFrom : '';
+      const date = x.startDate ? x.startDate + ' bis ' + x.deadlineDate : x.deadlineDate || x.deadline;
+      const note = tier === 'information' && x.note ? ' ' + x.note : '';
+      lines.push('- ' + (date ? '**' + date + '** · ' : '') + x.norm + ', ' + x.provision +
+        ' — ' + x.subject + ' (' + x.status + future + ')' + (x.trigger ? ' Auslöser: ' + x.trigger + '.' : '') + note);
     }
+    for (const [name, count] of [...byNorm].sort(([a],[b]) => a.localeCompare(b,'de'))) lines.push('- ' + name + ' (' + count + ')');
     lines.push('');
   }
   return lines.join('\n');

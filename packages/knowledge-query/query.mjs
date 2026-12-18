@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getNormVersionIdentity } from '@ostrecht/shared/lib/norms/identity.ts';
 import { classifyNormVersion } from '@ostrecht/shared/lib/norms/versions.ts';
-import { agendaItems, evidenceNormVersions } from '../../scripts/lib/knowledge-planning.mjs';
+import { agendaItems, evidenceNormVersions, isOpenMandate } from '../../scripts/lib/knowledge-planning.mjs';
 import { analyzeImpact } from '../../scripts/lib/content-impact.mjs';
 import { loadImpactRepository, normFile, readVersion, repositoryRoot, versionFile } from '../../scripts/lib/impact-repository.mjs';
 import { loadModel } from '../../scripts/knowledge.mjs';
@@ -50,13 +50,17 @@ function repositoryLegalState({ norm, version }, referenceDate) {
   try {
     const metaFile = normFile(norm, 'meta.json');
     const meta = JSON.parse(readFileSync(join(repositoryRoot, metaFile), 'utf8'));
+    const historyFile = normFile(norm, 'history.json');
+    const history = JSON.parse(readFileSync(join(repositoryRoot, historyFile), 'utf8'));
     const versions = version ? [version] : readdirSync(join(repositoryRoot, normFile(norm, 'versions')))
       .filter((s) => s.endsWith('.json')).sort().map((f) => f.slice(0, -5));
     return versions.map((id) => {
       const v = readVersion(norm, id);
       if (!v) throw new RangeError('Normfassung fehlt: ' + norm + '/' + id);
       return { id: norm, versionId: id, title: getNormVersionIdentity({ meta }, v).title, status: meta.status, temporalKind: classifyNormVersion({ meta }, v, referenceDate),
-        validFrom: v.validFrom, validTo: v.validTo, asOf: referenceDate,
+        validFrom: v.validFrom, validTo: v.validTo, asOf: referenceDate, dateNote: meta.dateNote ?? null,
+        events: history.entries.flatMap((entry, index) => entry.affectingVersionId === id
+          ? [{ ...entry, file: historyFile, locator: '/entries/' + index }] : []),
         sources: [{ file: versionFile(norm, id), locator: v.citation ?? '/versionId' }, { file: metaFile, locator: '/status' }] };
     });
   } catch (error) {
@@ -94,6 +98,8 @@ export function createKnowledgeQuery(model = loadModel(repositoryRoot), {
       sources: refs.slice(0, 5), sourceCount: refs.length,
       normRefs: normRefs(r).slice(0, 8), relatedIds: (r.relatedIds ?? []).slice(0, 8), conflictIds: conflicts(r).slice(0, 8),
       ...(r.type === 'implementation-mandate' && { tier: r.tier, obligation: r.obligation, provision: r.provision,
+        open: isOpenMandate(r), note: r.note ?? null,
+        ...(r.deadlineDate && { timeZone: 'Europe/Berlin', startDate: r.startDate ?? null }),
         deadlineDate: r.deadlineDate ?? null, deadline: r.deadline ?? null, trigger: r.trigger ?? null,
         evidence: (r.evidence ?? []).slice(0, 4) }) };
   }
@@ -101,6 +107,11 @@ export function createKnowledgeQuery(model = loadModel(repositoryRoot), {
     const row = byId.get(id);
     if (!row || (type && row.type !== type)) throw new RangeError('Kein passender Wissenseintrag: ' + id);
     return row;
+  }
+  function mandatesFor(norm, predicate) {
+    const aliases = new Set(model.mandates.mandates.filter((x) => x.duplicateOf && x.normSlug === norm).map((x) => x.duplicateOf));
+    return entries.filter((r) => r.type === 'implementation-mandate' && (!norm || r.normSlug === norm || aliases.has(r.id)) && predicate(r))
+      .sort((a, b) => compare(a.deadlineDate || '9999', b.deadlineDate || '9999') || compare(a.id, b.id)).map(view);
   }
   const queries = {
     search_knowledge({ query }) {
@@ -147,8 +158,10 @@ export function createKnowledgeQuery(model = loadModel(repositoryRoot), {
       return entries.filter((r) => r.type === 'proceeding' && openStages.has(r.stage) && (!type || type === r.proceedingType)).map(view);
     },
     list_open_mandates({ norm }) {
-      return entries.filter((r) => r.type === 'implementation-mandate' && r.tier !== 'verfallen' && (!norm || r.normSlug === norm))
-        .sort((a, b) => compare(a.deadlineDate || '9999', b.deadlineDate || '9999') || compare(a.id, b.id)).map(view);
+      return mandatesFor(norm, isOpenMandate);
+    },
+    list_deadlines({ date, norm }) {
+      return mandatesFor(norm, (r) => r.deadlineDate && (!date || ((r.startDate || r.deadlineDate) <= date && date <= r.deadlineDate)));
     },
     trace_sources({ id }) {
       const row = find(id);

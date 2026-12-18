@@ -39,3 +39,22 @@ test('Ungültige Parameter, fremde Pfade und fehlende Belege werden ausdrücklic
   assert.ok(query('get_project_context', { id: 'projekt' }).items.some((row) => row.status === 'unresolved'));
   assert.deepEqual(classifyChangeScope(['packages/knowledge-query/mcp.mjs']).deployTargets, []);
 });
+
+test('Fristensuche umfasst externe Zeitfenster und trennt sie von Pflichten und bloßen Befugnissen', () => {
+  const model = syntheticKnowledge();
+  const rows = model.mandates.mandates;
+  rows.push({ ...rows[0], id: 'vorlauf', tier: 'information', status: 'extern-fristgerecht',
+    startDate: '2040-12-23', deadlineDate: '2040-12-27', deadline: '10 bis 14 Uhr' },
+    { ...rows[0], id: 'kann', tier: 'ermaechtigung', obligation: 'kann' },
+    { id: 'verweis', normSlug: 'einleitung', duplicateOf: 'auftrag' });
+  const query = createKnowledgeQuery(model);
+  for (const date of ['2040-12-23', '2040-12-25', '2040-12-27']) {
+    const { items } = query('list_deadlines', { date, norm: 'bau' });
+    assert.deepEqual(items.map((r) => [r.id, r.open, r.timeZone, r.deadline]), [['vorlauf', false, 'Europe/Berlin', '10 bis 14 Uhr']]);
+  }
+  assert.equal(query('list_deadlines', { date: '2040-12-28' }).total, 0);
+  assert.throws(() => query('list_deadlines', { date: '2040-12-32' }));
+  for (const params of [{}, { norm: 'einleitung' }]) {
+    assert.deepEqual(query('list_open_mandates', params).items.map((r) => r.id), ['auftrag']);
+  }
+});

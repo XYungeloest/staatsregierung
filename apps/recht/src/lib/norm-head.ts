@@ -313,7 +313,9 @@ export function buildNormHeadModel(
       }
     : undefined;
   if (nextFuture && temporalKind !== 'future') {
-    parts.push({ text: `Änderung zum ${formatShortDate(nextFuture.version.validFrom)} verkündet${nextFuture.citation ? ` (${nextFuture.citation})` : ''}`, href: getNormVersionUrl(norm.meta.slug, nextFuture.version.versionId), tone: 'future' });
+    const events = norm.history.entries.filter((entry) => entry.affectingVersionId === nextFuture.version.versionId);
+    const stage = events.some((row) => row.type === 'commencement') && !events.some((row) => row.type === 'amendment');
+    parts.push({ text: `${stage ? 'Weitere Inkrafttretensstufe' : 'Änderung'} zum ${formatShortDate(nextFuture.version.validFrom)} verkündet${nextFuture.citation ? ` (${nextFuture.citation})` : ''}`, href: getNormVersionUrl(norm.meta.slug, nextFuture.version.versionId), tone: 'future' });
   }
 
   return {

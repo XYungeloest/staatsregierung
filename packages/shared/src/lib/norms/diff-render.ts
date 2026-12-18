@@ -182,7 +182,7 @@ function renderNode(node: NormDiffBlock, side: DiffSide, level: number, quoted: 
     const name = renderValue(node, side, 'text');
     const office = renderValue(node, side, 'title');
     const place = renderValue(node, side, 'label');
-    return `<p class="norm-signature">${name ? `<span class="norm-signature__name">${name}</span>` : ''}${office ? `<span class="norm-signature__office">${office}</span>` : ''}${place ? `<span class="norm-signature__place">${place}</span>` : ''}</p>`;
+    return `<p class="norm-signature">${place ? `<span class="norm-signature__place">${place}</span>` : ''}${name ? `<span class="norm-signature__name">${name}</span>` : ''}${office ? `<span class="norm-signature__office">${office}</span>` : ''}</p>`;
   }
 
   if (node.type === 'table') return renderTable(node, side);

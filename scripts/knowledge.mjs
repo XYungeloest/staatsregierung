@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { agendaItems, planningIndex, recentEvents, renderAgenda, renderMandates, validatePlanning } from './lib/knowledge-planning.mjs';
+import { agendaItems, isOpenMandate, planningIndex, recentEvents, renderAgenda, renderMandates, validatePlanning } from './lib/knowledge-planning.mjs';
 import path from 'node:path';
 import process from 'node:process';
 
@@ -631,7 +631,9 @@ export function buildContext(model) {
   if (model.agenda && model.mandates) {
     lines.push('## Planung und Simulationsrahmen', '');
     for (const rule of model.agenda.simulationRules ?? []) {
-      if (rule.validFrom <= model.editorial.referenceDate) lines.push('- ' + rule.summary);
+      // Interne Arbeitsregeln gelten bei der Auswertung auch für frühere Rechtsstände.
+      if (rule.scope === 'editorial') lines.push('- **' + rule.title + '** (Arbeitsregel vom ' + rule.validFrom + ') — ' + rule.summary);
+      else if (rule.validFrom <= model.editorial.referenceDate) lines.push('- ' + rule.summary);
     }
     const recentPlans = agendaItems(model.agenda).filter((x) => x.asOf)
       .sort((a, b) => b.asOf.localeCompare(a.asOf));
@@ -643,8 +645,8 @@ export function buildContext(model) {
       .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
     for (const x of future.slice(0, 5)) lines.push('- ' + x.effectiveDate + ' · ' + x.title + ' (Haupttermin, Teilgeltung im Ereigniseintrag).');
     lines.push('', '## Prioritäre Vollzugsaufträge', '');
-    const due = model.mandates.mandates.filter((x) => !x.duplicateOf && x.validFrom <= model.editorial.referenceDate &&
-      x.deadlineDate && x.status !== 'nicht-pruefbar').sort((a, b) => a.deadlineDate.localeCompare(b.deadlineDate));
+    const due = model.mandates.mandates.filter((x) => isOpenMandate(x) && x.deadlineDate &&
+      (!x.validFrom || x.validFrom <= model.editorial.referenceDate)).sort((a, b) => a.deadlineDate.localeCompare(b.deadlineDate));
     for (const x of due.slice(0, 6)) lines.push('- ' + x.deadlineDate + ' · ' + x.subject + ' (' + x.norm + ', ' + x.provision + ', ' + x.status + ')');
     lines.push('', 'Alle Fristen, Bedingungen und Einzelnachweise: [Vollzugsaufträge](../VOLLZUGSAUFTRAEGE.md).', '');
   }

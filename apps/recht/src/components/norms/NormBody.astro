@@ -352,8 +352,8 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
         {run.items.map(({ block }) => (
           <p class="norm-signature">
             {!signaturePlace(run.items) && block.label ? <span class="norm-signature__place">{toDisplayText(block.label)}</span> : null}
-            {block.title ? <span class="norm-signature__office">{toDisplayText(block.title)}</span> : null}
             {block.text ? <span class="norm-signature__name">{toDisplayText(block.text)}</span> : null}
+            {block.title ? <span class="norm-signature__office">{toDisplayText(block.title)}</span> : null}
           </p>
         ))}
       </div>

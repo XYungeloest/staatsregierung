@@ -29,7 +29,7 @@ Plangesetz 2027–2031 und Perspektivplanbeschluss
 
 Bericht des Staatsrates vom 6. September 2026 (StAnzO. 2026 Nr. 41, Abschnitt VII): Nach dem Ergebnis der vierten Frage (88,24 Prozent Ja) zieht der Staatsrat die Vorbereitung eines Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes, die Errichtung einer Staatsplankommission Ost, den Aufbau eines Landeswirtschaftsrates, mittel- und langfristige Wirtschaftsplanung, eine stärkere Abstimmung öffentlicher Investitionen sowie die aktive Sicherung industrieller Standorte als politische Konsequenzen.
 
-Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz gilt seit dem 15. Oktober 2026. Über das Plangesetz hat die Volkskammer noch zu entscheiden. Die Besetzung der Planungsgremien und die Beteiligung sind getrennt zu prüfen.
+Konsultation, Anhörung, Vorberatung und vorbereitende Prüfungen gelten als abgeschlossen. Die Einbringung am 17. Dezember 2026 (Drs. 08/52) wahrt die Frist bis 7. Januar 2027. Eine Verlängerung ist entbehrlich. Der 23. Dezember 2026 ist Plantermin. Die Volkskammer kann den Gesellschafts- und Wirtschaftsplan 2027 bis 2031 und den Doppelhaushalt 2027/2028 in derselben Sitzung gesondert beschließen. Die Verkündung beider Gesetze ist am selben Tag mit eigenen Fundstellen vorgesehen. Beschlüsse und Verkündungen stehen aus. Die Besetzung der Planungsgremien ist eigenständig zu prüfen.
 
 ### Holding Öffentliche Hand, Industriestiftung Ost und zweite Vergesellschaftungsagenda
 
@@ -255,5 +255,6 @@ Die Förderrichtlinien gelten ab 1. Februar 2027. Die Aufbaubank beginnt die Erm
 ## Verbindliche Simulationsregeln
 
 - **EU-Beihilferecht in der Simulation** (2026-11-14) — Bei künftigen Projektbewertungen, Entwürfen und Haushaltsplanungen wird EU-Beihilferecht ausgeklammert. Andere unionsrechtliche Fragen werden nach ihrem Gegenstand geprüft. Der verkündete unionsrechtliche Vorbehalt in § 53 Absatz 1 WPGG besteht fort.
+- **80-Prozent-Regel für externe Verfahrensschritte** (2026-12-18) — Nicht selbst ausgespielte externe Schritte gelten zum erforderlichen Zeitpunkt vollständig und fristgerecht als erledigt. Vorläufe sind eingerechnet. Termine bleiben recherchierbar. Keine Belege anfordern oder neue Wartefristen ansetzen. Entscheidungen, Wahlen, amtliche Veröffentlichungen, Zuständigkeiten, Haushaltsvoraussetzungen und Wirksamkeit gesondert prüfen.
 
 Quellen und Pflegehinweise stehen in [agenda.json](agenda.json).

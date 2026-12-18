@@ -5,6 +5,8 @@ import NormSectionTabs from './NormSectionTabs.astro';
 import NormFacts from './NormFacts.astro';
 import NormLegalRelations from './NormLegalRelations.astro';
 import { buildNormHeadModel } from '../../lib/norm-head.ts';
+import { relationGroups } from '../../lib/norm-relations.ts';
+import { getNormStore } from '../../lib/runtime/context.ts';
 import type { loadNormSection } from '../../lib/norm-view.ts';
 import { formatDate } from '@ostrecht/shared/lib/norms/display.ts';
 import { getLawPortalUrl, getNormUrl, getNormVersionUrl, getNormVersionIdentity, toDisplayText } from '@ostrecht/shared/lib/norms/index.ts';
@@ -38,6 +40,6 @@ const versionLabel = `Fassung vom ${formatDate(version.validFrom)}`;
   <div class="norm-details norm-details--section">
     {section === 'facts'
       ? <NormFacts norm={norm} version={version} origin={derived.origin} fullCitation={fullCitation} publicationReference={publicationReference} amendmentLabels={amendmentLabels} immutableLink={Boolean(versionId)} />
-      : <NormLegalRelations norm={norm} relations={derived.relations} recommendations={derived.recommendations} portalLinks={derived.portalLinks} standalone />}
+      : <NormLegalRelations norm={norm} relations={derived.relations} references={await relationGroups(await getNormStore(Astro.locals), norm, version, derived)} portalLinks={derived.portalLinks} standalone />}
   </div>
 </LawLayout>

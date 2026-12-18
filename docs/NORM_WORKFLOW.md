@@ -25,6 +25,21 @@ und der offenen Prüfkandidaten. Den vollständigen lesenden Bericht für diesel
 `npm run content:impact -- --source-file "OGVBl. 2026 Nr. 60.html"`. Mit `--json` enthält
 die Ausgabe auch die noch keiner Verkündung zugeordneten Dateien.
 
+### Gezielter Bestandsvergleich der Lesefassungen
+
+Für OGVBl. 2026 Nr. 100–118 und StAnzO. 2026 Nr. 48–87 den gebauten lokalen Worker mit
+Vollbestand starten (`node scripts/serve-law-worker.mjs --port 4543`, ohne Testfixture).
+In einem zweiten Terminal mit Git und Poppler (`pdftotext`) ausführen:
+
+```sh
+node --experimental-strip-types scripts/audit-publication-readings.mjs --base <Git-SHA>
+```
+
+Als Basis dient der geprüfte Stand vor der Ergänzung der Unterzeichnungen. Die Prüfung
+vergleicht Originale, Normtexte, Anlagen und Tabellen mit diesem Stand, prüft die Links im
+Hauptinhalt, die Unterschriften in HTML und PDF sowie Fristen, Suche und Geltungsgrenzen.
+Sie schreibt keine Inhalte und akzeptiert ausschließlich lokale Worker.
+
 ## Ablauf
 
 1. Amtliche HTML- und PDF-Dateien nach `Gesetze/` übernehmen und gegeneinander prüfen.

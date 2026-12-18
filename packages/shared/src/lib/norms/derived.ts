@@ -151,7 +151,7 @@ export function buildDerivedContext({
     relations: buildNormRelations(norms),
     recommendations: buildRelatedNormRecommendationIndex(norms, { asOf }),
     textReferences: buildNormTextReferenceIndex(norms, asOf),
-    publicationReferences: buildNormPublicationReferenceLookup(publications),
+    publicationReferences: buildNormPublicationReferenceLookup(publications, norms),
     topicsByNorm,
     pressByNorm,
   };

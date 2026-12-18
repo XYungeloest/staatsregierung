@@ -37,12 +37,14 @@ function isSunset(change: NormChange): boolean {
 export function eventLabel(change: NormChange): string {
   if (isSunset(change)) return 'außer Kraft getreten (Befristung)';
   if (change.changeType === 'repeal') return 'aufgehoben';
+  if (change.changeType === 'commencement') return 'weitere Vorschriften in Kraft';
   return change.changeType === 'initial' ? 'erstmals in Kraft' : 'geändert';
 }
 
 export function futureEventLabel(change: NormChange): string {
   if (isSunset(change)) return 'tritt außer Kraft (Befristung)';
   if (change.changeType === 'repeal') return 'tritt außer Kraft';
+  if (change.changeType === 'commencement') return 'weitere Vorschriften treten in Kraft';
   return change.changeType === 'initial' ? 'tritt in Kraft' : 'wird geändert';
 }
 

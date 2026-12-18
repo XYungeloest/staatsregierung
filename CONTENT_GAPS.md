@@ -382,8 +382,9 @@ jeweils eine amtliche Berichtigung.
   Ankreuzfeld in § 1 (S. 7) nennt ein „Meisterdarlehen“, Richtlinie und Anlage 8 den
   „Meisterkredit“.
 - **Nr. 68 (Satzung der Landesenergiewerke Ost)** — die Bekanntmachung nennt weder das
-  beschließende Organ noch den Tag des Satzungsbeschlusses noch die Genehmigung nach § 9 Absatz 2
-  des Landesenergiewerke-Gesetzes; Eingangsformel und Unterschrift nennen nur den Vorstand.
+  beschließende Organ noch den Tag des Satzungsbeschlusses. Eingangsformel und Unterschrift
+  nennen nur den Vorstand. Die Bekanntmachung enthält keine Urkundendaten zur gesonderten
+  Genehmigung nach § 9 Absatz 2 des Landesenergiewerke-Gesetzes.
 - **Nr. 70 (Hinweise zur Dienstrechtsneuordnung)** — Abschnitt II Absatz 3 (S. 3) zitiert § 5a
   ohne Gesetzesbezeichnung (gemeint: Ostdeutsches Beamtengesetz); Abschnitt III nennt Anlage 3
   „Niederschrift über die Vereidigung oder das Gelöbnis“, die Anlage ist „Niederschrift über die
@@ -461,7 +462,8 @@ Abweichungsentscheidung.
   Inkrafttretens liegt nicht vor. Der Austausch der Notifikationen am 24. März 2026 ist nur durch
   die Wissenshub-Klarstellung vom 29. Juli 2026 samt Korrekturvermerk belegt. Nach Entscheidung der
   Projektleitung vom 18. November 2026 ist das Inkrafttreten am 1. Mai 2026 nach Artikel 23
-  Absatz 1 beziehungsweise Artikel 20 Absatz 1 geführt. Zur Lösung fehlt die Bekanntmachung.
+  Absatz 1 beziehungsweise Artikel 20 Absatz 1 geführt. Die beiden Bekanntmachungen
+  stehen weiterhin aus. Die spätere Veröffentlichung löst kein erneutes Inkrafttreten aus.
 - **Helsinki-Übereinkommen (OVertrBl. 2026 Nr. 1), Redaktionsentscheidung** — Artikel 2
   Absatz 2 des Zustimmungsgesetzes verlangt, den Tag, an dem das Übereinkommen für den
   Ostdeutschen Freistaat in Kraft tritt, „im Ostdeutschen Gesetzes- und Verordnungsblatt bekannt
@@ -629,8 +631,8 @@ kennt:
 - **Nur PDF, kein Normdatensatz** — beide Ausgaben liegen ausschließlich als PDF vor
   (`StAnzO. 2026 Nr. 46.pdf`, `StAnzO. 2026 Nr. 47.pdf`). Anders als die Vereinsverbote in
   StAnzO. 2026 Nr. 10 und 11 sind sie deshalb nur als Verkündung mit dem Eintrag
-  „Bekanntmachung“ ohne Normbezug erfasst. Zur Lösung fehlt eine strukturtragende HTML-Fassung der
-  amtlichen Ausgaben.
+  „Bekanntmachung“ ohne Normbezug erfasst. Es fehlt jeweils die amtliche Original-HTML.
+  Eine Textgewinnung aus dem PDF ändert diesen Quellenstatus nicht.
 - **Nr. 46: Inhaltsverzeichnis und Überschrift** — das Inhaltsverzeichnis nennt die Vereinigung
   „Chemnitz Revolte (Revulotion Chemnitz)“ mit dem Schreibfehler „Revulotion“, die Überschrift im
   Dokumentkörper nur „Chemnitz Revolte“. Der Datensatz folgt der Überschrift.
@@ -662,19 +664,12 @@ kennt:
   Bundeshauptstadt Berlin. HTML und PDF stimmen überein. Die Verweise werden unverändert
   wiedergegeben, bis eine amtliche Berichtigung vorliegt.
 
-## Haushalt 2027/2028: Korrekturen im Haushaltsrepo
+## Haushalt 2027/2028: offene Quellenabweichungen
 
-Quelle ist der Snapshot `data/haushalt/2027-2028/` (Haushaltsrepo `osthaushalt-2027-2028`, Commit
-laut `import-manifest.json`). Offen und nur im Haushaltsrepo lösbar:
+Maßgeblich für die Antragsfassung sind die Drucksachen und ihre Einzelpläne. Der Snapshot
+`data/haushalt/2027-2028/` dokumentiert den Rechenstand gemäß `import-manifest.json`.
+Die Einbringung ist kein Beleg für einen Gesetzesbeschluss oder das Inkrafttreten.
 
-- Vorhaben „Verwaltungsdigitalisierung und gemeinsame Rechenzentren“: In
-  `haushalt/2027-2028/redaktion/untersetzung/ep08_09.toml` ist dem Breitbandtitel 09 23/883 01
-  `projekt = "digital"` zugeordnet, das Vorhaben führt aber Einzelplan 17. Zur Lösung die
-  Zuordnung am Breitbandtitel entfernen und die Titel der Kapitel 17 03, 17 10 und 17 11
-  zuordnen. Bis dahin zeigt das Portal das Vorhaben ohne Projektbetrag mit erläuterndem Hinweis.
-- Ressortzuordnung einzelner Kapitel (03 05 Raumordnung, 09 23 Breitbandausbau) und Umfang des
-  Einzelplans 15 (Prüfdienste vermutlich in Kapitel 06 03): redaktionell mit dem Haushaltsrepo zu
-  klären; das Portal ordnet bis dahin nach Einzelplänen zu.
 - Unternehmensname beim Vorhaben „Handelsorganisation Ost“: Der Snapshot nennt eine etwaige
   Übernahme von Filialen eines namentlich bezeichneten realen Handelsunternehmens, und zwar in
   `projekte.json` (Beschreibung und Suchbegriffe des Vorhabens `ho`) und im Rohtext der Erläuterung
@@ -687,36 +682,13 @@ laut `import-manifest.json`). Offen und nur im Haushaltsrepo lösbar:
   im Haushaltsrepo die Vorhabendaten und den Titeltext neutral fassen oder das Vorhaben mit Quelle
   belegen; danach `npm run haushalt:sync` und den Klassifikationsschlüssel an den neuen Rohtext
   anpassen.
-- Status der Wirtschaftspläne: In `wirtschaftsplaene.csv` (Spalte `status`) tragen ElbeLB,
-  Handelsorganisation Ost, Ostdeutsche Rohstoffwerke, Landesbodenfonds und beide
-  Interflug-Gesellschaften für 2027 bis 2031 den Status von Gemeingut Wohnen (Kopierfehler).
-  Veröffentlicht wird der Status nicht: Das Portal schließt das Feld aus, die Arbeitsmappe führt
-  die Spalte nicht. Zur Lösung im Haushaltsrepo den Status je Unternehmen berichtigen.
-- Kostenfreie Kita- und Schulverpflegung (Kapitel 04 07): Der Zusatzbedarf (Titel 633 01,
-  633 02, 633 03 und 633 61, 2027 zusammen 1.707,66 Mio. EUR) liegt um 201,24 Mio. EUR unter
-  Bruttobedarf (2,15 Mio. Nutzende × 195 Tage × 6,00 EUR) abzüglich bestehender Finanzierung
-  (Titel 633 04 und 686 61, 550 Mio. EUR) und Einsparung aus gemeinsamer Beschaffung
-  (56,6 Mio. EUR). Die Programmrechnung des Haushaltsrepos zieht den Sockel aus Titel 686 61
-  ein zweites Mal ab. Die öffentlichen Texte rechnen ihn nicht gesondert an. Zur Lösung im
-  Haushaltsrepo die Programmrechnung klären.
-- Wirtschaftspläne der Landesunternehmen (`ruecklagen.json`, `wirtschaftsplaene`): Die Spalte
-  `kernhaushalt` ist nicht mit den Einzelplänen abgestimmt. Für Gemeingut Wohnen (Titel 0704/891 01,
-  891 02, 891 74) und die Landesenergiewerke (0904/831 91) entspricht sie einzelnen Titeln; für die
-  Ostdeutsche Eisenbahn (Kapitel 10 08 bis 10 10), die Ostdeutschen Rohstoffwerke (07 06), den
-  Landesbodenfonds (19 03) und Interflug Spezialflug (10 04) steht 0, obwohl dort Mittel für diese
-  Unternehmen veranschlagt sind; Umsatz und Investitionen dieser Unternehmen außer der Eisenbahn
-  sind ebenfalls 0. Die Ausschüttung der ElbeLB 2027 (189 Mio. EUR) passt nicht zur Einnahme
-  0604/121 01 (63 Mio. EUR) und zur Gewinnverwendung des Vorhabens (40 % des Bilanzgewinns,
-  Landesanteil 75 %, rechnerisch 84 Mio. EUR Ausschüttung). PDF und Arbeitsmappe bezeichnen die
-  Spalte als „Zuführung laut Wirtschaftsplan“ und verweisen für die Ansätze auf die Einzelpläne.
-  Zur Lösung im Haushaltsrepo die Wirtschaftspläne mit den Titeln abstimmen; danach
-  `npm run haushalt:sync`.
-- Rechtsgrundlage zu Kapitel 09 04 Titel 831 91 (Landesenergiewerke): Der Rohtext in `titel/09.json`
-  nennt „Haushaltsbegleitgesetz Art. 3 (Beteiligungsrecht)“. Nach dem Entwurf des
-  Haushaltsbegleitgesetzes ändert Artikel 3 das Finanzausgleichsgesetz Ost; die Finanzierung der
-  Landesenergiewerke regelt Artikel 4 § 1. Veröffentlicht wird die berichtigte Fassung aus
-  `freitexte.json`. Zur Lösung im Haushaltsrepo den Rohtext berichtigen und danach den
-  Klassifikationsschlüssel anpassen.
+- Kapitel 09 04 Titel 831 91 (Landesenergiewerke): Die Erläuterung in `titel/09.json` verweist
+  noch auf § 8 Absatz 2 HG. Einzelplan 09 und die öffentliche Fassung in `freitexte.json`
+  verweisen auf § 11 Absatz 6 des Landesenergiewerke-Gesetzes (OGVBl. 2026 Nr. 101 Artikel 1)
+  und § 10 Absatz 2 des Haushaltsgesetzentwurfs (Drs. 08/49). Der Entwurf erfasst Kredite
+  der Ostdeutschen Energiegesellschaft mbH und ihrer Projektgesellschaften. Eigene Kredite
+  der Anstalt und eine Landesbürgschaft sind daraus nicht abzuleiten. Den Rohtext im
+  Haushaltsrepo und bei der nächsten Synchronisation den Klassifikationsschlüssel angleichen.
 - Bezeichnungen im Snapshot: Die Zuständigkeit für Einzelplan 18 lautet „Beauftragte für Datenschutz
   und Informationsfreiheit (unabhängig)“; diese Bezeichnung ist weder in `content/` noch in
   `knowledge/` belegt (das Ostdeutsche Transparenz- und Informationsfreiheitsgesetz nennt „die oder

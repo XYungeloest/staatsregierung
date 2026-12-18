@@ -76,6 +76,20 @@ test('der Gesamtkontext übernimmt Fassung, Gültigkeitsbeginn und Zusammenfassu
   assert.ok(!next.includes(section.summary));
 });
 
+test('Redaktionelle Arbeitsregeln gelten bei der Auswertung früherer Stichtage, künftige Rechtslagen bleiben getrennt', () => {
+  const { agenda, mandates } = planningFixture();
+  agenda.simulationRules = [
+    { title: 'Verfahren', summary: 'Externe Beteiligung', scope: 'editorial', validFrom: '2031-02-01' },
+    { title: 'Rechtslage', summary: 'Spätere Ausnahme', validFrom: '2031-02-01' },
+  ];
+  const context = buildContext({
+    editorial: { referenceDate: '2030-11-19' }, byType: new Map([['current-state', [section]]]),
+    holdingPositions: { totals: {} }, agenda, mandates,
+  });
+  assert.match(context, /Arbeitsregel vom 2031-02-01.*Externe Beteiligung/u);
+  assert.doesNotMatch(context, /Spätere Ausnahme|Plan aufstellen/u);
+});
+
 const gazette = { sourceId: 'quelle', role: 'primary', locator: 'Artikel 2' };
 const planVersion = { versionId: '2031-01-01', validFrom: '2031-01-01', validTo: null, body: [{ text: 'Vorschrift' }] };
 
@@ -88,7 +102,7 @@ function planningFixture() {
     evidence: ['quelle'], sourceRefs: [gazette] };
   const duplicate = { id: 'mantel', duplicateOf: 'auftrag', tier: 'fristgebunden', normSlug: 'testnorm', provision: 'Artikel 1' };
   const mandates = { asOf: '2030-11-19', mandates: [mandate, duplicate], versionEvidence: { 'testnorm/2031-01-01': bodyDigest(planVersion) },
-    totals: { open: 2, duplicates: 1, listedByTier: { fristgebunden: 1 } } };
+    totals: { open: 1, duplicates: 1, listedByTier: { fristgebunden: 1 } } };
   return { agenda, mandates, referenceDate: '2030-11-19', sources: new Map([['quelle', { type: 'official-gazette' }]]),
     ids: [], hasNorm: (slug) => slug === 'testnorm', loadVersion: (slug, version) => slug === 'testnorm' && version === planVersion.versionId ? planVersion : null };
 }

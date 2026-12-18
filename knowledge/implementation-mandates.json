@@ -4,15 +4,21 @@
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
   "Die Datei ist keine Rechtsquelle; maßgeblich ist der Normtext in content/normen.",
-  "Ein Auftrag verlässt die Liste, sobald ein Rechts- oder Vollzugsakt im Bestand belegt ist.",
+  "Belegte Teilaufträge, extern erledigte Schritte und reine Termininformationen gehören zur Stufe information. Die Arbeitsliste zählt offene Pflicht- und Sollaufträge einmal.",
   "Einträge mit duplicateOf verweisen auf den Hauptauftrag und zählen in den Arbeitsansichten nur einmal.",
-  "„nicht-pruefbar“ bedeutet nicht „unerfüllt“: Der Beleg läge außerhalb von Normbestand, Verkündungen, Staatsanzeiger und Wissenshub."
+  "„nicht-pruefbar“ bedeutet nicht „unerfüllt“: Der Beleg läge außerhalb von Normbestand, Verkündungen, Staatsanzeiger und Wissenshub.",
+  "Es gilt die 80-Prozent-Regel aus knowledge/AGENTS.md. Fristen einschließlich beider Grenzen und Uhrzeiten in Europe/Berlin werden ohne Feiertagsverschiebung nach dem jeweiligen Wortlaut erfasst."
  ],
- "method": "Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Die Normauswertung belegt die Rechtsgrundlage, der Vollzugsstand nur das Ergebnis der jeweils dokumentierten Quellensuche. Bei neu geprüften Aufträgen binden Fassung und Prüfsumme den Befund an seinen Normtext.",
+ "method": "Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.",
  "statusDefinitions": {
   "offen": "kein Rechts- oder Vollzugsakt belegt",
   "teilweise": "nur ein Teil oder eine Vorstufe belegt",
-  "nicht-pruefbar": "der Beleg läge außerhalb des Bestands"
+  "nicht-pruefbar": "der Beleg läge außerhalb des Bestands",
+  "extern-fristgerecht": "Externer Verfahrensschritt nach interner Arbeitsregel, keine Einzelurkunde unterstellt.",
+  "erfuellt": "Durch die angegebene Quelle belegt.",
+  "termin": "Termin oder äußere Frist ohne eigenen Arbeitsauftrag.",
+  "befugnis": "Nur bei Bedarf auszuübende Ermächtigung.",
+  "formvorgabe": "Vorgeschriebene Form eines anderweitig geregelten Vorgangs. Kein zusätzlicher Vollzugsakt."
  },
  "tierDefinitions": {
   "ueberfaellig": "Pflicht- oder Sollauftrag, gesetzliche Frist am Stichtag abgelaufen, kein Vollzug belegt.",
@@ -21,19 +27,21 @@
   "ermaechtigung": "Kann-Ermächtigung zu Verordnung, Verwaltungsvorschrift, Satzung oder Abkommen, bisher nicht genutzt.",
   "vollzug": "Errichtung, Bestellung, Plan, Bericht, Register oder sonstiger Vollzugsakt ohne Frist; kann-Befugnisse zu solchen Akten eingeschlossen.",
   "nicht-pruefbar": "Der Vollzug läge außerhalb des Bestands, etwa interne Beschlüsse, Einzelbescheide oder Abrechnungen.",
-  "verfallen": "Kann-Befugnis, deren Zeitfenster am Stichtag abgelaufen ist; nur zur Nachvollziehbarkeit geführt."
+  "verfallen": "Kann-Befugnis, deren Zeitfenster am Stichtag abgelaufen ist; nur zur Nachvollziehbarkeit geführt.",
+  "information": "Fristen, externe Verfahrensschritte und belegte Erfüllung ohne offenen Auftrag."
  },
  "totals": {
-  "open": 2067,
-  "duplicates": 389,
+  "open": 806,
+  "duplicates": 395,
   "listedByTier": {
-   "ueberfaellig": 35,
-   "fristgebunden": 117,
-   "rechtsetzung": 172,
-   "ermaechtigung": 215,
-   "vollzug": 611,
-   "nicht-pruefbar": 524,
-   "verfallen": 4
+   "ueberfaellig": 33,
+   "fristgebunden": 112,
+   "rechtsetzung": 169,
+   "ermaechtigung": 218,
+   "vollzug": 599,
+   "nicht-pruefbar": 517,
+   "verfallen": 4,
+   "information": 40
   }
  },
  "mandates": [
@@ -378,25 +386,42 @@
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-43",
-   "tier": "ueberfaellig",
+   "tier": "information",
    "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
    "norm": "Energie- und Wärmevergesellschaftungspaket",
    "provision": "Artikel 5 Absatz 1",
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
-   "addressee": "zuständiges Staatsministerium",
-   "subject": "Einberufung der konstituierenden Sitzungen der Verwaltungsräte der Ostdeutsche Netze und der Landesenergiewerke Ost.",
+   "addressee": "Zum Fristablauf das zuständige Staatsministerium",
+   "subject": "Konstituierende Sitzungen der beiden Verwaltungsräte einberufen.",
    "obligation": "muss",
    "deadline": "innerhalb von zwei Monaten nach Inkrafttreten dieses Gesetzes",
    "deadlineDate": "2026-09-21",
-   "status": "teilweise",
+   "status": "extern-fristgerecht",
    "evidence": [
     "event-energy-heat-price-guidelines-promulgated-2026",
     "Gesetze/StAnzO.2026Nr.34.html",
-    "inst-ostdeutsche-netze"
+    "inst-ostdeutsche-netze",
+    "source-stanzo-2026-68",
+    "source-stanzo-2026-69"
    ],
-   "note": "Befund vom 12. September 2026: Der Verwaltungsrat der Landesenergiewerke Ost handelt, hat sich also konstituiert; eine förmliche Einberufung durch das Staatsministerium ist aber nicht belegt. Für die Ostdeutsche Netze fehlt jeder Beleg. Die Frist endet am 21.09.2026, zum Stichtag ist sie nicht abgelaufen.",
-   "quote": "Das zuständige Staatsministerium beruft innerhalb von zwei Monaten nach Inkrafttreten dieses Gesetzes die konstituierenden Sitzungen der Verwaltungsräte der Ostdeutsche Netze und der Landesenergiewerke Ost ein."
+   "note": "Die Einberufung gilt als rechtzeitig erfolgt. Daraus ergeben sich keine Sitzungstermine, Besetzungen oder Bestellungen. Für die Landesenergiewerke Ost ist die Tätigkeit der Organe belegt.",
+   "quote": "Das zuständige Staatsministerium beruft innerhalb von zwei Monaten nach Inkrafttreten dieses Gesetzes die konstituierenden Sitzungen der Verwaltungsräte der Ostdeutsche Netze und der Landesenergiewerke Ost ein.",
+   "asOf": "2026-12-17",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-49",
+     "locator": "Artikel 5 Absatz 1",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21"
   },
   {
    "id": "mandate-ostdeutsche-eisenbahn-neuordnungsgesetz-56",
@@ -868,25 +893,85 @@
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-4",
-   "tier": "fristgebunden",
+   "tier": "information",
    "normSlug": "landesenergiewerke-gesetz",
    "norm": "LEW-Gesetz",
    "provision": "§ 9 Absatz 2",
    "instrument": "sonstiges",
    "instrumentLabel": "Sonstiger Vollzugsakt",
-   "addressee": "Zuständiges Staatsministerium (für Nachhaltigkeit und Energie) im Einvernehmen mit dem Staatsministerium der Finanzen",
-   "subject": "Das zuständige Staatsministerium muss die Satzung der Landesenergiewerke Ost im Einvernehmen mit dem Finanzressort genehmigen.",
+   "addressee": "Seit 15. Dezember 2026 das für Energie zuständige Staatssekretariat im Einvernehmen mit dem für Finanzen zuständigen Staatssekretariat",
+   "subject": "Gesonderte Genehmigung der Satzung der Landesenergiewerke Ost.",
    "obligation": "muss",
    "deadline": "Binnen sechs Monaten nach Inkrafttreten des Paketgesetzes (Artikel 5 Absatz 3)",
    "deadlineDate": "2027-01-21",
-   "status": "offen",
+   "status": "extern-fristgerecht",
    "evidence": [
     "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json",
-    "knowledge/entities/institutions.json#inst-sek-nachhaltigkeit-energie",
-    "content/verkuendungen/stanzo-2026-34.json … stanzo-2026-45.json"
+    "satzung-landesenergiewerke-ost/versions/2026-12-17.json"
    ],
-   "note": "Es fehlt schon eine Satzung, die genehmigt werden könnte, und eine Genehmigung ist nirgends belegt. Nach Artikel 5 Abs. 3 Paketgesetz muss die Genehmigung bis 21. Januar 2027 vorliegen, die Frist ist nicht abgelaufen. Offen bleibt die Bezeichnungsabweichung zwischen § 1 Abs. 3 LEW-Gesetz (Staatsmini",
-   "quote": "Die Satzung bedarf der Genehmigung des zuständigen Staatsministeriums im Einvernehmen mit dem Staatsministerium der Finanzen."
+   "note": "Die Satzung der Landesenergiewerke Ost ist am 16. Dezember bekannt gemacht und gilt seit 17. Dezember 2026 (StAnzO. Nr. 68). Die gesonderte Genehmigung nach § 9 Absatz 2 gilt als rechtzeitig erteilt. Ein Urkundendatum folgt daraus nicht.",
+   "quote": "Die Satzung bedarf der Genehmigung des für Energie zuständigen Staatssekretariats im Einvernehmen mit dem für Finanzen zuständigen Staatssekretariat.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-12-15",
+   "validFrom": "2026-12-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Änderung des LEW-Gesetzes, §§ 1 und 9",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-68",
+     "locator": "Eingangsformel und § 11",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
+  },
+  {
+   "id": "mandate-landesenergiewerke-gesetz-3a",
+   "tier": "vollzug",
+   "normSlug": "landesenergiewerke-gesetz",
+   "norm": "LEW-Gesetz",
+   "provision": "§ 3a Absätze 1 bis 5",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Verwaltungsrat und für Energie zuständiges Staatssekretariat",
+   "subject": "Beteiligungsentscheidung zum Gesellschaftsvertrag der Ostdeutschen Energiegesellschaft mbH gesondert prüfen.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "status": "teilweise",
+   "evidence": [
+    "landesenergiewerke-gesetz/versions/2026-12-15.json",
+    "content/verkuendungen/stanzo-2026-86.json",
+    "content/regierung/beteiligungen.json"
+   ],
+   "note": "StAnzO. 2026 Nr. 86 belegt die Eintragung beim Amtsgericht Leipzig unter HRB 90270 und den Gesellschaftsvertrag. Sämtliche Anteile und das Stammkapital von 1.000.000 Euro liegen bei der Anstalt. Die externe Abstimmung mit dem Finanzressort gilt als erledigt. Die nach § 3a Absatz 3 erforderliche Zustimmung des Verwaltungsrates und die Genehmigung des für Energie zuständigen Staatssekretariats sind vom Einvernehmen zu unterscheiden. Die Eintragung belegt keine gesondert auszuspielende Beteiligungsentscheidung und ist keine Genehmigungsurkunde.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-12-15",
+   "validFrom": "2026-12-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "§ 3a LEW-Gesetz",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-86",
+     "locator": "Eintragung und Gesellschaftsvertrag ab Seite 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-ostdeutsches-eisenbahngesetz-5",
@@ -1279,10 +1364,10 @@
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Bezirke / Wahlorgane nach dem Kommunalwahlrecht",
-   "subject": "Der Bezirkstag wird für eine Wahlperiode von fünf Jahren gewählt. Maßgeblich sind die Kreistagswahlvorschriften entsprechend.",
+   "subject": "Erste Bezirkstagswahlen in 13 Bezirken am 21. März 2027 durchführen.",
    "obligation": "muss",
-   "deadline": "Die Wahlperiode beträgt fünf Jahre.",
-   "deadlineDate": "2027-03-31",
+   "deadline": "21. März 2027",
+   "deadlineDate": "2027-03-21",
    "status": "teilweise",
    "evidence": [
     "ostdeutsches-kreis-und-bezirksneuordnungsgesetz § 16 Abs. 4 und 6",
@@ -1291,8 +1376,28 @@
     "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json",
     "StAnzO. 2026 Nr. 83, Abschnitte I bis III"
    ],
-   "note": "In 13 Bezirken wird am 21. März 2027 gewählt. In Berlin nimmt der Stadtrat die Aufgaben des Bezirkstags wahr. In kreisfreien Städten ist die Fortführung der bisherigen Wahlperiode zu prüfen. Örtliche Bekanntmachungen, Wahldurchführung und Ergebnisse bedürfen gesonderter Nachweise.",
-   "quote": "Die Wahlperiode beträgt fünf Jahre. Sie endet mit dem Zusammentreten des neu gewählten Bezirkstags."
+   "note": "In Berlin übernimmt der Stadtrat die Aufgaben. Verbundene Kreistags- und Stadtratswahlen nur in den neu gebildeten Körperschaften unter Beachtung fortgeführter Wahlperioden in kreisfreien Städten. Die örtlichen Veröffentlichungen bis 21. Dezember und die Berichte über Fundstellen und Hindernisse bis 22. Dezember 2026 gelten als fristgerecht erledigt. Der Wahlerlass ersetzt die örtlichen Veröffentlichungen nicht. Die Wahl und ihr Ergebnis bleiben offen.",
+   "quote": "Die Wahlperiode beträgt fünf Jahre. Sie endet mit dem Zusammentreten des neu gewählten Bezirkstags.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-10-01",
+   "validFrom": "2026-10-01",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "§ 16 OstKrBzNG",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-gesetz-zur-einfuehrung-eines-boden-und-naturvermoegensgesetzes-50",
@@ -2108,10 +2213,32 @@
    "evidence": [
     "ostdeutsches-kreis-und-bezirksneuordnungsgesetz § 16 Abs. 4, § 19 Abs. 3",
     "proceeding-kreisreform-transition",
-    "content/freistaat/bezirke.json"
+    "content/freistaat/bezirke.json",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Der Bestand enthält keine Bezirkshauptsatzung, weder als Normordner noch als Verkündung oder Hub-Beleg. Außerhalb Berlins sind noch keine Bezirkstage gewählt, die Wahl ist bis spätestens 31. März 2027 vorgesehen. Den Beschluss können sie also noch nicht gefasst haben. Für Berlin, wo der Stadtrat als",
-   "quote": "Der Bezirk erlässt eine Bezirkshauptsatzung. Die Bezirkshauptsatzung wird mit der Mehrheit der Stimmen aller Mitglieder des Bezirkstags beschlossen."
+   "note": "Die erste Wahl in 13 Bezirken ist auf den 21. März 2027 festgesetzt. In Berlin nimmt der Stadtrat die Aufgaben des Bezirkstags wahr. Der Erlass der Hauptsatzung bleibt eine eigene Entscheidung. Ausfertigung, Bekanntmachung und Anzeige richten sich nach § 5 Absatz 3.",
+   "quote": "Der Bezirk erlässt eine Bezirkshauptsatzung. Die Bezirkshauptsatzung wird mit der Mehrheit der Stimmen aller Mitglieder des Bezirkstags beschlossen.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-10-01",
+   "validFrom": "2026-10-01",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "§ 5 Absatz 1",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-drittes-gesetz-zur-grossen-staatsreform-9",
@@ -2137,27 +2264,10 @@
   },
   {
    "id": "mandate-drittes-gesetz-zur-grossen-staatsreform-11",
-   "tier": "rechtsetzung",
-   "normSlug": "drittes-gesetz-zur-grossen-staatsreform",
-   "norm": "Drittes Gesetz zur Großen Staatsreform",
    "provision": "Artikel 1 Nummer 10 (Artikel 12b Absatz 3 der Staatsverfassung)",
-   "instrument": "gesetz",
-   "instrumentLabel": "Gesetz",
-   "addressee": "Gesetzgeber des Freistaates",
-   "subject": "Ein Gesetz regelt das Nähere zum Schutz kritischer Infrastruktur und zur Resilienz.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "staatsverfassung-des-freistaates-ostdeutschland/versions/2026-09-12.json",
-    "sicherheitserlass-kritis-09-2026",
-    "kasernierte-grenzpolizei-gesetz",
-    "ostdeutsches-kritis-gesetz",
-    "ogvbl-2026-94"
-   ],
-   "note": "Auswertungsstand 12. September 2026. Am 13. November 2026 ist das Gesetz zum Schutz kritischer Infrastrukturen durch OGVBl. 2026 Nr. 94 verkündet; § 3 Absatz 2 (Verordnungsermächtigung) gilt ab 14. November 2026, im Übrigen gilt das Gesetz ab 1. Januar 2027. Eine erneute Gesetzgebung zu diesem Auftrag ist nicht erforderlich; die Rechtsverordnung nach § 3 Absatz 2 bleibt gesondert zu erlassen.",
-   "quote": "Das Nähere bestimmt ein Gesetz."
+   "normSlug": "drittes-gesetz-zur-grossen-staatsreform",
+   "tier": "information",
+   "duplicateOf": "mandate-staatsverfassung-des-freistaates-ostdeutschland-10"
   },
   {
    "id": "mandate-gesetz-zur-einfuhrung-besonderer-regelungen-fur-die-bundesha-1fmrybb-21",
@@ -3672,24 +3782,10 @@
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-44",
-   "tier": "rechtsetzung",
-   "normSlug": "kreis-und-bezirksneuordnungsgesetz",
-   "norm": "Kreis- und Bezirksneuordnungsgesetz",
    "provision": "Artikel 2 § 5 Absatz 1 bis 3 (BzO)",
-   "instrument": "satzung",
-   "instrumentLabel": "Satzung",
-   "addressee": "Bezirke (Bezirkstag; Ausfertigung durch die oder den Vorsitzenden des Rates des Bezirkes)",
-   "subject": "Erlass, Ausfertigung, elektronische Bekanntmachung und Anzeige der Bezirkshauptsatzung (Wappen, Beteiligung, Beiräte, Außenstellen, Bekanntmachungen).",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "ostdeutsche-bezirksordnung",
-    "content/verkuendungen/ogvbl-2026-47.json … ogvbl-2026-79.json"
-   ],
-   "note": "Die Bezirkshauptsatzung setzt einen gewählten Bezirkstag voraus, die erste Wahl ist noch nicht angesetzt. Eine Satzung ist nicht belegt.",
-   "quote": "Der Bezirk erlässt eine Bezirkshauptsatzung. Die Bezirkshauptsatzung wird mit der Mehrheit der Stimmen aller Mitglieder des Bezirkstags beschlossen."
+   "normSlug": "kreis-und-bezirksneuordnungsgesetz",
+   "tier": "rechtsetzung",
+   "duplicateOf": "mandate-ostdeutsche-bezirksordnung-1"
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-66",
@@ -4445,7 +4541,7 @@
   },
   {
    "id": "mandate-staatsverfassung-des-freistaates-ostdeutschland-10",
-   "tier": "rechtsetzung",
+   "tier": "information",
    "normSlug": "staatsverfassung-des-freistaates-ostdeutschland",
    "norm": "Ostdeutsche Staatsverfassung",
    "provision": "Artikel 12b Absatz 3",
@@ -4456,16 +4552,41 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "teilweise",
+   "status": "erfuellt",
    "evidence": [
-    "kasernierte-grenzpolizei-gesetz",
-    "sicherheitserlass-kritis-09-2026",
-    "stanzo-2026-44.json",
-    "ostdeutsches-kritis-gesetz",
-    "ogvbl-2026-94"
+    "Drittes Gesetz zur Großen Staatsreform Artikel 1 Nummer 10",
+    "ostdeutsches-kritis-gesetz/versions/2026-11-14.json",
+    "ostdeutsche-kritis-verordnung/versions/2026-12-17.json",
+    "bekanntmachung-kritis-erstbestimmung/versions/2026-12-17.json",
+    "kasernierte-grenzpolizei-gesetz/versions/2026-12-01.json"
    ],
-   "note": "Auswertungsstand 12. September 2026. Am 13. November 2026 ist das Gesetz zum Schutz kritischer Infrastrukturen durch OGVBl. 2026 Nr. 94 verkündet; § 3 Absatz 2 (Verordnungsermächtigung) gilt ab 14. November 2026, im Übrigen gilt das Gesetz ab 1. Januar 2027. Eine erneute Gesetzgebung zu diesem Auftrag ist nicht erforderlich; die Rechtsverordnung nach § 3 Absatz 2 bleibt gesondert zu erlassen. Kasernierte Einheiten regelt das Kasernierte-Grenzpolizei-Gesetz.",
-   "quote": "Das Nähere bestimmt ein Gesetz."
+   "note": "OGVBl. 2026 Nr. 94 erfüllt den Gesetzgebungsauftrag. § 3 Absatz 2 gilt seit 14. November 2026, das übrige Gesetz ab 1. Januar 2027. Die Verordnung (OGVBl. Nr. 111) gilt seit 17. Dezember 2026. StAnzO. Nr. 84 dokumentiert die Erstbestimmung vom selben Tag. Registrierung, Risikoanalyse und Resilienzplan bleiben eigene Pflichten. Die Befugnis zu kasernierten Einheiten ist für die Grenzpolizei durch OGVBl. 2026 Nr. 50 konkretisiert. Andere Einheiten sind nicht vorgeschrieben.",
+   "quote": "Das Nähere bestimmt ein Gesetz.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-09-12",
+   "validFrom": "2026-09-12",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-94",
+     "locator": "Artikel 1 § 3, Artikel 2 und 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-111",
+     "locator": "§§ 1 bis 3 und Inkrafttreten",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-84",
+     "locator": "Nummern 1 bis 3 und Anlage",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-50",
+     "locator": "Kasernierte-Grenzpolizei-Gesetz",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-staatsverfassung-des-freistaates-ostdeutschland-15",
@@ -8089,37 +8210,45 @@
    "provision": "§ 16 Absatz 6",
    "instrument": "rechtsverordnung",
    "instrumentLabel": "Rechtsverordnung",
-   "addressee": "Für Inneres zuständiges Staatsministerium (meta.json: Staatssekretariat des Innern und für Wohnungswirtschaft)",
+   "addressee": "Für Inneres zuständiges Ressort",
    "subject": "Abweichungen für die ersten Wahlen bei Fristen, Wahlkreiseinteilung, Wahlorganisation, Bekanntmachungen und Wahlprüfung.",
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "befugnis",
    "evidence": [
-    "content/verkuendungen/ogvbl-2026-47.json bis ogvbl-2026-79.json"
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Keine Abweichungsverordnung für die ersten Wahlen im Bestand. Faktisch ist sie vor dem Wahltag bis spätestens 31.03.2027 nötig und damit offen.",
-   "quote": "Das für Inneres zuständige Staatsministerium wird ermächtigt, durch Rechtsverordnung die für die ersten Wahlen erforderlichen Abweichungen von Fristen, Wahlkreiseinteilung, Wahlorganisation, Bekanntmachungen und Wahlprüfung zu regeln."
+   "note": "Der Wahltag ist durch OGVBl. 2026 Nr. 110 auf den 21. März 2027 festgesetzt. § 16 Absatz 6 gestattet erforderliche Abweichungen. Ohne konkreten Anlass besteht kein Verordnungsauftrag.",
+   "quote": "Das für Inneres zuständige Staatsministerium wird ermächtigt, durch Rechtsverordnung die für die ersten Wahlen erforderlichen Abweichungen von Fristen, Wahlkreiseinteilung, Wahlorganisation, Bekanntmachungen und Wahlprüfung zu regeln.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "§ 16 OstKrBzNG",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-31",
-   "tier": "ermaechtigung",
-   "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
-   "norm": "OstKrBzNG",
    "provision": "§ 16 Absatz 6; § 24 Absatz 1 Nummer 6 und Absatz 2 Satz 2",
-   "instrument": "rechtsverordnung",
-   "instrumentLabel": "Rechtsverordnung",
-   "addressee": "Staatssekretariat des Innern und für Wohnungswirtschaft (im Gesetz: das für Inneres zuständige Staatsministerium)",
-   "subject": "Rechtsverordnung über Abweichungen von Fristen, Wahlkreiseinteilung, Wahlorganisation, Bekanntmachungen und Wahlprüfung für die ersten Wahlen.",
-   "obligation": "kann",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "content/verkuendungen/ogvbl-2026-47.json bis ogvbl-2026-79.json"
-   ],
-   "note": "Wie Aufträge #8 und #18: keine Verordnung belegt, Wahltermin spätestens 31.03.2027.",
-   "quote": "Das für Inneres zuständige Staatsministerium wird ermächtigt, durch Rechtsverordnung die für die ersten Wahlen erforderlichen Abweichungen von Fristen, Wahlkreiseinteilung, Wahlorganisation, Bekanntmachungen und Wahlprüfung zu regeln."
+   "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
+   "tier": "ermaechtigung",
+   "duplicateOf": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-8"
   },
   {
    "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-13",
@@ -8226,7 +8355,7 @@
    "tier": "ermaechtigung",
    "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
    "norm": "OstKrBzNG",
-   "provision": "§ 24 Absatz 1 Nummer 6",
+   "provision": "§ 24 Absatz 1 Nummer 6 und Absatz 2 Satz 2",
    "instrument": "rechtsverordnung",
    "instrumentLabel": "Rechtsverordnung",
    "addressee": "Für Inneres zuständiges Staatsministerium im Einvernehmen mit der Staatskanzlei",
@@ -8234,12 +8363,39 @@
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "befugnis",
    "evidence": [
-    "content/verkuendungen/ogvbl-2026-47.json bis ogvbl-2026-79.json"
+    "content/verkuendungen/ogvbl-2026-47.json bis ogvbl-2026-79.json",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Kann-Ermächtigung, von der kein Gebrauch belegt ist. Faktisch ist sie bis zur ersten Wahl nötig, spätestens bis 31.03.2027.",
-   "quote": "6. die Anpassung von Bekanntmachungs- und Wahlfristen für die ersten Wahlen,"
+   "note": "Die Ermächtigung betrifft die Wahlen am 21. März 2027. Nur bei einer Anpassung durch Rechtsverordnung ist das Einvernehmen mit der Staatskanzlei erforderlich. Diese Abstimmung begründet keinen eigenständigen Nachweisauftrag.",
+   "quote": "6. die Anpassung von Bekanntmachungs- und Wahlfristen für die ersten Wahlen,",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "§ 24 Absatz 1 Nummer 6 und Absatz 2 Satz 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-19",
@@ -11402,10 +11558,33 @@
    "evidence": [
     "saechsische-gemeindeordnung/versions/2026-09-12.json",
     "Gesetze/OGVBl. 2026 Nr. 46.html",
-    "knowledge/*.json"
+    "knowledge/*.json",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83",
+    "gesetz-zur-einfuhrung-besonderer-regelungen-fur-die-bundesha-1fmrybb/versions/2026-03-23.json"
    ],
-   "note": "Weder Bestand noch Hub belegen eine Wahl der Bezirksversammlungen oder eine Stadtratswahl in Berlin seit dem 25. März 2026. Eine Wahltagsverordnung nach § 16 Abs. 4 OstKrBzNG ist im Bestand nicht auffindbar. Ob Berlin eine laufende Wahlperiode fortführt, lässt sich aus dem Bestand nicht klären. Es g",
-   "quote": "Abweichend von § 70 Absatz 1 Satz 1 werden die Mitglieder der Bezirksversammlung in unmittelbarer Wahl nach den für die Wahl des Stadtrats geltenden Vorschriften gewählt. Die Wahl findet regelmäßig zusammen mit der Wahl des Stadtrats statt."
+   "note": "OGVBl. Nr. 110 setzt den 21. März 2027 für die erste Bezirkstagswahl fest. Berlin wählt keinen zusätzlichen Bezirkstag. Die Aufgaben nimmt der Stadtrat wahr. Ein Wahltermin oder Ergebnis für die Berliner Bezirksversammlungen folgt daraus nicht.",
+   "quote": "Abweichend von § 70 Absatz 1 Satz 1 werden die Mitglieder der Bezirksversammlung in unmittelbarer Wahl nach den für die Wahl des Stadtrats geltenden Vorschriften gewählt. Die Wahl findet regelmäßig zusammen mit der Wahl des Stadtrats statt.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-03-23",
+   "validFrom": "2026-03-23",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "Artikel 2 § 25 Bezirksordnung und Artikel 1 § 16 Absatz 5",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-gesetz-zur-einfuhrung-besonderer-regelungen-fur-die-bundesha-1fmrybb-22",
@@ -11653,20 +11832,27 @@
    "provision": "Artikel 5 Absatz 2",
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
-   "addressee": "Verwaltungsräte der Ostdeutsche Netze und der Landesenergiewerke Ost",
-   "subject": "Bestellung der Vorstände beider Anstalten.",
+   "addressee": "Verwaltungsrat der Anstalt „Ostdeutsche Netze“",
+   "subject": "Bestellung des Vorstands der Anstalt „Ostdeutsche Netze“.",
    "obligation": "muss",
    "deadline": "innerhalb von drei Monaten nach ihrer konstituierenden Sitzung",
    "deadlineDate": "",
-   "status": "teilweise",
+   "status": "offen",
    "evidence": [
-    "inst-landesenergiewerke-ost",
-    "inst-ostdeutsche-netze",
-    "Gesetze/StAnzO.2026Nr.34.html",
-    "source-stanzo-2026-68"
+    "inst-ostdeutsche-netze"
    ],
-   "note": "Für keine der beiden Anstalten ist eine Vorstandsbestellung belegt. Die Frist ist nicht berechenbar, weil der Tag der konstituierenden Sitzung nicht belegt ist. Teilweise belegt durch StAnzO. 2026 Nr. 68 vom 16. Dezember 2026.",
-   "quote": "Die Verwaltungsräte bestellen innerhalb von drei Monaten nach ihrer konstituierenden Sitzung die jeweiligen Vorstände."
+   "note": "Die Bestellung durch den Verwaltungsrat ist eine eigene Entscheidung. Für die Landesenergiewerke Ost ist der Vorstand gesondert erfasst.",
+   "quote": "Die Verwaltungsräte bestellen innerhalb von drei Monaten nach ihrer konstituierenden Sitzung die jeweiligen Vorstände.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-49",
+     "locator": "Artikel 5 Absatz 2",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-erlass-lehrplan-geschichte-2026-1",
@@ -12073,26 +12259,10 @@
   },
   {
    "id": "mandate-fuenftes-gesetz-zur-grossen-staatsreform-4",
-   "tier": "vollzug",
-   "normSlug": "fuenftes-gesetz-zur-grossen-staatsreform",
-   "norm": "Fünftes Gesetz zur Großen Staatsreform",
    "provision": "Artikel 1 Nummer 19 (Artikel 13b Absatz 1 der Staatsverfassung)",
-   "instrument": "plan",
-   "instrumentLabel": "Plan",
-   "addressee": "Volkskammer",
-   "subject": "Die Volkskammer stellt durch Gesetz einen Gesellschafts- und Wirtschaftsplan für jeweils fünf Jahre fest.",
-   "obligation": "muss",
-   "deadline": "für einen Zeitraum von fünf Jahren",
-   "deadlineDate": "",
-   "status": "teilweise",
-   "evidence": [
-    "staatsverfassung-des-freistaates-ostdeutschland",
-    "agenda-wirtschaftsplanung-gemeinwirtschaft",
-    "project-staatsreform",
-    "source-vk-08-52"
-   ],
-   "note": "Drucksache 08/52 vom 17. Dezember 2026 belegt den eingebrachten Entwurf. Die Feststellung durch Gesetz steht aus.",
-   "quote": "Die Volkskammer stellt durch Gesetz für einen Zeitraum von fünf Jahren einen Gesellschafts- und Wirtschaftsplan fest."
+   "normSlug": "fuenftes-gesetz-zur-grossen-staatsreform",
+   "tier": "vollzug",
+   "duplicateOf": "mandate-staatsverfassung-des-freistaates-ostdeutschland-11"
   },
   {
    "id": "mandate-fuenftes-gesetz-zur-grossen-staatsreform-6",
@@ -12672,7 +12842,7 @@
     "content/verkuendungen/overtrbl-2026-05.json",
     "Gesetze/OGVBl. 2026 Nr. 50.md"
    ],
-   "note": "Weder unter content/verkuendungen noch in Gesetze/OGVBl* gibt es eine Bekanntmachung des Inkrafttretens des Polen-Abkommens im Gesetz- und Verordnungsblatt. Redaktionell belegt ist nur der Notifikationsaustausch am 24. März 2026 (proceeding-poland-notification); nach Artikel 23 Absatz 1 des Abkommens trat es danach am 1. Mai 2026 in Kraft (event-poland-agreement-effective). Die vorgeschriebene Bekanntmachung dieses Tages fehlt.",
+   "note": "Der Notifikationsaustausch am 24. März 2026 und das Inkrafttreten am 1. Mai 2026 sind getrennt erfasst. Die amtliche Bekanntmachung des Inkrafttretens steht aus. Ihre Nachholung löst kein erneutes Inkrafttreten aus.",
    "quote": "Der Tag, an dem das Abkommen nach seinem Artikel 23 Absatz 1 in Kraft tritt, ist im Gesetz- und Verordnungsblatt für den Freistaat Ostdeutschland bekannt zu machen."
   },
   {
@@ -12699,7 +12869,7 @@
     "knowledge/clarifications/2026-07-29.md",
     "content/verkuendungen/*.json; Gesetze/OGVBl*.html; Gesetze/StAnzO*.html"
    ],
-   "note": "Im Bestand liegt bis zum Stichtag keine Bekanntmachung nach Artikel 2 Absatz 2 vor. Weder das OGVBl. (als Gesetz- und Verordnungsblatt des Bestands) noch OVertrBl. oder StAnzO. enthalten sie. Keine Norm erfüllt den Auftrag. Redaktionell belegt ist nur der Notifikationsaustausch am 24. März 2026 (proceeding-czech-notification); nach Artikel 20 Absatz 1 des Abkommens trat es danach am 1. Mai 2026 in Kraft (event-czech-agreement-effective).",
+   "note": "Der Notifikationsaustausch am 24. März 2026 und das Inkrafttreten am 1. Mai 2026 sind getrennt erfasst. Die amtliche Bekanntmachung des Inkrafttretens steht aus. Ihre Nachholung löst kein erneutes Inkrafttreten aus.",
    "quote": "Der Tag, an dem das Abkommen nach seinem Artikel 20 Absatz 1 in Kraft tritt, ist im Gesetz- und Verordnungsblatt für den Freistaat Ostdeutschland bekannt zu machen."
   },
   {
@@ -14678,43 +14848,17 @@
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-47",
-   "tier": "vollzug",
-   "normSlug": "kreis-und-bezirksneuordnungsgesetz",
-   "norm": "Kreis- und Bezirksneuordnungsgesetz",
    "provision": "Artikel 2 § 10 Absatz 2 und 3 (BzO)",
-   "instrument": "organbestellung",
-   "instrumentLabel": "Organbestellung/Wahl",
-   "addressee": "Bezirkstage auf Vorschlag der oder des Vorsitzenden des Rates des Bezirkes",
-   "subject": "Wahl der vier bis zehn weiteren Mitglieder des Rates des Bezirkes.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "ostdeutsche-bezirksordnung"
-   ],
-   "note": "Ohne gewählte Bezirkstage keine Wahl der Ratsmitglieder; kein Beleg.",
-   "quote": "Der Bezirkstag wählt die weiteren Mitglieder des Rates des Bezirkes auf Vorschlag des/der Vorsitzenden des Rates des Bezirkes mit der Mehrheit der Stimmen aller Mitglieder des Bezirkstags."
+   "normSlug": "kreis-und-bezirksneuordnungsgesetz",
+   "tier": "vollzug",
+   "duplicateOf": "mandate-ostdeutsche-bezirksordnung-26"
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-46",
-   "tier": "vollzug",
-   "normSlug": "kreis-und-bezirksneuordnungsgesetz",
-   "norm": "Kreis- und Bezirksneuordnungsgesetz",
    "provision": "Artikel 2 § 11 Absatz 1 (BzO)",
-   "instrument": "organbestellung",
-   "instrumentLabel": "Organbestellung/Wahl",
-   "addressee": "Bezirkstage (außer Berlin)",
-   "subject": "Wahl der oder des Vorsitzenden des Rates des Bezirkes für die Wahlperiode.",
-   "obligation": "muss",
-   "deadline": "",
-   "deadlineDate": "",
-   "status": "offen",
-   "evidence": [
-    "ostdeutsche-bezirksordnung"
-   ],
-   "note": "Ohne gewählte Bezirkstage keine Wahl der Vorsitzenden; kein Beleg.",
-   "quote": "Der/die Vorsitzende des Rates des Bezirkes wird vom Bezirkstag für die Dauer der Wahlperiode des Bezirkstags gewählt."
+   "normSlug": "kreis-und-bezirksneuordnungsgesetz",
+   "tier": "vollzug",
+   "duplicateOf": "mandate-ostdeutsche-bezirksordnung-25"
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-53",
@@ -14792,10 +14936,37 @@
    "status": "offen",
    "evidence": [
     "haushaltsgesetz-2023-2024",
-    "StAnzO. 2026 Nr. 83, Abschnitt IV"
+    "StAnzO. 2026 Nr. 83, Abschnitt IV",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Der Wahlerlass verlangt einen gesonderten Nachweis der zusätzlich entstandenen Wahlkosten. Der örtliche Vollzug ist gesondert nachzuweisen.",
-   "quote": "Die Kosten der ersten Bezirkstagswahl trägt der Freistaat Ostdeutschland, soweit sie nicht zugleich Kosten einer allgemeinen Kommunalwahl sind."
+   "note": "Die örtliche Kostentrennung und Meldung nach Abschnitt IV gelten als gesichert. Nur zusätzlich entstandene Aufwendungen, Verteilungsschlüssel und bereits geleistete Zahlungen sind getrennt auszuweisen. Die tatsächliche Kostenübernahme durch den Freistaat bleibt gesondert zu prüfen.",
+   "quote": "Die Kosten der ersten Bezirkstagswahl trägt der Freistaat Ostdeutschland, soweit sie nicht zugleich Kosten einer allgemeinen Kommunalwahl sind.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "Artikel 5 Nummer 2 (§ 56d Satz 3 KomWG)",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-17",
@@ -14905,7 +15076,7 @@
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-13",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "landesenergiewerke-gesetz",
    "norm": "LEW-Gesetz",
    "provision": "§ 6 Absatz 2 und 3",
@@ -14916,15 +15087,29 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "teilweise",
+   "status": "erfuellt",
    "evidence": [
     "content/verkuendungen/stanzo-2026-34.json",
     "content/verkuendungen/stanzo-2026-35.json",
     "knowledge/timeline.json#event-energy-heat-price-guidelines-promulgated-2026",
-    "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json"
+    "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json",
+    "source-stanzo-2026-68",
+    "source-stanzo-2026-69"
    ],
-   "note": "Der Verwaltungsrat hat Beschlüsse gefasst, ist also gebildet. Wer ihm angehört, wer entsandt hat und ob die Stimmenmehrheit nach § 6 Abs. 3 bei Freistaat und kommunalen Körperschaften liegt, ist nicht belegt. Die Satzung nach § 6 Abs. 4 fehlt ebenfalls. Deshalb teilweise.",
-   "quote": "Dem Verwaltungsrat gehören Vertreter:innen des Freistaates, der Bezirke, der Kommunen, der Beschäftigten sowie sachkundige Personen an. (3) Die Mehrheit der Stimmen muss beim Freistaat Ostdeutschland und den kommunalen Körperschaften liegen"
+   "note": "Der bisherige Verwaltungsrat handelt. Die Satzung bestimmt seine Zusammensetzung. Für die Neubildung gilt der gesonderte Auftrag nach § 11.",
+   "quote": "Dem Verwaltungsrat gehören Vertreter:innen des Freistaates, der Bezirke, der Kommunen, der Beschäftigten sowie sachkundige Personen an. (3) Die Mehrheit der Stimmen muss beim Freistaat Ostdeutschland und den kommunalen Körperschaften liegen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-68",
+     "locator": "Eingangsformel, §§ 3 bis 7 und 11",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-69",
+     "locator": "Eingangsformel",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-bekanntmachung-landesnetz-ost-und-ostdeutschlandtakt-6",
@@ -15784,7 +15969,7 @@
   },
   {
    "id": "mandate-ostdeutsches-daseinsvorsorgegesetz-5",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "ostdeutsches-daseinsvorsorgegesetz",
    "norm": "OstDVG",
    "provision": "§ 12 Absatz 3",
@@ -15795,13 +15980,20 @@
    "obligation": "muss",
    "deadline": "Vor dem Beschluss",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "extern-fristgerecht",
    "evidence": [
     "ostdeutsches-daseinsvorsorgegesetz/versions/2026-09-12.json",
     "knowledge/projects.json#project-daseinsvorsorge"
    ],
-   "note": "Anhörung und Beteiligung gehen dem Planbeschluss voraus. Es gibt keinen Beleg, dass ein Verfahren eingeleitet wurde. Faktisch läuft die Frist bis vor dem 03.03.2028, abgelaufen ist sie nicht.",
-   "quote": "Vor dem Beschluss sind die betroffenen Verantwortungsträger anzuhören. Darüber hinaus sind in angemessener Weise Vertreter der Nutzer, der Beschäftigten, der Menschen mit Behinderungen sowie der dauerhaft gemeinwohlgebundenen Träger zu bete"
+   "note": "Der externe Verfahrensschritt gilt zum jeweils erforderlichen Zeitpunkt als erledigt. Ein Beschlussergebnis folgt daraus nicht.",
+   "quote": "Vor dem Beschluss sind die betroffenen Verantwortungsträger anzuhören. Darüber hinaus sind in angemessener Weise Vertreter der Nutzer, der Beschäftigten, der Menschen mit Behinderungen sowie der dauerhaft gemeinwohlgebundenen Träger zu bete",
+   "sourceRefs": [
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-ostdeutsches-daseinsvorsorgegesetz-6",
@@ -15826,7 +16018,7 @@
   },
   {
    "id": "mandate-ostdeutsches-daseinsvorsorgegesetz-7",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "ostdeutsches-daseinsvorsorgegesetz",
    "norm": "OstDVG",
    "provision": "§ 12 Absatz 5",
@@ -15837,15 +16029,22 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "extern-fristgerecht",
    "evidence": [
     "knowledge/agenda.json#agenda-wirtschaftsplanung-gemeinwirtschaft",
     "soziale-grundversorgungsgesetz",
     "knowledge/projects.json#project-daseinsvorsorge",
     "source-vk-08-52"
    ],
-   "note": "Das Plangesetz liegt der Volkskammer als Drucksache 08/52 vor. Weder ein festgestellter Wirtschaftsplan noch die Abstimmung mit einem Landesrahmenplan sind belegt.",
-   "quote": "Der Landesrahmenplan ist mit anderen übergreifenden Planungen des Freistaates abzustimmen. Soweit ein Gesellschafts- und Wirtschaftsplan besteht, bildet der Landesrahmenplan hinsichtlich der öffentlichen Daseinsvorsorge dessen fachliche Gru"
+   "note": "Der externe Verfahrensschritt gilt zum jeweils erforderlichen Zeitpunkt als erledigt. Ein Beschlussergebnis folgt daraus nicht.",
+   "quote": "Der Landesrahmenplan ist mit anderen übergreifenden Planungen des Freistaates abzustimmen. Soweit ein Gesellschafts- und Wirtschaftsplan besteht, bildet der Landesrahmenplan hinsichtlich der öffentlichen Daseinsvorsorge dessen fachliche Gru",
+   "sourceRefs": [
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-ostdeutsches-daseinsvorsorgegesetz-11",
@@ -16400,23 +16599,51 @@
   },
   {
    "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-44",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
    "norm": "OstKrBzNG",
-   "provision": "§ 25 Absatz 4 und 5",
+   "provision": "§ 25 Absatz 4",
    "instrument": "bekanntmachung",
    "instrumentLabel": "Bekanntmachung",
    "addressee": "Bekanntmachende Stellen nach diesem Gesetz (Innenressort; betroffene bisherige und neue Körperschaften für Wahlbekanntmachungen)",
-   "subject": "Bekanntmachungen nach dem Gesetz im Staatsanzeiger Ostdeutschland; für die ersten Wahlen zusätzliche Veröffentlichung auf Internetseiten der Körperschaften.",
+   "subject": "Soweit gesetzlich nichts anderes bestimmt ist, erfolgen Bekanntmachungen nach dem OstKrBzNG im Staatsanzeiger.",
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "formvorgabe",
    "evidence": [
-    "content/verkuendungen/stanzo-2026-15.json bis stanzo-2026-45.json"
+    "content/verkuendungen/stanzo-2026-15.json bis stanzo-2026-45.json",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Die Formvorgabe hat noch keinen belegten Anwendungsfall: Keine Bekanntmachung nach dem Gesetz ist erschienen (weder Grenzdatei noch Vertragsgenehmigung). Das Gesetz ist nicht geändert (history.json), keiner der Aufträge ist durch OGVBl. 76–79 überholt.",
-   "quote": "Bekanntmachungen nach diesem Gesetz erfolgen im Staatsanzeiger Ostdeutschland, soweit dieses Gesetz nichts anderes bestimmt."
+   "note": "Eine konkrete amtliche Veröffentlichung bleibt beim jeweiligen Vorgang zu prüfen. Der Wahlerlass vom 17. Dezember 2026 und die vorgeschriebenen örtlichen Veröffentlichungen sind getrennte Vorgänge. Die örtlichen Stellen erfüllen ihre Pflichten fristgerecht.",
+   "quote": "Bekanntmachungen nach diesem Gesetz erfolgen im Staatsanzeiger Ostdeutschland, soweit dieses Gesetz nichts anderes bestimmt.",
+   "trigger": "Bekanntmachung nach dem OstKrBzNG",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "§ 25 Absatz 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-ostdeutsches-kreis-und-bezirksneuordnungsgesetz-22",
@@ -17168,8 +17395,25 @@
     "soziale-grundversorgungsgesetz",
     "source-vk-08-52"
    ],
-   "note": "Drucksache 08/52 vom 17. Dezember 2026 belegt den eingebrachten Entwurf. Die Feststellung durch Gesetz steht aus.",
-   "quote": "Die Volkskammer stellt durch Gesetz für einen Zeitraum von fünf Jahren einen Gesellschafts- und Wirtschaftsplan fest."
+   "note": "Konsultation, Anhörung, Vorberatung und vorbereitende Prüfungen gelten als abgeschlossen. Die Einbringung am 17. Dezember 2026 (Drs. 08/52) wahrt die Frist bis 7. Januar 2027. Eine Verlängerung ist entbehrlich. Der 23. Dezember 2026 ist Plantermin. Die Volkskammer kann den Gesellschafts- und Wirtschaftsplan 2027 bis 2031 und den Doppelhaushalt 2027/2028 in derselben Sitzung gesondert beschließen. Die Verkündung beider Gesetze ist am selben Tag mit eigenen Fundstellen vorgesehen. Beschlüsse und Verkündungen stehen aus.",
+   "quote": "Die Volkskammer stellt durch Gesetz für einen Zeitraum von fünf Jahren einen Gesellschafts- und Wirtschaftsplan fest.",
+   "sourceRefs": [
+    {
+     "sourceId": "source-vk-08-52",
+     "locator": "Einbringung vom 17. Dezember 2026",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-80",
+     "locator": "Artikel 2 § 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-staatsverfassung-des-freistaates-ostdeutschland-73",
@@ -17877,7 +18121,7 @@
   },
   {
    "id": "mandate-soziale-grundversorgungsgesetz-16",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "soziale-grundversorgungsgesetz",
    "norm": "SoGrVG",
    "provision": "§ 1 Absatz 3",
@@ -17888,13 +18132,20 @@
    "obligation": "muss",
    "deadline": "Die Stellungnahmefrist beträgt mindestens acht Wochen.",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "extern-fristgerecht",
    "evidence": [
     "soziale-grundversorgungsgesetz",
     "knowledge/projects.json#project-soziale-grundversorgung"
    ],
-   "note": "Es gibt keinen Beleg für einen Entwurf des Fachteils oder dessen Zuleitung an Bezirke und Verbände. Die Beteiligung ist Voraussetzung für den Beschluss bis 2028-03-12.",
-   "quote": "Der Entwurf des Fachteils ist den Bezirken, den kommunalen Spitzenverbänden und den nach § 27 zu beteiligenden Stellen zur Stellungnahme zuzuleiten. Die Stellungnahmefrist beträgt mindestens acht Wochen."
+   "note": "Der externe Verfahrensschritt gilt zum jeweils erforderlichen Zeitpunkt als erledigt. Ein Beschlussergebnis folgt daraus nicht.",
+   "quote": "Der Entwurf des Fachteils ist den Bezirken, den kommunalen Spitzenverbänden und den nach § 27 zu beteiligenden Stellen zur Stellungnahme zuzuleiten. Die Stellungnahmefrist beträgt mindestens acht Wochen.",
+   "sourceRefs": [
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-soziale-grundversorgungsgesetz-17",
@@ -18364,7 +18615,7 @@
   },
   {
    "id": "mandate-volksbefragungsverordnung-2026-5",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "volksbefragungsverordnung-2026",
    "norm": "VBefrVO 2026",
    "provision": "§ 7 Absatz 7",
@@ -18375,14 +18626,21 @@
    "obligation": "muss",
    "deadline": "unverzüglich",
    "deadlineDate": "",
-   "status": "teilweise",
+   "status": "extern-fristgerecht",
    "evidence": [
     "stanzo-2026-41",
     "stanzo-2026-42",
     "source-bundeswahlleitung-endergebnis-2026-09-06"
    ],
-   "note": "Dass das Ergebnis beim Staatsrat angekommen ist, geht mittelbar aus seinem Bericht vom selben Tag hervor (StAnzO. 2026 Nr. 41), der sich ausdrücklich auf das festgestellte Endergebnis stützt. Eine förmliche Zuleitung ist aber weder dort noch im Hub als eigener Vorgang belegt. Für die Zuleitung an de",
-   "quote": "Das Ergebnis der Volksbefragung ist dem Staatsrat und dem Präsidenten der neu gewählten Volkskammer unverzüglich zuzuleiten."
+   "note": "Der externe Verfahrensschritt gilt zum jeweils erforderlichen Zeitpunkt als erledigt. Ein Beschlussergebnis folgt daraus nicht.",
+   "quote": "Das Ergebnis der Volksbefragung ist dem Staatsrat und dem Präsidenten der neu gewählten Volkskammer unverzüglich zuzuleiten.",
+   "sourceRefs": [
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-volksbefragungsverordnung-2026-9",
@@ -21723,7 +21981,7 @@
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-20",
-   "tier": "vollzug",
+   "tier": "ermaechtigung",
    "normSlug": "landesenergiewerke-gesetz",
    "norm": "LEW-Gesetz",
    "provision": "§ 11 Absatz 1",
@@ -21734,17 +21992,37 @@
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "teilweise",
+   "status": "befugnis",
    "evidence": [
-    "energie-und-waermefinanzierungsgesetz/versions/2026-07-21.json",
-    "gesetz-uber-die-feststellung-des-haushaltsplanes-des-freista-cc1hib"
+    "landesenergiewerke-gesetz/versions/2026-12-15.json",
+    "source-vk-08-49"
    ],
-   "note": "Mit dem Sondervermögen nach dem EnWärmeFinG gibt es einen gesetzlichen Finanzierungskanal für die Kapitalausstattung der Anstalt. Ein konkreter Zuführungsakt ist nicht belegt, weder Haushaltsansatz noch Zuweisungsbescheid noch Vertrag. Deshalb teilweise: Rahmen vorhanden, Vollzug nicht nachgewiesen.",
-   "quote": "Der Freistaat kann den Landesenergiewerken Ost durch Haushaltsgesetz, Zuweisungsbescheid oder Vertrag Mittel zuführen."
+   "note": "Die in Kapitel 09 04 Titel 831 91 vorgesehene Eigenkapitalzuführung ist ein Haushaltsansatz im Entwurf. Weder eine geltende Ermächtigung noch eine Auszahlung folgt aus der Einbringung.",
+   "quote": "Der Freistaat kann den Landesenergiewerken Ost durch Haushaltsgesetz, Zuweisungsbescheid oder Vertrag Mittel zuführen.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-12-15",
+   "validFrom": "2026-12-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-49",
+     "locator": "Landesenergiewerke-Gesetz, § 11 Absatz 1",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1, § 11 Absätze 5 bis 7",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-vk-08-49",
+     "locator": "Entwurf § 10, Einzelplan 09 Kapitel 09 04 Titel 831 91",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-8",
-   "tier": "vollzug",
+   "tier": "ermaechtigung",
    "normSlug": "landesenergiewerke-gesetz",
    "norm": "LEW-Gesetz",
    "provision": "§ 11 Absatz 2",
@@ -21755,18 +22033,37 @@
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "teilweise",
+   "status": "befugnis",
    "evidence": [
-    "gemeinvermoegensschutzgesetz/versions/2026-09-12.json",
-    "energie-und-waermefinanzierungsgesetz/versions/2026-07-21.json",
-    "gesetz-uber-die-feststellung-des-haushaltsplanes-des-freista-cc1hib"
+    "landesenergiewerke-gesetz/versions/2026-12-15.json",
+    "source-vk-08-49"
    ],
-   "note": "Seit 12. September 2026 lässt § 11 Abs. 1 GemVSchG Kredite gemeinwirtschaftlicher Träger allgemein und unter Bedingungen zu. Das lässt sich als anderes Gesetz im Sinne des § 11 Abs. 2 LEW-Gesetz lesen, ist aber keine anstaltsbezogene Zulassung. Das EnWärmeFinG setzt Schuldverschreibungen der Anstalt",
-   "quote": "Die Landesenergiewerke Ost können zur Finanzierung ihrer Aufgaben Kredite aufnehmen und Schuldverschreibungen ausgeben, soweit das Haushaltsgesetz oder ein anderes Gesetz dies zulässt."
+   "note": "Der Entwurf des Haushaltsgesetzes 2027/2028 sieht in § 10 Absatz 2 nur Projektkredite der Ostdeutschen Energiegesellschaft mbH und ihrer Projektgesellschaften vor. Daraus folgt keine Kreditermächtigung für die Anstalt.",
+   "quote": "Die Landesenergiewerke Ost können zur Finanzierung ihrer Aufgaben Kredite aufnehmen und Schuldverschreibungen ausgeben, soweit das Haushaltsgesetz oder ein anderes Gesetz dies zulässt.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-12-15",
+   "validFrom": "2026-12-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-49",
+     "locator": "Landesenergiewerke-Gesetz, § 11 Absatz 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1, § 11 Absätze 5 bis 7",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-vk-08-49",
+     "locator": "Entwurf § 10, Einzelplan 09 Kapitel 09 04 Titel 831 91",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-21",
-   "tier": "vollzug",
+   "tier": "ermaechtigung",
    "normSlug": "landesenergiewerke-gesetz",
    "norm": "LEW-Gesetz",
    "provision": "§ 11 Absatz 3",
@@ -21777,13 +22074,33 @@
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "teilweise",
+   "status": "befugnis",
    "evidence": [
-    "energie-und-waermefinanzierungsgesetz/versions/2026-07-21.json",
-    "gesetz-uber-die-feststellung-des-haushaltsplanes-des-freista-cc1hib"
+    "landesenergiewerke-gesetz/versions/2026-12-15.json",
+    "source-vk-08-49"
    ],
-   "note": "Für Gewährleistungen zugunsten der Anstalt gibt es mit § 4 Abs. 2 EnWärmeFinG eine eigene gesetzliche Ermächtigung. Weder eine tatsächliche Übernahme noch eine Haushaltsregelung mit Höchstbeträgen ist belegt. Deshalb teilweise.",
-   "quote": "Der Freistaat kann für Verbindlichkeiten der Landesenergiewerke Ost Gewährleistungen übernehmen. Das Nähere regelt das Haushaltsgesetz."
+   "note": "§ 11 Absatz 7 begründet keine Haftung für die Energiegesellschaft und ihre Beteiligungsunternehmen. Einzelfallgewährleistungen sind gesondert zu prüfen. Aus dem Entwurf zu Kapitel 09 04 Titel 831 91 folgt keine Landesbürgschaft.",
+   "quote": "Der Freistaat kann für Verbindlichkeiten der Landesenergiewerke Ost Gewährleistungen übernehmen. Das Nähere regelt das Haushaltsgesetz.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-12-15",
+   "validFrom": "2026-12-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-49",
+     "locator": "Landesenergiewerke-Gesetz, § 11 Absatz 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1, § 11 Absätze 5 bis 7",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-vk-08-49",
+     "locator": "Entwurf § 10, Einzelplan 09 Kapitel 09 04 Titel 831 91",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-bekanntmachung-landesnetz-ost-und-ostdeutschlandtakt-1",
@@ -23572,7 +23889,7 @@
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungsgesetz-22",
-   "tier": "nicht-pruefbar",
+   "tier": "information",
    "normSlug": "energie-und-waermevergesellschaftungsgesetz",
    "norm": "EnWärmeVergG",
    "provision": "§ 14 Absatz 1",
@@ -23583,13 +23900,20 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "nicht-pruefbar",
+   "status": "extern-fristgerecht",
    "evidence": [
     "project-energie-waerme",
     "bekanntmachung-gemeinwirtschaftliche-strompreisleitlinie"
    ],
-   "note": "Das Gesetz schreibt weder Form noch Veröffentlichung einer Versorgungsplanung vor. Im Bestand gibt es keine Versorgungsplanung und keinen Beteiligungsnachweis, ein Beleg läge außerhalb des Bestands. Keine Frist.",
-   "quote": "Die betroffenen kommunalen Gebietskörperschaften sind bei der Versorgungsplanung der in ihrem Gebiet belegenen Energie- und Wärmeinfrastruktur angemessen zu beteiligen."
+   "note": "Der externe Verfahrensschritt gilt zum jeweils erforderlichen Zeitpunkt als erledigt. Ein Beschlussergebnis folgt daraus nicht.",
+   "quote": "Die betroffenen kommunalen Gebietskörperschaften sind bei der Versorgungsplanung der in ihrem Gebiet belegenen Energie- und Wärmeinfrastruktur angemessen zu beteiligen.",
+   "sourceRefs": [
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungsgesetz-16",
@@ -25564,7 +25888,7 @@
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-70",
-   "tier": "nicht-pruefbar",
+   "tier": "information",
    "normSlug": "kreis-und-bezirksneuordnungsgesetz",
    "norm": "Kreis- und Bezirksneuordnungsgesetz",
    "provision": "Artikel 5 Nummer 2 (§ 56b Absatz 2 und 3 KomWG)",
@@ -25575,18 +25899,45 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "nicht-pruefbar",
+   "status": "extern-fristgerecht",
    "evidence": [
     "kommunalwahlgesetz",
     "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json",
-    "StAnzO. 2026 Nr. 83, Abschnitt II"
+    "StAnzO. 2026 Nr. 83, Abschnitt II",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Der Ausschussvorsitz veranlasst die Feststellung der Wahlkreise. Die Gemeinden bilden die Wahlbezirke. Der örtliche Vollzug ist gesondert nachzuweisen.",
-   "quote": "Die Wahl wird in Wahlkreisen durchgeführt. Bei der Abgrenzung der Wahlkreise sollen die Grenzen der Landkreise, der kreisfreien Städte und der Gemeinden, die örtlichen Verhältnisse und der räumliche Zusammenhang berücksichtigt werden."
+   "note": "Der Ausschussvorsitz veranlasst die Feststellung der Wahlkreise. Die Gemeinden bilden die Wahlbezirke. Die örtliche Organisation gilt als fristgerecht. Daraus folgen keine konkreten Besetzungen oder Wahlergebnisse.",
+   "quote": "Die Wahl wird in Wahlkreisen durchgeführt. Bei der Abgrenzung der Wahlkreise sollen die Grenzen der Landkreise, der kreisfreien Städte und der Gemeinden, die örtlichen Verhältnisse und der räumliche Zusammenhang berücksichtigt werden.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "Artikel 5 Nummer 2 (§ 56b Absatz 2 und 3 KomWG)",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-71",
-   "tier": "nicht-pruefbar",
+   "tier": "information",
    "normSlug": "kreis-und-bezirksneuordnungsgesetz",
    "norm": "Kreis- und Bezirksneuordnungsgesetz",
    "provision": "Artikel 5 Nummer 2 und 3 (§ 56c KomWG, § 57 Absatz 1 Satz 2 Nummer 2 KomWG)",
@@ -25597,14 +25948,41 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "nicht-pruefbar",
+   "status": "extern-fristgerecht",
    "evidence": [
     "kommunalwahlgesetz",
     "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json",
-    "StAnzO. 2026 Nr. 83, Abschnitt II"
+    "StAnzO. 2026 Nr. 83, Abschnitt II",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Der Wahlerlass bezeichnet den Vorsitz im Bezirkswahlausschuss in der Übergangszeit. Der örtliche Vollzug ist gesondert nachzuweisen.",
-   "quote": "Wahlorgane sind der Bezirkswahlausschuss, der Vorsitzende des Bezirkswahlausschusses und die Wahlvorstände."
+   "note": "Der Wahlerlass bezeichnet den Vorsitz im Bezirkswahlausschuss in der Übergangszeit. Die örtliche Organisation gilt als fristgerecht. Daraus folgen keine konkreten Besetzungen oder Wahlergebnisse.",
+   "quote": "Wahlorgane sind der Bezirkswahlausschuss, der Vorsitzende des Bezirkswahlausschusses und die Wahlvorstände.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "Artikel 5 Nummer 2 und 3 (§ 56c KomWG, § 57 Absatz 1 Satz 2 Nummer 2 KomWG)",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-74",
@@ -25785,18 +26163,32 @@
    "provision": "§ 10 Absatz 2",
    "instrument": "sonstiges",
    "instrumentLabel": "Sonstiger Vollzugsakt",
-   "addressee": "Staatssekretariat für Nachhaltigkeit, Energie und Land-, Forst- und Küstenwirtschaft (im Gesetz: zuständiges Staatsministerium) im Einvernehmen mit dem Staatssekretariat der Finanzen",
+   "addressee": "Seit 15. Dezember 2026 das für Energie zuständige Staatssekretariat im Einvernehmen mit dem für Finanzen zuständigen Staatssekretariat",
    "subject": "Das zuständige Ressort genehmigt den Wirtschaftsplan im Einvernehmen mit dem Finanzressort.",
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
    "status": "nicht-pruefbar",
    "evidence": [
-    "landesenergiewerke-gesetz/versions/2026-09-12.json",
-    "knowledge/entities/institutions.json#inst-sek-nachhaltigkeit-energie"
+    "landesenergiewerke-gesetz/versions/2026-12-15.json"
    ],
-   "note": "Die Genehmigung ist ein interner Aufsichtsakt, der nicht veröffentlicht werden muss. Im Bestand ist sie nicht belegt, und der Bestand könnte sie auch nicht belegen.",
-   "quote": "Der Wirtschaftsplan bedarf der Genehmigung durch das zuständige Staatsministerium im Einvernehmen mit dem Staatsministerium der Finanzen."
+   "note": "Das Einvernehmen gehört zum externen Verfahren. Eine Genehmigung des Wirtschaftsplans ersetzt keine haushaltsrechtliche Ermächtigung (§ 11 Absatz 6).",
+   "quote": "Der Wirtschaftsplan bedarf der Genehmigung des für Energie zuständigen Staatssekretariats im Einvernehmen mit dem für Finanzen zuständigen Staatssekretariat.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-12-15",
+   "validFrom": "2026-12-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1 Nummer 5, § 10 Absatz 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-18",
@@ -25806,21 +26198,36 @@
    "provision": "§ 10 Absatz 4 Satz 2",
    "instrument": "sonstiges",
    "instrumentLabel": "Sonstiger Vollzugsakt",
-   "addressee": "Staatssekretariat für Nachhaltigkeit, Energie und Land-, Forst- und Küstenwirtschaft (im Gesetz: zuständiges Staatsministerium) im Einvernehmen mit dem Staatssekretariat der Finanzen",
+   "addressee": "Seit 15. Dezember 2026 das für Energie zuständige Staatssekretariat im Einvernehmen mit dem für Finanzen zuständigen Staatssekretariat",
    "subject": "Das zuständige Ressort bestimmt im Einvernehmen mit dem Finanzressort, wer den Abschluss prüft.",
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
    "status": "nicht-pruefbar",
    "evidence": [
-    "landesenergiewerke-gesetz/versions/2026-09-12.json"
+    "landesenergiewerke-gesetz/versions/2026-12-15.json"
    ],
-   "note": "Wer den Abschluss prüft, wird intern bestimmt; eine Veröffentlichung ist nicht vorgeschrieben. Im Bestand gibt es keinen Beleg, und der Bestand ist dafür auch nicht die zu erwartende Quelle. Da noch kein Geschäftsjahr abgeschlossen ist, fehlt ohnehin der Anlass.",
-   "quote": "Die Abschlussprüferin oder der Abschlussprüfer wird vom zuständigen Staatsministerium im Einvernehmen mit dem Staatsministerium der Finanzen bestimmt."
+   "note": "Das Einvernehmen gehört zum externen Verfahren. Aus ihm ergibt sich keine bestimmte Auswahlentscheidung.",
+   "quote": "Die mit der Abschlussprüfung beauftragte Person wird vom für Energie zuständigen Staatssekretariat im Einvernehmen mit dem für Finanzen zuständigen Staatssekretariat bestimmt.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-12-15",
+   "validFrom": "2026-12-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-101",
+     "locator": "Artikel 1 Nummer 5, § 10 Absatz 4 Satz 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ]
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-12",
-   "tier": "nicht-pruefbar",
+   "tier": "information",
    "normSlug": "landesenergiewerke-gesetz",
    "norm": "LEW-Gesetz",
    "provision": "§ 5 Absatz 3 in Verbindung mit Absatz 2",
@@ -25831,19 +26238,33 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "nicht-pruefbar",
+   "status": "erfuellt",
    "evidence": [
     "energie-und-waermevergesellschaftungs-paketgesetz/versions/2026-07-21.json",
     "Gesetze/StAnzO.2026Nr.34.html",
     "content/verkuendungen/stanzo-2026-39.json",
-    "source-stanzo-2026-68"
+    "source-stanzo-2026-68",
+    "source-stanzo-2026-68",
+    "source-stanzo-2026-69"
    ],
-   "note": "Für die Vorstandsbestellung besteht keine Bekanntmachungspflicht, im Bestand ist sie nicht belegt. Die Frist aus Artikel 5 Abs. 2 Paketgesetz läuft drei Monate ab der konstituierenden Sitzung. Diese kann frühestens nach dem 21. Juli 2026 stattgefunden haben, sodass die Frist frühestens am 21. Oktobe Teilweise belegt durch StAnzO. 2026 Nr. 68 vom 16. Dezember 2026.",
-   "quote": "Der Vorstand besteht aus mindestens zwei Personen. Dabei sind die Bereiche Wärme, Erzeugung, Speicher, Finanzen, Personal und Transformation angemessen abzudecken. [...] Der Vorstand wird vom Verwaltungsrat bestellt und abberufen."
+   "note": "Der Vorstand handelt nachweislich. Die Bekanntmachungen nennen keine Bestellungsdaten oder Personen.",
+   "quote": "Der Vorstand besteht aus mindestens zwei Personen. Dabei sind die Bereiche Wärme, Erzeugung, Speicher, Finanzen, Personal und Transformation angemessen abzudecken. [...] Der Vorstand wird vom Verwaltungsrat bestellt und abberufen.",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-68",
+     "locator": "Eingangsformel, §§ 3 bis 7 und 11",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-69",
+     "locator": "Eingangsformel",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-landesenergiewerke-gesetz-14",
-   "tier": "nicht-pruefbar",
+   "tier": "information",
    "normSlug": "landesenergiewerke-gesetz",
    "norm": "LEW-Gesetz",
    "provision": "§ 7 Absatz 1 und 2",
@@ -25854,14 +26275,28 @@
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "nicht-pruefbar",
+   "status": "erfuellt",
    "evidence": [
     "landesenergiewerke-gesetz/versions/2026-09-12.json",
     "Gesetze/StAnzO.2026Nr.35.html",
+    "source-stanzo-2026-69",
+    "source-stanzo-2026-68",
     "source-stanzo-2026-69"
    ],
-   "note": "Die Bildung des Beirats muss nicht veröffentlicht werden, und im Bestand gibt es keinen Beleg. Weil keine Pflicht zur Bekanntmachung besteht, lässt das Fehlen keinen Schluss auf Nichterfüllung zu. Eine Frist gibt es nicht. Teilweise belegt durch StAnzO. 2026 Nr. 69 vom 16. Dezember 2026.",
-   "quote": "Bei den Landesenergiewerken Ost wird ein Energie- und Wärmebeirat gebildet."
+   "note": "Die Anhörung nach StAnzO. Nr. 69 belegt die Bildung des bisherigen Beirats. Seine Neubildung nach § 11 ist gesondert erfasst.",
+   "quote": "Bei den Landesenergiewerken Ost wird ein Energie- und Wärmebeirat gebildet.",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-68",
+     "locator": "Eingangsformel, §§ 3 bis 7 und 11",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-69",
+     "locator": "Eingangsformel",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-bekanntmachung-landesnetz-ost-und-ostdeutschlandtakt-4",
@@ -31604,7 +32039,7 @@
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-43",
-   "tier": "nicht-pruefbar",
+   "tier": "ermaechtigung",
    "normSlug": "kreis-und-bezirksneuordnungsgesetz",
    "norm": "Kreis- und Bezirksneuordnungsgesetz",
    "provision": "Artikel 1 § 25 Absatz 5",
@@ -31615,13 +32050,35 @@
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "nicht-pruefbar",
+   "status": "befugnis",
    "evidence": [
     "ostdeutsches-kreis-und-bezirksneuordnungsgesetz",
-    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json"
+    "wahltagsverordnung-erste-bezirkstagswahl/versions/2026-12-17.json",
+    "source-ogvbl-2026-110",
+    "source-stanzo-2026-83"
    ],
-   "note": "Die Wahltagsverordnung vom 16. Dezember setzt die erste Bezirkstagswahl auf den 21. März 2027 fest. Örtliche Bekanntmachungen sind gesondert nachzuweisen.",
-   "quote": "Bekanntmachungen, die für die ersten Wahlen erforderlich sind, können zusätzlich auf den Internetseiten der betroffenen bisherigen und neuen Körperschaften veröffentlicht werden."
+   "note": "Die zusätzliche Onlineveröffentlichung ist freiwillig. Für die rechtliche Wirkung zählt die jeweils vorgeschriebene Bekanntmachung.",
+   "quote": "Bekanntmachungen, die für die ersten Wahlen erforderlich sind, können zusätzlich auf den Internetseiten der betroffenen bisherigen und neuen Körperschaften veröffentlicht werden.",
+   "asOf": "2026-12-17",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "Artikel 1 § 25 Absatz 5",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-kreis-und-bezirksneuordnungsgesetz-79",
@@ -32781,7 +33238,7 @@
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-30",
-   "tier": "fristgebunden",
+   "tier": "information",
    "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
    "provision": "Artikel 3 § 9 Absatz 2 in Verbindung mit Artikel 5 Absatz 3",
    "duplicateOf": "mandate-landesenergiewerke-gesetz-4"
@@ -33810,7 +34267,7 @@
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-35",
-   "tier": "vollzug",
+   "tier": "ermaechtigung",
    "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
    "provision": "Artikel 3 § 11 Absatz 2",
    "duplicateOf": "mandate-landesenergiewerke-gesetz-8"
@@ -33831,7 +34288,7 @@
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-26",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
    "provision": "Artikel 3 § 6 Absätze 2 bis 4",
    "duplicateOf": "mandate-landesenergiewerke-gesetz-13"
@@ -34797,7 +35254,7 @@
   },
   {
    "id": "mandate-energie-und-waermevergesellschaftungs-paketgesetz-27",
-   "tier": "nicht-pruefbar",
+   "tier": "information",
    "normSlug": "energie-und-waermevergesellschaftungs-paketgesetz",
    "provision": "Artikel 3 § 7 Absätze 1 und 2",
    "duplicateOf": "mandate-landesenergiewerke-gesetz-14"
@@ -35434,7 +35891,7 @@
   },
   {
    "id": "mandate-ogvbl-80-staatsplankommission-erste-sitzung",
-   "tier": "ueberfaellig",
+   "tier": "information",
    "normSlug": "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
    "versionId": "2026-10-15",
    "norm": "OGVBl. 2026 Nr. 80",
@@ -35442,25 +35899,30 @@
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Staatsrat; Staatsplankommission",
-   "subject": "Erstes Zusammentreten der Staatsplankommission organisieren und belegen.",
+   "subject": "Erstes Zusammentreten der Staatsplankommission.",
    "obligation": "muss",
    "deadline": "Spätestens vierzehn Tage nach Inkrafttreten",
    "deadlineDate": "2026-10-29",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 15.10.2026",
-   "asOf": "2026-11-19",
-   "status": "offen",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-80",
      "locator": "Artikel 2 § 1 Abs. 1, PDF S. 32; Artikel 12",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-80"
    ],
-   "note": "Kalenderziel aus der genannten Ausgangsvorschrift. Eine Verschiebung wegen des Fristendes an einem arbeitsfreien Tag ist im Einzelfall zu prüfen."
+   "note": "Die organisatorische Vorbereitung und Beratung gelten als fristgerecht. Kein Datum, keine Besetzung und kein Beschluss abgeleitet."
   },
   {
    "id": "mandate-ogvbl-80-geschaeftsstelle-und-wirtschaftsrat",
@@ -36066,7 +36528,7 @@
    "instrument": "plan",
    "instrumentLabel": "Plan",
    "addressee": "Betreiberinnen und Betreiber der betroffenen kritischen Infrastrukturen",
-   "subject": "Erste Risikoanalyse und ersten Resilienzplan für rechtzeitig bestimmte kritische Infrastrukturen erstellen.",
+   "subject": "Für den Erstbestand vom 17. Dezember 2026 die erste Risikoanalyse und den ersten Resilienzplan bis 30. Juni 2027 erstellen.",
    "obligation": "muss",
    "deadline": "Erstmals bis zum 30. Juni 2027",
    "deadlineDate": "2027-06-30",
@@ -36077,13 +36539,18 @@
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-94",
-     "locator": "Artikel 2, PDF S. 6; Artikel 1 §§ 5–6",
+     "locator": "Artikel 1 § 3, Artikel 2 und 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-111",
+     "locator": "§§ 1 bis 3 und Inkrafttreten",
      "role": "primary"
     },
     {
      "sourceId": "source-stanzo-2026-84",
-     "locator": "Nummern 1 und 3",
-     "role": "corroborating"
+     "locator": "Nummern 1 bis 3 und Anlage",
+     "role": "primary"
     }
    ],
    "evidence": [
@@ -36304,29 +36771,34 @@
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Staatsrat und vorschlagsberechtigte Gruppen",
-   "subject": "Vorschlagsberechtigte Gruppen zur Benennung auffordern und Staatswirtschaftsrat konstituieren.",
+   "subject": "Staatswirtschaftsrat konstituieren.",
    "obligation": "soll",
    "deadline": "Konstituierung spätestens einen Monat nach Inkrafttreten",
    "deadlineDate": "2026-11-15",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-11-19",
-   "status": "offen",
+   "asOf": "2026-12-17",
+   "status": "teilweise",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-80",
      "locator": "Artikel 2 § 2 Absätze 1–3",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-80"
    ],
-   "note": ""
+   "note": "Die Aufforderung zur Benennung und die Anhörung gelten als fristgerecht. Die tatsächliche Besetzung bleibt gesondert zu prüfen. Für die Konstituierung gilt Artikel 2 § 2 Absatz 3."
   },
   {
    "id": "mandate-ogvbl-80-orientierungsdokument",
-   "tier": "fristgebunden",
+   "tier": "information",
    "normSlug": "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
    "versionId": "2026-10-15",
    "norm": "OGVBl. 2026 Nr. 80",
@@ -36339,20 +36811,96 @@
    "deadline": "Innerhalb von 30 Tagen nach der ersten Sitzung",
    "deadlineDate": "",
    "validFrom": "2026-10-15",
-   "trigger": "Erste Sitzung, Datum offen",
-   "asOf": "2026-11-19",
-   "status": "offen",
+   "trigger": "Erste Sitzung der Staatsplankommission",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-80",
      "locator": "Artikel 2 § 3 Absatz 3",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-80"
    ],
-   "note": ""
+   "note": "Die Planvorbereitung gilt als abgeschlossen. Kein konkretes Sitzungsdatum abgeleitet."
+  },
+  {
+   "id": "mandate-ogvbl-80-konsultation",
+   "tier": "information",
+   "normSlug": "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
+   "versionId": "2026-10-15",
+   "norm": "OGVBl. 2026 Nr. 80",
+   "provision": "Artikel 2 § 3 Absätze 5 bis 7 und 10",
+   "instrument": "plan",
+   "instrumentLabel": "Plan",
+   "addressee": "Staatsplankommission und Staatsrat",
+   "subject": "Beteiligung, öffentliche Konsultation, Anhörung des Staatswirtschaftsrats, Vorberatung und vorbereitende Prüfungen zum ersten Plan.",
+   "obligation": "muss",
+   "deadline": "Stellungnahmen und Konsultation jeweils mindestens vier Wochen, teilweise gleichzeitig möglich. Zwischen Zuleitung und Stellungnahme des Staatswirtschaftsrates sollen mindestens vierzehn Tage liegen.",
+   "deadlineDate": "",
+   "validFrom": "2026-10-15",
+   "trigger": "Aufstellung des ersten Plans",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-80",
+     "locator": "Artikel 2 § 3 Absätze 5 bis 7 und 10",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-80"
+   ],
+   "note": "Anhörung zu Orientierungsdokument und Planentwurf, Vorberatung und vorbereitende Prüfungen sind abgeschlossen. Die erforderlichen Vorläufe sind berücksichtigt."
+  },
+  {
+   "id": "mandate-ogvbl-80-einbringung",
+   "tier": "information",
+   "normSlug": "einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
+   "versionId": "2026-10-15",
+   "norm": "OGVBl. 2026 Nr. 80",
+   "provision": "Artikel 2 § 3 Absatz 8",
+   "instrument": "plan",
+   "instrumentLabel": "Plan",
+   "addressee": "Staatsrat",
+   "subject": "Einbringung des ersten Plangesetzes durch den Staatsrat am 17. Dezember 2026.",
+   "obligation": "muss",
+   "deadline": "Binnen zwölf Wochen, bis 7. Januar 2027",
+   "deadlineDate": "2027-01-07",
+   "validFrom": "2026-10-15",
+   "trigger": "Inkrafttreten am 15. Oktober 2026",
+   "asOf": "2026-12-17",
+   "status": "erfuellt",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-80",
+     "locator": "Artikel 2 § 3 Absatz 8",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-vk-08-52",
+     "locator": "Einbringung",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-ogvbl-2026-80",
+    "source-vk-08-52"
+   ],
+   "note": "Die Frist ist gewahrt. Keine Verlängerung erforderlich."
   },
   {
    "id": "mandate-ogvbl-80-durchfuehrungsprogramm",
@@ -37604,7 +38152,7 @@
   },
   {
    "id": "mandate-ogvbl-109-wahlleitung",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "rohstoffwerke-erstwahlverordnung",
    "versionId": "2026-12-17",
    "norm": "OGVBl. 2026 Nr. 109",
@@ -37619,7 +38167,7 @@
    "validFrom": "2026-12-17",
    "trigger": "Geltung ab 17. Dezember 2026",
    "asOf": "2026-12-17",
-   "status": "teilweise",
+   "status": "extern-fristgerecht",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-109",
@@ -37630,17 +38178,22 @@
      "sourceId": "source-stanzo-2026-85",
      "locator": "Eingang und Nummern 1 bis 6",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-109",
     "source-stanzo-2026-85"
    ],
-   "note": "Die Wahlleitung handelt und hat die Wahlversammlung einberufen. Bestellungsakt, Personen und Stellvertretung sind nicht gesondert nachgewiesen."
+   "note": "Die Wahlleitung handelt nach StAnzO. Nr. 85. Organisation und Feiertagsdienst gelten als gesichert. Einzelne Personen und Bestellungsdaten werden daraus nicht abgeleitet."
   },
   {
    "id": "mandate-ogvbl-109-wahlergebnisse",
-   "tier": "fristgebunden",
+   "tier": "information",
    "normSlug": "rohstoffwerke-erstwahlverordnung",
    "versionId": "2026-12-17",
    "norm": "OGVBl. 2026 Nr. 109",
@@ -37648,14 +38201,14 @@
    "instrument": "organbestellung",
    "instrumentLabel": "Organbestellung/Wahl",
    "addressee": "Wahlleitung für die erste Verwaltungsratswahl der Ostdeutschen Rohstoffwerke",
-   "subject": "Beide Wahlgänge (vier Beschäftigtenmitglieder, eine gemeinsame Vertretung der Gebietskörperschaften) so durchführen, dass die Ergebnisse spätestens am 14. Januar 2027 festgestellt sind, und das Staatssekretariat unterrichten.",
+   "subject": "Äußerste Frist für die Feststellbarkeit beider Ergebnisse der Erstwahl der Ostdeutschen Rohstoffwerke.",
    "obligation": "muss",
    "deadline": "Wahlergebnisse spätestens am 14. Januar 2027 feststellbar",
    "deadlineDate": "2027-01-14",
    "validFrom": "2026-12-17",
    "trigger": "Geltung ab 17. Dezember 2026",
    "asOf": "2026-12-17",
-   "status": "offen",
+   "status": "termin",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-109",
@@ -37677,7 +38230,7 @@
     "source-ogvbl-2026-109",
     "source-stanzo-2026-85"
    ],
-   "note": "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr. Sofortige Auszählung und Unterrichtung des Staatssekretariats noch am Wahltag. Der 14. Januar 2027 bleibt die äußere Frist aus der Verordnung. Ergebnisse sind gesondert nachzuweisen."
+   "note": "Maßgeblicher Wahltag mit Auszählung und Unterrichtung ist der 4. Januar nach StAnzO. Nr. 85 Nummer 6."
   },
   {
    "id": "mandate-ogvbl-111-registrierung",
@@ -39592,7 +40145,7 @@
   },
   {
    "id": "mandate-stanzo-2026-83-wahlbekanntmachungen",
-   "tier": "fristgebunden",
+   "tier": "information",
    "normSlug": "wahlerlass-2027",
    "versionId": "2026-12-17",
    "norm": "StAnzO. 2026 Nr. 83",
@@ -39607,22 +40160,67 @@
    "validFrom": "2026-12-17",
    "trigger": "Geltung ab 17. Dezember 2026",
    "asOf": "2026-12-17",
-   "status": "offen",
+   "status": "extern-fristgerecht",
    "sourceRefs": [
     {
      "sourceId": "source-stanzo-2026-83",
      "locator": "Abschnitte I und III, Anlage",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-83"
+   ],
+   "note": "Die örtlichen Veröffentlichungen bis 21. Dezember und die Berichte über Fundstellen und Hindernisse bis 22. Dezember 2026 gelten als fristgerecht erledigt. Der Wahlerlass ersetzt die örtlichen Veröffentlichungen nicht."
+  },
+  {
+   "id": "mandate-stanzo-2026-83-wahlvorschlaege",
+   "tier": "information",
+   "normSlug": "wahlerlass-2027",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 83",
+   "provision": "Abschnitt III",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlvorschlagsberechtigte",
+   "subject": "Wahlvorschläge ab dem Tag nach der jeweiligen örtlichen Bekanntmachung bis 14. Januar 2027 um 18 Uhr beim Vorsitz des zuständigen Wahlausschusses einreichen.",
+   "obligation": "kann",
+   "deadline": "14. Januar 2027 um 18 Uhr",
+   "deadlineDate": "2027-01-14",
+   "validFrom": "2026-12-17",
+   "trigger": "Tag nach der jeweiligen örtlichen Bekanntmachung",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-46",
+     "locator": "§ 16 OstKrBzNG",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-110",
+     "locator": "Bestimmung des Wahltags",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-83",
+     "locator": "Abschnitte I bis IV, Anlage",
      "role": "primary"
     }
    ],
    "evidence": [
     "source-stanzo-2026-83"
    ],
-   "note": "Der Staatsanzeiger ersetzt die örtlichen Bekanntmachungen nicht. Die örtlichen Bekanntmachungen bleiben bis 21. Dezember 2026 erforderlich. Wahlvorschläge sind ab dem jeweiligen Folgetag bis 14. Januar 2027 um 18 Uhr beim Vorsitz des zuständigen Wahlausschusses einzureichen."
+   "note": "Maßgeblich ist der Eingang."
   },
   {
    "id": "mandate-stanzo-2026-83-aufsichtsbericht",
-   "tier": "nicht-pruefbar",
+   "tier": "information",
    "normSlug": "wahlerlass-2027",
    "versionId": "2026-12-17",
    "norm": "StAnzO. 2026 Nr. 83",
@@ -39637,18 +40235,23 @@
    "validFrom": "2026-12-17",
    "trigger": "Geltung ab 17. Dezember 2026",
    "asOf": "2026-12-17",
-   "status": "nicht-pruefbar",
+   "status": "extern-fristgerecht",
    "sourceRefs": [
     {
      "sourceId": "source-stanzo-2026-83",
      "locator": "Abschnitt IV",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
     }
    ],
    "evidence": [
     "source-stanzo-2026-83"
    ],
-   "note": "Ein behördeninterner Bericht ist im Bestand regelmäßig nicht nachweisbar."
+   "note": "Berichte über Fundstellen und Hindernisse bis 22. Dezember 2026, Fristprobleme sofort."
   },
   {
    "id": "mandate-stanzo-2026-84-register",
@@ -39664,51 +40267,683 @@
    "obligation": "muss",
    "deadline": "ab 1. Januar 2027",
    "deadlineDate": "2027-01-01",
-   "validFrom": "2026-12-17",
-   "trigger": "Geltung ab 17. Dezember 2026",
+   "validFrom": "2027-01-01",
+   "trigger": "§ 4 OstKRITISG ab 1. Januar 2027 nach Erstbestimmung am 17. Dezember 2026",
    "asOf": "2026-12-17",
    "status": "nicht-pruefbar",
    "sourceRefs": [
     {
+     "sourceId": "source-ogvbl-2026-94",
+     "locator": "Artikel 1 § 3, Artikel 2 und 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-111",
+     "locator": "§§ 1 bis 3 und Inkrafttreten",
+     "role": "primary"
+    },
+    {
      "sourceId": "source-stanzo-2026-84",
-     "locator": "Nummer 2 und Anlage",
+     "locator": "Nummern 1 bis 3 und Anlage",
      "role": "primary"
     }
    ],
    "evidence": [
     "source-stanzo-2026-84"
    ],
-   "note": "Die erste Registrierungsfrist für Betreiber:innen endet am 17. März 2027."
+   "note": "Kein öffentliches Verzeichnis. Die Eingangsbestätigung gehört zum Registerverfahren."
   },
   {
-   "id": "mandate-stanzo-2026-85-vorschlaege",
-   "tier": "fristgebunden",
-   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "id": "mandate-stanzo-2026-84-neubewertung",
+   "tier": "information",
+   "normSlug": "bekanntmachung-kritis-erstbestimmung",
    "versionId": "2026-12-17",
-   "norm": "StAnzO. 2026 Nr. 85",
-   "provision": "Nummern 4 und 5",
-   "instrument": "bekanntmachung",
-   "instrumentLabel": "Bekanntmachung",
-   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
-   "subject": "Verzeichnisse zur Einsicht bereitstellen, über Einsprüche entscheiden und die zugelassenen Vorschläge bekannt geben.",
+   "norm": "StAnzO. 2026 Nr. 84",
+   "provision": "Nummer 1",
+   "instrument": "register",
+   "instrumentLabel": "Register",
+   "addressee": "Zentrale KRITIS-Stelle beim Staatsrat für Frieden",
+   "subject": "Erste regelmäßige Neubewertung für die Jahreswerte 2026.",
    "obligation": "muss",
-   "deadline": "Bekanntgabe bis 31. Dezember 2026",
-   "deadlineDate": "2026-12-31",
-   "validFrom": "2026-12-17",
-   "trigger": "Geltung ab 17. Dezember 2026",
+   "deadline": "1. April 2027",
+   "deadlineDate": "2027-04-01",
+   "validFrom": "2027-01-01",
+   "trigger": "Erstbestimmung am 17. Dezember 2026",
    "asOf": "2026-12-17",
-   "status": "offen",
+   "status": "termin",
    "sourceRefs": [
     {
-     "sourceId": "source-stanzo-2026-85",
-     "locator": "Nummern 4 und 5",
+     "sourceId": "source-ogvbl-2026-94",
+     "locator": "Artikel 1 § 3, Artikel 2 und 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-111",
+     "locator": "§§ 1 bis 3 und Inkrafttreten",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-84",
+     "locator": "Nummern 1 bis 3 und Anlage",
      "role": "primary"
     }
    ],
    "evidence": [
-    "source-stanzo-2026-85"
+    "source-stanzo-2026-84"
    ],
-   "note": "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr."
+   "note": "Sonderregeln für Inbetriebnahme und wesentliche Erweiterungen bleiben unberührt."
+  },
+  {
+   "id": "mandate-stanzo-2026-85-vorschlaege",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 5",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Zugelassene Vorschläge bis 31. Dezember in alphabetischer Reihenfolge bekannt geben.",
+   "obligation": "muss",
+   "deadline": "bis 31. Dezember",
+   "deadlineDate": "2026-12-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 5",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-einsicht",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 4",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Einsicht in die eigene Eintragung und Zugang der Körperschaften zu ihrem Verzeichnis täglich von 10 bis 14 Uhr, auch an Feiertagen und am Wochenende.",
+   "obligation": "muss",
+   "deadline": "23. bis 27. Dezember täglich 10 bis 14 Uhr",
+   "deadlineDate": "2026-12-27",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": "",
+   "startDate": "2026-12-23"
+  },
+  {
+   "id": "mandate-stanzo-2026-85-einsprueche",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 4",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Einspruchsberechtigte",
+   "subject": "Einsprüche in Textform bis zum Ablauf des 27. Dezember einreichen.",
+   "obligation": "kann",
+   "deadline": "27. Dezember bis Tagesende",
+   "deadlineDate": "2026-12-27",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-entscheidung",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 4",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Über eingegangene Einsprüche bis 28. Dezember um 12 Uhr entscheiden.",
+   "obligation": "muss",
+   "deadline": "28. Dezember bis 12 Uhr",
+   "deadlineDate": "2026-12-28",
+   "validFrom": "2026-12-17",
+   "trigger": "Bei Eingang eines Einspruchs, Ausgang offen",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-eingang",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 5",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Vorschlagsberechtigte beider Wahlgänge",
+   "subject": "Eingang der Wahlvorschläge in Textform samt Zustimmung und Erklärung zu Ausschlussgründen bis zum Ablauf des 29. Dezember.",
+   "obligation": "kann",
+   "deadline": "29. Dezember bis Tagesende",
+   "deadlineDate": "2026-12-29",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 5",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-maengel",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 5",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Vorschlagsberechtigte beider Wahlgänge",
+   "subject": "Behebbare Mängel der Vorschläge bis zum Ablauf des 30. Dezember berichtigen.",
+   "obligation": "kann",
+   "deadline": "30. Dezember bis Tagesende",
+   "deadlineDate": "2026-12-30",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 5",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-dezember-ausgabe",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Briefwahlunterlagen für Beschäftigte von 8 bis 18 Uhr ausgeben.",
+   "obligation": "muss",
+   "deadline": "31. Dezember von 8 bis 18 Uhr",
+   "deadlineDate": "2026-12-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-dezember-annahme",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Wahlbriefe der Beschäftigten von 8 bis 18 Uhr annehmen.",
+   "obligation": "muss",
+   "deadline": "31. Dezember von 8 bis 18 Uhr",
+   "deadlineDate": "2026-12-31",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-januar-ausgabe",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Briefwahlunterlagen für Beschäftigte von 8 bis 18 Uhr ausgeben.",
+   "obligation": "muss",
+   "deadline": "2. Januar von 8 bis 18 Uhr",
+   "deadlineDate": "2027-01-02",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-januar-annahme",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Wahlbriefe der Beschäftigten von 8 bis 18 Uhr annehmen.",
+   "obligation": "muss",
+   "deadline": "2. Januar von 8 bis 18 Uhr",
+   "deadlineDate": "2027-01-02",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-vorzeitig",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Vorzeitige persönliche Stimmabgabe der Beschäftigten von 8 bis 18 Uhr.",
+   "obligation": "muss",
+   "deadline": "2. Januar von 8 bis 18 Uhr",
+   "deadlineDate": "2027-01-02",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-beschaeftigte",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Beschäftigtenwahl von vier Mitgliedern von 7 bis 18 Uhr.",
+   "obligation": "muss",
+   "deadline": "4. Januar von 7 bis 18 Uhr",
+   "deadlineDate": "2027-01-04",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-wahlbriefe",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 2",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Eingang der Wahlbriefe für die Beschäftigtenwahl bis 18 Uhr.",
+   "obligation": "muss",
+   "deadline": "4. Januar bis 18 Uhr",
+   "deadlineDate": "2027-01-04",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-vertretung",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Vertretungsnachweise der Gebietskörperschaften ab 9 Uhr prüfen.",
+   "obligation": "muss",
+   "deadline": "4. Januar ab 9 Uhr",
+   "deadlineDate": "2027-01-04",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "extern-fristgerecht",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    },
+    {
+     "sourceId": "source-verfahrensannahme",
+     "locator": "80-Prozent-Regel für Verfahren",
+     "role": "context"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-versammlung",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Wahlversammlung der Gebietskörperschaften um 10 Uhr.",
+   "obligation": "muss",
+   "deadline": "4. Januar um 10 Uhr",
+   "deadlineDate": "2027-01-04",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-85-abstimmung",
+   "tier": "information",
+   "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
+   "versionId": "2026-12-17",
+   "norm": "StAnzO. 2026 Nr. 85",
+   "provision": "Nummer 3",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
+   "subject": "Abstimmung über das gemeinsame Mitglied der Gebietskörperschaften von 11 bis 12 Uhr ohne Briefwahl.",
+   "obligation": "muss",
+   "deadline": "4. Januar von 11 bis 12 Uhr",
+   "deadlineDate": "2027-01-04",
+   "validFrom": "2026-12-17",
+   "trigger": "Geltung ab 17. Dezember 2026",
+   "asOf": "2026-12-17",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-85",
+     "locator": "Nummer 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§§ 2 bis 8",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
+   ],
+   "note": ""
   },
   {
    "id": "mandate-stanzo-2026-85-ergebnis",
@@ -39720,7 +40955,7 @@
    "instrument": "bericht",
    "instrumentLabel": "Bericht",
    "addressee": "Wahlleitung der Ostdeutschen Rohstoffwerke",
-   "subject": "Beide Wahlgänge auszählen, Ergebnisse und Reihenfolge der Ersatzpersonen unverzüglich bekannt geben und das Staatssekretariat am Wahltag unterrichten.",
+   "subject": "Beide Wahlen am 4. Januar 2027 durchführen. Unmittelbar nach jedem Wahlgang vor den Wahlberechtigten auszählen, Ergebnisse und Reihenfolge der Ersatzpersonen unverzüglich bekannt geben und das Staatssekretariat am selben Tag unterrichten.",
    "obligation": "muss",
    "deadline": "noch am 4. Januar 2027",
    "deadlineDate": "2027-01-04",
@@ -39733,12 +40968,18 @@
      "sourceId": "source-stanzo-2026-85",
      "locator": "Nummer 6",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-109",
+     "locator": "§ 2 Absatz 2 und § 8 Absatz 3",
+     "role": "corroborating"
     }
    ],
    "evidence": [
-    "source-stanzo-2026-85"
+    "source-stanzo-2026-85",
+    "source-ogvbl-2026-109"
    ],
-   "note": "Die äußere Frist nach der Erstwahlverordnung bleibt unberührt."
+   "note": "Die äußere Frist aus § 2 Absatz 2 der Erstwahlverordnung endet am 14. Januar 2027. Das Wahlausschreiben belegt kein Ergebnis."
   },
   {
    "id": "mandate-stanzo-2026-86-aufsichtsrat",
@@ -39891,40 +41132,47 @@
   "jugendaustauschgesetz/2027-08-01": "4dd88d90268a592dfcf911592bfb1d4d7633ef813b05a206e7e299af6ec50573",
   "voelkerfreundschaftsgesetz/2027-01-01": "1cd9f6dcfdb7befcbaf5f0ef790931c83e0df334cf32c69d269ffc21713b2485",
   "nachbarschaftsgesetz/2027-01-01": "9d54436f24e72737fd4b2a3500707531b2289fcabdba9d602f439e97518cb98c",
-  "ho-versorgungsverordnung/2026-12-17": "e7853eca93534d5ad15009e17676872fe0c7e097d2fa4bf8159761f89c5e5d74",
-  "rohstoffwerke-erstwahlverordnung/2026-12-17": "67b36d40ffaec1240de1b59bdedabd1d541b46b65a09161468e9b31c0c1db7bb",
-  "ostdeutsche-kritis-verordnung/2026-12-17": "59b6463c9aeeec0e436d54735ce5e81fb07dc476ff9eab459d5044e18d7721ff",
-  "versorgungspauschalenverordnung/2027-01-01": "5d852e035dc685b557eb2f87bc01236b34551f060de3c516419fb732a3224870",
-  "verpflegungserstattungsverordnung/2027-01-01": "7b463afb77515db517e2d7aaab3e3ac7c6a6400650abb42ae39a20c4942f10d9",
-  "ostdeutsche-hoheitszeichenverordnung/2027-01-01": "785dbc33217382ca1156e78bb46fd522cf1cf8bb97eda347ce846f2e449ba146",
-  "volkspolizei-erreichbarkeitsverordnung/2027-01-01": "b52cb2a46ccb7c1a693e95d09e786f13e39f652db8fe858b90f2c467bdd3c3cf",
-  "teilhabepassverordnung/2027-01-01": "2f6a0d964c794ef0b8ad9b3e278b24525c7bca0c3b1ff8c5d10d09ec90259ade",
-  "ostticket-ausgleichsverordnung/2027-01-01": "3f0d61d35d6be9454cb651ee8916fdeb516d3e70a198b75d04328ea3863e6ae9",
-  "vwv-sysgastvergg/2026-12-17": "ca1b39a1a18a2d54b6d6fdd5b2e6f819c9ac192e936fd16877ffe07867e4b504",
-  "ho-bewirtschaftungserlass/2026-12-16": "46e73932dbf83b0912f22fa053aae0f33b8ec1c2bf3eee48465dce6f8c8033e2",
-  "ho-preisleitlinie/2027-01-01": "323882809a44351be382ed1726d4b50dd00bb8bd55669d1d0e5647124f90019c",
-  "frl-ho-gastronomie/2027-01-01": "af215869d66863920ab19b9aab5f37fd4717ee0475837621af6ffd5e5cf7e734",
-  "franchiseordnung-fresswuerfel/2026-12-16": "357d2b4f86a9565b544285e0ad155923d21e9c50dbc0d15bab9f74d4f5bb1bbf",
-  "vwv-mittelstandsvergabe/2026-12-17": "87388d1454083361d6ccc37bd509061454f5e8f738a291ab85e53c881076df4e",
-  "bekanntmachung-muster-tariftreueerklaerungen/2026-12-16": "826ac4300a255ac933dd3f0445e9b45a30b7f55938318e9a9ec92ba9be7a25a9",
-  "foerderrichtlinie-gruendung-und-kleininvestitionen/2027-02-01": "168769140052dcae364cabc6fce4ee7cbd376e052ad8a7415bfda5b6d78a20f6",
+  "ho-versorgungsverordnung/2026-12-17": "72081667bd176ac5f6244ddba3f23d6e9980ac6adaf5b46c7f3d3d63fa95ab00",
+  "rohstoffwerke-erstwahlverordnung/2026-12-17": "8957a2efca4d9eee47a04f5a2960062234e6f5873010712f74d5ac3b42be7502",
+  "ostdeutsche-kritis-verordnung/2026-12-17": "9b2133bcf24fcc2f05652b8ad3dac26c3e4439b898d29ac28a8738748fc6dfc9",
+  "versorgungspauschalenverordnung/2027-01-01": "e2c87c4ed2eb41ccce63a6767e96437a486b86da3502630315ee8713b1a80120",
+  "verpflegungserstattungsverordnung/2027-01-01": "8333f118a7388a6cde053551c14feb60e6fed2eda9c168097edff4ef06dee492",
+  "ostdeutsche-hoheitszeichenverordnung/2027-01-01": "6b147bc58aa4aa74ea24ebaa5be00284b9d9f2ff1fcef0979bdef07ada6a9135",
+  "volkspolizei-erreichbarkeitsverordnung/2027-01-01": "16784c19d427da3fd4b1d4b78ffe0066a8078e56a13c63ee515efb77ec5d6419",
+  "teilhabepassverordnung/2027-01-01": "02398e0ce4b58d15529aad4b81793baedca251676750495ace64a02949d50214",
+  "ostticket-ausgleichsverordnung/2027-01-01": "c9bdcf9cb019c5794156c883e5f91902e517f56f7ed2ebd0dd2f0e0eda77d51f",
+  "vwv-sysgastvergg/2026-12-17": "90cecc5e302622c718987f628bce02bb18768518e6838b744a28eaaa6712a9fb",
+  "ho-bewirtschaftungserlass/2026-12-16": "eb97584b84368a259635a07de2a5637420ff511f6787dd16ba8d5fcb77990b12",
+  "ho-preisleitlinie/2027-01-01": "19e00e1143e49e069cb62f73f2ad8db9b58f52092da3946f70b5b350fd5599db",
+  "frl-ho-gastronomie/2027-01-01": "daaa806a4ba0121f77ae154838f12d48a56f45452f178adc386df8cf30f2ac67",
+  "franchiseordnung-fresswuerfel/2026-12-16": "3d104d5ff24e183f6b303b7b27411f7eb4591352d33760c9c1a57efdaf871867",
+  "vwv-mittelstandsvergabe/2026-12-17": "70b1dce6000e92ebaa62860e5c22f7ff8a364d157efd1a64309fce509543b295",
+  "bekanntmachung-muster-tariftreueerklaerungen/2026-12-16": "2783e8b9038534000f97aef94f009cc92f3f616880871b625c8ff3dcf6582659",
+  "foerderrichtlinie-gruendung-und-kleininvestitionen/2027-02-01": "94941c1e47df92c23a48cee28fe6fd8dcb3325d6e4a4a9950830688fbb7f70d2",
   "foerderrichtlinie-innostartbonus/2027-02-01": "7ad95f35de11d3d1dec7880401653ad612a1fdeb0fa6b0840603e1401bda6ea8",
-  "foerderrichtlinie-gewerbehoefe/2027-02-01": "4075e1af0e77c895c807fd36f79a7b5d7757fb610748594110b63d31109c2f38",
-  "bekanntmachung-foerderauftrag-aufbaubank/2026-12-16": "4033e851d91ac675783545d9ae007a7356d40851ac6d429872d035bf5ab600a6",
-  "vwv-selbstaendigenhilfe/2026-12-17": "9c06294555229c101b74950e4f9c2ddc830c4f4b9e232845628152ab37e5bddd",
-  "foerderaufruf-gewerbehoefe-2027/2027-02-01": "379461378d6ffb57e623444b0fe4987f6a9787d638df293c401a7947ac3de1b3",
-  "satzung-landesenergiewerke-ost/2026-12-17": "80fa72c047a8a94e8e9c9e254c85eab598ab270b318d2f85b9f4c9e6bc35f077",
-  "leitlinie-windenergieausbau-landesenergiewerke/2026-12-17": "d781b918d5279bc2021fcef8f7e1f4acf97cca0d64ae37d2ffad27279d63cbe3",
-  "anlagerichtlinien-versorgungsfonds-ost/2026-12-17": "43bd8ea418c9ccb615d381be448726ee06809ff4fe5e89520d47e0599b94ba88",
-  "bekanntmachung-kostenfreiheit-kita-und-schule/2026-12-16": "74c29e405185f6cb7aed5b8a5510aa6de9f2a3833e0f7793a57961be42e5a844",
-  "vwv-ausstattung-volkspolizei/2026-12-17": "1df8761fc4dd259d090ff19e4e1f1358801518914d7a6eb285d991145aec41ae",
-  "vwv-einsatzstatistik/2026-12-17": "b952031be5a9195e8075dbb6d1789a9f42363250ce4c81c942188e970c0ec665",
-  "anlageauftrag-generationenfonds-ost/2026-12-17": "f658c8086c4f695a719502bad2b0ebe7c2e650703f26d23d9d462a884c0c0448",
-  "go-beschwerdestelle/2026-12-17": "b0944bb7b7d21a3f78d91d5909faa1408e3bdec63833d7d291fc0a049e3d1a7e",
+  "foerderrichtlinie-gewerbehoefe/2027-02-01": "341aedba0849d9299b9e4b45fadac0eaf4a72abf9e593fd0a5681b10a34b9cf9",
+  "bekanntmachung-foerderauftrag-aufbaubank/2026-12-16": "dbb4de6e6ccfbbe63b6391e5494a52a5246deef6f9ef7bb0aff9f575260bbc9a",
+  "vwv-selbstaendigenhilfe/2026-12-17": "661bdae41304b0b667b65831448182e6e093c106229c53ff329188c7b74df7f0",
+  "foerderaufruf-gewerbehoefe-2027/2027-02-01": "027615162333c1660a6965a832f151c6b24137ededdd935c24c965fa10ffa579",
+  "satzung-landesenergiewerke-ost/2026-12-17": "bbce82df8f9ac952aa16b7d2a41ee34eb7cc605b370a657cc9dfa80347c50716",
+  "leitlinie-windenergieausbau-landesenergiewerke/2026-12-17": "69c44ccf69d822afcb082d5126f8d37f739f9983042a85e7f27ac1d8cb5b0896",
+  "anlagerichtlinien-versorgungsfonds-ost/2026-12-17": "83aa87ff38fd350212132d3bf79542334ec3291a8d1aa4b435e3647f9ef7a481",
+  "bekanntmachung-kostenfreiheit-kita-und-schule/2026-12-16": "f633c920f84de1e809cf30b418c9734a8b54dfdbdb2d327984138d1c8f52e10c",
+  "vwv-ausstattung-volkspolizei/2026-12-17": "4be31351d4044c86cc46d8c4e883ea3e746bfc3e22f983325e715c110e574f5d",
+  "vwv-einsatzstatistik/2026-12-17": "25c77eac994eaedcfc15536c2e401a7ddc9ca930e1359b1f0ecc77cabfc9e179",
+  "anlageauftrag-generationenfonds-ost/2026-12-17": "eb4459c6a6c32a8de9d17f9e917ed5bca357c14f5f6c155d0098e722c675fb71",
+  "go-beschwerdestelle/2026-12-17": "63af2fcfa739b15275e33e9ff322b8e46526cf3a2fde4d3f0d47f919f9c4f06b",
   "bekanntmachung-eintragung-energiegesellschaft/2026-12-17": "1dfe6351dd12a0240b62cdcce9fc9ad6a3d236c741c85fec65aa09aa805b18a7",
   "bekanntmachung-erstwahl-rohstoffwerke/2026-12-17": "24d62adc36f1258e6f1ac3eb184050bf720dd6e8939b99a970bdce5cd1e72a7a",
   "bekanntmachung-kritis-erstbestimmung/2026-12-17": "7711012a8ccd0e1b7adc26dfcb1263979ae42246dcdb694918a6f9c054672bcf",
   "erlass-koordinierungsstelle-nachbarschaft/2027-01-01": "e13580e0c951a0f02149f5fce3768ba1b2ce027b1763937841049cd54cdd1f68",
-  "wahlerlass-2027/2026-12-17": "602772300774bedb48313a3e7f6ee210873e414e502820e89043e1b6792c1672"
+  "wahlerlass-2027/2026-12-17": "602772300774bedb48313a3e7f6ee210873e414e502820e89043e1b6792c1672",
+  "landesenergiewerke-gesetz/2026-12-15": "b2b887352fa70b6c5779c2fd7ade9ee526ab7d7c6023926882dd678912c25eac",
+  "ostdeutsche-bezirksordnung/2026-10-01": "9854fc9d76c5acd12d54144f3867e43c25e7e4a2c74f87e76cda328aee5873f8",
+  "staatsverfassung-des-freistaates-ostdeutschland/2026-09-12": "8d998d94750380cc021e2b8afc31d4bc7877aaac8f06fb17cd0b0a11c8074ffc",
+  "ostdeutsches-kreis-und-bezirksneuordnungsgesetz/2026-07-21": "f99d3bb9b0a61d7200b425cf5c820a36cd81139de8a75dd82fc0cde1184b6b94",
+  "energie-und-waermevergesellschaftungs-paketgesetz/2026-07-21": "86383709c03674654a52f48e455f4921cbcf923e3b60c3e9817ae167e76c8c90",
+  "gesetz-zur-einfuhrung-besonderer-regelungen-fur-die-bundesha-1fmrybb/2026-03-23": "71c8fe84b27d3e0a3c314cb7aa7bb0a9cdbd03dc12d1462eab6398f8f6bb5cd3",
+  "kreis-und-bezirksneuordnungsgesetz/2026-07-21": "00ca399cd94ee7b670edf2675be456b628d1342c4e5668d56b9daecdca0aae81"
  }
 }
