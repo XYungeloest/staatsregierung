@@ -136,3 +136,23 @@ test('Abkürzungen gelten nur als ganzes Wort als Erwähnung, auch in früherer 
     );
   }
 });
+
+test('Gattungstitel und mehrdeutige Kürzel ergeben keine Textbeziehung, ausdrückliche Ziele bleiben erhalten', () => {
+  const source = norm('probe', { subjects: ['Quelle'], body: 'Bekanntmachung. Siehe auch § 2 ABC.' });
+  const unrelated = norm('fremd', { subjects: ['Fremd'], abbr: 'ABC' });
+  unrelated.versions[0].title = 'Bekanntmachung';
+  unrelated.versions[0].shortTitle = 'Bekanntmachung der Prüfstelle';
+  const other = norm('weiteres', { subjects: ['Anderes'], abbr: 'ABC' });
+  const norms = [source, unrelated, other];
+  const check = (slugs: string[]) => {
+    assert.deepEqual(getRelatedNormRecommendations(source, norms).map((r) => r.norm.meta.slug), slugs);
+    assert.deepEqual(buildRelatedNormRecommendationIndex(norms).get('probe')?.map((r) => r.slug), slugs);
+  };
+  check([]);
+  source.versions[0].body = [{ type: 'paragraphText', text: 'Es gilt die Bekanntmachung der Prüfstelle.' }];
+  check(['fremd']);
+  source.versions[0].body = [{ type: 'signature', text: 'Bekanntmachung der Prüfstelle' }];
+  check([]);
+  source.meta.relatedNorms = ['fremd'];
+  check(['fremd']);
+});

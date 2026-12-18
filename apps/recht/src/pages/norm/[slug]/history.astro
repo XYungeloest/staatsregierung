@@ -101,6 +101,7 @@ const dateResult = isoDate
 const amendment = latestAmendment(norm);
 const amendmentVersion = amendment?.affectingVersionId ? getVersionById(norm, amendment.affectingVersionId) : undefined;
 const amendmentReference = amendmentVersion ? referenceOf.get(amendmentVersion.versionId) : undefined;
+const staged = norm.history.entries.some((entry) => entry.type === 'commencement');
 const initialVersion = norm.history.initialVersionId ? getVersionById(norm, norm.history.initialVersionId) : undefined;
 Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
 /** Die Spalte „Verkündet“ erscheint nur, wenn mindestens ein Eintrag ein Verkündungsdatum trägt. */
@@ -125,7 +126,8 @@ const affectedCell = (index: number): { text: string; rowspan: number } | undefi
   if (previous && changesVersion(previous) && previous.version!.versionId === versionId) return undefined;
   let rowspan = 1;
   while (protocol[index + rowspan] && changesVersion(protocol[index + rowspan]) && protocol[index + rowspan].version!.versionId === versionId) rowspan += 1;
-  const text = row.isBaseline || versionId === initialVersion?.versionId ? 'gesamte Vorschrift' : affectedByVersion.get(versionId) ?? '—';
+  const first = row.isBaseline || versionId === initialVersion?.versionId;
+  const text = first ? (staged ? 'erste Teilfassung' : 'gesamte Vorschrift') : affectedByVersion.get(versionId) ?? '—';
   return { text, rowspan };
 };
 const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions.findIndex((version) => version.versionId === currentVersion.versionId) - 1)] ?? versions[0]) : undefined;
@@ -162,12 +164,13 @@ const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions
     <div class="norm-history__grid">
       <div class="norm-history__main">
         <section aria-labelledby="norm-protocol-title" id="historieneintraege">
-          <h2 id="norm-protocol-title" class="norm-history__title">Änderungen · Protokoll der Vorschrift</h2>
+          <h2 id="norm-protocol-title" class="norm-history__title">{staged ? 'Inkrafttreten und Änderungen' : 'Änderungen · Protokoll der Vorschrift'}</h2>
+          {staged && norm.meta.dateNote ? <p>{toDisplayText(norm.meta.dateNote)}</p> : null}
           {protocol.length > 0 ? (
             <div class="r-table-wrap">
               <table class="r-table norm-protocol">
                 <caption class="visually-hidden">Änderungsprotokoll mit Wirksamkeitstag, Verkündungsdatum, Änderungsvorschrift, Fundstelle, betroffenen Einheiten und Art</caption>
-                <thead><tr><th scope="col">Wirksam</th>{hasPublicationDates ? <th scope="col">Verkündet</th> : null}<th scope="col">Änderungsvorschrift · Fundstelle</th><th scope="col">Betroffen</th><th scope="col">Art</th></tr></thead>
+                <thead><tr><th scope="col">Wirksam</th>{hasPublicationDates ? <th scope="col">Verkündet</th> : null}<th scope="col">{staged ? 'Vorschrift' : 'Änderungsvorschrift'} · Fundstelle</th><th scope="col">Betroffen</th><th scope="col">Art</th></tr></thead>
                 <tbody>
                   {protocol.map((row, index) => (
                     <tr class:list={[row.isFuture ? 'is-future' : undefined, row.isBaseline ? 'is-baseline' : undefined, row.version?.versionId === currentVersion.versionId ? 'is-selected' : undefined]}>

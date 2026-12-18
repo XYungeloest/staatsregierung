@@ -68,8 +68,8 @@ bereits verkündete Normen oder bloß herangezogenes westdeutsches Vergleichsrec
 ostdeutsche Gesetzesvorhaben erscheinen.  
 `implementation-mandates.json` enthält die Vollzugsaufträge aus dem geltenden und verkündeten künftigen Recht einschließlich ausgewählter Bundesvorschriften: Aufträge
 und Ermächtigungen zu Verordnungen, Verwaltungsvorschriften, Satzungen, besonderen Gesetzen und
-Abkommen sowie Errichtungs-, Bestellungs-, Plan- und Berichtspflichten, für die am Stichtag kein
-Rechts- oder Vollzugsakt belegt ist. Sie ist nach Dringlichkeit gestuft; die Arbeitsansicht ist
+Abkommen sowie Errichtungs-, Bestellungs-, Plan- und Berichtspflichten, mit ihren Erfüllungsbelegen. Die Stufe `information` bewahrt Termine, erledigte Teilaufträge und
+externe Schritte nach der [80-Prozent-Regel](AGENTS.md). Alle Uhrzeiten gelten in Europe/Berlin. Die Arbeitsansicht ist
 `VOLLZUGSAUFTRAEGE.md`. Politische Vorhaben gehören weiterhin nur in `agenda.json`.  
 `holdings.json` enthält den rekonstruierten Beteiligungsbestand, Träger- und
 Gewährträgerpositionen, wichtige mittelbare Beteiligungen, Sondervermögen und die
@@ -185,7 +185,8 @@ npm run --silent knowledge:query -- --help
 | `search_knowledge`, `get_entity`, `get_roles` | Suche über `query`, Sachstand und zeitliche Rollen über `id` |
 | `get_project_context`, `get_proceeding` | Projekt- oder Verfahrens-ID mit Rechtsgrundlagen und Quellen |
 | `list_open_proceedings` | Aktive Stufen und ausdrücklich ungeklärte Verfahrensausgänge, optional `type` |
-| `list_open_mandates` | Eigenständige Vollzugsbefunde mit Frist und Bedingung, optional `norm` |
+| `list_open_mandates` | Offene Pflicht- und Sollaufträge ohne Dubletten, bloße Befugnisse, externe oder nicht prüfbare Schritte, optional `norm` |
+| `list_deadlines` | Alle datierten Fristen und Termine, optional `date` (JJJJ-MM-TT, einschließlich beider Grenzen) und `norm`. `open` kennzeichnet einen offenen Auftrag. |
 | `trace_sources`, `list_source_conflicts` | Quellen und Fundstellen einer ID bzw. offene Quellenfragen |
 | `get_legal_state` | Norm-Slug mit optionaler Fassung, Gültigkeit am redaktionellen Stichtag |
 | `analyze_publication_impact` | `publication` als Verkündungs-Slug, Folgebefunde mit Nachweisstufe |

@@ -158,7 +158,16 @@ export function analyzeImpact(model, { publication, norm }) {
       const initialIndex = record.history.entries.findIndex((event) => event.type === 'initial' && event.affectingVersionId === entry.versionId);
       const initial = version && initialIndex >= 0 && record.history.initialVersionId === entry.versionId
         && (record.meta.publicationDate === issue.date || record.history.entries[initialIndex].date === issue.date);
-      if (initial) acts.add(slug);
+      if (initial) {
+        acts.add(slug);
+        for (const [index, stage] of record.history.entries.entries()) {
+          if (stage.type !== 'commencement') continue;
+          const source = at(normFile(slug, 'history.json'), '/entries/' + index);
+          inspectVersion(slug, stage.affectingVersionId, source);
+          add('commencement', slug, 'direct', [evidence, source], 'Weitere Stufe derselben Stammverkündung.',
+            { date: stage.date, versionId: stage.affectingVersionId });
+        }
+      }
       add(initial ? 'initial' : 'published-norm', slug, 'direct',
         initial ? [evidence, at(normFile(slug, 'history.json'), '/entries/' + initialIndex)] : [evidence],
         'Verkündungsfundstelle und Fassungsbezug verwenden.', { versionId: entry.versionId ?? null });

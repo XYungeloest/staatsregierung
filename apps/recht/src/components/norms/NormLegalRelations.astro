@@ -6,6 +6,7 @@ import type { NormRelationKind, NormRelationView } from '@ostrecht/shared/lib/no
 import type { NormDerivedData } from '@ostrecht/shared/lib/norms/derived.ts';
 import { getPressReleaseIndexUrl, getTopicsUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { formatShortDate } from '../../lib/dates.ts';
+import type { relationGroups } from '../../lib/norm-relations.ts';
 import NormRelationList from './NormRelationList.astro';
 import { NORM_HISTORY_LABEL } from '../../lib/vocabulary.ts';
 import { getNormHistoryUrl } from '@ostrecht/shared/lib/norms/routes.ts';
@@ -18,12 +19,12 @@ import { getNormHistoryUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 interface Props {
   norm: NormRecord;
   relations: NormRelationView[];
-  recommendations?: NormDerivedData['recommendations'];
+  references: Awaited<ReturnType<typeof relationGroups>>;
   portalLinks?: NormDerivedData['portalLinks'];
   standalone?: boolean;
 }
 
-const { norm, relations, recommendations = [], portalLinks, standalone = false } = Astro.props;
+const { norm, relations, references, portalLinks, standalone = false } = Astro.props;
 const sections: Array<{ kind: NormRelationKind; heading: string }> = [
   { kind: 'amended-by', heading: 'Geändert durch' },
   { kind: 'amends', heading: 'Ändert' },
@@ -36,25 +37,25 @@ const sections: Array<{ kind: NormRelationKind; heading: string }> = [
   { kind: 'part-of', heading: 'Bestandteil von' },
   { kind: 'contains', heading: 'Enthält als Artikel' },
 ];
-const visiblePerGroup = 5;
+const { groups, editorial, cited } = references;
 const visibleSections = sections
   .map((section) => ({ ...section, entries: relations.filter((entry) => entry.kind === section.kind) }))
   .filter((section) => section.entries.length > 0);
 const topics = portalLinks?.topics ?? [];
 const pressReleases = portalLinks?.pressReleases ?? [];
 const hasPortal = topics.length > 0 || pressReleases.length > 0;
-const hasAnything = visibleSections.length > 0 || recommendations.length > 0 || hasPortal;
+const hasAnything = visibleSections.length > 0 || groups.length > 0 || hasPortal;
 ---
 
 {hasAnything || standalone ? (
   <aside class="norm-relations" data-standalone={standalone || undefined} id="rechtsbeziehungen" aria-labelledby="norm-relations-title">
     <h2 id="norm-relations-title" class="r-label r-label--rule">Rechtsbeziehungen</h2>
     {!hasAnything ? <p class="r-meta">Zu dieser Vorschrift sind keine Rechtsbeziehungen verzeichnet.</p> : null}
-    {visibleSections.length + Number(recommendations.length > 0) + Number(hasPortal) >= 3 && (
+    {visibleSections.length + groups.length + Number(hasPortal) >= 3 && (
       <nav aria-label="Beziehungsarten" class="norm-relations__index">
         <ul>
           {visibleSections.map((section) => <li><a href={`#norm-relation-${norm.meta.slug}-${section.kind}`}>{section.heading} ({section.entries.length})</a></li>)}
-          {recommendations.length > 0 && <li><a href="#norm-related-title">Verwandte Vorschriften</a></li>}
+          {groups.map((group) => <li><a href={`#norm-${group.id}-title`}>{group.title} ({group.entries.length})</a></li>)}
           {hasPortal && <li><a href="#norm-portal-title">Im Staatsportal</a></li>}
         </ul>
       </nav>
@@ -62,28 +63,22 @@ const hasAnything = visibleSections.length > 0 || recommendations.length > 0 || 
     {visibleSections.map((section) => (
       <section class="norm-relations__group" aria-labelledby={`norm-relation-${norm.meta.slug}-${section.kind}`}>
         <h3 id={`norm-relation-${norm.meta.slug}-${section.kind}`} class="r-label">{section.heading}</h3>
-        <NormRelationList entries={section.entries.slice(0, visiblePerGroup)} />
-        {section.entries.length > visiblePerGroup && (
-          <details class="norm-relations__more">
-            <summary>{section.entries.length - visiblePerGroup} weitere {section.entries.length - visiblePerGroup === 1 ? 'Beziehung' : 'Beziehungen'} anzeigen</summary>
-            <NormRelationList entries={section.entries.slice(visiblePerGroup)} />
-          </details>
-        )}
+        <NormRelationList entries={section.entries} references={references} />
       </section>
     ))}
-    {recommendations.length > 0 ? (
-      <section class="norm-relations__group" aria-labelledby="norm-related-title">
-        <h3 id="norm-related-title" class="r-label">Verwandte Vorschriften</h3>
+    {groups.map((group) => (
+      <section class="norm-relations__group" aria-labelledby={`norm-${group.id}-title`}>
+        <h3 id={`norm-${group.id}-title`} class="r-label">{group.title}</h3>
         <ul class="norm-relations__list">
-          {recommendations.map((entry) => (
+          {group.entries.map((entry) => (
             <li>
-              <a class="norm-relations__title" href={getNormUrl(entry.slug)}>{toDisplayText(entry.shortTitle || entry.title)}</a>
-              <span class="r-meta norm-relations__detail"><span>{entry.relation}</span></span>
+              <a class="norm-relations__title" data-editorial={editorial.has(entry.slug) || undefined} href={getNormUrl(entry.slug)}>{toDisplayText(entry.shortTitle || entry.title)}</a>
+              {editorial.has(entry.slug) && cited.has(entry.slug) && <span class="r-meta norm-relations__detail">Auch im Wortlaut zitiert</span>}
             </li>
           ))}
         </ul>
       </section>
-    ) : null}
+    ))}
     {hasPortal ? (
       <section class="norm-relations__group" data-visual-section="norm-portal-relations" aria-labelledby="norm-portal-title">
         <h3 id="norm-portal-title" class="r-label">Im Staatsportal</h3>
@@ -101,6 +96,6 @@ const hasAnything = visibleSections.length > 0 || recommendations.length > 0 || 
         ) : null}
       </section>
     ) : null}
-    <p class="r-caption norm-relations__note">Rechtsbeziehungen verknüpfen Rechtsakte strukturell. Die zeitliche Entwicklung steht unter <a href={getNormHistoryUrl(norm.meta.slug)}>{NORM_HISTORY_LABEL}</a>.</p>
+    <p class="r-caption norm-relations__note">Empfehlungen dienen der weiteren Recherche. Sie belegen keine Rechtsgrundlage. Die zeitliche Entwicklung steht unter <a href={getNormHistoryUrl(norm.meta.slug)}>{NORM_HISTORY_LABEL}</a>.</p>
   </aside>
 ) : null}

@@ -182,3 +182,28 @@ test('jede Fassung des Bestands erhält ein ausgeschriebenes Vollzitat, und das 
     }
   }
 });
+
+test('Stufen einer Verkündung behalten das Vollzitat und verdrängen keine gleichzeitige echte Änderung', async () => {
+  const { validateNormRecord } = await import('@ostrecht/shared/lib/norms/schema.ts');
+  const { buildNormPublicationReferenceLookup } = await import('@ostrecht/shared/lib/norms/publications.ts');
+  const { historyTypeLabel } = await import('../apps/recht/src/lib/history-labels.ts');
+  const law = structuredClone(fixtureNorm('testgesetz'));
+  const [first, next] = law.versions;
+  const amendment = law.history.entries.find((r) => r.type === 'amendment' && r.affectingVersionId === next.versionId)!;
+  const initial = { type: 'initial' as const, date: first.validFrom, title: 'Erlass', citation: first.citation,
+    affectingVersionId: first.versionId, relatedNorm: 'einfuehrung' };
+  const stage = { ...initial, type: 'commencement' as const, date: next.validFrom, affectingVersionId: next.versionId };
+  law.history = { initialVersionId: first.versionId, entries: [initial, stage] };
+  next.citation = first.citation;
+  validateNormRecord(law);
+  assert.equal(historyTypeLabel(stage), 'Inkrafttretensstufe');
+  assert.equal(buildNormFullCitation(law, next, lookup), buildNormFullCitation(law, first, lookup));
+  const publication = { slug: 'testblatt', title: 'Testblatt', publication: 'TBl.', issue: '9', year: 2023, date: initial.date,
+    entries: [{ id: 'stamm', type: 'gesetz' as const, title: law.meta.title, citation: first.citation, normSlug: law.meta.slug, versionId: first.versionId }] };
+  const refs = buildNormPublicationReferenceLookup([publication], [law]);
+  assert.equal(refs.get(law.meta.slug + ':' + next.versionId)?.publicationSlug, publication.slug);
+  law.history.entries.push(amendment);
+  assert.match(buildNormFullCitation(law, next, lookup), /zuletzt durch/u);
+  stage.date = first.validFrom;
+  assert.throws(() => validateNormRecord(law), /Inkrafttretensstufe/u);
+});

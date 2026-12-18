@@ -111,7 +111,7 @@ export function citationReference(citation: string | null | undefined, position:
  * geändert worden ist“ → „TBl. S. 9“). Klammern mit Titel oder Kurzbezeichnung zählen nicht.
  */
 export function historyCitationLabel(entry: { type: string; citation?: string | null }): string {
-  return citationReference(entry.citation, entry.type === 'initial' || entry.type === 'repeal' ? 'first' : 'last');
+  return citationReference(entry.citation, entry.type === 'initial' || entry.type === 'commencement' || entry.type === 'repeal' ? 'first' : 'last');
 }
 
 /**
@@ -125,7 +125,7 @@ export function isSunsetEntry(entry: { type: string; title?: string | null; note
   return entry.type === 'repeal' && !entry.relatedNorm && /\bBefristung\b/u.test(`${entry.title ?? ''} ${entry.note ?? ''}`);
 }
 
-const HISTORY_TYPE_LABELS: Record<string, string> = { initial: 'Stammfassung', amendment: 'Änderung', repeal: 'Aufhebung', notice: 'Hinweis' };
+const HISTORY_TYPE_LABELS: Record<string, string> = { initial: 'Stammfassung', commencement: 'Inkrafttretensstufe', amendment: 'Änderung', repeal: 'Aufhebung', notice: 'Hinweis' };
 
 /**
  * Art eines Historieneintrags in Nutzersprache (Spalte „Art“ des Protokolls, Änderungsvorschriften
@@ -142,6 +142,7 @@ export function historyTypeLabel(entry: { type: string; title?: string | null; n
  * deshalb als Befristung bezeichnet, mit dem Zusatz der Künftigkeit.
  */
 export function futureHistoryTypeLabel(entry: { type: string; title?: string | null; note?: string | null; relatedNorm?: string | null }): string {
+  if (entry.type === 'commencement') return 'Weitere Stufe (künftig)';
   return isSunsetEntry(entry) ? 'Befristung (künftig)' : 'Noch nicht in Kraft';
 }
 

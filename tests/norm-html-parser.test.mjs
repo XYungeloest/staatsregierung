@@ -1403,3 +1403,23 @@ test('flach gesetzte Gliederung: Buchstaben unter Nummern, Zitate bis zum Schlus
   assert.ok(!parsed.body.some((block) => block.type === 'annex'));
   assert.ok(!JSON.stringify(parsed.body).includes('undefined'));
 });
+
+test('mehrere Zeichnungen behalten Ort, Behördenzusatz und Ämter in Quellreihenfolge', () => {
+  const block = '<p>Beispielort, den 20. Juli 2026</p>' +
+    ['Für das Musteramt', 'Alex Beispiel<br>D E R &nbsp; V O R S I T Z E N D E', 'Kim Muster', 'D i e &nbsp; L E I T E R I N']
+      .map((s) => `<p style="text-align:center">${s}</p>`).join('');
+  const annex = '<h2>Anlage<br>Muster</h2><p>Ort und Datum ______</p><p>Unterschrift ______</p>';
+  const parse = (tail, after = false) => headingFixture('Bekanntmachung der Versammlung', 'Vom 20. Juli 2026',
+    tail, { separateSignature: true, signatureAfterAnnex: after }).body;
+  const before = parse(block + annex);
+  const after = parse(annex + block, true);
+  assert.deepEqual(before.slice(-3, -1), [
+    { type: 'signature', label: 'Beispielort, den 20. Juli 2026', text: 'Für das Musteramt Alex Beispiel', title: 'Der Vorsitzende' },
+    { type: 'signature', text: 'Kim Muster', title: 'Die Leiterin' },
+  ]);
+  assert.deepEqual(after.slice(-2), before.slice(-3, -1));
+  assert.deepEqual(after.at(-3), before.at(-1));
+  assert.match(JSON.stringify(before.at(-1)), /Unterschrift ______/u);
+  assert.throws(() => parse(annex + block), /Anlage/u);
+  assert.throws(() => parse(annex), /Datumszeile/u);
+});

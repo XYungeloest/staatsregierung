@@ -22,7 +22,7 @@ export const NORM_STATUSES = [
   'planned',
 ] as const;
 
-export const HISTORY_ENTRY_TYPES = ['initial', 'amendment', 'repeal', 'notice'] as const;
+export const HISTORY_ENTRY_TYPES = ['initial', 'commencement', 'amendment', 'repeal', 'notice'] as const;
 
 export const STRUCTURE_TYPES = [
   'part',
@@ -1189,6 +1189,15 @@ export function validateNormRecord(record: NormRecord, context = record.meta.slu
   }
 
   for (const [index, entry] of record.history.entries.entries()) {
+    if (entry.type === 'commencement') {
+      const initial = record.history.entries.find((row) => row.type === 'initial' && row.affectingVersionId === record.history.initialVersionId);
+      const stage = record.versions.find((version) => version.versionId === entry.affectingVersionId);
+      const first = record.versions.find((version) => version.versionId === record.history.initialVersionId);
+      if (!initial || !stage || !first || stage.validFrom <= first.validFrom || stage.validFrom !== entry.date
+          || entry.relatedNorm !== initial.relatedNorm || entry.citation !== initial.citation) {
+        fail(`${context}/history.json.entries[${index}]`, 'Inkrafttretensstufe benötigt die Stammverkündung und den Beginn einer späteren Fassung');
+      }
+    }
     if (entry.affectingVersionId && !knownVersionIds.has(entry.affectingVersionId)) {
       fail(
         `${context}/history.json.entries[${index}].affectingVersionId`,

@@ -2106,7 +2106,7 @@ const NEW_PUBLICATION_CONFIG = {
       "ostdeutsches-sportfoerdergesetz",
       "ostdeutsches-kulturpassgesetz"
     ],
-    "dateNote": "Nach Artikel 8 treten die dort einzeln bezeichneten Vorbereitungs-, Datenschutz- und Ermächtigungsregelungen am 15. Oktober 2026 in Kraft; im Übrigen gilt das Gesetz ab 1. Januar 2027."
+    "dateNote": "Artikel 8 Absatz 1 setzt zum 15. Oktober 2026 Artikel 1 §§ 3, 4, 9 und 10 sowie Artikel 7 in Kraft. Artikel 2 Nummer 3 gilt ab diesem Tag nur für die Verordnungsermächtigung in § 16a Absatz 4 Satz 3 des Kindertagesstättenrechts, Artikel 3 Nummer 1 nur für die Verordnungsermächtigung in § 38f Absatz 2 des Ostdeutschen Schulgesetzes. Im Übrigen gilt das Gesetz ab 1. Januar 2027."
   },
   {
     "pageCount": 20,
@@ -3626,7 +3626,7 @@ function buildRecords(parsed) {
         changeNote: 'Erste Teilfassung nach der Inkrafttretensregelung des Einführungsgesetzes.' };
       versions.push({ ...version, versionId: config.fullEffectiveDate, validFrom: config.fullEffectiveDate,
         changeNote: 'Vollständiges Inkrafttreten nach der Inkrafttretensregelung des Einführungsgesetzes.' });
-      history.entries.push({ date: config.fullEffectiveDate, type: 'amendment', title: 'Übrige Vorschriften treten in Kraft.',
+      history.entries.push({ date: config.fullEffectiveDate, type: 'commencement', title: 'Die übrigen Vorschriften treten in Kraft.',
         citation, affectingVersionId: config.fullEffectiveDate, relatedNorm: outerSlug });
     }
     return applyPublicationExpiry({ meta, history, versions, source: parsed.fileName, issue: parsed.issue, startPage });
@@ -4210,7 +4210,13 @@ function mergeWithExisting(record, existing) {
   const incomingInitialVersionIds = new Set(incomingHistoryEntries
     .filter((entry) => entry.type === 'initial' && entry.affectingVersionId)
     .map((entry) => entry.affectingVersionId));
-  const preservedEntries = (existing.history.entries ?? []).filter((entry) => !generatedEntryKeys.has(JSON.stringify([
+  // Nur die alte, vom Stufenimport selbst erzeugte Zeile ablösen. Gleichzeitige
+  // eigenständige Änderungen bleiben auch bei identischem Wirksamkeitstag erhalten.
+  const replacesLegacyStage = (entry) => entry.type === 'amendment' && entry.title === 'Übrige Vorschriften treten in Kraft.'
+    && incomingHistoryEntries.some((stage) => stage.type === 'commencement' && stage.date === entry.date
+      && stage.affectingVersionId === entry.affectingVersionId && stage.relatedNorm === entry.relatedNorm
+      && stage.citation === entry.citation);
+  const preservedEntries = (existing.history.entries ?? []).filter((entry) => !replacesLegacyStage(entry) && !generatedEntryKeys.has(JSON.stringify([
     entry.date,
     entry.type,
     entry.relatedNorm ?? null,

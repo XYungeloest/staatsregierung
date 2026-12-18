@@ -1,6 +1,6 @@
 import type { Dirent } from 'node:fs';
 
-import { ContentValidationError, type NormType } from '@ostrecht/shared/lib/norms/schema.ts';
+import { ContentValidationError, type NormRecord, type NormType } from '@ostrecht/shared/lib/norms/schema.ts';
 
 export const PUBLICATION_ENTRY_TYPES = [
   'gesetz',
@@ -523,6 +523,7 @@ export async function loadAllVerkuendungen(): Promise<Verkuendung[]> {
 
 export function buildNormPublicationReferenceLookup(
   publications: Verkuendung[],
+  records: readonly NormRecord[] = [],
 ): Map<string, NormPublicationReference> {
   const references = new Map<string, NormPublicationReference>();
 
@@ -553,6 +554,17 @@ export function buildNormPublicationReferenceLookup(
     }
   }
 
+  // Später wirksame Teile stammen aus demselben Eintrag. Ein direkter
+  // Fassungsbeleg (z. B. gleichzeitige Änderung) hat immer Vorrang.
+  for (const { meta, history } of records) {
+    const initial = references.get(`${meta.slug}:${history.initialVersionId}`);
+    if (!initial) continue;
+    for (const entry of history.entries) {
+      if (entry.type !== 'commencement' || !entry.affectingVersionId) continue;
+      const key = `${meta.slug}:${entry.affectingVersionId}`;
+      if (!references.has(key)) references.set(key, initial);
+    }
+  }
   return references;
 }
 

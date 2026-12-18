@@ -34,7 +34,7 @@ export async function buildSearchIndexPayload(): Promise<SearchIndexPayload> {
 /** Suchindex für einen übergebenen (z. B. gesampelten) Bestand. */
 export function buildSearchIndexPayloadFrom({ records, publications }: { records: NormRecord[]; publications: Verkuendung[] }): SearchIndexPayload {
   const recordsBySlug = buildNormRecordLookup(records);
-  const publicationReferences = buildNormPublicationReferenceLookup(publications);
+  const publicationReferences = buildNormPublicationReferenceLookup(publications, records);
   const documents = records
     .flatMap((record) =>
       record.versions.map((version) =>

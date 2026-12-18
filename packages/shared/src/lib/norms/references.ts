@@ -1,8 +1,18 @@
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
-import type { NormRecord } from '@ostrecht/shared/lib/norms/schema.ts';
-import { toDisplayText, type TextLinkReference } from '@ostrecht/shared/lib/norms/presentation.ts';
+import { NORM_TYPES, type NormRecord } from '@ostrecht/shared/lib/norms/schema.ts';
+import { formatNormType, toDisplayText, type TextLinkReference } from '@ostrecht/shared/lib/norms/presentation.ts';
 import { EDITORIAL_REFERENCE_DATE, getApplicableVersion } from '@ostrecht/shared/lib/norms/versions.ts';
 import { getNormVersionIdentity } from '@ostrecht/shared/lib/norms/identity.ts';
+
+// Eine Gattungsbezeichnung allein identifiziert keine Vorschrift. Gilt für
+// Verlinkung und Empfehlungsindex, auch bei abweichenden Fassungstiteln.
+const genericTitles = new Set([...NORM_TYPES.map(formatNormType), 'Erlass', 'Richtlinie', 'Anordnung', 'Satzung', 'Abkommen', 'Vertrag']
+  .map(normalizeAlias));
+
+function usableLabel(label: string): boolean {
+  const key = normalizeAlias(label).replace(/[.]+$/u, '');
+  return key.length >= 3 && !genericTitles.has(key);
+}
 
 const FEDERAL_REFERENCES: TextLinkReference[] = [
   {
@@ -69,7 +79,7 @@ export function buildNormTextReferenceIndex(norms: NormRecord[], asOf = EDITORIA
   const sources = new Map<string, Source[]>();
   let order = 0;
   function add(reference: TextLinkReference, slug?: string) {
-    if (reference.label.length < 3) return;
+    if (!usableLabel(reference.label)) return;
     const list = sources.get(reference.label) ?? [];
     list.push({ reference, slug, order: order++ });
     sources.set(reference.label, list);
@@ -77,9 +87,9 @@ export function buildNormTextReferenceIndex(norms: NormRecord[], asOf = EDITORIA
   for (const norm of norms) {
     const identity = getNormVersionIdentity(norm, getApplicableVersion(norm, asOf));
     const url = getNormUrl(norm.meta.slug);
-    for (const label of [identity.abbr, identity.shortTitle]) {
-      if (label) add({ label: toDisplayText(label).trim(), url }, norm.meta.slug);
-    }
+    const labels = new Set([identity.abbr, identity.shortTitle, identity.title, ...norm.versions.map((v) => v.abbr)]
+      .map((label) => toDisplayText(label).trim()));
+    for (const label of labels) add({ label, url }, norm.meta.slug);
   }
   for (const federal of FEDERAL_REFERENCES) add(federal);
 
@@ -147,6 +157,7 @@ function collectBodyText(norm: NormRecord, asOf = EDITORIAL_REFERENCE_DATE): str
 
   const visit = (blocks: typeof currentVersion.body): void => {
     for (const block of blocks) {
+      if (block.type === 'signature') continue;
       if (block.label) parts.push(block.label);
       if (block.title) parts.push(block.title);
       if (block.text) parts.push(block.text);
@@ -182,7 +193,7 @@ function aliases(norm: NormRecord, asOf = EDITORIAL_REFERENCE_DATE): NormAlias[]
   for (const value of [identity.abbr, identity.shortTitle, identity.title, ...abbreviations]) {
     if (!value) continue;
     const label = normalizeAlias(value);
-    if (label.length < 4 || result.some((entry) => entry.label === label)) continue;
+    if (!usableLabel(label) || (!abbreviations.includes(label) && label.length < 4) || result.some((entry) => entry.label === label)) continue;
     result.push({ label, delimited: abbreviations.includes(label) });
   }
   return result;
@@ -193,8 +204,19 @@ function mentionsAliasAt(text: string, index: number, alias: NormAlias): boolean
     && (!alias.delimited || isWordDelimited(text, index, alias.label.length));
 }
 
-function textMentionsNorm(text: string, norm: NormRecord): boolean {
-  return aliases(norm).some((alias) => {
+function uniqueAliases(norms: NormRecord[], asOf = EDITORIAL_REFERENCE_DATE) {
+  const candidates = norms.flatMap((norm) => aliases(norm, asOf).map((alias) => ({ ...alias, slug: norm.meta.slug })));
+  const seen = new Set<string>();
+  const ambiguous = new Set<string>();
+  for (const { label } of candidates) {
+    if (seen.has(label)) ambiguous.add(label);
+    seen.add(label);
+  }
+  return candidates.filter(({ label }) => !ambiguous.has(label));
+}
+
+function textMentionsNorm(text: string, names: NormAlias[]): boolean {
+  return names.some((alias) => {
     for (let index = text.indexOf(alias.label); index !== -1; index = text.indexOf(alias.label, index + 1)) {
       if (mentionsAliasAt(text, index, alias)) return true;
     }
@@ -223,6 +245,12 @@ export function getRelatedNormRecommendations(
   norms: NormRecord[],
   limit = 5,
 ): RelatedNormRecommendation[] {
+  const names = new Map<string, NormAlias[]>();
+  for (const entry of uniqueAliases(norms)) {
+    const list = names.get(entry.slug) ?? [];
+    list.push(entry);
+    names.set(entry.slug, list);
+  }
   const sourceText = collectBodyText(norm);
   const sourceExplicit = explicitRelatedSlugs(norm);
   const subjectFrequency = new Map<string, number>();
@@ -268,10 +296,10 @@ export function getRelatedNormRecommendations(
         return { norm: candidate, relation: 'gemeinsame Rechtsgrundlage', score: 85 };
       }
 
-      if (textMentionsNorm(sourceText, candidate)) {
+      if (textMentionsNorm(sourceText, names.get(candidate.meta.slug) ?? [])) {
         return { norm: candidate, relation: 'verweist auf', score: 80 };
       }
-      if (textMentionsNorm(candidateText, norm)) {
+      if (textMentionsNorm(candidateText, names.get(norm.meta.slug) ?? [])) {
         const relation =
           candidate.meta.type === 'aenderungsvorschrift'
             ? 'ändert'
@@ -387,7 +415,6 @@ export function buildRelatedNormRecommendationIndex(
   norms: NormRecord[],
   { limit = 5, asOf = EDITORIAL_REFERENCE_DATE, bodyTextFor = (norm: NormRecord) => collectBodyText(norm, asOf) }: { limit?: number; asOf?: string; bodyTextFor?: (norm: NormRecord) => string } = {},
 ): Map<string, RelatedNormRecommendationIndexEntry[]> {
-  const bySlug = new Map(norms.map((norm) => [norm.meta.slug, norm]));
   const titleFor = new Map(norms.map((norm) => [
     norm.meta.slug,
     getNormVersionIdentity(norm, getApplicableVersion(norm, asOf)).title,
@@ -401,7 +428,7 @@ export function buildRelatedNormRecommendationIndex(
   }
 
   // Erwähnungen: Text der Norm enthält einen Alias einer anderen Norm; Kürzel nur als ganzes Wort.
-  const aliasReferences = norms.flatMap((norm) => aliases(norm, asOf).map((alias) => ({ ...alias, slug: norm.meta.slug })));
+  const aliasReferences = uniqueAliases(norms, asOf);
   const matcher = buildReferenceMatcher(aliasReferences);
   const mentions = new Map<string, Set<string>>();
   const mentionedBy = new Map<string, Set<string>>();
@@ -469,6 +496,5 @@ export function buildRelatedNormRecommendationIndex(
       || titleFor.get(left.slug)!.localeCompare(titleFor.get(right.slug)!, 'de'));
     index.set(norm.meta.slug, entries.slice(0, limit));
   }
-  void bySlug;
   return index;
 }

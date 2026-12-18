@@ -2470,13 +2470,13 @@ function partialHeadingDate(value, fallbackDate) {
   return `${fallbackDate.slice(0, 4)}-${GERMAN_MONTHS[match[2].toLocaleLowerCase('de')]}-${match[1].padStart(2, '0')}`;
 }
 
-function sanitizeNormNodes(nodes, { includeDatedSignatures = false } = {}) {
+function sanitizeNormNodes(nodes, { includeDatedSignatures = false, signatureStart } = {}) {
   const result = [];
   let signature = false;
-  for (const node of nodes) {
+  for (const [index, node] of nodes.entries()) {
     const text = textOf(node);
     const marker = parseHtmlStructureMarker(normalizeHtmlText(textWithBreaks(node)));
-    if (SIGNATURE_PATTERN.test(text)) {
+    if (signatureStart === undefined ? SIGNATURE_PATTERN.test(text) : index === signatureStart) {
       signature = true;
       continue;
     }
@@ -2506,26 +2506,46 @@ function sanitizeNormNodes(nodes, { includeDatedSignatures = false } = {}) {
 
 // Ein eigener zentrierter Absatz je Unterschriftszeile zwischen Datumszeile
 // und Anlage. Nur für geprüfte Exporte mit genau einem solchen Block.
-function separateSignature(nodes, css, fileName) {
-  const start = nodes.findIndex((node) => SIGNATURE_PATTERN.test(textOf(node)));
+function separateSignature(nodes, css, fileName, { signatureAfterAnnex = false } = {}) {
+  const dated = (node) => SIGNATURE_PATTERN.test(textOf(node)) && node.tagName === 'p';
+  const start = signatureAfterAnnex ? nodes.findLastIndex(dated) : nodes.findIndex(dated);
   if (start < 0) throw new NormHtmlParseError(fileName, 'Datumszeile der Unterschrift fehlt');
   const lines = [];
   for (const node of nodes.slice(start + 1)) {
     const text = textOf(node);
     if (!text || isPageFurniture(text)) continue;
-    if (parseHtmlStructureMarker(text)?.type === 'annex') break;
+    if (parseHtmlStructureMarker(text)?.type === 'annex') {
+      if (signatureAfterAnnex) throw new NormHtmlParseError(fileName, 'weitere Anlage nach der abschließenden Unterschrift');
+      break;
+    }
     if (node.tagName !== 'p' || !isCentered(node, css)) {
       throw new NormHtmlParseError(fileName, 'unerwarteter Absatz in der Unterschrift');
     }
     lines.push(...spacedLinesOf(node));
   }
   if (!lines.length) throw new NormHtmlParseError(fileName, 'Unterschrift fehlt');
-  const office = lines.findIndex(isSpacedOfficeLine);
-  return {
-    kind: 'signature', place: textOf(nodes[start]),
-    name: normalizeHtmlText((office < 0 ? lines : lines.slice(0, office)).join(' ')),
-    officeParts: office < 0 ? [] : lines.slice(office),
-  };
+  // Ein Behördenzusatz vor dem Namen gehört zum selben Block. Auf jede
+  // Amtsbezeichnung kann eine weitere Person mit eigenem Amt folgen.
+  const result = [];
+  let names = [];
+  function append(officeParts) {
+    result.push({
+      kind: 'signature', place: result.length ? undefined : textOf(nodes[start]),
+      name: normalizeHtmlText(names.join(' ')), officeParts,
+    });
+    names = [];
+  }
+  for (const line of lines) {
+    if (isSpacedOfficeLine(line) || (hasSpacedLetters(line) && /^(?:DER|DIE|DAS)\s+\p{Lu}{2,}/u.test(collapseSpacedLetters(line)))) {
+      append([line]);
+    } else if (result.length && !names.length && isSpacedOfficeContinuation(line)) {
+      result.at(-1).officeParts.push(line);
+    } else {
+      names.push(line);
+    }
+  }
+  if (names.length) append([]);
+  return { start, signatures: result };
 }
 
 function headingRanges(nodes, tocIndex, css, publicationDate) {
@@ -2900,11 +2920,15 @@ export function parsePublicationHtml(fileName, html, options = {}) {
     : -1;
   const mainEnd = ranges[1]?.start ?? (undatedPublishedStart >= 0 ? undatedPublishedStart : nodes.length);
   const sourceNodes = nodes.slice(mainRange.end + 1, mainEnd);
-  const bodyNodes = sanitizeNormNodes(sourceNodes, options);
+  const signed = options.separateSignature ? separateSignature(sourceNodes, css, fileName, options) : null;
+  const bodyNodes = sanitizeNormNodes(sourceNodes, { ...options, signatureStart: signed?.start });
   const tokens = makeAtomicTokens(bodyNodes, css, fileName, options);
-  if (options.separateSignature) {
+  if (signed) {
     const annex = tokens.findIndex((token) => token.marker?.type === 'annex');
-    tokens.splice(annex < 0 ? tokens.length : annex, 0, separateSignature(sourceNodes, css, fileName));
+    const beforeAnnex = sourceNodes.slice(0, signed.start).some((node) =>
+      parseHtmlStructureMarker(textOf(node))?.type === 'annex' && /^h[1-6]$/u.test(node.tagName));
+    if (beforeAnnex && !options.signatureAfterAnnex) throw new NormHtmlParseError(fileName, 'Datumszeile erst in einer Anlage');
+    tokens.splice(annex < 0 || options.signatureAfterAnnex ? tokens.length : annex, 0, ...signed.signatures);
   }
   const rawTokens = options.joinWrappedLines ? joinWrappedLines(tokens) : tokens;
   const parsedBody = parseTokens(rawTokens, fileName, {

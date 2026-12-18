@@ -68,6 +68,9 @@ function headerParagraphs(input: NormVersionPdfInput, heading: string, longTitle
   if (fullCitation) paragraphs.push({ text: `Vollzitat: ${fullCitation}`, font: 'F1', size: BODY_SIZE, indent: 0, spacingBefore: 12, keepWithNext: true });
   paragraphs.push({ text: versionStatusLine(input), font: 'F1', size: BODY_SIZE, indent: 0, spacingBefore: 5, keepWithNext: true });
 
+  if (input.norm.meta.dateNote && input.norm.history.entries.some((entry) => entry.type === 'commencement')) {
+    paragraphs.push({ text: toDisplayText(input.norm.meta.dateNote), font: 'F1', size: BODY_SIZE, indent: 0, spacingBefore: 4, keepWithNext: true });
+  }
   const citation = toDisplayText(input.version.citation ?? '').trim();
   if (citation && citation !== fullCitation) {
     paragraphs.push({ text: `Fundstelle: ${citation}`, font: 'F1', size: BODY_SIZE, indent: 0, spacingBefore: 4, keepWithNext: true });

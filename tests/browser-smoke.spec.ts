@@ -2285,8 +2285,21 @@ siteTest(['law'])('Restpunkte Richtung E: die verkündete Änderung im Normkopf 
   // die Startseite führt sie unter „Verkündet, noch nicht in Kraft“ als „wird geändert“.
   await page.goto(lawUrl('/'));
   const entries = page.locator('[data-law-future-change-list] li[data-change-type="amendment"]');
-  test.skip(await entries.count() === 0, 'Der Bestand verkündet keine künftige Änderung einer geltenden Vorschrift (Testfixture).');
-  const href = await entries.first().locator('.r-home-changes__norm').getAttribute('href');
+  // Die Startseite zeigt nur einen Ausschnitt. Bei vielen Erstverkündungen
+  // können dort sämtliche echten Folgefassungen fehlen.
+  let href: string | null = null;
+  if (await entries.count()) {
+    href = await entries.first().locator('.r-home-changes__norm').getAttribute('href');
+    expect(href).toBeTruthy();
+  } else {
+    const { hits } = await searchApi(request, '?versionScope=all&includeAmendments=1');
+    const candidate = hits.find((hit) => {
+      const kinds = new Set([hit.versionKind, ...hit.otherVersions.map((v) => v.versionKind)]);
+      return kinds.has('current') && kinds.has('future');
+    });
+    test.skip(!candidate, 'Keine gleichzeitig geltende und künftige Fassung im Suchergebnis.');
+    href = candidate!.currentUrl;
+  }
   await page.goto(lawUrl(href!));
   const slug = new URL(page.url()).pathname.split('/')[2];
   const future = page.locator('.norm-page-header__line .r-future-text a');

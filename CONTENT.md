@@ -1107,10 +1107,17 @@ Erlaubte Werte für `entries[].type`:
 
 ```text
 initial
+commencement
 amendment
 repeal
 notice
 ```
+
+`commencement` bezeichnet eine weitere Inkrafttretensstufe derselben Stammverkündung.
+`date` ist der Geltungsbeginn der mit `affectingVersionId` verknüpften Fassung.
+`citation` und `relatedNorm` entsprechen dem Ersteintrag. Die Stufe führt zur ursprünglichen
+Ausgabe mit amtlichem PDF und erzeugt keinen Änderungszusatz im Vollzitat. Eigenständige
+Änderungen bleiben auch am selben Tag eigene `amendment`-Einträge.
 
 Optionale Felder je Historieneintrag:
 
@@ -1302,11 +1309,12 @@ Strukturblöcke wie `part`, `chapter`, `section`, `subsection`, `paragraph`, `ar
 Der Blocktyp `signature` bildet den Unterschriftenblock am Ende einer eigenen Verkündung ab:
 `text` nennt die unterzeichnende Person, `title` die Amtsbezeichnung in Normalschreibung
 („Der Ministerpräsident“, „Die Staatsministerin des Innern, Bau und für Kommunales“) und `label`
-Ort und Datum, soweit die Quelle sie im selben Block führt. Untergeordnete Blöcke sind dort nicht
-zulässig. Der Block steht auf Dokumentebene unter dem Normtext, bildet keine Fundstelle, wird nicht
-durchsucht und trägt keine Textverweise. Führt die Quelle Ort und Datum als eigene Zeile vor der
-Unterschrift („Dresden, den 20. Juli 2026“), gehört der gesamte Ausfertigungsblock nicht zum
-Normkörper und wird beim Import verworfen.
+Ort und Datum. Bei Behördenzeichnungen enthält `text` die zeichnende Stelle. Geprüfte Quellen
+mit separaten Absätzen werden in `scripts/lib/norm-parser-contract.mjs` freigegeben. Der erste
+Block trägt die gemeinsame Orts- und Datumszeile. Weitere Personen folgen mit eigenem Block
+in Quellreihenfolge. Untergeordnete Blöcke sind dort nicht zulässig. Die Blöcke stehen je nach Original vor oder nach
+den Anlagen, bilden keine Fundstellen, werden nicht durchsucht und tragen keine
+Textverweise. Unterschriftsfelder in Mustern und Anlagen verbleiben dort.
 
 Amtliche Quellen setzen Amtsbezeichnungen und einzelne Hervorhebungen gesperrt („D e r
 M I N I S T E R P R Ä S I D E N T“, „s o l l“). Der Normkörper kennt kein Auszeichnungsmodell für

@@ -21,7 +21,7 @@ export const prerender = false;
  * ETag. Bei jeder Änderung der Darstellung ohne geänderten Datenstand erhöhen, damit nach dem
  * Deployment keine PDF in der alten Form ausgeliefert wird.
  */
-const PDF_PRESENTATION = '2';
+const PDF_PRESENTATION = '3';
 
 /** Absolute Adresse des Stammeintrags; die PDF kennt keine Verweise. */
 const absoluteNormUrl = (slug: string): string => new URL(getNormUrl(slug), `${siteUrls.law}/`).toString();
