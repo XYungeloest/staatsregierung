@@ -564,6 +564,9 @@ den Nachweis aus diesem Verzeichnis. Ein alter Freitext in `bildnachweis` reicht
 
 In `normSlugs` die passenden Rechtsgrundlagen gezielt auswählen. Unter `suchbegriffe` können
 auch frühere Behördennamen stehen, wenn das Ressort das jeweilige Fachgebiet heute betreut.
+Für „Behörde finden“ ordnet `content/portal/behoerden.json` jedem Ressortslug ein Anliegen zu.
+Die Reihenfolge gilt auch für die Auswahl der Startseite. Direkte Auskünfte kommen aus den
+`verknuepfteLinks` der Fachprofile, die politische Leitung aus `content/organisation/`.
 
 Beispiel für das Büro des Staatspräsidenten
 
@@ -725,9 +728,26 @@ Termin in `eventSlug`. `links` führt mit `label` und `href` zur konkreten Ausku
 benannten Abschnitt eines Dossiers. Für weitere Bezüge dienen `relatedTopicSlugs`,
 `relatedNormSlugs` und `relatedPressSlugs`.
 
+Für einen Ortsbericht nennt `reportingLocation` den Ort des Geschehens. Das Foto kann an einem
+anderen Ort entstanden sein. Das ist in der Bildunterschrift offenzulegen. `selectPress` in
+`packages/shared/src/lib/portal/press.ts` berücksichtigt den Erscheinungstag und die 13 Folgetage.
+Über dem Archiv stehen bis zu zwei mit `isFeatured` ausgewählte Meldungen. „Vor Ort im Freistaat“
+zeigt den jüngsten markierten Ortsbericht mit Pressefoto, ersatzweise den jüngsten geeigneten im
+selben Fenster. Bei gleichem Datum entscheidet der Slug aufsteigend. Ohne Ortsbericht bleibt der
+Platz den Reformthemen. Archiv, Presseübersicht und RSS folgen dem Veröffentlichungsdatum.
+
+`npm run redaktion:check` liest den Stand am Projektstichtag. Vor einer Fortschreibung vergleicht
+`npm run redaktion:check -- --as-of 2027-02-13` die Auswahl für ein frei gewähltes Datum.
+Beide Aufrufe arbeiten lokal und schreiben nichts. Fristen, Hinweise, Themen und die Nachfolge für
+Presse und Karriere durchgehen. Bei Schlüsseldaten auf Zukunftsformulierungen achten. Bei Terminen
+der letzten 60 Tage ohne Bericht erst die Durchführung klären. Hinweise sind Prüfaufträge.
+Für die verbindlichen Datenprüfungen bleibt `npm run content:check` maßgeblich.
+
 Die Fragen unter „Politik & Vorhaben“ stehen in `content/portal/themenfragen.json`. Jeder Eintrag
-verweist über den Themenschlüssel und `section` auf die ID eines Fachabschnitts. Bei `impacts`
-kann eine kurze Überschrift in `label` die belegte Auskunft gliedern.
+verweist über den Themenschlüssel und `section` auf die ID eines Fachabschnitts. Die Portalsuche verwendet für gezielte
+Fragen denselben Abschnitt. Optionale `keywords` ergänzen Suchbegriffe, `excerpt` erläutert das
+Ziel. Einzelne Stichwörter führen direkt zum Abschnitt, Wortgruppen grenzen eine Frage ein.
+Für `impacts` heißt das Sprungziel `auswirkungen`. Hier kann eine kurze Überschrift in `label` die belegte Auskunft gliedern.
 
 Format:
 

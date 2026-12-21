@@ -38,7 +38,7 @@ export function getFeaturedTopics(topics: Themenseite[], limit?: number): Themen
   return typeof limit === 'number' ? entries.slice(0, limit) : entries;
 }
 
-export function getNextTopicDate(topic: Themenseite, referenceDate: string): ThemenDatum | undefined {
+export function topicDates(topic: Themenseite): ThemenDatum[] {
   const timelineDates = topic.modules.flatMap((module) => module.type === 'timeline'
     ? module.items.map((entry) => ({
         date: entry.date,
@@ -47,7 +47,11 @@ export function getNextTopicDate(topic: Themenseite, referenceDate: string): The
         note: entry.text,
       }))
     : []);
-  return [...topic.keyDates, ...timelineDates]
+  return [...topic.keyDates, ...timelineDates];
+}
+
+export function getNextTopicDate(topic: Themenseite, referenceDate: string): ThemenDatum | undefined {
+  return topicDates(topic)
     .filter((entry) => entry.date > referenceDate || Boolean(entry.endDate && entry.endDate >= referenceDate))
     .sort((left, right) => left.date.localeCompare(right.date))[0];
 }

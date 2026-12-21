@@ -369,9 +369,11 @@ Pressefelder akzeptieren `null`.
 - Kalender und Wochentag prüfen, die Ressortbezeichnung am Erscheinungstag verwenden.
   `date` darf den Stichtag nicht überschreiten. Historische Meldungen erhalten bei Bedarf einen
   eigenen Link zum heutigen Stand. `relatedPressSlugs: []` unterdrückt automatische Empfehlungen.
-- Nur gezielt `isFeatured` setzen. Die jüngste Auswahl eröffnet die Startseitenmeldungen,
-  zwei ausgewählte Beiträge stehen über dem vollständigen Archiv. Presseübersicht und RSS
-  beginnen mit der neuesten Meldung. Kalenderexport auf künftige Termine prüfen.
+- `isFeatured` gilt ab Veröffentlichung für 14 Kalendertage. Über dem Archiv stehen bis zu zwei
+  ausgewählte Beiträge. Für „Vor Ort im Freistaat“ braucht ein Bericht zusätzlich
+  `reportingLocation` und ein geprüftes Foto. Ohne markierten Ortsbericht kann ein anderer
+  Ortsbericht im selben Fenster nachrücken. Presseübersicht und RSS beginnen mit der neuesten
+  Meldung. Kalenderexport auf künftige Termine prüfen.
 - Vor der nächsten Runde Fristen und Hervorhebungen, offene Verfahren, verknüpfte Themen und
   Zuständigkeiten durchgehen. Bei einem zurückliegenden Besuch nach einem belegten Ergebnis
   suchen. Freie Anlässe in `content/portal/redaktionelle-anlaesse.json` eintragen. Im
@@ -711,7 +713,7 @@ Zusätzlich verlangt der Check genau ein `h1` je Seite.
 ## 6 Der Stichtagsblock
 
 Der redaktionelle Stichtag ist **ein** Wert: `referenceDate` in
-`packages/shared/src/config/editorial.json` (heute `2026-09-12`). Er wird in beide Builds
+`packages/shared/src/config/editorial.json`. Er wird in beide Builds
 einkompiliert und kommt zur Laufzeit **nicht** aus D1.
 
 **Er wird ausschließlich vorwärts geschrieben.** Eine Rückdatierung lehnt
@@ -722,6 +724,12 @@ Die folgenden acht Schritte sind eine **geschlossene Kette**. Jeder einzelne fü
 Bestand rot.
 
 **S1 — Audit lesen (schreibt nichts).**
+
+Zuerst `npm run redaktion:check` und für das Zieldatum
+`npm run redaktion:check -- --as-of <YYYY-MM-DD>` ausführen. Aufmacher, Hinweise, Stellen,
+Folgeberichte und Themen vergleichen. Fällige Aussagen mit Quellen abgleichen. Eine abgelaufene
+Frist belegt keinen Vollzug. Nach der Fortschreibung den Aufruf ohne Datum wiederholen.
+Der Redaktionscheck ersetzt keinen der folgenden Norm- und Inhaltsprüfschritte.
 
 ```bash
 npm run norms:advance-reference-date -- --to <YYYY-MM-DD>
@@ -800,21 +808,10 @@ npm run norms:runtime:d1-sync -- --changed-paths <datei> --reference-date-from <
 `discoverability.editorialLead` verlangt, dass ein bestimmtes Thema im genannten Zeitraum das
 höchstpriorisierte aktive Thema ist (Reihenfolge: `priority` desc, `updatedAt` desc, `title` de asc).
 
-**Ist-Stand am 2026-09-12:** eine aktive Hervorhebung — `staatsreform-und-verfassung`, Fenster
-`2026-09-08` bis `2026-12-31`. `volksbefragung-2026` (bis `2026-09-10`),
-`kommunen-regionen-und-berlin` (bis `2026-08-31`) und `wohnen-und-vergesellschaftung` (bis
-`2026-09-01`) sind abgelaufen. `discoverability.editorialLead` steht auf
-`staatsreform-und-verfassung` mit dem Zeitraum `2026-09-11` bis `2026-12-31`.
-
-**Daraus folgt: jeder Stichtag ab dem 2026-11-01 lässt `content:check` und
-`check-topic-coverage` mit dem heutigen Bestand fehlschlagen, sobald das letzte Fenster abgelaufen
-ist.** Wer den Stichtag über das Ende der laufenden Fenster hinaus zieht, muss im selben Commit ein
-Thema mit laufendem Hervorhebungsfenster versehen und `discoverability.editorialLead` darauf
-umstellen.
-
-`editorialLead` schlägt nur fehl, wenn ein **zweites** Thema mit laufendem Fenster in der
-Reihenfolge davor liegt. Solange `volksbefragung-2026` die einzige aktive Hervorhebung ist, ist
-seine `priority` für den Check irrelevant.
+Die laufenden Fenster und ihre Nachfolge zeigt `npm run redaktion:check`. Fehlt am Zieldatum
+ein aktives Thema, vor dem Schreiblauf eine fachlich begründete Hervorhebung festlegen. Bei
+einer datierten Leitentscheidung müssen Zeitraum und Priorität zu `editorialLead` passen.
+Die Presseauswahl hat keinen Einfluss auf diese Prüfung.
 
 ---
 
