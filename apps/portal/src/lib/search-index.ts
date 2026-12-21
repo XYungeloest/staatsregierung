@@ -205,7 +205,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
         topic.beschlossen,
         topic.geltendesRecht ?? [],
         topic.umgesetzt,
-        topic.impacts?.flatMap((impact) => [impact.label, impact.text]) ?? [],
+        topic.impacts?.flatMap((impact) => [impact.label ?? '', impact.text]) ?? [],
         topic.naechsteSchritte,
         topic.rechtsgrundlagen.map((entry) => entry.label),
         topic.faq.flatMap((entry) => [entry.question, entry.answer]),
