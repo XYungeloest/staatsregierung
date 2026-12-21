@@ -137,7 +137,7 @@ function staticRoutes(): StaticRoute[] {
     },
     {
       path: getCabinetUrl(),
-      title: 'Behörden und Geschäftsbereiche',
+      title: 'Behörde finden',
       section: 'government',
       description: 'Zuständigkeiten und Kontakt der zehn Staatssekretariate und des Büros des Staatspräsidenten.',
       searchText: 'Kabinett Staatssekretariate Ressorts Geschäftsbereiche Leitung Aufgaben Staatsrat',

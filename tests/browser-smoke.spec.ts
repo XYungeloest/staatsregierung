@@ -561,11 +561,11 @@ siteTest(['portal'])('Lokale Bereichsnavigation und Ministeriumsverzeichnis sind
 
   const navigation = page.getByRole('navigation', { name: 'Staat & Behörden', exact: true });
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole('link', { name: 'Behörden und Geschäftsbereiche', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(navigation.getByRole('link', { name: 'Behörde finden', exact: true })).toHaveAttribute('aria-current', 'page');
 
   const directory = page.locator('[data-ministry-directory]');
   await expect(directory).toBeVisible();
-  await expect(directory.locator('.ministry-directory__item')).not.toHaveCount(0);
+  await expect(directory.locator('.agency-entry')).not.toHaveCount(0);
   await expect(directory.locator('a[href^="/staatsregierung/kabinett/"]').first()).toBeVisible();
 });
 
@@ -2718,23 +2718,49 @@ siteTest(['portal'])('Regierung, Fachbehörden und unmittelbar unterstelltes Bü
   expect(new Set(members).size).toEqual(members.length);
   expect(new Set(agencies).size).toEqual(agencies.length);
   await expect(council.locator('article')).toHaveCount(members.length);
-  await page.goto('/staatsregierung/kabinett/');
+  const office = await page.locator('[data-council] + p a').getAttribute('href');
+  expect(agencies).not.toContain(office);
+  const areas = await council.locator('article').evaluateAll((cards) =>
+    cards.map((card) => '/staatsregierung/#' + card.id).sort());
+  await page.goto('/staatsregierung/kabinett/#ministerien');
   const directory = page.locator('[data-ministry-directory]');
-  expect(await urls(directory.locator('.agency-group > p a'))).toEqual(members);
-  expect(await urls(directory.locator('h4 a'))).toEqual(agencies);
-  const office = directory.locator('h3 a');
-  await expect(office).toHaveCount(1);
-  expect(agencies).not.toContain(await office.getAttribute('href'));
-  await office.press('Enter');
-  await expect(page.locator('h1')).toContainText('Büro');
-  await expect(page.getByRole('link', { name: 'Kontakt zum Büro' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Kontakt zum Staatssekretariat' })).toHaveCount(0);
+  const profiles = await urls(directory.locator('[data-profile]'));
+  expect(profiles).toEqual([...agencies, office].sort());
+  expect([...new Set(await urls(directory.locator('a[href^="/staatsregierung/#"]')))]).toEqual(areas);
+  expect(await urls(directory.locator('a[href$="#kontakt"]'))).toEqual(profiles.map((url) => url + '#kontakt').sort());
+  const duplicates = () => page.locator('main ul, .agency-entry, #kontakt').evaluateAll((lists) =>
+    lists.flatMap((list) => {
+      const links = Array.from(list.querySelectorAll('a'), (link) => link.href);
+      return links.filter((link, index) => links.indexOf(link) !== index);
+    }));
+  expect(await duplicates()).toEqual([]);
+  for (const url of profiles) {
+    await page.goto(url!);
+    await expect(page.locator('h1')).toContainText(url === office ? 'Büro' : 'Staatssekretariat');
+    const label = url === office ? 'Kontakt zum Büro' : 'Kontakt zum Staatssekretariat';
+    await expect(page.getByRole('link', { name: label })).toHaveAttribute('href', '#kontakt');
+    await expect(page.locator('#kontakt')).toBeVisible();
+    expect(await duplicates(), url!).toEqual([]);
+    const plans = page.locator('[data-ressort-haushalt]');
+    if (await plans.count()) {
+      await expect(plans.locator('h2')).toHaveText('Zugeordnete Einzelpläne und Ansätze je Haushaltsjahr');
+      await expect(plans.locator('table caption').first()).toBeVisible();
+    } else await expect(page.locator('#ressort-haushalt')).toHaveCount(0);
+  }
 });
 
 siteTest(['portal'])('Leitmeldung zeigt auf der Detailseite ein geladenes Bild mit Nachweis und passender Vorschau', async ({ page }) => {
   await prepareFunctionalPage(page);
   await page.goto('/');
   const story = page.locator('.home-story');
+  if (!await story.count()) {
+    await expect(page.locator('.home-lead-feature')).toBeVisible();
+    await expect(page.getByText('Vor Ort im Freistaat')).toHaveCount(0);
+    return;
+  }
+  await expect(story).toHaveCount(1);
+  const releases = await page.locator('main a[href^="/presse/pressemitteilungen/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+  expect(new Set(releases).size).toEqual(releases.length);
   const src = await story.locator('img').getAttribute('src');
   await story.getByRole('link').press('Enter');
   const figure = page.locator('main #bildnachweis');

@@ -1,3 +1,5 @@
+import concerns from '../../../../content/portal/behoerden.json' with { type: 'json' };
+import { resolvePortalPath } from '@ostrecht/shared/lib/portal/routes.ts';
 import { loadCurrentGovernment, loadCurrentGovernmentMembers, loadOrganizationData } from '@ostrecht/shared/lib/portal/content.ts';
 import { isActiveInterval } from '@ostrecht/shared/lib/portal/organization.ts';
 import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
@@ -27,4 +29,24 @@ export async function governmentDirectory(ministries: Ministerium[]) {
     throw new Error('Das Büro und alle Staatssekretariate müssen eindeutig zugeordnet sein.');
   }
   return { groups, office };
+}
+
+export function agencyGuide(ministries: Ministerium[]) {
+  const entries = Object.entries(concerns);
+  if (entries.length !== ministries.length) throw new Error('Das Behördenverzeichnis ist unvollständig.');
+  return entries.map(([slug, label]) => {
+    const agency = ministries.find((m) => m.slug === slug);
+    if (!agency || !label.trim()) throw new Error(`Ungültiger Behördeneintrag: ${slug}`);
+    return { agency, label };
+  });
+}
+
+/** Manuell formulierte Hinweise stehen zuerst. Unterschiedliche Fachabschnitte bleiben erhalten. */
+export function uniqueAgencyLinks(links: Array<{ label: string; href: string }>) {
+  const seen = new Set<string>();
+  return links.map(({ label, href }) => ({ label, href: resolvePortalPath(href) })).filter(({ href }) => {
+    if (seen.has(href)) return false;
+    seen.add(href);
+    return true;
+  });
 }

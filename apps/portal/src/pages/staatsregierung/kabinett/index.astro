@@ -8,17 +8,17 @@ import { getPreviousCabinetsUrl, getGovernmentMembersUrl, getGovernmentUrl, getH
 import { loadCabinetPageContent, loadMinistries } from '@ostrecht/shared/lib/portal/content.ts';
 
 const [ministries, cabinetPage] = await Promise.all([loadMinistries(), loadCabinetPageContent()]);
-const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staat & Behörden', href: getGovernmentUrl() }, { label: 'Behörden und Geschäftsbereiche' }];
+const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staat & Behörden', href: getGovernmentUrl() }, { label: 'Behörde finden' }];
 ---
-<BaseLayout title="Behörden und Geschäftsbereiche" description={cabinetPage.lead} {breadcrumbs}>
+<BaseLayout title="Behörde finden" description={cabinetPage.lead} {breadcrumbs}>
   <Breadcrumbs items={breadcrumbs} />
-  <SectionHero eyebrow="Staat & Behörden" title="Behörden und Geschäftsbereiche" lead={cabinetPage.lead} variant="government" density="tool" />
+  <SectionHero eyebrow="Staat & Behörden" title="Behörde finden" lead={cabinetPage.lead} variant="government" density="tool" />
   <GovernmentNavigation />
-  <section id="ministerien" class="section" data-visual-section="cabinet-ministry-directory">
+  <section id="ministerien" tabindex="-1" class="section" data-visual-section="cabinet-ministry-directory">
     <div class="section-header"><h2>Wer ist für mein Anliegen zuständig?</h2></div>
-    {cabinetPage.organisation && <p>{cabinetPage.organisation}</p>}
     <MinistryDirectory ministries={ministries} />
   </section>
+  <p>{cabinetPage.organisation} <a class="inline-link" href={`${getGovernmentUrl()}#wer`}>Politische Verantwortung im Staatsrat</a></p>
   <p id="kabinett-chronologie"><a class="inline-link" href={`${getPreviousCabinetsUrl()}#kabinett-chronologie`}>Chronologie der Staatsregierungen</a></p>
   <p class="section-link-row"><a href={getGovernmentMembersUrl()}>Mitglieder und Personenprofile</a></p>
 </BaseLayout>

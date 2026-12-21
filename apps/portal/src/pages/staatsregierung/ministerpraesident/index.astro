@@ -77,7 +77,7 @@ const department = groups.find((group) => group.leader.slug === currentGovernmen
         <p>Zusätzlich zum Vorsitz führt {department.leader.name} diesen Geschäftsbereich.</p>
         <nav class="link-list">{department.agencies.map((m) => <a href={getMinistryUrl(m.slug)}>{m.kurzname}</a>)}</nav>
       </>}
-      <p><a class="inline-link" href={getCabinetUrl()}>Behörden und Geschäftsbereiche</a></p>
+      <p><a class="inline-link" href={getCabinetUrl()}>Behörde finden</a></p>
       <p><a class="inline-link" href={getActionPlanUrl()}>Zum 15-Punkte-Plan</a></p>
     </aside>
   </div>

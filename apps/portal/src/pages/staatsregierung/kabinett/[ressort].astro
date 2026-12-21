@@ -9,7 +9,6 @@ import {
   getHomeUrl,
   getMinistriesUrl,
   getTopicUrl,
-  resolvePortalPath,
 } from '@ostrecht/shared/lib/portal/index.ts';
 import { loadAllNormMetas } from '@ostrecht/shared/lib/norms/loader.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
@@ -18,7 +17,7 @@ import { loadMinistries, loadTopics, loadPressReleases, loadEvents, loadJobOffer
 import { getGovernmentMemberUrl, getEventUrl, getPressReleaseUrl, getJobUrl, getCareerStoryUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { splitEventsByDate, splitJobOffersByDeadline } from '@ostrecht/shared/lib/portal/dates.ts';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
-import { governmentDirectory, isOffice } from '../../../lib/government-directory.ts';
+import { governmentDirectory, isOffice, uniqueAgencyLinks } from '../../../lib/government-directory.ts';
 import { creditsUrl, creditId, photoInfo } from '../../../lib/photos.ts';
 import type { Ministerium } from '@ostrecht/shared/lib/portal/index.ts';
 
@@ -45,11 +44,17 @@ const legalReferences = (ministry.normSlugs ?? []).map((slug) => {
   if (!norm) throw new Error(`${ministry.slug}: unbekannte Norm ${slug}`);
   return norm;
 });
-const articles = press.filter((item) => item.ressort === ministry.name).slice(0, 3);
+const articles = press.filter((item) => item.ressort === ministry.name);
 const visits = splitEventsByDate(events).upcoming.filter((entry) =>
   entry.relatedTopicSlugs?.some((slug) => relatedTopics.some((t) => t.slug === slug))).slice(0, 3);
 const openings = splitJobOffersByDeadline(jobs).current.filter((j) => j.ressort === ministry.name);
 const insights = stories.filter((s) => s.ressortSlug === ministry.slug);
+const contactLinks = uniqueAgencyLinks([
+  ...ministry.verknuepfteLinks,
+  ...insights.map((story) => ({ href: getCareerStoryUrl(story.slug), label: story.title })),
+  ...openings.map((j) => ({ href: getJobUrl(j.slug), label: `Offene Stelle · ${j.title}` })),
+  { href: getMinistriesUrl(), label: 'Behörde finden' },
+]);
 ---
 
 <BaseLayout
@@ -58,7 +63,7 @@ const insights = stories.filter((s) => s.ressortSlug === ministry.slug);
   breadcrumbs={[
     { label: 'Startseite', href: getHomeUrl() },
     { label: 'Staat & Behörden', href: getGovernmentUrl() },
-    { label: 'Behörden und Geschäftsbereiche', href: getMinistriesUrl() },
+    { label: 'Behörde finden', href: getMinistriesUrl() },
     { label: ministry.kurzname },
   ]}
 >
@@ -66,7 +71,7 @@ const insights = stories.filter((s) => s.ressortSlug === ministry.slug);
     items={[
       { label: 'Startseite', href: getHomeUrl() },
       { label: 'Staat & Behörden', href: getGovernmentUrl() },
-      { label: 'Behörden und Geschäftsbereiche', href: getMinistriesUrl() },
+      { label: 'Behörde finden', href: getMinistriesUrl() },
       { label: ministry.kurzname },
     ]}
   />
@@ -79,7 +84,7 @@ const insights = stories.filter((s) => s.ressortSlug === ministry.slug);
     variant="government"
     facts={[
       { label: office ? 'Büroleitung' : 'Politische Leitung', value: ministry.leitung, href: area && getGovernmentMemberUrl(area.leader.slug) },
-      ...(area ? [{ label: 'Geschäftsbereich', value: area.area, href: `${getMinistriesUrl()}#${area.leader.slug}` }] : []),
+      ...(area ? [{ label: 'Geschäftsbereich', value: area.area, href: `${getGovernmentUrl()}#${area.leader.slug}` }] : []),
     ]}
     actions={[{ label: office ? 'Kontakt zum Büro' : 'Kontakt zum Staatssekretariat', href: '#kontakt', primary: true }]}
     image={{
@@ -107,12 +112,20 @@ const insights = stories.filter((s) => s.ressortSlug === ministry.slug);
         <h2>Aus der Arbeit der Behörde</h2>
         <ul class="record-list">
           {visits.map((v) => <li class="record-list__item"><strong><a href={getEventUrl(v.slug)}>{v.title}</a></strong><span>Termin · {siteConfig.date.formatLong(v.date)}</span></li>)}
-          {articles.map((a) => <li class="record-list__item"><strong><a href={getPressReleaseUrl(a.slug)}>{a.title}</a></strong><span>{a.format ?? 'Pressemitteilung'} · {siteConfig.date.formatLong(a.date)}</span></li>)}
+          {articles.slice(0, 3).map((a) => <li class="record-list__item"><strong><a href={getPressReleaseUrl(a.slug)}>{a.title}</a></strong><span>{a.format ?? 'Pressemitteilung'} · {siteConfig.date.formatLong(a.date)}</span></li>)}
         </ul>
+        {articles.length > 3 && (
+          <details>
+            <summary>Weitere Meldungen der Behörde ({articles.length - 3})</summary>
+            <ul>{articles.slice(3).map((a) => (
+              <li><a href={getPressReleaseUrl(a.slug)}>{a.title}</a> · {siteConfig.date.formatLong(a.date)}</li>
+            ))}</ul>
+          </details>
+        )}
       </>}
     </section>
 
-    <aside id="kontakt" class="section meta-panel">
+    <aside id="kontakt" tabindex="-1" class="section meta-panel">
       <div class="section-header section-header--compact">
         <h2>Kontakt</h2>
       </div>
@@ -143,17 +156,12 @@ const insights = stories.filter((s) => s.ressortSlug === ministry.slug);
         ) : null}
       </dl>
       <nav class="link-list">
-        {ministry.verknuepfteLinks.map((link) => (
-          <a href={resolvePortalPath(link.href)}>{link.label}</a>
-        ))}
-        {insights.map((story) => <a href={getCareerStoryUrl(story.slug)}>{story.title}</a>)}
-        {openings.map((j) => <a href={getJobUrl(j.slug)}>Offene Stelle · {j.title}</a>)}
-        <a href={getMinistriesUrl()}>Behörden und Geschäftsbereiche</a>
+        {contactLinks.map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>
     </aside>
   </div>
 
-  <RessortHaushalt ministrySlug={ministry.slug} ministryName={ministry.kurzname} />
+  <RessortHaushalt ministrySlug={ministry.slug} />
 
   {relatedTopics.length > 0 ? (
     <section class="section section-muted" data-visual-section="ministry-topics">

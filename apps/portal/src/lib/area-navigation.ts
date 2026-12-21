@@ -15,7 +15,8 @@ const children = {
   ],
   government: [
     { label: 'Staatspräsident', href: getSiteUrl('ministerPresident') },
-    { label: 'Behörden und Geschäftsbereiche', href: getSiteUrl('cabinet') },
+    { label: 'Behörde finden', href: getSiteUrl('cabinet') },
+    { label: 'Mitglieder und Geschäftsbereiche', href: `${getSiteUrl('government')}#wer` },
     { label: 'Mitglieder und Personenprofile', href: getSiteUrl('governmentMembers') },
     { label: 'Öffentliche Beteiligungen', href: getSiteUrl('holdings') },
     { label: 'Frühere Staatsregierungen', href: getSiteUrl('previousCabinets') },
