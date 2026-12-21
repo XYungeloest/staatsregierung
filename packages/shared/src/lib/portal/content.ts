@@ -29,6 +29,7 @@ export {
   loadPages,
   loadPressReleaseBySlug,
   loadPressReleases,
+  loadPressSelection,
   loadRecentPressReleases,
   loadSpeechBySlug,
   loadSpeeches,

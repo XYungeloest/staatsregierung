@@ -31,20 +31,3 @@ export async function loadTopicBySlug(slug: string): Promise<Themenseite | undef
   const entries = await loadTopics();
   return entries.find((entry) => entry.slug === slug);
 }
-
-export async function loadPressReleaseBySlug(
-  slug: string,
-): Promise<Pressemitteilung | undefined> {
-  const entries = await loadPressReleases();
-  return entries.find((entry) => entry.slug === slug);
-}
-
-export async function loadFeaturedPressReleases(limit = 3): Promise<Pressemitteilung[]> {
-  const entries = await loadPressReleases();
-  return entries.filter((entry) => entry.isFeatured).slice(0, limit);
-}
-
-export async function loadRecentPressReleases(limit = 3): Promise<Pressemitteilung[]> {
-  const entries = await loadPressReleases();
-  return entries.slice(0, limit);
-}

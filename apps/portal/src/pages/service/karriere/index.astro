@@ -47,10 +47,10 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
           ))}
         </div>
       </Fragment>
-    ) : <p class="search-feedback">Derzeit gibt es keine Stellenangebote mit offener Bewerbungsfrist.</p>}
+    ) : <p class="search-feedback">Derzeit gibt es keine Stellenangebote mit offener Bewerbungsfrist. <a class="inline-link" href="#einblicke">Berufe kennenlernen</a>{expired.length > 0 && <> · <a class="inline-link" href="#stellenarchiv">Stellenarchiv</a></>}</p>}
   </section>
 
-  <section id="einblicke" class="section">
+  <section id="einblicke" class="section" tabindex="-1">
     <div class="section-header"><h2>Einblicke in die Arbeit</h2></div>
     <div class="card-grid card-grid--two">
       {stories.map((story) => (
@@ -64,7 +64,7 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
 
   {expired.length > 0 ? (
     <section class="section section-muted">
-      <details class="faq-accordion__item">
+      <details class="faq-accordion__item" id="stellenarchiv" tabindex="-1">
         <summary class="faq-accordion__summary">Archiv abgelaufener Stellenangebote ({expired.length})</summary>
         <div class="faq-accordion__body"><p>Diese Ausschreibungen sind beendet und dienen nur der Dokumentation.</p><div class="card-grid card-grid--two">{expired.map((offer) => <JobOfferCard offer={offer} />)}</div></div>
       </details>

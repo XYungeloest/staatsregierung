@@ -78,7 +78,7 @@ const relatedProcedures = topic
   ? legislativeProcedures.filter((procedure) => procedure.relatedTopics.includes(topic.slug))
   : [];
 const relatedPress = topic
-  ? pressReleases.filter((release) => release.relatedTopicSlugs?.includes(topic.slug)).slice(0, 3)
+  ? pressReleases.filter((release) => release.relatedTopicSlugs?.includes(topic.slug))
   : [];
 const { upcoming, past } = splitEventsByDate(events.filter((event) => event.relatedTopicSlugs?.includes(topic.slug)));
 const relatedEvents = [...upcoming, ...past].slice(0, 3);
@@ -149,7 +149,6 @@ const dossierLinks = [
       {module.id === 'kosten-im-schulalltag' && <p><a class="inline-link" href="#auswirkungen">Wer zahlt für die Klassenfahrt?</a></p>}
       {module.id === 'gemeingut-wohnen' && <p><a class="inline-link" href="#auswirkungen">So prüfen Sie die Nettokaltmiete</a> · <a class="inline-link" href="#mietpreisgrenzen">Grenzen bei Neuvermietung</a></p>}
       {module.id === 'handel' && <p><a class="inline-link" href={getPressReleaseUrl('versorgungsluecken-vor-ort-melden')}>Versorgungslücke melden – Anschrift und Angaben</a> · <a class="inline-link" href="#auswirkungen">Wer prüft den Bedarf?</a> · <a class="inline-link" href={campaignPath}>{campaignSummary(campaign).title}</a></p>}
-      {module.id === 'fahrgastrechte' && <p><a class="inline-link" href="#auswirkungen">Wann kommt eine Ersatzbeförderung infrage?</a></p>}
       {module.id === 'strom-und-waermetarife' && <p><a class="inline-link" href="#auswirkungen">Preise und Mengen für Haushalte</a></p>}
       {module.id === 'institutioneller-uebergang' && <p><a class="inline-link" href={getFreestatePageUrl('grosse-staatsreform')}>Die Reformschritte im Juli und September 2026</a></p>}
       {module.id === 'oeffentlicher-dienst' && <p><a class="inline-link" href={getCareerUrl()}>Stellen und Einblicke in die Arbeit</a></p>}
@@ -185,10 +184,16 @@ const dossierLinks = [
             <section aria-labelledby="presse-title">
               <h3 id="presse-title"><PortalIcon name="press" /> Presse</h3>
               <ul>
-                {relatedPress.map((release) => (
+                {relatedPress.slice(0, 3).map((release) => (
                   <li><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time><a href={getPressReleaseUrl(release.slug)}>{release.title}</a></li>
                 ))}
               </ul>
+              {relatedPress.length > 3 && <details>
+                <summary>Weitere Beiträge zum Thema</summary>
+                <ul>{relatedPress.slice(3).map((release) => (
+                  <li><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time><a href={getPressReleaseUrl(release.slug)}>{release.title}</a></li>
+                ))}</ul>
+              </details>}
             </section>
           ) : null}
           {relatedPublications.length > 0 ? (

@@ -232,6 +232,7 @@ export interface Pressemitteilung {
   tags: string[];
   body: string[];
   isFeatured: boolean;
+  reportingLocation?: string;
   relatedTopicSlugs?: string[];
   relatedNormSlugs?: string[];
   relatedPressSlugs?: string[];
@@ -289,6 +290,7 @@ export interface Stellenangebot {
 }
 
 export interface Seite {
+  links?: PortalLink[];
   ressortSlug?: string;
   slug: string;
   title: string;
@@ -1020,6 +1022,7 @@ export function parsePressemitteilung(value: unknown, path: string): Pressemitte
     tags: expectStringArray(entry.tags, createPath(path, 'tags')),
     body: expectStringArray(entry.body, createPath(path, 'body')),
     isFeatured: expectBoolean(entry.isFeatured, createPath(path, 'isFeatured')),
+    reportingLocation: expectOptionalString(entry.reportingLocation, createPath(path, 'reportingLocation')),
     relatedTopicSlugs: expectOptionalSlugArray(
       entry.relatedTopicSlugs,
       createPath(path, 'relatedTopicSlugs'),
@@ -1124,6 +1127,7 @@ export function parseSeite(value: unknown, path: string): Seite {
     title: expectString(entry.title, createPath(path, 'title')),
     body: expectStringArray(entry.body, createPath(path, 'body')),
     ressortSlug: entry.ressortSlug ? expectSlug(entry.ressortSlug, createPath(path, 'ressortSlug')) : undefined,
+    links: entry.links ? parseLinks(entry.links, createPath(path, 'links')) : undefined,
     accessibilityAudit: parseAccessibilityAudit(
       entry.accessibilityAudit,
       createPath(path, 'accessibilityAudit'),

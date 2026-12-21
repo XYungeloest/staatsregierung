@@ -34,5 +34,5 @@ const { width, height } = credit ?? result!;
   .portal-photo small { font-size: var(--text-sm); }
   .portal-photo a { text-decoration: underline; }
   .portal-photo--card { margin: 0; }
-  .portal-photo--card :global(img) { aspect-ratio: 3 / 2; object-fit: cover; }
+  .portal-photo--card :global(img) { aspect-ratio: var(--card-image-ratio, 3 / 2); object-fit: cover; }
 </style>

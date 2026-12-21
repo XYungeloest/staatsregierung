@@ -2,7 +2,7 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import { loadCareerStories, loadMinistries, loadJobOffers } from '@ostrecht/shared/lib/portal/content.ts';
-import { getHomeUrl, getCareerUrl, getJobUrl, getMinistryUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { resolvePortalPath, getHomeUrl, getCareerUrl, getJobUrl, getMinistryUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { splitJobOffersByDeadline } from '@ostrecht/shared/lib/portal/dates.ts';
 
 export async function getStaticPaths() {
@@ -21,6 +21,7 @@ const jobs = splitJobOffersByDeadline(await loadJobOffers()).current.filter((j) 
     <p class="lead">{story.body[0]}</p>
     <div class="body-copy">{story.body.slice(1).map((text) => <p>{text}</p>)}</div>
     <nav class="link-list" aria-label="Zum Beruf">
+      {story.links?.map((link) => <a href={resolvePortalPath(link.href)}>{link.label}</a>)}
       <a href={getMinistryUrl(ministry.slug)}>{ministry.name}</a>
       {jobs.map((j) => <a href={getJobUrl(j.slug)}>Offene Stelle · {j.title}</a>)}
       <a href={`${getCareerUrl()}#einblicke`}>Weitere Einblicke in die Arbeit</a>
