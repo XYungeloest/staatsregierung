@@ -480,10 +480,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
 
-@media (max-width: 40rem) {
-  .home-story { --card-image-ratio: 16 / 9; }
-}
-
 .home-news-item__meta {
   margin: 0;
   color: var(--color-text-muted);
@@ -1036,6 +1032,8 @@
 }
 
 @media (max-width: 48rem) {
+  .home-story { --card-image-ratio: 16 / 9; }
+
   .home-band {
     padding-block: var(--space-6);
   }
