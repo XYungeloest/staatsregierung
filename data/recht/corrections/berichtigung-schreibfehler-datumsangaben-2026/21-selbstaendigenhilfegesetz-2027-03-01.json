@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    21
+  ],
+  "targetSlug": "selbstaendigenhilfegesetz",
+  "targetVersionId": "2027-03-01",
+  "effectiveDate": "2027-03-01",
+  "changeNote": "Ziffer 21. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „behandelt..“ ist durch „behandelt.“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "equals": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt..",
+        "label": "(2)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt..",
+      "value": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 21",
+      "effectiveDate": "2027-03-01"
+    }
+  ]
+}

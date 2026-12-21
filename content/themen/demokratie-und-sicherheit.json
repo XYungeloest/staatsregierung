@@ -7,13 +7,13 @@
   "cluster": "staat-demokratie",
   "priority": 82,
   "featured": false,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-21",
   "knowledgeProjectRefs": [
     "project-grenzpolizei"
   ],
   "beschlossen": [
     "Die am 13. November 2026 verkündeten Gesetze ordnen Polizei und Staatsschutz neu. Die Regelungen treten gestaffelt im November, Dezember und Januar in Kraft.",
-    "Ab 15. Dezember 2026 übernimmt das Präsidium der Bereitschaftspolizei den staatlichen Ehren- und Musikdienst. Die Ehrenkompanie und das Staatsmusikkorps wirken bei Staatsakten und Gedenkveranstaltungen mit.",
+    "Seit 15. Dezember ist der Ehren- und Musikdienst der Bereitschaftspolizei gesetzlich vorgesehen. Ab 22. Dezember dürfen die Stellen den Dienst vorbereiten. Der reguläre Dienst kann frühestens am 1. März 2027 beginnen und setzt das Inkrafttreten der Ehren- und Musikdienstverordnung voraus. Ein Termin dafür steht noch nicht fest.",
     "Ab 1. Januar 2027 sind Polizeireviere rund um die Uhr persönlich und telefonisch erreichbar. Polizeiposten bieten feste Sprechzeiten an, und auf Eingaben über das Internet gibt es binnen zwei Arbeitstagen eine erste inhaltliche Antwort."
   ],
   "geltendesRecht": [
@@ -445,6 +445,16 @@
       "normSlug": "bekanntmachung-kritis-erstbestimmung",
       "group": "kritische-infrastruktur",
       "note": "Die Anlage nennt die Registrierungsangaben. Ab 1. Januar 2027 müssen Betreiber:innen erhebliche Störungen unverzüglich, spätestens binnen 24 Stunden nach Kenntnis melden und binnen eines Monats den Abschlussbericht vorlegen."
+    },
+    {
+      "label": "Staatsprotokollordnung",
+      "normSlug": "staatsprotokollordnung",
+      "group": "polizei-vor-ort"
+    },
+    {
+      "label": "VwV Ehren- und Musikdienst",
+      "normSlug": "vwv-ehren-und-musikdienst",
+      "group": "polizei-vor-ort"
     }
   ],
   "faq": [],

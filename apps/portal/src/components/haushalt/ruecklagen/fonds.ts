@@ -65,10 +65,11 @@ const QUELLART: Record<string, FondsArt> = {
   pension: 'versorgungsfonds',
 };
 
-export type InstrumentStatus = 'entwurf' | 'beschlussentwurf' | 'option';
+export type InstrumentStatus = 'entwurf' | 'beschlussentwurf' | 'verkuendet' | 'option';
 
 export const INSTRUMENT_STATUS_LABELS: Record<InstrumentStatus, string> = {
   entwurf: 'Im Entwurf',
+  verkuendet: 'Im verkündeten Haushalt',
   beschlussentwurf: 'Beschlussentwurf',
   option: 'Option, nicht finanziert',
 };

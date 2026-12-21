@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-verweisungen-fundstellen-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    2
+  ],
+  "targetSlug": "gesetz-uber-die-feststellung-des-haushaltsplanes-des-freista-cc1hib",
+  "targetVersionId": "2026-03-23",
+  "effectiveDate": "2025-01-01",
+  "changeNote": "Ziffer 2. In Nummer 37 muss es auf Seite 9 in Artikel 2 Absatz 2 statt „soweit in Absatz 2 nichts anderes bestimmt ist“ richtig „soweit in Absatz 3 nichts anderes bestimmt ist“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Dieses Gesetz tritt mit Wirkung vom 1. Januar 2025 in Kraft, soweit in Absatz 3 nichts anderes bestimmt ist.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "equals": "Dieses Gesetz tritt mit Wirkung vom 1. Januar 2025 in Kraft, soweit in Absatz 3 nichts anderes bestimmt ist."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Dieses Gesetz tritt mit Wirkung vom 1. Januar 2025 in Kraft, soweit in Absatz 2 nichts anderes bestimmt ist.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Dieses Gesetz tritt mit Wirkung vom 1. Januar 2025 in Kraft, soweit in Absatz 2 nichts anderes bestimmt ist.",
+      "value": "Dieses Gesetz tritt mit Wirkung vom 1. Januar 2025 in Kraft, soweit in Absatz 3 nichts anderes bestimmt ist.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 2",
+      "effectiveDate": "2025-01-01"
+    }
+  ]
+}

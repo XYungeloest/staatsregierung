@@ -1423,3 +1423,27 @@ test('mehrere Zeichnungen behalten Ort, Behördenzusatz und Ämter in Quellreihe
   assert.throws(() => parse(annex + block), /Anlage/u);
   assert.throws(() => parse(annex), /Datumszeile/u);
 });
+
+test('Deckblatthülle und Scrollbereich bewahren Gliederung, Tabelle und Zeichnung hinter der Anlage', () => {
+  const kopf = '<p>Staatsanzeiger für den Freistaat Ostdeutschland</p><p>Nr. 98</p>' +
+    '<p>Ausgegeben zu Dresden am 22. Juli 2026</p><p>Inhaltsverzeichnis</p>' +
+    '<table><tr><td>20. Juli 2026</td><td>Bekanntmachung der Versammlung</td><td>Seite 2</td></tr></table>';
+  const inhalt = '<p>Bekanntmachung<br>der Versammlung<br>Vom 20. Juli 2026</p>' +
+    '<p>Im Inhaltsverzeichnis auf Seite 2 wird der Name berichtigt.</p>' +
+    '<h2>Anlage<br>Prüfübersicht</h2><p>Vor der Tabelle</p>';
+  const tabelle = '<table><tr><th colspan="2">Prüfung</th></tr><tr><td>Nord</td><td>Süd</td></tr></table>';
+  const ende = '<p>Nach der Tabelle</p><p>Beispielort, den 20. Juli 2026</p>' +
+    '<p style="text-align:center">Alex Beispiel<br>D E R &nbsp; V O R S I T Z E N D E</p>';
+  const parse = (s, options) => parsePublicationHtml('muster.html', '<!doctype html><html><body>' + s + '</body></html>', options);
+  const einfach = parse(kopf + inhalt + tabelle + ende, { separateSignature: true, signatureAfterAnnex: true });
+  const gekapselt = parse('<section class="kopf ausgabe">' + kopf + '</section>' + inhalt +
+    '<div class="scroll">' + tabelle + '</div>' + ende);
+  assert.deepEqual(gekapselt.body, einfach.body);
+  const tabellen = flatten(gekapselt.body).filter(({ block }) => block.type === 'table');
+  assert.equal(tabellen.length, 1);
+  assert.equal(tabellen[0].block.children.length, 2);
+  assert.equal(gekapselt.body.at(-2).type, 'annex');
+  assert.equal(gekapselt.body.at(-1).type, 'signature');
+  assert.throws(() => parse(kopf + inhalt.replace('Im Inhaltsverzeichnis auf Seite 2', 'Inhaltsverzeichnis') +
+    tabelle + ende, { separateSignature: true, signatureAfterAnnex: true }), /Inhaltsverzeichnis/u);
+});

@@ -1,0 +1,24 @@
+{
+  "correctionAct": "berichtigung-verweisungen-fundstellen-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    1
+  ],
+  "targetSlug": "ostdeutsches-personennahverkehrsgesetz",
+  "targetVersionId": "2026-08-01",
+  "effectiveDate": "2026-08-01",
+  "changeNote": "Ziffer 1. § 2 wurde geändert. Die Überschrift der eingefügten Vorschrift lautet „§ 4a Preisgestaltung“.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraph",
+        "label": "§ 4a"
+      },
+      "field": "title",
+      "equals": "Preisgestaltung"
+    }
+  ],
+  "operations": []
+}

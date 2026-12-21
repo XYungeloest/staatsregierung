@@ -47,10 +47,33 @@
       "label": "OGVBl. 2026 Nr. 46",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 46.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 4 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 124 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 124.html"
     }
   ],
   "affectedByNorms": [
-    "kreis-und-bezirksneuordnungsgesetz"
+    "kreis-und-bezirksneuordnungsgesetz",
+    "haushaltsbegleitgesetz-2027-2028"
   ],
-  "dateNote": "Seit dem 1. August 2026 treten nach Artikel 12 Absatz 1 Nummer 2 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 46 S. 2) an die Stelle der Wörter „Landesdirektion Ostdeutschland“ die Wörter „zuständige Bezirksverwaltung“, soweit nicht eine Ausnahme nach Artikel 12 Absatz 2 greift. Der wiedergegebene Wortlaut der §§ 15, 17, 26 und 31 nennt weiterhin die bisherige Bezeichnung."
+  "dateNote": "Seit dem 1. August 2026 treten nach Artikel 12 Absatz 1 Nummer 2 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 46 S. 2) an die Stelle der Wörter „Landesdirektion Ostdeutschland“ die Wörter „zuständige Bezirksverwaltung“, soweit nicht eine Ausnahme nach Artikel 12 Absatz 2 greift. Der wiedergegebene Wortlaut der §§ 15, 17, 26 und 31 nennt weiterhin die bisherige Bezeichnung.",
+  "editorialResolutions": [
+    {
+      "id": "hbg-2026-inhaltsuebersicht",
+      "status": "resolved-source-conflict",
+      "decisionDate": "2026-12-21",
+      "issue": "Artikel 4 Nummer 1 HBG (OGVBl. 2026 Nr. 124 S. 6–7) ergänzt die Inhaltsübersicht. Die Ausgangsfassung führt sie nicht als eigenen Textblock.",
+      "publishedText": "Vor der Angabe zu Abschnitt 8 wird die folgende Angabe eingefügt: „Abschnitt 7a Bezirksfinanzierung § 22d Zuweisungen an die Bezirke § 22e Ausgleich für übertragene Aufgaben der Bezirke“. Nach der Angabe zu § 35a wird die folgende Angabe eingefügt: „§ 35b Verteilung in den Ausgleichsjahren 2027 und 2028“.",
+      "resolvedApplication": "Die neuen Gliederungsstellen nach Nummer 4 und 6 liefern zugleich die Einträge der Inhaltsübersicht nach Nummer 1 Buchstabe a und b.",
+      "rationale": "Die Inhaltsübersicht wird aus den Überschriften der Vorschriften gebildet. Eine weitere Abschrift würde die Einträge verdoppeln.",
+      "evidence": [
+        "Gesetze/OGVBl. 2026 Nr. 124.html",
+        "Gesetze/OGVBl. 2026 Nr. 124.pdf",
+        "content/normen/finanzausgleichsgesetz/versions/2026-08-01.json"
+      ]
+    }
+  ]
 }

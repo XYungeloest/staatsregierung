@@ -5,24 +5,24 @@
       "zweck": "Gemeinsame Rücklage der frei verfügbaren Mittel, die aus den allgemeinen Rücklagen der Vorgängerländer auf den Freistaat übergegangen sind. Ein Mindestbestand sichert die Zahlungsfähigkeit (Mindestliquidität).",
       "rechtstraeger": "Freistaat Ostdeutschland; Verwaltung durch das Staatssekretariat der Finanzen",
       "rechtsbezuege": [
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 4 Absatz 1", "art": "entwurf" },
-        { "label": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes, Artikel 1 § 3", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 4 Absatz 1", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" },
+        { "label": "Rücklagen- und Fondsneuordnungsgesetz, Artikel 1 § 3", "art": "verkuendet", "normSlug": "ruecklagen-und-fondsneuordnungsgesetz" }
       ],
       "kernhaushaltTitel": [{ "kapitel": "2007", "titel": "35901" }],
-      "status": "entwurf",
-      "statusText": "Entnahme im Regierungsentwurf veranschlagt; sie ist nur nach haushaltsgesetzlicher Bewilligung und bis zur Höhe des festgestellten frei verfügbaren Bestands zulässig."
+      "status": "verkuendet",
+      "statusText": "Entnahme im Haushaltsplan veranschlagt; sie ist nur nach haushaltsgesetzlicher Bewilligung und bis zur Höhe des festgestellten frei verfügbaren Bestands zulässig."
     },
     "liquiditaetsruecklage": {
       "name": "Liquiditätsrücklage",
       "zweck": "Der Liquiditätsrücklage fließt ein nach Entnahmeminderung und Tilgung verbleibender Überschuss zu. Die Entnahmereserve aus dem Versorgungsfonds ist davon getrennt. Sie kommt nur als letztes Mittel und mit Zustimmung des Haushalts- und Finanzausschusses in Betracht.",
       "rechtstraeger": "Freistaat Ostdeutschland; Verwaltung durch das Staatssekretariat der Finanzen",
       "rechtsbezuege": [
-        { "label": "Haushaltsgesetz 2027/2028, § 1 Absatz 2 und § 4 Absatz 5", "art": "entwurf" },
-        { "label": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes, Artikel 1 § 3 Absatz 3", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 4 Absatz 1 und 7", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" },
+        { "label": "Rücklagen- und Fondsneuordnungsgesetz, Artikel 1 § 3 Absatz 3", "art": "verkuendet", "normSlug": "ruecklagen-und-fondsneuordnungsgesetz" }
       ],
       "kernhaushaltTitel": [{ "kapitel": "2007", "titel": "91902" }],
-      "status": "entwurf",
-      "statusText": "Planüberschüsse sind im Regierungsentwurf nicht veranschlagt. Mehreinnahmen und Minderausgaben im Vollzug vermindern vorrangig die Entnahmen aus Rücklagen, Fonds und Sondervermögen und dienen der Tilgung; ein danach verbleibender Überschuss wird der Liquiditätsrücklage zugeführt (§ 4 Absatz 5 des Entwurfs des Haushaltsgesetzes)."
+      "status": "verkuendet",
+      "statusText": "Planüberschüsse sind im Haushaltsplan nicht veranschlagt. Mehreinnahmen und Minderausgaben im Vollzug vermindern vorrangig die Entnahmen aus Rücklagen, Fonds und Sondervermögen und dienen der Tilgung; ein danach verbleibender Überschuss wird der Liquiditätsrücklage zugeführt (§ 4 Absatz 5 des Entwurfs des Haushaltsgesetzes)."
     }
   },
   "arten": {
@@ -31,22 +31,22 @@
       "plural": "Zweckrücklagen",
       "rechtstraeger": "Freistaat Ostdeutschland (Vermögen ohne eigene Rechtspersönlichkeit); Verwaltung durch das Staatssekretariat der Finanzen",
       "rechtsbezuege": [
-        { "label": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes, Artikel 1 § 4 und Anlage 2 (Verwendungsplan)", "art": "entwurf" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 4 Absatz 2", "art": "entwurf" }
+        { "label": "Rücklagen- und Fondsneuordnungsgesetz, Artikel 1 § 4 und Anlage 2 (Verwendungsplan)", "art": "verkuendet", "normSlug": "ruecklagen-und-fondsneuordnungsgesetz" },
+        { "label": "Haushaltsgesetz 2027/2028, § 4 Absatz 2", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
-      "statusText": "Verwendung nach dem Verwendungsplan des Entwurfs. Vor jeder Auszahlung sind Bestand, Verpflichtungen und Liquidität nachzuweisen; die Planbeträge sind keine Bestandsbestätigung.",
-      "rechtsaenderungText": "Die Verwendung setzt die Aufhebung der bisherigen landesrechtlichen Zweckbindung voraus (Artikel 1 § 5 des Entwurfs); die Freigabe bedarf der Zustimmung des Haushalts- und Finanzausschusses."
+      "statusText": "Verwendung nach dem Verwendungsplan in Anlage 2 zum Rücklagenverwendungsgesetz. Vor jeder Auszahlung sind Bestand, Verpflichtungen und Liquidität nachzuweisen; die Planbeträge sind keine Bestandsbestätigung.",
+      "rechtsaenderungText": "Die Verwendung setzt die Aufhebung der bisherigen landesrechtlichen Zweckbindung voraus (Artikel 1 § 5 des Rücklagen- und Fondsneuordnungsgesetzes); die Freigabe bedarf der Zustimmung des Haushalts- und Finanzausschusses."
     },
     "sondervermoegen": {
       "label": "Sondervermögen",
       "plural": "Sondervermögen",
       "rechtstraeger": "Freistaat Ostdeutschland (nicht rechtsfähiges Sondervermögen); Verwaltung durch das Staatssekretariat der Finanzen",
       "rechtsbezuege": [
-        { "label": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes, Artikel 1 § 4 und Anlage 2 (Verwendungsplan)", "art": "entwurf" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 4 Absatz 2", "art": "entwurf" }
+        { "label": "Rücklagen- und Fondsneuordnungsgesetz, Artikel 1 § 4 und Anlage 2 (Verwendungsplan)", "art": "verkuendet", "normSlug": "ruecklagen-und-fondsneuordnungsgesetz" },
+        { "label": "Haushaltsgesetz 2027/2028, § 4 Absatz 2", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
-      "statusText": "Verwendung nach dem Verwendungsplan des Entwurfs. Vor jeder Auszahlung sind Bestand, Verpflichtungen und Liquidität nachzuweisen; die Planbeträge sind keine Bestandsbestätigung.",
-      "rechtsaenderungText": "Die Verwendung setzt die Zusammenführung gleichartiger Finanzierungskreise im Sondervermögen „Öffentliche Infrastruktur Ost“ voraus (Artikel 1 § 4 Absatz 4 des Entwurfs)."
+      "statusText": "Verwendung nach dem Verwendungsplan in Anlage 2 zum Rücklagenverwendungsgesetz. Vor jeder Auszahlung sind Bestand, Verpflichtungen und Liquidität nachzuweisen; die Planbeträge sind keine Bestandsbestätigung.",
+      "rechtsaenderungText": "Die Verwendung setzt die Zusammenführung gleichartiger Finanzierungskreise im Sondervermögen „Öffentliche Infrastruktur Ost“ voraus (Artikel 1 § 4 Absatz 4 des Rücklagen- und Fondsneuordnungsgesetzes)."
     },
     "versorgungsfonds": {
       "label": "Versorgungsfonds",
@@ -54,11 +54,12 @@
       "rechtstraeger": "Freistaat Ostdeutschland (nicht rechtsfähiges Sondervermögen); Verwaltung durch das für Finanzen zuständige Staatssekretariat",
       "rechtsbezuege": [
         { "normSlug": "versorgungsfondsgesetz-ost", "label": "Versorgungsfondsgesetz Ost", "art": "geltend" },
-        { "label": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes, Artikel 2 (Änderung des Versorgungsfondsgesetzes Ost)", "art": "entwurf" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 4 Absatz 3", "art": "entwurf" }
+        { "label": "Rücklagen- und Fondsneuordnungsgesetz, Artikel 2 (Änderung des Versorgungsfondsgesetzes Ost)", "art": "verkuendet", "normSlug": "ruecklagen-und-fondsneuordnungsgesetz" },
+        { "label": "Haushaltsgesetz 2027/2028, § 4 Absatz 3 und 4", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" },
+        { "normSlug": "versorgungspauschalenverordnung", "label": "Versorgungspauschalenverordnung, §§ 1 bis 4 (Bemessung und Anrechnung)", "art": "verkuendet" }
       ],
-      "statusText": "Zweckgleiche Erstattung laufender Versorgungs- und Beihilfeausgaben. Nach dem Entwurf ist sie jährlich der Höhe nach begrenzt und an ein versicherungsmathematisches Gutachten mit Sicherheitsmarge gebunden. Veranschlagt wird sie nur als letztes Mittel in Höhe des Deckungsbedarfs.",
-      "rechtsaenderungText": "Die Erstattung setzt die im Entwurf vorgesehene Änderung des Versorgungsfondsgesetzes Ost voraus; nach der verkündeten Fassung sind Entnahmen erst ab dem 1. Januar 2036 vorgesehen."
+      "statusText": "Für 2027 und 2028 sind keine Erstattungen veranschlagt. Nur als letztes Mittel kommt ein Rückgriff auf das Altvermögen in Betracht. Die Versorgungspauschalen und ihre Erträge bleiben getrennt.",
+      "rechtsaenderungText": "Ab 1. Januar 2027 gelten § 6 Absätze 6 bis 8 des Versorgungsfondsgesetzes Ost und § 4 Absätze 3 bis 5 HG. Vor einer Erstattung sind insbesondere das versicherungsmathematische Gutachten und die haushaltsrechtliche Zulassung erforderlich."
     }
   },
   "fonds": {
@@ -317,7 +318,7 @@
       "zweck": "Rechtsfähige Anstalt für vergesellschaftete Wohnungsbestände; Modernisierungs- und Neubauprogramm.",
       "rechtsbezuege": [
         { "normSlug": "gemeingut-wohnen-gesetz", "label": "Gemeingut-Wohnen-Gesetz", "art": "geltend" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Absatz 1", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 1", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
       "kapitel": ["0704"],
       "gegenbuchung": [
@@ -326,7 +327,7 @@
         { "kapitel": "0704", "titel": "89174" }
       ],
       "projektId": "housing",
-      "status": "beschlussentwurf",
+      "status": "verkuendet",
       "statusText": "Genehmigung des Wirtschaftsplans mit Zuschuss aus dem Kernhaushalt und Eigenmitteln; die Entschädigungsanleihen werden aus eigenen Erträgen bedient."
     },
     "rail": {
@@ -335,10 +336,10 @@
       "zweck": "Anstalt für gemeinwirtschaftliche Verkehrsleistungen; Investitionen in Fahrzeuge, Werkstätten und Infrastruktur.",
       "rechtsbezuege": [
         { "normSlug": "ostdeutsches-eisenbahngesetz", "label": "Ostdeutsches Eisenbahngesetz", "art": "geltend" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Absatz 1", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 1", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
       "kapitel": ["1008", "1009", "1010"],
-      "status": "beschlussentwurf",
+      "status": "verkuendet",
       "statusText": "Die Einzelpläne weisen Ausgaben für die Eisenbahn aus. Sie sind von den Zuführungen im Wirtschaftsplan zu unterscheiden. Projektkredite sind nicht vorgesehen."
     },
     "energy": {
@@ -347,13 +348,13 @@
       "zweck": "Rechtsfähige Anstalt für gemeinwirtschaftliche Energie- und Wärmeversorgung; Wind-, Offshore- und Erneuerbaren-Projekte.",
       "rechtsbezuege": [
         { "normSlug": "landesenergiewerke-gesetz", "label": "Landesenergiewerke-Gesetz", "art": "geltend" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Absatz 1", "art": "entwurf" },
-        { "label": "Haushaltsgesetz 2027/2028, § 8 Absatz 2 (Kreditrahmen)", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 1", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" },
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 2 und § 11 Absatz 6 Landesenergiewerke-Gesetz (Kreditrahmen)", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
       "kapitel": ["0904"],
       "gegenbuchung": [{ "kapitel": "0904", "titel": "83191" }],
       "projektId": "energy",
-      "status": "beschlussentwurf",
+      "status": "verkuendet",
       "statusText": "Der Freistaat leistet eine Eigenkapitalzuführung. Kredite nehmen die Ostdeutsche Energiegesellschaft mbH und ihre Projektgesellschaften ohne Landesbürgschaft auf."
     },
     "bank": {
@@ -362,11 +363,11 @@
       "zweck": "Landesbank des Freistaates mit zusätzlichen Förderaufträgen.",
       "rechtsbezuege": [
         { "normSlug": "ostdeutsches-landesbankgesetz", "label": "Ostdeutsches Landesbankgesetz", "art": "geltend" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Absatz 3", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 3", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
       "kapitel": ["0604"],
       "projektId": "bank",
-      "status": "beschlussentwurf",
+      "status": "verkuendet",
       "statusText": "Der Freistaat hält 75 Prozent. Eine Ausschüttung von 40 Prozent des Vorjahresgewinns setzt den festgestellten Abschluss, die Kapitalprüfung und den Beschluss der Hauptversammlung voraus. Förderentgelte sind gesondert veranschlagt."
     },
     "ho": {
@@ -375,12 +376,12 @@
       "zweck": "Grundversorgung mit Waren des täglichen Bedarfs, insbesondere in unterversorgten Gemeinden.",
       "rechtsbezuege": [
         { "normSlug": "handelsorganisationsgesetz", "label": "Handelsorganisationsgesetz", "art": "geltend" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Absatz 4", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 4", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
       "kapitel": ["0705", "0710", "0711", "0712"],
       "projektId": "ho",
-      "status": "beschlussentwurf",
-      "statusText": "Der Entwurf trennt Stammkapital und Investitionszuschüsse von den Aufträgen zur Regionalversorgung. Überführte Betriebe der Systemgastronomie werden gesondert erfasst."
+      "status": "verkuendet",
+      "statusText": "Der Haushaltsplan trennt Stammkapital und Investitionszuschüsse von den Aufträgen zur Regionalversorgung. Überführte Betriebe der Systemgastronomie werden gesondert erfasst."
     },
     "raw": {
       "name": "Ostdeutsche Rohstoffwerke",
@@ -388,11 +389,11 @@
       "zweck": "Sicherung und Aufbau von Rohstoffvorhaben; Überschüsse dienen zuerst der Vorsorge für Bergbaufolgen und Investitionen.",
       "rechtsbezuege": [
         { "normSlug": "ostdeutsches-rohstoffwerkegesetz", "label": "Ostdeutsches Rohstoffwerkegesetz", "art": "geltend" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Absatz 1", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 1", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
       "kapitel": ["0706"],
       "projektId": "raw",
-      "status": "beschlussentwurf",
+      "status": "verkuendet",
       "statusText": "Investitionszuschüsse aus dem Kernhaushalt nach Projektzahlungsplänen."
     },
     "land": {
@@ -404,7 +405,7 @@
       ],
       "kapitel": ["1903"],
       "projektId": "land",
-      "status": "beschlussentwurf",
+      "status": "verkuendet",
       "statusText": "Zuführungen aus dem Kernhaushalt nach Projektzahlungsplänen."
     },
     "interflug": {
@@ -413,11 +414,11 @@
       "zweck": "Gemeinwirtschaftliche Luftverkehrsaufgaben, insbesondere Waldbrandbekämpfung aus der Luft.",
       "rechtsbezuege": [
         { "normSlug": "interflug-gesetz", "label": "Interflug-Gesetz", "art": "geltend" },
-        { "label": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Absatz 1", "art": "entwurf" }
+        { "label": "Haushaltsgesetz 2027/2028, § 10 Absatz 1", "art": "verkuendet", "normSlug": "haushaltsgesetz-2027-2028" }
       ],
       "kapitel": ["1004"],
       "projektId": "interflug",
-      "status": "beschlussentwurf",
+      "status": "verkuendet",
       "statusText": "Investitionszuschüsse nach Projektzahlungsplänen; Fälligkeitsplan und Zahlungsstand des Vertrags über die Löschflugzeuge werden bis zum 31. März 2027 festgestellt."
     },
     "commercial-air": {
@@ -429,7 +430,7 @@
       ],
       "kapitel": [],
       "status": "option",
-      "statusText": "Option ohne Finanzierung im Regierungsentwurf; der Wirtschaftsplan weist keine Werte aus."
+      "statusText": "Option ohne Finanzierung im Haushaltsplan; der Wirtschaftsplan weist keine Werte aus."
     }
   }
 }

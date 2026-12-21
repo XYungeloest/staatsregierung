@@ -484,7 +484,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     <div class="section-header"><h2 id="dienstrecht">Gesetz zur Neuordnung des öffentlichen Dienstrechts</h2></div>
     <div class="hh-entwurfshinweis" role="note" aria-label="Inkrafttreten und Begleitgesetz">
       <p><strong>Das Gesetz vom 14. Dezember 2026 wurde im OGVBl. 2026 Nr. 100 verkündet und tritt am 1. Januar 2027 in Kraft.</strong></p>
-      <p>Der <a class="inline-link" href={getBudgetPeriodPageUrl(id, 'downloads') + '#vorlage-dienstrechtliches-begleitgesetz'}>Entwurf des Dienstrechtlichen Begleitgesetzes</a> ist eine eigene Vorlage. Die Artikel 1 und 2 zur ergänzenden Besoldung und zum Besoldungsrecht sollen mit Wirkung vom 1. Januar 2027 gelten. Für die übrigen Vorschriften ist der Tag nach der Verkündung vorgesehen.</p>
+      <p>Das <a class="inline-link" href={getNormUrl('dienstrechtliches-begleitgesetz-2027-2028')}>Dienstrechtliche Begleitgesetz</a> wurde am 21. Dezember 2026 verkündet. Artikel 3 und 4 treten am 22. Dezember in Kraft, die Artikel 1 und 2 zur ergänzenden Besoldung und zum Besoldungsrecht am 1. Januar 2027.</p>
     </div>
 
     {overlay.reformpunkte.length > 0 ? (
@@ -576,7 +576,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
       </table>
     </DataTableFrame>
 
-    <h3 class="hh-unterueberschrift">Im Regierungsentwurf veranschlagte Wirkung</h3>
+    <h3 class="hh-unterueberschrift">Im Haushaltsplan veranschlagte Wirkung</h3>
     <p class="hh-fliesstext">Die Übersicht zeigt, wie sich das neue Dienstrecht auf die Ausgaben für Bezüge und Versorgung auswirkt. Niedrigere Bezüge verringern zugleich die Einnahmen des Freistaates aus der Lohnsteuer. Negative Beträge zeigen eine Entlastung des Haushalts.</p>
     <TimeSeriesChart
       id="dienstrecht-wirkung-diagramm"
@@ -868,7 +868,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     {fondsErstattung.length > 0 ? (
       <>
         <h3 class="hh-unterueberschrift">Erstattung aus dem Versorgungsfonds Ost</h3>
-        <p class="hh-fliesstext">Der Regierungsentwurf sieht in beiden Haushaltsjahren keine Erstattung aus dem Versorgungsfonds Ost vor. Die Obergrenze gilt für die dem Fonds zugeordneten Jahrgänge. Ein Rückgriff als letztes Mittel setzt die Änderung des Fondsrechts, die Kapitaldeckung und die Einwilligung des Haushalts- und Finanzausschusses voraus.</p>
+        <p class="hh-fliesstext">Der Haushaltsplan sieht in beiden Haushaltsjahren keine Erstattung aus dem Versorgungsfonds Ost vor. Die Obergrenze gilt für die dem Fonds zugeordneten Jahrgänge. Ein Rückgriff als letztes Mittel setzt die Änderung des Fondsrechts, die Kapitaldeckung und die Einwilligung des Haushalts- und Finanzausschusses voraus.</p>
         <DataTableFrame
           id="versorgungsfonds"
           label="Erstattung aus dem Versorgungsfonds Ost"

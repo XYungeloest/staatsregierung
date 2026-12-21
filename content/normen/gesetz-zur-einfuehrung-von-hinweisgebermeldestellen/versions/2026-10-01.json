@@ -35,7 +35,7 @@
                     {
                       "type": "subparagraph",
                       "label": "(1)",
-                      "text": "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten haben eine interne Meldestellen einzurichten. Kommunale Gebietsverbände können sich zur Erfüllung ihrer Aufgabe nach Satz 1 zusammenschließen.",
+                      "text": "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten haben eine interne Meldestelle einzurichten. Kommunale Gebietsverbände können sich zur Erfüllung ihrer Aufgabe nach Satz 1 zusammenschließen.",
                       "level": 0,
                       "listId": "on3gkoot8q8",
                       "numberingStyle": "decimal",
@@ -91,7 +91,7 @@
                   "children": [
                     {
                       "type": "paragraphText",
-                      "text": "Die Landkreise errichten nach § 71b Absatz 2 und 3 entsprechend Hinweisgeberstellen.”"
+                      "text": "Die Landkreise errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”"
                     }
                   ]
                 }
@@ -120,7 +120,7 @@
               "children": [
                 {
                   "type": "paragraphText",
-                  "text": "Die Bezirke errichten nach § 71b Absatz 2 und 3 entsprechend Hinweisgeberstellen.”"
+                  "text": "Die Bezirke errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”"
                 }
               ]
             }
@@ -138,6 +138,66 @@
           "text": "Dieses Gesetz tritt am ersten Tag des ersten Monats nach Verkündung in Kraft."
         }
       ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sha256": "4b4e7756220ba1d11ba428a5762f9bee43e0c0fccd24df004a31b747da4cc919",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.pdf",
+      "sha256": "ea5748855f227bf77361e640553b5ceba9242d0fa8d068f885b3cebee0e11c3f",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 120.html"
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4): Ziffer 17. Die Jahreszahl in der Datumszeile lautet 2026. Das bereits vollständige Datum der Lesefassung bleibt bestehen. Ziffer 18. In Nummer 72 muss es auf Seite 2 in Artikel 1 in § 71h Absatz 1 Satz 1 statt „eine interne Meldestellen“ richtig „eine interne Meldestelle“ heißen. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-10-01."
+    },
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3): Ziffer 4. In Nummer 72 muss es auf Seite 3 in Artikel 2 in § 60a der Landkreisordnung und in Artikel 3 in § 24a der Bezirksordnung jeweils statt „nach § 71b Absatz 2 und 3“ richtig „nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung“ heißen. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-10-01."
     }
   ]
 }

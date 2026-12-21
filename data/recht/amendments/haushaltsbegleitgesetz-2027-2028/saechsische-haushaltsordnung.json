@@ -1,0 +1,65 @@
+{
+  "amendmentAct": "haushaltsbegleitgesetz-2027-2028",
+  "effectiveDate": "2026-12-22",
+  "versionId": "2026-12-22",
+  "amendmentCitation": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 124 S. 2)",
+  "resultCitation": "Ostdeutsche Haushaltsordnung in der Fassung der Bekanntmachung vom 10. April 2001 (SächsGVBl. S. 153), geändert durch Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 124 S. 2)",
+  "changeNote": "Kreditaufnahme, Ausnahmebeschluss und Zuständigkeit der Volkskammer nach § 18 neu geregelt.",
+  "commandCoverage": [
+    "Artikel 2 Nummer 1",
+    "Artikel 2 Nummer 2",
+    "Artikel 2 Nummer 3"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 124 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 124.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "8332d87b417456c34cfcf3c8ff8a19871c3d21b7b04a541826dbd3592a65c6e3",
+      "source": "Gesetze/OGVBl. 2026 Nr. 124.html",
+      "sourceProvision": "Artikel 2 Nummer 1",
+      "effectiveDate": "2026-12-22",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 18"
+      },
+      "value": "Abweichend von Absatz 1 ist eine Kreditaufnahme zur Deckung von Ausgaben nur zulässig"
+    },
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "e452de4bec56e7865260dc0449995573395b37bd7d24e05bf29ae2263dc87fe5",
+      "source": "Gesetze/OGVBl. 2026 Nr. 124.html",
+      "sourceProvision": "Artikel 2 Nummer 2",
+      "effectiveDate": "2026-12-22",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2a)",
+        "parentLabel": "§ 18"
+      },
+      "value": "Voraussetzung für die Aufnahme von Krediten ist die haushaltsgesetzliche Ermächtigung nach Absatz 7 Satz 1 Nummer 1. In den Fällen des Absatzes 2 bedarf die Feststellung der Ausnahme eines Beschlusses der Volkskammer."
+    },
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "6e0d6a8d264aaba1fb242bd1d41a4e11b3e9400eee15dffd20735946a86f70a5",
+      "source": "Gesetze/OGVBl. 2026 Nr. 124.html",
+      "sourceProvision": "Artikel 2 Nummer 3",
+      "effectiveDate": "2026-12-22",
+      "target": {
+        "type": "subparagraph",
+        "label": "(6)",
+        "parentLabel": "§ 18"
+      },
+      "value": "Bei einer Kreditaufnahme gemäß Absatz 2 Nummer 1 erfolgt die Rückführung der Kredite aus konjunkturellen Steuermehreinnahmen zeitnah, spätestens innerhalb von acht Jahren. Bei einer Kreditaufnahme gemäß Absatz 2 Nummer 2 erfolgt die Rückführung der Kredite spätestens innerhalb von acht Jahren auf der Grundlage eines verbindlichen Tilgungsplans. Der Tilgungsplan wird durch das Staatsministerium der Finanzen aufgestellt und durch die Volkskammer als Gesetz beschlossen."
+    }
+  ]
+}

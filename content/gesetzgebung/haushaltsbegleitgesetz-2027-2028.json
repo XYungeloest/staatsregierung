@@ -5,13 +5,19 @@
   "documentNumber": "08/50",
   "initiator": "Staatsrat",
   "introducedOn": "2026-12-17",
-  "stage": "eingebracht",
-  "statusLabel": "Am 17. Dezember 2026 eingebracht. Der Entwurf regelt den kommunalen Finanzausgleich und sieht einen eigenen Finanzausgleich für die Bezirke vor.",
+  "stage": "verkuendet",
+  "statusLabel": "Am 21. Dezember 2026 unverändert beschlossen und verkündet. Das Gesetz gilt ab 22. Dezember 2026. Das Haushaltsdurchführungsgesetz tritt mit Ablauf des 31. Dezember 2028 außer Kraft.",
   "sources": [
     {
       "label": "Drucksache 08/50",
       "kind": "drucksache",
       "localSource": "content/haushalt/2027-2028/drucksachen/Haushaltsbegleitgesetz.pdf",
+      "availability": "local"
+    },
+    {
+      "label": "OGVBl. 2026 Nr. 124",
+      "kind": "verkuendung",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 124.html",
       "availability": "local"
     }
   ],
@@ -21,5 +27,13 @@
   "relatedMinistries": [
     "kapitalakkumulation-des-fiskus"
   ],
-  "relatedNorms": []
+  "relatedNorms": [
+    "haushaltsbegleitgesetz-2027-2028",
+    "haushaltsdurchfuehrungsgesetz-2027-2028",
+    "finanzausgleichsmassengesetz-2027-2028"
+  ],
+  "decidedOn": "2026-12-21",
+  "promulgatedOn": "2026-12-21",
+  "effectiveOn": "2026-12-22",
+  "publicationSlug": "ogvbl-2026-124"
 }

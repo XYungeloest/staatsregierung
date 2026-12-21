@@ -1,0 +1,63 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    8
+  ],
+  "targetSlug": "erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr",
+  "targetVersionId": "2026-03-23",
+  "effectiveDate": "2026-03-24",
+  "changeNote": "Ziffer 8. In Nummer 29 muss es in Artikel 1 auf Seite 2 in Nummer 1 statt „Ostdeutsche Personennahverkehrsgesetz“ richtig „Ostdeutsches Personennahverkehrsgesetz“ und auf Seite 3 in Nummer 5 statt „Schienenersonennahverkehr“ richtig „Schienenpersonennahverkehr“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "(Ostdeutsches Personennahverkehrsgesetz – ÖPNVG)”"
+      },
+      "field": "text",
+      "equals": "(Ostdeutsches Personennahverkehrsgesetz – ÖPNVG)”"
+    },
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Planung, Organisation und Ausgestaltung des öffentlichen Personennahverkehrs ist eine Aufgabe der Daseinsvorsorge. Aufgabenträger für den Schienenpersonennahverkehr ist das zuständige Staatsministerium. Für den übrigen Personen- nahverkehr sind die Bezirke Aufgabenträger.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "equals": "Die Planung, Organisation und Ausgestaltung des öffentlichen Personennahverkehrs ist eine Aufgabe der Daseinsvorsorge. Aufgabenträger für den Schienenpersonennahverkehr ist das zuständige Staatsministerium. Für den übrigen Personen- nahverkehr sind die Bezirke Aufgabenträger."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "(Ostdeutsche Personennahverkehrsgesetz – ÖPNVG)”"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "(Ostdeutsche Personennahverkehrsgesetz – ÖPNVG)”",
+      "value": "(Ostdeutsches Personennahverkehrsgesetz – ÖPNVG)”",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 8",
+      "effectiveDate": "2026-03-24"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Planung, Organisation und Ausgestaltung des öffentlichen Personennahverkehrs ist eine Aufgabe der Daseinsvorsorge. Aufgabenträger für den Schienenersonennahverkehr ist das zuständige Staatsministerium. Für den übrigen Personen- nahverkehr sind die Bezirke Aufgabenträger.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die Planung, Organisation und Ausgestaltung des öffentlichen Personennahverkehrs ist eine Aufgabe der Daseinsvorsorge. Aufgabenträger für den Schienenersonennahverkehr ist das zuständige Staatsministerium. Für den übrigen Personen- nahverkehr sind die Bezirke Aufgabenträger.",
+      "value": "Die Planung, Organisation und Ausgestaltung des öffentlichen Personennahverkehrs ist eine Aufgabe der Daseinsvorsorge. Aufgabenträger für den Schienenpersonennahverkehr ist das zuständige Staatsministerium. Für den übrigen Personen- nahverkehr sind die Bezirke Aufgabenträger.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 8",
+      "effectiveDate": "2026-03-24"
+    }
+  ]
+}

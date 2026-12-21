@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    12
+  ],
+  "targetSlug": "hochgeschwindigkeitsluftfahrt-standortgesetz",
+  "targetVersionId": "2026-07-21",
+  "effectiveDate": "2026-07-21",
+  "changeNote": "Ziffer 12. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Fächen“ ist durch „Flächen“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "text": "der Standort Leipzig/Halle der Flughafen Leipzig/Halle einschließlich der für ein Vorhaben nach Nummer 1 erforderlichen oder geeigneten angrenzenden Flächen,",
+        "label": "2."
+      },
+      "field": "text",
+      "equals": "der Standort Leipzig/Halle der Flughafen Leipzig/Halle einschließlich der für ein Vorhaben nach Nummer 1 erforderlichen oder geeigneten angrenzenden Flächen,"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "der Standort Leipzig/Halle der Flughafen Leipzig/Halle einschließlich der für ein Vorhaben nach Nummer 1 erforderlichen oder geeigneten angrenzenden Fächen,",
+        "label": "2."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "der Standort Leipzig/Halle der Flughafen Leipzig/Halle einschließlich der für ein Vorhaben nach Nummer 1 erforderlichen oder geeigneten angrenzenden Fächen,",
+      "value": "der Standort Leipzig/Halle der Flughafen Leipzig/Halle einschließlich der für ein Vorhaben nach Nummer 1 erforderlichen oder geeigneten angrenzenden Flächen,",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 12",
+      "effectiveDate": "2026-07-21"
+    }
+  ]
+}

@@ -20,6 +20,12 @@ const OFFICE_SMALL_WORDS = new Set([
   'auf', 'bei', 'mit', 'von', 'vom', 'zu', 'zur', 'zum', 'als', 'beim',
 ]);
 const PAGE_FURNITURE_PATTERN = /^(?:Seite\s*\d*|(?:OABl|OGVBl|StAnzO|OVertrBl|GMBl)\.\s*(?:Nr\.\s*\d+\s+)?\d{1,2}\.\s*\p{L}+\s+\d{4}(?:\s+Seite\s*\d*)?)$/u;
+// Ein Seitenverweis auf das Inhaltsverzeichnis ist selbst Normtext. Eine eigene
+// Inhaltsverzeichniszeile und sonstige Einsprengsel bleiben unzulässig.
+export function withoutTocPageReferences(text) {
+  return text.replace(/\bim Inhaltsverzeichnis auf Seite (?=\d)/giu, 'auf Seite ');
+}
+
 const CONTAMINATION_PATTERN = /data:image|;base64,|@font-face|@import\s+url|<style|Inhaltsverzeichnis|Nichtamtliches Inhaltsverzeichnis/iu;
 const QUOTE_TRIGGER_PATTERN = /(?:(?:wird|werden)\s+(?:wie folgt|durch folgende|durch die nachstehende)\s+(?:neu\s*)?(?:gefasst|eingefügt)|(?:wird|werden)\s+[^:]*?(?:eingefügt|angefügt|vorangestellt|(?:neu\s*)?gefasst)|(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Fassung|Anlage|Satz|Sätze|Wortlaut|Lernbereich|Abschnitt|Absatz|Absätze|Nummer|Nummern|Buchstabe|Buchstaben)\s+(?:ersetzt|abgelöst)|(?:erhält|erhalten)\s+folgende\s+(?:Bezeichnung|Fassung)|(?:wird|werden)\s+wie\s+folgt\s+ersetzt|(?:wird|werden)\s+ersetzt\s+durch)\s*:\s*$/iu;
 const AMENDMENT_REFERENCE_PATTERN = /\b(?:wird|werden)\b[^:]*\b(?:geändert|aufgehoben|ersetzt|gefasst|eingefügt|angefügt|verschoben|umbenannt)\b\s*:?\s*$/iu;
@@ -665,7 +671,15 @@ function validateTableGrid(table, fileName) {
 }
 
 function flowNodes(body) {
-  return elementChildren(body).filter((node) => !['script', 'style', 'link', 'meta', 'img', 'hr'].includes(node.tagName));
+  // Nur die Präsentationshüllen des Ausgabenkopfs und der breiten Tabellen öffnen.
+  // Gliederung, Listen, Tabellenzellen und Inline-Auszeichnung bleiben unberührt.
+  return elementChildren(body).flatMap((node) => {
+    if (['script', 'style', 'link', 'meta', 'img', 'hr'].includes(node.tagName)) return [];
+    const classes = (attrs(node).class ?? '').split(/\s+/u);
+    if ((node.tagName === 'section' && classes.includes('ausgabe'))
+      || (node.tagName === 'div' && classes.includes('scroll'))) return flowNodes(node);
+    return [node];
+  });
 }
 
 function nestedFlowNodes(container, output = []) {
@@ -799,7 +813,7 @@ function joinWrappedLines(tokens) {
 // tieferen Einzug deren Unterpunkt, und ein angeführter Wortlaut reicht bis zum schließenden
 // Anführungszeichen. Ein Änderungsbefehl „… durch die folgende Nummer 2 ersetzt:“ nennt die
 // Bezeichnung der Neufassung zwischen Gliederungswort und Verb.
-const FLAT_OUTLINE_QUOTE_TRIGGER_PATTERN = /(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Nummer|Nummern|Buchstabe|Buchstaben|Ziffer|Ziffern|Absatz|Absätze|Satz|Sätze|Anlage)\s+[\p{L}\d.]+\s+ersetzt\s*:\s*$/iu;
+const FLAT_OUTLINE_QUOTE_TRIGGER_PATTERN = /(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Nummer|Nummern|Buchstabe|Buchstaben|Ziffer|Ziffern|Absatz|Absätze|Satz|Sätze|Anlage|§)\s+[\p{L}\d.]+\s+ersetzt\s*:\s*$/iu;
 
 function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, letterHeadings = false } = {}) {
   const counters = new Map();
@@ -1624,6 +1638,8 @@ function groupAmendmentQuotes(tokens) {
     const flatQuote = token.flatOutline && opensQuotation(tokens[index + 1]);
     while (end < tokens.length) {
       const candidate = tokens[end];
+      if (flatQuote && sawContent && endsAmendmentQuote(tokens[end - 1]) &&
+        candidate.kind === 'listItem' && !opensQuotation(candidate)) break;
       if (flatQuote && sawContent && !tokens.slice(index + 1, end).some(endsAmendmentQuote)) {
         if (outerStructure && isNextStructureSibling(candidate, outerStructure)) break;
         end += 1;
@@ -2433,7 +2449,7 @@ function validateBody(fileName, title, body, { acceptedSequenceIssues = [] } = {
     throw new NormHtmlParseError(fileName, `„${title}“ enthält keine erkennbare äußere Gliederung`);
   }
   const bodyText = flat.map(({ block }) => `${block.label ?? ''} ${block.title ?? ''} ${block.text ?? ''}`).join(' ');
-  const contamination = bodyText.match(CONTAMINATION_PATTERN)?.[0];
+  const contamination = withoutTocPageReferences(bodyText).match(CONTAMINATION_PATTERN)?.[0];
   if (contamination) throw new NormHtmlParseError(fileName, `Kopf-, Fuß-, CSS-, Bild- oder Signaturdaten sind in den Normkörper von „${title}“ geraten (${contamination})`);
   const spaced = flat.find(({ block }) => block.type !== 'signature' &&
     ['label', 'title', 'text'].some((field) => hasSpacedLetters(block[field])));
@@ -2538,7 +2554,7 @@ function separateSignature(nodes, css, fileName, { signatureAfterAnnex = false }
   for (const line of lines) {
     if (isSpacedOfficeLine(line) || (hasSpacedLetters(line) && /^(?:DER|DIE|DAS)\s+\p{Lu}{2,}/u.test(collapseSpacedLetters(line)))) {
       append([line]);
-    } else if (result.length && !names.length && isSpacedOfficeContinuation(line)) {
+    } else if (result.length && !names.length && (isSpacedOfficeContinuation(line) || /^und \p{Lu}{2,}/u.test(collapseSpacedLetters(line)))) {
       result.at(-1).officeParts.push(line);
     } else {
       names.push(line);
@@ -2878,7 +2894,8 @@ function nestFlatLetterParagraphs(blocks) {
   for (let index = 0; index < blocks.length; index += 1) {
     const owner = blocks[index];
     let current = owner.type === 'item' ? owner.children?.at(-1) : null;
-    if (current && letterValue(current.label) && blocks[index + 1]?.type === 'paragraphText') {
+    if (current && letterValue(current.label) && (blocks[index + 1]?.type === 'paragraphText'
+      || letterValue(blocks[index + 1]?.label) === letterValue(current.label) + 1)) {
       while (index + 1 < blocks.length) {
         const next = blocks[index + 1];
         if (next.type === 'paragraphText') {
@@ -2900,7 +2917,18 @@ function nestFlatLetterParagraphs(blocks) {
 export function parsePublicationHtml(fileName, html, options = {}) {
   const classification = classifyHtmlSource(fileName, html);
   if (classification.kind !== 'publication') throw new NormHtmlParseError(fileName, `Quelle ist kein Verkündungsblatt (${classification.reason})`);
-  const { nodes, css } = parsedDocument(fileName, html);
+  const { nodes, css, body: sourceBody } = parsedDocument(fileName, html);
+  // Bei Ausgaben mit eigenem Deckblatt folgt die Zeichnung ggf. erst nach den Anlagen.
+  if (elementChildren(sourceBody, 'section').some((node) => attrs(node).class?.split(/\s+/u).includes('ausgabe'))) {
+    const signature = nodes.findLastIndex((node) => node.tagName === 'p' && SIGNATURE_PATTERN.test(textOf(node)));
+    const annex = nodes.findIndex((node) => /^h[1-6]$/u.test(node.tagName) && parseHtmlStructureMarker(textOf(node))?.type === 'annex');
+    options = {
+      ...options,
+      flatPrintedOutline: !nodes.some((node) => ['ol', 'ul'].includes(node.tagName)),
+      separateSignature: true,
+      signatureAfterAnnex: annex >= 0 && signature > annex,
+    };
+  }
   if (classification.publication === 'GMBl.') {
     return parseFederalMinisterialGazette(fileName, nodes, css, classification);
   }

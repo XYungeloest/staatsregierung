@@ -93,8 +93,18 @@ Die PDF-Originale einer eingebrachten Fassung stehen unter
 `content/haushalt/<periode>/drucksachen/`. Das Verzeichnis `drucksachen.json` ordnet jede Datei
 einer Drucksache zu und enthält Dokumentart, Titel, Seitenzahl und SHA-256. Das Einbringungsdatum
 muss mit `freigabe.eingebrachtAm` im Periodenregister übereinstimmen. Diese PDFs ersetzen den
-gesamten PDF-Satz der Aufstellung. Der Import fällt bei fehlenden Originalen in der parlamentarischen
-Beratung mit Fehler aus. Seiten, Suchindex und Datenpaket lesen dasselbe Verzeichnis.
+gesamten PDF-Satz der Aufstellung. Auch nach der Verkündung bleibt die vollständige Einbringungsfassung
+Pflichtbestand. Die historischen Adressen und die Prüfsummen bleiben erhalten.
+
+Die amtliche Beilage liegt je Periode getrennt in `verkuendung/`. Das gemeinsame Verzeichnis
+`verkuendung.json` bindet Ausgabe, Norm, Reihenfolge, Rechtscharakter, PDF-Seiten und beide
+Originale mit SHA-256. Die nachrichtliche Beilage steht außerhalb der Anlagen zu § 1. OstRecht
+stellt PDFs bytegleich bereit. Für die HTML-Leseansicht wird nur die geprüfte Text- und Tabellenstruktur
+statisch aufbereitet. Die Ausgabeseite und § 1 führen zum Katalog. Das Haushaltsportal verwendet
+dieselben Verweise für Downloads, Einzelpläne und Datenpaket. `haushalt:check` gleicht die
+Einzelplansummen, die Titel je Kapitel, die Funktionen und die Jahresansätze mit dem Snapshot ab.
+Die Verpflichtungsermächtigungen werden je Titel und Jahr über die Vorhaben in Anlage 5 summiert.
+Abweichende Fundstellen im Rechenstand bleiben für den Hashabgleich als `titelreferenz` erhalten.
 
 Für den lokalen Import dieser Fassung benötigt `haushalt:sync` zusätzlich `pdftotext` aus Poppler.
 Es prüft Struktur und lesbaren Text getrennt, gleicht die Drucksachennummern und Seitenzahlen ab

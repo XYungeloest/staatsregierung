@@ -1,0 +1,29 @@
+{
+  "amendmentAct": "ruecklagen-und-fondsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "amendmentCitation": "Artikel 5 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "resultCitation": "Generationenfonds-Zuführungsverordnung vom 13. Dezember 2012 (SächsGVBl. S. 725, 734)",
+  "changeNote": "Aufhebung zum 1. Januar 2027 durch Artikel 5 Nummer 2 des Rücklagen- und Fondsneuordnungsgesetzes.",
+  "commandCoverage": [
+    "Artikel 5 Nummer 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 5 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "repealLaw",
+      "expectedMatches": 1,
+      "expectedHash": "f1f2aa12a6b3f24026002119aaea956ce04880da8b82b679b5d4b41dd624f769",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 5 Nummer 2",
+      "effectiveDate": "2027-01-01"
+    }
+  ],
+  "repealsLaw": true
+}

@@ -1,0 +1,56 @@
+{
+  "amendmentAct": "dienstrechtliches-begleitgesetz-2027-2028",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+  "resultCitation": "Ostdeutsches Besoldungsgesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 1005), das zuletzt durch die Artikel 1 und 3 des Gesetzes vom 6. Juli 2023 (SächsGVBl. S. 467) geändert worden ist, geändert durch Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+  "changeNote": "Berechnung nach dem Ergänzungsbesoldungsgesetz und Grundbetrag A 5 für Anwärter:innen der Besoldungsordnung O. Artikel 5 Absatz 2 schließt eine Minderung für Zeiten vor der Verkündung aus.",
+  "commandCoverage": [
+    "Artikel 2 Nummer 1",
+    "Artikel 2 Nummer 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "3f417f140e91228a1fc375897319b40b8b5559f274a005a47ef256bc265b6c96",
+      "source": "Gesetze/OGVBl. 2026 Nr. 128.html",
+      "sourceProvision": "Artikel 2 Nummer 1",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "parentLabel": "§ 42a"
+      },
+      "value": "Ist die Besoldung unter Berücksichtigung der persönlichen und familiären Verhältnisse nicht amtsangemessen, besteht ein Anspruch auf ergänzende Besoldung in der zur Sicherung der Anforderungen des Artikels 33 Absatz 5 des Grundgesetzes erforderlichen Höhe. Die Festsetzung erfolgt durch die Bezügestelle; die Berechnung richtet sich nach dem Ergänzungsbesoldungsgesetz."
+    },
+    {
+      "op": "replaceProvision",
+      "expectedMatches": 1,
+      "expectedHash": "e1c100d4715cbc01a32cbe129a90620f2a011129c7a2413554c0c6924b5169fb",
+      "source": "Gesetze/OGVBl. 2026 Nr. 128.html",
+      "sourceProvision": "Artikel 2 Nummer 2",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 72"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "text": "Der Anwärtergrundbetrag bemisst sich nach der Anlage 9. Soweit der Vorbereitungsdienst auf ein Amt der Besoldungsordnung O vorbereitet, gilt der in Anlage 9 für das Eingangsamt A 5 bestimmte Grundbetrag.",
+        "children": []
+      }
+    }
+  ],
+  "sameDayOrder": 2
+}

@@ -46,7 +46,34 @@
       "verifiedAt": "2026-08-28",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 39.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
     }
   ],
-  "dateNote": "Am 24. März 2026 verkündet; nach § 6 Absatz 1 am Tag nach der Verkündung, also am 25. März 2026, in Kraft getreten. Nach § 6 Absatz 2 tritt die Verordnung, soweit sie nicht verlängert wird, am ersten Tag des sechsten Monats nach Inkrafttreten außer Kraft, also am 1. September 2026. Eine Verlängerung ist nicht verkündet."
+  "dateNote": "Am 24. März 2026 verkündet; nach § 6 Absatz 1 am Tag nach der Verkündung, also am 25. März 2026, in Kraft getreten. Nach § 6 Absatz 2 tritt die Verordnung, soweit sie nicht verlängert wird, am ersten Tag des sechsten Monats nach Inkrafttreten außer Kraft, also am 1. September 2026. Eine Verlängerung ist nicht verkündet.",
+  "affectedByNorms": [
+    "berichtigung-schreibfehler-datumsangaben-2026"
+  ]
 }

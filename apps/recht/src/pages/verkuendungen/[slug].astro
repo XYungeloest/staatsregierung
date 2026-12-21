@@ -1,4 +1,6 @@
 ---
+import Haushaltsbeilage from '@ostrecht/shared/components/Haushaltsbeilage.astro';
+import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import { lawSiteConfig } from '@ostrecht/shared/config/site.ts';
 import LawLayout from '../../layouts/LawLayout.astro';
 import {
@@ -129,6 +131,7 @@ const issuePages = formatIssuePageRange(publication);
         </table>
       </div>
       <p class="r-caption r-issue__note">Verknüpfte Vorschriften führen zur geltenden oder zur durch diese Veröffentlichung entstandenen Fassung.</p>
+      {publication.slug === haushaltsplan.publication && <Haushaltsbeilage />}
     </section>
 
     <aside class="r-research__aside" aria-label="Ausgabe und Quellen">

@@ -36,6 +36,7 @@ interface ChangeMarkContext {
 }
 
 interface Props {
+  planUrl?: string;
   blocks: NormBodyBlock[];
   path?: number[];
   references?: TextLinkReference[];
@@ -61,6 +62,7 @@ type BlockRun =
   | { kind: 'signatures'; items: Array<{ block: NormBodyBlock; index: number }> };
 
 const {
+  planUrl,
   blocks,
   path = [],
   references = [],
@@ -214,6 +216,7 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
                       </span>
                     </div>
                     <div id={`${anchorId}-inhalt`} class="norm-unit__body">
+                      {planUrl && block.label === '§ 1' && <p><a href={planUrl}>Zum Gesamtplan, zu den Einzelplänen und Anlagen des Haushaltsplans</a></p>}
                       {block.children && block.children.length > 0 ? (
                         <Astro.self blocks={block.children} path={currentPath} references={references} headingLevel={childHeadingLevel} anchorMap={anchorMap} unit={unitContext(anchorId, block)} usedIds={usedIds} changes={changes} enactedLinks={enactedLinks} />
                       ) : null}

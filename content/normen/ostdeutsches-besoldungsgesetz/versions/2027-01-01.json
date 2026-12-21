@@ -4,9 +4,21 @@
   "validFrom": "2027-01-01",
   "validTo": null,
   "isCurrent": true,
-  "citation": "Ostdeutsches Besoldungsgesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 1005), zuletzt geändert durch Artikel 3 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100 S. 2)",
-  "changeNote": "Änderungen nach Artikel 4 Absatz 3 des Gesetzes vom 13. November 2026. Besoldungsordnung O eingeführt, Übergang für die Besoldungsordnungen A und B und familienbezogene Leistungen geregelt sowie die Anlagen 5, 6 und 9 ersetzt und die Anlagen 11 und 12 eingefügt.",
+  "citation": "Ostdeutsches Besoldungsgesetz, geändert durch Artikel 4 Absatz 3 des Gesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 99 S. 2)",
+  "changeNote": "Besoldungsordnung O eingeführt, Übergang für die Besoldungsordnungen A und B und familienbezogene Leistungen geregelt sowie die Anlagen 5, 6 und 9 ersetzt und die Anlagen 11 und 12 eingefügt. Berechnung nach dem Ergänzungsbesoldungsgesetz und Grundbetrag A 5 für Anwärter:innen der Besoldungsordnung O. Artikel 5 Absatz 2 schließt eine Minderung für Zeiten vor der Verkündung aus. Änderungen nach Artikel 4 Absatz 3 des Gesetzes vom 13. November 2026.",
   "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "OGVBl. 2026 Nr. 100, Artikel 3",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html"
+    },
     {
       "kind": "amendment-source",
       "label": "OGVBl. 2026 Nr. 99, Artikel 4 Absatz 3",
@@ -15,9 +27,27 @@
     },
     {
       "kind": "amendment-source",
-      "label": "OGVBl. 2026 Nr. 100, Artikel 3",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
       "availability": "versioned",
-      "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sha256": "4b4e7756220ba1d11ba428a5762f9bee43e0c0fccd24df004a31b747da4cc919",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.pdf",
+      "sha256": "ea5748855f227bf77361e640553b5ceba9242d0fa8d068f885b3cebee0e11c3f",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 120.html"
     }
   ],
   "body": [
@@ -2586,7 +2616,7 @@
                 {
                   "type": "subparagraph",
                   "label": "(3)",
-                  "text": "Ist die Besoldung unter Berücksichtigung der persönlichen und familiären Verhältnisse nicht amtsangemessen, besteht ein Anspruch auf ergänzende Besoldung in der zur Sicherung der Anforderungen des Artikels 33 Absatz 5 des Grundgesetzes erforderlichen Höhe. Die Festsetzung erfolgt durch die Bezügestelle; Einzelheiten der Berechnung werden durch Gesetz geregelt.",
+                  "text": "Ist die Besoldung unter Berücksichtigung der persönlichen und familiären Verhältnisse nicht amtsangemessen, besteht ein Anspruch auf ergänzende Besoldung in der zur Sicherung der Anforderungen des Artikels 33 Absatz 5 des Grundgesetzes erforderlichen Höhe. Die Festsetzung erfolgt durch die Bezügestelle; die Berechnung richtet sich nach dem Ergänzungsbesoldungsgesetz.",
                   "level": 0,
                   "listId": "oyz12w6pyki6",
                   "numberingStyle": "decimal",
@@ -3648,7 +3678,7 @@
                 {
                   "type": "subparagraph",
                   "label": "(1)",
-                  "text": "Der Anwärtergrundbetrag bemisst sich nach der Anlage 9.",
+                  "text": "Der Anwärtergrundbetrag bemisst sich nach der Anlage 9. Soweit der Vorbereitungsdienst auf ein Amt der Besoldungsordnung O vorbereitet, gilt der in Anlage 9 für das Eingangsamt A 5 bestimmte Grundbetrag.",
                   "children": []
                 },
                 {
@@ -9004,6 +9034,12 @@
           "columns": 2
         }
       ]
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3): Ziffer 9. Die Anhänge 1 und 2 zur Dienstrechtsneuordnung gehören zu Artikel 3 Nummer 9 und 10. Die Zuordnung der Anlagen bleibt bestehen. Die Gültigkeit dieser Fassung beginnt unverändert am 2027-01-01."
     }
   ]
 }

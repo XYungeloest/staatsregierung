@@ -1,0 +1,59 @@
+{
+  "slug": "ogvbl-2026-128",
+  "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 128",
+  "year": 2026,
+  "issue": "128",
+  "date": "2026-12-21",
+  "publication": "OGVBl.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/ogvbl-2026-128.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html",
+      "sha256": "c219ffa025050a108fc330213984046034b40364f9335372baa86fb7df597cd8",
+      "mediaType": "text/html",
+      "pageRange": "2–7",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.pdf",
+      "sha256": "b9a1804d6d58c89ee536a6def4fa932c1278dbd8bc688c74a8a0c8a91f5e9631",
+      "mediaType": "application/pdf",
+      "pageCount": 7,
+      "pageRange": "2–7",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 128.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "dienstrechtliches-begleitgesetz-2027-2028",
+      "title": "Gesetz zur Ergänzung des öffentlichen Dienstrechts zum Doppelhaushalt 2027/2028",
+      "type": "gesetz",
+      "citation": "Gesetz vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "pages": "2–7",
+      "documentDate": "2026-12-21",
+      "normSlug": "dienstrechtliches-begleitgesetz-2027-2028",
+      "versionId": "2026-12-22"
+    },
+    {
+      "id": "ergaenzungsbesoldungsgesetz",
+      "title": "Gesetz zur Berechnung der ergänzenden Besoldung in der Besoldungsordnung O",
+      "type": "gesetz",
+      "citation": "Gesetz vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "pages": "2–6",
+      "documentDate": "2026-12-21",
+      "normSlug": "ergaenzungsbesoldungsgesetz",
+      "versionId": "2027-01-01"
+    }
+  ]
+}

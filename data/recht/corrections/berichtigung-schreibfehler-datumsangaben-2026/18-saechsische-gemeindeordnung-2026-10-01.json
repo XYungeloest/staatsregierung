@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    18
+  ],
+  "targetSlug": "saechsische-gemeindeordnung",
+  "targetVersionId": "2026-10-01",
+  "effectiveDate": "2026-10-01",
+  "changeNote": "Ziffer 18. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „eine interne Meldestellen“ ist durch „eine interne Meldestelle“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten haben eine interne Meldestelle einzurichten. Kommunale Gebietsverbände können sich zur Erfüllung ihrer Aufgabe nach Satz 1 zusammenschließen.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "equals": "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten haben eine interne Meldestelle einzurichten. Kommunale Gebietsverbände können sich zur Erfüllung ihrer Aufgabe nach Satz 1 zusammenschließen."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten haben eine interne Meldestellen einzurichten. Kommunale Gebietsverbände können sich zur Erfüllung ihrer Aufgabe nach Satz 1 zusammenschließen.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten haben eine interne Meldestellen einzurichten. Kommunale Gebietsverbände können sich zur Erfüllung ihrer Aufgabe nach Satz 1 zusammenschließen.",
+      "value": "Kommunale Gebietskörperschaften mit mindestens 50 Beschäftigten haben eine interne Meldestelle einzurichten. Kommunale Gebietsverbände können sich zur Erfüllung ihrer Aufgabe nach Satz 1 zusammenschließen.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 18",
+      "effectiveDate": "2026-10-01"
+    }
+  ]
+}

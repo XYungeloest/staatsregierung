@@ -1,0 +1,63 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    5
+  ],
+  "targetSlug": "gesetz-zur-veranderung-der-verfassung-zur-anderung-der-verku-437sg5",
+  "targetVersionId": "2026-01-26",
+  "effectiveDate": "2026-01-28",
+  "changeNote": "Ziffer 5. In Nummer 9 muss es auf Seite 2 in der Überschrift des Artikels 2 statt „eines Bekanntmachungs- und Verkündungsgesetz“ richtig „eines Bekanntmachungs- und Verkündungsgesetzes“ und in der Kurzbezeichnung des eingeführten Gesetzes statt „Bekanntmachungs und Verkündungsgesetz“ richtig „Bekanntmachungs- und Verkündungsgesetz“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "article",
+        "title": "Einführung eines Bekanntmachungs- und Verkündungsgesetzes",
+        "label": "Artikel 2"
+      },
+      "field": "title",
+      "equals": "Einführung eines Bekanntmachungs- und Verkündungsgesetzes"
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Gesetz über Verkündungen und Bekanntmachungen (Bekanntmachungs- und Verkündungsgesetz - BeVerKüGe)"
+      },
+      "field": "text",
+      "equals": "Gesetz über Verkündungen und Bekanntmachungen (Bekanntmachungs- und Verkündungsgesetz - BeVerKüGe)"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "article",
+        "title": "Einführung eines Bekanntmachungs- und Verkündungsgesetz",
+        "label": "Artikel 2"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Einführung eines Bekanntmachungs- und Verkündungsgesetz",
+      "value": "Einführung eines Bekanntmachungs- und Verkündungsgesetzes",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 5",
+      "effectiveDate": "2026-01-28"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Gesetz über Verkündungen und Bekanntmachungen (Bekanntmachungs und Verkündungsgesetz - BeVerKüGe)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Gesetz über Verkündungen und Bekanntmachungen (Bekanntmachungs und Verkündungsgesetz - BeVerKüGe)",
+      "value": "Gesetz über Verkündungen und Bekanntmachungen (Bekanntmachungs- und Verkündungsgesetz - BeVerKüGe)",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 5",
+      "effectiveDate": "2026-01-28"
+    }
+  ]
+}

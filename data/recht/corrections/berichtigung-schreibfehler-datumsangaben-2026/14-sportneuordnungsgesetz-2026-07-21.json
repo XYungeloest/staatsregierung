@@ -1,0 +1,63 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    14
+  ],
+  "targetSlug": "sportneuordnungsgesetz",
+  "targetVersionId": "2026-07-21",
+  "effectiveDate": "2026-07-21",
+  "changeNote": "Ziffer 14. In Nummer 52 muss es auf Seite 23 in Artikel 4 in der Überschrift des § 1 statt „Begriffbestimmungen“ richtig „Begriffsbestimmungen“ heißen. Auf Seite 33 entfällt in Artikel 7 nach dem Wort „geändert“ der zweite Doppelpunkt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Begriffsbestimmungen",
+        "label": "§ 1"
+      },
+      "field": "title",
+      "equals": "Begriffsbestimmungen"
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Gesetz über Kindertagesbetreuung in der Fassung der Bekanntmachung vom 29. Dezember 2005 (SächsGVBl. 2006 S. 2), das zuletzt durch … geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "equals": "Das Gesetz über Kindertagesbetreuung in der Fassung der Bekanntmachung vom 29. Dezember 2005 (SächsGVBl. 2006 S. 2), das zuletzt durch … geändert worden ist, wird wie folgt geändert:"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Begriffbestimmungen",
+        "label": "§ 1"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Begriffbestimmungen",
+      "value": "Begriffsbestimmungen",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 14",
+      "effectiveDate": "2026-07-21"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Gesetz über Kindertagesbetreuung in der Fassung der Bekanntmachung vom 29. Dezember 2005 (SächsGVBl. 2006 S. 2), das zuletzt durch … geändert worden ist, wird wie folgt geändert::"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Das Gesetz über Kindertagesbetreuung in der Fassung der Bekanntmachung vom 29. Dezember 2005 (SächsGVBl. 2006 S. 2), das zuletzt durch … geändert worden ist, wird wie folgt geändert::",
+      "value": "Das Gesetz über Kindertagesbetreuung in der Fassung der Bekanntmachung vom 29. Dezember 2005 (SächsGVBl. 2006 S. 2), das zuletzt durch … geändert worden ist, wird wie folgt geändert:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 14",
+      "effectiveDate": "2026-07-21"
+    }
+  ]
+}

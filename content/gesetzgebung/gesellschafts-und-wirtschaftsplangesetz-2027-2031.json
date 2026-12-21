@@ -5,13 +5,19 @@
   "documentNumber": "08/52",
   "initiator": "Staatsrat",
   "introducedOn": "2026-12-17",
-  "stage": "eingebracht",
-  "statusLabel": "Am 17. Dezember 2026 eingebracht. Der erste Fünfjahresplan für öffentliche Investitionen und wirtschaftliche Entwicklung liegt als Entwurf vor.",
+  "stage": "verkuendet",
+  "statusLabel": "Am 21. Dezember 2026 unverändert beschlossen und verkündet. Das Gesetz gilt ab 22. Dezember 2026. Die Pläne ersetzen keine Haushaltsermächtigung.",
   "sources": [
     {
       "label": "Drucksache 08/52",
       "kind": "drucksache",
       "localSource": "content/haushalt/2027-2028/drucksachen/Gesellschafts-und-Wirtschaftsplan-2027-2031.pdf",
+      "availability": "local"
+    },
+    {
+      "label": "OGVBl. 2026 Nr. 126",
+      "kind": "verkuendung",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 126.html",
       "availability": "local"
     }
   ],
@@ -22,5 +28,11 @@
   "relatedMinistries": [
     "kapitalakkumulation-des-fiskus"
   ],
-  "relatedNorms": []
+  "relatedNorms": [
+    "gesellschafts-und-wirtschaftsplangesetz-2027-2031"
+  ],
+  "decidedOn": "2026-12-21",
+  "promulgatedOn": "2026-12-21",
+  "effectiveOn": "2026-12-22",
+  "publicationSlug": "ogvbl-2026-126"
 }

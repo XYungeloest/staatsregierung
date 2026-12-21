@@ -20,17 +20,25 @@
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 12644.4, gültig ab 2023-01-01",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/12644.html",
+      "label": "Amtliche REVOSax-Fassung, gültig ab 2023-01-01",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/ostdeutsches-generationenfondsgesetz/12644.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/12644",
       "retrievedAt": "2026-09-03",
       "sha256": "026fdb52b0838d6cd2c305400bc7df31d9957d2cd73aa3b26f73c9333390a19c",
       "lawId": "12644",
       "sourceValidFrom": "2023-01-01",
-      "fsnNumber": "520-8/2",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "520-8/2"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 5 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
     }
+  ],
+  "expiryDate": "2026-12-31",
+  "affectedByNorms": [
+    "ruecklagen-und-fondsneuordnungsgesetz"
   ]
 }

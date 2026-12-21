@@ -15,6 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { pruefeVerkuendung } from './lib/haushalt/verkuendung.mjs';
 import { pruefeTitelfassung } from './lib/haushalt/lesefassung.mjs';
 import { drucksachenNachweis, leseDrucksachen } from './lib/haushalt/drucksachen.mjs';
 import { artefaktZusatzmarken, scanArtifact } from './lib/haushalt/artefakte.mjs';
@@ -119,6 +120,7 @@ export function pruefeArtefakteGegenFreitexte({ snapshotDirectory, contentRoot, 
   const zusatzmarken = artefaktZusatzmarken({ texte: collectTitelFreitexte(snapshotDirectory), freitexte });
   try {
     const drucksachen = leseDrucksachen(contentRoot, periode);
+    if (drucksachen.length) pruefeVerkuendung(contentRoot, snapshotDirectory, periode, zusatzmarken);
     if ((drucksachen.length ? drucksachenNachweis(drucksachen, zusatzmarken) : undefined) !== manifest.drucksachen) {
       problems.push('Die Prüfung der Drucksachen ist nicht aktuell. Haushalt neu synchronisieren.');
     }

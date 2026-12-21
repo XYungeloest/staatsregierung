@@ -8,7 +8,7 @@
   "body": [
     {
       "type": "paragraphText",
-      "text": "Der Staatsrat für Frieden verordnet aufgrund des § 16 Absatz 1 Satz 1 Nummer 3 des Volkspolizeiorganisationsgesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 86 S. 2), das durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2) geändert worden ist in Verbindung mit den Abschnitten III und IX des Organisationserlasses 09/2026 vom 7. September 2026 (OGVBl. 2026 Nr. 75 S. 2):"
+      "text": "Der Staatsrat für Frieden verordnet aufgrund des § 16 Absatz 1 Satz 1 Nummer 3 des Volkspolizeiorganisationsgesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 86 S. 2), das durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2) geändert worden ist, in Verbindung mit den Abschnitten III und IX des Organisationserlasses 09/2026 vom 7. September 2026 (OGVBl. 2026 Nr. 75 S. 2):"
     },
     {
       "type": "paragraph",
@@ -133,6 +133,38 @@
       "label": "Dresden, den 16. Dezember 2026",
       "title": "Der Staatsrat für Frieden",
       "text": "Yannik Schmäle"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4): Ziffer 23. In Nummer 115 ist auf Seite 2 in der Eingangsformel nach den Wörtern „geändert worden ist“ ein Komma einzufügen. Die Gültigkeit dieser Fassung beginnt unverändert am 2027-01-01."
     }
   ]
 }

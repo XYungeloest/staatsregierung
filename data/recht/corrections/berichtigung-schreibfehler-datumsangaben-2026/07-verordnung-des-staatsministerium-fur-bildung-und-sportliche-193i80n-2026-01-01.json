@@ -1,0 +1,36 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    7
+  ],
+  "targetSlug": "verordnung-des-staatsministerium-fur-bildung-und-sportliche-193i80n",
+  "targetVersionId": "2026-01-01",
+  "effectiveDate": "2026-03-05",
+  "changeNote": "Ziffer 7. In Nummer 15 muss es im Inhaltsverzeichnis auf Seite 1 und in der Überschrift auf Seite 2 jeweils statt „Verordnung des Staatsministerium“ richtig „Verordnung des Staatsministeriums“ heißen.",
+  "resultAssertions": [
+    {
+      "scope": "title",
+      "equals": "Verordnung des Staatsministeriums für Bildung und sportliche Ertüchtigung über die Nutzung privater mobiler Endgeräte in der Primarstufe"
+    }
+  ],
+  "operations": [
+    {
+      "op": "renameLaw",
+      "expectedMatches": 1,
+      "expectedOld": "Verordnung des Staatsministerium für Bildung und sportliche Ertüchtigung über die Nutzung privater mobiler Endgeräte in der Primarstufe",
+      "value": "Verordnung des Staatsministeriums für Bildung und sportliche Ertüchtigung über die Nutzung privater mobiler Endgeräte in der Primarstufe",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 7",
+      "effectiveDate": "2026-03-05"
+    }
+  ],
+  "metaPatch": {
+    "title": {
+      "expectedOld": "Verordnung des Staatsministerium für Bildung und sportliche Ertüchtigung über die Nutzung privater mobiler Endgeräte in der Primarstufe",
+      "value": "Verordnung des Staatsministeriums für Bildung und sportliche Ertüchtigung über die Nutzung privater mobiler Endgeräte in der Primarstufe"
+    }
+  }
+}

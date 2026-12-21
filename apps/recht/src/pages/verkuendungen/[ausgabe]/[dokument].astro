@@ -1,0 +1,46 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { haushaltsplan, dokumentLinks, planUrl, ausgabeUrl } from '@ostrecht/shared/lib/haushaltsplan.ts';
+import { getBudgetPeriodUrl, getBudgetPeriodPlanUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getLawPortalUrl, getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { leseBeilage } from '../../../../../../scripts/lib/haushalt/beilage.mjs';
+import LawLayout from '../../../layouts/LawLayout.astro';
+
+export function getStaticPaths() {
+  return haushaltsplan.dokumente.map((d) => ({
+    params: { ausgabe: haushaltsplan.publication, dokument: d.id },
+    props: { d },
+  }));
+}
+const { d } = Astro.props;
+const ansicht = leseBeilage(readFileSync(resolve('../..', d.html.localSource), 'utf8'));
+const portal = d.art === 'einzelplan' && d.nummer
+  ? getBudgetPeriodPlanUrl(haushaltsplan.periode, d.nummer)
+  : getBudgetPeriodUrl(haushaltsplan.periode);
+---
+<LawLayout
+  title={d.titel}
+  description={d.titel + ' · ' + d.bezug + ' · Beilage zu OGVBl. 2026 Nr. 123 vom 21. Dezember 2026.'}
+  breadcrumbs={[{ label: 'OstRecht', href: getLawPortalUrl() }, { label: 'OGVBl. 2026 Nr. 123', href: ausgabeUrl }, { label: 'Haushaltsplan', href: planUrl }]}
+>
+  <header class="r-page-head">
+    <p>{d.bezug}</p>
+    <h1>{d.titel}</h1>
+    <p><a href={dokumentLinks(d.id).pdf}>Amtliches PDF ({d.pdf.pages} Seiten)</a>
+      {' · '}<a href={planUrl}>Alle Unterlagen</a>
+      {' · '}<a href={getNormUrl(haushaltsplan.normSlug)}>Haushaltsgesetz</a>
+      {' · '}<a href={portal}>Zum Staatsportal</a></p>
+  </header>
+  <article class="planansicht" set:html={ansicht.html} />
+  <p><a href={planUrl}>Zur Beilage der Ausgabe Nr. 123</a></p>
+</LawLayout>
+<style>
+  .planansicht { overflow-wrap: anywhere; min-width: 0; }
+  .planansicht :global(.plantabelle) { max-width: 100%; overflow-x: auto; margin-block: 1rem 2rem; }
+  .planansicht :global(table) { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .planansicht :global(:is(td, th)) { padding: .5rem; border: 1px solid #abb8c4; overflow-wrap: normal; vertical-align: top; }
+  .planansicht :global(th) { background: #e9f1f8; color: #132d46; text-align: left; }
+  .planansicht :global(td p), .planansicht :global(th p) { margin: 0; }
+  .planansicht :global(h2) { margin-top: 2rem; }
+</style>

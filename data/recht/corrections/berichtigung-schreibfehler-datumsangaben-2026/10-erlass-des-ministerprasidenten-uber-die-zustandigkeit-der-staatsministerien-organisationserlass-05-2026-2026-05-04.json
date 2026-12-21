@@ -1,0 +1,39 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    10
+  ],
+  "targetSlug": "erlass-des-ministerprasidenten-uber-die-zustandigkeit-der-staatsministerien-organisationserlass-05-2026",
+  "targetVersionId": "2026-05-04",
+  "effectiveDate": "2026-05-04",
+  "changeNote": "Ziffer 10. In Nummer 43 muss es auf Seite 3 in Abschnitt II statt „werdem“ richtig „werden“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "werden dem Staatsministerium für Volksbildung und Wissenschaft übertragen. Die in Abschnitt VII Nummern 5 bis 14 des Organisationserlasses 12/2025 vom 20. Dezember 2025 (OGVBl. 2025 Nr. 10) genannten Zuständigkeiten für"
+      },
+      "field": "text",
+      "equals": "werden dem Staatsministerium für Volksbildung und Wissenschaft übertragen. Die in Abschnitt VII Nummern 5 bis 14 des Organisationserlasses 12/2025 vom 20. Dezember 2025 (OGVBl. 2025 Nr. 10) genannten Zuständigkeiten für"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "werdem dem Staatsministerium für Volksbildung und Wissenschaft übertragen. Die in Abschnitt VII Nummern 5 bis 14 des Organisationserlasses 12/2025 vom 20. Dezember 2025 (OGVBl. 2025 Nr. 10) genannten Zuständigkeiten für"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "werdem dem Staatsministerium für Volksbildung und Wissenschaft übertragen. Die in Abschnitt VII Nummern 5 bis 14 des Organisationserlasses 12/2025 vom 20. Dezember 2025 (OGVBl. 2025 Nr. 10) genannten Zuständigkeiten für",
+      "value": "werden dem Staatsministerium für Volksbildung und Wissenschaft übertragen. Die in Abschnitt VII Nummern 5 bis 14 des Organisationserlasses 12/2025 vom 20. Dezember 2025 (OGVBl. 2025 Nr. 10) genannten Zuständigkeiten für",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 10",
+      "effectiveDate": "2026-05-04"
+    }
+  ]
+}

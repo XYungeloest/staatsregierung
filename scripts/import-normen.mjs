@@ -10,6 +10,7 @@ import {
   hasSpacedLetters,
   parseConsolidatedHtml,
   parsePublicationHtml,
+  withoutTocPageReferences,
   summarizeHtmlAudit,
   summarizeParsedSource,
 } from './lib/norm-html-parser.mjs';
@@ -198,6 +199,373 @@ const ISSUE_SUBJECTS = {
 
 const SCHOOL_LAW_SUBJECTS = ['Bildungswesen'];
 const NEW_PUBLICATION_CONFIG = {
+  'OGVBl.|2026|119': [
+    {
+      slug: 'berichtigung-schreibfehler-datumsangaben-2026',
+      affectedNorms: [
+        'athletenfoerder-und-versorgungsgesetz',
+        'besonderes-gesetz-ueber-wohnen-gesundheit-und-pflege',
+        'boom-europe-umsetzungsgesetz',
+        'einfuehrung-voelkerfreundschaftsgesetz',
+        'elftes-gesetz-zur-anderung-des-bestattungsgesetzes',
+        'erlass-des-ministerprasidenten-uber-die-zustandigkeit-der-staatsministerien-organisationserlass-05-2026',
+        'erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr',
+        'fuenftes-gesetz-zur-grossen-staatsreform',
+        'gemeingut-wohnen-ubergangsverordnung',
+        'gesetz-uber-verkundungen-und-bekanntmachungen',
+        'gesetz-ueber-die-einfuehrung-einer-zweitveroeffentlichungspflicht',
+        'gesetz-zur-anderung-des-hochschulmedizingesetzes',
+        'gesetz-zur-anderung-des-kindertagesbetreuungsgesetzes-zur-ab-1qhf17w',
+        'gesetz-zur-einfuehrung-eines-besonderen-gesetzes-ueber-die-oeffentliche-daseinsvorsorge',
+        'gesetz-zur-einfuehrung-eines-zinnwald-vergesellschaftungsgesetzes',
+        'gesetz-zur-einfuehrung-von-hinweisgebermeldestellen',
+        'gesetz-zur-einfuhrung-eines-tariftreueund-vergabegesetzes',
+        'gesetz-zur-errichtung-der-interflug',
+        'gesetz-zur-veranderung-der-verfassung-zur-anderung-der-verku-437sg5',
+        'hochgeschwindigkeitsluftfahrt-standortgesetz',
+        'interflug-gesetz',
+        'kasernierte-grenzpolizei-errichtungsgesetz',
+        'kasernierte-grenzpolizei-gesetz',
+        'kindertagesbetreuungsgesetz',
+        'mittelstand-und-selbstaendigkeit',
+        'ostdeutsche-eisenbahn-neuordnungsgesetz',
+        'ostdeutsches-daseinsvorsorgegesetz',
+        'ostdeutsches-hochschulgesetz',
+        'ostdeutsches-krankenhaussicherungsund-rekommunalisierungsfondsgesetz',
+        'ostdeutsches-landesantidiskriminierungsgesetz',
+        'ostdeutsches-personennahverkehrsgesetz',
+        'ostdeutsches-vergabegesetz',
+        'ostdeutsches-verkehrsvergesellschaftungsgesetz',
+        'saechsische-gemeindeordnung',
+        'saechsisches-bestattungsgesetz',
+        'saechsisches-ladenoeffnungsgesetz',
+        'selbstaendigenhilfegesetz',
+        'sero-verordnung',
+        'sportneuordnungsgesetz',
+        'verordnung-des-staatsministerium-fur-bildung-und-sportliche-193i80n',
+        'viertes-gesetz-zur-anderung-des-ladenoffnungsgesetzes',
+        'voelkerfreundschaftsgesetz',
+        'volkspolizei-erreichbarkeitsverordnung',
+        'zinnwald-vergesellschaftungsgesetz',
+      ],
+      shortTitle: 'Berichtigung von Schreibfehlern und Datumsangaben',
+      type: 'berichtigung',
+      pageCount: 4,
+      pdfFileName: 'OGVBl. 2026 Nr. 119.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatspräsident des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Büro des Staatspräsidenten',
+      subjects: ['Staatliche Organisation'],
+      summary: 'Berichtigt Schreibweisen, Jahreszahlen, die Nummer der SERO-Ausgabe und einzelne Änderungsbefehle in 23 Punkten.',
+      effectiveOverride: '2026-12-21',
+      dateNote: 'Die amtliche Berichtigung betrifft die ursprünglichen Fassungen und begründet keinen neuen Geltungszeitraum.',
+    },
+  ],
+  'OGVBl.|2026|120': [
+    {
+      slug: 'berichtigung-verweisungen-fundstellen-2026',
+      affectedNorms: [
+        'besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts',
+        'dienstrechtsneuordnungsgesetz',
+        'erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr',
+        'gesetz-uber-die-feststellung-des-haushaltsplanes-des-freista-cc1hib',
+        'gesetz-zur-einfuehrung-von-hinweisgebermeldestellen',
+        'hoheitszeichenverordnung',
+        'kostenfreie-kindheit-und-soziale-teilhabe',
+        'ostdeutsche-bezirksordnung',
+        'ostdeutsches-besoldungsgesetz',
+        'ostdeutsches-kulturpassgesetz',
+        'ostdeutsches-personennahverkehrsgesetz',
+        'saechsische-landkreisordnung',
+      ],
+      shortTitle: 'Berichtigung von Verweisungen und Fundstellen',
+      type: 'berichtigung',
+      pageCount: 3,
+      pdfFileName: 'OGVBl. 2026 Nr. 120.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatspräsident des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Büro des Staatspräsidenten',
+      subjects: ['Staatliche Organisation'],
+      summary: 'Stellt Verweisungen und Fundstellen unter anderem im Nahverkehrs-, Kommunal-, Hoheitszeichen- und Dienstrecht in neun Punkten richtig.',
+      effectiveOverride: '2026-12-21',
+      dateNote: 'Die amtliche Berichtigung betrifft die ursprünglichen Fassungen und begründet keinen neuen Geltungszeitraum.',
+    },
+  ],
+  'OGVBl.|2026|121': [
+    {
+      slug: 'bekanntmachung-grenzraumabkommen-polen',
+      shortTitle: 'Inkrafttreten des Grenzraumabkommens mit Polen',
+      type: 'bekanntmachung',
+      pageCount: 2,
+      pdfFileName: 'OGVBl. 2026 Nr. 121.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatspräsident des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen'],
+      summary: 'Gibt den Austausch der Notifikationen am 24. März 2026 und das Inkrafttreten des Grenzraumabkommens mit Polen am 1. Mai 2026 bekannt.',
+      effectiveOverride: '2026-12-21',
+      relatedNorms: ['gesetz-zum-abkommen-zwischen-dem-freistaat-ostdeutschland-un-1ns7c2k', 'zwischen-dem-freistaat-ostdeutschland-und-der-republik-polen-1p4h4x1'],
+      dateNote: 'Bekanntmachung nach Artikel 2 Absatz 2 des Zustimmungsgesetzes vom 23. März 2026. Das Abkommen gilt bereits seit dem 1. Mai 2026.',
+      statusOverride: 'one-time-act',
+    },
+  ],
+  'OGVBl.|2026|122': [
+    {
+      slug: 'bekanntmachung-grenzraumabkommen-tschechien',
+      shortTitle: 'Inkrafttreten des Grenzraumabkommens mit Tschechien',
+      type: 'bekanntmachung',
+      pageCount: 2,
+      pdfFileName: 'OGVBl. 2026 Nr. 122.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatspräsident des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen'],
+      summary: 'Gibt den Austausch der Notifikationen am 24. März 2026 und das Inkrafttreten des Grenzraumabkommens mit Tschechien am 1. Mai 2026 bekannt.',
+      effectiveOverride: '2026-12-21',
+      relatedNorms: ['gesetz-zum-abkommen-zwischen-dem-freistaat-ostdeutschland-un-xqa95o', 'zwischen-dem-freistaat-ostdeutschland-und-der-tschechischen-nmd9np'],
+      dateNote: 'Bekanntmachung nach Artikel 2 Absatz 2 des Zustimmungsgesetzes vom 23. März 2026. Das Abkommen gilt bereits seit dem 1. Mai 2026.',
+      statusOverride: 'one-time-act',
+    },
+  ],
+  'OGVBl.|2026|123': [
+    {
+      slug: 'haushaltsgesetz-2027-2028',
+      shortTitle: 'Haushaltsgesetz 2027/2028',
+      type: 'gesetz',
+      pageCount: 18,
+      pdfFileName: 'OGVBl. 2026 Nr. 123.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Haushaltwesen, Rechnungshof'],
+      summary: 'Stellt den Haushaltsplan für beide Jahre fest und regelt Kreditaufnahme, Stellen, Haushaltsvollzug und Verpflichtungsermächtigungen. Die gesonderte Beilage enthält den Gesamtplan, zwanzig Einzelpläne und neun Anlagen.',
+      effectiveOverride: '2027-01-01',
+      abbr: 'HG 2027/2028',
+      relatedNorms: ['haushaltsbegleitgesetz-2027-2028', 'ruecklagen-und-fondsneuordnungsgesetz', 'gesellschafts-und-wirtschaftsplangesetz-2027-2031', 'dienstrechtliches-begleitgesetz-2027-2028', 'saechsische-haushaltsordnung'],
+      dateNote: 'Am 21. Dezember 2026 beschlossen und verkündet. Nach § 16 gilt das Gesetz ab 1. Januar 2027.',
+    },
+  ],
+  'OGVBl.|2026|124': [
+    {
+      slug: 'haushaltsbegleitgesetz-2027-2028',
+      shortTitle: 'Haushaltsbegleitgesetz 2027/2028',
+      type: 'aenderungsvorschrift',
+      pageCount: 15,
+      pdfFileName: 'OGVBl. 2026 Nr. 124.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Haushaltwesen, Rechnungshof', 'Finanzverwaltung, Finanzausgleich'],
+      summary: 'Regelt die Durchführung des Doppelhaushalts und den Finanzausgleich. Ändert die Kreditregeln und führt die Bezirksfinanzierung ein.',
+      effectiveOverride: '2026-12-22',
+      abbr: 'HBG 2027/2028',
+      relatedNorms: ['haushaltsgesetz-2027-2028', 'bezirksfinanzausgleichsverordnung'],
+      affectedNorms: ['saechsische-haushaltsordnung', 'finanzausgleichsgesetz'],
+    },
+    {
+      slug: 'haushaltsdurchfuehrungsgesetz-2027-2028',
+      shortTitle: 'Haushaltsdurchführungsgesetz 2027/2028',
+      type: 'gesetz',
+      pageCount: 15,
+      pdfFileName: 'OGVBl. 2026 Nr. 124.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Haushaltwesen, Rechnungshof'],
+      summary: 'Regelt Projektfinanzierung, Prüfungen, gemeinsame Verpflegungsbeschaffung, investive Programme und die Abrechnung für Berlin.',
+      effectiveOverride: '2026-12-22',
+      relatedNorms: ['haushaltsgesetz-2027-2028'],
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      startPage: '2',
+      pages: '2–5',
+      expiryDate: '2028-12-31',
+    },
+    {
+      slug: 'finanzausgleichsmassengesetz-2027-2028',
+      shortTitle: 'Finanzausgleichsmassengesetz 2027/2028',
+      type: 'gesetz',
+      pageCount: 15,
+      pdfFileName: 'OGVBl. 2026 Nr. 124.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Finanzverwaltung, Finanzausgleich', 'Kommunalrecht'],
+      summary: 'Legt die kommunalen Finanzausgleichsmassen fest. Die Bezirksschlüsselmasse und der Ausgleich für übertragene Aufgaben der Bezirke stehen daneben.',
+      effectiveOverride: '2026-12-22',
+      abbr: 'FAMG 2027/2028',
+      relatedNorms: ['finanzausgleichsgesetz', 'bezirksfinanzausgleichsverordnung'],
+      startPage: '5',
+      pages: '5–6',
+    },
+  ],
+  'OGVBl.|2026|125': [
+    {
+      slug: 'ruecklagen-und-fondsneuordnungsgesetz',
+      shortTitle: 'Rücklagen- und Fondsneuordnungsgesetz',
+      type: 'aenderungsvorschrift',
+      pageCount: 23,
+      pdfFileName: 'OGVBl. 2026 Nr. 125.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Haushaltwesen, Rechnungshof'],
+      summary: 'Ordnet Rücklagen und Versorgungsvermögen neu. Ändert zwei Fondsgesetze und die Haushaltsordnung und hebt die Grundlagen der bisherigen Anstalt Generationenfonds auf.',
+      effectiveOverride: '2027-01-01',
+      abbr: 'RFNG',
+      relatedNorms: ['haushaltsgesetz-2027-2028', 'versorgungspauschalenverordnung'],
+      dateNote: 'Beide in Artikel 6 genannten Gesetze wurden am 21. Dezember 2026 verkündet. Daraus allein folgen weder Freigabe noch Entnahme oder Erstattung.',
+      affectedNorms: [
+        'versorgungsfondsgesetz-ost',
+        'generationenfondsgesetz-ost',
+        'saechsische-haushaltsordnung',
+        'ostdeutsches-generationenfondsgesetz',
+        'verordnung-des-ostdeutschen-staatsministeriums-der-finanzen-ueber-die-zufuehrungen-an-den',
+      ],
+    },
+    {
+      slug: 'ruecklagenverwendungsgesetz',
+      shortTitle: 'Rücklagenverwendungsgesetz',
+      type: 'gesetz',
+      pageCount: 23,
+      pdfFileName: 'OGVBl. 2026 Nr. 125.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Haushaltwesen, Rechnungshof'],
+      summary: 'Regelt Zuordnung, Nachweis und zweckgebundene Verwendung übergeleiteter Rücklagen. Das Register und der Verwendungsplan sind Bestandteile des Gesetzes. Die Höchstbeträge bestätigen keinen Bestand.',
+      effectiveOverride: '2027-01-01',
+      abbr: 'RüVG',
+      relatedNorms: ['haushaltsgesetz-2027-2028', 'versorgungsfondsgesetz-ost', 'generationenfondsgesetz-ost'],
+      dateNote: 'Die Anlagen beginnen auf den Seiten 10 und 19. Freigaben nach § 5 sind bis zum 31. Dezember 2028 zulässig.',
+      startPage: '2',
+      pages: '2–5, 10–23',
+    },
+  ],
+  'OGVBl.|2026|126': [
+    {
+      slug: 'gesellschafts-und-wirtschaftsplangesetz-2027-2031',
+      shortTitle: 'Gesellschafts- und Wirtschaftsplangesetz 2027–2031',
+      type: 'gesetz',
+      pageCount: 45,
+      pdfFileName: 'OGVBl. 2026 Nr. 126.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Haushaltwesen, Rechnungshof'],
+      summary: 'Unterscheidet verbindliche Planaufträge und Zielkennzahlen von priorisierten Investitionsvorhaben, Prüfaufträgen, Orientierungen und nachrichtlichen Angaben. Die Zahlen in Anlagen 3 und 4 ermächtigen nicht zu Ausgaben.',
+      effectiveOverride: '2026-12-22',
+      abbr: 'GWPlG 2027–2031',
+      relatedNorms: ['haushaltsgesetz-2027-2028', 'wirtschaftsplanungs-und-gemeinwirtschaftsgesetz'],
+      dateNote: 'Anlagen 1 bis 4 ab Seite 5, 23, 32 und 39. Die Staatsplankommission stellt Ausgangswerte bis 30. Juni 2027 fest. Der erste Bericht betrifft 2027.',
+    },
+  ],
+  'OGVBl.|2026|127': [
+    {
+      slug: 'bezirksfinanzausgleichsverordnung',
+      shortTitle: 'Bezirksfinanzausgleichsverordnung',
+      type: 'verordnung',
+      pageCount: 4,
+      pdfFileName: 'OGVBl. 2026 Nr. 127.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Finanzverwaltung, Finanzausgleich', 'Kommunalrecht'],
+      summary: 'Bestimmt den Verteilungsschlüssel für allgemeine Zuweisungen, Nachweise für übertragene Aufgaben, Stellungnahmen, Festsetzung und monatliche Zahlung an die Bezirke.',
+      effectiveOverride: '2026-12-23',
+      abbr: 'BzFAGVO',
+      relatedNorms: ['finanzausgleichsgesetz', 'haushaltsbegleitgesetz-2027-2028', 'finanzausgleichsmassengesetz-2027-2028'],
+      dateNote: '§ 4 bestimmt den zweiten Tag nach der Verkündung. Die Meldefrist für 2027 endet frühestens einen Monat nach Inkrafttreten. Rechtsgrundlage sind §§ 22d und 22e des Finanzausgleichsgesetzes in der ab 22. Dezember geltenden Fassung.',
+    },
+  ],
+  'OGVBl.|2026|128': [
+    {
+      slug: 'dienstrechtliches-begleitgesetz-2027-2028',
+      shortTitle: 'Dienstrechtliches Begleitgesetz 2027/2028',
+      type: 'aenderungsvorschrift',
+      pageCount: 7,
+      pdfFileName: 'OGVBl. 2026 Nr. 128.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      summary: 'Führt die ergänzende Besoldung ein, ändert Anwärterbezüge und Beamtenrecht und regelt Altansprüche nach der Aufhebung der Jubiläumszuwendungsverordnung.',
+      effectiveOverride: '2026-12-22',
+      abbr: 'DBG 2027/2028',
+      relatedNorms: ['haushaltsgesetz-2027-2028', 'dienstrechtsneuordnungsgesetz'],
+      dateNote: 'Artikel 3 und 4 gelten ab 22. Dezember 2026, Artikel 1 und 2 ab 1. Januar 2027. Die Umnummerierung in § 27 des Beamtengesetzes wirkt erst im Januar. Die Abwicklung von Altansprüchen bleibt vorbehalten.',
+      affectedNorms: ['ostdeutsches-besoldungsgesetz', 'landesbeamtengesetz', 'ostdeutsche-jubilaeumszuwendungsverordnung'],
+      sourceNotes: [{
+        label: 'Übergang zum neuen Dienstrecht',
+        text: 'Artikel 3 Nummer 2 nennt die Absatznummern des § 27, die erst ab 1. Januar 2027 gelten. Artikel 4 hebt die Verordnung bereits am 22. Dezember auf und verweist zugleich auf eine am 31. Dezember geltende Fassung. Die Regelungen über Abwicklung und entstandene Ansprüche bleiben im Wortlaut erhalten.',
+      }],
+    },
+    {
+      slug: 'ergaenzungsbesoldungsgesetz',
+      shortTitle: 'Ergänzungsbesoldungsgesetz',
+      type: 'gesetz',
+      pageCount: 7,
+      pdfFileName: 'OGVBl. 2026 Nr. 128.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Volkskammer des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      summary: 'Regelt Anspruch, Mindestbetrag, Vergleichsbezüge, Berechnung und Abrechnung der ergänzenden Besoldung in der Besoldungsordnung O sowie die Überprüfung der Besoldung.',
+      effectiveOverride: '2027-01-01',
+      abbr: 'ErgBesG',
+      relatedNorms: ['ostdeutsches-besoldungsgesetz'],
+      startPage: '2',
+      pages: '2–6',
+    },
+  ],
+  'StAnzO.|2026|88': [
+    {
+      slug: 'staatsprotokollordnung',
+      shortTitle: 'Staatsprotokollordnung',
+      type: 'bekanntmachung',
+      pageCount: 9,
+      pdfFileName: 'StAnzO. 2026 Nr. 88.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatspräsident des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Büro des Staatspräsidenten',
+      subjects: ['Staatliche Organisation', 'Sicherheitsrecht und Polizeirecht'],
+      summary: 'Die als Anlage bekannt gemachte Ordnung regelt Staatsehren, zeremonielle Anlässe, Ehrenformationen und die Zuständigkeit für das staatliche Protokoll.',
+      effectiveOverride: '2026-12-22',
+      relatedNorms: ['vwv-ehren-und-musikdienst', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz'],
+      dateNote: '§§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      keywords: ['StPrO'],
+      sourceNotes: [{
+        label: 'Vorbereitung und regulärer Dienst',
+        text: '§§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+      }],
+    },
+  ],
+  'StAnzO.|2026|89': [
+    {
+      slug: 'vwv-ehren-und-musikdienst',
+      shortTitle: 'VwV Ehren- und Musikdienst',
+      type: 'verwaltungsvorschrift',
+      pageCount: 10,
+      pdfFileName: 'StAnzO. 2026 Nr. 89.pdf',
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Sicherheitsrecht und Polizeirecht', 'Staatliche Organisation'],
+      summary: 'Regelt Dienstplanung, Personal, Ausbildung, Durchführung und Ausstattung. Sechs Anlagen konkretisieren den Ehren- und Musikdienst der Bereitschaftspolizei.',
+      effectiveOverride: '2026-12-22',
+      relatedNorms: ['staatsprotokollordnung', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz'],
+      dateNote: 'Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      keywords: ['Staatsmusikkorps'],
+      sourceNotes: [{
+        label: 'Vorbereitung und regulärer Dienst',
+        text: 'Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+      }],
+    },
+  ],
   'OGVBl.|2026|108': [
     {
       slug: 'ho-versorgungsverordnung',
@@ -1191,7 +1559,7 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Verfassungsrecht', 'Bildungswesen', 'Haushaltwesen, Rechnungshof'],
       summary: 'Ändert den Diensteid, begrenzt neue Beamtenverhältnisse und führt die Besoldungsordnung O ein. Regelt auch die Versorgung, die Beschäftigung an Hochschulen und die Amtsbezüge der Rechnungshofleitung und der Staatssekretär:innen.',
       affectedNorms: ['staatsverfassung-des-freistaates-ostdeutschland', 'landesbeamtengesetz', 'ostdeutsches-besoldungsgesetz', 'ostdeutsches-beamtenversorgungsgesetz', 'ostdeutsches-hochschulgesetz', 'rechnungshofgesetz-2026'],
-      sourceNotes: [{ label: 'Anlagen zur Besoldung', text: 'Die Anhänge verweisen auf Artikel 3 Nummer 8 und 9. Die zugehörigen Änderungsbefehle stehen in Nummer 9 und 10.' }],
+      sourceNotes: [{ label: 'Anlagen zur Besoldung', text: 'Nach OGVBl. 2026 Nr. 120 Ziffer 9 beziehen sich Anhang 1 und 2 auf Artikel 3 Nummer 9 und 10.' }],
       keywords: ['Diensteid', 'Besoldungsordnung O', 'Ruhegehalt'],
     },
     {
@@ -3187,6 +3555,11 @@ function relatedNormSlugs(meta) {
  * Regel geprüft.
  */
 const PUBLICATION_EXPIRY_CONFIG = {
+  'haushaltsdurchfuehrungsgesetz-2027-2028': {
+    expiryDate: '2028-12-31',
+    basis: 'nach § 6 mit Ablauf des 31. Dezember 2028',
+    dateNote: 'Das Gesetz tritt nach § 6 mit Ablauf des 31. Dezember 2028 außer Kraft.',
+  },
   'wahlerlass-2027': {
     expiryDate: '2027-12-31',
     basis: 'nach Abschnitt V bis zum Ablauf des 31. Dezember 2027',
@@ -3201,7 +3574,7 @@ const PUBLICATION_EXPIRY_CONFIG = {
     expiryDate: '2026-12-31',
     basis: 'nach Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts vom 2. September 2026 (OGVBl. 2026 Nr. 70) längstens bis zum Ablauf des 31. Dezember 2026; eine neue Durchführungsverordnung kann sie zuvor ablösen',
     citation: 'Besonderes Gesetz vom 2. September 2026 (OGVBl. 2026 Nr. 70), Artikel 2 Absatz 2',
-    dateNote: 'Seit 2. September 2026 gilt diese Verordnung nur nach den Maßgaben des Artikels 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts: Verweise auf das kleine Staatswappen bezeichnen das Staatswappen nach § 3 OHzG; Vorschriften über das große Staatswappen finden keine Anwendung mehr. Verweise auf das bisherige Gesetz und bisherige Behördenbezeichnungen richten sich nach den entsprechenden neuen Vorschriften und Zuständigkeiten. Die Verordnung tritt mit einer neuen Durchführungsverordnung, spätestens mit Ablauf des 31. Dezember 2026 außer Kraft. Der gespeicherte Wortlaut ist die ursprüngliche Fassung; eine vollständig konsolidierte Fassung liegt nicht vor. Die Ermächtigungsverweisung auf § 17 in Artikel 2 Absatz 2 widerspricht § 19 OHzG und bleibt ungeklärt.',
+    dateNote: 'Seit 2. September 2026 gilt diese Verordnung nur nach den Maßgaben des Artikels 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts: Verweise auf das kleine Staatswappen bezeichnen das Staatswappen nach § 3 OHzG; Vorschriften über das große Staatswappen finden keine Anwendung mehr. Verweise auf das bisherige Gesetz und bisherige Behördenbezeichnungen richten sich nach den entsprechenden neuen Vorschriften und Zuständigkeiten. Die Verordnung tritt mit einer neuen Durchführungsverordnung, spätestens mit Ablauf des 31. Dezember 2026 außer Kraft. Der gespeicherte Wortlaut ist die ursprüngliche Fassung; eine vollständig konsolidierte Fassung liegt nicht vor. Die Verweisung auf § 19 OHzG ist durch OGVBl. 2026 Nr. 120 Ziffer 3 berichtigt. Die Zuordnung der übrigen Verweise ist nicht abschließend geklärt.',
   },
   'allgemeinverfugung-zur-beschrankung-des-gemeingebrauchs-von-hp0whs': {
     expiryDate: '2026-01-01',
@@ -3470,7 +3843,7 @@ function buildRecords(parsed) {
     const effectiveDate = config.effectiveOverride ?? norm.effectiveDate;
     const recordType = config.type ?? norm.type;
     const recordNorm = { ...norm, type: recordType, effectiveDate };
-    const startPage = index === 0 ? parsed.startPage : undefined;
+    const startPage = index === 0 ? parsed.startPage : config.startPage;
     const citation = citationFor({ ...parsed, type: recordType }, startPage);
     const status = config.statusOverride ?? deriveStatus(recordNorm, index);
     const versionId = config.versionId ?? effectiveDate ?? parsed.publicationDate;
@@ -3481,7 +3854,8 @@ function buildRecords(parsed) {
         ? 'Staatsrat des Freistaates Ostdeutschland'
         : 'Landtag des Freistaates Ostdeutschland');
     const abbr = config.abbr ?? norm.abbr;
-    const officialTitleSuffix = abbr ? ` (${abbr})` : '';
+    const officialTitleSuffix = abbr ? ` (${abbr})`
+      : config.separateShortTitle && shortTitle ? ` (${shortTitle})` : '';
     const officialTitle = NEW_PUBLICATION_CONFIG[publicationConfigKey(parsed)] && officialTitleSuffix && norm.title.endsWith(officialTitleSuffix)
       ? norm.title.slice(0, -officialTitleSuffix.length).trim()
       : norm.title;
@@ -4018,7 +4392,7 @@ function bodyWithoutSignatures(blocks) {
 }
 
 function hasNormContamination(text) {
-  return /data:image|;base64,|Inhaltsverzeichnis|\bDresden,\s+den\s+\d/iu.test(text) ||
+  return /data:image|;base64,|Inhaltsverzeichnis|\bDresden,\s+den\s+\d/iu.test(withoutTocPageReferences(text)) ||
     hasSpacedLetters(text);
 }
 
@@ -4199,10 +4573,12 @@ function mergeWithExisting(record, existing) {
     } : {}),
     sourceReferences: mergeSourceReferences(existing.meta.sourceReferences, record.meta.sourceReferences),
   };
+  // Eine Berichtigung kann am selben Tag mehrere Fassungen derselben Norm belegen.
   const generatedEntryKeys = new Set(incomingHistoryEntries.map((entry) => JSON.stringify([
     entry.date,
     entry.type,
     entry.relatedNorm ?? null,
+    entry.type === 'notice' ? entry.affectingVersionId : null,
   ])));
   const hasConcreteInitialEntry = existing.history.entries.some((entry) =>
     entry.type === 'initial' && entry.affectingVersionId
@@ -4220,6 +4596,7 @@ function mergeWithExisting(record, existing) {
     entry.date,
     entry.type,
     entry.relatedNorm ?? null,
+    entry.type === 'notice' ? entry.affectingVersionId : null,
   ])) && !(hasConcreteInitialEntry && entry.type === 'initial' && !entry.affectingVersionId) && !(
     entry.type === 'initial' &&
     entry.affectingVersionId &&
@@ -4236,7 +4613,9 @@ function mergeWithExisting(record, existing) {
         existing.history.entries.find((entry) => entry.type === 'initial' && entry.affectingVersionId)?.affectingVersionId ??
         null,
       entries: [...preservedEntries, ...incomingHistoryEntries]
-        .sort((left, right) => left.date.localeCompare(right.date)),
+        .sort((left, right) => left.date.localeCompare(right.date) ||
+          (left.type === 'notice' && right.type === 'notice' && left.relatedNorm === right.relatedNorm
+            ? (left.affectingVersionId ?? '').localeCompare(right.affectingVersionId ?? '') : 0)),
     },
   };
 }

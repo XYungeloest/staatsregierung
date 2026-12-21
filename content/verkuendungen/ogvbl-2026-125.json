@@ -1,0 +1,59 @@
+{
+  "slug": "ogvbl-2026-125",
+  "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 125",
+  "year": 2026,
+  "issue": "125",
+  "date": "2026-12-21",
+  "publication": "OGVBl.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/ogvbl-2026-125.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sha256": "f32ad0a0fdc8c0498747129ddbea8c53b3e672510f6460a4740a912dd465e100",
+      "mediaType": "text/html",
+      "pageRange": "2–23",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.pdf",
+      "sha256": "30661701d711f5ce583d6335208484e7538ae385a5d5d404c8959f1bb7797245",
+      "mediaType": "application/pdf",
+      "pageCount": 23,
+      "pageRange": "2–23",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ruecklagen-und-fondsneuordnungsgesetz",
+      "title": "Gesetz zur Neuordnung der Rücklagen, Sondervermögen und Versorgungsfonds",
+      "type": "gesetz",
+      "citation": "Gesetz vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "pages": "2–23",
+      "documentDate": "2026-12-21",
+      "normSlug": "ruecklagen-und-fondsneuordnungsgesetz",
+      "versionId": "2027-01-01"
+    },
+    {
+      "id": "ruecklagenverwendungsgesetz",
+      "title": "Gesetz über die Überleitung und Verwendung staatlicher Rücklagen und Sondervermögen",
+      "type": "gesetz",
+      "citation": "Gesetz vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "pages": "2–5, 10–23",
+      "documentDate": "2026-12-21",
+      "normSlug": "ruecklagenverwendungsgesetz",
+      "versionId": "2027-01-01"
+    }
+  ]
+}

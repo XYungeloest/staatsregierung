@@ -1,0 +1,279 @@
+{
+  "amendmentAct": "ruecklagen-und-fondsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "resultCitation": "Gesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 82), geändert durch Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "changeNote": "Altvermögen, Zuführungen, Entnahmegrenzen und Überleitung der 2012 errichteten Anstalt geregelt. Anrechnung nach der Versorgungspauschalenverordnung und Schlussrechnung bleiben gesondert nachzuweisen.",
+  "commandCoverage": [
+    "Artikel 2 Nummer 1",
+    "Artikel 2 Nummer 2",
+    "Artikel 2 Nummer 3 Buchstabe d",
+    "Artikel 2 Nummer 3 Buchstabe a",
+    "Artikel 2 Nummer 3 Buchstabe b",
+    "Artikel 2 Nummer 3 Buchstabe c",
+    "Artikel 2 Nummer 4"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "expectedMatches": 1,
+      "expectedHash": "ba5ee438c5257b86816f867e7058642b8e995b87cd091a6d2b2925a4de4151d7",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 1",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 3"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 3",
+        "title": "Vermögen",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Dem Versorgungsfonds fließen zu:",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "die Zuführungen nach § 4,",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "Zuführungen nach Maßgabe des Haushaltsgesetzes,",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "Vermögensübertragungen des Freistaates Ostdeutschland und",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "4.",
+            "text": "die Erträge des Sondervermögens.",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Dem Sondervermögen werden die auf den Freistaat Ostdeutschland übergegangenen Vermögenswerte zur Versorgungsvorsorge der Herkunftsländer im Sinne des § 1 Absatz 1 des Rücklagenverwendungsgesetzes (Artikel 1 des Rücklagen- und Fondsneuordnungsgesetzes), die in dessen Anlage 1 als Versorgungsvermögen bezeichnet sind, und das nach § 9 Absatz 1 zugeordnete Vermögen der aufgelösten Anstalt Generationenfonds als Vermögensübertragung zugeordnet (Altvermögen). § 9 Absatz 2 bleibt unberührt. Das Altvermögen, die zugehörigen Rechte und Verbindlichkeiten sowie die Versorgungsempfänger:innen und Anwartschaftsberechtigten, für deren Versorgung es gebildet worden ist (zugeordnete Versorgungskohorten), sind getrennt nachzuweisen.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Innere Ansprüche gegen den Freistaat Ostdeutschland werden gesondert geführt und sind keine Zahlungsmittel.",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "381800eb1371841e22132df3ad997146f48254ed1547543dbe8c649381bbeff3",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 2",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(5)",
+        "parentLabel": "§ 4"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(6)",
+        "text": "Vorhandenes Anfangskapital ist bei der Bemessung zusätzlicher Zuführungen für bereits abgedeckte Dienstzeitansprüche anzurechnen. Eine doppelte Kapitalisierung ist ausgeschlossen. Die vollständige Kapitaldeckung neu entstehender Ansprüche und die auskömmliche Vorsorge nach Artikel 95 Absatz 7 der Verfassung des Freistaates Ostdeutschland dürfen nicht vermindert werden.",
+        "children": []
+      }
+    },
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "73288fc428fcd785fcfdebe5628bdf503d4c11f1e5d9007a557b32f20d8815bb",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 2",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(6)",
+        "parentLabel": "§ 4"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "text": "Die Versorgungspauschalen nach Absatz 1 und ihre Erträge werden getrennt vom Altvermögen nach § 3 Absatz 2 abgerechnet. Erstattungen nach § 6 Absatz 6 gehen ausschließlich zu Lasten des Altvermögens. Entnahmen nach § 6 Absatz 2 bis 4 bleiben unberührt.",
+        "children": []
+      }
+    },
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "78e5c05228e5a52b6d8cb5f632aa8906235b45c60fa302cf8770503bf3baae90",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe d",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(5)",
+        "parentLabel": "§ 6"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(6)",
+        "text": "Ab dem Jahr 2027 können im Haushalt veranschlagte laufende Versorgungs- und Beihilfeausgaben für die zugeordneten Versorgungskohorten (§ 3 Absatz 2) aus dem Altvermögen erstattet werden (Erstattungszweck). Die jährliche Erstattung darf 750 Millionen Euro, die im Haushaltsjahr tatsächlich geleisteten Versorgungs- und Beihilfeausgaben für die zugeordneten Versorgungskohorten und den nach Absatz 7 zulässigen Betrag nicht überschreiten. Nicht ausgeschöpfte Beträge sind nicht übertragbar. Die Erstattung ist Einnahme des Haushalts und dient der Deckung dieser Ausgaben.",
+        "children": []
+      }
+    },
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "3a56a8b18819f0687ff48ab20725e0f6f0ec7339034923f5db341156326ba846",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe d",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(6)",
+        "parentLabel": "§ 6"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "text": "Vor der ersten Erstattung und danach jährlich stellt ein unabhängiger versicherungsmathematischer Sachverständiger den Barwert der Versorgungs- und Beihilfeansprüche der zugeordneten Versorgungskohorten, die Kapitaldeckung der Ansprüche aus Dienstzeiten nach dem Inkrafttreten dieses Gesetzes, den Marktwert des Altvermögens und den Liquiditätsbedarf fest. Der Bewertung ist das jeweils geltende Versorgungs- und Beihilferecht zugrunde zu legen. Eine Erstattung ist nur zulässig, soweit der Marktwert des Altvermögens nach der Erstattung mindestens 110 Prozent des zuletzt festgestellten Barwerts der Ansprüche der zugeordneten Versorgungskohorten beträgt (auskömmliche Vorsorge mit Sicherheitsmarge).",
+        "children": []
+      }
+    },
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "4c3d8d80a742320a5d44311bd8674d9f1db37fb95bc42446c08e478395e714ec",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe d",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "parentLabel": "§ 6"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(8)",
+        "text": "Erstattungen dürfen nur geleistet werden, soweit das Haushaltsgesetz sie für das jeweilige Haushaltsjahr zulässt. Absatz 7 bleibt unberührt. Vor der ersten Erstattung legt das Staatssekretariat der Finanzen der Volkskammer einen Wiederauffüllungs- und Belastungsplan bis zum Jahr 2060 vor. Die Gutachten nach Absatz 7 und die Berichte nach § 8 Absatz 2 werden veröffentlicht.",
+        "children": []
+      }
+    },
+    {
+      "op": "replaceProvision",
+      "expectedMatches": 1,
+      "expectedHash": "dbecfb258d369c5f2d0c33ffd509f383518d46c4df35155e7536f45973af4be3",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe a",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 6"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "text": "Bis zum 31. Dezember 2035 sind Entnahmen nur nach den Absätzen 6 bis 8 zulässig. Ab dem 1. Januar 2036 sind Entnahmen nach den Absätzen 2 bis 4 sowie 6 bis 8 zulässig.",
+        "children": []
+      }
+    },
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "e34015f97b04af241a1c118f460b31876728d78fed48e6f12bab5f6407838231",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe b",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 6"
+      },
+      "value": "Ab dem 1. Januar 2036 dürfen unbeschadet der Absätze 6 bis 8 Mittel ausschließlich zur anteiligen Finanzierung solcher Versorgungs- und Beihilfeaufwendungen für den Personenkreis nach § 2 verwendet werden, für die dem Sondervermögen nach § 4 oder nach Maßgabe des Haushaltsgesetzes Vorsorgemittel zugeführt worden sind."
+    },
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "78e5c05228e5a52b6d8cb5f632aa8906235b45c60fa302cf8770503bf3baae90",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 3 Buchstabe c",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(5)",
+        "parentLabel": "§ 6"
+      },
+      "value": "Festlegungen des Gesellschafts- und Wirtschaftsplans begründen keine über die Absätze 1 bis 4 und 6 bis 8 hinausgehende Befugnis zur Entnahme oder anderweitigen Verwendung von Mitteln des Sondervermögens."
+    },
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "984c930e2ced5883d8ad22de23ae2e7a0a4e893697fe92e46edfdf8e3839b83a",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 2 Nummer 4",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 8"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 9",
+        "title": "Übergangsvorschrift aus Anlass der Auflösung der Anstalt Generationenfonds",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Die Anstalt „Generationenfonds“ nach § 1 Absatz 2 des Ostdeutschen Generationenfondsgesetzes vom 13. Dezember 2012 (SächsGVBl. S. 725, 726), das zuletzt durch Artikel 18 des Gesetzes vom 20. Dezember 2022 (SächsGVBl. S. 705) geändert worden ist, ist mit dessen Außerkrafttreten am 1. Januar 2027 aufgelöst. Ihr Vermögen ist mit allen Rechten und Pflichten auf den Freistaat Ostdeutschland übergegangen. Es ist mit dem Übergang dem Sondervermögen als Vermögensübertragung nach § 3 Absatz 1 Nummer 3 zugeordnet und wird vorbehaltlich des Absatzes 2 als Altvermögen nach § 3 Absatz 2 nachgewiesen. Rechtshandlungen, die nach dem 31. Dezember 2026 für die Anstalt vorgenommen worden sind, gelten als für das Sondervermögen vorgenommen. Erstattungen an den Freistaat Ostdeutschland richten sich ausschließlich nach § 6 Absatz 6 bis 8.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Zuführungen an die Anstalt, die auf Dienstzeiten vom 15. Oktober bis zum 31. Dezember 2026 entfallen, werden auf den nach § 1 Absatz 3 der Versorgungspauschalenverordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 112 S. 2) zum 31. Dezember 2026 bewerteten und nachzuführenden Betrag bis zu dessen Höhe angerechnet und insoweit mit ihren Erträgen den Versorgungspauschalen und nicht dem Altvermögen zugerechnet. Für Zeiträume nach dem 31. Dezember 2026 sind Zuführungen nach dem Ostdeutschen Generationenfondsgesetz nicht zu leisten. Gleichwohl geleistete Zuführungen werden auf die Versorgungspauschalen angerechnet.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die Jahresrechnung der Anstalt für das Jahr 2026 ist zugleich ihre Schlussrechnung. Das für Finanzen zuständige Staatssekretariat stellt sie auf und fügt sie dem ersten Bericht nach § 8 Absatz 2 bei.",
+            "children": []
+          }
+        ]
+      }
+    }
+  ]
+}

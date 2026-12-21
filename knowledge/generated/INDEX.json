@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-17",
-  "editorialAsOf": "2026-12-17",
-  "count": 3223,
+  "generatedAt": "2026-12-21",
+  "editorialAsOf": "2026-12-21",
+  "count": 3280,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -406,11 +406,11 @@
     {
       "id": "agenda-wirtschaftsplanung-gemeinwirtschaft",
       "type": "agenda",
-      "title": "Erster Gesellschafts- und Wirtschaftsplan und Perspektivplan Ost 2040",
-      "stage": "introduced",
+      "title": "Perspektivplan Ost 2040",
+      "stage": "programme",
       "aliases": [],
       "tags": [
-        "introduced",
+        "programme",
         "planning"
       ],
       "validFrom": null,
@@ -1936,6 +1936,142 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-ogvbl-2026-119-promulgated",
+      "title": "Berichtigung von Schreibfehlern und Datumsangaben – Verkündung",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-120-promulgated",
+      "title": "Berichtigung von Verweisungen und Fundstellen – Verkündung",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-121-promulgated",
+      "title": "Inkrafttreten des Grenzraumabkommens mit Polen – Bekanntmachung",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-122-promulgated",
+      "title": "Inkrafttreten des Grenzraumabkommens mit Tschechien – Bekanntmachung",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-123-promulgated",
+      "title": "Haushaltsgesetz 2027/2028 – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-124-promulgated",
+      "title": "Haushaltsbegleitgesetz 2027/2028 – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-22",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-125-promulgated",
+      "title": "Rücklagen- und Fondsneuordnungsgesetz – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-126-promulgated",
+      "title": "Gesellschafts- und Wirtschaftsplangesetz 2027–2031 – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-22",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-127-promulgated",
+      "title": "Bezirksfinanzausgleichsverordnung – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-23",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-128-promulgated",
+      "title": "Dienstrechtliches Begleitgesetz 2027/2028 – Verkündung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-22",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-ogvbl-2026-80-promulgated",
       "title": "Gesellschafts- und Wirtschaftsplanung und öffentliche Gemeinwirtschaft: Gesetzgebung verkündet",
       "type": "timeline-event",
@@ -3040,6 +3176,34 @@
       ],
       "validFrom": "2026-12-17",
       "validTo": "2026-12-17",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-88-promulgated",
+      "title": "Staatsprotokollordnung – Bekanntmachung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-22",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-89-promulgated",
+      "title": "VwV Ehren- und Musikdienst – Bekanntmachung",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-22",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
       "target": "knowledge/timeline.json"
     },
     {
@@ -20304,11 +20468,11 @@
       "tags": [
         "gesetz-zum-abkommen-zwischen-dem-freistaat-ostdeutschland-un-1ns7c2k",
         "Artikel 2 Absatz 2",
-        "vollzug",
+        "information",
         "bekanntmachung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-03-24",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -20321,11 +20485,11 @@
       "tags": [
         "gesetz-zum-abkommen-zwischen-dem-freistaat-ostdeutschland-un-xqa95o",
         "Artikel 2 Absatz 2",
-        "vollzug",
+        "information",
         "bekanntmachung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-03-24",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -20860,7 +21024,7 @@
     {
       "id": "mandate-gesetz-zur-einfuehrung-von-hinweisgebermeldestellen-4",
       "type": "implementation-mandate",
-      "title": "Errichtung von Hinweisgeberstellen bei den Landkreisen „nach § 71b Absatz 2 und 3“; die Vorschrift zu Hinweisgeberstellen steht nach Artikel 1 in § 71h der Gemeindeordnung.",
+      "title": "Errichtung von Hinweisgeberstellen bei den Landkreisen „nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung“; die Vorschrift zu Hinweisgeberstellen steht nach Artikel 1 in § 71h der Gemeindeordnung.",
       "aliases": [],
       "tags": [
         "gesetz-zur-einfuehrung-von-hinweisgebermeldestellen",
@@ -20877,7 +21041,7 @@
     {
       "id": "mandate-gesetz-zur-einfuehrung-von-hinweisgebermeldestellen-5",
       "type": "implementation-mandate",
-      "title": "Errichtung von Hinweisgeberstellen bei den Bezirken „nach § 71b Absatz 2 und 3“; die Vorschrift zu Hinweisgeberstellen steht nach Artikel 1 in § 71h der Gemeindeordnung.",
+      "title": "Errichtung von Hinweisgeberstellen bei den Bezirken „nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung“; die Vorschrift zu Hinweisgeberstellen steht nach Artikel 1 in § 71h der Gemeindeordnung.",
       "aliases": [],
       "tags": [
         "gesetz-zur-einfuehrung-von-hinweisgebermeldestellen",
@@ -27545,7 +27709,7 @@
         "vollzug",
         "errichtungsakt"
       ],
-      "status": "offen",
+      "status": "teilweise",
       "validFrom": "2026-12-15",
       "validTo": null,
       "deadlineDate": null,
@@ -28195,6 +28359,482 @@
       "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": "2027-02-15",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-123-einnahmen",
+      "type": "implementation-mandate",
+      "title": "Rechtsgrundlagen und Zahlungspläne zu den Einnahmen nach Absatz 1 Nummer 11 und 12 prüfen.",
+      "aliases": [],
+      "tags": [
+        "haushaltsgesetz-2027-2028",
+        "§ 13 Absatz 5",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-03-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-123-risiken",
+      "type": "implementation-mandate",
+      "title": "Bescheide, Abrechnungen und Risiken dem Haushalts- und Finanzausschuss vorlegen und Sperren beachten.",
+      "aliases": [],
+      "tags": [
+        "haushaltsgesetz-2027-2028",
+        "§ 13 Absätze 5 und 6",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-06-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-123-stellen",
+      "type": "implementation-mandate",
+      "title": "Stellenobergrenzen, Überleitungen und verbindliche Stellenvermerke bei der Besetzung beachten.",
+      "aliases": [],
+      "tags": [
+        "haushaltsgesetz-2027-2028",
+        "§ 9 und Anlage 3",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-123-unternehmen",
+      "type": "implementation-mandate",
+      "title": "Wirtschaftspläne und Beteiligungsbeschlüsse vor Zuführungen prüfen. Projektkredite der Energiegesellschaft sind gesondert zu beurteilen.",
+      "aliases": [],
+      "tags": [
+        "haushaltsgesetz-2027-2028",
+        "§ 10",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-123-vollzug",
+      "type": "implementation-mandate",
+      "title": "Dem Haushalts- und Finanzausschuss über den Haushaltsvollzug und die Entwicklung der Einnahmen und Ausgaben berichten.",
+      "aliases": [],
+      "tags": [
+        "haushaltsgesetz-2027-2028",
+        "§ 14",
+        "vollzug",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-124-ablauf",
+      "type": "implementation-mandate",
+      "title": "Außerkrafttreten des Haushaltsdurchführungsgesetzes mit Ablauf des 31. Dezember 2028.",
+      "aliases": [],
+      "tags": [
+        "haushaltsdurchfuehrungsgesetz-2027-2028",
+        "§ 6",
+        "information",
+        "vollzug"
+      ],
+      "status": "termin",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": "2028-12-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-124-berlin",
+      "type": "implementation-mandate",
+      "title": "Abrechnung durchlaufender Posten mit der Stadt Berlin vereinbaren.",
+      "aliases": [],
+      "tags": [
+        "haushaltsdurchfuehrungsgesetz-2027-2028",
+        "§ 5",
+        "ermaechtigung",
+        "vollzug"
+      ],
+      "status": "befugnis",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-124-grossbetriebe",
+      "type": "implementation-mandate",
+      "title": "Prüfungsschwerpunkt für Großbetriebe einrichten und dem Haushalts- und Finanzausschuss über den Vollzug berichten.",
+      "aliases": [],
+      "tags": [
+        "haushaltsdurchfuehrungsgesetz-2027-2028",
+        "§ 2",
+        "vollzug",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-124-nachweis",
+      "type": "implementation-mandate",
+      "title": "Zweckgebundene Leistungen getrennt buchen und nachweisen. Doppelerstattung ausschließen.",
+      "aliases": [],
+      "tags": [
+        "haushaltsbegleitgesetz-2027-2028",
+        "Artikel 4, § 35b Absatz 11 OstFAG",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": "2028-06-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-124-rechtsetzung",
+      "type": "implementation-mandate",
+      "title": "Näheres zur Verteilung und zum Ausgleich durch Rechtsverordnung regeln.",
+      "aliases": [],
+      "tags": [
+        "haushaltsbegleitgesetz-2027-2028",
+        "Artikel 4, §§ 22d und 22e OstFAG",
+        "information",
+        "verordnung"
+      ],
+      "status": "erfuellt",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-124-ueberpruefung",
+      "type": "implementation-mandate",
+      "title": "Finanzausgleich nach § 2 Absatz 2 OstFAG überprüfen.",
+      "aliases": [],
+      "tags": [
+        "finanzausgleichsmassengesetz-2027-2028",
+        "§ 4 Absatz 3",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-124-vereinbarungen",
+      "type": "implementation-mandate",
+      "title": "Auf Fortführung investiver Förderprogramme durch Vereinbarungen mit dem Bund und den anderen Mittelgebern hinwirken.",
+      "aliases": [],
+      "tags": [
+        "haushaltsdurchfuehrungsgesetz-2027-2028",
+        "§ 4",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-125-berichte",
+      "type": "implementation-mandate",
+      "title": "Dem Haushalts- und Finanzausschuss die Verwendung, Liquidität und Bindungen nachweisen.",
+      "aliases": [],
+      "tags": [
+        "ruecklagenverwendungsgesetz",
+        "§ 8 Absatz 1",
+        "vollzug",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-125-freigabeschluss",
+      "type": "implementation-mandate",
+      "title": "Ende der Freigabemöglichkeit nach § 5.",
+      "aliases": [],
+      "tags": [
+        "ruecklagenverwendungsgesetz",
+        "§ 9 Absatz 3",
+        "information",
+        "vollzug"
+      ],
+      "status": "termin",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2028-12-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-125-rechnung",
+      "type": "implementation-mandate",
+      "title": "Rechnung prüfen.",
+      "aliases": [],
+      "tags": [
+        "ruecklagenverwendungsgesetz",
+        "§ 8 Absatz 2",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-125-register",
+      "type": "implementation-mandate",
+      "title": "Bestände und gebundene Mittel nachweisen, Deckungsbedarf feststellen und Zustimmung vor Freigabe einholen. Die gemeinsame Verkündung allein erlaubt keine Entnahme.",
+      "aliases": [],
+      "tags": [
+        "ruecklagenverwendungsgesetz",
+        "§§ 2, 4 bis 6, Anlagen 1 und 2",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-125-schlussrechnung",
+      "type": "implementation-mandate",
+      "title": "Schlussrechnung 2026 der Anstalt aufstellen und dem ersten Bericht nach § 8 Absatz 2 beifügen. Vorsorgezuführungen für den Zeitraum ab 15. Oktober 2026 auf die Nachholung nach Nr. 112 anrechnen.",
+      "aliases": [],
+      "tags": [
+        "ruecklagen-und-fondsneuordnungsgesetz",
+        "Artikel 2 Nummer 4, § 9 Absätze 2 und 3 VersFOG",
+        "vollzug",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-125-versorgungsfonds",
+      "type": "implementation-mandate",
+      "title": "Gutachten zur Deckung einholen und der Volkskammer einen Wiederauffüllungs- und Belastungsplan vorlegen.",
+      "aliases": [],
+      "tags": [
+        "ruecklagen-und-fondsneuordnungsgesetz",
+        "Artikel 2 Nummer 3, § 6 Absätze 7 und 8 VersFOG",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-126-ausgangswerte",
+      "type": "implementation-mandate",
+      "title": "Ausgangswerte feststellen und veröffentlichen.",
+      "aliases": [],
+      "tags": [
+        "gesellschafts-und-wirtschaftsplangesetz-2027-2031",
+        "§ 4 Absatz 1 und Anlage 2",
+        "fristgebunden",
+        "veröffentlichung"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": "2027-06-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-126-erfuellung",
+      "type": "implementation-mandate",
+      "title": "Öffentlichen Planerfüllungsbericht über 2027 der Volkskammer vorlegen.",
+      "aliases": [],
+      "tags": [
+        "gesellschafts-und-wirtschaftsplangesetz-2027-2031",
+        "§ 4 Absatz 2 in Verbindung mit § 58 WPGG",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": "2028-06-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-127-bescheid",
+      "type": "implementation-mandate",
+      "title": "Berechnung mitteilen und nach zwei Wochen zur Stellungnahme Jahresbeträge durch Bescheid festsetzen. Fehlende Aufwandsangaben nach Vergleichswerten schätzen.",
+      "aliases": [],
+      "tags": [
+        "bezirksfinanzausgleichsverordnung",
+        "§§ 1 bis 3",
+        "vollzug",
+        "bescheid"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-23",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-127-meldung",
+      "type": "implementation-mandate",
+      "title": "Übertragene Aufgaben mit Rechtsgrundlagen, Fallzahlen und notwendigem Nettoaufwand melden.",
+      "aliases": [],
+      "tags": [
+        "bezirksfinanzausgleichsverordnung",
+        "§ 2 und § 4",
+        "information",
+        "meldung"
+      ],
+      "status": "extern-fristgerecht",
+      "validFrom": "2026-12-23",
+      "validTo": null,
+      "deadlineDate": "2027-03-01",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-127-raten",
+      "type": "implementation-mandate",
+      "title": "Zwölf Monatsraten zur Monatsmitte nach Festsetzung und unter Anrechnung der Abschläge zahlen. Bereits fällige Raten nachholen, Rundungsreste zuletzt ausgleichen.",
+      "aliases": [],
+      "tags": [
+        "bezirksfinanzausgleichsverordnung",
+        "§ 3",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-23",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-128-abrechnung",
+      "type": "implementation-mandate",
+      "title": "Ergänzende Besoldung abrechnen und Nachzahlungen im nächsten Zahlungslauf leisten. Keine Nachholmonate vor Januar.",
+      "aliases": [],
+      "tags": [
+        "ergaenzungsbesoldungsgesetz",
+        "§ 5 Absätze 3 und 4 und § 7",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-128-aktualisierung",
+      "type": "implementation-mandate",
+      "title": "Bekanntgabe nach Veröffentlichung des endgültigen Jahreswerts aktualisieren. Anspruch bleibt von der Bekanntgabe unabhängig.",
+      "aliases": [],
+      "tags": [
+        "ergaenzungsbesoldungsgesetz",
+        "§ 5 Absatz 2 Satz 2",
+        "vollzug",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-128-bekanntgabe",
+      "type": "implementation-mandate",
+      "title": "Ausgangswert, Bezugszeitraum, Indexstände und vorläufigen Monatswert im Staatsanzeiger bekannt geben.",
+      "aliases": [],
+      "tags": [
+        "ergaenzungsbesoldungsgesetz",
+        "§ 5 Absatz 2",
+        "vollzug",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-128-bericht",
+      "type": "implementation-mandate",
+      "title": "Alimentation jährlich prüfen, der Volkskammer über das Vorjahr berichten und gegebenenfalls gesetzlichen Anpassungsbedarf aufzeigen.",
+      "aliases": [],
+      "tags": [
+        "ergaenzungsbesoldungsgesetz",
+        "§ 6",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2028-09-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2026-128-jubilaeum",
+      "type": "implementation-mandate",
+      "title": "Altansprüche nach der Übergangsvorschrift abwickeln. Der Bezug auf die Fassung vom 31. Dezember lässt die allgemeine Aufhebung am 22. Dezember unberührt.",
+      "aliases": [],
+      "tags": [
+        "dienstrechtliches-begleitgesetz-2027-2028",
+        "Artikel 4",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
     },
     {
@@ -29161,7 +29801,7 @@
     {
       "id": "mandate-ostdeutsche-bezirksordnung-16",
       "type": "implementation-mandate",
-      "title": "Die Bezirke errichten Hinweisgeberstellen entsprechend § 71b Absatz 2 und 3 der Gemeindeordnung.",
+      "title": "Die Bezirke errichten Hinweisgeberstellen entsprechend § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung.",
       "aliases": [],
       "tags": [
         "ostdeutsche-bezirksordnung",
@@ -39972,7 +40612,8 @@
       "status": "offen",
       "validFrom": "2026-12-17",
       "validTo": null,
-      "deadlineDate": null,
+      "deadlineDate": "2027-03-22",
+      "startDate": "2026-12-22",
       "target": "knowledge/implementation-mandates.json"
     },
     {
@@ -40125,7 +40766,8 @@
       "status": "offen",
       "validFrom": "2026-12-17",
       "validTo": null,
-      "deadlineDate": null,
+      "deadlineDate": "2027-03-22",
+      "startDate": "2026-12-22",
       "target": "knowledge/implementation-mandates.json"
     },
     {
@@ -40584,6 +41226,74 @@
       ],
       "status": "nicht-pruefbar",
       "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-88-einfuehrung",
+      "type": "implementation-mandate",
+      "title": "Beginn und Stufen des öffentlichen Dienstes nach Abstimmung im Staatsanzeiger bekannt geben.",
+      "aliases": [],
+      "tags": [
+        "staatsprotokollordnung",
+        "Anlage § 24 Absatz 1 und § 25",
+        "vollzug",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-88-musik",
+      "type": "implementation-mandate",
+      "title": "Dienstfassungen der Zeremonialmusik vorlegen, musikalische Abnahme und Nutzungsrechte vor verbindlicher Einführung klären.",
+      "aliases": [],
+      "tags": [
+        "staatsprotokollordnung",
+        "Anlage § 24 Absatz 2",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-89-freigabe",
+      "type": "implementation-mandate",
+      "title": "Einsatzbereitschaft nach Probe bestätigen und dem Büro des Staatspräsidenten vor Terminfreigabe nachweisen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ehren-und-musikdienst",
+        "Abschnitt V Nummer 1 und Abschnitt VI",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-89-jahresuebersicht",
+      "type": "implementation-mandate",
+      "title": "Jahresübersicht ohne personenbezogene Einsatzdaten dem Innenressort und dem Büro des Staatspräsidenten vorlegen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ehren-und-musikdienst",
+        "Abschnitt V Nummer 2",
+        "vollzug",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -44217,7 +44927,7 @@
     },
     {
       "id": "proceeding-doppelhaushalt-2027-2028",
-      "title": "Doppelhaushalt 2027/2028 – Einbringung in die Volkskammer",
+      "title": "Doppelhaushalt 2027/2028 und Gesellschafts- und Wirtschaftsplan 2027–2031",
       "type": "proceeding",
       "aliases": [
         "K-10",
@@ -44232,8 +44942,8 @@
         "08/54"
       ],
       "tags": [],
-      "validFrom": null,
-      "validTo": null,
+      "validFrom": "2026-12-17",
+      "validTo": "2026-12-21",
       "target": "knowledge/proceedings.json"
     },
     {
@@ -46829,6 +47539,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-haushaltsplan-2027-2028",
+      "title": "Beilage zu OGVBl. 2026 Nr. 123",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-helsinki-amendment-draft-2025-10-02",
       "title": "Entwurf zur Änderung des Helsinki-Übereinkommens",
       "type": "source",
@@ -47605,6 +48327,126 @@
         "security"
       ],
       "validFrom": "2026-12-16",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-119",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 119",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-120",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 120",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-121",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 121",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-122",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 122",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-123",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 123",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-124",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 124",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-125",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 125",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-126",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 126",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-127",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 127",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2026-128",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 128",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
       "validTo": null,
       "target": "knowledge/sources.json"
     },
@@ -49871,6 +50713,30 @@
         "international"
       ],
       "validFrom": "2026-12-17",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-88",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 88",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-89",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 89",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
       "validTo": null,
       "target": "knowledge/sources.json"
     },

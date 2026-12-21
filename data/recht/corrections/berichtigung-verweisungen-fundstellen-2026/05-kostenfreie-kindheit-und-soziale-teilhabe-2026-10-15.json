@@ -1,0 +1,110 @@
+{
+  "correctionAct": "berichtigung-verweisungen-fundstellen-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    5,
+    6
+  ],
+  "targetSlug": "kostenfreie-kindheit-und-soziale-teilhabe",
+  "targetVersionId": "2026-10-15",
+  "effectiveDate": "2026-10-15",
+  "changeNote": "Ziffer 5. In Nummer 83 muss es auf Seite 10 im Eingangssatz des Artikels 2 und auf Seite 15 im Eingangssatz des Artikels 4 jeweils statt „OGVBl. 2026 Nr. 55“ richtig „OGVBl. 2026 Nr. 52“ heißen. Ziffer 6. In Nummer 83 muss es auf Seite 19 in Artikel 6 Nummer 7 statt „In § 10 Nummer 6“ richtig „In § 10 Nummer 1“ und in Artikel 6 Nummer 8 statt „In § 10 Nummer 7“ richtig „In § 10 Nummer 2“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Gesetz zur Förderung von Kindern in Kindertageseinrichtungen und in Kindertagespflege in der Fassung der Bekanntmachung vom 15. Mai 2009 (SächsGVBl. S. 225), das zuletzt durch Artikel 7 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "equals": "Das Ostdeutsche Gesetz zur Förderung von Kindern in Kindertageseinrichtungen und in Kindertagespflege in der Fassung der Bekanntmachung vom 15. Mai 2009 (SächsGVBl. S. 225), das zuletzt durch Artikel 7 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch Artikel 9 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "equals": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch Artikel 9 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+    },
+    {
+      "target": {
+        "type": "item",
+        "text": "In § 10 Nummer 1 wird das Wort „Antragsverfahren“ durch die Wörter „Verfahren der Feststellung der Anspruchsvoraussetzungen und der Freischaltung“ ersetzt.",
+        "label": "7."
+      },
+      "field": "text",
+      "equals": "In § 10 Nummer 1 wird das Wort „Antragsverfahren“ durch die Wörter „Verfahren der Feststellung der Anspruchsvoraussetzungen und der Freischaltung“ ersetzt."
+    },
+    {
+      "target": {
+        "type": "item",
+        "text": "In § 10 Nummer 2 wird die Angabe „§ 5 Absatz 2“ durch die Angabe „§ 5 Absatz 3“ ersetzt.",
+        "label": "8."
+      },
+      "field": "text",
+      "equals": "In § 10 Nummer 2 wird die Angabe „§ 5 Absatz 2“ durch die Angabe „§ 5 Absatz 3“ ersetzt."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Gesetz zur Förderung von Kindern in Kindertageseinrichtungen und in Kindertagespflege in der Fassung der Bekanntmachung vom 15. Mai 2009 (SächsGVBl. S. 225), das zuletzt durch Artikel 7 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Das Ostdeutsche Gesetz zur Förderung von Kindern in Kindertageseinrichtungen und in Kindertagespflege in der Fassung der Bekanntmachung vom 15. Mai 2009 (SächsGVBl. S. 225), das zuletzt durch Artikel 7 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:",
+      "value": "Das Ostdeutsche Gesetz zur Förderung von Kindern in Kindertageseinrichtungen und in Kindertagespflege in der Fassung der Bekanntmachung vom 15. Mai 2009 (SächsGVBl. S. 225), das zuletzt durch Artikel 7 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 5",
+      "effectiveDate": "2026-10-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch Artikel 9 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch Artikel 9 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:",
+      "value": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch Artikel 9 des Gesetzes vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 5",
+      "effectiveDate": "2026-10-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "In § 10 Nummer 6 wird das Wort „Antragsverfahren“ durch die Wörter „Verfahren der Feststellung der Anspruchsvoraussetzungen und der Freischaltung“ ersetzt.",
+        "label": "7."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "In § 10 Nummer 6 wird das Wort „Antragsverfahren“ durch die Wörter „Verfahren der Feststellung der Anspruchsvoraussetzungen und der Freischaltung“ ersetzt.",
+      "value": "In § 10 Nummer 1 wird das Wort „Antragsverfahren“ durch die Wörter „Verfahren der Feststellung der Anspruchsvoraussetzungen und der Freischaltung“ ersetzt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 6",
+      "effectiveDate": "2026-10-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "In § 10 Nummer 7 wird die Angabe „§ 5 Absatz 2“ durch die Angabe „§ 5 Absatz 3“ ersetzt.",
+        "label": "8."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "In § 10 Nummer 7 wird die Angabe „§ 5 Absatz 2“ durch die Angabe „§ 5 Absatz 3“ ersetzt.",
+      "value": "In § 10 Nummer 2 wird die Angabe „§ 5 Absatz 2“ durch die Angabe „§ 5 Absatz 3“ ersetzt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 6",
+      "effectiveDate": "2026-10-15"
+    }
+  ]
+}

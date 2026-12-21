@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-21",
   "events": [
     {
       "id": "event-off-holdings-succession-2026",
@@ -2363,12 +2363,17 @@
     {
       "id": "event-poland-agreement-effective",
       "title": "Grenzraumabkommen mit Polen tritt in Kraft",
-      "status": "editorially-confirmed",
+      "status": "confirmed-primary",
       "validFrom": "2026-05-01",
       "validTo": "2026-05-01",
-      "asOf": "2026-11-13",
-      "summary": "Nach Artikel 23 Absatz 1 tritt das Abkommen am ersten Tag des zweiten Monats nach dem Notifikationsaustausch vom 24. März 2026 in Kraft.",
+      "asOf": "2026-12-21",
+      "summary": "Nach Artikel 23 Absatz 1 tritt das Abkommen am ersten Tag des zweiten Monats nach dem Notifikationsaustausch vom 24. März 2026 in Kraft. Amtlich bestätigt am 21. Dezember 2026 durch OGVBl. 2026 Nr. 121.",
       "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-121",
+          "locator": "S. 2",
+          "role": "primary"
+        },
         {
           "sourceId": "source-editorial-clarifications-2026-07-29",
           "locator": "Abschnitt Rechts- und Vertragsstand und Korrekturvermerk zu den Grenzraumabkommen",
@@ -2395,18 +2400,27 @@
         {
           "normSlug": "zwischen-dem-freistaat-ostdeutschland-und-der-republik-polen-1p4h4x1",
           "versionId": "2026-03-05"
+        },
+        {
+          "normSlug": "bekanntmachung-grenzraumabkommen-polen",
+          "versionId": "2026-12-21"
         }
       ]
     },
     {
       "id": "event-czech-agreement-effective",
       "title": "Grenzraumabkommen mit Tschechien tritt in Kraft",
-      "status": "editorially-confirmed",
+      "status": "confirmed-primary",
       "validFrom": "2026-05-01",
       "validTo": "2026-05-01",
-      "asOf": "2026-11-13",
-      "summary": "Nach Artikel 20 Absatz 1 tritt das Abkommen am ersten Tag des zweiten Monats nach dem Notifikationsaustausch vom 24. März 2026 in Kraft.",
+      "asOf": "2026-12-21",
+      "summary": "Nach Artikel 20 Absatz 1 tritt das Abkommen am ersten Tag des zweiten Monats nach dem Notifikationsaustausch vom 24. März 2026 in Kraft. Amtlich bestätigt am 21. Dezember 2026 durch OGVBl. 2026 Nr. 122.",
       "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-122",
+          "locator": "S. 2",
+          "role": "primary"
+        },
         {
           "sourceId": "source-editorial-clarifications-2026-07-29",
           "locator": "Abschnitt Rechts- und Vertragsstand und Korrekturvermerk zu den Grenzraumabkommen",
@@ -2433,6 +2447,10 @@
         {
           "normSlug": "zwischen-dem-freistaat-ostdeutschland-und-der-tschechischen-nmd9np",
           "versionId": "2026-03-07"
+        },
+        {
+          "normSlug": "bekanntmachung-grenzraumabkommen-tschechien",
+          "versionId": "2026-12-21"
         }
       ]
     },
@@ -6181,7 +6199,7 @@
       "validFrom": "2026-12-17",
       "validTo": "2026-12-17",
       "asOf": "2026-12-17",
-      "summary": "Der Staatsrat hat am 17. Dezember 2026 das Haushaltsgesetz, das Haushaltsbegleitgesetz, die Neuordnung der Rücklagen und Fonds, das Gesellschafts- und Wirtschaftsplangesetz sowie das Dienstrechtliche Begleitgesetz als Drucksachen 08/49 bis 08/53 eingebracht. Drucksache 08/54 unterrichtet über den Finanzplan bis 2031 und die Finanzwirtschaft. Ein Beschluss oder eine Verkündung der Entwürfe ist nicht belegt.",
+      "summary": "Der Staatsrat hat am 17. Dezember 2026 das Haushaltsgesetz, das Haushaltsbegleitgesetz, die Neuordnung der Rücklagen und Fonds, das Gesellschafts- und Wirtschaftsplangesetz sowie das Dienstrechtliche Begleitgesetz als Drucksachen 08/49 bis 08/53 eingebracht. Drucksache 08/54 unterrichtet über den Finanzplan bis 2031 und die Finanzwirtschaft.",
       "sourceRefs": [
         {
           "sourceId": "source-vk-08-49",
@@ -6354,6 +6372,364 @@
       ],
       "notes": [],
       "effectiveDate": "2027-01-01"
+    },
+    {
+      "id": "event-ogvbl-2026-119-promulgated",
+      "title": "Berichtigung von Schreibfehlern und Datumsangaben – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Berichtigt Schreibweisen, Jahreszahlen, die Nummer der SERO-Ausgabe und einzelne Änderungsbefehle in 23 Punkten. Die amtliche Berichtigung betrifft die ursprünglichen Fassungen und begründet keinen neuen Geltungszeitraum.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-119",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "versionId": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "event-ogvbl-2026-120-promulgated",
+      "title": "Berichtigung von Verweisungen und Fundstellen – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Stellt Verweisungen und Fundstellen unter anderem im Nahverkehrs-, Kommunal-, Hoheitszeichen- und Dienstrecht in neun Punkten richtig. Die amtliche Berichtigung betrifft die ursprünglichen Fassungen und begründet keinen neuen Geltungszeitraum.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-120",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "berichtigung-verweisungen-fundstellen-2026",
+          "versionId": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "event-ogvbl-2026-121-promulgated",
+      "title": "Inkrafttreten des Grenzraumabkommens mit Polen – Bekanntmachung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Die Bekanntmachung bestätigt den Austausch am 24. März 2026 und das Inkrafttreten am 1. Mai 2026. Sie erfüllt den Bekanntmachungsauftrag aus Artikel 2 Absatz 2 des Zustimmungsgesetzes.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-121",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "bekanntmachung-grenzraumabkommen-polen",
+          "versionId": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "event-ogvbl-2026-122-promulgated",
+      "title": "Inkrafttreten des Grenzraumabkommens mit Tschechien – Bekanntmachung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Die Bekanntmachung bestätigt den Austausch am 24. März 2026 und das Inkrafttreten am 1. Mai 2026. Sie erfüllt den Bekanntmachungsauftrag aus Artikel 2 Absatz 2 des Zustimmungsgesetzes.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-122",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "bekanntmachung-grenzraumabkommen-tschechien",
+          "versionId": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "event-ogvbl-2026-123-promulgated",
+      "title": "Haushaltsgesetz 2027/2028 – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Stellt den Haushaltsplan für beide Jahre fest und regelt Kreditaufnahme, Stellen, Haushaltsvollzug und Verpflichtungsermächtigungen. Die gesonderte Beilage enthält den Gesamtplan, zwanzig Einzelpläne und neun Anlagen. Am 21. Dezember 2026 beschlossen und verkündet. Nach § 16 gilt das Gesetz ab 1. Januar 2027. Die gesonderte Beilage enthält 30 Planunterlagen zu § 1 und eine nachrichtliche Übersicht zu den Kommunalfinanzen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-123",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "proceeding-doppelhaushalt-2027-2028"
+      ],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "haushaltsgesetz-2027-2028",
+          "versionId": "2027-01-01"
+        }
+      ],
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "id": "event-ogvbl-2026-124-promulgated",
+      "title": "Haushaltsbegleitgesetz 2027/2028 – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Regelt die Durchführung des Doppelhaushalts und den Finanzausgleich. Ändert die Kreditregeln und führt die Bezirksfinanzierung ein.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-124",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "proceeding-doppelhaushalt-2027-2028"
+      ],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "haushaltsbegleitgesetz-2027-2028",
+          "versionId": "2026-12-22"
+        },
+        {
+          "normSlug": "haushaltsdurchfuehrungsgesetz-2027-2028",
+          "versionId": "2026-12-22"
+        },
+        {
+          "normSlug": "finanzausgleichsmassengesetz-2027-2028",
+          "versionId": "2026-12-22"
+        }
+      ],
+      "effectiveDate": "2026-12-22"
+    },
+    {
+      "id": "event-ogvbl-2026-125-promulgated",
+      "title": "Rücklagen- und Fondsneuordnungsgesetz – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Ordnet Rücklagen und Versorgungsvermögen neu. Ändert zwei Fondsgesetze und die Haushaltsordnung und hebt die Grundlagen der bisherigen Anstalt Generationenfonds auf. Beide in Artikel 6 genannten Gesetze wurden am 21. Dezember 2026 verkündet. Daraus allein folgen weder Freigabe noch Entnahme oder Erstattung.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-125",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "proceeding-doppelhaushalt-2027-2028"
+      ],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "ruecklagen-und-fondsneuordnungsgesetz",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "ruecklagenverwendungsgesetz",
+          "versionId": "2027-01-01"
+        }
+      ],
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "id": "event-ogvbl-2026-126-promulgated",
+      "title": "Gesellschafts- und Wirtschaftsplangesetz 2027–2031 – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Unterscheidet verbindliche Planaufträge und Zielkennzahlen von priorisierten Investitionsvorhaben, Prüfaufträgen, Orientierungen und nachrichtlichen Angaben. Die Zahlen in Anlagen 3 und 4 ermächtigen nicht zu Ausgaben. Anlagen 1 bis 4 ab Seite 5, 23, 32 und 39. Die Staatsplankommission stellt Ausgangswerte bis 30. Juni 2027 fest. Der erste Bericht betrifft 2027.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-126",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "proceeding-doppelhaushalt-2027-2028"
+      ],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "gesellschafts-und-wirtschaftsplangesetz-2027-2031",
+          "versionId": "2026-12-22"
+        }
+      ],
+      "effectiveDate": "2026-12-22"
+    },
+    {
+      "id": "event-ogvbl-2026-127-promulgated",
+      "title": "Bezirksfinanzausgleichsverordnung – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Bestimmt den Verteilungsschlüssel für allgemeine Zuweisungen, Nachweise für übertragene Aufgaben, Stellungnahmen, Festsetzung und monatliche Zahlung an die Bezirke. § 4 bestimmt den zweiten Tag nach der Verkündung. Die Meldefrist für 2027 endet frühestens einen Monat nach Inkrafttreten. Rechtsgrundlage sind §§ 22d und 22e des Finanzausgleichsgesetzes in der ab 22. Dezember geltenden Fassung.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-127",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "bezirksfinanzausgleichsverordnung",
+          "versionId": "2026-12-23"
+        }
+      ],
+      "effectiveDate": "2026-12-23"
+    },
+    {
+      "id": "event-ogvbl-2026-128-promulgated",
+      "title": "Dienstrechtliches Begleitgesetz 2027/2028 – Verkündung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Führt die ergänzende Besoldung ein, ändert Anwärterbezüge und Beamtenrecht und regelt Altansprüche nach der Aufhebung der Jubiläumszuwendungsverordnung. Artikel 3 und 4 gelten ab 22. Dezember 2026, Artikel 1 und 2 ab 1. Januar 2027. Die Umnummerierung in § 27 des Beamtengesetzes wirkt erst im Januar. Die Abwicklung von Altansprüchen bleibt vorbehalten.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-128",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "proceeding-doppelhaushalt-2027-2028"
+      ],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "dienstrechtliches-begleitgesetz-2027-2028",
+          "versionId": "2026-12-22"
+        },
+        {
+          "normSlug": "ergaenzungsbesoldungsgesetz",
+          "versionId": "2027-01-01"
+        }
+      ],
+      "effectiveDate": "2026-12-22"
+    },
+    {
+      "id": "event-stanzo-2026-88-promulgated",
+      "title": "Staatsprotokollordnung – Bekanntmachung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Die als Anlage bekannt gemachte Ordnung regelt Staatsehren, zeremonielle Anlässe, Ehrenformationen und die Zuständigkeit für das staatliche Protokoll. §§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-88",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "staatsprotokollordnung",
+          "versionId": "2026-12-22"
+        }
+      ],
+      "effectiveDate": "2026-12-22"
+    },
+    {
+      "id": "event-stanzo-2026-89-promulgated",
+      "title": "VwV Ehren- und Musikdienst – Bekanntmachung",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Regelt Dienstplanung, Personal, Ausbildung, Durchführung und Ausstattung. Sechs Anlagen konkretisieren den Ehren- und Musikdienst der Bereitschaftspolizei. Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-89",
+          "locator": "Gesamte Ausgabe",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [],
+      "tags": [
+        "law",
+        "publication"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "vwv-ehren-und-musikdienst",
+          "versionId": "2026-12-22"
+        }
+      ],
+      "effectiveDate": "2026-12-22"
     }
   ]
 }

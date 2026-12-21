@@ -1,0 +1,88 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    3,
+    15
+  ],
+  "targetSlug": "ostdeutsches-hochschulgesetz",
+  "targetVersionId": "2026-07-21",
+  "effectiveDate": "2026-07-21",
+  "changeNote": "Ziffer 3. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „des Praktisches Jahres“ ist durch „des Praktischen Jahres“ berichtigt. Ziffer 15. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Zweitveröffenlichungspflicht“ ist durch „Zweitveröffentlichungspflicht“ berichtigt. „iM rahmen“ ist durch „im Rahmen“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Zweitveröffentlichungspflicht",
+        "label": "§ 59a"
+      },
+      "field": "title",
+      "equals": "Zweitveröffentlichungspflicht"
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Hochschulen sollen die Angehörigen ihres wissenschaftlichen Personals durch Satzung verpflichten, das Recht auf nichtkommerzielle Zweitveröffentlichung nach einer Frist von sechs Monaten nach Erstveröffentlichung für wissenschaftliche Beiträge wahrzunehmen, die im Rahmen der Dienstaufgaben entstanden und in einer periodisch mindestens zweimal jährlich erscheinenden Sammlung erschienen sind. Die Satzung regelt die Fälle, in denen von der Erfüllung der Pflicht nach Satz 1 ausnahmsweise abgesehen werden kann."
+      },
+      "field": "text",
+      "equals": "Die Hochschulen sollen die Angehörigen ihres wissenschaftlichen Personals durch Satzung verpflichten, das Recht auf nichtkommerzielle Zweitveröffentlichung nach einer Frist von sechs Monaten nach Erstveröffentlichung für wissenschaftliche Beiträge wahrzunehmen, die im Rahmen der Dienstaufgaben entstanden und in einer periodisch mindestens zweimal jährlich erscheinenden Sammlung erschienen sind. Die Satzung regelt die Fälle, in denen von der Erfüllung der Pflicht nach Satz 1 ausnahmsweise abgesehen werden kann."
+    },
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Vergütung während des Praktischen Jahres",
+        "label": "§ 106a"
+      },
+      "field": "title",
+      "equals": "Vergütung während des Praktischen Jahres"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Zweitveröffenlichungspflicht",
+        "label": "§ 59a"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Zweitveröffenlichungspflicht",
+      "value": "Zweitveröffentlichungspflicht",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 15",
+      "effectiveDate": "2026-07-21"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Hochschulen sollen die Angehörigen ihres wissenschaftlichen Personals durch Satzung verpflichten, das Recht auf nichtkommerzielle Zweitveröffentlichung nach einer Frist von sechs Monaten nach Erstveröffentlichung für wissenschaftliche Beiträge wahrzunehmen, die iM rahmen der Dienstaufgaben entstanden und in einer periodisch mindestens zweimal jährlich erscheinenden Sammlung erschienen sind. Die Satzung regelt die Fälle, in denen von der Erfüllung der Pflicht nach Satz 1 ausnahmsweise abgesehen werden kann."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die Hochschulen sollen die Angehörigen ihres wissenschaftlichen Personals durch Satzung verpflichten, das Recht auf nichtkommerzielle Zweitveröffentlichung nach einer Frist von sechs Monaten nach Erstveröffentlichung für wissenschaftliche Beiträge wahrzunehmen, die iM rahmen der Dienstaufgaben entstanden und in einer periodisch mindestens zweimal jährlich erscheinenden Sammlung erschienen sind. Die Satzung regelt die Fälle, in denen von der Erfüllung der Pflicht nach Satz 1 ausnahmsweise abgesehen werden kann.",
+      "value": "Die Hochschulen sollen die Angehörigen ihres wissenschaftlichen Personals durch Satzung verpflichten, das Recht auf nichtkommerzielle Zweitveröffentlichung nach einer Frist von sechs Monaten nach Erstveröffentlichung für wissenschaftliche Beiträge wahrzunehmen, die im Rahmen der Dienstaufgaben entstanden und in einer periodisch mindestens zweimal jährlich erscheinenden Sammlung erschienen sind. Die Satzung regelt die Fälle, in denen von der Erfüllung der Pflicht nach Satz 1 ausnahmsweise abgesehen werden kann.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 15",
+      "effectiveDate": "2026-07-21"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Vergütung während des Praktisches Jahres",
+        "label": "§ 106a"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Vergütung während des Praktisches Jahres",
+      "value": "Vergütung während des Praktischen Jahres",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 3",
+      "effectiveDate": "2026-07-21"
+    }
+  ]
+}

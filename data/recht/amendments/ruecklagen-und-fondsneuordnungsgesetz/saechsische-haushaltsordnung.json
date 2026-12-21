@@ -1,0 +1,58 @@
+{
+  "amendmentAct": "ruecklagen-und-fondsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Artikel 4 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "resultCitation": "Ostdeutsche Haushaltsordnung in der Fassung der Bekanntmachung vom 10. April 2001 (SächsGVBl. S. 153), geändert durch Artikel 4 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "changeNote": "§ 26a verlangt gemeinsame Nachweise bei der Finanzierung aus Sondervermögen und schließt Doppelzählungen aus.",
+  "commandCoverage": [
+    "Artikel 4"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 4 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "96a0578e1ad2c2c41fc7f551b2c85d2824703b387e4a1e4da6e6a4cad6e13ff6",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 4",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 26"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 26a",
+        "title": "Finanzierung aus Sondervermögen",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Wird eine Ausgabe des Haushaltsplans aus einem Sondervermögen finanziert, sind Entnahme, Endempfänger, Haushaltstitel und Gegenbuchung gemeinsam nachzuweisen. Transfers zwischen Haushalt und Sondervermögen werden konsolidiert, Ausgaben an Dritte nur einmal ausgewiesen.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Nicht liquide Vermögenswerte, innere Forderungen, Ausgabereste und Ermächtigungen sind keine Finanzierungseinnahmen.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Die haushaltsgesetzliche Entnahmeermächtigung ersetzt weder Bestands- noch Liquiditätsnachweis.",
+            "children": []
+          }
+        ]
+      }
+    }
+  ]
+}

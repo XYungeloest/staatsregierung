@@ -14,6 +14,30 @@
       "label": "OGVBl. 2026 Nr. 4 S. 2 bis 5",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 4.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
     }
   ],
   "body": [
@@ -129,7 +153,7 @@
             {
               "type": "item",
               "label": "c.",
-              "text": "Verkaufsstellen, deren Angebot ausschließlich aus einer oder mehreren der Warengruppen Blumen und Pflanzen, Zeitungen und Zeitschriften, Back- und Konditorwaren, Milch und MIlcherzeugnisse besteht von 7 bis 15 Uhr und",
+              "text": "Verkaufsstellen, deren Angebot ausschließlich aus einer oder mehreren der Warengruppen Blumen und Pflanzen, Zeitungen und Zeitschriften, Back- und Konditorwaren, Milch und Milcherzeugnisse besteht von 7 bis 15 Uhr und",
               "children": []
             },
             {
@@ -169,7 +193,7 @@
         {
           "type": "subparagraph",
           "label": "(1)",
-          "text": "Personallos betrieben Kleinstsupermärkte mit einer unmittelbar dem Verkauf dienenden Grundfläche von bis zu 150 m², in denen kein persönlicher Kundenkontakt stattfindet und die Auswahl, Übergabe und Bezahlung der Waren mittels eines oder mehrerer Warenautomatenoder mittels Selbstbedienung erfolgt, dürfen abweichend von den Vorschriften des § 3 an allen Tagen während des ganzen Tages geöffnet sein.",
+          "text": "Personallos betriebene Kleinstsupermärkte mit einer unmittelbar dem Verkauf dienenden Grundfläche von bis zu 150 m², in denen kein persönlicher Kundenkontakt stattfindet und die Auswahl, Übergabe und Bezahlung der Waren mittels eines oder mehrerer Warenautomaten oder mittels Selbstbedienung erfolgt, dürfen abweichend von den Vorschriften des § 3 an allen Tagen während des ganzen Tages geöffnet sein.",
           "children": []
         },
         {
@@ -336,7 +360,7 @@
     {
       "type": "paragraph",
       "label": "§ 8a",
-      "title": "Besonderer Schutz des Hauptgottestdienstes",
+      "title": "Besonderer Schutz des Hauptgottesdienstes",
       "children": [
         {
           "type": "subparagraph",
@@ -488,6 +512,12 @@
           "children": []
         }
       ]
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4): Ziffer 1. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „MIlcherzeugnisse“ ist durch „Milcherzeugnisse“ berichtigt. „Personallos betrieben Kleinstsupermärkte“ ist durch „Personallos betriebene Kleinstsupermärkte“ berichtigt. „Warenautomatenoder“ ist durch „Warenautomaten oder“ berichtigt. „Hauptgottestdienstes“ ist durch „Hauptgottesdienstes“ berichtigt. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-02-01."
     }
   ]
 }

@@ -11,6 +11,7 @@
  * Periode (`artefaktName`) übernommen hat (`getArtifactPath`); dass dabei die öffentliche
  * Ausgabefassung Vorrang vor der Standardausgabe hat, entscheidet und prüft der Import.
  */
+import { haushaltsplan, dokumentLinks, planUrl } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -705,6 +706,12 @@ function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
     haushaltsjahre: k.periode.jahre,
     status: { kennung: k.periode.status, bezeichnung: status.label, erlaeuterung: status.text,
       ...(k.periode.freigabe.eingebrachtAm ? { eingebrachtAm: k.periode.freigabe.eingebrachtAm } : {}) },
+    ...(k.id === haushaltsplan.periode && k.periode.status === 'verkuendet' ? {
+      verkuendung: { ausgabe: planUrl, dokumente: haushaltsplan.dokumente.map((d) => ({
+        id: d.id, titel: d.titel, art: d.art, bezug: d.bezug, ...dokumentLinks(d.id),
+        pdfSeiten: d.pdf.pages, pdfSha256: d.pdf.sha256,
+      })) },
+    } : {}),
     datenstand: meta.stand,
     datenversion: version,
     herausgeber: herausgeber(),

@@ -14,6 +14,30 @@
       "label": "OGVBl. 2026 Nr. 76",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 76.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
     }
   ],
   "body": [
@@ -47,7 +71,7 @@
         {
           "type": "subparagraph",
           "label": "(1)",
-          "text": "Dieses Gesetz gilt für die Verwaltung des Freistaates Ostdeutschland, für landesunmittelbare öffentlich-rechtliche Körperschaften, Anstalten und Stiftungen, für den Rechnungshof Ostdeutschland und für die oder den Beauftragten des Freistaates Ostdeutschland für Datenschutz und Informationsfreiheit sowie für die Gerichte und die Behörden der Staatsanwaltschaft des Freistaates Ostdeutschland, den Verfassungsgerichtshof Ostdeutschland und für den Volkskammer, soweit diese Verwaltungsaufgaben wahrnehmen (öffentliche Stellen). Es findet mit Ausnahme von § 11 dieses Gesetzes und unbeschadet von § 24 des Allgemeinen Gleichbehandlungsgesetzes keine Anwendung auf die Anbahnung, Durchführung und Beendigung öffentlich-rechtlicher Dienstverhältnisse und Beschäftigungsverhältnisse der in Satz 1 benannten öffentlichen Stellen.",
+          "text": "Dieses Gesetz gilt für die Verwaltung des Freistaates Ostdeutschland, für landesunmittelbare öffentlich-rechtliche Körperschaften, Anstalten und Stiftungen, für den Rechnungshof Ostdeutschland und für die oder den Beauftragten des Freistaates Ostdeutschland für Datenschutz und Informationsfreiheit sowie für die Gerichte und die Behörden der Staatsanwaltschaft des Freistaates Ostdeutschland, den Verfassungsgerichtshof Ostdeutschland und für die Volkskammer, soweit diese Verwaltungsaufgaben wahrnehmen (öffentliche Stellen). Es findet mit Ausnahme von § 11 dieses Gesetzes und unbeschadet von § 24 des Allgemeinen Gleichbehandlungsgesetzes keine Anwendung auf die Anbahnung, Durchführung und Beendigung öffentlich-rechtlicher Dienstverhältnisse und Beschäftigungsverhältnisse der in Satz 1 benannten öffentlichen Stellen.",
           "level": 0,
           "listId": "yqjaj1xwunon",
           "numberingStyle": "decimal",
@@ -585,6 +609,12 @@
           "children": []
         }
       ]
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4): Ziffer 19. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „den Volkskammer“ ist durch „die Volkskammer“ berichtigt. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-09-12."
     }
   ]
 }

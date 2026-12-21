@@ -234,6 +234,19 @@ test('der Kopf aufgehobener Vorschriften nennt „außer Kraft seit“ den Folge
   assert.doesNotMatch(line, /(?<!außer )in Kraft seit/u, line);
 });
 
+test('der Kopf der Erstfassung erklärt die begrenzte Wirkung einer frühen Stufe', () => {
+  const start = shiftDays(FIXTURE_REFERENCE_DATE, 1);
+  const later = shiftDays(FIXTURE_REFERENCE_DATE, 40);
+  const note = 'Zunächst gilt nur die Vorbereitung. Der Dienst beginnt erst mit der Ausführungsverordnung.';
+  const first = version(start, start, shiftDays(later, -1));
+  first.sourceNotes = [{ label: 'Geltungsumfang', text: note }];
+  const second = version(later, later);
+  const record = norm({ versions: [first, second], initialVersionId: start, effectiveDate: start, status: 'future-effective' });
+  record.meta.dateNote = note;
+  assert.equal(headModel(record, first).validityNote, note);
+  assert.equal(headModel(record, second).validityNote, undefined);
+});
+
 test('der Kopf noch nicht wirksamer Vorschriften nennt das künftige Inkrafttreten, nicht „in Kraft seit“', () => {
   const start = shiftDays(FIXTURE_REFERENCE_DATE, 1);
   const later = shiftDays(FIXTURE_REFERENCE_DATE, 40);

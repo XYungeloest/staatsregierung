@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { parse } from 'parse5';
 import test from 'node:test';
 
 import {
@@ -120,3 +121,63 @@ test('eine amtlich belegte Nummerierungslücke wird nur mit wörtlich hinterlegt
   }
 });
 
+
+test('Tabellen in Scrollbereichen stehen vollständig in der Lesefassung der Ausgabe', async () => {
+  function finde(node, tag) {
+    return node.tagName === tag ? [node] : (node.childNodes ?? []).flatMap((n) => finde(n, tag));
+  }
+  function text(node) {
+    return node.value ?? (node.tagName === 'br' ? ' ' : node.childNodes.map(text).join(''));
+  }
+  const normalisiere = (s) => s.replace(/\s+/gu, ' ').trim();
+  const attribut = (n, name) => n.attrs.find((a) => a.name === name)?.value;
+  let geprueft = 0;
+  for (const datei of await readdir('content/verkuendungen')) {
+    if (!datei.endsWith('.json')) continue;
+    const ausgabe = JSON.parse(await readFile('content/verkuendungen/' + datei, 'utf8'));
+    const quelle = ausgabe.sourceReferences?.find((q) => q.mediaType === 'text/html' && q.localSource?.startsWith('Gesetze/'));
+    if (!quelle) continue;
+    const html = await readFile(quelle.localSource, 'utf8');
+    if (!html.includes('class="scroll"')) continue;
+    const tabellen = finde(parse(html), 'div').filter((n) => attribut(n, 'class') === 'scroll').flatMap((n) => finde(n, 'table'));
+    if (!tabellen.length) continue;
+    const { normSlug, versionId } = ausgabe.entries[0];
+    const fassung = JSON.parse(await readFile('content/normen/' + normSlug + '/versions/' + versionId + '.json', 'utf8'));
+    const gespeichert = flatten(fassung.body).filter(({ block }) => block.type === 'table');
+    assert.equal(gespeichert.length, tabellen.length, datei);
+    for (const [i, tabelle] of tabellen.entries()) {
+      const soll = finde(tabelle, 'tr').map((zeile) => zeile.childNodes.filter((z) => ['td', 'th'].includes(z.tagName))
+        .map((z) => [normalisiere(text(z)), Number(attribut(z, 'colspan') ?? 1), Number(attribut(z, 'rowspan') ?? 1)]));
+      const ist = gespeichert[i].block.children.map((zeile) => zeile.children
+        .map((z) => [normalisiere(z.text ?? ''), z.colspan ?? 1, z.rowspan ?? 1]));
+      assert.deepEqual(ist, soll, datei + ' Tabelle ' + (i + 1));
+      geprueft++;
+    }
+  }
+  assert.ok(geprueft > 0);
+});
+
+test('Korrekturrezepte mit Ziffernzuordnung decken alle Punkte und Zielnormen ab', async () => {
+  let geprueft = 0;
+  for (const slug of await readdir('data/recht/corrections')) {
+    const ordner = 'data/recht/corrections/' + slug;
+    const rezepte = [];
+    for (const datei of (await readdir(ordner)).filter((name) => name.endsWith('.json'))) {
+      rezepte.push(JSON.parse(await readFile(ordner + '/' + datei, 'utf8')));
+    }
+    if (!rezepte.some((r) => r.points)) continue;
+    const pfad = 'content/normen/' + slug;
+    const meta = JSON.parse(await readFile(pfad + '/meta.json', 'utf8'));
+    const { initialVersionId } = JSON.parse(await readFile(pfad + '/history.json', 'utf8'));
+    const { body } = JSON.parse(await readFile(pfad + '/versions/' + initialVersionId + '.json', 'utf8'));
+    const ziffern = body.filter((b) => b.type === 'item').map((b) => Number.parseInt(b.label, 10));
+    for (const rezept of rezepte) {
+      assert.equal(rezept.correctionAct, slug);
+      assert.ok(rezept.points?.length && rezept.points.every(Number.isInteger), rezept.targetSlug);
+    }
+    assert.deepEqual(new Set(rezepte.flatMap((r) => r.points)), new Set(ziffern), slug);
+    assert.deepEqual(new Set(rezepte.map((r) => r.targetSlug)), new Set(meta.affectedNorms), slug);
+    geprueft++;
+  }
+  assert.ok(geprueft > 0);
+});

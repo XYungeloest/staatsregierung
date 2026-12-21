@@ -5,13 +5,19 @@
   "documentNumber": "08/53",
   "initiator": "Staatsrat",
   "introducedOn": "2026-12-17",
-  "stage": "eingebracht",
-  "statusLabel": "Am 17. Dezember 2026 eingebracht. Der Entwurf regelt unter anderem die ergänzende Besoldung und die Zuordnung der Anwärtergrundbeträge.",
+  "stage": "verkuendet",
+  "statusLabel": "Am 21. Dezember 2026 unverändert beschlossen und verkündet. Artikel 3 und 4 treten am 22. Dezember 2026, Artikel 1 und 2 am 1. Januar 2027 in Kraft.",
   "sources": [
     {
       "label": "Drucksache 08/53",
       "kind": "drucksache",
       "localSource": "content/haushalt/2027-2028/drucksachen/Dienstrechtliches-Begleitgesetz.pdf",
+      "availability": "local"
+    },
+    {
+      "label": "OGVBl. 2026 Nr. 128",
+      "kind": "verkuendung",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html",
       "availability": "local"
     }
   ],
@@ -21,5 +27,12 @@
   "relatedMinistries": [
     "kapitalakkumulation-des-fiskus"
   ],
-  "relatedNorms": []
+  "relatedNorms": [
+    "dienstrechtliches-begleitgesetz-2027-2028",
+    "ergaenzungsbesoldungsgesetz"
+  ],
+  "decidedOn": "2026-12-21",
+  "promulgatedOn": "2026-12-21",
+  "effectiveOn": "2026-12-22",
+  "publicationSlug": "ogvbl-2026-128"
 }

@@ -21,15 +21,15 @@ Alle fünf Fragen wurden mehrheitlich befürwortet: 88,89 / 76,47 / 82,35 / 88,2
 
 ## Aufbauprogramm für die ersten 100 Tage
 
-### Erster Gesellschafts- und Wirtschaftsplan und Perspektivplan Ost 2040
+### Perspektivplan Ost 2040
 
-**introduced** · Der erste Gesellschafts- und Wirtschaftsplan für 2027 bis 2031 liegt der Volkskammer seit dem 17. Dezember 2026 als Drucksache 08/52 vor. Der Perspektivplan Ost 2040 bleibt ein eigener Auftrag.
+**programme** · Der Staatsrat hat den Perspektivplan Ost 2040 bis zum 31. Dezember 2027 zu beschließen.
 
-Plangesetz 2027–2031 und Perspektivplanbeschluss
+Gesonderter Beschluss des Staatsrates
 
 Bericht des Staatsrates vom 6. September 2026 (StAnzO. 2026 Nr. 41, Abschnitt VII): Nach dem Ergebnis der vierten Frage (88,24 Prozent Ja) zieht der Staatsrat die Vorbereitung eines Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes, die Errichtung einer Staatsplankommission Ost, den Aufbau eines Landeswirtschaftsrates, mittel- und langfristige Wirtschaftsplanung, eine stärkere Abstimmung öffentlicher Investitionen sowie die aktive Sicherung industrieller Standorte als politische Konsequenzen.
 
-Konsultation, Anhörung, Vorberatung und vorbereitende Prüfungen gelten als abgeschlossen. Die Einbringung am 17. Dezember 2026 (Drs. 08/52) wahrt die Frist bis 7. Januar 2027. Eine Verlängerung ist entbehrlich. Der 23. Dezember 2026 ist Plantermin. Die Volkskammer kann den Gesellschafts- und Wirtschaftsplan 2027 bis 2031 und den Doppelhaushalt 2027/2028 in derselben Sitzung gesondert beschließen. Die Verkündung beider Gesetze ist am selben Tag mit eigenen Fundstellen vorgesehen. Beschlüsse und Verkündungen stehen aus. Die Besetzung der Planungsgremien ist eigenständig zu prüfen.
+Der erste Fünfjahresplan ist durch das am 21. Dezember 2026 verkündete Gesetz festgestellt. Der gesonderte Auftrag zum Perspektivplan bleibt bestehen. Ein Planfristgesetz wird nicht benötigt.
 
 ### Holding Öffentliche Hand, Industriestiftung Ost und zweite Vergesellschaftungsagenda
 

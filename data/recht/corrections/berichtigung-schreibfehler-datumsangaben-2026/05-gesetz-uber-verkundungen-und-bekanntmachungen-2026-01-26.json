@@ -1,0 +1,26 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    5
+  ],
+  "targetSlug": "gesetz-uber-verkundungen-und-bekanntmachungen",
+  "targetVersionId": "2026-01-26",
+  "effectiveDate": "2026-01-28",
+  "changeNote": "Ziffer 5. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Bekanntmachungs und Verkündungsgesetz“ ist durch „Bekanntmachungs- und Verkündungsgesetz“ berichtigt.",
+  "resultAssertions": [
+    {
+      "scope": "title",
+      "equals": "Gesetz über Verkündungen und Bekanntmachungen"
+    }
+  ],
+  "operations": [],
+  "metaPatch": {
+    "shortTitle": {
+      "expectedOld": "Bekanntmachungs und Verkündungsgesetz",
+      "value": "Bekanntmachungs- und Verkündungsgesetz"
+    }
+  }
+}

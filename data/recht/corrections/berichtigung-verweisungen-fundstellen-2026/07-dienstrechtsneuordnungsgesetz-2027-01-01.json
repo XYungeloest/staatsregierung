@@ -1,0 +1,181 @@
+{
+  "correctionAct": "berichtigung-verweisungen-fundstellen-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    7,
+    8,
+    9
+  ],
+  "targetSlug": "dienstrechtsneuordnungsgesetz",
+  "targetVersionId": "2027-01-01",
+  "effectiveDate": "2027-01-01",
+  "changeNote": "Ziffer 7. In Nummer 100 muss es in den Eingangssätzen der Artikel 2 und 5 jeweils statt „OGVBl. 2026 Nr. 55“ richtig „OGVBl. 2026 Nr. 52“ und im Eingangssatz des Artikels 6 statt „OGVBl. Nr. 84 S. 2“ richtig „OGVBl. 2026 Nr. 84 S. 2“ heißen. Ziffer 8. In Nummer 100 muss es auf Seite 23 in Artikel 9 Absatz 2 statt „§ 15a des Ostdeutschen Beamtenverhältnisses“ richtig „§ 15a des Ostdeutschen Beamtengesetzes“ und auf Seite 24 in Artikel 9 Absatz 4 Satz 1 statt „abweichend von den den § 26 Absatz 2 und 3“ richtig „abweichend von § 26 Absatz 2 und 3“ heißen. Ziffer 9. In Nummer 100 muss es auf Seite 26 in der Überschrift des Anhangs 1 statt „zu Artikel 3 Nummer 8“ richtig „zu Artikel 3 Nummer 9“ und auf Seite 30 in der Überschrift des Anhangs 2 statt „zu Artikel 3 Nummer 9“ richtig „zu Artikel 3 Nummer 10“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Beamtengesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 971), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "equals": "Das Ostdeutsche Beamtengesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 971), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "equals": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:"
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Rechnungshofgesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84 S. 2) wird wie folgt geändert:"
+      },
+      "field": "text",
+      "equals": "Das Rechnungshofgesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84 S. 2) wird wie folgt geändert:"
+    },
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Die nach § 15a des Ostdeutschen Beamtengesetzes vorgesehenen Fachlaufbahnen bestehen ab dem 1. Januar 2027.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "equals": "Die nach § 15a des Ostdeutschen Beamtengesetzes vorgesehenen Fachlaufbahnen bestehen ab dem 1. Januar 2027."
+    },
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Bei Beamtenverhältnissen auf Probe, die nach dem 31. Dezember 2026 erstmalig begründet werden, beträgt die regelmäßige Probezeit abweichend von § 26 Absatz 2 und 3 des Ostdeutschen Beamtengesetzes fünf Jahre. Eine Verkürzung ist nur zulässig, soweit bereits eine gleichwertige Probezeit bei einem anderen Dienstherrn erfolgreich abgeleistet worden ist. Der gesetzliche Schutz bei Mutterschutz, Elternzeit, Behinderung und Pflege bleibt unberührt.",
+        "label": "(4)"
+      },
+      "field": "text",
+      "equals": "Bei Beamtenverhältnissen auf Probe, die nach dem 31. Dezember 2026 erstmalig begründet werden, beträgt die regelmäßige Probezeit abweichend von § 26 Absatz 2 und 3 des Ostdeutschen Beamtengesetzes fünf Jahre. Eine Verkürzung ist nur zulässig, soweit bereits eine gleichwertige Probezeit bei einem anderen Dienstherrn erfolgreich abgeleistet worden ist. Der gesetzliche Schutz bei Mutterschutz, Elternzeit, Behinderung und Pflege bleibt unberührt."
+    },
+    {
+      "target": {
+        "type": "annex",
+        "title": "zu Artikel 3 Nummer 9",
+        "label": "Anhang 1"
+      },
+      "field": "title",
+      "equals": "zu Artikel 3 Nummer 9"
+    },
+    {
+      "target": {
+        "type": "annex",
+        "title": "zu Artikel 3 Nummer 10",
+        "label": "Anhang 2"
+      },
+      "field": "title",
+      "equals": "zu Artikel 3 Nummer 10"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Beamtengesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 971), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Das Ostdeutsche Beamtengesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 971), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:",
+      "value": "Das Ostdeutsche Beamtengesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 971), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 7",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 55) geändert worden ist, wird wie folgt geändert:",
+      "value": "Das Ostdeutsche Hochschulgesetz vom 31. Mai 2023 (SächsGVBl. S. 329), das zuletzt durch das Gesetz vom 20. Juli 2026 (OGVBl. 2026 Nr. 52) geändert worden ist, wird wie folgt geändert:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 7",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Das Rechnungshofgesetz vom 14. Oktober 2026 (OGVBl. Nr. 84 S. 2) wird wie folgt geändert:"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Das Rechnungshofgesetz vom 14. Oktober 2026 (OGVBl. Nr. 84 S. 2) wird wie folgt geändert:",
+      "value": "Das Rechnungshofgesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 84 S. 2) wird wie folgt geändert:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 7",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Die nach § 15a des Ostdeutschen Beamtenverhältnisses vorgesehenen Fachlaufbahnen bestehen ab dem 1. Januar 2027.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die nach § 15a des Ostdeutschen Beamtenverhältnisses vorgesehenen Fachlaufbahnen bestehen ab dem 1. Januar 2027.",
+      "value": "Die nach § 15a des Ostdeutschen Beamtengesetzes vorgesehenen Fachlaufbahnen bestehen ab dem 1. Januar 2027.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 8",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Bei Beamtenverhältnissen auf Probe, die nach dem 31. Dezember 2026 erstmalig begründet werden, beträgt die regelmäßige Probezeit abweichend von den den § 26 Absatz 2 und 3 des Ostdeutschen Beamtengesetzes fünf Jahre. Eine Verkürzung ist nur zulässig, soweit bereits eine gleichwertige Probezeit bei einem anderen Dienstherrn erfolgreich abgeleistet worden ist. Der gesetzliche Schutz bei Mutterschutz, Elternzeit, Behinderung und Pflege bleibt unberührt.",
+        "label": "(4)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Bei Beamtenverhältnissen auf Probe, die nach dem 31. Dezember 2026 erstmalig begründet werden, beträgt die regelmäßige Probezeit abweichend von den den § 26 Absatz 2 und 3 des Ostdeutschen Beamtengesetzes fünf Jahre. Eine Verkürzung ist nur zulässig, soweit bereits eine gleichwertige Probezeit bei einem anderen Dienstherrn erfolgreich abgeleistet worden ist. Der gesetzliche Schutz bei Mutterschutz, Elternzeit, Behinderung und Pflege bleibt unberührt.",
+      "value": "Bei Beamtenverhältnissen auf Probe, die nach dem 31. Dezember 2026 erstmalig begründet werden, beträgt die regelmäßige Probezeit abweichend von § 26 Absatz 2 und 3 des Ostdeutschen Beamtengesetzes fünf Jahre. Eine Verkürzung ist nur zulässig, soweit bereits eine gleichwertige Probezeit bei einem anderen Dienstherrn erfolgreich abgeleistet worden ist. Der gesetzliche Schutz bei Mutterschutz, Elternzeit, Behinderung und Pflege bleibt unberührt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 8",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "annex",
+        "title": "zu Artikel 3 Nummer 8",
+        "label": "Anhang 1"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "zu Artikel 3 Nummer 8",
+      "value": "zu Artikel 3 Nummer 9",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 9",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "annex",
+        "title": "zu Artikel 3 Nummer 9",
+        "label": "Anhang 2"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "zu Artikel 3 Nummer 9",
+      "value": "zu Artikel 3 Nummer 10",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 9",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

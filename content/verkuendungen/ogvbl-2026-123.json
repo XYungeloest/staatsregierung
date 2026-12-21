@@ -1,0 +1,49 @@
+{
+  "slug": "ogvbl-2026-123",
+  "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 123",
+  "year": 2026,
+  "issue": "123",
+  "date": "2026-12-21",
+  "publication": "OGVBl.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/ogvbl-2026-123.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 123.html",
+      "sha256": "ea96720aec178d01ac27bd3632cb6988db5dfa22b7c667de508510176c29cde3",
+      "mediaType": "text/html",
+      "pageRange": "2–18",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 123.pdf",
+      "sha256": "31a907def033fc45ab8f75d182eabb0982c5d23b9e2579cde532858d2bad47a8",
+      "mediaType": "application/pdf",
+      "pageCount": 18,
+      "pageRange": "2–18",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 123.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "haushaltsgesetz-2027-2028",
+      "title": "Gesetz über die Feststellung des Haushaltsplanes des Freistaates Ostdeutschland für die Haushaltsjahre 2027 und 2028",
+      "type": "gesetz",
+      "citation": "Gesetz vom 21. Dezember 2026 (OGVBl. 2026 Nr. 123 S. 2)",
+      "pages": "2–18",
+      "documentDate": "2026-12-21",
+      "normSlug": "haushaltsgesetz-2027-2028",
+      "versionId": "2027-01-01"
+    }
+  ]
+}

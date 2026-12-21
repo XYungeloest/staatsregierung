@@ -1,4 +1,5 @@
 ---
+import { haushaltsplan, planUrl } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import LawLayout from '../../../layouts/LawLayout.astro';
 import NormBody from '../../../components/norms/NormBody.astro';
 import NormHead from '../../../components/norms/NormHead.astro';
@@ -83,7 +84,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600'
       <h2 id="normtext-title" class="visually-hidden">Vorschriftentext</h2>
       {changeNote ? <p class="norm-document__lead">{changeNote}</p> : null}
       <div class="norm-body">
-        <NormBody blocks={presented.body} anchorMap={anchorMap} references={derived.textReferences} changes={changes} enactedLinks={presented.links} />
+        <NormBody planUrl={norm.meta.slug === haushaltsplan.normSlug ? planUrl : undefined} blocks={presented.body} anchorMap={anchorMap} references={derived.textReferences} changes={changes} enactedLinks={presented.links} />
       </div>
       {model.nextFuture ? (
         <p class="r-note r-note--future">

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-21",
   "purpose": "Kanonische interne Planungs- und Gesetzgebungsagenda für die nächste Wahlperiode. Sie dokumentiert politische Vorhaben getrennt vom geltenden Rechtsstand und von förmlichen Verfahren.",
   "programmeSource": "context/programme/roter-aufbruch-2026/regierungsprogramm-roter-aufbruch-2026.md",
   "humanOverview": "knowledge/AGENDA.md",
@@ -139,13 +139,13 @@
   "first100Days": [
     {
       "id": "agenda-wirtschaftsplanung-gemeinwirtschaft",
-      "title": "Erster Gesellschafts- und Wirtschaftsplan und Perspektivplan Ost 2040",
-      "stage": "introduced",
+      "title": "Perspektivplan Ost 2040",
+      "stage": "programme",
       "kind": "planning",
-      "targetInstrument": "Plangesetz 2027–2031 und Perspektivplanbeschluss",
-      "summary": "Der erste Gesellschafts- und Wirtschaftsplan für 2027 bis 2031 liegt der Volkskammer seit dem 17. Dezember 2026 als Drucksache 08/52 vor. Der Perspektivplan Ost 2040 bleibt ein eigener Auftrag.",
+      "targetInstrument": "Gesonderter Beschluss des Staatsrates",
+      "summary": "Der Staatsrat hat den Perspektivplan Ost 2040 bis zum 31. Dezember 2027 zu beschließen.",
       "politicalBasis": "Bericht des Staatsrates vom 6. September 2026 (StAnzO. 2026 Nr. 41, Abschnitt VII): Nach dem Ergebnis der vierten Frage (88,24 Prozent Ja) zieht der Staatsrat die Vorbereitung eines Wirtschaftsplanungs- und Gemeinwirtschaftsgesetzes, die Errichtung einer Staatsplankommission Ost, den Aufbau eines Landeswirtschaftsrates, mittel- und langfristige Wirtschaftsplanung, eine stärkere Abstimmung öffentlicher Investitionen sowie die aktive Sicherung industrieller Standorte als politische Konsequenzen.",
-      "note": "Konsultation, Anhörung, Vorberatung und vorbereitende Prüfungen gelten als abgeschlossen. Die Einbringung am 17. Dezember 2026 (Drs. 08/52) wahrt die Frist bis 7. Januar 2027. Eine Verlängerung ist entbehrlich. Der 23. Dezember 2026 ist Plantermin. Die Volkskammer kann den Gesellschafts- und Wirtschaftsplan 2027 bis 2031 und den Doppelhaushalt 2027/2028 in derselben Sitzung gesondert beschließen. Die Verkündung beider Gesetze ist am selben Tag mit eigenen Fundstellen vorgesehen. Beschlüsse und Verkündungen stehen aus. Die Besetzung der Planungsgremien ist eigenständig zu prüfen.",
+      "note": "Der erste Fünfjahresplan ist durch das am 21. Dezember 2026 verkündete Gesetz festgestellt. Der gesonderte Auftrag zum Perspektivplan bleibt bestehen. Ein Planfristgesetz wird nicht benötigt.",
       "sourceRefs": [
         {
           "sourceId": "source-ra-programm-2026",
@@ -166,12 +166,23 @@
           "sourceId": "source-verfahrensannahme",
           "locator": "80-Prozent-Regel für Verfahren",
           "role": "context"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-126",
+          "locator": "§§ 1 bis 5",
+          "role": "primary"
         }
       ],
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-21",
       "relatedIds": [
         "proceeding-doppelhaushalt-2027-2028",
         "project-wirtschaftsplanung-gemeinwirtschaft"
+      ],
+      "normRefs": [
+        {
+          "normSlug": "gesellschafts-und-wirtschaftsplangesetz-2027-2031",
+          "versionId": "2026-12-22"
+        }
       ]
     },
     {

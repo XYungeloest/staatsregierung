@@ -1,11 +1,11 @@
 # Konsolidierungs-Audit
 
 **Ausgangsstichtag:** 2023-11-01
-**Erzeugt:** 2026-12-16T14:51:32.911Z
+**Erzeugt:** 2026-12-21T22:19:53.295Z
 
-- Erkannte Änderungsvorschriften: 104
-- Erkannte Zielnormen: 151
-- Vollständig konsolidiert: 150
+- Erkannte Änderungsvorschriften: 107
+- Erkannte Zielnormen: 158
+- Vollständig konsolidiert: 157
 - Aktuell offene Zielnormen: 1
 
 ## Offener Handlungsbedarf
@@ -23,7 +23,7 @@ Abgeschlossene Zielnormen werden in diesem Bericht nicht fortgeschrieben. Solang
 
 - Datensatz: `hoheitszeichenverordnung`
 - Status: `blocked-source-conflict`
-- Problem: Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts ordnet eine Fortgeltung unter Maßgaben an, verweist für die Durchführungsverordnung jedoch auf § 17 OHzG (Ordnungswidrigkeiten) statt auf die Verordnungsermächtigung in § 19. Auch die Verweise auf entsprechende neue Vorschriften werden nicht einzeln zugeordnet. Die unstreitige Nichtanwendung der Regeln über das große Staatswappen und die Höchstfrist 31. Dezember 2026 sind als Anwendungshinweis erfasst; eine vollständig konsolidierte Fassung wird bis zur Quellenklärung nicht erzeugt. Die Sperre betrifft nur die Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; ab 1. Januar 2027 gilt die auf § 19 OHzG gestützte Ostdeutsche Hoheitszeichenverordnung (OGVBl. 2026 Nr. 114).
+- Problem: Artikel 2 Absatz 2 der Nr. 70 enthält nach Berichtigung durch OGVBl. 2026 Nr. 120 Ziffer 3 den richtigen Verweis auf § 19 OHzG. Die pauschale Verweisung auf entsprechende neue Vorschriften enthält weiterhin keine Einzelzuordnung. Bis zum 31. Dezember 2026 ist nur die Fortgeltung unter den veröffentlichten Maßgaben gesichert. Ab 1. Januar 2027 gilt die neue Verordnung aus Nr. 114.
 - Problem: Fassungsfolge ist nicht vollständig oder besitzt lückenhafte Intervalle.
 - Nächster Schritt: Quellenkonflikt fachlich klären; bis dahin keine Konsolidierung.
 
@@ -48,5 +48,7 @@ Abgeschlossene Zielnormen werden in diesem Bericht nicht fortgeschrieben. Solang
 - `organisationserlass-aenderung-fachbereichszuteilung-2024`: „Fachbereichszuteilungen“ (Gliederungsüberschrift)
 - `ostdeutsches-besoldungsgesetz`: „Familienzuschlags“ (Gliederungsüberschrift)
 - `rohstoffwirtschafts-neuordnungsgesetz`: „Ostdeutschen Landesbankgesetzes“ (Gliederungsüberschrift)
+- `ruecklagen-und-fondsneuordnungsgesetz`: „Versorgungsfondsgesetzes Ost“ (Gliederungsüberschrift)
+- `ruecklagen-und-fondsneuordnungsgesetz`: „Generationenfondsgesetzes Ost“ (Gliederungsüberschrift)
 - `sachsisches-verwaltungsorganisationsgesetz`: „Geschäftsbereiche der Staatsministerien und Umbenennung oder Zusammenlegung von Staatsbehörden“ (Gliederungsüberschrift)
 - `volkspolizei-bezeichnungsgesetz`: „Verordnung über die Bezeichnung der Hochschulgrade an der Hochschule der Ostdeutschen Polizei (FH)“ (Gliederungsüberschrift)

@@ -164,6 +164,10 @@
 }
 
 @media (max-width: 59.99rem) {
+  .r-issue {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .r-issue > .r-research__aside {
     border-left: 0;
     padding-left: 0;
