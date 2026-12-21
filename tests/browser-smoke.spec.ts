@@ -410,10 +410,13 @@ siteTest(['portal'])('Portalsuche verlinkt auf eindeutige sichtbare Fachabschnit
     await expect(first).toHaveAttribute('href', target);
     await first.press('Enter');
     await page.waitForURL('**' + target);
-    const section = page.locator('#' + target.split('#')[1]);
+    const id = '#' + target.split('#')[1];
+    const section = page.locator(id);
     await expect(section).toHaveCount(1);
-    await expect(section).toBeInViewport();
     await expect(section).toHaveAttribute('tabindex', '-1');
+    await page.evaluate(async () => { await document.fonts.ready; });
+    // Bei langen Abschnitten kann der untere Teil sichtbar sein, der Einstieg aber nicht.
+    await expect(page.locator(`h2${id}, ${id} h2`).first()).toBeInViewport();
     await page.goto('/suche/');
   }
 });
