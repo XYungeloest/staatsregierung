@@ -233,6 +233,10 @@ h2 {
   line-height: var(--lh-display);
 }
 
+:where(.portal-site main h3) {
+  font-size: var(--text-md);
+}
+
 .skip-link {
   /* Erscheint über der dunklen Hinweisleiste: der Fokusschein macht den Umriss dort sichtbar. */
   --focus-halo: var(--focus-ring);
@@ -2275,6 +2279,7 @@ article.panel > p:last-child > a.inline-link:hover {
 
 /* Verweise im Fließtext müssen ohne Farbwahrnehmung erkennbar bleiben. */
 .body-copy .inline-link,
+.portal-site main p > a:not(.button-link),
 .compare-grid .inline-link {
   font-weight: 650;
   text-decoration: underline;

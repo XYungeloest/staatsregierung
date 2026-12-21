@@ -309,6 +309,7 @@ function validateGenderedLanguage(file, rel, json) {
   }
 
   for (const entry of collectStrings(json)) {
+    if (rel === 'portal/fotos.json' && entry.path.endsWith('.source') && entry.value.startsWith('https://commons.wikimedia.org/wiki/File:')) continue;
     // Technische Enum-, ID- und Referenzwerte sind keine öffentlichen Personenbezeichnungen.
     if (/(?:^|\.)(?:id|slug|status|type|icon|kind|normSlug|personSlug|officeSlug|ministrySlug|governmentSlug)$/u.test(entry.path)) {
       continue;
@@ -600,9 +601,38 @@ const normRecords = byPrefix('normen/').filter(({ file }) => basename(file) === 
 const normSlugs = new Set(normRecords.map(({ json }) => json.slug).filter(Boolean));
 const normVersionIds = new Map();
 const publicationSlugs = new Set(byPrefix('verkuendungen/').map(({ json }) => json.slug).filter(Boolean));
+// Ausgestaltete Anlässe dürfen auch über die Presse keinen Vollzugsnachweis liefern.
+const occasionsPath = join(contentRoot, 'portal/redaktionelle-anlaesse.json');
+const occasions = await readJson(occasionsPath);
+for (const [kind, prefix] of Object.entries({
+  mitteilungen: 'presse/mitteilungen/', termine: 'presse/termine/',
+  stellen: 'service/stellen/', einblicke: 'service/einblicke/',
+})) {
+  const slugs = occasions?.[kind];
+  if (!Array.isArray(slugs) || slugs.length !== new Set(slugs).size) {
+    addProblem(occasionsPath, `${kind}: eindeutige Liste erwartet`);
+    continue;
+  }
+  for (const slug of slugs) {
+    if (!byPrefix(prefix).some(({ json }) => json.slug === slug)) addProblem(occasionsPath, `${kind}: unbekannter Anlass ${slug}`);
+  }
+}
+const editorialPress = new Set(occasions?.mitteilungen);
+const creditsFile = join(contentRoot, 'portal/fotos.json');
+const credits = await readJson(creditsFile);
+for (const [image, credit] of Object.entries(credits)) {
+  if (!/^\/images\/presse\/[a-z0-9-]+\.jpe?g$/u.test(image)
+      || !await exists(join(publicRoot, image)) || !credit.alt || !credit.author || !credit.date
+      || !credit.license || !credit.source?.startsWith('https://')
+      || !credit.licenseUrl?.startsWith('https://')) {
+    addProblem(creditsFile, `Unvollständiger Bildnachweis für ${image}`);
+  }
+}
+const resultImages = new Set(byPrefix('kampagnen/').map(({ json }) => json.result?.image?.src).filter(Boolean));
+const events = new Set(byPrefix('presse/termine/').map(({ json }) => json.slug));
 const topicEventDates = {
   'norm-effective': new Map(normRecords.map(({ json }) => [json.slug, json.effectiveDate])),
-  press: new Map(byPrefix('presse/mitteilungen/').map(({ json }) => [json.slug, json.date])),
+  press: new Map(byPrefix('presse/mitteilungen/').filter(({ json }) => !editorialPress.has(json.slug)).map(({ json }) => [json.slug, json.date])),
   publication: new Map(byPrefix('verkuendungen/').map(({ json }) => [json.slug, json.date])),
   'campaign-result': new Map(byPrefix('kampagnen/').filter(({ json }) => json.result?.publishedOn)
     .map(({ file, json }) => [basename(file, '.json'), json.result.publishedOn])),
@@ -683,7 +713,20 @@ for (const { file, json } of records) {
     }
   }
 
+  if (rel.startsWith('service/stellen/') && json.datePosted > json.applicationDeadline) {
+    addProblem(file, 'Bewerbungsfrist liegt vor der Veröffentlichung');
+  }
+  if (rel.startsWith('service/einblicke/') && !ministrySlugs.has(json.ressortSlug)) {
+    addProblem(file, 'Berufseinblick braucht eine gültige Behörde');
+  }
   if (rel.startsWith('presse/mitteilungen/')) {
+    if (json.date > referenceDate) addProblem(file, 'Veröffentlichung liegt nach dem Stichtag');
+    if (!credits[json.image] && !resultImages.has(json.image)) addProblem(file, 'Geprüfter Bildnachweis fehlt');
+    if (!json.imageCaption?.trim()) addProblem(file, 'Bildunterschrift fehlt');
+    if (json.reportingLocation != null && (typeof json.reportingLocation !== 'string' || !json.reportingLocation.trim() || !json.imageAlt?.trim() || !credits[json.image])) {
+      addProblem(file, 'Ortsberichte brauchen einen Ort, Alternativtext und ein nachgewiesenes Foto');
+    }
+    if (json.eventSlug && !events.has(json.eventSlug)) addProblem(file, 'Unbekannter Termin');
     for (const slug of json.relatedPressSlugs ?? []) {
       if (!pressSlugs.has(slug)) {
         addProblem(file, `relatedPressSlugs verweist auf unbekannte Pressemitteilung: ${slug}`);
@@ -1560,6 +1603,9 @@ for (const { file, json } of governmentMemberRecords) {
   }
 }
 for (const { file, json } of ministryRecords) {
+  for (const slug of json.normSlugs ?? []) {
+    if (!normSlugs.has(slug)) addProblem(file, `Unbekannte Rechtsgrundlage: ${slug}`);
+  }
   if (Object.hasOwn(json, 'leitung')) addProblem(file, 'leitung wird aus content/organisation abgeleitet und darf nicht im Ressortprofil gepflegt werden');
   for (const link of json.verknuepfteLinks ?? []) {
     if (/^\/staatsregierung\/mitglieder\//u.test(link.href ?? '')) {

@@ -1,27 +1,28 @@
 ---
 import { getMinistriesUrl, getMinistryUrl, type Ministerium } from '@ostrecht/shared/lib/portal/index.ts';
+import { agencyGuide } from '../../lib/government-directory.ts';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 
 interface Props {
   ministries: Ministerium[];
 }
 
-const { ministries } = Astro.props as Props;
+const guide = agencyGuide(Astro.props.ministries).slice(0, 4);
 ---
 
 <section class="home-info-card home-ministries-card" aria-labelledby="home-ministries-title">
   <header class="home-info-card__header">
     <div>
-      <p class="eyebrow">Ressorts</p>
-      <h2 id="home-ministries-title">Ihre Staatssekretariate</h2>
+      <p class="eyebrow">Zuständigkeiten</p>
+      <h2 id="home-ministries-title">Wer hilft mir weiter?</h2>
     </div>
-    <a href={getMinistriesUrl()}>Alle anzeigen <span aria-hidden="true">→</span></a>
+    <a href={getMinistriesUrl()}>Behörde finden <span aria-hidden="true">→</span></a>
   </header>
   <nav class="home-ministry-list" aria-label="Ausgewählte Staatssekretariate">
-    {ministries.map((ministry) => (
-      <a href={getMinistryUrl(ministry.slug)}>
+    {guide.map(({ agency, label }) => (
+      <a href={getMinistryUrl(agency.slug)}>
         <PortalIcon name="ministry" />
-        <span>{ministry.kurzname}</span>
+        <span>{label}</span>
         <PortalIcon name="arrow" />
       </a>
     ))}

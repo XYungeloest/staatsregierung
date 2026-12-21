@@ -28,9 +28,10 @@ interface HeroImage {
   src: string;
   alt: string;
   credit?: string;
+  creditHref?: string;
   width: number;
   height: number;
-  widths: number[];
+  widths?: number[];
   sizes?: string;
   kind?: 'landscape' | 'portrait' | 'mark';
   position?: string;
@@ -124,7 +125,7 @@ const primaryActionIndex = actions.findIndex((action) => action.primary);
           loading="eager"
           fetchpriority="high"
         />
-        {image.credit ? <figcaption class="section-hero__credit">Bildnachweis: {image.credit}</figcaption> : null}
+        {image.credit ? <figcaption class="section-hero__credit">Bildnachweis: {image.creditHref ? <a href={image.creditHref} style="color:inherit;text-decoration:underline">{image.credit}</a> : image.credit}</figcaption> : null}
       </figure>
     ) : null}
   </div>

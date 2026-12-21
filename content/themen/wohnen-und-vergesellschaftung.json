@@ -9,7 +9,7 @@
   "featured": true,
   "highlightFrom": "2026-08-08",
   "highlightUntil": "2026-09-01",
-  "updatedAt": "2026-10-15",
+  "updatedAt": "2026-12-17",
   "knowledgeProjectRefs": [
     "project-soziale-grundversorgung",
     "project-wohnen"
@@ -58,7 +58,8 @@
           "label": "Vertretung der Mieter:innen",
           "value": "Das Gesetz sieht Siedlungsräte, Gebietsräte und einen Gesamtrat vor. Der Gesamtrat wirkt an den Leitlinien der Anstalt mit und entsendet fünf Mitglieder in den Verwaltungsrat."
         }
-      ]
+      ],
+      "intro": "Prüfen Sie zuerst in Ihren Mietunterlagen, wer Ihre Wohnung vermietet. Die Absenkung zum 1. September 2026 betrifft den Bestand von Gemeingut Wohnen. Für einen neuen Vertrag kann unabhängig davon die Mietpreisgrenze am Wohnort wichtig sein."
     },
     {
       "type": "facts",
@@ -139,12 +140,14 @@
   ],
   "impacts": [
     {
-      "text": "Mieter:innen von Gemeingut Wohnen müssen keinen Antrag stellen. Ihre am 31. August 2026 geschuldete Nettokaltmiete sinkt ab 1. September um 25 Prozent. Liegt die bisherige Miete bereits unter der so ermittelten gemeinwirtschaftlichen Miete, wird sie nicht erhöht.",
+      "label": "Bestandsmiete bei Gemeingut Wohnen",
+      "text": "Die Senkung betrifft nur Wohnungen von Gemeingut Wohnen. Die am 31. August 2026 geschuldete Nettokaltmiete war zum 1. September ohne Antrag um 25 Prozent zu senken. Eine bereits unter der Kostenmiete liegende Miete darf dadurch nicht steigen. Vergleichen Sie die Nettokaltmieten ohne Heiz- und Betriebskosten. Bei Abweichungen fragen Sie Gemeingut Wohnen nach der Berechnung für Ihre Wohnung.",
       "normSlug": "bekanntmachung-gemeingut-wohnen-mietpreisbildung"
     },
     {
       "text": "Wer zum Beispiel in Dresden, Leipzig, Potsdam oder Rostock eine Wohnung neu mietet, findet den Ort in der Mietpreisbegrenzungsverordnung. Die Regelung für diese Gebiete gilt unabhängig davon, ob die Wohnung zu Gemeingut Wohnen gehört.",
-      "normSlug": "verordnung-zur-bestimmung-der-gebiete-mit-mietpreisbegrenzung-bei-mietbeginn"
+      "normSlug": "verordnung-zur-bestimmung-der-gebiete-mit-mietpreisbegrenzung-bei-mietbeginn",
+      "label": "Neue Mietverträge in Gebieten mit Mietpreisbegrenzung"
     }
   ],
   "rechtsgrundlagen": [

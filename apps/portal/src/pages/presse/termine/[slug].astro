@@ -2,15 +2,15 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
-import { loadEvents } from '@ostrecht/shared/lib/portal/content.ts';
+import { loadEvents, loadTopics, loadPressReleases } from '@ostrecht/shared/lib/portal/content.ts';
 import { loadNormMeta } from '@ostrecht/shared/lib/norms/loader.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
 import { loadLegislativeProcedures } from '@ostrecht/shared/lib/portal/legislation.ts';
-import { isPast } from '@ostrecht/shared/lib/portal/dates.ts';
+import { isPast, splitEventsByDate } from '@ostrecht/shared/lib/portal/dates.ts';
 import { buildEventJsonLd } from '@ostrecht/shared/lib/seo/index.ts';
 import {
-  getEventIndexUrl,
+  getEventIndexUrl, getPressReleaseUrl,
   getEventUrl,
   getHomeUrl,
   getKreisreformUrl,
@@ -29,8 +29,11 @@ export async function getStaticPaths() {
 }
 
 const { event } = Astro.props as { event: Termin };
-const allEvents = await loadEvents();
-const relatedEvents = allEvents.filter((entry) => entry.slug !== event.slug).slice(0, 3);
+const [allEvents, releases, topics] = await Promise.all([loadEvents(), loadPressReleases(), loadTopics()]);
+const reports = releases.filter((entry) => entry.eventSlug === event.slug);
+const relatedTopics = topics.filter((entry) => event.relatedTopicSlugs?.includes(entry.slug));
+const relatedEvents = splitEventsByDate(allEvents).upcoming.filter((entry) => entry.slug !== event.slug &&
+  entry.relatedTopicSlugs?.some((slug) => event.relatedTopicSlugs?.includes(slug))).slice(0, 3);
 const isArchivedEvent = isPast(event.date);
 const relatedNorms = await Promise.all((event.relatedNormSlugs ?? []).map(loadNormMeta));
 const relatedLegislation = event.relatedLegislationSlugs?.length
@@ -60,9 +63,7 @@ const relatedLegislation = event.relatedLegislationSlugs?.length
             url: getEventUrl(event.slug),
             startDate: event.date,
             location: event.location,
-            eventStatus: isArchivedEvent
-              ? 'https://schema.org/EventCompleted'
-              : 'https://schema.org/EventScheduled',
+            eventStatus: isArchivedEvent ? undefined : 'https://schema.org/EventScheduled',
           },
           Astro.site,
         )
@@ -95,6 +96,8 @@ const relatedLegislation = event.relatedLegislationSlugs?.length
               <p>{paragraph}</p>
             ))}
           </div>
+          {reports.map((release) => <p>{release.date < event.date ? 'Ankündigung' : 'Bericht zum Termin'} · <a class="inline-link" href={getPressReleaseUrl(release.slug)}>{release.title}</a></p>)}
+          {relatedTopics.map((topic) => <p><a class="inline-link" href={getTopicUrl(topic.slug)}>{topic.title}</a></p>)}
           {relatedNorms.length > 0 && (
             <section aria-labelledby="termin-rechtsgrundlagen">
               <div class="section-header section-header--compact">
@@ -146,7 +149,7 @@ const relatedLegislation = event.relatedLegislationSlugs?.length
             </div>
             <div>
               <dt>Format</dt>
-              <dd>{isArchivedEvent ? 'Dokumentierter vergangener Termin' : 'Terminankündigung des Staatsrates'}</dd>
+              <dd>{isArchivedEvent ? 'Ankündigung im Archiv' : 'Terminankündigung des Staatsrates'}</dd>
             </div>
           </dl>
           <nav class="link-list">

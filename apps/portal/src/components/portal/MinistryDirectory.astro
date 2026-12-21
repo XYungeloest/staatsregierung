@@ -1,33 +1,51 @@
 ---
-import { ministryIcon } from '@ostrecht/shared/config/portal-icons.ts';
-import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
-import { getMinistryUrl, type Ministerium } from '@ostrecht/shared/lib/portal/index.ts';
+import { getGovernmentMembersUrl, getGovernmentUrl, getMinistryUrl, type Ministerium } from '@ostrecht/shared/lib/portal/index.ts';
+import { agencyGuide, governmentDirectory, uniqueAgencyLinks } from '../../lib/government-directory.ts';
 
-interface Props {
-  ministries: Ministerium[];
-}
-
-const { ministries } = Astro.props as Props;
+interface Props { ministries: Ministerium[] }
+const { ministries } = Astro.props;
+const { groups } = await governmentDirectory(ministries);
+const guide = agencyGuide(ministries);
 ---
 
-<div class="ministry-directory" data-ministry-directory>
-  {ministries.map((ministry) => (
-    <article class="ministry-directory__item">
-      <div class="ministry-directory__icon" aria-hidden="true"><PortalIcon name={ministryIcon(ministry.slug)} /></div>
-      <div class="ministry-directory__body">
-        <p class="ministry-directory__shortname">{ministry.kurzname}</p>
-        <h3><a href={getMinistryUrl(ministry.slug)}>{ministry.name}</a></h3>
-        <dl>
-          <div>
-            <dt>Leitung</dt>
-            <dd>{ministry.leitung}</dd>
-          </div>
-          <div>
-            <dt>Zentrale Aufgabe</dt>
-            <dd>{ministry.aufgaben[0] ?? ministry.teaser}</dd>
-          </div>
-        </dl>
-      </div>
-    </article>
-  ))}
+<div class="card-grid card-grid--two" data-ministry-directory>
+  {guide.map(({ agency, label }) => {
+    const group = groups.find(({ agencies }) => agencies.includes(agency));
+    const profile = getMinistryUrl(agency.slug);
+    const answers = uniqueAgencyLinks(agency.verknuepfteLinks)
+      .filter(({ href }) => !href.startsWith(getGovernmentMembersUrl()));
+    return (
+      <article class="panel agency-entry" id={`anliegen-${agency.slug}`}>
+        {group?.agencies[0] === agency && <span id={group.leader.slug}></span>}
+        <h3>{label}</h3>
+        <ul>
+          {answers.map((link) => (
+            <li><a class="inline-link" href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+        <div class="agency-entry__address">
+          <a class="inline-link" data-profile href={profile}>{agency.name}</a>
+          <a class="inline-link" href={`${profile}#kontakt`} aria-label={`Kontakt · ${agency.kurzname}`}>Kontakt</a>
+          {group ? (
+            <a class="inline-link" href={`${getGovernmentUrl()}#${group.leader.slug}`}>Geschäftsbereich {group.area} · {group.leader.name}</a>
+          ) : <span>Dem Staatspräsidenten unmittelbar unterstellt</span>}
+        </div>
+      </article>
+    );
+  })}
 </div>
+<style>
+  .agency-entry { display: flex; flex-direction: column; min-width: 0; }
+  .agency-entry h3 { margin-top: 0; }
+  .agency-entry ul { padding-inline-start: 1.25rem; margin-block: .6rem 1rem; }
+  .agency-entry li + li { margin-block-start: .35rem; }
+  .agency-entry__address {
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+  .agency-entry__address > :last-child { font-size: var(--text-sm); }
+</style>

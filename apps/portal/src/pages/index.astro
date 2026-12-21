@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeMinistryList from '../components/portal/HomeMinistryList.astro';
+import Photo from '../components/portal/Photo.astro';
+import { getPressReleaseUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import HomePressList from '../components/portal/HomePressList.astro';
+import { creditsUrl, creditId, photoInfo } from '../lib/photos.ts';
 import { selectHomeNotices } from '../lib/home-notices.ts';
 import ImportantNoticeBand from '../components/portal/ImportantNoticeBand.astro';
 import PortalAccessCard from '../components/portal/PortalAccessCard.astro';
@@ -16,7 +19,7 @@ import {
   getActiveTopicHighlights,
   getBalancedColumnCount,
   getBudgetUrl,
-  getCareerUrl,
+  getCareerUrl, getJobUrl,
   getLawHomeUrl,
   getNextTopicDate,
   getPortalSearchUrl,
@@ -24,7 +27,7 @@ import {
   getTopicUrl,
   resolvePortalPath,
 } from '@ostrecht/shared/lib/portal/index.ts';
-import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import { splitJobOffersByDeadline, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import {
   getAllPeriods,
   getMassgeblichePeriode,
@@ -32,31 +35,33 @@ import {
   isPeriodePublic,
 } from '../lib/haushalt/perioden.ts';
 import {
-  loadCurrentJobOffers,
+  loadJobOffers,
   loadCurrentGovernment,
   loadHomeContent,
   loadMinistries,
-  loadRecentPressReleases,
+  loadPressSelection,
   loadTopics,
 } from '@ostrecht/shared/lib/portal/content.ts';
 
-const [ministries, topics, latestReleases, publications, currentJobs, currentGovernment, homeContent] = await Promise.all([
+const [ministries, topics, { story, recent }, publications, jobs, currentGovernment, homeContent] = await Promise.all([
   loadMinistries(),
   loadTopics(),
-  loadRecentPressReleases(3),
+  loadPressSelection(),
   loadAllVerkuendungen(),
-  loadCurrentJobOffers(1),
+  loadJobOffers(),
   loadCurrentGovernment(),
   loadHomeContent(),
 ]);
-
+const heroPhoto = photoInfo(homeContent.hero.image);
 const latestPublication = publications.find((issue) => issue.date <= PORTAL_REFERENCE_DATE);
+const { current: currentJobs, expired } = splitJobOffersByDeadline(jobs);
 const latestJob = currentJobs[0];
 const publicationEntryLabel = (count: number) => count === 1 ? 'Eintrag' : 'Einträge';
 const currentTopics = getActiveTopicHighlights(topics, PORTAL_REFERENCE_DATE, 3);
 const homeLeadTopic = currentTopics[0];
 const homeLeadDate = homeLeadTopic ? getNextTopicDate(homeLeadTopic, PORTAL_REFERENCE_DATE) : undefined;
 const homeSecondaryTopics = currentTopics.slice(1);
+const wideTopic = !story && homeSecondaryTopics.length === 0;
 
 const portalAccesses = homeContent.portalAccesses.map((item) => ({
   ...item,
@@ -98,9 +103,8 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
         className="home-hero__image"
         src={homeContent.hero.image}
         alt={homeContent.hero.imageAlt}
-        width={960}
-        height={720}
-        widths={[480, 720, 960]}
+        width={heroPhoto.width}
+        height={heroPhoto.height}
         sizes="100vw"
         loading="eager"
         fetchpriority="high"
@@ -125,6 +129,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
           </form>
         </div>
       </div>
+      <a class="home-hero__credit" href={`${creditsUrl()}#${creditId(homeContent.hero.image)}`}>Archivbild · {heroPhoto.author}, {heroPhoto.date.slice(0, 4)} · {heroPhoto.license}</a>
     </section>
 
     <section class="home-band home-access-section" aria-labelledby="home-access-title">
@@ -143,7 +148,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
       <div class="container"><ImportantNoticeBand items={importantItems} /></div>
     </section>}
 
-    {homeLeadTopic && <section class="home-band home-priority-section" aria-labelledby="home-priority-title" data-visual-section="home-current-topics">
+    {(story || homeLeadTopic) && <section class="home-band home-priority-section" aria-labelledby="home-priority-title" data-visual-section="home-current-topics">
       <div class="container">
         <header class="home-section-heading">
           <div>
@@ -152,9 +157,20 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
           </div>
           <a href={getTopicsUrl()}>Alle Themen und Reformen <span aria-hidden="true">→</span></a>
         </header>
-        <div class:list={['home-priority-grid', homeSecondaryTopics.length === 0 && 'home-priority-grid--single']}>
+        <div class:list={['home-priority-grid', (wideTopic || !homeLeadTopic) && 'home-priority-grid--single']}>
+          {story && (
+            <article class="home-story">
+              <Photo src={story.image} alt={story.imageAlt} card sizes="(max-width: 64rem) 94vw, (max-width: 90rem) 52vw, 710px" />
+              <div>
+                <p class="eyebrow">Vor Ort im Freistaat</p>
+                <p class="home-news-item__meta">{story.reportingLocation} · <time datetime={story.date}>{siteConfig.date.formatLong(story.date)}</time></p>
+                <h3><a href={getPressReleaseUrl(story.slug)}>{story.title}</a></h3>
+                <p>{story.teaser}</p>
+              </div>
+            </article>
+          )}
           {homeLeadTopic ? (
-            <article class:list={['home-lead-feature', homeSecondaryTopics.length === 0 && 'home-lead-feature--wide']}>
+            <article class:list={['home-lead-feature', wideTopic && 'home-lead-feature--wide']}>
               <div class="home-lead-feature__icon"><PortalIcon name="topics" /></div>
               <div class="home-lead-feature__status"><StatusBadge status={homeLeadTopic.status} /><span>{siteConfig.vocabulary.portalContentAsOf} {siteConfig.date.formatLong(homeLeadTopic.updatedAt)}</span></div>
 
@@ -168,7 +184,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
             </article>
           ) : null}
           {homeSecondaryTopics.length > 0 ? (
-          <div class="home-topic-list">
+          <div class:list={["home-topic-list", story && "home-topic-list--row"]}>
             {homeSecondaryTopics.map((topic) => {
               const nextDate = getNextTopicDate(topic, PORTAL_REFERENCE_DATE);
               return (
@@ -186,12 +202,18 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
       </div>
     </section>}
 
+    <section class="home-band home-information-section" aria-label="Presse und Zuständigkeiten">
+      <div class="container home-information-grid">
+        <HomePressList releases={recent} />
+        <HomeMinistryList ministries={ministries} />
+      </div>
+    </section>
+
     <section class="home-band home-resource-section" aria-labelledby="home-resource-title">
       <div class="container">
         <header class="home-section-heading home-section-heading--compact">
           <div>
-            <p class="eyebrow">Recht und Finanzen</p>
-            <h2 id="home-resource-title">Amtliche Veröffentlichungen</h2>
+            <h2 id="home-resource-title">Veröffentlichungen und Stellen</h2>
           </div>
         </header>
         <div class="home-resource-grid">
@@ -226,16 +248,17 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
                 {latestJob.ressort} · Bewerbung bis{' '}
                 <time datetime={latestJob.applicationDeadline}>{siteConfig.date.formatLong(latestJob.applicationDeadline)}</time>
               </p>
-              <a href={getCareerUrl()}>Aktuelle Stellenangebote <PortalIcon name="arrow" /></a>
+              <a href={getJobUrl(latestJob.slug)}>Zur Ausschreibung <PortalIcon name="arrow" /></a>
             </article>
-          ) : null}
+          ) : (
+            <article class="home-resource-card">
+              <PortalIcon name="contact" />
+              <h3>Arbeiten für den Freistaat</h3>
+              <p>Wie sieht der Arbeitsalltag aus? Lesen Sie Berichte aus den Behörden.{expired.length > 0 && <> Frühere Ausschreibungen finden Sie im <a class="inline-link" href={`${getCareerUrl()}#stellenarchiv`}>Stellenarchiv</a>.</>}</p>
+              <a href={`${getCareerUrl()}#einblicke`}>Einblicke in die Arbeit <PortalIcon name="arrow" /></a>
+            </article>
+          )}
         </div>
-      </div>
-    </section>
-    <section class="home-band home-information-section" aria-label="Presse und Zuständigkeiten">
-      <div class="container home-information-grid">
-        <HomePressList releases={latestReleases} />
-        <HomeMinistryList ministries={ministries.slice(0, 4)} />
       </div>
     </section>
   </div>

@@ -3,8 +3,8 @@
     "eyebrow": "Staatsportal",
     "title": "Ostdeutscher Freistaat",
     "lead": "Finden Sie Ihre Gemeinde, informieren Sie sich über neue Regelungen und erfahren Sie, was der Staatsrat plant.",
-    "image": "/images/ministerien/staatskanzlei.jpg",
-    "imageAlt": "Blick über die Elbe auf das Regierungsviertel in Dresden",
+    "image": "/images/presse/elbe.jpg",
+    "imageAlt": "Hinter der Brücke über die Elbe erhebt sich das Dresdner Regierungsgebäude mit seiner Kuppel. Archivbild von 2019.",
     "searchLabel": "Was suchen Sie?",
     "searchPlaceholder": "Thema, Behörde oder Vorschrift"
   },
@@ -17,13 +17,13 @@
     },
     {
       "title": "Behörde finden",
-      "description": "Zuständigkeiten und Kontakt der Staatssekretariate",
+      "description": "Aufgaben und Kontakt der Staatssekretariate und des Büros",
       "href": "/staatsregierung/kabinett/",
       "icon": "ministry"
     },
     {
       "title": "Haushalt einsehen",
-      "description": "Einzelpläne, Finanzdaten und Downloads",
+      "description": "Einzelpläne, Jahresvergleich und Downloads",
       "href": "/haushalt/",
       "icon": "budget"
     },
@@ -58,7 +58,7 @@
     {
       "id": "aktuelle-regierung",
       "governmentSlug": "zweiter-staatsrat",
-      "href": "/staatsregierung/",
+      "href": "/staatsregierung/#wer",
       "icon": "government"
     }
   ]

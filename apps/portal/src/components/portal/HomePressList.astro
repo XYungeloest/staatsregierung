@@ -1,7 +1,6 @@
 ---
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { getPressReleaseIndexUrl, getPressReleaseUrl, type Pressemitteilung } from '@ostrecht/shared/lib/portal/index.ts';
-import ResponsivePicture from '@ostrecht/shared/components/portal/ResponsivePicture.astro';
 
 interface Props {
   releases: Pressemitteilung[];
@@ -14,36 +13,18 @@ const { releases } = Astro.props as Props;
   <header class="home-info-card__header">
     <div>
       <p class="eyebrow">Presse</p>
-      <h2 id="home-news-title">Aktuelles</h2>
+      <h2 id="home-news-title">Neueste Meldungen</h2>
     </div>
     <a href={getPressReleaseIndexUrl()}>Alle Mitteilungen <span aria-hidden="true">→</span></a>
   </header>
   <div class="home-news-list">
-    {releases.map((release) => {
-      const hasUsableImage = release.image.startsWith('/images/ministerien/');
-      return (
-        <article class="home-news-item">
-          {hasUsableImage ? (
-            <ResponsivePicture
-              className="home-news-item__image"
-              src={release.image}
-              alt={release.imageAlt}
-              width={960}
-              height={720}
-              widths={[480, 720, 960]}
-              sizes="(max-width: 720px) 5.25rem, 5.75rem"
-              loading="lazy"
-            />
-          ) : <span class="home-news-item__date-tile" aria-hidden="true">Presse</span>}
-          <div>
-            <p class="home-news-item__meta">
-              <time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time>
-            </p>
-            <h3><a href={getPressReleaseUrl(release.slug)}>{release.title}</a></h3>
-            <p>{release.teaser}</p>
-          </div>
-        </article>
-      );
-    })}
+    {releases.map((release) => (
+      <article class="home-news-item">
+        <div>
+          <p class="home-news-item__meta">{release.format ?? 'Pressemitteilung'} · <time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time></p>
+          <h3><a href={getPressReleaseUrl(release.slug)}>{release.title}</a></h3>
+        </div>
+      </article>
+    ))}
   </div>
 </section>

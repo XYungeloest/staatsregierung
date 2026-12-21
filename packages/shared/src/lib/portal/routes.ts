@@ -277,6 +277,10 @@ export function getJobUrl(slug: string): string {
   return getPortalUrl(`${portalPaths.career}${slug}/`);
 }
 
+export function getCareerStoryUrl(slug: string): string {
+  return getPortalUrl(`${portalPaths.career}einblicke/${slug}/`);
+}
+
 export function getContactUrl(): string {
   return getSiteUrl('contact');
 }

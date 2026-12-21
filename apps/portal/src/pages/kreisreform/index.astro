@@ -8,7 +8,7 @@ import SectionNavigation from '../../components/portal/SectionNavigation.astro';
 import DataPagination from '../../components/portal/DataPagination.astro';
 import { DEFAULT_PORTAL_PAGE_SIZE } from '@ostrecht/shared/lib/portal/pagination.ts';
 import {
-  getFreestateUrl,
+  getFreestateUrl, getEventUrl, getPressReleaseUrl,
   getFreestatePageUrl,
   getHomeUrl,
   getLawHomeUrl,
@@ -104,6 +104,7 @@ const kreisreformFaq = [
   >
     <div
       id="bezirk-suche"
+      tabindex="-1"
       class="kreisreform-search-panel"
       role="search"
       aria-labelledby="gebietssuche"
@@ -121,6 +122,8 @@ const kreisreformFaq = [
       </p>
       <ul class="kreisreform-search-results" data-kreisreform-search-results hidden></ul>
       <article class="panel kreisreform-search-detail" data-kreisreform-search-detail aria-live="polite" hidden></article>
+      <p>Am <a class="inline-link" href={getEventUrl('erste-bezirkstagswahl')}>21. März 2027</a> wählen 13 Bezirke erstmals ihre Bezirkstage. In <a class="inline-link" href={getFreestatePageUrl('berlin')}>Berlin</a> übernimmt der Stadtrat diese Aufgaben. Dort gibt es keine zusätzliche Bezirkstagswahl.</p>
+      <a class="inline-link" href={getPressReleaseUrl('erste-bezirkstagswahl-am-21-maerz-2027')}>Wer wählt zugleich Kreistag oder Stadtrat?</a>
     </div>
   </SectionHero>
   <SectionNavigation

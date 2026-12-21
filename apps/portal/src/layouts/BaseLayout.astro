@@ -1,6 +1,7 @@
 ---
 import '@ostrecht/shared/styles/global.css';
 import AnalyticsConsentBanner from '@ostrecht/shared/components/analytics/AnalyticsConsentBanner.astro';
+import { creditsUrl } from '../lib/photos.ts';
 import PageHead from '@ostrecht/shared/components/PageHead.astro';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 import AreaNavigation from '../components/portal/AreaNavigation.astro';
@@ -98,6 +99,7 @@ const footerLegalLinks = [
   { href: getLawIndexUrl(), label: lawSiteConfig.targetLabels.index },
   { href: getLawPublicationsUrl(), label: lawSiteConfig.targetLabels.publications },
   { href: getSiteUrl('faq'), label: 'FAQ' },
+  { href: creditsUrl(), label: 'Bildnachweise' },
   { href: getSiteUrl('imprint'), label: 'Impressum' },
   { href: getSiteUrl('privacy'), label: 'Datenschutz' },
   { href: getSiteUrl('accessibility'), label: 'Erklärung zur Barrierefreiheit' },
@@ -302,6 +304,29 @@ const footerLegalLinks = [
     ) : null}
     <script>
       import '@ostrecht/shared/scripts/global.ts';
+
+      // Beim ersten Sprung kann der Text oberhalb des Ziels nach dem Schriftwechsel
+      // kürzer werden. Nur den noch fokussierten Abschnitt einmal nachführen.
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      if (target && target.matches('main [tabindex="-1"]') && navigation?.type === 'navigate') {
+        const pending = new AbortController();
+        const { signal } = pending;
+        for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+          window.addEventListener(event, () => pending.abort(), { signal, capture: true, passive: true });
+        }
+        window.addEventListener('load', async () => {
+          await document.fonts.ready;
+          requestAnimationFrame(() => {
+            if (signal.aborted) return;
+            pending.abort();
+            if (document.activeElement !== target || !target.matches(':target')) return;
+            const heading = target.querySelector('h2') ?? target;
+            const { top } = heading.getBoundingClientRect();
+            if (top < 0 || top >= window.innerHeight) target.scrollIntoView({ behavior: 'instant' });
+          });
+        }, { once: true, signal });
+      }
     </script>
   </body>
 </html>

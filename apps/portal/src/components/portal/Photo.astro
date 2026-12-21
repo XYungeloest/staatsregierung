@@ -1,0 +1,38 @@
+---
+import ResponsivePicture from '@ostrecht/shared/components/portal/ResponsivePicture.astro';
+import { resolvePortalPath } from '@ostrecht/shared/lib/portal/routes.ts';
+import { campaign, campaignPath } from '../../lib/fresswuerfel/config.ts';
+import { photoInfo } from '../../lib/photos.ts';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  card?: boolean;
+  sizes?: string;
+}
+const { src, alt, caption, card, sizes = '(max-width: 760px) 94vw, (max-width: 1100px) 60vw, 780px' } = Astro.props;
+const result = campaign.result.image;
+const credit = result?.src === src ? undefined : photoInfo(src);
+const { width, height } = credit ?? result!;
+---
+<figure class:list={['portal-photo', card && 'portal-photo--card']} id={card ? undefined : 'bildnachweis'}>
+  <ResponsivePicture {src} {alt} {width} {height} {sizes}
+    loading={card ? 'lazy' : 'eager'} fetchpriority={card ? 'auto' : 'high'} />
+  {!card && <figcaption>
+    {caption && <p>{caption}</p>}
+    {credit ? <small>
+      Foto von <a href={credit.source}>{credit.author}</a> · {credit.date.slice(0, 4)} · {credit.source.startsWith('https://commons.wikimedia.org/') && 'Wikimedia Commons · '}<a href={credit.licenseUrl}>{credit.license}</a> · verkleinert und komprimiert
+    </small> : <small><a href={resolvePortalPath(campaignPath)}>Originalmotiv zum Wettbewerbsergebnis der Handelsorganisation Ost</a></small>}
+  </figcaption>}
+</figure>
+<style>
+  .portal-photo { margin: 0 0 1.4rem; min-width: 0; }
+  .portal-photo :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+  .portal-photo figcaption { margin-top: .55rem; line-height: 1.45; }
+  .portal-photo p { margin: 0; }
+  .portal-photo small { font-size: var(--text-sm); }
+  .portal-photo a { text-decoration: underline; }
+  .portal-photo--card { margin: 0; }
+  .portal-photo--card :global(img) { aspect-ratio: var(--card-image-ratio, 3 / 2); object-fit: cover; }
+</style>

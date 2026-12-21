@@ -4,7 +4,7 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import ServiceCard from '../../components/portal/ServiceCard.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import {
-  getCareerUrl,
+  getCareerUrl, getCabinetUrl, getTopicUrl,
   getFaqUrl,
   getHomeUrl,
   getLawHomeUrl,
@@ -46,7 +46,7 @@ const routedContacts = [
   {
     key: 'recht',
     title: 'Rechtsportal und Normensuche',
-    description: 'Fragen zur Recherche beginnen in der Regel direkt im Rechtsbereich oder in der FAQ zur Portalnutzung.',
+    description: 'Sie suchen den Wortlaut einer Vorschrift oder eine frühere Fassung? OstRecht führt zu den Gesetzen und ihren Änderungen.',
     primaryLabel: 'Rechtsbereich',
     primaryValue: 'Aktuelle Fassungen, Historien und Suche',
     contactLinks: [],
@@ -55,18 +55,18 @@ const routedContacts = [
   {
     key: 'informationsantrag',
     title: 'Informationsanträge und Transparenz',
-    description: 'Anliegen zum Informationszugang sollten zuerst anhand der Transparenz- und Informationshinweise geprüft werden.',
-    primaryLabel: 'Hinweis',
-    primaryValue: 'Prüfung über FAQ, Rechtsgrundlagen und zuständiges Ressort',
+    description: 'Beschreiben Sie den Vorgang, den Ort und den Zeitraum. Wenden Sie sich an die Behörde, die die Unterlagen führt.',
+    primaryLabel: 'Auskunft',
+    primaryValue: 'Informationszugang und zuständige Behörde',
     contactLinks: [],
-    links: [{ label: 'Zum Rechtsportal', href: getLawHomeUrl() }, { label: 'Zur FAQ', href: getFaqUrl() }],
+    links: [{ label: 'Auskunft und Akteneinsicht', href: getTopicUrl('transparenz-und-lobbyregister') }, { label: 'Behörde finden', href: getCabinetUrl() }],
   },
   {
     key: 'karriere',
     title: 'Karriere und Stellenangebote',
     description: 'Für Rückfragen zu Ausschreibungen ist die jeweils in der Stellenanzeige genannte Kontaktstelle maßgeblich.',
     primaryLabel: 'Karrierebereich',
-    primaryValue: 'Stellenübersicht und Ansprechpartner je Ausschreibung',
+    primaryValue: 'Stellenübersicht und Ansprechstellen',
     contactLinks: [],
     links: [{ label: 'Zur Karriere', href: getCareerUrl() }],
   },
@@ -218,10 +218,10 @@ const routedContacts = [
         ))}
       </ul>
       <div class="section-header section-header--compact">
-        <h2>Ressorts</h2>
+        <h2>Behörden und Geschäftsbereiche</h2>
       </div>
       <ul class="record-list">
-        {ministries.slice(0, 6).map((ministry) => (
+        {ministries.map((ministry) => (
           <li class="record-list__item">
             <strong><a class="inline-link" href={getMinistryUrl(ministry.slug)}>{ministry.kurzname}</a></strong>
             <span>{ministry.leitung}</span>
@@ -229,7 +229,7 @@ const routedContacts = [
         ))}
       </ul>
       <p class="detail-line">
-        Weitere fachliche Zuständigkeiten finden sich auf den jeweiligen Ressortseiten.
+        <a class="inline-link" href={getCabinetUrl()}>Behörde nach Anliegen finden</a>
       </p>
     </aside>
   </div>

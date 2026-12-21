@@ -13,6 +13,7 @@ import {
 import {
   loadCabinetArchiveDetailSlugs,
   loadCabinetArchives,
+  loadCabinetPageContent,
   loadCurrentGovernment,
 } from '@ostrecht/shared/lib/portal/content.ts';
 
@@ -25,6 +26,7 @@ const [currentGovernment, archives, detailSlugs] = await Promise.all([
   loadCabinetArchiveDetailSlugs(),
 ]);
 
+const cabinetPage = await loadCabinetPageContent();
 const newest = archives[0];
 const oldest = archives.at(-1);
 const newestWithDetail = archives.find((entry) => detailSlugs.has(entry.slug));
@@ -89,4 +91,18 @@ const archiveUrl = (slug: string) => `${getPreviousCabinetsUrl()}${slug}/`;
       ))}
     </div>
   </section>
+  <section class="section section-muted" aria-labelledby="kabinett-chronologie">
+    <div class="section-header">
+      <h2 id="kabinett-chronologie">{cabinetPage.chronologyTitle}</h2>
+    </div>
+    <ol class="record-list">
+      {cabinetPage.chronology.map((entry) => (
+        <li class="record-list__item">
+          <strong><time datetime={entry.date}>{siteConfig.date.formatLong(entry.date)}</time></strong>
+          <span>{entry.text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
 </BaseLayout>

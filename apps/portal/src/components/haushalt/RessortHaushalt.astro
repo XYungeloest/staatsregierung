@@ -1,6 +1,6 @@
 ---
 /**
- * Haushalt eines Geschäftsbereichs auf der Ressortseite (/staatsregierung/kabinett/<ressort>/).
+ * Haushalt einer Behörde auf der Ressortseite (/staatsregierung/kabinett/<ressort>/).
  *
  * Zeigt je sichtbarer Haushaltsperiode die zugeordneten Einzelpläne mit Ausgaben, Personalausgaben
  * (Hauptgruppe 4) und Investitionen (Hauptgruppen 7 und 8) je Jahr sowie für Snapshot-Perioden die
@@ -36,8 +36,6 @@ import type { Hauptgruppen } from '../../lib/haushalt/types.ts';
 
 interface Props {
   ministrySlug: string;
-  /** Kurzname des Ressorts für die Einleitung. */
-  ministryName?: string;
 }
 
 interface PlanJahr {
@@ -75,7 +73,7 @@ interface PeriodenBlock {
   vorhabenHref?: string;
 }
 
-const { ministrySlug, ministryName } = Astro.props as Props;
+const { ministrySlug } = Astro.props as Props;
 
 function planJahr(jahr: string, ausgaben: number, hauptgruppen: Hauptgruppen): PlanJahr {
   return { jahr, ausgaben, personal: hauptgruppen['4'], investitionen: getInvestitionen(hauptgruppen).betrag };
@@ -174,11 +172,8 @@ const zeilen: Array<{ key: keyof Omit<PlanJahr, 'jahr'>; label: string }> = [
 {bloecke.length > 0 ? (
   <section class="section hh-ressort" aria-labelledby="ressort-haushalt" data-ressort-haushalt>
     <div class="section-header">
-      <h2 id="ressort-haushalt">Haushalt</h2>
-      <p>
-        Einzelpläne{ministryName ? ` im Geschäftsbereich ${ministryName}` : ' dieses Geschäftsbereichs'} mit ihren Ansätzen
-        je Haushaltsjahr.
-      </p>
+      <h2 id="ressort-haushalt">Zugeordnete Einzelpläne und Ansätze je Haushaltsjahr</h2>
+      <p>Die Beträge gelten für den jeweiligen Einzelplan insgesamt. Von den Ausgaben sind die Ansätze für Personal und Investitionen gesondert ausgewiesen.</p>
     </div>
 
     <div class="hh-ressort__perioden">

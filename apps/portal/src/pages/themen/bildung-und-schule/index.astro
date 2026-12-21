@@ -11,7 +11,7 @@ import {
 } from '@ostrecht/shared/lib/portal/index.ts';
 
 const title = 'Bildung und Schule';
-const description = 'Einstieg zu Schule, Bildungswegen, Rechtsgrundlagen und zuständigem Bildungsressort im Ostdeutschen Freistaat.';
+const description = 'Von der POS bis zum Abitur, Kosten im Schulalltag und Auskunft zu Schulfragen.';
 const breadcrumbs = [
   { label: 'Startseite', href: getHomeUrl() },
   { label: 'Politik & Vorhaben', href: getTopicsUrl() },
@@ -23,34 +23,29 @@ const breadcrumbs = [
   <Breadcrumbs items={breadcrumbs.map((item, index) => index === breadcrumbs.length - 1 ? { label: item.label } : item)} />
 
   <section class="section page-header">
-    <p class="eyebrow">Themen & Projekte</p>
+    <p class="eyebrow">Politik & Vorhaben</p>
     <h1>Bildung und Schule</h1>
-    <p class="lead">
-      Der Bereich bündelt Informationen zu Schularten, Bildungswegen, Zuständigkeiten und
-      Rechtsgrundlagen der schulischen Bildung.
-    </p>
+    <p class="lead">Welche Schule kommt nach der zehnten Klasse infrage? Welche Kosten übernimmt der Freistaat? Hier finden Sie die Regeln für den Schulalltag und die zuständigen Stellen.</p>
     <nav class="hero-actions" aria-label="Direkteinstiege Bildung und Schule">
-      <a class="button-link" href={getSchoolSystemUrl()}>Schulsystem ansehen</a>
-      <a class="button-link button-link--secondary" href={getTopicUrl('bildungsreform')}>Zur Bildungsreform</a>
+      <a class="button-link" href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Von der POS zum Abitur</a>
+      <a class="button-link button-link--secondary" href={`${getTopicUrl('bildungsreform')}#kosten-im-schulalltag`}>Schulessen und Klassenfahrten</a>
     </nav>
   </section>
-
   <section class="section">
     <div class="card-grid card-grid--three">
       <article class="panel">
         <h2>Schulsystem</h2>
-        <p>Überblick über Schularten, Abschlüsse, Übergänge und berufliche Bildungswege.</p>
-        <p><a class="inline-link" href={getSchoolSystemUrl()}>Zum Schulsystem</a></p>
+        <p>Welche Abschlüsse gibt es und wie kann ich später einen Abschluss nachholen?</p>
+        <a class="inline-link" href={getSchoolSystemUrl()}>Schularten und Bildungswege</a>
       </article>
       <article class="panel">
         <h2>Bildungsreform</h2>
-        <p>Umsetzungsstand, nächste Schritte und Rechtsgrundlagen zur laufenden Bildungsreform.</p>
-        <p><a class="inline-link" href={getTopicUrl('bildungsreform')}>Zur Bildungsreform</a></p>
+        <p>Was ändert sich im Unterricht und bei der Förderung meines Kindes?</p>
+        <a class="inline-link" href={getTopicUrl('bildungsreform')}>Neue Regeln und Termine</a>
       </article>
       <article class="panel">
-        <h2>Zuständiges Ressort</h2>
-        <p>Informationen zum Staatssekretariat für Volksbildung und Wissenschaft.</p>
-        <p><a class="inline-link" href={getMinistryUrl('bildung-und-sportliche-ertuechtigung')}>Zum Ressort</a></p>
+        <h2>Wer hilft weiter?</h2>
+        <p>Fragen zur Schulorganisation und zu Schulordnungen beantwortet das <a class="inline-link" href={getMinistryUrl('bildung-und-sportliche-ertuechtigung')}>Staatssekretariat für Volksbildung und Wissenschaft</a>.</p>
       </article>
     </div>
   </section>

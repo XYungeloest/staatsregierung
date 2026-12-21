@@ -41,13 +41,16 @@
       "slug": "stanzo-2026-42"
     }
   ],
-  "naechsteSchritte": [
-    "Bis zum 31. März 2027 berichten die Dienstbehörden dem Staatsrat, für welche Aufgaben sie weiterhin Beamt:innen benötigen."
-  ],
+  "naechsteSchritte": [],
   "impacts": [
     {
       "text": "Bürger:innen können nach Artikel 35a von den Volksvertretungen und den Leitungen öffentlicher Einrichtungen und Unternehmen Rechenschaft verlangen. Sie können sich mit Vorschlägen, Eingaben und Beschwerden an staatliche und wirtschaftliche Organe wenden und eine begründete Antwort verlangen.",
       "normSlug": "staatsverfassung-des-freistaates-ostdeutschland"
+    },
+    {
+      "label": "Prüfung der Beamtenfunktionen",
+      "text": "Die Dienstbehörden berichten dem Staatsrat bis zum 31. März 2027 über die Ergebnisse. Das Prüfblatt zeigt, welche Tätigkeiten den Ausschlag geben.",
+      "normSlug": "hinweise-dienstrechtsneuordnung"
     }
   ],
   "keyDates": [
@@ -66,36 +69,59 @@
     {
       "date": "2026-09-12",
       "label": "Verkündung und Inkrafttreten der sozialistischen Verfassungsordnung"
+    },
+    {
+      "date": "2027-01-01",
+      "label": "Neue Regeln für den öffentlichen Dienst"
+    },
+    {
+      "date": "2027-03-31",
+      "label": "Berichte der Dienstbehörden über die Beamtenfunktionen"
     }
   ],
   "modules": [
     {
       "type": "comparison",
       "id": "institutioneller-uebergang",
-      "title": "Institutioneller Übergang",
-      "intro": "Die Reform setzt bestehende Wahl- und Regierungsperioden fort, ordnet aber zentrale Verfassungsorgane neu.",
+      "title": "Wie heißen die früheren Organe heute?",
+      "intro": "In älteren Gesetzen, Zeugnissen und Bescheiden können Ihnen noch frühere Bezeichnungen begegnen.",
       "beforeLabel": "Bis 20. Juli 2026",
-      "afterLabel": "Entwicklung ab Juli 2026",
+      "afterLabel": "Heutige Bezeichnung",
       "items": [
         {
           "label": "Parlament",
           "before": "Siebter Landtag",
-          "after": "Ab 21. Juli siebte Volkskammer. Seit 7. September tagt die achte Volkskammer."
+          "after": "Volkskammer"
         },
         {
           "label": "Regierung",
           "before": "Staatsregierung",
-          "after": "Am 21. Juli ging das Kabinett Honecker II in den ersten Staatsrat über. Seit 7. September amtiert der zweite Staatsrat."
+          "after": "Staatsrat"
         },
         {
           "label": "Staatsoberhaupt und Regierungsleitung",
           "before": "Ministerpräsident an der Spitze der Staatsregierung",
-          "after": "Staatspräsident an der Spitze des Staatsrates"
+          "after": "Staatspräsident als Vorsitzender des Staatsrates"
         },
         {
           "label": "Staatsform",
           "before": "Land der Bundesrepublik Deutschland, demokratischer Rechtsstaat",
-          "after": "Seit 12. September 2026 sozialistischer Freistaat mit Volkseigentum, Gesellschafts- und Wirtschaftsplan und Wirtschaftsdemokratie"
+          "after": "Sozialistischer Freistaat mit Volkseigentum, Gesellschafts- und Wirtschaftsplan und Wirtschaftsdemokratie"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "oeffentlicher-dienst",
+      "title": "Was ändert sich im öffentlichen Dienst?",
+      "items": [
+        {
+          "label": "Neue Stellen",
+          "value": "Ab 1. Januar 2027 müssen Dienstbehörden vor einer Verbeamtung begründen, warum gerade diese Aufgabe ein Beamtenverhältnis erfordert."
+        },
+        {
+          "label": "Bereits besetzte Stellen",
+          "value": "Auch sie werden geprüft. Die Behörde beurteilt die Aufgaben der Stelle. Die Prüfung allein beendet kein bestehendes Beamtenverhältnis."
         }
       ]
     }
@@ -162,24 +188,24 @@
       "label": "Dienstrechtsneuordnungsgesetz",
       "normSlug": "dienstrechtsneuordnungsgesetz",
       "note": "Artikel 1 ändert zum 1. Januar 2027 den Diensteid in Artikel 92 Absatz 2 der Verfassung.",
-      "group": "institutioneller-uebergang"
+      "group": "oeffentlicher-dienst"
     },
     {
       "label": "Staatssekretärsgesetz",
       "normSlug": "staatssekretaersgesetz",
       "note": "Regelt ab 1. Januar 2027 das Amtsverhältnis und die Vergütung der Staatssekretär:innen.",
-      "group": "institutioneller-uebergang"
+      "group": "oeffentlicher-dienst"
     },
     {
       "label": "Hinweise zur Dienstrechtsneuordnung",
       "normSlug": "hinweise-dienstrechtsneuordnung",
-      "group": "institutioneller-uebergang",
+      "group": "oeffentlicher-dienst",
       "note": "Erläutert die Prüfung der Beamtenfunktionen bis 31. März 2027 und enthält Muster für Prüfblatt, Ergebnisbericht und Diensteid."
     },
     {
       "label": "Bezügehinweise 2027",
       "normSlug": "bezuegehinweise-2027",
-      "group": "institutioneller-uebergang",
+      "group": "oeffentlicher-dienst",
       "note": "Erläutert die neuen Grundgehälter, die Neuberechnung der Ruhegehälter ab 1. Januar 2027 und das Altersgeld beim Ausscheiden."
     }
   ],

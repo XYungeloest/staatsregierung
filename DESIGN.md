@@ -811,7 +811,7 @@ gleichartigen Einheiten vorbehalten. Fehlerseiten beider Portale zeigen im eigen
 nicht gefunden“ mit Suche und Verzeichniszugängen; die englische Astro-Standardseite wird nie
 ausgeliefert.
 
-Die Themenübersicht nennt aktuelle Vorhaben und sämtliche Reformdossiers jeweils als Linkliste.
+Die Themenübersicht zeigt aktuelle Vorhaben und führt mit konkreten Fragen zu den Fachabschnitten der Reformdossiers.
 Im gesamten Verzeichnis stehen Titel, vollständige Kurzbeschreibung, gegebenenfalls Termin,
 Zuständigkeit, Datum und „Stand des Vorhabens“ innerhalb jeder Karte untereinander. Die
 Statuszeile ist auch ohne Farbe verständlich. Bei ausreichend Platz stehen zwei Karten

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
+import { getHomeUrl, getServiceUrl, resolvePortalPath } from '@ostrecht/shared/lib/portal/routes.ts';
+import { photoCredits, creditId } from '../../lib/photos.ts';
+---
+<BaseLayout title="Bildnachweise" description="Urheber:innen, Aufnahmedaten, Quellen und Lizenzen der Fotografien im Staatsportal.">
+  <Breadcrumbs items={[{label: 'Startseite', href: getHomeUrl()}, {label: 'Service', href: getServiceUrl()}, {label: 'Bildnachweise'}]} />
+  <section class="section page-header">
+    <h1>Bildnachweise</h1>
+    <p class="lead">Urheber:innen und Quellen der Fotografien</p>
+    <p>Wir haben die Aufnahmen verkleinert und komprimiert. In der Vorschau ist teils ein Ausschnitt zu sehen. Für die Bearbeitungen gilt jeweils die angegebene Lizenz.</p>
+  </section>
+  <div class="card-grid card-grid--two">
+    {photoCredits.map(([src, item]) => (
+      <figure class="panel" id={creditId(src)}>
+        <img src={resolvePortalPath(`/images/generated/presse/${creditId(src)}-480.webp`)} width="240" height={Math.round(240 * item.height / item.width)} loading="lazy" alt="" />
+        <figcaption>
+          <p>{item.alt}</p>
+          <p>{item.author} · {item.date} · <a class="inline-link" href={item.source}>Original und Quelle</a> · <a class="inline-link" href={item.licenseUrl}>{item.license}</a></p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</BaseLayout>
+<style>figure { margin: 0; } img { max-width: 100%; height: auto; }</style>

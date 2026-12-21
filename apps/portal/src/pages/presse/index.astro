@@ -41,7 +41,7 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
   <SectionHero
     eyebrow="Presse & Aktuelles"
     title="Presse & Aktuelles"
-    lead="Pressemitteilungen, Reden, öffentliche Termine und Medienkontakt des Staatsrates."
+    lead="Pressemitteilungen, Reden, Termine und Medienkontakt des Staatsrates."
     variant="press"
     facts={[
       { label: 'Pressemitteilungen', value: String(releases.length) },
@@ -56,7 +56,6 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
     <section class="section">
       <div class="section-header">
         <h2>Neueste Mitteilung</h2>
-        <p>Die zuletzt veröffentlichte Mitteilung des Staatsrates.</p>
       </div>
       <PressReleaseCard release={leadRelease} variant="featured" />
     </section>
@@ -66,7 +65,6 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
     <section class="section" data-visual-section="press-additional-releases">
       <div class="section-header">
         <h2>Weitere Meldungen</h2>
-        <p>Weitere aktuelle Mitteilungen des Staatsrates.</p>
       </div>
       <div class="content-stack">
         {additionalReleases.map((release) => <PressReleaseCard release={release} variant="compact" />)}
@@ -88,7 +86,7 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
       </aside>
       <div class="service-entry-grid">
         <ServiceCard title="RSS-Feed" body="Neue Pressemitteilungen im Feed abonnieren." href={rssUrl} icon="press" />
-        <ServiceCard title="Terminkalender" body="Öffentliche Termine als Kalender abonnieren." href={calendarUrl} icon="topics" />
+        <ServiceCard title="Terminkalender" body="Termine und Arbeitsbesuche als Kalender abonnieren." href={calendarUrl} icon="topics" />
       </div>
     </div>
   </section>
@@ -96,7 +94,6 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
   <section class="section">
     <div class="section-header">
       <h2>Bereiche für Medien und Öffentlichkeit</h2>
-      <p>Alle Inhalte bleiben dauerhaft nach Veröffentlichungsart und Datum erreichbar.</p>
     </div>
     <ul class="direct-entry-list">
       <li><strong>Pressemitteilungen</strong><span><a class="inline-link" href={getPressReleaseIndexUrl()}>Alle Meldungen nach Datum und Ressort</a></span></li>

@@ -1,7 +1,10 @@
 import { join } from 'node:path';
 
+import { loadPressReleases as loadAllPress } from './norm-portal-content.ts';
+import { selectPress } from './press.ts';
+
 import { portalCollections } from '@ostrecht/shared/lib/portal/collections.ts';
-import { isCurrentOrFuture, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import { jobStatus, splitJobOffersByDeadline, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import { CONTENT_ROOT, loadCollection, readJsonFile } from '@ostrecht/shared/lib/portal/json-collection.ts';
 import {
   deriveCurrentGovernment,
@@ -47,13 +50,29 @@ import {
  * Code-Abschlusses des Syncs) und wird hier für die Portalseiten weitergereicht.
  */
 export {
-  loadFeaturedPressReleases,
-  loadPressReleaseBySlug,
-  loadPressReleases,
-  loadRecentPressReleases,
   loadTopicBySlug,
   loadTopics,
 } from '@ostrecht/shared/lib/portal/norm-portal-content.ts';
+
+export async function loadPressSelection(asOf = PORTAL_REFERENCE_DATE) {
+  return selectPress(await loadAllPress(), asOf);
+}
+
+export async function loadPressReleases(asOf = PORTAL_REFERENCE_DATE) {
+  return (await loadPressSelection(asOf)).published;
+}
+
+export async function loadPressReleaseBySlug(slug: string) {
+  return (await loadPressReleases()).find((entry) => entry.slug === slug);
+}
+
+export async function loadFeaturedPressReleases(limit = 3, asOf = PORTAL_REFERENCE_DATE) {
+  return (await loadPressSelection(asOf)).featured.slice(0, limit);
+}
+
+export async function loadRecentPressReleases(limit = 3) {
+  return (await loadPressReleases()).slice(0, limit);
+}
 
 // Archivstände früherer Regierungen: eigener Parser außerhalb von schema.ts, weil schema.ts im
 // Code-Abschluss der D1-Projektion liegt (Begründung in cabinet-archive.ts).
@@ -188,17 +207,23 @@ export async function loadBudgetPageBySlug(slug: string): Promise<Haushaltsseite
   return entries.find((entry) => entry.slug === slug);
 }
 
-export async function loadJobOffers(): Promise<Stellenangebot[]> {
-  const entries = await loadCollection(
-    portalCollections.stellenangebot.directorySegments,
-    parseStellenangebot,
-  );
-  return entries.sort((left, right) => right.datePosted.localeCompare(left.datePosted));
+export async function loadAllJobOffers(): Promise<Stellenangebot[]> {
+  return loadCollection(portalCollections.stellenangebot.directorySegments, parseStellenangebot);
+}
+
+export async function loadJobOffers(referenceDate = PORTAL_REFERENCE_DATE): Promise<Stellenangebot[]> {
+  const entries = await loadAllJobOffers();
+  return entries.filter((offer) => jobStatus(offer, referenceDate) !== 'future')
+    .sort((left, right) => right.datePosted.localeCompare(left.datePosted));
 }
 
 export async function loadJobOfferBySlug(slug: string): Promise<Stellenangebot | undefined> {
   const entries = await loadJobOffers();
   return entries.find((entry) => entry.slug === slug);
+}
+
+export async function loadCareerStories(): Promise<Seite[]> {
+  return loadCollection(['service', 'einblicke'], parseSeite);
 }
 
 export async function loadPages(): Promise<Seite[]> {
@@ -229,5 +254,5 @@ export async function loadFreestatePageBySlug(slug: string): Promise<Seite | und
 
 export async function loadCurrentJobOffers(limit = 3): Promise<Stellenangebot[]> {
   const entries = await loadJobOffers();
-  return entries.filter((entry) => isCurrentOrFuture(entry.applicationDeadline)).slice(0, limit);
+  return splitJobOffersByDeadline(entries).current.slice(0, limit);
 }

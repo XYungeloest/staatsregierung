@@ -367,10 +367,116 @@ async function withLawIndex(page: Page, handler: (route: import('@playwright/tes
   return () => calls;
 }
 
+/** Auch eine verdeckte Überschrift liegt im Viewport. Die erste Zeile muss frei bleiben. */
+async function expectSearchHeading(heading: Locator) {
+  await expect(heading).toBeInViewport();
+  await expect.poll(() => heading.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(box.left + 5, box.top + 5));
+  })).toBe(true);
+}
+
+siteTest(['portal'])('Portalsuche bewahrt den fokussierten Abschnitt beim Nachladen des Rechtsindex', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  let release!: () => void;
+  const delayed = new Promise<void>((resolve) => { release = resolve; });
+  const calls = await withLawIndex(page, async (route) => {
+    await delayed;
+    await route.continue();
+  });
+  await page.goto('/suche/?q=Ich+habe+den+Bus+verpasst');
+  const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+  try {
+    await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');
+    await expect(page.locator('[aria-labelledby="search-group-portal"] .search-hit__context').first()).toContainText('Verspätung');
+    await first.focus();
+  } finally {
+    release();
+  }
+  await expect(page.locator('[data-portal-search-root]')).toHaveAttribute('data-law-status', 'loaded');
+  await expect(first).toBeFocused();
+  await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');
+  expect(calls()).toEqual(1);
+  await first.press('Enter');
+  await expect(page).toHaveURL(/#fahrgastrechte$/u);
+  const rights = page.locator('#fahrgastrechte');
+  await expectSearchHeading(rights.locator('h2'));
+  const content = (await rights.textContent())!;
+  expect(content).toContain('Ersatzbeförderung');
+  expect(content.indexOf('Ersatzbeförderung')).toBeLessThan(content.indexOf('Fahrradmitnahme'));
+  await page.goBack();
+  await expect(page.locator('[data-portal-search-query]')).toHaveValue('Ich habe den Bus verpasst');
+  await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');
+});
+
+for (const [q, target, heading, selector, answer] of [
+  ['Ich bin selbständig und werde krank', '/themen/gute-arbeit/#auswirkungen', 'Was bedeutet das konkret?',
+    '#auswirkungen li:first-child', 'Selbständig und krank'],
+  ['Wie komme ich von der POS zum Abitur?', '/themen/bildung-und-schule/schulsystem/#abschluesse-und-uebergaenge',
+    'Abschlüsse und Übergänge', '#abschluesse-und-uebergaenge h3 + p', 'zehnten Klasse der POS'],
+  ['Ich habe den Bus verpasst', '/themen/oepnv-und-mobilitaet/#fahrgastrechte', 'Was passiert, wenn ich den letzten Bus verpasse?',
+    '#fahrgastrechte p', 'solange es der Betrieb zulässt'],
+  ['Zu welchem Bezirk gehöre ich?', '/kreisreform/#bezirk-suche', 'Gebiet suchen',
+    '#bezirk-suche label', 'Gemeinde, Kreis oder Bezirk suchen'],
+  ['Was ist der Unterschied zwischen Staatsrat und Staatssekretariat?', '/staatsregierung/#wer', 'Wer gehört dem Staatsrat an?',
+    '#wer + p', 'Fachbehörde'],
+]) {
+  siteTest(['portal'])(`Portalsuche mit vollständiger Frage: ${q}`, async ({ page }) => {
+    await prepareFunctionalPage(page);
+    await page.goto('/suche/?' + new URLSearchParams({ q }));
+    await expect(page.locator('[data-portal-search-root]')).toHaveAttribute('data-law-status', 'loaded');
+    const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+    await expect(first).toHaveAttribute('href', target);
+    await first.press('Enter');
+    await expect(page).toHaveURL(target);
+    await page.evaluate(async () => { await document.fonts.ready; });
+    const id = '#' + target.split('#')[1];
+    const title = page.locator(`h2${id}, ${id} h2`).first();
+    await expect(title).toHaveText(heading);
+    await expectSearchHeading(title);
+    await expect(page.locator(selector).filter({ hasText: answer }).first()).toBeInViewport();
+    if (id === '#wer') {
+      await expect(page.locator('#wer + p')).toContainText('Amt eines Mitglieds');
+      await expect(page.locator('#wer + p + p')).toContainText('Staatssekretär:innen unterstützen');
+    }
+    if (id === '#bezirk-suche') {
+      await page.locator('[data-kreisreform-search-input]').fill('Potsdam');
+      await page.locator('[data-kreisreform-search-result]').first().click();
+      await expect(page.locator('[data-kreisreform-search-detail]')).toContainText('Potsdam');
+    }
+  });
+}
+
+siteTest(['portal'])('Portalsuche verlinkt auf eindeutige sichtbare Fachabschnitte', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/suche/?q=Bezirk');
+  const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+  for (const [q, target] of [
+    ['Bezirk', '/kreisreform/#bezirk-suche'],
+    ['selbstständig krank', '/themen/gute-arbeit/#auswirkungen'],
+    ['Abitur', '/themen/bildung-und-schule/schulsystem/#abschluesse-und-uebergaenge'],
+    ['Was ändert sich an meiner Miete?', '/themen/wohnen-und-vergesellschaftung/#auswirkungen'],
+    ['Staatssekretär', '/staatsregierung/mitglieder/#staatssekretaere'],
+  ]) {
+    await page.locator('[data-portal-search-query]').fill(q);
+    await expect(first).toHaveAttribute('href', target);
+    await first.press('Enter');
+    await page.waitForURL('**' + target);
+    const id = '#' + target.split('#')[1];
+    const section = page.locator(id);
+    await expect(section).toHaveCount(1);
+    await expect(section).toHaveAttribute('tabindex', '-1');
+    await page.evaluate(async () => { await document.fonts.ready; });
+    // Bei langen Abschnitten kann der untere Teil sichtbar sein, der Einstieg aber nicht.
+    await expectSearchHeading(page.locator(`h2${id}, ${id} h2`).first());
+    await page.goto('/suche/');
+  }
+});
+
 siteTest(['portal'])('Portalsuche: ein Ausfall des Rechtsindex hält die Seite bedienbar', async ({ page }) => {
   await prepareFunctionalPage(page);
   const calls = await withLawIndex(page, (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
-  await page.goto('/suche/?q=Kreisreform');
+  await page.goto('/suche/?' + new URLSearchParams({ q: 'Zu welchem Bezirk gehöre ich?' }));
 
   const lawGroup = page.locator('[data-portal-search-law-status="error"]');
   await expect(lawGroup).toBeVisible();
@@ -379,6 +485,12 @@ siteTest(['portal'])('Portalsuche: ein Ausfall des Rechtsindex hält die Seite b
   await expect(page.locator('[data-portal-search-groups] .search-hit')).not.toHaveCount(0);
   await expect(page.locator('[data-portal-search-error]')).toBeHidden();
   await expect(page.locator('[data-portal-search-root]')).toHaveAttribute('data-law-status', 'error');
+  const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+  await expect(first).toHaveAttribute('href', '/kreisreform/#bezirk-suche');
+  await page.locator('[data-portal-search-area]').selectOption('portal:freestate');
+  await expect(first).toHaveAttribute('href', '/kreisreform/#bezirk-suche');
+  await expect(page.locator('#search-group-law')).toHaveCount(0);
+  await page.locator('[data-portal-search-area]').selectOption('');
   expect(calls()).toBe(1);
 
   // Lebendigkeitsnachweis: eine neue Eingabe wird verarbeitet (gegen den alten Stand lief hier
@@ -561,11 +673,11 @@ siteTest(['portal'])('Lokale Bereichsnavigation und Ministeriumsverzeichnis sind
 
   const navigation = page.getByRole('navigation', { name: 'Staat & Behörden', exact: true });
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole('link', { name: 'Geschäftsbereiche', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(navigation.getByRole('link', { name: 'Behörde finden', exact: true })).toHaveAttribute('aria-current', 'page');
 
   const directory = page.locator('[data-ministry-directory]');
   await expect(directory).toBeVisible();
-  await expect(directory.locator('.ministry-directory__item')).not.toHaveCount(0);
+  await expect(directory.locator('.agency-entry')).not.toHaveCount(0);
   await expect(directory.locator('a[href^="/staatsregierung/kabinett/"]').first()).toBeVisible();
 });
 
@@ -2705,4 +2817,85 @@ siteTest(['law'])('Verfassungszugang leitet permanent weiter und explizite Fassu
   await page.goto(lawUrl(path + 'beziehungen/'));
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.norm-relations')).toBeVisible();
+});
+
+siteTest(['portal'])('Regierung, Fachbehörden und unmittelbar unterstelltes Büro bleiben unterscheidbar', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/staatsregierung/');
+  const council = page.locator('[data-council]');
+  const urls = (links: Locator) => links.evaluateAll((items) => items.map((item) => item.getAttribute('href')).sort());
+  const members = await urls(council.locator('article p a'));
+  const agencies = await urls(council.locator('article li a'));
+  expect(members.length).toBeGreaterThan(0);
+  expect(new Set(members).size).toEqual(members.length);
+  expect(new Set(agencies).size).toEqual(agencies.length);
+  await expect(council.locator('article')).toHaveCount(members.length);
+  const office = await page.locator('[data-council] + p a').getAttribute('href');
+  expect(agencies).not.toContain(office);
+  const areas = await council.locator('article').evaluateAll((cards) =>
+    cards.map((card) => '/staatsregierung/#' + card.id).sort());
+  await page.goto('/staatsregierung/kabinett/#ministerien');
+  const directory = page.locator('[data-ministry-directory]');
+  const profiles = await urls(directory.locator('[data-profile]'));
+  expect(profiles).toEqual([...agencies, office].sort());
+  expect([...new Set(await urls(directory.locator('a[href^="/staatsregierung/#"]')))]).toEqual(areas);
+  expect(await urls(directory.locator('a[href$="#kontakt"]'))).toEqual(profiles.map((url) => url + '#kontakt').sort());
+  const duplicates = () => page.locator('main ul, .agency-entry, #kontakt').evaluateAll((lists) =>
+    lists.flatMap((list) => {
+      const links = Array.from(list.querySelectorAll('a'), (link) => link.href);
+      return links.filter((link, index) => links.indexOf(link) !== index);
+    }));
+  expect(await duplicates()).toEqual([]);
+  for (const url of profiles) {
+    await page.goto(url!);
+    await expect(page.locator('h1')).toContainText(url === office ? 'Büro' : 'Staatssekretariat');
+    const label = url === office ? 'Kontakt zum Büro' : 'Kontakt zum Staatssekretariat';
+    await expect(page.getByRole('link', { name: label })).toHaveAttribute('href', '#kontakt');
+    await expect(page.locator('#kontakt')).toBeVisible();
+    expect(await duplicates(), url!).toEqual([]);
+    const plans = page.locator('[data-ressort-haushalt]');
+    if (await plans.count()) {
+      await expect(plans.locator('h2')).toHaveText('Zugeordnete Einzelpläne und Ansätze je Haushaltsjahr');
+      await expect(plans.locator('table caption').first()).toBeVisible();
+    } else await expect(page.locator('#ressort-haushalt')).toHaveCount(0);
+  }
+});
+
+siteTest(['portal'])('Leitmeldung zeigt auf der Detailseite ein geladenes Bild mit Nachweis und passender Vorschau', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/');
+  const story = page.locator('.home-story');
+  if (!await story.count()) {
+    await expect(page.locator('.home-lead-feature')).toBeVisible();
+    await expect(page.getByText('Vor Ort im Freistaat')).toHaveCount(0);
+    return;
+  }
+  await expect(story).toHaveCount(1);
+  const releases = await page.locator('main a[href^="/presse/pressemitteilungen/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+  expect(new Set(releases).size).toEqual(releases.length);
+  const src = await story.locator('img').getAttribute('src');
+  await story.getByRole('link').press('Enter');
+  const figure = page.locator('main #bildnachweis');
+  const photo = figure.locator('img');
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute('src', src!);
+  await expect(photo).toHaveAttribute('alt', /\S/);
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => Math.min(img.naturalHeight, img.naturalWidth))).toBeGreaterThan(1);
+  await expect(figure.locator('figcaption a').first()).toBeVisible();
+  const url = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(new URL(url!).pathname).toBe(src);
+});
+
+siteTest(['portal'])('Berufseinblicke bleiben erreichbar und Archivanzeigen werben nicht um Bewerbungen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/service/karriere/');
+  await expect(page.locator('#einblicke a').first()).toBeVisible();
+  const archive = page.locator('details').filter({ hasText: 'Archiv abgelaufener Stellenangebote' });
+  if (await archive.count()) {
+    await archive.locator('summary').press('Enter');
+    await archive.locator('.job-card h3 a').first().press('Enter');
+    await expect(page.locator('main .status-notice')).toContainText('abgelaufen');
+    await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'So bewerben Sie sich' })).toHaveCount(0);
+  }
 });

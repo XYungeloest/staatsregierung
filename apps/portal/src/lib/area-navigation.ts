@@ -1,5 +1,5 @@
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
-import { getBudgetPageUrl, getBudgetUrl, getFreestatePageUrl, getKreisreformUrl, getPressUrl, getSiteUrl, getTopicsUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getBudgetPageUrl, getBudgetUrl, getEducationAndSchoolUrl, getFreestatePageUrl, getKreisreformUrl, getPressUrl, getSiteUrl, getTopicsUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 
 type Area = (typeof siteConfig.mainNavigation)[number]['pathKey'];
 interface Link { label: string; href: string }
@@ -15,14 +15,16 @@ const children = {
   ],
   government: [
     { label: 'Staatspräsident', href: getSiteUrl('ministerPresident') },
-    { label: 'Staatssekretariate und Zuständigkeiten', href: getSiteUrl('cabinet') },
+    { label: 'Behörde finden', href: getSiteUrl('cabinet') },
+    { label: 'Mitglieder und Geschäftsbereiche', href: `${getSiteUrl('government')}#wer` },
     { label: 'Mitglieder und Personenprofile', href: getSiteUrl('governmentMembers') },
     { label: 'Öffentliche Beteiligungen', href: getSiteUrl('holdings') },
     { label: 'Frühere Staatsregierungen', href: getSiteUrl('previousCabinets') },
   ],
   topics: [
     { label: 'Aktuelle Vorhaben', href: `${getTopicsUrl()}#aktuell` },
-    { label: 'Reformdossiers', href: `${getTopicsUrl()}#schwerpunkte` },
+    { label: 'Bildung und Schule', href: getEducationAndSchoolUrl() },
+    { label: 'Häufige Fragen zu Reformen', href: `${getTopicsUrl()}#schwerpunkte` },
     { label: 'Koalition', href: getSiteUrl('coalition') },
     { label: '15-Punkte-Plan', href: getSiteUrl('actionPlan') },
     { label: 'Recht und Gesetzgebung', href: getSiteUrl('lawBridge') },

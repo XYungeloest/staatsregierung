@@ -9,13 +9,16 @@ import {
   getHomeUrl,
   getMinistriesUrl,
   getTopicUrl,
-  resolvePortalPath,
 } from '@ostrecht/shared/lib/portal/index.ts';
-import { publicLegalSources } from '../../../lib/project-status.ts';
-import { loadAllVerkuendungen } from '@ostrecht/shared/lib/norms/publications.ts';
 import { loadAllNormMetas } from '@ostrecht/shared/lib/norms/loader.ts';
-import { loadMinistries, loadTopics } from '@ostrecht/shared/lib/portal/content.ts';
-import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
+import { loadMinistries, loadTopics, loadPressReleases, loadEvents, loadJobOffers, loadCareerStories } from '@ostrecht/shared/lib/portal/content.ts';
+import { getGovernmentMemberUrl, getEventUrl, getPressReleaseUrl, getJobUrl, getCareerStoryUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { splitEventsByDate, splitJobOffersByDeadline } from '@ostrecht/shared/lib/portal/dates.ts';
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
+import { governmentDirectory, isOffice, uniqueAgencyLinks } from '../../../lib/government-directory.ts';
+import { creditsUrl, creditId, photoInfo } from '../../../lib/photos.ts';
 import type { Ministerium } from '@ostrecht/shared/lib/portal/index.ts';
 
 export async function getStaticPaths() {
@@ -28,213 +31,160 @@ export async function getStaticPaths() {
 
 const { ministry } = Astro.props as { ministry: Ministerium };
 
-const [topics, norms, publications] = await Promise.all([loadTopics(), loadAllNormMetas(), loadAllVerkuendungen()]);
-const resolveSource = publicLegalSources(norms, publications);
-const relatedTopics = ministry
-  ? topics.filter(
-      (topic) =>
-        topic.federfuehrendesRessort === ministry.slug ||
-        (topic.mitzeichnungsressorts ?? []).includes(ministry.slug),
-    )
-  : [];
-const legalReferences = Array.from(
-  new Map(
-    relatedTopics.flatMap((topic) =>
-      topic.rechtsgrundlagen.map((entry) => [
-        entry.normSlug ?? entry.publicationSlug ?? `${topic.slug}:${entry.label}`,
-        {
-          ...resolveSource(entry),
-          topicTitle: topic.title,
-        },
-      ]),
-    ),
-  ).values(),
-).slice(0, 10);
+const [topics, norms, ministries, press, events, jobs, stories] = await Promise.all([
+  loadTopics(), loadAllNormMetas(), loadMinistries(), loadPressReleases(), loadEvents(), loadJobOffers(), loadCareerStories(),
+]);
+const office = isOffice(ministry);
+const { groups } = await governmentDirectory(ministries);
+const area = groups.find((g) => g.agencies.some((m) => m.slug === ministry.slug));
+const photo = photoInfo(ministry.bild);
+const relatedTopics = topics.filter((t) => t.federfuehrendesRessort === ministry.slug);
+const legalReferences = (ministry.normSlugs ?? []).map((slug) => {
+  const norm = norms.find((n) => n.slug === slug);
+  if (!norm) throw new Error(`${ministry.slug}: unbekannte Norm ${slug}`);
+  return norm;
+});
+const articles = press.filter((item) => item.ressort === ministry.name);
+const visits = splitEventsByDate(events).upcoming.filter((entry) =>
+  entry.relatedTopicSlugs?.some((slug) => relatedTopics.some((t) => t.slug === slug))).slice(0, 3);
+const openings = splitJobOffersByDeadline(jobs).current.filter((j) => j.ressort === ministry.name);
+const insights = stories.filter((s) => s.ressortSlug === ministry.slug);
+const contactLinks = uniqueAgencyLinks([
+  ...ministry.verknuepfteLinks,
+  ...insights.map((story) => ({ href: getCareerStoryUrl(story.slug), label: story.title })),
+  ...openings.map((j) => ({ href: getJobUrl(j.slug), label: `Offene Stelle · ${j.title}` })),
+  { href: getMinistriesUrl(), label: 'Behörde finden' },
+]);
 ---
 
-{ministry ? (
-  <BaseLayout
-    title={`${ministry.kurzname} | ${ministry.name}`}
-    description={ministry.teaser}
-    breadcrumbs={[
+<BaseLayout
+  title={ministry.name}
+  description={ministry.teaser}
+  breadcrumbs={[
+    { label: 'Startseite', href: getHomeUrl() },
+    { label: 'Staat & Behörden', href: getGovernmentUrl() },
+    { label: 'Behörde finden', href: getMinistriesUrl() },
+    { label: ministry.kurzname },
+  ]}
+>
+  <Breadcrumbs
+    items={[
       { label: 'Startseite', href: getHomeUrl() },
       { label: 'Staat & Behörden', href: getGovernmentUrl() },
-      { label: 'Geschäftsbereiche', href: getMinistriesUrl() },
+      { label: 'Behörde finden', href: getMinistriesUrl() },
       { label: ministry.kurzname },
     ]}
-  >
-    <Breadcrumbs
-      items={[
-        { label: 'Startseite', href: getHomeUrl() },
-        { label: 'Staat & Behörden', href: getGovernmentUrl() },
-        { label: 'Geschäftsbereiche', href: getMinistriesUrl() },
-        { label: ministry.kurzname },
-      ]}
-    />
+  />
 
-    <SectionHero
-      eyebrow="Staatssekretariat"
-      title={ministry.name}
-      titleSize="long"
-      lead={ministry.teaser}
-      variant="government"
-      facts={[
-        { label: 'Leitung', value: ministry.leitung },
-        { label: 'Aufgabenbereiche', value: String(ministry.aufgaben.length) },
-        { label: 'Zugeordnete Themen', value: String(relatedTopics.length) },
-      ]}
-      actions={[{ label: 'Kontakt zum Staatssekretariat', href: '#kontakt', primary: true }]}
-      image={{
-        src: ministry.bild,
-        alt: ministry.bildAlt ?? `Ansichtsbild für das ${ministry.name}`,
-        credit: ministry.bildnachweis,
-        width: 1280,
-        height: 720,
-        widths: [480, 720, 960],
-        kind: 'landscape',
-      }}
-    />
-    <GovernmentNavigation />
-
-    <div class="content-grid" data-visual-section="ministry-profile-contact">
-      <section class="section">
-        <div class="section-header">
-          <h2>Ressortprofil</h2>
-        </div>
-        <div class="body-copy">
-          <p>{ministry.teaser}</p>
-        </div>
-
-        <div class="section-header">
-          <h2>Aufgaben</h2>
-        </div>
-        <ul class="record-list">
-          {ministry.aufgaben.map((task) => (
-            <li class="record-list__item">
-              <span>{task}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div class="section-header">
-          <h2>Thematische Schwerpunkte</h2>
-        </div>
-        <div class="tag-list">
-          {ministry.themen.map((topic) => (
-            <span class="tag">{topic}</span>
-          ))}
-        </div>
-      </section>
-
-      <aside id="kontakt" class="section meta-panel">
-        <div class="section-header section-header--compact">
-          <h2>Kontakt</h2>
-        </div>
-        <dl class="meta-list">
-          <div>
-            <dt>Leitung</dt>
-            <dd>{ministry.leitung}</dd>
-          </div>
-          {ministry.kontakt.name ? (
-            <div>
-              <dt>Ansprechstelle</dt>
-              <dd>{ministry.kontakt.name}</dd>
-            </div>
-          ) : null}
-          {ministry.kontakt.referat ? (
-            <div>
-              <dt>Referat</dt>
-              <dd>{ministry.kontakt.referat}</dd>
-            </div>
-          ) : null}
-          {ministry.kontakt.email ? (
-            <div>
-              <dt>E-Mail</dt>
-              <dd><a class="inline-link" href={`mailto:${ministry.kontakt.email}`}>{ministry.kontakt.email}</a></dd>
-            </div>
-          ) : null}
-          {ministry.kontakt.telefon ? (
-            <div>
-              <dt>Telefon</dt>
-              <dd><a class="inline-link" href={`tel:${ministry.kontakt.telefon.replace(/\s+/gu, '')}`}>{ministry.kontakt.telefon}</a></dd>
-            </div>
-          ) : null}
-        </dl>
-        <nav class="link-list">
-          {ministry.verknuepfteLinks.map((link) => (
-            <a href={resolvePortalPath(link.href)}>{link.label}</a>
-          ))}
-          <a href={getMinistriesUrl()}>Alle Staatssekretariate</a>
-        </nav>
-      </aside>
-    </div>
-
-    <RessortHaushalt ministrySlug={ministry.slug} ministryName={ministry.kurzname} />
-
-    {relatedTopics.length > 0 ? (
-      <section class="section section-muted" data-visual-section="ministry-topics">
-        <div class="section-header">
-          <h2>Zugeordnete Themen & Projekte</h2>
-        </div>
-        <ul class="record-list">
-          {relatedTopics.map((topic) => (
-            <li class="record-list__item">
-              <strong><a href={getTopicUrl(topic.slug)}>{topic.title}</a></strong>
-              <span>{topic.federfuehrendesRessort === ministry.slug ? 'Federführung' : 'Mitwirkung'}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ) : null}
-
-    {legalReferences.length > 0 ? (
-      <section class="section">
-        <div class="section-header">
-          <h2>Rechtsgrundlagen aus den zugeordneten Themen</h2>
-        </div>
-        <ul class="record-list">
-          {legalReferences.map((entry) => (
-            <li class="record-list__item">
-              {entry.norm ? (
-                <strong><a class="inline-link" href={getNormUrl(entry.norm.slug)}>{entry.label}</a></strong>
-              ) : entry.publication ? (
-                <strong><a class="inline-link" href={getPublicationUrl(entry.publication.slug)}>{entry.label}</a></strong>
-              ) : (
-                <strong>{entry.label}</strong>
-              )}
-              <span>Themenbezug: {entry.topicTitle}</span>
-              {entry.note ? <span>{entry.note}</span> : null}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ) : null}
-  </BaseLayout>
-) : (
-  <BaseLayout
-    title="Ressort nicht gefunden"
-    description="Die angeforderte Ressortseite konnte nicht geladen werden."
-    breadcrumbs={[
-      { label: 'Startseite', href: getHomeUrl() },
-      { label: 'Staat & Behörden', href: getGovernmentUrl() },
-      { label: 'Kabinett', href: getMinistriesUrl() },
-      { label: 'Nicht gefunden' },
+  <SectionHero
+    eyebrow={office ? 'Direkt beim Staatspräsidenten' : 'Staatssekretariat'}
+    title={ministry.name}
+    titleSize="long"
+    lead={ministry.teaser}
+    variant="government"
+    facts={[
+      { label: office ? 'Büroleitung' : 'Politische Leitung', value: ministry.leitung, href: area && getGovernmentMemberUrl(area.leader.slug) },
+      ...(area ? [{ label: 'Geschäftsbereich', value: area.area, href: `${getGovernmentUrl()}#${area.leader.slug}` }] : []),
     ]}
-  >
-    <Breadcrumbs
-      items={[
-        { label: 'Startseite', href: getHomeUrl() },
-        { label: 'Staat & Behörden', href: getGovernmentUrl() },
-        { label: 'Kabinett', href: getMinistriesUrl() },
-        { label: 'Nicht gefunden' },
-      ]}
-    />
+    actions={[{ label: office ? 'Kontakt zum Büro' : 'Kontakt zum Staatssekretariat', href: '#kontakt', primary: true }]}
+    image={{
+      src: ministry.bild, alt: photo.alt,
+      credit: `${photo.author} · ${photo.license}`, creditHref: `${creditsUrl()}#${creditId(ministry.bild)}`,
+      width: photo.width, height: photo.height, kind: 'landscape',
+    }}
+  />
+  <GovernmentNavigation />
 
+  <div class="content-grid" data-visual-section="ministry-profile-contact">
     <section class="section">
-      <div class="status-notice status-notice--warning">
-        <h1>Ressortseite nicht gefunden</h1>
-        <p>Der angeforderte Inhalt konnte nicht gefunden werden. Bitte nutzen Sie die Kabinettsübersicht.</p>
+      <div class="section-header">
+        <h2>Wobei können wir helfen?</h2>
       </div>
+      <ul class="record-list">
+        {ministry.aufgaben.map((task) => (
+          <li class="record-list__item">
+            <span>{task}</span>
+          </li>
+        ))}
+      </ul>
+
+      {(articles.length > 0 || visits.length > 0) && <>
+        <h2>Aus der Arbeit der Behörde</h2>
+        <ul class="record-list">
+          {visits.map((v) => <li class="record-list__item"><strong><a href={getEventUrl(v.slug)}>{v.title}</a></strong><span>Termin · {siteConfig.date.formatLong(v.date)}</span></li>)}
+          {articles.slice(0, 3).map((a) => <li class="record-list__item"><strong><a href={getPressReleaseUrl(a.slug)}>{a.title}</a></strong><span>{a.format ?? 'Pressemitteilung'} · {siteConfig.date.formatLong(a.date)}</span></li>)}
+        </ul>
+        {articles.length > 3 && (
+          <details>
+            <summary>Weitere Meldungen der Behörde ({articles.length - 3})</summary>
+            <ul>{articles.slice(3).map((a) => (
+              <li><a href={getPressReleaseUrl(a.slug)}>{a.title}</a> · {siteConfig.date.formatLong(a.date)}</li>
+            ))}</ul>
+          </details>
+        )}
+      </>}
     </section>
-  </BaseLayout>
-)}
+
+    <aside id="kontakt" tabindex="-1" class="section meta-panel">
+      <div class="section-header section-header--compact">
+        <h2>Kontakt</h2>
+      </div>
+      <dl class="meta-list">
+        {ministry.kontakt.name ? (
+          <div>
+            <dt>Ansprechstelle</dt>
+            <dd>{ministry.kontakt.name}</dd>
+          </div>
+        ) : null}
+        {ministry.kontakt.referat ? (
+          <div>
+            <dt>Referat</dt>
+            <dd>{ministry.kontakt.referat}</dd>
+          </div>
+        ) : null}
+        {ministry.kontakt.email ? (
+          <div>
+            <dt>E-Mail</dt>
+            <dd><a class="inline-link" href={`mailto:${ministry.kontakt.email}`}>{ministry.kontakt.email}</a></dd>
+          </div>
+        ) : null}
+        {ministry.kontakt.telefon ? (
+          <div>
+            <dt>Telefon</dt>
+            <dd><a class="inline-link" href={`tel:${ministry.kontakt.telefon.replace(/\s+/gu, '')}`}>{ministry.kontakt.telefon}</a></dd>
+          </div>
+        ) : null}
+      </dl>
+      <nav class="link-list">
+        {contactLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </aside>
+  </div>
+
+  <RessortHaushalt ministrySlug={ministry.slug} />
+
+  {relatedTopics.length > 0 ? (
+    <section class="section section-muted" data-visual-section="ministry-topics">
+      <div class="section-header">
+        <h2>Themen der Behörde</h2>
+      </div>
+      <ul class="record-list">
+        {relatedTopics.map((topic) => (
+          <li class="record-list__item">
+            <strong><a href={getTopicUrl(topic.slug)}>{topic.title}</a></strong>
+            <span>{topic.teaser}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null}
+
+  {legalReferences.length > 0 && (
+    <section class="section">
+      <h2>Rechtsgrundlagen</h2>
+      <nav class="link-list" aria-label="Rechtsgrundlagen">
+        {legalReferences.map((norm) => <a href={getNormUrl(norm.slug)}>{toDisplayText(norm.title)}</a>)}
+      </nav>
+    </section>
+  )}
+</BaseLayout>

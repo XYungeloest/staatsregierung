@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { buildSnippet, rankEntries, scoreEntry, toSearchTerms, type RankableEntry } from '../apps/portal/src/lib/search-ranking.ts';
+import { buildSnippet, findTermRanges, rankEntries, scoreEntry, toSearchTerms, type RankableEntry } from '../apps/portal/src/lib/search-ranking.ts';
 
 /**
  * Die dauerhaften Rangregeln der Portalsuche laufen gegen synthetische Datensätze: eine
@@ -111,4 +111,134 @@ test('Portalsuche: Sortierung nach Aktualität stellt das jüngste Datum voran',
   const newer: RankableEntry = { ...portalDetail, id: 'neu', date: '2026-01-01' };
   const hits = rankEntries([older, newer], [], 'Teilplan', { sort: 'latest' });
   assert.equal(hits[0]?.entry.id, 'neu');
+});
+
+test('Ein Anliegen führt einmal zur Antwort, allgemeine Begriffe zur Übersichtsseite', () => {
+  const transit = { ...portalLanding, title: 'Mobilität', aliases: ['Bus', 'Anschluss verpasst'], targets: [{
+    anchor: 'rechte', question: 'Was passiert, wenn ich den letzten Bus verpasse?',
+    keywords: ['Anschluss', 'Ersatzbeförderung'], excerpt: 'Wartezeit und Ersatzfahrt',
+  }] };
+  const job = { ...portalDetail, title: 'Verkehrsplaner:in in Potsdam', aliases: ['Stelle', 'Anschlussplanung'],
+    text: 'Den letzten Bus verpasst? Aufgabe ist die Anschlussplanung.' };
+  for (const q of ['letzter Bus', 'Letzten Bus verpasst', 'Was mache ich, wenn ich den letzten Anschluss verpasse?',
+    'Verpasster Anschluss', 'Ersatzbefoerderung']) {
+    const hits = rankEntries([job, transit], [], q);
+    assert.equal(hits[0].entry.url, transit.url + '#rechte', q);
+    assert.equal(hits[0].entry.description, 'Wartezeit und Ersatzfahrt');
+    assert.equal(hits.filter((hit) => hit.entry.id === transit.id).length, 1);
+  }
+  assert.equal(rankEntries([job, transit], [], 'Bus')[0].entry.url, transit.url);
+  for (const q of ['Stellen Anschlussplanung', 'Verkehrsplaner Potsdam']) {
+    assert.equal(rankEntries([transit, job], [], q)[0].entry, job);
+  }
+});
+
+test('Schreibweisen und Füllwörter bewahren die Sachfrage und die Hervorhebung', () => {
+  const aid = { ...portalDetail, title: 'Hilfe für Selbständige bei Krankheit' };
+  const noise = { ...portalLanding, title: 'Selbständige Krankenhäuser', text: 'Wo bin ich und wer ist hier?' };
+  for (const q of ['Ich bin selbständig und krank', 'selbstständig krank', 'Krankheit bei Selbstaendigen']) {
+    assert.deepEqual(rankEntries([aid, noise], [lawGeneric], q).map((hit) => hit.entry), [aid]);
+  }
+  const ranges = findTermRanges(aid.title, toSearchTerms('selbststaendig krank'));
+  assert.deepEqual(ranges.map((r) => aid.title.slice(r.start, r.end)), ['Selbständige', 'Krankheit']);
+  for (const q of ['ich bin und', 'xyzunbekannt']) assert.deepEqual(rankEntries([aid, noise], LAW, q), []);
+});
+
+test('Kürzel und Amtsrollen sind keine beliebigen Wortteile', () => {
+  const accidental = { ...portalDetail, title: 'Hochschule, Post und Videos', text: 'Staatssekretariat' };
+  for (const term of ['HO', 'POS', 'EOS', 'Staatssekretär']) {
+    const exact = { ...portalLanding, aliases: [term] };
+    assert.deepEqual(rankEntries([accidental, exact], [], term).map((hit) => hit.entry), [exact]);
+  }
+  assert.deepEqual(findTermRanges(accidental.title, toSearchTerms('HO POS EOS')), []);
+});
+
+function candidate(title: string, slug: string, text = ''): RankableEntry {
+  const url = `/${slug}/`;
+  return { id: url, url, title, description: '', typeLabel: 'Seite', text };
+}
+
+const competing = [
+  candidate('Erster Staatsrat', 'archiv', 'Der Staatsrat und sein Staatssekretariat im Archiv'),
+  candidate('Haushalt und Finanzen', 'etat', 'Unterschied zwischen Staatsrat und Staatssekretariat. Anteile, die zum Bezirk gehören.'),
+  candidate('Archivierte Stelle', 'stelle', 'Ich gehöre zum Bezirk. Den letzten Bus verpasst?'),
+  candidate('Beteiligungsnavigator', 'anteile', 'Ich gehöre zu einem Bezirk.'),
+  candidate('Bildungsreform', 'reform', 'Wie kommt mein Kind zum Abitur?'),
+];
+
+const answers: RankableEntry[] = [
+  { ...candidate('Arbeit', 'arbeit'), targets: [
+    { anchor: 'hilfe', question: 'Welche Hilfe gibt es für Selbständige bei Krankheit?', excerpt: 'Betriebshilfe für Selbständige bei Krankheit' },
+  ] },
+  { ...candidate('Schulsystem', 'schule'), aliases: ['POS', 'Abitur'], targets: [
+    { anchor: 'wege', question: 'Welche Wege hat mein Kind von der POS zum Abitur?', keywords: ['Abitur'], excerpt: 'Wechsel zur EOS' },
+  ] },
+  { ...candidate('Verkehr', 'verkehr', 'Ich habe den letzten Bus verpasst.'), targets: [
+    { anchor: 'anschluss', question: 'Was passiert, wenn ich den letzten Bus verpasse?', excerpt: 'Bei Verspätung des Zubringers' },
+  ] },
+  { ...candidate('Gebiete', 'gebiet'), aliases: ['Bezirk'], targets: [
+    { anchor: 'suche', question: 'Gemeinde suchen', keywords: ['Bezirk'], excerpt: 'Zuordnung der Gemeinde' },
+  ] },
+  { ...candidate('Regierung', 'rat'), aliases: ['Staatsrat'], targets: [
+    { anchor: 'wer', question: 'Was unterscheidet Staatsrat und Staatssekretariat?', excerpt: 'Regierung, Amt und Fachbehörde' },
+  ] },
+];
+
+for (const [q, url, excerpt] of [
+  ['Ich bin selbständig und werde krank', '/arbeit/#hilfe', 'Betriebshilfe'],
+  ['Wie komme ich von der POS zum Abitur?', '/schule/#wege', 'Wechsel'],
+  ['Ich habe den Bus verpasst', '/verkehr/#anschluss', 'Verspätung'],
+  ['Zu welchem Bezirk gehöre ich?', '/gebiet/#suche', 'Zuordnung'],
+  ['Was ist der Unterschied zwischen Staatsrat und Staatssekretariat?', '/rat/#wer', 'Fachbehörde'],
+  ['Staatsrat und Staatssekretariat', '/rat/#wer', 'Fachbehörde'],
+  ['Ich habe den letzten Bus verpasst', '/verkehr/#anschluss', 'Verspätung'],
+  ['Wie kommt mein Kind zum Abitur?', '/schule/#wege', 'Wechsel'],
+  ['Welche Hilfen bekomme ich als Selbstaendiger, wenn ich krank werde?', '/arbeit/#hilfe', 'Betriebshilfe'],
+  ['Wenn ich als Selbstständige krank bin, wer hilft mir?', '/arbeit/#hilfe', 'Betriebshilfe'],
+  ['Welche Wege führen nach der POS zum Abitur?', '/schule/#wege', 'Wechsel'],
+  ['Was passiert, wenn wir unseren letzten Bus verpassen?', '/verkehr/#anschluss', 'Verspätung'],
+  ['In welchem Bezirk liegt meine Gemeinde?', '/gebiet/#suche', 'Zuordnung'],
+  ['Worin unterscheiden sich ein Staatssekretariat und der Staatsrat?', '/rat/#wer', 'Fachbehörde'],
+]) {
+  test(`Portalsuche: ${q}`, () => {
+    const pool = [...competing, ...answers];
+    const hits = rankEntries(pool, [], q);
+    assert.equal(hits[0]?.entry.url, url);
+    assert.ok(hits[0].entry.description.includes(excerpt));
+    assert.equal(hits.filter((hit) => hit.entry.id === hits[0].entry.id).length, 1);
+    const withLaw = rankEntries(pool, [{ ...lawGeneric, aliases: [q] }], q);
+    assert.deepEqual(withLaw.filter((hit) => hit.area === 'portal'), hits);
+  });
+}
+
+test('Eine präzise Bezeichnung bleibt vor der toleranten Auswertung, auch im Archiv', () => {
+  const title = candidate('Wie komme ich zum Abitur?', 'ratgeber');
+  const pool = [...answers, ...competing, title];
+  assert.equal(rankEntries(pool, [], title.title)[0].entry.url, title.url);
+  assert.equal(rankEntries(pool, [], 'Erster Staatsrat')[0].entry.url, '/archiv/');
+  assert.equal(rankEntries(pool, [], 'Staatsrat')[0].entry.url, '/rat/');
+  for (const q of ['Abitur Unbekanntwort', 'Wie komme ich zum Bus?', 'Ich habe und werde', 'Bezirk 2045']) {
+    assert.deepEqual(rankEntries(answers, [], q), [], q);
+  }
+});
+
+test('Die passendste Abschnittsfrage gewinnt unabhängig von der Reihenfolge der Ziele', () => {
+  const school = answers[1];
+  const generic = { anchor: 'start', question: 'Schularten', keywords: ['POS', 'Abitur'], excerpt: 'Übersicht' };
+  for (const targets of [[generic, ...school.targets!], [...school.targets!, generic]]) {
+    const hits = rankEntries([{ ...school, targets }], [], 'Wie komme ich von der POS zum Abitur?');
+    assert.deepEqual(hits.map((hit) => hit.entry.url), ['/schule/#wege']);
+  }
+});
+
+test('Fundstellen unterscheiden Jahr und Nummer, Markierungen folgen der Originalschreibweise', () => {
+  const issues = ['2026 Nr. 14', '2025 Nr. 41', '2026 Nr. 41'].map((issue) =>
+    ({ ...candidate('Mitteilungsblatt', issue), description: 'MBl. ' + issue }));
+  assert.deepEqual(rankEntries([], issues, 'MBl. 2026 Nr. 41').map((hit) => hit.entry), [issues[2]]);
+  const text = 'Selbständige bei Krankheit';
+  for (const q of ['selbstaendig – krank!', 'Selbst-ständig, krank?', 'selbststaendig krank']) {
+    const marks = findTermRanges(text, toSearchTerms(q));
+    assert.deepEqual(marks.map(({ start, end }) => text.slice(start, end)), ['Selbständige', 'Krankheit']);
+  }
+  assert.deepEqual(findTermRanges('Staatssekretariat', toSearchTerms('Staatssekretär')), []);
 });

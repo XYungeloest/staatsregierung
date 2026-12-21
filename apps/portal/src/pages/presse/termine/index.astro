@@ -11,14 +11,14 @@ const { upcoming, past } = splitEventsByDate(await loadEvents());
 
 <BaseLayout
   title="Termine"
-  description="Zukünftige öffentliche Termine und das Terminarchiv des Staatsrates des Ostdeutschen Freistaates."
+  description="Anstehende Termine und das Terminarchiv des Staatsrates des Ostdeutschen Freistaates."
 >
   <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Presse & Aktuelles', href: getPressUrl() }, { label: 'Termine' }]} />
 
   <section class="section page-header">
     <p class="eyebrow">Presse &amp; Aktuelles</p>
     <h1>Termine</h1>
-    <p class="lead">Öffentliche Termine, Pressekonferenzen und Veranstaltungen des Staatsrates.</p>
+    <p class="lead">Termine des Staatsrates und der Fachbehörden. Interne Arbeitsbesuche sind als solche gekennzeichnet.</p>
     <nav class="hero-actions" aria-label="Terminangebote">
       <a class="button-link button-link--secondary" href={`${getEventIndexUrl()}kalender.ics`}>Kalender abonnieren</a>
     </nav>
@@ -27,12 +27,11 @@ const { upcoming, past } = splitEventsByDate(await loadEvents());
   <section class="section">
     <div class="section-header">
       <h2>Anstehende Termine</h2>
-      <p>Ort, Datum und Kurzbeschreibung finden Sie auf der jeweiligen Detailseite.</p>
     </div>
     {upcoming.length > 0 ? (
       <div class="content-stack">{upcoming.map((event) => <EventCard event={event} />)}</div>
     ) : (
-      <p class="search-feedback">Derzeit sind keine zukünftigen öffentlichen Termine angekündigt.</p>
+      <p class="search-feedback">Derzeit sind keine weiteren Termine angekündigt.</p>
     )}
   </section>
 
@@ -40,7 +39,7 @@ const { upcoming, past } = splitEventsByDate(await loadEvents());
     <section class="section section-muted">
       <div class="section-header">
         <h2>Vergangene Termine</h2>
-        <p>Diese Veranstaltungen sind abgeschlossen und bleiben zur Dokumentation erreichbar.</p>
+        <p>Zu einzelnen Ankündigungen finden Sie auch einen Bericht über den Termin.</p>
       </div>
       <div class="content-stack">{past.map((event) => <EventCard event={event} />)}</div>
     </section>

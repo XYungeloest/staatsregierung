@@ -353,40 +353,35 @@ neuen Wirksamkeitstag und **keine** zusätzliche Fassung.
 Ziel: `content/presse/mitteilungen/<slug>.json`, `content/presse/reden/<slug>.json`,
 `content/presse/termine/<slug>.json`. Dateiname = `slug`.
 
-**Merksatz.** `content:check` prüft bei Pressemitteilungen **nur** Slug/Dateiname,
-Bildpfad-Existenz, `related*`-Slugs, Sprache und E-Mail-Domain. Die **Pflichtfelder erzwingt allein
-der Build** über `packages/shared/src/lib/portal/schema.ts:919-947`. Ohne Build ist die Prüfung
-wertlos.
-
-**Pflichtfelder Pressemitteilung:** `slug`, `title`, `date`, `ressort`, `teaser`, `image`,
-`imageAlt`, `tags`, `isFeatured` (echter Boolean — fehlt er, bricht der Astro-Build ab), `body`
-(reine Absatzliste). Optional: `imageCredit` (in CONTENT.md fälschlich als Pflicht geführt),
-`relatedTopicSlugs`, `relatedNormSlugs`, `relatedPressSlugs`.
+Für die Pflichtfelder gilt [CONTENT.md](../CONTENT.md#pressemitteilungen). Mit
+`content:check` und einem Portalbau prüfen. Der Inhaltstest prüft unter anderem Stichtag,
+Bezüge und Bildpfade. Der Build liest die vollständige Meldung und ihren Bildnachweis.
 
 **Rede** zusätzlich: `speakerPersonSlug` optional — hier gilt, dass **nur das Fehlen des Schlüssels**
 als „nicht gesetzt“ zählt; `null` oder Leerstring brechen den Build. Alle anderen optionalen
 Pressefelder akzeptieren `null`.
 
-**Termin** zusätzlich: `start`, `end`, `relatedTopicSlugs`, `relatedLegislationSlugs`.
+**Termine und Anschlussgeschichten**
 
-**Regeln, die kein Validator prüft:**
-
-- `date` ≤ `referenceDate`. Eine später datierte Meldung wird durch die Sortierung `date desc`
-  automatisch Leitmeldung auf `/presse/`, Kopf der Startseiten-Liste, erstes RSS-Item und `lastmod`
-  der Sitemap. `expectDate` prüft nur die Zeichenform, nicht den Kalender — `2026-13-45` passiert.
-- `ressort` ist freier Text ohne Allowlist und erscheint wörtlich auf der Detailseite und im
-  Ressortfilter. Die am Erscheinungsdatum gültige amtliche Bezeichnung aus `content/organisation`
-  ableiten.
-- `isFeatured` entscheidet allein über Leit- und Zweitmeldung auf `/presse/pressemitteilungen/`.
-  Nicht als Standardwert setzen.
-- `relatedPressSlugs` **nicht** als leeres Array schreiben: `[]` hebelt den Fallback aus und
-  entfernt den Block „Weitere Meldungen“ still.
-- `image` ist Pflicht und wird auf Existenz geprüft, **wird aber nur auf der Startseite gerendert
-  und nur, wenn der Pfad mit `/images/ministerien/` beginnt.** Pfade unter `/images/presse/`
-  erscheinen nirgends.
-
-**Bildentscheidung.** Soll das Bild sichtbar sein, gehört es nach `public/images/ministerien/`,
-und dann ist `npm run images:generate` Pflicht (Kapitel 4.8).
+- Ort, Datum, Öffentlichkeit, bei Bedarf Uhrzeit und zuständige Behörde prüfen. Für interne
+  Gespräche keine Einladung formulieren. Bei einem Bericht das Ereignis mit `eventSlug`
+  verbinden. Ein Kalenderdatum allein belegt weder Teilnahme noch Vollzug.
+- Kalender und Wochentag prüfen, die Ressortbezeichnung am Erscheinungstag verwenden.
+  `date` darf den Stichtag nicht überschreiten. Historische Meldungen erhalten bei Bedarf einen
+  eigenen Link zum heutigen Stand. `relatedPressSlugs: []` unterdrückt automatische Empfehlungen.
+- `isFeatured` gilt ab Veröffentlichung für 14 Kalendertage. Über dem Archiv stehen bis zu zwei
+  ausgewählte Beiträge. Für „Vor Ort im Freistaat“ braucht ein Bericht zusätzlich
+  `reportingLocation` und ein geprüftes Foto. Ohne markierten Ortsbericht kann ein anderer
+  Ortsbericht im selben Fenster nachrücken. Presseübersicht und RSS beginnen mit der neuesten
+  Meldung. Kalenderexport auf künftige Termine prüfen.
+- Vor der nächsten Runde Fristen und Hervorhebungen, offene Verfahren, verknüpfte Themen und
+  Zuständigkeiten durchgehen. Bei einem zurückliegenden Besuch nach einem belegten Ergebnis
+  suchen. Freie Anlässe in `content/portal/redaktionelle-anlaesse.json` eintragen. Im
+  Wissenshub und bei `reportedEvents` nur die unabhängige Quelle der Regelung verwenden.
+- Für jedes Foto das sichtbare Motiv, Ort, Datum, Urheberschaft und Lizenz einschließlich
+  Weitergabe und Zuschnitt prüfen. `imageAlt` beschreibt das Sichtbare, `imageCaption`
+  erläutert den Zusammenhang. Nachweis, Ausschnitt, Linkvorschau und tatsächliche Datei auf
+  der Artikelseite sowie auf kleinen und großen Karten prüfen.
 
 ---
 
@@ -408,8 +403,9 @@ ein Amt mit `canLeadMinistry`. Exklusive Ämter dürfen sich nicht überlappen.
 verboten. Wird ein Ressort dadurch führungslos, ist im selben Vorgang eine Nachfolge einzutragen
 oder das Ressortprofil samt aller Verweise aufzulösen.
 
-**Ressort umbenennen** heißt `name` und `kurzname` ändern; `slug`, Dateiname, Bildpfad und URL
-bleiben stabil. Folgeliste einer Umbenennung: `allowedNormMinistries` in
+**Ressort umbenennen** heißt `name` und `kurzname` ändern. Slug, Dateiname und URL bleiben stabil.
+Frühere Bezeichnungen unter `suchbegriffe` der fachlichen Nachfolge zuordnen. Die Auswahl der
+Rechtsgrundlagen in `normSlugs`, das Bildmotiv und den Nachweis prüfen. `allowedNormMinistries` in
 `scripts/check-content.mjs` ergänzen (alten Namen belassen), `responsibleMinistry` in der
 Importkonfiguration und in `content/normen/*/meta.json` prüfen,
 `knowledge/entities/institutions.json` und `knowledge/current-state.json` (`stateSecretariatIds`),
@@ -429,8 +425,8 @@ dieser Reihenfolge — `asOf`, `governmentSlug`, `headPersonSlug`, `deputyPerson
 (`scripts/check-organization.ts:51`): Schlüsselreihenfolge, Reihenfolge in `memberPersonSlugs`
 (nach kleinstem `sortOrder`) und Schlüsselreihenfolge in `ministryLeaders` (alphabetisch nach
 Ressort-Slug) sind alle signifikant. `memberPersonSlugs` enthält nur Personen mit einem Amt der
-`membership: 'member'`; die Leitung der Staatskanzlei steht dort **nicht**, wohl aber in
-`ministryLeaders`.
+`membership: 'member'`. Das Büro des Staatspräsidenten (Slug `staatskanzlei`) steht gesondert
+unter `ministryLeaders`. Die Büroleitung allein begründet keine Mitgliedschaft.
 
 **Ungeschriebene Konventionen des Personenprofils**, die die Browser-Smokes erzwingen: `bildAlt`
 beginnt mit „Porträt von “, `bildnachweis` gesetzt, `kontakt.email` gesetzt und auf
@@ -552,7 +548,10 @@ Slug-Wechsel mit Fernwirkung.
 
 ### 4.8 Zweig H — Bilder, PDFs, Assets
 
-**Bildquelle** nach `public/images/<regierung|ministerien|jobs|ui>/` (jpg/jpeg/png), dann:
+**Bildquelle** unter `public/images/` pflegen. Neue Pressefotos liegen einmal als JPEG in
+`presse/` und haben einen Eintrag in [fotos.json](../content/portal/fotos.json). Die Vorgaben
+für Abmessungen und Nachweise stehen in [CONTENT.md](../CONTENT.md#bilder-und-medien).
+Anschließend ausführen
 
 ```bash
 npm run images:generate
@@ -561,7 +560,8 @@ npm run images:generate
 Für ein einzelnes Motiv lässt sich der Lauf mit `-- --source regierung/dateiname.jpg`
 eingrenzen. Der Generator prüft Originale, Encoderrezept und Varianten anhand der SHA-256-Werte
 in `data/responsive-images.json`. Er schreibt nur betroffene Varianten in den Gruppen
-`regierung`, `ministerien`, `jobs` und `ui`. Social-Vorschauen werden redaktionell gepflegt.
+`regierung`, `ministerien`, `jobs`, `presse` und `ui`. Für die Presse entstehen nur WebP-Varianten.
+Die Vorschau der Meldung nutzt das hinterlegte Motiv.
 
 Original, geänderte Varianten und aktualisierte Prüfsummen gemeinsam committen.
 `npm run images:check` prüft den Stand lesend und gehört zur Content-Prüfung.
@@ -611,7 +611,11 @@ verpflichtend, nicht optional.
   mit `runD1Sync=true`, aber **ohne** `runVisual`. Ein Registerstichwort verdrängt ein gleichlautendes
   abgeleitetes Schlagwort derselben Norm; ein Eintrag mit unbekanntem Norm-Slug überlebt den Loader.
 
-**Service-Seiten und Stellenangebote** (`content/service/`): ein neues
+**Stellenangebote** in `content/service/stellen/` vor Veröffentlichung, am Fristende und danach prüfen.
+Die Frist schließt den letzten Tag ein. Keine Frist verschieben, um eine Lücke zu füllen. Ohne
+offene Anzeigen bleiben die Berufseinblicke unter `content/service/einblicke/` erreichbar.
+
+**Service-Seiten** (`content/service/`): ein neues
 `content/service/seiten/<slug>.json` ist **wirkungslos** — es entsteht keine Seite, und der
 Datensatz verschwindet still aus dem Suchindex. Nur `barrierefreiheit`, `datenschutz` und `kontakt`
 lesen aus diesem Verzeichnis; `impressum.astro` ist vollständig hartcodiert. Ein neues
@@ -709,7 +713,7 @@ Zusätzlich verlangt der Check genau ein `h1` je Seite.
 ## 6 Der Stichtagsblock
 
 Der redaktionelle Stichtag ist **ein** Wert: `referenceDate` in
-`packages/shared/src/config/editorial.json` (heute `2026-09-12`). Er wird in beide Builds
+`packages/shared/src/config/editorial.json`. Er wird in beide Builds
 einkompiliert und kommt zur Laufzeit **nicht** aus D1.
 
 **Er wird ausschließlich vorwärts geschrieben.** Eine Rückdatierung lehnt
@@ -720,6 +724,12 @@ Die folgenden acht Schritte sind eine **geschlossene Kette**. Jeder einzelne fü
 Bestand rot.
 
 **S1 — Audit lesen (schreibt nichts).**
+
+Zuerst `npm run redaktion:check` und für das Zieldatum
+`npm run redaktion:check -- --as-of <YYYY-MM-DD>` ausführen. Aufmacher, Hinweise, Stellen,
+Folgeberichte und Themen vergleichen. Fällige Aussagen mit Quellen abgleichen. Eine abgelaufene
+Frist belegt keinen Vollzug. Nach der Fortschreibung den Aufruf ohne Datum wiederholen.
+Der Redaktionscheck ersetzt keinen der folgenden Norm- und Inhaltsprüfschritte.
 
 ```bash
 npm run norms:advance-reference-date -- --to <YYYY-MM-DD>
@@ -798,21 +808,10 @@ npm run norms:runtime:d1-sync -- --changed-paths <datei> --reference-date-from <
 `discoverability.editorialLead` verlangt, dass ein bestimmtes Thema im genannten Zeitraum das
 höchstpriorisierte aktive Thema ist (Reihenfolge: `priority` desc, `updatedAt` desc, `title` de asc).
 
-**Ist-Stand am 2026-09-12:** eine aktive Hervorhebung — `staatsreform-und-verfassung`, Fenster
-`2026-09-08` bis `2026-12-31`. `volksbefragung-2026` (bis `2026-09-10`),
-`kommunen-regionen-und-berlin` (bis `2026-08-31`) und `wohnen-und-vergesellschaftung` (bis
-`2026-09-01`) sind abgelaufen. `discoverability.editorialLead` steht auf
-`staatsreform-und-verfassung` mit dem Zeitraum `2026-09-11` bis `2026-12-31`.
-
-**Daraus folgt: jeder Stichtag ab dem 2026-11-01 lässt `content:check` und
-`check-topic-coverage` mit dem heutigen Bestand fehlschlagen, sobald das letzte Fenster abgelaufen
-ist.** Wer den Stichtag über das Ende der laufenden Fenster hinaus zieht, muss im selben Commit ein
-Thema mit laufendem Hervorhebungsfenster versehen und `discoverability.editorialLead` darauf
-umstellen.
-
-`editorialLead` schlägt nur fehl, wenn ein **zweites** Thema mit laufendem Fenster in der
-Reihenfolge davor liegt. Solange `volksbefragung-2026` die einzige aktive Hervorhebung ist, ist
-seine `priority` für den Check irrelevant.
+Die laufenden Fenster und ihre Nachfolge zeigt `npm run redaktion:check`. Fehlt am Zieldatum
+ein aktives Thema, vor dem Schreiblauf eine fachlich begründete Hervorhebung festlegen. Bei
+einer datierten Leitentscheidung müssen Zeitraum und Priorität zu `editorialLead` passen.
+Die Presseauswahl hat keinen Einfluss auf diese Prüfung.
 
 ---
 

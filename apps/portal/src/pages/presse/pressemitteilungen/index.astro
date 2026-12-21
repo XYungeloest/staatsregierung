@@ -17,11 +17,9 @@ const [releases, featuredReleases] = await Promise.all([
   loadFeaturedPressReleases(2),
 ]);
 
-const featuredSlugs = new Set(featuredReleases.map((release) => release.slug));
-const archiveReleases = releases.filter((release) => !featuredSlugs.has(release.slug));
 const leadRelease = featuredReleases[0];
 const secondaryFeatured = featuredReleases.slice(1);
-const displayedReleases = archiveReleases.length > 0 ? archiveReleases : releases;
+const displayedReleases = releases;
 const ressorts = [...new Set(releases.map((release) => release.ressort))].sort((left, right) =>
   left.localeCompare(right, 'de'),
 );
@@ -50,8 +48,7 @@ const tags = [...new Set(releases.flatMap((release) => release.tags))].sort((lef
     <p class="eyebrow">Presse & Aktuelles</p>
     <h1>Pressemitteilungen</h1>
     <p class="lead">
-      Hier finden Sie aktuelle Meldungen des Staatsrates mit Veröffentlichungsdatum,
-      herausgebender Stelle und zugehörigen Themen.
+      Nachrichten, Hintergründe und Berichte aus den Regionen.
     </p>
     <nav class="hero-actions" aria-label="Presseangebote">
       <a class="button-link button-link--secondary" href="../rss.xml">RSS-Feed abonnieren</a>
@@ -61,8 +58,7 @@ const tags = [...new Set(releases.flatMap((release) => release.tags))].sort((lef
   {leadRelease ? (
     <section class="section section-muted">
       <div class="section-header">
-        <h2>Hervorgehobene Meldung</h2>
-        <p>Wichtige Mitteilungen des Staatsrates werden auf der Übersichtsseite besonders sichtbar hervorgehoben.</p>
+        <h2>Aus dem Freistaat</h2>
       </div>
       <PressReleaseCard release={leadRelease} variant="featured" />
       {secondaryFeatured.length > 0 ? (
@@ -78,7 +74,7 @@ const tags = [...new Set(releases.flatMap((release) => release.tags))].sort((lef
   <section class="section">
     <div class="section-header">
       <h2>Archiv der Mitteilungen</h2>
-      <p>Alle Pressemitteilungen bleiben mit Datum, Ressortbezug und Fließtext dauerhaft erreichbar.</p>
+      <p>Suchen Sie nach einem Stichwort oder wählen Sie Jahr und Ressort.</p>
     </div>
     <form class="filter-bar" data-role="press-release-filter">
       <div class="filter-bar__fields">

@@ -155,7 +155,7 @@ if (root) {
     return `
       <li class="record-list__item search-hit">
         <div class="search-hit__header">
-          <h3><a class="inline-link" href="${escapeHtml(entry.url)}">${highlightWords(entry.title, terms)}</a></h3>
+          <h3><a class="inline-link" href="${escapeHtml(entry.url)}">${highlightWords(hit.question ?? entry.title, terms)}</a></h3>
           <span class="tag">${escapeHtml(entry.typeLabel)}</span>
         </div>
         ${body ? `<p class="search-hit__context">${body}</p>` : ''}
@@ -229,6 +229,8 @@ if (root) {
     if (wantsLaw()) ensureLawIndex();
     const lawPool = wantsLaw() ? lawEntries : [];
     const lawStatus = lawGroupStatus(lawState, wantsLaw());
+    const focusedHit = groupsNode?.contains(document.activeElement)
+      ? document.activeElement?.getAttribute('href') : null;
     const hits = rankEntries(portalPool, lawPool, query, { sort });
     root.dataset.lawStatus = lawStatus;
 
@@ -237,12 +239,10 @@ if (root) {
     // Beim Ausfall trägt die Gruppe „Recht“ die Meldung; zwei Warnungen zu einer Lage wären
     // widersprüchlich (tests/browser-smoke.spec.ts: Zustände schließen sich gegenseitig aus).
     if (emptyNode) emptyNode.hidden = hits.length > 0 || lawStatus === 'loading' || lawStatus === 'error';
-    if (moreWrap) {
-      moreWrap.hidden = hits.every((hit) => hits.filter((other) => other.area === hit.area).length <= visibleCount);
-    }
+    const portalCount = hits.filter((hit) => hit.area === 'portal').length;
+    const lawCount = hits.length - portalCount;
+    if (moreWrap) moreWrap.hidden = Math.max(portalCount, lawCount) <= visibleCount;
     if (statusNode) {
-      const portalCount = hits.filter((hit) => hit.area === 'portal').length;
-      const lawCount = hits.filter((hit) => hit.area === 'law').length;
       // Der Ladezustand hat einen eigenen Text in der Statuszeile (aria-live); der Hinweis auf den
       // Ausfall hängt an der Trefferzeile, damit ihn auch hört, wer die Gruppe nicht erreicht.
       const note = lawStatus === 'error' ? ' Der Rechtsbestand ist nicht erreichbar; die Treffer des Staatsportals bleiben vollständig.' : '';
@@ -254,6 +254,11 @@ if (root) {
             : `${hits.length} Treffer für „${query}“: ${portalCount} im Staatsportal, ${lawCount} im Recht.${note}`;
     }
     renderGroups(hits, terms, lawStatus);
+    // Beim Nachladen des Rechtsindex bleibt der per Tastatur erreichte Portaltreffer fokussiert.
+    if (!resetVisibleCount && focusedHit) {
+      Array.from(groupsNode?.querySelectorAll<HTMLAnchorElement>('.search-hit a') ?? [])
+        .find((link) => link.getAttribute('href') === focusedHit)?.focus({ preventScroll: true });
+    }
     if (groupsNode && budgetSearch && wantsPortal()) {
       const budgetRelated =
         BUDGET_QUERY_PATTERN.test(query) ||

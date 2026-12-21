@@ -4,11 +4,13 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import GovernmentNavigation from '../../../components/portal/GovernmentNavigation.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import {
-  getGovernmentMembersUrl,
+  getGovernmentMembersUrl, getMinistryUrl,
   getGovernmentUrl,
   getHomeUrl,
 } from '@ostrecht/shared/lib/portal/index.ts';
-import { loadGovernmentMembers, loadCurrentGovernment } from '@ostrecht/shared/lib/portal/content.ts';
+import { loadGovernmentMembers, loadCurrentGovernment, loadMinistries, loadOrganizationData } from '@ostrecht/shared/lib/portal/content.ts';
+import { isActiveInterval } from '@ostrecht/shared/lib/portal/organization.ts';
+import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import type { RegierungMitglied } from '@ostrecht/shared/lib/portal/index.ts';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 
@@ -21,7 +23,10 @@ export async function getStaticPaths() {
 }
 
 const { member, onCouncil } = Astro.props as { member: RegierungMitglied; onCouncil: boolean };
-const currentOfficeTitles = member.currentOffices.map((office) => office.title);
+const { assignments } = await loadOrganizationData();
+const authorities = (await loadMinistries()).filter((m) => assignments.some((a) =>
+  a.personSlug === member.slug && a.ministrySlug === m.slug && isActiveInterval(a.validFrom, a.validTo, PORTAL_REFERENCE_DATE)));
+const currentOfficeTitles = [...new Set(member.currentOffices.map((office) => office.title))];
 ---
 
 {member ? (
@@ -40,10 +45,10 @@ const currentOfficeTitles = member.currentOffices.map((office) => office.title);
       title={member.name}
       titleSize="long"
       lead={currentOfficeTitles.length === 1 ? currentOfficeTitles[0] : member.current ? undefined : member.amt}
-      status={member.current ? (onCouncil ? 'Mitglied des Staatsrates' : 'Beigeordnetes Amt') : `Ausgeschieden${member.servingTo ? ` am ${siteConfig.date.formatLong(member.servingTo)}` : ''}`}
+      status={member.current ? (onCouncil ? 'Mitglied des Staatsrates' : 'Kein Mitglied des Staatsrates') : `Ausgeschieden${member.servingTo ? ` am ${siteConfig.date.formatLong(member.servingTo)}` : ''}`}
       variant="government"
       facts={[
-        { label: 'Ressort', value: member.ressort },
+        { label: 'Zuständigkeit', value: member.ressort },
         ...(member.kontakt?.email ? [{ label: 'E-Mail', value: member.kontakt.email, href: `mailto:${member.kontakt.email}` }] : []),
         ...(member.kontakt?.telefon ? [{ label: 'Telefon', value: member.kontakt.telefon, href: `tel:${member.kontakt.telefon.replace(/\s+/gu, '')}` }] : []),
       ]}
@@ -77,6 +82,9 @@ const currentOfficeTitles = member.currentOffices.map((office) => office.title);
             <p>{paragraph}</p>
           ))}
         </div>
+        {authorities.length > 0 && <nav class="link-list" aria-label="Zugeordnete Behörden">
+          {authorities.map((m) => <a href={getMinistryUrl(m.slug)}>{m.name}</a>)}
+        </nav>}
         {member.zitat ? <blockquote class="quote-card">„{member.zitat}“</blockquote> : null}
       </section>
 

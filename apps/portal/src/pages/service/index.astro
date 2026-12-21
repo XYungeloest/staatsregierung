@@ -1,4 +1,5 @@
 ---
+import { creditsUrl } from '../../lib/photos.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
@@ -7,7 +8,7 @@ import ServiceCard from '../../components/portal/ServiceCard.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import {
   getAccessibilityUrl,
-  getCabinetUrl,
+  getCabinetUrl, getGovernmentUrl,
   getCareerUrl,
   getContactUrl,
   getEasyLanguageUrl,
@@ -18,9 +19,10 @@ import {
   getPublicationsUrl,
   getSignLanguageUrl,
 } from '@ostrecht/shared/lib/portal/index.ts';
+import { splitJobOffersByDeadline } from '@ostrecht/shared/lib/portal/dates.ts';
 import { loadJobOffers } from '@ostrecht/shared/lib/portal/content.ts';
 
-const offers = await loadJobOffers();
+const { current: offers } = splitJobOffersByDeadline(await loadJobOffers());
 const authorityNumber = siteConfig.contact.authorityNumber;
 ---
 
@@ -34,7 +36,9 @@ const authorityNumber = siteConfig.contact.authorityNumber;
     variant="service"
     facts={[
       { label: authorityNumber.label, value: authorityNumber.number },
-      { label: 'Aktuelle Stellenangebote', value: String(offers.length), href: getCareerUrl() },
+      offers.length
+        ? { label: 'Aktuelle Stellenangebote', value: String(offers.length), href: getCareerUrl() }
+        : { label: 'Karriere', value: 'Einblicke in die Arbeit', href: getCareerUrl() + '#einblicke' },
     ]}
     actions={[{ label: 'Kontakt und Zuständigkeit', href: getContactUrl(), primary: true }]}
   />
@@ -68,8 +72,9 @@ const authorityNumber = siteConfig.contact.authorityNumber;
       <h2 id="service-orientierung">Orientierung und Angebote</h2>
     </div>
     <div class="service-entry-grid">
-      <ServiceCard title="Zuständiges Ressort finden" body="Staatssekretariate, Aufgaben und Kontaktstellen des Staatsrates." href={getCabinetUrl()} icon="ministry" />
-      <ServiceCard title="Karriere" body="Offene Stellen und Kontaktwege für die Arbeit in der Landesverwaltung." href={getCareerUrl()} icon="government" />
+      <ServiceCard title="Behörde finden" body="Staatssekretariate und Büro des Staatspräsidenten mit Kontakt." href={getCabinetUrl()} icon="ministry" />
+      <ServiceCard title="Wer entscheidet?" body="Mitglieder des Staatsrates und ihre Geschäftsbereiche." href={`${getGovernmentUrl()}#wer`} icon="government" />
+      <ServiceCard title="Karriere" body="Einblicke in die Arbeit, Stellenangebote und Bewerbungsfristen." href={getCareerUrl()} icon="government" />
       <ServiceCard title="Publikationen" body="Verkündungen, Presseformate und zentrale Veröffentlichungen." href={getPublicationsUrl()} icon="press" />
       <ServiceCard title="Hilfe und FAQ" body="Antworten zur Nutzung des Portals, zu Downloads und Kontaktwegen." href={getFaqUrl()} icon="topics" />
     </div>
@@ -93,6 +98,7 @@ const authorityNumber = siteConfig.contact.authorityNumber;
     </div>
     <div class="service-legal-links">
       <a href={getImprintUrl()}>Impressum</a>
+      <a href={creditsUrl()}>Bildnachweise</a>
       <a href={getPrivacyUrl()}>Datenschutz</a>
     </div>
   </section>

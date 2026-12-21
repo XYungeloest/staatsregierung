@@ -1,14 +1,16 @@
 ---
+import Photo from '../../../components/portal/Photo.astro';
+import { preview } from '../../../lib/photos.ts';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
 import { getPublicNormSummary } from '@ostrecht/shared/lib/norms/identity.ts';
 import { loadAllNormMetas } from '@ostrecht/shared/lib/norms/loader.ts';
-import { loadPressReleases, loadTopics } from '@ostrecht/shared/lib/portal/content.ts';
+import { loadMinistries, loadPressReleases, loadTopics } from '@ostrecht/shared/lib/portal/content.ts';
 import { buildNewsArticleJsonLd } from '@ostrecht/shared/lib/seo/index.ts';
 import {
-  getHomeUrl,
+  getHomeUrl, getEventUrl, getMinistryUrl, resolvePortalPath,
   getPressReleaseIndexUrl,
   getPressReleaseUrl,
   getPressUrl,
@@ -27,6 +29,8 @@ export async function getStaticPaths() {
 }
 
 const { release } = Astro.props as { release: Pressemitteilung };
+const image = preview(release.image, release.imageAlt);
+const ministry = (await loadMinistries()).find((entry) => entry.name === release.ressort);
 const [allReleases, topics, norms] = await Promise.all([
   loadPressReleases(),
   loadTopics(),
@@ -55,7 +59,7 @@ const relatedReleases =
   release.relatedPressSlugs
     ?.map((entrySlug) => releaseLookup.get(entrySlug))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry)) ??
-  allReleases.filter((entry) => entry.slug !== release.slug).slice(0, 2);
+  allReleases.filter((entry) => entry.slug !== release.slug && entry.relatedTopicSlugs?.some((slug) => release.relatedTopicSlugs?.includes(slug))).slice(0, 2);
 ---
 
 <BaseLayout
@@ -67,14 +71,15 @@ const relatedReleases =
     { label: 'Pressemitteilungen', href: getPressReleaseIndexUrl() },
     { label: release.title },
   ]}
-  ogType="article"
+  ogType="article" ogImage={image}
   structuredData={buildNewsArticleJsonLd(
     {
       title: release.title,
       description: release.teaser,
       url: getPressReleaseUrl(release.slug),
       datePublished: release.date,
-      articleSection: 'Pressemitteilung',
+      image,
+      articleSection: release.format ?? 'Pressemitteilung',
     },
     Astro.site,
   )}
@@ -89,7 +94,7 @@ const relatedReleases =
   />
 
   <section class="section page-header">
-    <p class="eyebrow">Pressemitteilung</p>
+    <p class="eyebrow">{release.format ?? 'Pressemitteilung'}</p>
     <h1>{release.title}</h1>
     <p class="lead">{release.teaser}</p>
     <p class="detail-line"><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time> · {release.ressort}</p>
@@ -97,11 +102,7 @@ const relatedReleases =
 
   <div class="content-grid">
     <section class="section">
-      <div class="tag-list">
-        {release.tags.map((tag) => (
-          <span class="tag">{tag}</span>
-        ))}
-      </div>
+      <Photo src={release.image} alt={release.imageAlt} caption={release.imageCaption} />
       <div class="body-copy">
         {release.body.map((paragraph) => (
           <p>{paragraph}</p>
@@ -110,86 +111,65 @@ const relatedReleases =
     </section>
 
     <aside class="section meta-panel">
+      <div class="section-header section-header--compact"><h2>Weitere Informationen</h2></div>
+      <nav class="link-list" aria-label="Zum Thema">
+        {release.links?.map((link) => <a href={resolvePortalPath(link.href)}>{link.label}</a>)}
+        {ministry && !release.links?.some((link) => resolvePortalPath(link.href) === getMinistryUrl(ministry.slug)) &&
+          <a href={getMinistryUrl(ministry.slug)}>{ministry.name}</a>}
+        {release.eventSlug && <a href={getEventUrl(release.eventSlug)}>Termin und Ort</a>}
+        <a href={getPressReleaseIndexUrl()}>Alle Pressemitteilungen</a>
+      </nav>
+      {relatedReleases.length > 0 ? (
+        <>
           <div class="section-header section-header--compact">
-            <h2>Metadaten</h2>
+            <h2>Weitere Meldungen</h2>
           </div>
-          <dl class="meta-list">
-            <div>
-              <dt>Datum</dt>
-              <dd><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time></dd>
-            </div>
-            <div>
-              <dt>Ressort</dt>
-              <dd>{release.ressort}</dd>
-            </div>
-            <div>
-              <dt>Bildbeschreibung</dt>
-              <dd>{release.imageAlt}</dd>
-            </div>
-            {release.imageCredit ? (
-              <div>
-                <dt>Bildnachweis</dt>
-                <dd>{release.imageCredit}</dd>
-              </div>
-            ) : null}
-          </dl>
-          <nav class="link-list">
-            <a href={getPressReleaseIndexUrl()}>Zur Übersicht der Pressemitteilungen</a>
-            <a href={getPressReleaseUrl(release.slug)}>Stabile URL dieser Meldung</a>
-          </nav>
-
-          {relatedReleases.length > 0 ? (
-            <>
-              <div class="section-header section-header--compact">
-                <h2>Weitere Meldungen</h2>
-              </div>
-              <ul class="record-list">
-                {relatedReleases.map((entry) => (
-                  <li class="record-list__item">
-                    <strong><a class="inline-link" href={getPressReleaseUrl(entry.slug)}>{entry.title}</a></strong>
-                    <span><time datetime={entry.date}>{siteConfig.date.formatLong(entry.date)}</time></span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
+          <ul class="record-list">
+            {relatedReleases.map((entry) => (
+              <li class="record-list__item">
+                <strong><a class="inline-link" href={getPressReleaseUrl(entry.slug)}>{entry.title}</a></strong>
+                <span><time datetime={entry.date}>{siteConfig.date.formatLong(entry.date)}</time></span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </aside>
   </div>
 
   {relatedTopics.length > 0 || relatedNorms.length > 0 ? (
     <section class="section section-muted">
-          <div class="section-header">
-            <h2>Einordnung und Rechtsbezüge</h2>
-            <p>Die Meldung ist mit den zuständigen Themen- und Rechtsseiten des Portals verknüpft.</p>
-          </div>
+      <div class="section-header">
+        <h2>Einordnung und Rechtsbezüge</h2>
+      </div>
 
-          {relatedTopics.length > 0 ? (
-            <>
-              <h3>Zugeordnete Themen</h3>
-              <ul class="record-list">
-                {relatedTopics.map((topic) => (
-                  <li class="record-list__item">
-                    <strong><a class="inline-link" href={getTopicUrl(topic.slug)}>{topic.title}</a></strong>
-                    <span>{topic.teaser}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
+      {relatedTopics.length > 0 ? (
+        <>
+          <h3>Zum Thema</h3>
+          <ul class="record-list">
+            {relatedTopics.map((topic) => (
+              <li class="record-list__item">
+                <strong><a class="inline-link" href={getTopicUrl(topic.slug)}>{topic.title}</a></strong>
+                <span>{topic.teaser}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
 
-          {relatedNorms.length > 0 ? (
-            <>
-              <h3>Rechtsgrundlagen</h3>
-              <ul class="record-list">
-                {relatedNorms.map((norm) => (
-                  <li class="record-list__item">
-                    <strong><a class="inline-link" href={getNormUrl(norm.slug)}>{norm.title}</a></strong>
-                    {norm.summary ? <span>{norm.summary}</span> : null}
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
+      {relatedNorms.length > 0 ? (
+        <>
+          <h3>Rechtsgrundlagen</h3>
+          <ul class="record-list">
+            {relatedNorms.map((norm) => (
+              <li class="record-list__item">
+                <strong><a class="inline-link" href={getNormUrl(norm.slug)}>{norm.title}</a></strong>
+                {norm.summary ? <span>{norm.summary}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   ) : null}
 </BaseLayout>
