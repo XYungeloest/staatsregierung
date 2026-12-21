@@ -5,13 +5,19 @@
   "documentNumber": "08/49",
   "initiator": "Staatsrat",
   "introducedOn": "2026-12-17",
-  "stage": "eingebracht",
-  "statusLabel": "Am 17. Dezember 2026 eingebracht. Einnahmen und Ausgaben sowie die Ermächtigungen für beide Haushaltsjahre liegen der Volkskammer zur Beratung vor.",
+  "stage": "verkuendet",
+  "statusLabel": "Am 21. Dezember 2026 unverändert beschlossen und verkündet. Das Haushaltsgesetz gilt ab 1. Januar 2027.",
   "sources": [
     {
       "label": "Drucksache 08/49",
       "kind": "drucksache",
       "localSource": "content/haushalt/2027-2028/drucksachen/Haushaltsgesetz.pdf",
+      "availability": "local"
+    },
+    {
+      "label": "OGVBl. 2026 Nr. 123",
+      "kind": "verkuendung",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 123.html",
       "availability": "local"
     }
   ],
@@ -21,5 +27,11 @@
   "relatedMinistries": [
     "kapitalakkumulation-des-fiskus"
   ],
-  "relatedNorms": []
+  "relatedNorms": [
+    "haushaltsgesetz-2027-2028"
+  ],
+  "decidedOn": "2026-12-21",
+  "promulgatedOn": "2026-12-21",
+  "effectiveOn": "2027-01-01",
+  "publicationSlug": "ogvbl-2026-123"
 }

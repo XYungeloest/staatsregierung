@@ -39,6 +39,8 @@ export interface NormHeadModel {
   primary: string;
   /** Weitere Angaben der Statuszeile in Leserichtung. */
   parts: HeadLink[];
+  /** Umfang der ersten Inkrafttretensstufe, auch auf schmalen Bildschirmen. */
+  validityNote?: string;
   /** Statusband über dem Kopf (historische, künftige, ungeklärte Fassung). */
   band?: NormHeadBand;
   /** Herkunftszeile: Text und Wege zu Ausgangsfassung, Vergleich und Quelle. */
@@ -303,6 +305,13 @@ export function buildNormHeadModel(
     };
   }
 
+  // Bei einer mit Quellenhinweisen erläuterten Erstfassung kann der erste
+  // Geltungstag nur einzelne Vorschriften betreffen, etwa zur Vorbereitung.
+  const validityNote = version.sourceNotes?.length && version.versionId === norm.history.initialVersionId
+    && (temporalKind === 'current' || temporalKind === 'future')
+    ? norm.meta.dateNote ?? undefined
+    : undefined;
+
   // Die verkündete Änderung zitiert die Fundstelle der Änderungsvorschrift: die Verkündung der
   // künftigen Fassung, sonst die letzte Klammer ihres Vollzitats – nie die Stammfundstelle.
   const nextFuture = nextFutureVersion
@@ -322,6 +331,7 @@ export function buildNormHeadModel(
     temporalKind,
     mark,
     primary,
+    validityNote,
     parts,
     band,
     origin: { text: originText(origin, version), links: originLinks(norm, version, origin) },

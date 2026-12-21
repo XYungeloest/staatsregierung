@@ -1,0 +1,29 @@
+{
+  "amendmentAct": "ruecklagen-und-fondsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "amendmentCitation": "Artikel 5 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "resultCitation": "Ostdeutsches Generationenfondsgesetz vom 13. Dezember 2012 (SächsGVBl. S. 725, 726), das zuletzt durch Artikel 18 des Gesetzes vom 20. Dezember 2022 (SächsGVBl. S. 705) geändert worden ist",
+  "changeNote": "Aufhebung zum 1. Januar 2027 durch Artikel 5 Nummer 1 des Rücklagen- und Fondsneuordnungsgesetzes.",
+  "commandCoverage": [
+    "Artikel 5 Nummer 1"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 5 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "repealLaw",
+      "expectedMatches": 1,
+      "expectedHash": "e6a8ca17b05a81fe4a5caff6684f96350282646479f8c1a74c1f1e20c81fe082",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 5 Nummer 1",
+      "effectiveDate": "2027-01-01"
+    }
+  ],
+  "repealsLaw": true
+}

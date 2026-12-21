@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    3
+  ],
+  "targetSlug": "gesetz-zur-anderung-des-hochschulmedizingesetzes",
+  "targetVersionId": "2026-01-26",
+  "effectiveDate": "2026-01-27",
+  "changeNote": "Ziffer 3. In Nummer 6 muss es in Artikel 1 Nummer 2 in der Überschrift des § 106a statt „des Praktisches Jahres“ richtig „des Praktischen Jahres“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Vergütung während des Praktischen Jahres",
+        "label": "§ 106a"
+      },
+      "field": "title",
+      "equals": "Vergütung während des Praktischen Jahres"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Vergütung während des Praktisches Jahres",
+        "label": "§ 106a"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Vergütung während des Praktisches Jahres",
+      "value": "Vergütung während des Praktischen Jahres",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 3",
+      "effectiveDate": "2026-01-27"
+    }
+  ]
+}

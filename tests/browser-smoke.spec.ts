@@ -1777,6 +1777,20 @@ siteTest(['law'])('Amtliche Veröffentlichungen führen Veröffentlichungen und 
 });
 
 
+siteTest(['law'])('Ausgabeseiten lassen die verknüpfte Fassung auch mobil öffnen', async ({ page, request }) => {
+  const { publications } = await publicationIndex(request);
+  const issue = publications.find(({ entries }) => entries.some((entry) => entry.normSlug));
+  expect(issue).toBeDefined();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('ostrecht-portal-analytics-consent', 'rejected'));
+  await page.goto(lawUrl(`/verkuendungen/${issue!.slug}/`));
+  const link = page.locator('.r-issue__table td:last-child a[href^="/norm/"]').first();
+  const href = await link.getAttribute('href');
+  await link.click();
+  await expect(page).toHaveURL(lawUrl(href!));
+  await expect(page.locator('main h1')).toBeVisible();
+});
+
 siteTest(['law'])('Förderrichtlinien sind nach Förderbereichen gegliedert und über Sprungziele erreichbar', async ({ page }) => {
   await page.goto(lawUrl('/foerderrichtlinien/'));
   const sections = page.locator('[data-funding-section]');

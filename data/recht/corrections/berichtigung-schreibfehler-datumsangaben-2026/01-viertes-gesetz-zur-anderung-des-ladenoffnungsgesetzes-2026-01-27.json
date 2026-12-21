@@ -1,0 +1,89 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    1
+  ],
+  "targetSlug": "viertes-gesetz-zur-anderung-des-ladenoffnungsgesetzes",
+  "targetVersionId": "2026-01-27",
+  "effectiveDate": "2026-02-01",
+  "changeNote": "Ziffer 1. In Nummer 4 muss es auf Seite 4 statt „MIlcherzeugnisse“ richtig „Milcherzeugnisse“, in § 3b Absatz 1 statt „Personallos betrieben Kleinstsupermärkte“ richtig „Personallos betriebene Kleinstsupermärkte“ und statt „Warenautomatenoder“ richtig „Warenautomaten oder“ heißen. Auf Seite 5 muss es statt „Hauptgottestdienstes“ richtig „Hauptgottesdienstes“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "text": "Verkaufsstellen, deren Angebot ausschließlich aus einer oder mehreren der Warengruppen Blumen und Pflanzen, Zeitungen und Zeitschriften, Back- und Konditorwaren, Milch und Milcherzeugnisse besteht von 7 bis 15 Uhr und",
+        "label": "c."
+      },
+      "field": "text",
+      "equals": "Verkaufsstellen, deren Angebot ausschließlich aus einer oder mehreren der Warengruppen Blumen und Pflanzen, Zeitungen und Zeitschriften, Back- und Konditorwaren, Milch und Milcherzeugnisse besteht von 7 bis 15 Uhr und"
+    },
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Personallos betriebene Kleinstsupermärkte mit einer unmittelbar dem Verkauf dienenden Grundfläche von bis zu 150 m², in denen kein persönlicher Kundenkontakt stattfindet und die Auswahl, Übergabe und Bezahlung der Waren mittels eines oder mehrerer Warenautomaten oder mittels Selbstbedienung erfolgt, dürfen abweichend von den Vorschriften des § 3 an allen Tagen während des ganzen Tages geöffnet sein.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "equals": "Personallos betriebene Kleinstsupermärkte mit einer unmittelbar dem Verkauf dienenden Grundfläche von bis zu 150 m², in denen kein persönlicher Kundenkontakt stattfindet und die Auswahl, Übergabe und Bezahlung der Waren mittels eines oder mehrerer Warenautomaten oder mittels Selbstbedienung erfolgt, dürfen abweichend von den Vorschriften des § 3 an allen Tagen während des ganzen Tages geöffnet sein."
+    },
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Besonderer Schutz des Hauptgottesdienstes",
+        "label": "§ 8a"
+      },
+      "field": "title",
+      "equals": "Besonderer Schutz des Hauptgottesdienstes"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "Verkaufsstellen, deren Angebot ausschließlich aus einer oder mehreren der Warengruppen Blumen und Pflanzen, Zeitungen und Zeitschriften, Back- und Konditorwaren, Milch und MIlcherzeugnisse besteht von 7 bis 15 Uhr und",
+        "label": "c."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Verkaufsstellen, deren Angebot ausschließlich aus einer oder mehreren der Warengruppen Blumen und Pflanzen, Zeitungen und Zeitschriften, Back- und Konditorwaren, Milch und MIlcherzeugnisse besteht von 7 bis 15 Uhr und",
+      "value": "Verkaufsstellen, deren Angebot ausschließlich aus einer oder mehreren der Warengruppen Blumen und Pflanzen, Zeitungen und Zeitschriften, Back- und Konditorwaren, Milch und Milcherzeugnisse besteht von 7 bis 15 Uhr und",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 1",
+      "effectiveDate": "2026-02-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Personallos betrieben Kleinstsupermärkte mit einer unmittelbar dem Verkauf dienenden Grundfläche von bis zu 150 m², in denen kein persönlicher Kundenkontakt stattfindet und die Auswahl, Übergabe und Bezahlung der Waren mittels eines oder mehrerer Warenautomatenoder mittels Selbstbedienung erfolgt, dürfen abweichend von den Vorschriften des § 3 an allen Tagen während des ganzen Tages geöffnet sein.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Personallos betrieben Kleinstsupermärkte mit einer unmittelbar dem Verkauf dienenden Grundfläche von bis zu 150 m², in denen kein persönlicher Kundenkontakt stattfindet und die Auswahl, Übergabe und Bezahlung der Waren mittels eines oder mehrerer Warenautomatenoder mittels Selbstbedienung erfolgt, dürfen abweichend von den Vorschriften des § 3 an allen Tagen während des ganzen Tages geöffnet sein.",
+      "value": "Personallos betriebene Kleinstsupermärkte mit einer unmittelbar dem Verkauf dienenden Grundfläche von bis zu 150 m², in denen kein persönlicher Kundenkontakt stattfindet und die Auswahl, Übergabe und Bezahlung der Waren mittels eines oder mehrerer Warenautomaten oder mittels Selbstbedienung erfolgt, dürfen abweichend von den Vorschriften des § 3 an allen Tagen während des ganzen Tages geöffnet sein.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 1",
+      "effectiveDate": "2026-02-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Besonderer Schutz des Hauptgottestdienstes",
+        "label": "§ 8a"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Besonderer Schutz des Hauptgottestdienstes",
+      "value": "Besonderer Schutz des Hauptgottesdienstes",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 1",
+      "effectiveDate": "2026-02-01"
+    }
+  ]
+}

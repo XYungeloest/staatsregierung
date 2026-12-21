@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLegacyLawRedirects } from '../apps/portal/src/config/legacy-routes.mjs';
@@ -43,6 +43,10 @@ if (target === 'portal') {
     `/haushalt/2027-2028/daten/${name}.pdf /haushalt/2027-2028/downloads/ 301\n`).join('');
   await writeFile(resolve(outputRoot, '_redirects'), buildLegacyLawRedirects(process.env.LAW_SITE_URL) + haushalt, 'utf8');
 } else {
+  const plan = JSON.parse(await readFile(resolve(root, 'content/haushalt/2027-2028/verkuendung.json'), 'utf8'));
+  const ziel = resolve(outputRoot, 'assets/recht', plan.publication);
+  await mkdir(ziel, { recursive: true });
+  await Promise.all(plan.dokumente.map((d) => cp(resolve(root, d.pdf.localSource), resolve(ziel, d.id + '.pdf'))));
   await Promise.all([
     copy('_headers'),
     // Weiterleitungen der OstRecht-Origin (Altadressen der Ausgaben-PDFs mit Leerzeichen).

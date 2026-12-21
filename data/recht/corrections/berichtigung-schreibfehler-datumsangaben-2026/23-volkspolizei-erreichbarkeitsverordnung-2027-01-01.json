@@ -1,0 +1,39 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    23
+  ],
+  "targetSlug": "volkspolizei-erreichbarkeitsverordnung",
+  "targetVersionId": "2027-01-01",
+  "effectiveDate": "2027-01-01",
+  "changeNote": "Ziffer 23. In Nummer 115 ist auf Seite 2 in der Eingangsformel nach den Wörtern „geändert worden ist“ ein Komma einzufügen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Der Staatsrat für Frieden verordnet aufgrund des § 16 Absatz 1 Satz 1 Nummer 3 des Volkspolizeiorganisationsgesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 86 S. 2), das durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2) geändert worden ist, in Verbindung mit den Abschnitten III und IX des Organisationserlasses 09/2026 vom 7. September 2026 (OGVBl. 2026 Nr. 75 S. 2):"
+      },
+      "field": "text",
+      "equals": "Der Staatsrat für Frieden verordnet aufgrund des § 16 Absatz 1 Satz 1 Nummer 3 des Volkspolizeiorganisationsgesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 86 S. 2), das durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2) geändert worden ist, in Verbindung mit den Abschnitten III und IX des Organisationserlasses 09/2026 vom 7. September 2026 (OGVBl. 2026 Nr. 75 S. 2):"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Der Staatsrat für Frieden verordnet aufgrund des § 16 Absatz 1 Satz 1 Nummer 3 des Volkspolizeiorganisationsgesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 86 S. 2), das durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2) geändert worden ist in Verbindung mit den Abschnitten III und IX des Organisationserlasses 09/2026 vom 7. September 2026 (OGVBl. 2026 Nr. 75 S. 2):"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Der Staatsrat für Frieden verordnet aufgrund des § 16 Absatz 1 Satz 1 Nummer 3 des Volkspolizeiorganisationsgesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 86 S. 2), das durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2) geändert worden ist in Verbindung mit den Abschnitten III und IX des Organisationserlasses 09/2026 vom 7. September 2026 (OGVBl. 2026 Nr. 75 S. 2):",
+      "value": "Der Staatsrat für Frieden verordnet aufgrund des § 16 Absatz 1 Satz 1 Nummer 3 des Volkspolizeiorganisationsgesetzes vom 13. November 2026 (OGVBl. 2026 Nr. 86 S. 2), das durch Artikel 1 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 103 S. 2) geändert worden ist, in Verbindung mit den Abschnitten III und IX des Organisationserlasses 09/2026 vom 7. September 2026 (OGVBl. 2026 Nr. 75 S. 2):",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 23",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

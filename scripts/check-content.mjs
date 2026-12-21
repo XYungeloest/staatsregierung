@@ -1550,8 +1550,15 @@ for (const { file, json } of legislationRecords) {
       q.kind === 'drucksache' && q.availability === 'local' && q.localSource === vorlage.pfad)) {
       addProblem(file, 'Drucksache oder Einbringungsdatum stimmt nicht mit dem Haushaltsverzeichnis überein');
     }
-    if (json.stage !== 'eingebracht' || json.decidedOn || json.promulgatedOn || json.effectiveOn || json.publicationSlug) {
-      addProblem(file, 'für diesen Entwurf ist nur die Einbringung belegt');
+    const gesetz = normMetaBySlug.get(json.slug);
+    const ausgabe = byPrefix('verkuendungen/').find((entry) => entry.json.slug === json.publicationSlug)?.json;
+    const belege = json.sources.filter((source) => source.kind === 'verkuendung');
+    if (!gesetz || !ausgabe || !ausgabe.entries.some((e) => e.normSlug === json.slug)
+      || belege.length !== 1 || !ausgabe.sourceReferences.some((q) => q.localSource === belege[0].localSource)
+      || json.decidedOn !== gesetz.documentDate || json.promulgatedOn !== ausgabe.date
+      || json.effectiveOn !== gesetz.effectiveDate || !json.relatedNorms.includes(json.slug)
+      || json.nextScheduledReading || json.stage !== (json.effectiveOn > referenceDate ? 'verkuendet' : 'in-kraft')) {
+      addProblem(file, 'Verfahrensstand, Gesetz und Verkündungsnachweis stimmen nicht überein');
     }
   }
   for (const [index, source] of (json.sources ?? []).entries()) {

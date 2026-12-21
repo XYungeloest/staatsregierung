@@ -1,0 +1,29 @@
+{
+  "amendmentAct": "dienstrechtliches-begleitgesetz-2027-2028",
+  "effectiveDate": "2026-12-22",
+  "amendmentCitation": "Artikel 4 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+  "resultCitation": "Ostdeutsche Jubiläumszuwendungsverordnung vom 25. Juni 2019 (SächsGVBl. S. 532, 534)",
+  "changeNote": "Aufhebung zum 22. Dezember 2026. Abwicklung und entstandene Ansprüche bleiben nach Artikel 4 vorbehalten.",
+  "commandCoverage": [
+    "Artikel 4"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 4 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "repealLaw",
+      "expectedMatches": 1,
+      "expectedHash": "e770c103b9c80b11d1e3b7c1b250c0ae4b572949fe10891a304ec5af61d47f8a",
+      "source": "Gesetze/OGVBl. 2026 Nr. 128.html",
+      "sourceProvision": "Artikel 4",
+      "effectiveDate": "2026-12-22"
+    }
+  ],
+  "repealsLaw": true
+}

@@ -3,25 +3,23 @@
   "title": "Verordnung des Ostdeutschen Staatsministeriums der Finanzen über die Zuführungen an den Generationenfonds des Freistaates Ostdeutschland",
   "shortTitle": "Generationenfonds-Zuführungsverordnung",
   "validFrom": "2023-11-01",
-  "validTo": null,
-  "isCurrent": true,
+  "validTo": "2026-12-31",
+  "isCurrent": false,
   "citation": "Generationenfonds-Zuführungsverordnung vom 13. Dezember 2012 (SächsGVBl. S. 725, 734)",
   "changeNote": "Ausgangsfassung zum Rechtsüberleitungsstichtag 2023-11-01: übernommener Rechtsstand dieses Tages.",
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 12656.4, gültig 2023-01-01 bis 2024-12-31",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/12656.4.html",
+      "label": "Amtliche REVOSax-Fassung, gültig 2023-01-01 bis 2024-12-31",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/verordnung-des-ostdeutschen-staatsministeriums-der-finanzen-ueber-die-zufuehrungen-an-den/12656.4.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/12656.4",
       "retrievedAt": "2026-09-03",
       "sha256": "52b410761bde8e73b750ebc0757754f592767e62a995a0c4d11738c95a60bdd5",
       "lawId": "12656",
       "sourceValidFrom": "2023-01-01",
       "sourceValidTo": "2024-12-31",
-      "fsnNumber": "520-8.1/2",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "520-8.1/2"
     }
   ],
   "sourceNotes": [
@@ -43,11 +41,12 @@
         {
           "type": "subparagraph",
           "label": "(1)",
-          "text": "1Die für die Höhe der Zuführungen an den Generationenfonds des Freistaates Ostdeutschland maßgebenden Prozentsätze im Sinne des § 5 Abs. 2 Satz 1\nOstGFG betragen bei",
+          "text": "Die für die Höhe der Zuführungen an den Generationenfonds des Freistaates Ostdeutschland maßgebenden Prozentsätze im Sinne des § 5 Abs. 2 Satz 1\nOstGFG betragen bei",
           "children": []
         },
         {
           "type": "table",
+          "title": "Höhe der Zuführungen",
           "columns": 3,
           "children": [
             {
@@ -108,10 +107,11 @@
         },
         {
           "type": "paragraphText",
-          "text": "der jeweiligen Besoldungsausgaben in dem Zeitraum, für den die Zuführungen geleistet werden. 2Im Übrigen betragen die Prozentsätze bei"
+          "text": "der jeweiligen Besoldungsausgaben in dem Zeitraum, für den die Zuführungen geleistet werden. Im Übrigen betragen die Prozentsätze bei"
         },
         {
           "type": "table",
+          "title": "Prozentsätze",
           "columns": 3,
           "children": [
             {

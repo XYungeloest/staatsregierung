@@ -1,0 +1,113 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    6
+  ],
+  "targetSlug": "saechsisches-bestattungsgesetz",
+  "targetVersionId": "2026-01-27",
+  "effectiveDate": "2026-01-27",
+  "changeNote": "Ziffer 6. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Adenkens“ ist durch „Andenkens“ berichtigt. „Begräbsniswälder“ ist durch „Begräbniswälder“ berichtigt. „Arsche“ ist durch „Asche“ berichtigt. „bekantn“ ist durch „bekannt“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Friedhöfe sind Einrichtungen, die den verstorbenen Personen als würdige Ruhestätte und der Pflege ihres Andenkens gewidmet sind. Friedhöfe sind so zu errichten und zu gestalten, dass die Totenruhe gewährleistet und das Wohl der Allgemeinheit nicht beeinträchtigt wird.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "equals": "Friedhöfe sind Einrichtungen, die den verstorbenen Personen als würdige Ruhestätte und der Pflege ihres Andenkens gewidmet sind. Friedhöfe sind so zu errichten und zu gestalten, dass die Totenruhe gewährleistet und das Wohl der Allgemeinheit nicht beeinträchtigt wird."
+    },
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Begräbniswälder",
+        "label": "§ 2a"
+      },
+      "field": "title",
+      "equals": "Begräbniswälder"
+    },
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Begräbniswälder außerhalb von umfriedeten Friedhöfen sind Friedhöfe auf festgelegten Waldgrundstücken, auf denen ausschließlich Feuerbestattungen oder das Ausbringen der Asche zugelassen sind. Sie bedürfen grundsätzlich keiner Einfriedung, müssen aber räumlich von der Umgebung abgegrenzt und als Friedhof erkennbar sein.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "equals": "Begräbniswälder außerhalb von umfriedeten Friedhöfen sind Friedhöfe auf festgelegten Waldgrundstücken, auf denen ausschließlich Feuerbestattungen oder das Ausbringen der Asche zugelassen sind. Sie bedürfen grundsätzlich keiner Einfriedung, müssen aber räumlich von der Umgebung abgegrenzt und als Friedhof erkennbar sein."
+    },
+    {
+      "target": {
+        "type": "item",
+        "text": "zusichert, dass ihr oder ihm keine Anhaltspunkte dafür bekannt sind, dass die verwendeten Grabmale oder Grabeinfassungen aus Naturstein unter schlimmsten Formen von Kinderarbeit hergestellt worden sind, und",
+        "label": "a."
+      },
+      "field": "text",
+      "equals": "zusichert, dass ihr oder ihm keine Anhaltspunkte dafür bekannt sind, dass die verwendeten Grabmale oder Grabeinfassungen aus Naturstein unter schlimmsten Formen von Kinderarbeit hergestellt worden sind, und"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Friedhöfe sind Einrichtungen, die den verstorbenen Personen als würdige Ruhestätte und der Pflege ihres Adenkens gewidmet sind. Friedhöfe sind so zu errichten und zu gestalten, dass die Totenruhe gewährleistet und das Wohl der Allgemeinheit nicht beeinträchtigt wird.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Friedhöfe sind Einrichtungen, die den verstorbenen Personen als würdige Ruhestätte und der Pflege ihres Adenkens gewidmet sind. Friedhöfe sind so zu errichten und zu gestalten, dass die Totenruhe gewährleistet und das Wohl der Allgemeinheit nicht beeinträchtigt wird.",
+      "value": "Friedhöfe sind Einrichtungen, die den verstorbenen Personen als würdige Ruhestätte und der Pflege ihres Andenkens gewidmet sind. Friedhöfe sind so zu errichten und zu gestalten, dass die Totenruhe gewährleistet und das Wohl der Allgemeinheit nicht beeinträchtigt wird.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 6",
+      "effectiveDate": "2026-01-27"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Begräbsniswälder",
+        "label": "§ 2a"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Begräbsniswälder",
+      "value": "Begräbniswälder",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 6",
+      "effectiveDate": "2026-01-27"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Begräbniswälder außerhalb von umfriedeten Friedhöfen sind Friedhöfe auf festgelegten Waldgrundstücken, auf denen ausschließlich Feuerbestattungen oder das Ausbringen der Arsche zugelassen sind. Sie bedürfen grundsätzlich keiner Einfriedung, müssen aber räumlich von der Umgebung abgegrenzt und als Friedhof erkennbar sein.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Begräbniswälder außerhalb von umfriedeten Friedhöfen sind Friedhöfe auf festgelegten Waldgrundstücken, auf denen ausschließlich Feuerbestattungen oder das Ausbringen der Arsche zugelassen sind. Sie bedürfen grundsätzlich keiner Einfriedung, müssen aber räumlich von der Umgebung abgegrenzt und als Friedhof erkennbar sein.",
+      "value": "Begräbniswälder außerhalb von umfriedeten Friedhöfen sind Friedhöfe auf festgelegten Waldgrundstücken, auf denen ausschließlich Feuerbestattungen oder das Ausbringen der Asche zugelassen sind. Sie bedürfen grundsätzlich keiner Einfriedung, müssen aber räumlich von der Umgebung abgegrenzt und als Friedhof erkennbar sein.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 6",
+      "effectiveDate": "2026-01-27"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "zusichert, dass ihr oder ihm keine Anhaltspunkte dafür bekantn sind, dass die verwendeten Grabmale oder Grabeinfassungen aus Naturstein unter schlimmsten Formen von Kinderarbeit hergestellt worden sind, und",
+        "label": "a."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "zusichert, dass ihr oder ihm keine Anhaltspunkte dafür bekantn sind, dass die verwendeten Grabmale oder Grabeinfassungen aus Naturstein unter schlimmsten Formen von Kinderarbeit hergestellt worden sind, und",
+      "value": "zusichert, dass ihr oder ihm keine Anhaltspunkte dafür bekannt sind, dass die verwendeten Grabmale oder Grabeinfassungen aus Naturstein unter schlimmsten Formen von Kinderarbeit hergestellt worden sind, und",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 6",
+      "effectiveDate": "2026-01-27"
+    }
+  ]
+}

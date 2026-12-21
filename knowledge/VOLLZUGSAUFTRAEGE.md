@@ -1,10 +1,10 @@
 # Vollzugsaufträge
 
-Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
+Rechtsstand 2026-12-21. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
-1692 eigenständige Befunde, davon 806 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
+1724 eigenständige Befunde, davon 831 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
 
 ## Frist verstrichen, Vollzugsbeleg offen (33)
 
@@ -42,7 +42,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-11-24** · Leitlinie gemeinwirtschaftlicher Eisenbahnbetrieb, Nummer 8 Absatz 3 — Erster Bericht des Vorstands an den Verwaltungsrat über den Stand der Umsetzung der Leitlinie. (nicht-pruefbar)
 - **2026-12-12** · Einführungsgesetz Gemeinvermögensschutz, Artikel 2 Absatz 3 — Übermittlung der für die Ersterhebung erforderlichen Angaben an das zuständige Staatssekretariat. (nicht-pruefbar)
 
-## Fristgebundene Aufträge (112)
+## Fristgebundene Aufträge (118)
 
 - **2026-12-31** · OGVBl. 2026 Nr. 86, Artikel 1 § 17 Absatz 1 — Kontaktbereichsbeamt:innen bestellen. (offen) Auslöser: Inkrafttreten am 2026-12-01.
 - **2027-01-01** · Gesetz über die Beteiligtentransparenzdokumentation und das Lobbyregister beim Ostdeutschen Landtag, Artikel 1 § 1 Absatz 3 und 4 in Verbindung mit § 9 Absatz 1 Satz 2 — Einrichtung des öffentlichen Verzeichnisses der Interessenvertretung (Lobbyregister) beim Landtag, maschinenlesbar und durchsuchbar im Internet veröffentlicht. (offen)
@@ -78,11 +78,14 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-03-15** · OGVBl. 2026 Nr. 104, Artikel 5 § 14 Absätze 1 und 2 — Unternehmens-, Betriebsstätten-, Eigentums- und Entschädigungsangaben mit Nachweisen übermitteln. Veränderungen bis zum Überführungsstichtag unverzüglich mitteilen. (offen) Auslöser: Geltung ab 15. Dezember 2026.
 - **2027-03-17** · StAnzO. 2026 Nr. 68, § 11 Absatz 2 Satz 2 und Absatz 3 Satz 1 — Verwaltungsrat und Energie- und Wärmebeirat nach §§ 3, 4 und 7 der Satzung neu bilden; der Vorstand leitet die Neubildung unverzüglich ein und lädt zur ersten Sitzung. (offen) Auslöser: Inkrafttreten der Satzung am 17. Dezember 2026.
 - **2027-03-21** · BzO, § 8 Absatz 3 und 4 — Erste Bezirkstagswahlen in 13 Bezirken am 21. März 2027 durchführen. (teilweise)
+- **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 73, Nummer 4 Absatz 2 — Anpassungsbedarf der Anlagerichtlinien nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen und das Ergebnis dokumentieren. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
+- **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 80, Abschnitt V Absatz 2 Satz 2 — Vereinbarkeit des Anlageauftrags mit den gesetzlichen Bindungen und den zulässigen Festlegungen des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
 - **2027-03-24** · Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr, Artikel 2 Absatz 4 i. V. m. Absatz 3 — Abschluss der Aufgabenübernahme der bestehenden ÖPNV-Strukturen durch den Ostdeutschen Verkehrsverbund. (offen)
 - **2027-03-31** · OGVBl. 2026 Nr. 99, Artikel 5 Abs. 2, PDF S. 4 — Alte Maßnahmen der Staatsschutzkommission zur Prüfung vorlegen und nötige neue Anordnung einholen oder Maßnahme beenden. (offen · wirksam ab 2027-01-01) Auslöser: Vor Inkrafttreten des Staatsschutz- und Nachrichtendienstgesetzes rechtmäßig begonnene Maßnahme, die nach neuem § 5 Abs. 4 einer Anordnung bedarf.
 - **2027-03-31** · OGVBl. 2026 Nr. 100, Artikel 8 Absatz 3 — Sämtliche bestehenden Beamtenfunktionen auf ihre Notwendigkeit nach § 3a prüfen und dem Staatsrat das Ergebnis vorlegen. (teilweise · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 - **2027-03-31** · StAnzO. 2026 Nr. 81, § 7 — Ersten Jahresbericht nach dem Polizeibeschwerdestellengesetz bis zum 31. März 2027 der Volkskammer vorlegen und veröffentlichen; zeitliche Grenzen der Statistik und der Meldepflicht gesondert ausweisen. (offen) Auslöser: Geltung ab 17. Dezember 2026; § 17 Absatz 1 PolBeschStG seit 1. Dezember 2026.
 - **2027-03-31** · StAnzO. 2026 Nr. 87, Nummer 4 und Anlage — Laufende Verwaltungsvereinbarungen erstmals abgleichen. Ausfertigung und Erfassungsbogen sind binnen eines Monats nach Abschluss weiterzuleiten. Änderungen und Beendigungen sind entsprechend mitzuteilen. (offen · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
+- **2027-03-31** · Haushaltsgesetz 2027/2028, § 13 Absatz 5 — Rechtsgrundlagen und Zahlungspläne zu den Einnahmen nach Absatz 1 Nummer 11 und 12 prüfen. (offen · wirksam ab 2027-01-01) Auslöser: Bis 31. März jedes Haushaltsjahres.
 - **2027-04-15** · OGVBl. 2026 Nr. 80, Artikel 2 § 5 Abs. 1–3 und § 6 Abs. 1, PDF S. 34–35 — Satzungsregeln bestehender öffentlicher Unternehmen zu Kontrollorganen und Beteiligung an die WPGG-Mindestanforderungen anpassen. (offen) Auslöser: Inkrafttreten am 15.10.2026.
 - **2027-04-15** · OGVBl. 2026 Nr. 82, Artikel 1 § 11 Abs. 1, PDF S. 9; Artikel 12 Abs. 4, PDF S. 38 — Erzgebirgische Bergbaugesellschaft mbH errichten. (offen) Auslöser: Inkrafttreten am 15.10.2026.
 - **2027-05-01** · Abkommen zwischen dem Freistaat Ostdeutschland und der Republik Polen über die grenzüberschreitende Zusammenarbeit im Grenzraum, Artikel 4 Absatz 2 — Vorlage eines „Takt- und Anschlussplans Grenzraum“. (offen)
@@ -97,6 +100,8 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-06-30** · OGVBl. 2026 Nr. 99, Artikel 5 Abs. 6, PDF S. 5 — Verwaltungsvorschriften einschließlich Förderrichtlinien mit bestimmten Verweisen auf das Verfassungsschutzgesetz anpassen. (offen · wirksam ab 2027-01-01) Auslöser: Inkrafttreten der Überleitungsreform am 01.01.2027.
 - **2027-06-30** · OGVBl. 2026 Nr. 83, Artikel 1 § 10 Absatz 4 — Jugendhilfeplanung an die Vorgaben für Jugendorte anpassen. (offen) Auslöser: Inkrafttreten am 2026-10-15.
 - **2027-06-30** · OGVBl. 2026 Nr. 112, § 4 Absatz 3 — Berechnungsgrundlagen und Angemessenheit der Abschläge anhand eines unabhängigen versicherungsmathematischen Gutachtens überprüfen; bei Anpassungsbedarf die Änderung der Verordnung unverzüglich vorbereiten. (offen · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
+- **2027-06-30** · Haushaltsgesetz 2027/2028, § 13 Absätze 5 und 6 — Bescheide, Abrechnungen und Risiken dem Haushalts- und Finanzausschuss vorlegen und Sperren beachten. (offen · wirksam ab 2027-01-01) Auslöser: Bis 30. Juni jedes Haushaltsjahres.
+- **2027-06-30** · Gesellschafts- und Wirtschaftsplangesetz 2027–2031, § 4 Absatz 1 und Anlage 2 — Ausgangswerte feststellen und veröffentlichen. (offen · wirksam ab 2026-12-22) Auslöser: Bis 30. Juni 2027.
 - **2027-07-01** · OGVBl. 2026 Nr. 83, Artikel 1 § 10 Absatz 3 und § 6 Absatz 1 — Je örtlichem Träger mindestens eine Familienservicestelle unterhalten. (offen) Auslöser: Inkrafttreten am 2026-10-15.
 - **2027-07-31** · SOEOSA, § 44 Absatz 3 Satz 1 — Veröffentlichung einer konsolidierten Stundentafel, Belegübersicht und Formularfassung für die Kohorten ab der Einführungsphase 2027/2028. (teilweise)
 - **2027-07-31** · SOEOSA, § 44 Absatz 3 Satz 1 — Veröffentlichung einer konsolidierten Stundentafel, Belegübersicht und Formularfassung für die Kohorten ab der Einführungsphase 2027/2028 (36 Einbringungen in Block I, drei Wochenstunden in Physik, Chemie und Biologie). (teilweise)
@@ -123,9 +128,12 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2028-03-24** · Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr, Artikel 2 Absatz 6 Satz 2 i. V. m. Artikel 1 Nummer 6 (§ 4a Absatz 1, 2 und 4 ÖPNVG) und Nummer 5 (§ 4 Absatz 3 Nummer 2) — Festlegung und Einführung des landesweit einheitlichen Tarifs einschließlich der ermäßigten Tarife und des Ost-Tickets (Tages-, Monats- und Jahreskarte). (teilweise)
 - **2028-05-18** · BGBl. 2026 I Nr. 96, Artikel 1 § 36 Abs. 3 Satz 1, BGBl_2026_I_Nr_96.pdf S. 18; § 4 Abs. 5, S. 4 — Landes- und Gemeindefachverfahren an das Gründungsportal anschließen. (offen) Auslöser: Verkündung am 18.11.2026.
 - **2028-06-30** · StAnzO. 2026 Nr. 69, Nummer 12 Absatz 2 bis 4 — Ausbau- und Beteiligungsbericht jährlich bis 30. Juni dem Verwaltungsrat und dem Energie- und Wärmebeirat vorlegen und im Internet veröffentlichen; erstmals für das Jahr 2027 bis 30. Juni 2028. (offen) Auslöser: Geltung ab 17. Dezember 2026.
+- **2028-06-30** · Haushaltsbegleitgesetz 2027/2028, Artikel 4, § 35b Absatz 11 OstFAG — Zweckgebundene Leistungen getrennt buchen und nachweisen. Doppelerstattung ausschließen. (offen · wirksam ab 2026-12-22) Auslöser: Grundsätzlich 30. Juni des Folgejahres, besondere Vorschriften beachten.
+- **2028-06-30** · Gesellschafts- und Wirtschaftsplangesetz 2027–2031, § 4 Absatz 2 in Verbindung mit § 58 WPGG — Öffentlichen Planerfüllungsbericht über 2027 der Volkskammer vorlegen. (offen · wirksam ab 2026-12-22) Auslöser: Bis 30. Juni des Folgejahres.
 - **2028-07-21** · SERO-VO, § 34 Absatz 2 in Verbindung mit § 7 Absatz 3 — Bestellung des regulären Vorstandes für fünf Jahre durch den Verwaltungsrat; die Amtszeit des Gründungsvorstandes endet damit, spätestens aber nach 24 Monaten. (offen)
 - **2028-09-12** · Einführungsgesetz Soziale Grundversorgung, Artikel 1 § 18 Absatz 3 in Verbindung mit Artikel 2 Absatz 3 — Erstellung der ersten Pflegeinfrastrukturpläne und danach Fortschreibung mindestens alle fünf Jahre. (offen)
 - **2028-09-12** · SoGrVG, § 18 Absatz 3 und 4 — Erstellung und Fortschreibung von Pflegeinfrastrukturplänen mit Inhalt nach § 19; Koordinierung gebietsübergreifender Fragen durch die Bezirke. (offen)
+- **2028-09-30** · Ergänzungsbesoldungsgesetz, § 6 — Alimentation jährlich prüfen, der Volkskammer über das Vorjahr berichten und gegebenenfalls gesetzlichen Anpassungsbedarf aufzeigen. (offen · wirksam ab 2027-01-01) Auslöser: Erstmals bis 30. September 2028, danach jährlich.
 - **2028-12-31** · Ostdeutsches Sportneuordnungsgesetz, Artikel 6 Nummer 2 (§ 6b Absatz 8 Satz 2 Schulgesetz) — Vorlage eines Sportschulentwicklungsplans. (offen)
 - **2028-12-31** · OGVBl. 2026 Nr. 87, Artikel 3 Abs. 2, PDF S. 4 — Erforderliche Führungsqualifizierung für Inhaberinnen und Inhaber bereits übertragener Führungsfunktionen nachholen. (offen · wirksam ab 2027-01-01) Auslöser: Führungsfunktion wurde vor dem 01.01.2028 übertragen.
 - **2028-12-31** · OGVBl. 2026 Nr. 89, Artikel 1 § 15 Abs. 3 und § 2 Abs. 4, PDF S. 8 und 3 — Bestehende IT-Systeme an Rollen-/Berechtigungskonzepte, Prüf-/Löschfristen und Informationssicherheit anpassen oder außer Betrieb nehmen. (offen · wirksam ab 2027-01-01) Auslöser: Bestehende Systeme im Anwendungsbereich der Digitalisierungsreform.
@@ -154,8 +162,6 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **Innerhalb eines Monats ab vollständigem Antrag** · OGVBl. 2026 Nr. 102, Artikel 1 §§ 8 und 9 — Anträge schriftlich und elektronisch entgegennehmen und bescheiden. Fristen für die Löschung von Gesundheitsnachweisen beachten. (teilweise · wirksam ab 2027-03-01) Auslöser: Vollständiger Antrag ab 1. März 2027.
 - **Abschlag innerhalb von zwei Monaten nach dem Überführungsstichtag, Zahlung innerhalb von 30 Tagen nach Bekanntgabe des Bescheids** · OGVBl. 2026 Nr. 104, Artikel 5 §§ 10 bis 12 — Entschädigung festsetzen und auszahlen. Bei erfüllten Voraussetzungen auf Antrag einen Abschlag leisten. (offen) Auslöser: Überführung nach § 5.
 - **Fortschreibung alle drei Jahre** · OGVBl. 2026 Nr. 105, Artikel 1 § 2 und Artikel 2 Absatz 1 — Landesprogramm „Jugend begegnet Europa und der Welt“ aufstellen und fortschreiben. (offen · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
-- **Binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031** · StAnzO. 2026 Nr. 73, Nummer 4 Absatz 2 — Anpassungsbedarf der Anlagerichtlinien nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen und das Ergebnis dokumentieren. (offen) Auslöser: Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031, Datum offen.
-- **Binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031** · StAnzO. 2026 Nr. 80, Abschnitt V Absatz 2 Satz 2 — Vereinbarkeit des Anlageauftrags mit den gesetzlichen Bindungen und den zulässigen Festlegungen des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen. (offen) Auslöser: Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031, Datum offen.
 
 ## Rechtsetzungsaufträge (169)
 
@@ -329,7 +335,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - Helsinki-Übereinkommen über den Schutz der Meeresumwelt des Ostseegebiets, Artikel 15 Satz 3 — Anstreben späterer Übereinkünfte über Leitlinien und Kriterien zu Naturschutz, Artenvielfalt und nachhaltiger Ressourcennutzung. (offen)
 - VergRG, § 6 Absatz 2 Nummer 1 bis 5 — Regelungen im Anwendungsgesetz zu Bewirtschaftung ohne privatnützige Gewinnabsicht, Transparenz, demokratischer Kontrolle und Beteiligung, Reprivatisierungsverbot sowie sozialen und ökologischen Mindeststandards. (teilweise)
 
-## Ermächtigungen (218)
+## Ermächtigungen (219)
 
 - **2026-12-08** · Sicherheitserlass KRITIS 09/2026, Nummer 10 Absatz 2 — Verlängerung der Geltung des Erlasses oder Ersetzung einzelner Regelungen durch dauerhafte Vorschriften vor dem Außerkrafttreten. (offen)
 - **2026-12-31** · OstKrBzNG, § 8 Absatz 2 und 3 — Späterer Übergang einzelner Kreisaufgaben abweichend vom Stichtag 1. August 2026, mit vorläufig zuständiger Stelle, Kostenausgleich, Akten- und Datenübermittlung und Personalübergang. (offen)
@@ -549,8 +555,9 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - LEW-Gesetz, § 11 Absatz 3 — Der Freistaat darf für Verbindlichkeiten der Anstalt Gewährleistungen übernehmen. Die Einzelheiten regelt das Haushaltsgesetz. (befugnis)
 - Kreis- und Bezirksneuordnungsgesetz, Artikel 1 § 25 Absatz 5 — Zusätzliche Veröffentlichung wahlbezogener Bekanntmachungen im Internet. (befugnis)
 - OGVBl. 2026 Nr. 105, Artikel 1 § 8 — Gemeinsames Jugendwerk mit Gebietskörperschaften Polens und Tschechiens vereinbaren. Bei Verpflichtungen für künftige Haushalte die Zustimmung der Volkskammer einholen. (offen · wirksam ab 2027-08-01) Auslöser: Geltung ab 1. August 2027.
+- Haushaltsdurchführungsgesetz 2027/2028, § 5 — Abrechnung durchlaufender Posten mit der Stadt Berlin vereinbaren. (befugnis · wirksam ab 2026-12-22) Auslöser: Ab Inkrafttreten.
 
-## Weitere Vollzugsaufträge (599)
+## Weitere Vollzugsaufträge (618)
 
 - **2027-06-30** · Verwaltungsabkommen zur Kasernierten Grenzpolizei, § 7 — Kündigung des Verwaltungsabkommens mit sechsmonatiger Frist zum Ende eines Kalenderjahres. (offen)
 - **2029-08-31** · NDR-Staatsvertrag, § 49 Absatz 1 — Kündigung des Staatsvertrags und Anschlusserklärung anderer Länder. (offen)
@@ -563,19 +570,23 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - Bereinigungsverordnung Schulordnungsrecht 2026 (3)
 - BetrSpG (4)
 - BeVerKüGe (4)
+- Bezirksfinanzausgleichsverordnung (2)
 - BodNatVG (33)
 - Boom-Europe-Umsetzungsgesetz (3)
 - BzO (14)
+- Dienstrechtliches Begleitgesetz 2027/2028 (1)
 - Einführungsgesetz Boden- und Naturvermögen (5)
 - Einführungsgesetz Soziale Grundversorgung (5)
 - Einsatzmedaille „Monschau 2026“ (2)
 - Energie- und Wärmevergesellschaftungspaket (3)
 - EnWärmeFinG (4)
 - EnWärmeVergG (1)
+- Ergänzungsbesoldungsgesetz (3)
 - Erlass Lehrpläne Geschichte 2026 (2)
 - Erstes Gesetz betreffend die Bereinigung ostdeutschen Landesrechts (2)
 - Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr (3)
 - Erstes Gesetz zur Großen Staatsreform (21)
+- Finanzausgleichsmassengesetz 2027/2028 (1)
 - Fünftes Gesetz zur Großen Staatsreform (3)
 - Gemeinwirtschaftliche Strompreisleitlinie (1)
 - Gemeinwirtschaftliche Wärmepreisleitlinie (3)
@@ -583,8 +594,6 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - Gesetz über die Beteiligtentransparenzdokumentation und das Lobbyregister beim Ostdeutschen Landtag (1)
 - Gesetz über die unabhängige Polizei-Beschwerde- und Ermittlungsstelle und die verpflichtende Nutzung körpernah getragener Bild- und Tonaufzeichnungsgeräte (4)
 - Gesetz über einen Landesfonds zur Sicherung und Rekommunalisierung von Krankenhäusern im Freistaat Ostdeutschland und zur Änderung des Ostdeutschen Krankenhausgesetzes (1)
-- Gesetz zum Abkommen zwischen dem Freistaat Ostdeutschland und der Republik Polen über die grenzüberschreitende Zusammenarbeit im Grenzraum (1)
-- Gesetz zum Abkommen zwischen dem Freistaat Ostdeutschland und der Tschechischen Republik über die grenzüberschreitende Zusammenarbeit im Grenzraum (1)
 - Gesetz zur Änderung des Gleichstellungsgesetzes (5)
 - Gesetz zur Einführung besonderer Regelungen für die Bundeshauptstadt Berlin und zur Änderung kommunal-, kultur- und polizeirechtlicher Vorschriften (3)
 - Gesetz zur Einführung der Landesbank Ostdeutschland (2)
@@ -599,6 +608,8 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - Gesetz zur Veränderung der Verfassung zur Änderung der Verkündungsregeln und zur Einführung eines Verkündungsgesetz (1)
 - GWG (11)
 - GWÜberGVO (3)
+- Haushaltsdurchführungsgesetz 2027/2028 (2)
+- Haushaltsgesetz 2027/2028 (3)
 - Helsinki-Übereinkommen über den Schutz der Meeresumwelt des Ostseegebiets (31)
 - HG 2025/2026 (6)
 - HGLStG (12)
@@ -639,6 +650,8 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - OstSportFG (17)
 - OstTranspIFG (5)
 - OVV-Tarif und Anschlusssicherung (6)
+- Rücklagen- und Fondsneuordnungsgesetz (2)
+- Rücklagenverwendungsgesetz (3)
 - SERO-VO (6)
 - Sicherheitserlass KRITIS 09/2026 (3)
 - SOEOSA (5)
@@ -646,6 +659,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - SOPOS (4)
 - SorbSchulVO (1)
 - SportStFG (2)
+- Staatsprotokollordnung (2)
 - Staatsvertrag zur Änderung des Staatsvertrages über den Norddeutschen Rundfunk und zur Überleitung der in Mecklenburg-Vorpommern belegenen NDR-Strukturen auf den Ostdeutschen Fernsehfunk (3)
 - StAnzO. 2026 Nr. 56 (1)
 - StAnzO. 2026 Nr. 58 (1)
@@ -658,6 +672,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - VwV Abschlussprüfungen POS (2)
 - VwV Bedarf 2026/2027 (3)
 - VwV DDR-Reimport-Kleinkrafträder (1)
+- VwV Ehren- und Musikdienst (2)
 - VwV EOS-Abitur (1)
 - VwV Ethik, Religion und Weltanschauung (2)
 - VwV Produktives Lernen POS (1)
@@ -818,7 +833,7 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-08-31** · Ostdeutsches Sportneuordnungsgesetz, Artikel 12 Absatz 5 und 6 — Einmalige Verlängerung der vorläufigen Anerkennung bestehender Stützpunkte, Leistungszentren und vergleichbarer Einrichtungen durch Allgemeinverfügung um bis zu zwölf Monate. (offen)
 - **2026-09-01** · GWÜberGVO, § 6 Absatz 2 — Mögliche Verlängerung der befristeten Übergangsverordnung durch eine weitere Rechtsverordnung, bevor sie außer Kraft tritt. (offen)
 
-## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (40)
+## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (46)
 
 - **2026-09-21** · Energie- und Wärmevergesellschaftungspaket, Artikel 5 Absatz 1 — Konstituierende Sitzungen der beiden Verwaltungsräte einberufen. (extern-fristgerecht) Die Einberufung gilt als rechtzeitig erfolgt. Daraus ergeben sich keine Sitzungstermine, Besetzungen oder Bestellungen. Für die Landesenergiewerke Ost ist die Tätigkeit der Organe belegt.
 - **2026-10-29** · OGVBl. 2026 Nr. 80, Artikel 2 § 1 Abs. 1, PDF S. 32; Artikel 12 — Erstes Zusammentreten der Staatsplankommission. (extern-fristgerecht) Auslöser: Inkrafttreten am 15.10.2026. Die organisatorische Vorbereitung und Beratung gelten als fristgerecht. Kein Datum, keine Besetzung und kein Beschluss abgeleitet.
@@ -844,8 +859,13 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-01-14** · OGVBl. 2026 Nr. 109, § 2 Absatz 2 Satz 1, § 8 Absatz 3 — Äußerste Frist für die Feststellbarkeit beider Ergebnisse der Erstwahl der Ostdeutschen Rohstoffwerke. (termin) Auslöser: Geltung ab 17. Dezember 2026. Maßgeblicher Wahltag mit Auszählung und Unterrichtung ist der 4. Januar nach StAnzO. Nr. 85 Nummer 6.
 - **2027-01-14** · StAnzO. 2026 Nr. 83, Abschnitt III — Wahlvorschläge ab dem Tag nach der jeweiligen örtlichen Bekanntmachung bis 14. Januar 2027 um 18 Uhr beim Vorsitz des zuständigen Wahlausschusses einreichen. (termin) Auslöser: Tag nach der jeweiligen örtlichen Bekanntmachung. Maßgeblich ist der Eingang.
 - **2027-01-21** · LEW-Gesetz, § 9 Absatz 2 — Gesonderte Genehmigung der Satzung der Landesenergiewerke Ost. (extern-fristgerecht) Die Satzung der Landesenergiewerke Ost ist am 16. Dezember bekannt gemacht und gilt seit 17. Dezember 2026 (StAnzO. Nr. 68). Die gesonderte Genehmigung nach § 9 Absatz 2 gilt als rechtzeitig erteilt. Ein Urkundendatum folgt daraus nicht.
+- **2027-03-01** · Bezirksfinanzausgleichsverordnung, § 2 und § 4 — Übertragene Aufgaben mit Rechtsgrundlagen, Fallzahlen und notwendigem Nettoaufwand melden. (extern-fristgerecht · wirksam ab 2026-12-23) Auslöser: Bis 1. März jedes Ausgleichsjahres, 2027 frühestens einen Monat nach Inkrafttreten. Örtliche Zuarbeit nach der internen Verfahrensannahme. Keine Festsetzung und kein Zahlungsbeleg.
 - **2027-04-01** · StAnzO. 2026 Nr. 84, Nummer 1 — Erste regelmäßige Neubewertung für die Jahreswerte 2026. (termin · wirksam ab 2027-01-01) Auslöser: Erstbestimmung am 17. Dezember 2026. Sonderregeln für Inbetriebnahme und wesentliche Erweiterungen bleiben unberührt.
+- **2028-12-31** · Haushaltsdurchführungsgesetz 2027/2028, § 6 — Außerkrafttreten des Haushaltsdurchführungsgesetzes mit Ablauf des 31. Dezember 2028. (termin · wirksam ab 2026-12-22) Auslöser: Mit Jahresende.
+- **2028-12-31** · Rücklagenverwendungsgesetz, § 9 Absatz 3 — Ende der Freigabemöglichkeit nach § 5. (termin · wirksam ab 2027-01-01) Auslöser: Bis 31. Dezember 2028.
 - Ostdeutsche Staatsverfassung, Artikel 12b Absatz 3 — Gesetz über den Schutz kritischer Infrastruktur, Resilienz und kasernierte Einheiten der Landespolizei. (erfuellt) OGVBl. 2026 Nr. 94 erfüllt den Gesetzgebungsauftrag. § 3 Absatz 2 gilt seit 14. November 2026, das übrige Gesetz ab 1. Januar 2027. Die Verordnung (OGVBl. Nr. 111) gilt seit 17. Dezember 2026. StAnzO. Nr. 84 dokumentiert die Erstbestimmung vom selben Tag. Registrierung, Risikoanalyse und Resilienzplan bleiben eigene Pflichten. Die Befugnis zu kasernierten Einheiten ist für die Grenzpolizei durch OGVBl. 2026 Nr. 50 konkretisiert. Andere Einheiten sind nicht vorgeschrieben.
+- Gesetz zum Abkommen zwischen dem Freistaat Ostdeutschland und der Republik Polen über die grenzüberschreitende Zusammenarbeit im Grenzraum, Artikel 2 Absatz 2 — Bekanntmachung des Tages, an dem das Abkommen mit der Republik Polen nach seinem Artikel 23 Absatz 1 in Kraft tritt, im Gesetz- und Verordnungsblatt. (erfuellt) Bekanntmachung am 21. Dezember 2026. Der Notifikationsaustausch am 24. März und das Inkrafttreten am 1. Mai bleiben unverändert.
+- Gesetz zum Abkommen zwischen dem Freistaat Ostdeutschland und der Tschechischen Republik über die grenzüberschreitende Zusammenarbeit im Grenzraum, Artikel 2 Absatz 2 — Bekanntmachung des Tages, an dem das Grenzraumabkommen mit der Tschechischen Republik nach seinem Artikel 20 Absatz 1 in Kraft tritt, im Gesetz- und Verordnungsblatt (erfuellt) Bekanntmachung am 21. Dezember 2026. Der Notifikationsaustausch am 24. März und das Inkrafttreten am 1. Mai bleiben unverändert.
 - LEW-Gesetz, § 6 Absatz 2 und 3 — Der Verwaltungsrat wird mit Vertreter:innen des Freistaates, der Bezirke, der Kommunen, der Beschäftigten und mit sachkundigen Personen besetzt. Die Stimmenmehrheit liegt bei Freistaat und kommunalen Körperschaften. (erfuellt) Der bisherige Verwaltungsrat handelt. Die Satzung bestimmt seine Zusammensetzung. Für die Neubildung gilt der gesonderte Auftrag nach § 11.
 - **Vor dem Beschluss** · OstDVG, § 12 Absatz 3 — Anhörung der betroffenen Verantwortungsträger und Beteiligung von Vertretungen der Nutzer, Beschäftigten, Menschen mit Behinderungen, gemeinwohlgebundenen Träger sowie der sorbischen Vertretungen vor dem Planbeschluss. (extern-fristgerecht) Der externe Verfahrensschritt gilt zum jeweils erforderlichen Zeitpunkt als erledigt. Ein Beschlussergebnis folgt daraus nicht.
 - OstDVG, § 12 Absatz 5 — Abstimmung des Landesrahmenplans mit anderen übergreifenden Planungen des Freistaates; der Plan ist fachliche Grundlage eines bestehenden Gesellschafts- und Wirtschaftsplans. (extern-fristgerecht) Der externe Verfahrensschritt gilt zum jeweils erforderlichen Zeitpunkt als erledigt. Ein Beschlussergebnis folgt daraus nicht.
@@ -860,3 +880,4 @@ Rechtsstand 2026-12-17. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **Innerhalb von 30 Tagen nach der ersten Sitzung** · OGVBl. 2026 Nr. 80, Artikel 2 § 3 Absatz 3 — Ausgangsanalyse und Orientierungsdokument für den ersten Plan vorbereiten. (extern-fristgerecht) Auslöser: Erste Sitzung der Staatsplankommission. Die Planvorbereitung gilt als abgeschlossen. Kein konkretes Sitzungsdatum abgeleitet.
 - **Stellungnahmen und Konsultation jeweils mindestens vier Wochen, teilweise gleichzeitig möglich. Zwischen Zuleitung und Stellungnahme des Staatswirtschaftsrates sollen mindestens vierzehn Tage liegen.** · OGVBl. 2026 Nr. 80, Artikel 2 § 3 Absätze 5 bis 7 und 10 — Beteiligung, öffentliche Konsultation, Anhörung des Staatswirtschaftsrats, Vorberatung und vorbereitende Prüfungen zum ersten Plan. (extern-fristgerecht) Auslöser: Aufstellung des ersten Plans. Anhörung zu Orientierungsdokument und Planentwurf, Vorberatung und vorbereitende Prüfungen sind abgeschlossen. Die erforderlichen Vorläufe sind berücksichtigt.
 - **unverzüglich** · OGVBl. 2026 Nr. 109, § 2 Absatz 1 Satz 1 — Wahlleitung und Stellvertretung für die erste Verwaltungsratswahl der Ostdeutschen Rohstoffwerke unverzüglich bestellen. (extern-fristgerecht) Auslöser: Geltung ab 17. Dezember 2026. Die Wahlleitung handelt nach StAnzO. Nr. 85. Organisation und Feiertagsdienst gelten als gesichert. Einzelne Personen und Bestellungsdaten werden daraus nicht abgeleitet.
+- Haushaltsbegleitgesetz 2027/2028, Artikel 4, §§ 22d und 22e OstFAG — Näheres zur Verteilung und zum Ausgleich durch Rechtsverordnung regeln. (erfuellt · wirksam ab 2026-12-22) Auslöser: Ab Inkrafttreten. OGVBl. 2026 Nr. 127, §§ 1 bis 4. Wirksam ab 23. Dezember 2026.

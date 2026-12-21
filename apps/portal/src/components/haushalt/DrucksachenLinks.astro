@@ -1,5 +1,8 @@
 ---
-import { getBudgetDataUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import Haushaltsbeilage from '@ostrecht/shared/components/Haushaltsbeilage.astro';
+import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
+import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getBudgetDataUrl, getBudgetPeriodPageUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { dokumentTitel, loadDokumente } from '../../lib/haushalt/snapshot.ts';
 
 interface Props {
@@ -9,11 +12,22 @@ interface Props {
 
 const { periode, dateien } = Astro.props;
 const dokumente = loadDokumente(periode).filter((d) => d.drucksache && dateien.includes(d.datei));
+const plaene = dokumente.map((d) => {
+  if (d.art === 'einzelplan') return 'ep-' + d.datei.slice(-6, -4);
+  if (d.art === 'anlage') return 'anlage-' + Number(d.datei.slice(-6, -4));
+  if (d.art === 'beilage') return 'finanzbeziehungen';
+  return d.art;
+});
 ---
+{periode === haushaltsplan.periode && <>
+  <Haushaltsbeilage dateien={plaene} />
+  {dateien.includes('Haushaltsgesetz.pdf') && <p><a href={getNormUrl(haushaltsplan.normSlug)}>Haushaltsgesetz 2027/2028</a>
+    {' · '}<a href={getBudgetPeriodPageUrl(periode, 'downloads') + '#haushaltsplan'}>Verkündeter Haushaltsplan mit allen Anlagen</a></p>}
+</>}
 {dokumente.length > 0 && (
   <ul class="hh-drucksachen" aria-label="Originale der Volkskammer">
     {dokumente.map((d) => <li>
-      <a class="inline-link" href={getBudgetDataUrl(periode, d.datei)} type="application/pdf" download={d.datei}>{dokumentTitel(d)} (PDF)</a>
+      <a class="inline-link" href={getBudgetDataUrl(periode, d.datei)} type="application/pdf" download={d.datei}>{d.art !== 'unterrichtung' && 'Einbringung · '}{dokumentTitel(d)} (PDF)</a>
     </li>)}
   </ul>
 )}

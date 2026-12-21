@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    20
+  ],
+  "targetSlug": "ostdeutsches-krankenhaussicherungsund-rekommunalisierungsfondsgesetz",
+  "targetVersionId": "2026-09-12",
+  "effectiveDate": "2026-09-12",
+  "changeNote": "Ziffer 20. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „des Volkskammer“ ist durch „der Volkskammer“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Berichtspflichten, Transparenz und Unterrichtung der Volkskammer",
+        "label": "§ 18"
+      },
+      "field": "title",
+      "equals": "Berichtspflichten, Transparenz und Unterrichtung der Volkskammer"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Berichtspflichten, Transparenz und Unterrichtung des Volkskammer",
+        "label": "§ 18"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Berichtspflichten, Transparenz und Unterrichtung des Volkskammer",
+      "value": "Berichtspflichten, Transparenz und Unterrichtung der Volkskammer",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 20",
+      "effectiveDate": "2026-09-12"
+    }
+  ]
+}

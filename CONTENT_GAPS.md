@@ -19,12 +19,11 @@ REVOSax-Übernahme in `data/recht/revosax-import-audit/summary.json`.
   Der Zeitraum vom 18. bis 20. August 2026 ist vollständig abgebildet. Bis eine autorisierte
   Darstellung mit der vorgeschriebenen Inschrift vorliegt, zeigt die Meldung den Einsatzort.
 
-## Hoheitszeichenrecht: Ermächtigungsverweis und Fortgeltungsmaßgaben
+## Hoheitszeichenrecht und Fortgeltungsmaßgaben
 
-OGVBl. 2026 Nr. 70, Artikel 2 Absatz 2 (HTML und PDF S. 13), verweist für die neue
-Durchführungsverordnung auf § 17 OHzG. Dieser regelt Ordnungswidrigkeiten; die
-Verordnungsermächtigung steht in § 19. Eine amtliche Berichtigung fehlt. Die Vorschrift verweist
-außerdem pauschal auf die entsprechenden neuen Gesetzesvorschriften. Für eine vollständige
+Der Ermächtigungsverweis in OGVBl. 2026 Nr. 70 Artikel 2 Absatz 2 ist durch Nr. 120 Ziffer 3
+auf § 19 OHzG berichtigt. Offen bleibt die pauschale Bezugnahme auf die entsprechenden neuen
+Gesetzesvorschriften. Für eine vollständige
 Konsolidierung der Hoheitszeichenverordnung fehlen eindeutige Einzelzuordnungen. Bis zur Klärung
 bleibt dieses Ziel gesperrt. Die eindeutig verkündeten Fortgeltungsmaßgaben, die Nichtanwendung
 der Vorschriften über das große Staatswappen und das späteste Außerkrafttreten am 31. Dezember
@@ -33,8 +32,7 @@ der Vorschriften über das große Staatswappen und das späteste Außerkrafttret
 Die Ostdeutsche Hoheitszeichenverordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 114) stützt sich
 auf § 19 OHzG und tritt am 1. Januar 2027 in Kraft; die Hoheitszeichenverordnung tritt damit wie
 vorgesehen mit Ablauf des 31. Dezember 2026 außer Kraft. Die Sperre betrifft deshalb nur noch die
-Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; der Verweis auf § 17 in OGVBl. 2026
-Nr. 70 bleibt unberichtigt.
+Fortgeltungsfassung vom 2. September bis 31. Dezember 2026.
 
 ## Amtliche Wortlautbefunde ohne Berichtigung
 
@@ -89,25 +87,20 @@ jeweils eine amtliche Berichtigung.
 
 - **Nr. 4 (Ostdeutsches Ladenöffnungsgesetz)** — § 3 Absatz 1 Satz 3 lautet „Fällt der Vortag
   des Weihnachtsfestes (24. Dezember) auf einen Werktag, so hat er gleich einen Sonntag geöffnet.“
-  und enthält keine verständliche Regelung (S. 2); ferner „MIlcherzeugnisse“, „Obst und Gemüse und
-  Erzeuger“, „Personallos betrieben Kleinstsupermärkte“, „Warenautomatenoder“ (S. 4) und
-  „Hauptgottestdienstes“ (S. 5).
+  und enthält keine verständliche Regelung (S. 2). Auf S. 4 steht „Obst und Gemüse und Erzeuger“.
 - **Nr. 5 (Kindertagesbetreuungsgesetz)** — in der Neufassung des § 15 Absatz 2 (Artikel 1
-  Nummer 3, S. 3–4) „festzusetze“, „der angemessenen Personalkosten beiträgt“, „in einer Famili“
-  und „§ 90 Absatz 4 Achten Buches“; diese Stellen betreffen die Fassungen vom 27. Januar bis
-  31. Dezember 2026, weil OGVBl. 2026 Nr. 83 § 15 ab 1. Januar 2027 neu fasst. § 18
+  Nummer 3, S. 3–4) steht „der angemessenen Personalkosten beiträgt“. Nr. 83 fasst § 15
+  ab 1. Januar 2027 neu. § 18
   Absatz 1 (Artikel 1 Nummer 5, S. 5) „gewährt das einen Zuschuss“ ohne Subjekt. Artikel 1
   Nummer 4 Buchstabe b (S. 5) streicht in § 17 Absatz 2 die Wörter „durch Elternbeiträge und
   den“; Satz 1 lautet danach „… hat die Gemeinde den Eigenanteil des Trägers nicht gedeckten
   Anteil …“ (es fehlt „durch den“). § 17 Absatz 2 und § 18 Absatz 1 betreffen alle Fassungen ab
   27. Januar 2026.
-- **Nr. 6 (§ 106a des Ostdeutschen Hochschulgesetzes)** — die Überschrift lautet „Vergütung
-  während des Praktisches Jahres“, Absatz 3 „Der Vergütungsanspruch nach Absatz 3 erlischt“
-  (gemeint ist erkennbar Absatz 1), S. 2–3.
+- **Nr. 6 (§ 106a des Ostdeutschen Hochschulgesetzes)** — Absatz 3 nennt „Der Vergütungsanspruch
+  nach Absatz 3 erlischt“ (gemeint ist erkennbar Absatz 1), S. 2–3.
 - **Nr. 7 (Tariftreue- und Vergabegesetz)** — Artikel 1 vergibt § 3 („Allgemeine
   Tariftreuepflicht“, S. 4; „Bau-, Liefer- und Dienstleistungen“, S. 5) und § 8 („Weitere
-  Kriterien“, S. 8; „Nachweise“, S. 9) je zweimal. Artikel 2 Nummer 2 (S. 11) enthält im neuen
-  § 5 Absatz 3 des Ostdeutschen Vergabegesetzes „Abagbe“.
+  Kriterien“, S. 8 und „Nachweise“, S. 9) je zweimal.
 - **Nr. 8 (Ostdeutsches Landesbankgesetz)** — die Paragraphenfolge springt von § 18 (S. 12) auf
   § 20 (S. 13); § 9 Absatz 1 und 5, § 10 Absatz 1 und § 11 Absatz 1 (S. 7–9) verweisen auf
   „§ 19 (Absatz 1) dieses Gesetzes“, der Sache nach vermutlich auf § 18 (Neubildung von
@@ -117,20 +110,14 @@ jeweils eine amtliche Berichtigung.
   (OGVBl. 2024 Nr. II S. 5); Nr. 17 und Artikel 1 der Nr. 9 bezeichnen das am 6. März 2025
   beschlossene und am 12. März 2025 verkündete Änderungsgesetz als „Artikel 1 des Gesetzes vom
   12. März 2025“.
-- **Nr. 9 (Gesetz über Verkündungen und Bekanntmachungen)** — die Klammerbezeichnung lautet
-  „Bekanntmachungs und Verkündungsgesetz - BeVerKüGe“ ohne Ergänzungsbindestrich (S. 2); sie ist
-  so als Kurzbezeichnung geführt.
-- **Nr. 11 (Ostdeutsches Bestattungsgesetz)** — Artikel 1 Nummer 1 (S. 2) bezeichnet das Gesetz
-  als „(Ostdeutsche Bestattungsgesetz – OStBestG)“; Kurzbezeichnung und Abkürzung sind so
-  geführt. § 10 Absatz 3 Satz 3 verweist auf „§ Absatz 4“ ohne Paragraphennummer (S. 7);
+- **Nr. 11 (Ostdeutsches Bestattungsgesetz)** — § 10 Absatz 3 Satz 3 verweist auf
+  „§ Absatz 4“ ohne Paragraphennummer (S. 7).
   Artikel 1 Nummer 6 (S. 6–7) und Nummer 9 (S. 10–11) fassen § 10 zweimal wortgleich neu.
   § 7 Nummer 3 und 4 lauten beide „den Erwerb und das Nutzungsrecht an Grabstätten,“ (S. 3); in
-  § 18 Absatz 6 (S. 8) und § 18c (S. 9–10) stehen Satzteile doppelt. Schreibfehler „Adenkens“,
-  „gemeinden“, „Begräbsniswälder“, „Arsche“, „bekantn“.
+  § 18 Absatz 6 (S. 8) und § 18c (S. 9–10) stehen Satzteile doppelt. Die Kleinschreibung
+  „gemeinden“ bleibt im Wortlaut erhalten.
 - **Nr. 15 (Verordnung über die Nutzung privater mobiler Endgeräte in der Primarstufe)** —
-  Überschrift und Inhaltsverzeichnis lauten „Verordnung des Staatsministerium für Bildung und
-  sportliche Ertüchtigung …“; Titel im Datensatz und im Verkündungseintrag folgen dieser
-  Schreibung. Artikel 4 der Nr. 67 zitiert „Staatsministeriums“. Die Überschrift (S. 2) datiert
+  Die Überschrift (S. 2) datiert
   die Verordnung „vom 1. Januar 2026“, Ausgabe und Ausfertigung („Dresden, den 5. März 2026.“,
   S. 4) den 5. März 2026; Dokumentdatum und Fundstelle folgen der Überschrift, Artikel 4 der
   Nr. 67 übernimmt „vom 1. Januar 2026“. Zwei Artikel tragen die Nummer 3 (Änderung der
@@ -153,13 +140,10 @@ jeweils eine amtliche Berichtigung.
   steht zwischen Nummer 1 und 2 ein Aufzählungsglied ohne Nummer („an Polytechnischen
   Oberschulen in der Sekundarstufe I 20 Schüler je Klasse,“).
 - **Nr. 29 (Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr)** —
-  Artikel 1 Nummer 1 (S. 2) lautet „Ostdeutsche Personennahverkehrsgesetz“; die Kurzbezeichnung
-  ist so geführt. Nummer 4 (S. 2) leitet mit „§ 2 wird wie folgt gefasst:“ drei Einzeländerungen
-  (Buchstaben a bis c) ein; der nach „Nach § 4 wird folgender § 4a eingefügt:“ zitierte Paragraph
-  trägt in Nummer 6 (S. 6) die Bezeichnung „§ 4“. Zur Anwendung siehe „Redaktionsentscheidungen
-  zu Änderungsbefehlen“; der Verkündungsdatensatz bleibt wörtlich. Im zitierten § 3 Absatz 1 Satz 2 (Nummer 5, S. 3) steht „Schienenersonennahverkehr“,
-  in Satz 3 „übrigen Personen- nahverkehr“ mit Trennstrich und Leerzeichen (in der HTML wörtlich
-  so, im PDF am Zeilenende); beides ist quellentreu gespeichert. Artikel 9 Nummer 1 des Gesetzes
+  Artikel 1 Nummer 6 (S. 6) bezeichnet den eingefügten § 4a im Zitat als „§ 4“.
+  Zur Anwendung siehe „Redaktionsentscheidungen zu Änderungsbefehlen“. In § 3 Absatz 1
+  Satz 3 (Nummer 5, S. 3) steht „übrigen Personen- nahverkehr“ mit Trennstrich und Leerzeichen
+  (in der HTML wörtlich so, im PDF am Zeilenende). Artikel 9 Nummer 1 des Gesetzes
   vom 20. Juli 2026 (OGVBl. 2026 Nr. 46) fasst Satz 3 ab 1. August 2026 mit
   „Personennahverkehr“ neu.
 - **Nr. 33 (Weidetier- und Herdenschutzversicherungsgesetz)** — die Paragraphenzählung springt
@@ -177,18 +161,12 @@ jeweils eine amtliche Berichtigung.
   gefasst:“, S. 9–10) steht ohne öffnendes und schließendes Anführungszeichen; ihr Ende ergibt
   sich nur aus dem folgenden Artikel 4 (S. 11). Die Mantelfassung ist mit dem Parserergebnis
   gepflegt, weil der Importer Nr. 36 keiner eindeutigen Bestandsnorm zuordnet.
-- **Nr. 37 (Haushaltsgesetz 2025/2026)** — Artikel 2 Absatz 2 (S. 9) verweist mit „soweit in
-  Absatz 2 nichts anderes bestimmt ist“ auf sich selbst; die abweichende Regel für den
-  Haushaltsplan 2026 steht in Absatz 3. Die Daten folgen der erkennbar gemeinten Regel. Absatz 3
+- **Nr. 37 (Haushaltsgesetz 2025/2026)** — Artikel 2 Absatz 3
   Satz 2 lässt die VwV vorl. HWiF 2026 (OABl. 2025 Nr. 10) „gleichzeitig“ mit dem 1. Januar 2026
   außer Kraft treten, an dem sie nach ihrer Ziffer III erst in Kraft tritt; nach ihrem
   Einleitungssatz gilt sie bis zur Verkündung des Haushaltsgesetzes 2026. Nach Entscheidung der
   Projektleitung vom 18. November 2026 gilt sie als nie in Kraft getreten; bis das Fassungsmerkmal
   besteht (siehe `TODO.md`), führt der Datensatz sie weiter als geltend.
-- **Nr. 39 (Gemeingut-Wohnen-Übergangsverordnung)** — § 3 Absatz 2 Nummer 4 (S. 3) „drei
-  Vertreter:innender Zivilgesellschaft“.
-- **Nr. 43 (Organisationserlass 05/2026)** — Abschnitt II, Schlussteil nach Nummer 4 (S. 3):
-  „werdem“.
 - **Nr. 46 (Kreis- und Bezirksneuordnungsgesetz)** — Artikel 2 beginnt die ablösende Neufassung
   der Bezirksordnung mit zwei Kommata („,,Ostdeutsche Bezirksordnung (BzO)“, S. 14) und schließt
   sie nach § 26 Absatz 2 ohne Anführungszeichen (S. 24). Artikel 6 Nummer 1 Buchstabe b
@@ -198,21 +176,20 @@ jeweils eine amtliche Berichtigung.
   Ausgabe das Justizgesetz „in der Fassung der Bekanntmachung vom 24. November 2000 (SächsGVBl.
   S. 482; 2001 S. 704)“, obwohl es ein Stammgesetz vom 24. November 2000 ist (REVOSax 3393); die
   Adoptionsbelege geben den Wortlaut wieder.
-- **Nr. 47 (Eisenbahn-Neuordnungsgesetz)** — § 26 Absatz 1 des Ostdeutschen
-  Verkehrsvergesellschaftungsgesetzes (S. 33) „(Entschädiugungsbescheid)“. Artikel 4 (S. 38–42)
+- **Nr. 47 (Eisenbahn-Neuordnungsgesetz)** — Artikel 4 (S. 38–42)
   zählt die Änderungsbefehle 1., 2., 3., 3. (HTML gleichlautend); die gespeicherte Fassung des
   Änderungsgesetzes führt die Zählung mit Quellhinweis wörtlich.
 - **Nr. 48 (Boom-Europe-Umsetzungsgesetz)** — im Hochgeschwindigkeitsluftfahrt-Standortgesetz
-  (Artikel 1) § 1 Nummer 2 „angrenzenden Fächen“ (S. 2); die Zählung springt von § 13 auf § 15,
+  (Artikel 1) springt die Zählung von § 13 auf § 15,
   in § 15 von Absatz 2 auf Absatz 4 (S. 7–8).
 - **Nr. 50 (Kasernierte Grenzpolizei)** — § 1 des Kasernierte-Grenzpolizei-Gesetzes (S. 2) hat
-  die Absätze (1), (2) und (6); Absatz 1 schreibt „Grenzssicherheit“ und „,,Kasernierte
+  die Absätze (1), (2) und (6). Absatz 1 schreibt „,,Kasernierte
   Grenzpolizei”“. Artikel 2 Nummer 2 Buchstabe a streicht in § 97 Absatz 1 Nummer 4 OstPVDG nur das
   Wort „und“; die Fassungen vom 21. Juli bis 30. November 2026 führen Nummer 4 ohne Satzzeichen.
-- **Nr. 52 (Sportneuordnungsgesetz)** — Artikel 4 § 1 (S. 23) „Begriffbestimmungen“. Artikel 7
+- **Nr. 52 (Sportneuordnungsgesetz)** — Artikel 7
   (S. 33) bezeichnet das Gesetz über Kindertagesbetreuung in der Fassung der Bekanntmachung „vom
   29. Dezember 2005 (SächsGVBl. 2006 S. 2)“ statt vom 15. Mai 2009 (SächsGVBl. S. 225), lässt die
-  letzte Änderung offen („zuletzt durch …“) und endet mit „geändert::“. Artikel 10 (S. 36) lässt
+  letzte Änderung offen („zuletzt durch …“). Artikel 10 (S. 36) lässt
   die letzte Änderung des Landesbeamtengesetzes offen („zuletzt durch … geändert worden ist“);
   die Konsolidierung setzt mangels ostdeutscher Zwischenänderung auf der übernommenen Fassung zum
   1. November 2023 (REVOSax 13871.15) auf. Die Berichtigung in Nr. 68 betrifft nur Artikel 8;
@@ -229,15 +206,6 @@ jeweils eine amtliche Berichtigung.
   (Nr. 53 S. 18), Artikel 83 Absatz 3 „Behörden die polizeiliche Maßnahmen tätigen unterliegen …“
   ohne Kommata und mit „bedürfen“ (S. 33). Zu Artikel 48 Absatz 1 siehe „Redaktionsentscheidungen
   zu Änderungsbefehlen“.
-- **Nr. 57 (Zweitveröffentlichungspflicht, § 59a des Ostdeutschen Hochschulgesetzes)** — die
-  Überschrift lautet „Zweitveröffenlichungspflicht“, Satz 1 „die iM rahmen der Dienstaufgaben
-  entstanden“ (S. 2); beides steht auch im konsolidierten § 59a ab 20. Juli 2026.
-- **Nr. 58 (SERO-Verordnung)** — das PDF trägt auf dem Deckblatt „Nr. 57“ (ausgegeben 21. Juli
-  2026) und in den Kopfzeilen der S. 2–19 „OGVBl. Nr. 57“ und „20. Juli 2026“; die Nummer 57 führt
-  bereits die Ausgabe zur Zweitveröffentlichungspflicht. Die HTML-Transkription nennt „Nr. 58“
-  und den 21. Juli 2026, Nr. 80 Artikel 10 zitiert „OGVBl. 2026 Nr. 58 S. 2“. Die Überschrift
-  datiert die Verordnung „vom 20. Juli 2026“, die Ausfertigung (S. 19) „Dresden, den 21. Juli
-  2026“. Der Bestand führt die Ausgabe als Nr. 58 und das Dokumentdatum nach der Überschrift.
 - **Nr. 64 (Änderung der Schulordnung Förderschulen)** — in Artikel 1 Nummer 19 (S. 10) steht
   Buchstabe b im Fließtext von Buchstabe a („… ersetzt. b) Absatz 2 wird wie folgt gefasst:“) und
   ist deshalb nicht als eigene Gliederungseinheit gespeichert.
@@ -252,19 +220,13 @@ jeweils eine amtliche Berichtigung.
   den 27. August 2026“, S. 5) den 27. August 2026; die Nummern 7 und 8 berichtigen Verordnungen
   vom 15. und 16. August 2026 (Nr. 64 und 67). Fundstelle und Dokumentdatum folgen der
   Überschrift.
-- **Nr. 71 bis 74 (Gesetze vom 2. September 2026)** — die Datumszeile der Überschrift (jeweils
-  S. 2) lautet nur „vom 2. September“ ohne Jahreszahl. Ausgabedatum, Kopfzeile, Eingangsformel und
-  Ausfertigung („Dresden, den 2. September 2026“) belegen das Jahr; Dokumentdatum und Fundstellen
-  führen den 2. September 2026. In Nr. 71 Artikel 3 (S. 15) ist der eingefügte § 64 Absatz 1a der
+- **Nr. 71** — in Artikel 3 (S. 15) ist der eingefügte § 64 Absatz 1a der
   Haushaltsordnung mit zwei Kommata „,,“ eröffnet und mit „”“ geschlossen.
-- **Nr. 76 (Fünftes Gesetz zur Großen Staatsreform)** — Artikel 5 Nummer 3 ergibt in § 3
-  Absatz 1 Satz 1 OLADG „für den Volkskammer“. Der neu gefasste Artikel 75a Absatz 1 der
+- **Nr. 76 (Fünftes Gesetz zur Großen Staatsreform)** — der neu gefasste Artikel 75a Absatz 1 der
   Staatsverfassung endet mit zwei Punkten, Artikel 83 Absatz 3 ohne Schlusspunkt und mit
   abweichendem Anführungszeichen. Der in Artikel 3 (S. 19) an § 64 Absatz 1a der
   Haushaltsordnung angefügte Satz „Artikel 95a der Ostdeutschen Staatsverfassung bleibt
   unberührt.“ hat kein öffnendes Anführungszeichen.
-- **Nr. 77** — Artikel 5 Nummer 3 Buchstabe a ergibt in der Bezeichnung des § 18 OstKHFondsG
-  „Unterrichtung des Volkskammer“.
 - **Nr. 79 und 81 (Gemeinvermögensschutzgesetz)** — Artikel 3 Nummer 1 der Nr. 81 (S. 12)
   ersetzt nur den Punkt am Ende von § 3 Absatz 1 Nummer 6 durch „und“; das „und“ am Ende der
   Nummer 5 (Nr. 79 S. 5) bleibt stehen. Die Fassung vom 15. Oktober 2026 führt beide.
@@ -272,26 +234,12 @@ jeweils eine amtliche Berichtigung.
   fasst § 8 Absatz 2 Nummer 3 des Gemeingut-Wohnen-Gesetzes mit Schlusspunkt neu, obwohl die
   Aufzählung mit Nummer 4 weitergeht. Das Zitat in Artikel 4 Nummer 1 (S. 37) beginnt mit „,,“
   und schließt mit „”“, ebenso schließt das Zitat in Artikel 10 Nummer 1 (S. 40–41) mit „”“.
-- **Nr. 83 (Gesetz zur Gewährleistung kostenfreier Kindheit und sozialer Teilhabe)** — die
-  Eingangssätze nennen als letzte Änderung in Artikel 2 (S. 10) „Artikel 7 des Gesetzes vom
-  20. Juli 2026 (OGVBl. 2026 Nr. 55)“, in Artikel 4 (S. 15) „Artikel 9 des Gesetzes vom 20. Juli
-  2026 (OGVBl. 2026 Nr. 55)“; gemeint ist das
-  Sportneuordnungsgesetz in Nr. 52 (Artikel 7 S. 33, Artikel 9 S. 35), Nr. 55 hat nur zwei
-  Artikel. Rezepte und Fassungszitate führen Nr. 52.
 - **Nr. 84 (Gesetz zur Neuordnung des Rechnungshofwesens)** — in Artikel 2 Nummer 16 Buchstabe a
   Doppelbuchstabe ii und iii, Nummer 16 Buchstabe b und im neu gefassten § 94 der
   Haushaltsordnung (Nummer 18) schließen die Zitate mit „”“ statt „““ (S. 5).
-- **Nr. 100 (Dienstrecht)** — Artikel 2 und 5 nennen für die Änderung vom 20. Juli 2026 Nr. 55. Die
-  Änderungen stehen in Nr. 52. Die zum 1. Januar 2027 bereits verkündeten Änderungen aus Nr. 83
-  (Hochschulen) und Nr. 99 (Besoldung) bleiben in den jeweiligen gemeinsamen Fassungen erhalten.
-  Artikel 6 (S. 20) zitiert das Rechnungshofgesetz als „OGVBl. Nr. 84 S. 2“ ohne Jahrgang. Die
-  Überschriften der Anhänge auf S. 26 und 30 weichen von der Nummerierung der Änderungsbefehle ab.
 - **Nr. 102 (Mittelstand und Selbständigkeit)** — Artikel 5 Absatz 2 (S. 23) ist ein Übergangssatz
   des Mantelgesetzes und endet trotzdem mit einem schließenden Anführungszeichen ohne öffnendes.
-- **Nr. 106 (Völkerfreundschaft)** — § 5 enthält in beiden Quellen „reöiogiösen“ und
-  „Beauftragte:nund“. Der Wortlaut bleibt erhalten.
-- **Nr. 115 (Volkspolizei-Erreichbarkeitsverordnung)** — in der Eingangsformel (S. 2) fehlt nach
-  „geändert worden ist“ das Komma vor „in Verbindung mit“. § 5 Absatz 2 (S. 4) spricht wie
+- **Nr. 115 (Volkspolizei-Erreichbarkeitsverordnung)** — § 5 Absatz 2 (S. 4) spricht wie
   StAnzO. 2026 Nr. 76 von der „Kontaktperson“; das Volkspolizeiorganisationsgesetz verwendet
   „Kontaktbereichsbeamt:in“.
 - **Nr. 117 (Ostticket-Ausgleichsverordnung)** — die amtliche Kurzbezeichnung schreibt
@@ -467,13 +415,6 @@ Abweichungsentscheidung.
 
 ## Völkerrechtliche Verträge: Bekanntmachung des Inkrafttretens
 
-- **Grenzraumabkommen mit Polen (OVertrBl. 2026 Nr. 2) und Tschechien (OVertrBl. 2026 Nr. 3)** —
-  die nach Artikel 2 Absatz 2 der Zustimmungsgesetze vorgeschriebene Bekanntmachung des
-  Inkrafttretens liegt nicht vor. Der Austausch der Notifikationen am 24. März 2026 ist nur durch
-  die Wissenshub-Klarstellung vom 29. Juli 2026 samt Korrekturvermerk belegt. Nach Entscheidung der
-  Projektleitung vom 18. November 2026 ist das Inkrafttreten am 1. Mai 2026 nach Artikel 23
-  Absatz 1 beziehungsweise Artikel 20 Absatz 1 geführt. Die beiden Bekanntmachungen
-  stehen weiterhin aus. Die spätere Veröffentlichung löst kein erneutes Inkrafttreten aus.
 - **Helsinki-Übereinkommen (OVertrBl. 2026 Nr. 1), Redaktionsentscheidung** — Artikel 2
   Absatz 2 des Zustimmungsgesetzes verlangt, den Tag, an dem das Übereinkommen für den
   Ostdeutschen Freistaat in Kraft tritt, „im Ostdeutschen Gesetzes- und Verordnungsblatt bekannt
@@ -665,20 +606,11 @@ kennt:
   ein § 3a besteht in keiner Fassung. Vermutlich sollte ihn die leere Nummer 3 einfügen. Der
   Verweis ist quellentreu gespeichert.
 
-## Verweise im Gesetz zur Einführung von Hinweisgebermeldestellen (OGVBl. 2026 Nr. 72)
-
-- **Artikel 2 (§ 60a Landkreisordnung) und Artikel 3 (§ 24a Bezirksordnung)** — beide
-  Vorschriften lassen Landkreise und Bezirke Hinweisgeberstellen „nach § 71b Absatz 2 und 3“
-  errichten. Die maßgebliche Ausgabe fügt die Hinweisgeberstellen in Artikel 1 jedoch als § 71h
-  in einen neuen Sechsten Abschnitt der Gemeindeordnung ein; § 71b der Gemeindeordnung regelt die
-  Bundeshauptstadt Berlin. HTML und PDF stimmen überein. Die Verweise werden unverändert
-  wiedergegeben, bis eine amtliche Berichtigung vorliegt.
-
 ## Haushalt 2027/2028: offene Quellenabweichungen
 
 Maßgeblich für die Antragsfassung sind die Drucksachen und ihre Einzelpläne. Der Snapshot
 `data/haushalt/2027-2028/` dokumentiert den Rechenstand gemäß `import-manifest.json`.
-Die Einbringung ist kein Beleg für einen Gesetzesbeschluss oder das Inkrafttreten.
+Die Verkündungsfassung ist in OGVBl. 2026 Nr. 123 mit gesonderter Beilage belegt.
 
 - Unternehmensname beim Vorhaben „Handelsorganisation Ost“: Der Snapshot nennt eine etwaige
   Übernahme von Filialen eines namentlich bezeichneten realen Handelsunternehmens, und zwar in
@@ -695,7 +627,7 @@ Die Einbringung ist kein Beleg für einen Gesetzesbeschluss oder das Inkrafttret
 - Kapitel 09 04 Titel 831 91 (Landesenergiewerke): Die Erläuterung in `titel/09.json` verweist
   noch auf § 8 Absatz 2 HG. Einzelplan 09 und die öffentliche Fassung in `freitexte.json`
   verweisen auf § 11 Absatz 6 des Landesenergiewerke-Gesetzes (OGVBl. 2026 Nr. 101 Artikel 1)
-  und § 10 Absatz 2 des Haushaltsgesetzentwurfs (Drs. 08/49). Der Entwurf erfasst Kredite
+  und § 10 Absatz 2 des Haushaltsgesetzes (OGVBl. 2026 Nr. 123). Die Vorschrift erfasst Kredite
   der Ostdeutschen Energiegesellschaft mbH und ihrer Projektgesellschaften. Eigene Kredite
   der Anstalt und eine Landesbürgschaft sind daraus nicht abzuleiten. Den Rohtext im
   Haushaltsrepo und bei der nächsten Synchronisation den Klassifikationsschlüssel angleichen.
@@ -712,12 +644,8 @@ Die Einbringung ist kein Beleg für einen Gesetzesbeschluss oder das Inkrafttret
 `npm run norms:consolidation:audit` erzeugt `data/recht/consolidation-report.md` mit den offenen
 Zielnormen. Gesperrt ist ein Ziel, für das keine verlässliche Folgefassung entsteht:
 
-- **Hoheitszeichenverordnung** — `blocked-source-conflict`: Artikel 2 Absatz 2 des Besonderen
-  Gesetzes zur Neuregelung des Hoheitszeichenrechts (OGVBl. 2026 Nr. 70) ordnet die Fortgeltung als
-  Vollziehungsverordnung „aufgrund des § 17“ OHzG an, obwohl § 17 Ordnungswidrigkeiten regelt und
-  die Ermächtigung in § 19 steht; die Verweise auf die entsprechenden neuen Vorschriften sind nicht
-  einzeln zuordenbar. Einzelheiten stehen im Abschnitt „Hoheitszeichenrecht: Ermächtigungsverweis
-  und Fortgeltungsmaßgaben“.
+- **Hoheitszeichenverordnung** — Für die historische Fortgeltungsfassung bleibt die Zuordnung
+  der Einzelverweise offen. Siehe „Hoheitszeichenrecht und Fortgeltungsmaßgaben“.
 
 ### Redaktionsentscheidungen zu Änderungsbefehlen
 
@@ -727,6 +655,29 @@ Inhalt eindeutig erkennbar, bleibt er unangewandt. Die Änderungsvorschriften bl
 gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` der Ziele in
 `data/recht/consolidation-sources.json`.
 
+- **OGVBl. 2026 Nr. 124, Artikel 4 Nummer 1 (S. 6–7)** — „Vor der Angabe zu Abschnitt 8
+  wird die folgende Angabe eingefügt“. Die Inhaltsübersicht des Finanzausgleichsgesetzes
+  liegt in der Ausgangsfassung nicht als gesonderter Normtext vor. Nummer 1 Buchstaben a und b
+  werden über die neu eingefügten Gliederungsstellen zu Abschnitt 7a, §§ 22d, 22e und § 35b
+  (Nummern 4 und 6) in der Inhaltsübersicht abgebildet.
+- **OGVBl. 2026 Nr. 128, Artikel 3 Nummer 2 (S. 6)** — Der Befehl für § 27 Absatz 4 ersetzt
+  „Absatz 4 und 5 Satz 1“ durch „Absatz 3“, der für Absatz 5 Satz 1 „Absatz 4 Satz 1
+  Nummer 1 und 2“ durch „Absatz 3 Satz 1 Nummer 1 und 2“. Am 22. Dezember 2026, dem Tag des
+  Inkrafttretens, stehen die Altstellen noch in den Absätzen 6 und 7. Drs. 08/53, Begründung
+  zu Artikel 3, betrifft die Neunummerierung durch Nr. 100 Artikel 2 Nummer 7. Erst ab 1. Januar
+  2027 werden die beiden Verweisungen nach der Umnummerierung in den neuen Absätzen 4 und 5
+  angepasst. Die sachlich anderen Dezemberabsätze bleiben unangetastet. Die Korrektur des
+  neuen Absatzes 6 aus Nr. 100 bleibt erhalten.
+- **OGVBl. 2026 Nr. 128, Artikel 4 und Artikel 5 Absatz 1 (S. 7)** — Die Verordnung „tritt
+  außer Kraft“, soll für die Abwicklung aber „in der an diesem Tag geltenden Fassung“ vom
+  31. Dezember 2026 anwendbar bleiben. Nach Verkündung am 21. Dezember endet die allgemeine
+  Geltung bereits mit Ablauf dieses Tages. Für die begrenzte Abwicklung wird der letzte
+  belegte Wortlaut herangezogen. Bis zum 31. Dezember entstandene Ansprüche bleiben nach
+  Satz 3 unberührt. Für eine allgemeine Zwischenfassung fehlt die Grundlage.
+- **StAnzO. 2026 Nr. 88 und 89** — Die Bedingung für den regulären Dienst nach § 25
+  Staatsprotokollordnung und Abschnitt VI der Verwaltungsvorschrift ist offen. Die
+  Ehren- und Musikdienstverordnung liegt nicht vor. Die Vorbereitung ab 22. Dezember
+  2026 belegt keinen Dienstbeginn am 1. März 2027.
 - **OGVBl. 2026 Nr. 100, Artikel 2 Nummer 7 Buchstabe c, § 27** — „In Absatz 6 werden die Wörter
   ,,Absatz 4 und Absatz 5 Satz 1 finden” durch die Wörter ,,Absatz 3 findet” ersetzt.“ Artikel 2
   Nummer 7 Buchstabe c (OGVBl. 2026 Nr. 100 S. 6) nennt Absatz 6. Vor der Umnummerierung steht der
@@ -741,13 +692,6 @@ gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` de
   Landtag“. In § 57 den Eintrag für Staatssekretär:innen streichen und „beim Sächsischen Landtag“
   durch „bei der Volkskammer“ ersetzen. Der Änderungsbefehl betrifft die einzige Nennung des Landtags
   in § 57. Die Rechtsüberleitung folgt erst nach der Konsolidierung.
-- **OGVBl. 2026 Nr. 100, Artikel 3 Nummer 9 und 10** — „Die Anlagen 5, 6 und 9 erhalten die aus
-  Anhang 1 zu diesem Gesetz ersichtliche Fassung. Nach Anlage 10 werden die Anlagen 11 und 12 in der
-  aus Anhang 2 zu diesem Gesetz ersichtlichen Fassung eingefügt.“ Die Überschriften der Anhänge 1 und
-  2 nennen Artikel 3 Nummer 8 und 9 (OGVBl. 2026 Nr. 100 S. 26 und 30). Die Anlagenbefehle stehen in
-  Nummer 9 und 10 (S. 17). Anhang 1 nach Nummer 9 für die Anlagen 5, 6 und 9 und Anhang 2 nach Nummer
-  10 für die neuen Anlagen 11 und 12 verwenden. Die Befehle benennen alle fünf Anlagen und den
-  jeweiligen Anhang ausdrücklich. Nummer 8 fügt § 94b ein.
 - **OGVBl. 2025 Nr. I (Landesplanungsgesetz, § 19)** — Befehl (Artikel 3 Nummer 1, S. 13): „Im
   § 19 wird „die Landesdirektion Ostdeutschland“ durch „der jeweilige Bezirk“ ersetzt.“
   Abweichung: Die sächsische Ausgangsfassung (REVOSax 17907.5), auf die das Rezept angewandt wird,
@@ -787,14 +731,10 @@ gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` de
   berechtigt, …“. Abweichung: § 40 hat bereits die Absätze 1 bis 5. Auslegung: Der Absatz wird am
   Ende angefügt und als Absatz 6 bezeichnet; sein Wortlaut folgt der Verkündung (Fassung vom
   24. März 2026).
-- **OGVBl. 2026 Nr. 29 (Personennahverkehrsgesetz, §§ 2 und 4a)** — Befehle (Artikel 1):
-  Nummer 4 (S. 2–3) „§ 2 wird wie folgt gefasst:“ mit den Buchstaben a bis c (Änderungen in
-  Absatz 1 Satz 2, Absatz 5 und Absatz 7 Satz 3); Nummer 6 (S. 6) „Nach § 4 wird folgender § 4a
-  eingefügt:“ mit dem Zitat „§ 4 Preisgestaltung“. Abweichung: Nummer 4 enthält keinen
-  Neufassungstext; der eingefügte Paragraph trägt im Zitat die Bezeichnung „§ 4“. Auslegung:
-  Nummer 4 wird als Änderung von § 2 angewandt, die übrigen Teile von § 2 bleiben unverändert; der
-  eingefügte Paragraph wird nach Einleitungssatz und Inhaltsübersicht (Nummer 2 Buchstabe c) als
-  § 4a „Preisgestaltung“ geführt (Fassung vom 24. März 2026).
+- **OGVBl. 2026 Nr. 29 (Personennahverkehrsgesetz, § 4a)** — Artikel 1 Nummer 6 (S. 6)
+  lautet „Nach § 4 wird folgender § 4a eingefügt“, das Zitat aber „§ 4 Preisgestaltung“.
+  Einleitungssatz und Inhaltsübersicht (Nummer 2 Buchstabe c) bestimmen die Anwendung als
+  § 4a „Preisgestaltung“ in der Fassung vom 24. März 2026.
 - **OGVBl. 2026 Nr. 46 (Landkreisordnung, § 75)** — Befehl (Artikel 3 Nummer 7, S. 26): „§ 75 wird
   wie folgt gefasst:“ mit der Überschrift „§ 75 Rechtsaufsichtsbehörden“; Nummer 1 Buchstabe b
   (S. 24) fasst die Angabe zu § 75 in der Inhaltsübersicht. Abweichung: Die Landkreisordnung endet
@@ -866,14 +806,6 @@ gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` de
   für die Bezeichnung bleibt der Befehl unangewandt (Fassung vom 1. September 2026). Die
   Bezeichnung „Ostdeutsche Freie-Träger-Schulverordnung“ folgt aus der allgemeinen
   Rechtsüberleitung.
-- **OGVBl. 2026 Nr. 83 (Kulturpassgesetz, § 10)** — Befehle (Artikel 6 Nummer 7 und 8, S. 19): „In
-  § 10 Nummer 6 wird das Wort „Antragsverfahren“ … ersetzt.“ und „In § 10 Nummer 7 wird die
-  Angabe „§ 5 Absatz 2“ … ersetzt.“ Abweichung: Nach dem amtlichen Blatt der Stammfassung (Nr. 30
-  S. 5–6) zählt § 10 die Nummern 1 bis 7; Nummer 6 und 7 betreffen Datenverarbeitung und
-  zuständige Behörde. Die HTML der Nr. 30 zählt die Liste mit 6. bis 12.; die Befehle entsprechen
-  dieser Zählung. Auslegung: Ersetzt in Nummer 1 („das Antragsverfahren,“) und Nummer 2 („Art
-  und Weise des Nachweises nach § 5 Absatz 2,“), den einzigen Stellen mit diesen Angaben (Fassung
-  vom 1. Januar 2027).
 - **OVertrBl. 2026 Nr. 4 (NDR-Staatsvertrag, § 49 Absatz 4)** — Befehl (Artikel 1 Absatz 1
   Nummer 1, S. 2): „In allen Bestimmungen, in denen Mecklenburg-Vorpommern als Vertragsland
   genannt oder berücksichtigt wird, wird die Nennung gestrichen.“; Absatz 2: „Die konkreten

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T14:51:32.911Z",
+  "generatedAt": "2026-12-21T22:19:53.295Z",
   "baselineSnapshotDate": "2023-11-01",
   "counts": {
-    "recognizedAmendmentActs": 104,
-    "recognizedTargetNorms": 151,
-    "completeTargetNorms": 150,
+    "recognizedAmendmentActs": 107,
+    "recognizedTargetNorms": 158,
+    "completeTargetNorms": 157,
     "blockedSourceConflicts": 1,
     "missingPrimarySources": 0
   },
@@ -103,6 +103,16 @@
     {
       "amendmentAct": "rohstoffwirtschafts-neuordnungsgesetz",
       "candidate": "Ostdeutschen Landesbankgesetzes",
+      "evidence": "Gliederungsüberschrift"
+    },
+    {
+      "amendmentAct": "ruecklagen-und-fondsneuordnungsgesetz",
+      "candidate": "Versorgungsfondsgesetzes Ost",
+      "evidence": "Gliederungsüberschrift"
+    },
+    {
+      "amendmentAct": "ruecklagen-und-fondsneuordnungsgesetz",
+      "candidate": "Generationenfondsgesetzes Ost",
       "evidence": "Gliederungsüberschrift"
     },
     {
@@ -402,7 +412,14 @@
           "targetEffectiveDate": "2026-10-15"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-09-12",
         "2026-10-15"
@@ -514,6 +531,41 @@
       "correctionActs": [],
       "effectiveDates": [
         "2027-02-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "verordnung-des-ostdeutschen-staatsministeriums-der-finanzen-ueber-die-zufuehrungen-an-den",
+      "title": "Generationenfonds-Zuführungsverordnung",
+      "aliases": [
+        "Generationenfonds-Zuführungsverordnung",
+        "Verordnung des Ostdeutschen Staatsministeriums der Finanzen über die Zuführungen an den Generationenfonds des Freistaates Ostdeutschland"
+      ],
+      "revosaxLawId": "12656",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/12656.4",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2023-01-01",
+      "sourceValidTo": "2024-12-31",
+      "sourceSha256": "52b410761bde8e73b750ebc0757754f592767e62a995a0c4d11738c95a60bdd5",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "verordnung-des-ostdeutschen-staatsministeriums-der-finanzen-ueber-die-zufuehrungen-an-den",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "ruecklagen-und-fondsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung der Rücklagen, Sondervermögen und Versorgungsfonds",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-01"
       ],
       "status": "complete",
       "problems": [],
@@ -733,21 +785,7 @@
       "sourceValidTo": null,
       "sourceSha256": null,
       "historicalNonConsolidatable": false,
-      "editorialResolutions": [
-        {
-          "id": "kulturpass-paragraf-10-nummern-2026",
-          "status": "resolved-source-conflict",
-          "decisionDate": "2026-11-18",
-          "issue": "Artikel 6 Nummer 7 und 8 des Gesetzes vom 14. Oktober 2026 (OGVBl. 2026 Nr. 83 S. 19) ändern „§ 10 Nummer 6“ und „§ 10 Nummer 7“. Nach dem amtlichen Blatt der Stammfassung (OGVBl. 2026 Nr. 30 S. 5–6) zählt § 10 die Nummern 1 bis 7; Nummer 6 und 7 betreffen dort die Datenverarbeitung und die zuständige Behörde.",
-          "publishedText": "7. In § 10 Nummer 6 wird das Wort „Antragsverfahren“ durch die Wörter „Verfahren der Feststellung der Anspruchsvoraussetzungen und der Freischaltung“ ersetzt. 8. In § 10 Nummer 7 wird die Angabe „§ 5 Absatz 2“ durch die Angabe „§ 5 Absatz 3“ ersetzt.",
-          "resolvedApplication": "Die Ersetzungen werden in § 10 Nummer 1 („das Antragsverfahren,“) und Nummer 2 („Art und Weise des Nachweises nach § 5 Absatz 2,“) vorgenommen, den einzigen Stellen, an denen die zu ersetzenden Angaben stehen.",
-          "rationale": "Entscheidung der Projektleitung vom 18. November 2026: Ein Änderungsbefehl, der nicht wörtlich auf die Vorfassung passt, wird nach seinem erkennbar gemeinten Inhalt angewandt und dokumentiert.",
-          "evidence": [
-            "Gesetze/OGVBl. 2026 Nr. 30.pdf",
-            "Gesetze/OGVBl. 2026 Nr. 83.pdf"
-          ]
-        }
-      ],
+      "editorialResolutions": [],
       "existingStemNormSlug": "ostdeutsches-kulturpassgesetz",
       "enactingActs": [
         {
@@ -768,7 +806,14 @@
           "targetEffectiveDate": "2027-01-01"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-verweisungen-fundstellen-2026",
+          "title": "Berichtigung von Verweisungen, Fundstellen und Gliederungsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2027-01-01"
       ],
@@ -835,12 +880,13 @@
           "id": "personennahverkehr-paragrafen-2-und-4a-2026",
           "status": "resolved-source-conflict",
           "decisionDate": "2026-11-18",
-          "issue": "Artikel 1 des Gesetzes vom 23. März 2026 (OGVBl. 2026 Nr. 29) leitet in Nummer 4 (S. 2) mit „§ 2 wird wie folgt gefasst:“ ein, enthält aber nur drei Einzeländerungen (Buchstaben a bis c) und keinen Neufassungstext. Nummer 6 (S. 6) ordnet die Einfügung eines § 4a nach § 4 an; der zitierte Paragraph trägt die Bezeichnung „§ 4“.",
-          "publishedText": "4. § 2 wird wie folgt gefasst: a. In Absatz 1 Satz 2 … b. In Absatz 5 … c. In Absatz 7 Satz 3 … 6. Nach § 4 wird folgender § 4a eingefügt: „§ 4 Preisgestaltung (1) …“",
-          "resolvedApplication": "Nummer 4 wird als Änderung von § 2 angewandt: Die Buchstaben a bis c werden in Absatz 1 Satz 2, Absatz 5 und Absatz 7 Satz 3 umgesetzt, die übrigen Teile von § 2 bleiben unverändert. Der nach Nummer 6 eingefügte Paragraph wird nach § 4 als § 4a „Preisgestaltung“ geführt, wie es der Einleitungssatz und die Inhaltsübersicht nach Nummer 2 Buchstabe c bestimmen.",
+          "issue": "Artikel 1 Nummer 6 OGVBl. 2026 Nr. 29 S. 6 ordnet die Einfügung eines § 4a nach § 4 an. Das Zitat nennt § 4. Nummer 4 ist durch Nr. 120 Ziffer 1 klargestellt.",
+          "publishedText": "6. Nach § 4 wird folgender § 4a eingefügt: „§ 4 Preisgestaltung (1) …“",
+          "resolvedApplication": "Der eingefügte Paragraph wird nach Einleitungssatz und Inhaltsübersicht (Nummer 2 Buchstabe c) als § 4a „Preisgestaltung“ geführt.",
           "rationale": "Entscheidung der Projektleitung vom 18. November 2026: Ein Änderungsbefehl, der nicht wörtlich auf die Vorfassung passt, wird nach seinem erkennbar gemeinten Inhalt angewandt und dokumentiert.",
           "evidence": [
-            "Gesetze/OGVBl. 2026 Nr. 29.pdf"
+            "Gesetze/OGVBl. 2026 Nr. 29.pdf",
+            "Gesetze/OGVBl. 2026 Nr. 120.pdf"
           ]
         }
       ],
@@ -872,7 +918,20 @@
           "targetEffectiveDate": "2026-08-01"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        },
+        {
+          "slug": "berichtigung-verweisungen-fundstellen-2026",
+          "title": "Berichtigung von Verweisungen, Fundstellen und Gliederungsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-03-24",
         "2026-07-21",
@@ -1094,7 +1153,8 @@
       "canonicalSlug": "versorgungsfondsgesetz-ost",
       "title": "Gesetz über den Versorgungsfonds Ost",
       "aliases": [
-        "Gesetz über den Versorgungsfonds Ost"
+        "Gesetz über den Versorgungsfonds Ost",
+        "Versorgungsfondsgesetz Ost"
       ],
       "revosaxLawId": null,
       "baselineUrl": null,
@@ -1114,9 +1174,20 @@
           "typeCorrectionNeeded": false
         }
       ],
-      "amendmentActs": [],
+      "amendmentActs": [
+        {
+          "slug": "ruecklagen-und-fondsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung der Rücklagen, Sondervermögen und Versorgungsfonds",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
       "correctionActs": [],
-      "effectiveDates": [],
+      "effectiveDates": [
+        "2027-01-01"
+      ],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -1125,6 +1196,7 @@
       "canonicalSlug": "generationenfondsgesetz-ost",
       "title": "Gesetz über den Zukunfts- und Generationenfonds Ost",
       "aliases": [
+        "Generationenfondsgesetz Ost",
         "Gesetz über den Zukunfts- und Generationenfonds Ost"
       ],
       "revosaxLawId": null,
@@ -1145,9 +1217,20 @@
           "typeCorrectionNeeded": false
         }
       ],
-      "amendmentActs": [],
+      "amendmentActs": [
+        {
+          "slug": "ruecklagen-und-fondsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung der Rücklagen, Sondervermögen und Versorgungsfonds",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
       "correctionActs": [],
-      "effectiveDates": [],
+      "effectiveDates": [
+        "2027-01-01"
+      ],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -1234,6 +1317,68 @@
           "slug": "einfuehrung-polizeidigitalisierungsgesetz",
           "title": "Gesetz zur Digitalisierung der Volkspolizei des Freistaates Ostdeutschland",
           "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "haushaltsdurchfuehrungsgesetz-2027-2028",
+      "title": "Gesetz über die Durchführung des Haushalts 2027/2028",
+      "aliases": [
+        "Gesetz über die Durchführung des Haushalts 2027/2028"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "haushaltsdurchfuehrungsgesetz-2027-2028",
+      "enactingActs": [
+        {
+          "slug": "haushaltsbegleitgesetz-2027-2028",
+          "title": "Gesetz zur Begleitung des Doppelhaushalts 2027/2028",
+          "effectiveDate": "2026-12-22",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "finanzausgleichsmassengesetz-2027-2028",
+      "title": "Gesetz über die Festsetzung der Finanzausgleichsmassen in den Jahren 2027 und 2028",
+      "aliases": [
+        "Gesetz über die Festsetzung der Finanzausgleichsmassen in den Jahren 2027 und 2028"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "finanzausgleichsmassengesetz-2027-2028",
+      "enactingActs": [
+        {
+          "slug": "haushaltsbegleitgesetz-2027-2028",
+          "title": "Gesetz zur Begleitung des Doppelhaushalts 2027/2028",
+          "effectiveDate": "2026-12-22",
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false
         }
@@ -1503,7 +1648,14 @@
           "targetEffectiveDate": "2026-10-15"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-09-12",
         "2026-10-15"
@@ -2022,6 +2174,37 @@
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
     },
     {
+      "canonicalSlug": "ruecklagenverwendungsgesetz",
+      "title": "Gesetz über die Überleitung und Verwendung staatlicher Rücklagen und Sondervermögen",
+      "aliases": [
+        "Gesetz über die Überleitung und Verwendung staatlicher Rücklagen und Sondervermögen"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "ruecklagenverwendungsgesetz",
+      "enactingActs": [
+        {
+          "slug": "ruecklagen-und-fondsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung der Rücklagen, Sondervermögen und Versorgungsfonds",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
       "canonicalSlug": "ostdeutsches-vergabegesetz",
       "title": "Gesetz über die Vergabe öffentlicher Aufträge im Freistaat Ostdeutschland",
       "aliases": [
@@ -2057,7 +2240,14 @@
           "targetEffectiveDate": "2026-12-15"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-02-01",
         "2026-12-15"
@@ -2177,7 +2367,14 @@
           "targetEffectiveDate": "2026-09-12"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-09-12"
       ],
@@ -2266,7 +2463,14 @@
           ]
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-01-27",
         "2026-07-21",
@@ -2533,6 +2737,37 @@
       "effectiveDates": [
         "2026-12-01"
       ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "ergaenzungsbesoldungsgesetz",
+      "title": "Gesetz zur Berechnung der ergänzenden Besoldung in der Besoldungsordnung O",
+      "aliases": [
+        "Gesetz zur Berechnung der ergänzenden Besoldung in der Besoldungsordnung O"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "ergaenzungsbesoldungsgesetz",
+      "enactingActs": [
+        {
+          "slug": "dienstrechtliches-begleitgesetz-2027-2028",
+          "title": "Gesetz zur Ergänzung des öffentlichen Dienstrechts zum Doppelhaushalt 2027/2028",
+          "effectiveDate": "2026-12-22",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
       "status": "complete",
       "problems": [],
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
@@ -2936,7 +3171,14 @@
           "targetEffectiveDate": "2026-09-12"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-09-12"
       ],
@@ -3346,7 +3588,14 @@
           "targetEffectiveDate": "2026-10-15"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-10-15"
       ],
@@ -3412,13 +3661,20 @@
           "targetEffectiveDate": "2026-09-02"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-verweisungen-fundstellen-2026",
+          "title": "Berichtigung von Verweisungen, Fundstellen und Gliederungsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-09-02"
       ],
       "status": "blocked-source-conflict",
       "problems": [
-        "Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts ordnet eine Fortgeltung unter Maßgaben an, verweist für die Durchführungsverordnung jedoch auf § 17 OHzG (Ordnungswidrigkeiten) statt auf die Verordnungsermächtigung in § 19. Auch die Verweise auf entsprechende neue Vorschriften werden nicht einzeln zugeordnet. Die unstreitige Nichtanwendung der Regeln über das große Staatswappen und die Höchstfrist 31. Dezember 2026 sind als Anwendungshinweis erfasst; eine vollständig konsolidierte Fassung wird bis zur Quellenklärung nicht erzeugt. Die Sperre betrifft nur die Fortgeltungsfassung vom 2. September bis 31. Dezember 2026; ab 1. Januar 2027 gilt die auf § 19 OHzG gestützte Ostdeutsche Hoheitszeichenverordnung (OGVBl. 2026 Nr. 114).",
+        "Artikel 2 Absatz 2 der Nr. 70 enthält nach Berichtigung durch OGVBl. 2026 Nr. 120 Ziffer 3 den richtigen Verweis auf § 19 OHzG. Die pauschale Verweisung auf entsprechende neue Vorschriften enthält weiterhin keine Einzelzuordnung. Bis zum 31. Dezember 2026 ist nur die Fortgeltung unter den veröffentlichten Maßgaben gesichert. Ab 1. Januar 2027 gilt die neue Verordnung aus Nr. 114.",
         "Fassungsfolge ist nicht vollständig oder besitzt lückenhafte Intervalle."
       ],
       "nextAction": "Quellenkonflikt fachlich klären; bis dahin keine Konsolidierung."
@@ -3458,7 +3714,14 @@
           "targetEffectiveDate": "2026-12-01"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-12-01"
       ],
@@ -3784,6 +4047,12 @@
           "title": "Berichtigung verschiedener Verkündungen",
           "publicationDate": "2026-08-27",
           "detectedType": "berichtigung"
+        },
+        {
+          "slug": "berichtigung-verweisungen-fundstellen-2026",
+          "title": "Berichtigung von Verweisungen, Fundstellen und Gliederungsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
         }
       ],
       "effectiveDates": [
@@ -3823,7 +4092,14 @@
           "targetEffectiveDate": "2026-02-01"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-02-01"
       ],
@@ -4096,7 +4372,14 @@
           "targetEffectiveDate": "2026-10-01"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-03-25",
         "2026-08-01",
@@ -4175,6 +4458,22 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-10-15"
+        },
+        {
+          "slug": "haushaltsbegleitgesetz-2027-2028",
+          "title": "Gesetz zur Begleitung des Doppelhaushalts 2027/2028",
+          "effectiveDate": "2026-12-22",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-22"
+        },
+        {
+          "slug": "ruecklagen-und-fondsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung der Rücklagen, Sondervermögen und Versorgungsfonds",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
         }
       ],
       "correctionActs": [],
@@ -4182,7 +4481,62 @@
         "2026-01-27",
         "2026-09-03",
         "2026-09-12",
-        "2026-10-15"
+        "2026-10-15",
+        "2026-12-22",
+        "2027-01-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "ostdeutsche-jubilaeumszuwendungsverordnung",
+      "title": "Sächsische Jubiläumszuwendungsverordnung",
+      "aliases": [
+        "Ostdeutsche Jubiläumszuwendungsverordnung",
+        "Sächsische Jubiläumszuwendungsverordnung",
+        "Verordnung der Ostdeutschen Staatsregierung über die Gewährung von Jubiläumszuwendungen an Beamte"
+      ],
+      "revosaxLawId": "18273",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/18273.1",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2019-07-13",
+      "sourceValidTo": "2023-12-31",
+      "sourceSha256": "41622a7c7b46782b14dfdca4b67c1ca5c16f8a53cc4f6eed975db3be12cb9c1b",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [
+        {
+          "id": "dbg-2026-abwicklung",
+          "status": "resolved-source-conflict",
+          "decisionDate": "2026-12-21",
+          "issue": "Artikel 4 DBG (OGVBl. 2026 Nr. 128 S. 7) hebt die Verordnung bereits zum 22. Dezember auf und nimmt auf eine dann nicht mehr allgemein geltende Fassung Bezug.",
+          "publishedText": "Die Ostdeutsche Jubiläumszuwendungsverordnung vom 25. Juni 2019 (SächsGVBl. S. 532, 534) tritt außer Kraft. Für die Abwicklung der bis zum 31. Dezember 2026 gewährten Jubiläumszuwendungen bleibt sie in der an diesem Tag geltenden Fassung anwendbar. Bis zu diesem Tag entstandene Ansprüche bleiben unberührt.",
+          "resolvedApplication": "Letzter allgemeiner Geltungstag ist der 21. Dezember. Die Abwicklungsregel für bis 31. Dezember gewährte Zuwendungen und die Sicherung entstandener Ansprüche bleiben gesondert erhalten. Die Bezugnahme auf eine an diesem Tag geltende Fassung ist widersprüchlich.",
+          "rationale": "Artikel 5 Absatz 1 verschiebt die Aufhebung nicht. Artikel 4 bestimmt weder eine neue Fassung noch eine allgemeine Fortgeltung. Die Änderungen nach Nr. 100 zum Jahreswechsel bleiben selbständig.",
+          "evidence": [
+            "Gesetze/OGVBl. 2026 Nr. 128.html",
+            "Gesetze/OGVBl. 2026 Nr. 128.pdf",
+            "Gesetze/OGVBl. 2026 Nr. 100.html",
+            "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+            "content/haushalt/2027-2028/drucksachen/Dienstrechtliches-Begleitgesetz.pdf"
+          ]
+        }
+      ],
+      "existingStemNormSlug": "ostdeutsche-jubilaeumszuwendungsverordnung",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "dienstrechtliches-begleitgesetz-2027-2028",
+          "title": "Gesetz zur Ergänzung des öffentlichen Dienstrechts zum Doppelhaushalt 2027/2028",
+          "effectiveDate": "2026-12-22",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-22"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2026-12-22"
       ],
       "status": "complete",
       "problems": [],
@@ -4324,6 +4678,12 @@
           "slug": "berichtigung-verschiedener-verkuendungen-2026",
           "title": "Berichtigung verschiedener Verkündungen",
           "publicationDate": "2026-08-27",
+          "detectedType": "berichtigung"
+        },
+        {
+          "slug": "berichtigung-verweisungen-fundstellen-2026",
+          "title": "Berichtigung von Verweisungen, Fundstellen und Gliederungsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
           "detectedType": "berichtigung"
         }
       ],
@@ -4516,6 +4876,23 @@
             "data/recht/sources/revosax/landesbeamtengesetz/13871.15.html",
             "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
           ]
+        },
+        {
+          "id": "dbg-2026-beforderung",
+          "status": "resolved-source-conflict",
+          "decisionDate": "2026-12-21",
+          "issue": "Artikel 3 Nummer 2 DBG (OGVBl. 2026 Nr. 128 S. 6–7) gilt ab 22. Dezember. Die genannten Textstellen stehen im Dezember noch in § 27 Absatz 6 und 7.",
+          "publishedText": "2. § 27 wird wie folgt geändert: a) In Absatz 4 wird die Angabe „Absatz 4 und 5 Satz 1“ durch die Angabe „Absatz 3“ ersetzt. b) In Absatz 5 Satz 1 wird die Angabe „Absatz 4 Satz 1 Nummer 1 und 2“ durch die Angabe „Absatz 3 Satz 1 Nummer 1 und 2“ ersetzt.",
+          "resolvedApplication": "Die Dezemberabsätze bleiben unverändert. Erst zum 1. Januar 2027 nach Artikel 2 Nummer 7 der Nr. 100 in den neuen Absätzen 4 und 5 die Verweise auf Absatz 3 bzw. Absatz 3 Satz 1 Nummer 1 und 2 setzen. Der neue Absatz 6 bleibt gemäß dienstrecht-2026-beforderung berichtigt.",
+          "rationale": "Die Begründung zu Drs. 08/53 nennt ausdrücklich den Nachvollzug der geänderten Absatzfolge. Die alten Absätze 4 und 5 haben anderen Inhalt. Das Inkrafttreten nach Artikel 5 Absatz 1 bleibt unberührt.",
+          "evidence": [
+            "Gesetze/OGVBl. 2026 Nr. 128.html",
+            "Gesetze/OGVBl. 2026 Nr. 128.pdf",
+            "Gesetze/OGVBl. 2026 Nr. 100.html",
+            "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+            "content/haushalt/2027-2028/drucksachen/Dienstrechtliches-Begleitgesetz.pdf",
+            "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
+          ]
         }
       ],
       "existingStemNormSlug": "landesbeamtengesetz",
@@ -4530,6 +4907,18 @@
           "targetEffectiveDate": "2026-07-21"
         },
         {
+          "slug": "dienstrechtliches-begleitgesetz-2027-2028",
+          "title": "Gesetz zur Ergänzung des öffentlichen Dienstrechts zum Doppelhaushalt 2027/2028",
+          "effectiveDate": "2026-12-22",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-22",
+          "targetEffectiveDates": [
+            "2026-12-22",
+            "2027-01-01"
+          ]
+        },
+        {
           "slug": "dienstrechtsneuordnungsgesetz",
           "title": "Gesetz zur Neuordnung des öffentlichen Dienstrechts",
           "effectiveDate": "2027-01-01",
@@ -4541,6 +4930,7 @@
       "correctionActs": [],
       "effectiveDates": [
         "2026-07-21",
+        "2026-12-22",
         "2027-01-01"
       ],
       "status": "complete",
@@ -4598,22 +4988,7 @@
       "sourceValidTo": "2023-12-31",
       "sourceSha256": "67f7821240952763b3c1b316fae3f949ce1063cfce669f9617507fdc85a2ee61",
       "historicalNonConsolidatable": false,
-      "editorialResolutions": [
-        {
-          "id": "dienstrecht-2026-besoldungsanlagen",
-          "status": "resolved-source-conflict",
-          "decisionDate": "2026-12-15",
-          "issue": "Die Überschriften der Anhänge 1 und 2 nennen Artikel 3 Nummer 8 und 9 (OGVBl. 2026 Nr. 100 S. 26 und 30). Die Anlagenbefehle stehen in Nummer 9 und 10 (S. 17).",
-          "publishedText": "Die Anlagen 5, 6 und 9 erhalten die aus Anhang 1 zu diesem Gesetz ersichtliche Fassung. Nach Anlage 10 werden die Anlagen 11 und 12 in der aus Anhang 2 zu diesem Gesetz ersichtlichen Fassung eingefügt.",
-          "resolvedApplication": "Anhang 1 nach Nummer 9 für die Anlagen 5, 6 und 9 und Anhang 2 nach Nummer 10 für die neuen Anlagen 11 und 12 verwenden.",
-          "rationale": "Die Befehle benennen alle fünf Anlagen und den jeweiligen Anhang ausdrücklich. Nummer 8 fügt § 94b ein.",
-          "evidence": [
-            "Gesetze/OGVBl. 2026 Nr. 100.html",
-            "Gesetze/OGVBl. 2026 Nr. 100.pdf",
-            "content/normen/ostdeutsches-besoldungsgesetz/versions/2026-12-01.json"
-          ]
-        }
-      ],
+      "editorialResolutions": [],
       "existingStemNormSlug": "ostdeutsches-besoldungsgesetz",
       "enactingActs": [],
       "amendmentActs": [
@@ -4624,6 +4999,14 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-12-01"
+        },
+        {
+          "slug": "dienstrechtliches-begleitgesetz-2027-2028",
+          "title": "Gesetz zur Ergänzung des öffentlichen Dienstrechts zum Doppelhaushalt 2027/2028",
+          "effectiveDate": "2026-12-22",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
         },
         {
           "slug": "dienstrechtsneuordnungsgesetz",
@@ -4642,7 +5025,14 @@
           "targetEffectiveDate": "2027-01-01"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-verweisungen-fundstellen-2026",
+          "title": "Berichtigung von Verweisungen, Fundstellen und Gliederungsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-12-01",
         "2027-01-01"
@@ -4679,7 +5069,14 @@
           "targetEffectiveDate": "2026-01-27"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-01-27"
       ],
@@ -4693,6 +5090,9 @@
       "aliases": [
         "Finanzausgleichsgesetzes für den Freistaat Ostdeutschland",
         "Gesetz über den Finanzausgleich mit den Gemeinden und Landkreisen im Freistaat Ostdeutschland",
+        "Ostdeutsche Finanzausgleichsgesetz",
+        "Ostdeutschen Finanzausgleichsgesetzes",
+        "Ostdeutsches Finanzausgleichsgesetz",
         "Sächsisches Finanzausgleichsgesetz"
       ],
       "revosaxLawId": "5402",
@@ -4702,7 +5102,22 @@
       "sourceValidTo": "2023-12-31",
       "sourceSha256": "9adc6fa29fb15c2e4eecc205fa5f28f651ab86b826462ef2852f958f87c35ddb",
       "historicalNonConsolidatable": false,
-      "editorialResolutions": [],
+      "editorialResolutions": [
+        {
+          "id": "hbg-2026-inhaltsuebersicht",
+          "status": "resolved-source-conflict",
+          "decisionDate": "2026-12-21",
+          "issue": "Artikel 4 Nummer 1 HBG (OGVBl. 2026 Nr. 124 S. 6–7) ergänzt die Inhaltsübersicht. Die Ausgangsfassung führt sie nicht als eigenen Textblock.",
+          "publishedText": "Vor der Angabe zu Abschnitt 8 wird die folgende Angabe eingefügt: „Abschnitt 7a Bezirksfinanzierung § 22d Zuweisungen an die Bezirke § 22e Ausgleich für übertragene Aufgaben der Bezirke“. Nach der Angabe zu § 35a wird die folgende Angabe eingefügt: „§ 35b Verteilung in den Ausgleichsjahren 2027 und 2028“.",
+          "resolvedApplication": "Die neuen Gliederungsstellen nach Nummer 4 und 6 liefern zugleich die Einträge der Inhaltsübersicht nach Nummer 1 Buchstabe a und b.",
+          "rationale": "Die Inhaltsübersicht wird aus den Überschriften der Vorschriften gebildet. Eine weitere Abschrift würde die Einträge verdoppeln.",
+          "evidence": [
+            "Gesetze/OGVBl. 2026 Nr. 124.html",
+            "Gesetze/OGVBl. 2026 Nr. 124.pdf",
+            "content/normen/finanzausgleichsgesetz/versions/2026-08-01.json"
+          ]
+        }
+      ],
       "existingStemNormSlug": "finanzausgleichsgesetz",
       "enactingActs": [],
       "amendmentActs": [
@@ -4713,11 +5128,20 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-08-01"
+        },
+        {
+          "slug": "haushaltsbegleitgesetz-2027-2028",
+          "title": "Gesetz zur Begleitung des Doppelhaushalts 2027/2028",
+          "effectiveDate": "2026-12-22",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2026-12-22"
         }
       ],
       "correctionActs": [],
       "effectiveDates": [
-        "2026-08-01"
+        "2026-08-01",
+        "2026-12-22"
       ],
       "status": "complete",
       "problems": [],
@@ -4755,6 +5179,42 @@
       "correctionActs": [],
       "effectiveDates": [
         "2026-03-24"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "ostdeutsches-generationenfondsgesetz",
+      "title": "Sächsisches Generationenfondsgesetz",
+      "aliases": [
+        "Gesetz über den Generationenfonds des Freistaates Ostdeutschland",
+        "Ostdeutsches Generationenfondsgesetz",
+        "Sächsisches Generationenfondsgesetz"
+      ],
+      "revosaxLawId": "12644",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/12644",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2023-01-01",
+      "sourceValidTo": null,
+      "sourceSha256": "026fdb52b0838d6cd2c305400bc7df31d9957d2cd73aa3b26f73c9333390a19c",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "ostdeutsches-generationenfondsgesetz",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "ruecklagen-und-fondsneuordnungsgesetz",
+          "title": "Gesetz zur Neuordnung der Rücklagen, Sondervermögen und Versorgungsfonds",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-01"
       ],
       "status": "complete",
       "problems": [],
@@ -4894,7 +5354,14 @@
           "targetEffectiveDate": "2027-01-01"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-01-27",
         "2026-07-20",
@@ -6136,7 +6603,14 @@
           "targetEffectiveDate": "2026-10-15"
         }
       ],
-      "correctionActs": [],
+      "correctionActs": [
+        {
+          "slug": "berichtigung-schreibfehler-datumsangaben-2026",
+          "title": "Berichtigung von Schreibfehlern und Datumsangaben im Gesetz- und Verordnungsblatt",
+          "publicationDate": "2026-12-21",
+          "detectedType": "berichtigung"
+        }
+      ],
       "effectiveDates": [
         "2026-10-15"
       ],

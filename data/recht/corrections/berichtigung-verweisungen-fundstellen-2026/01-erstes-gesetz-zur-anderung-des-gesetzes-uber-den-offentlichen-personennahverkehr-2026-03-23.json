@@ -1,0 +1,65 @@
+{
+  "correctionAct": "berichtigung-verweisungen-fundstellen-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    1
+  ],
+  "targetSlug": "erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr",
+  "targetVersionId": "2026-03-23",
+  "effectiveDate": "2026-03-24",
+  "changeNote": "Ziffer 1. In Nummer 29 muss es in Artikel 1 Nummer 4 auf Seite 2 statt „§ 2 wird wie folgt gefasst“ richtig „§ 2 wird wie folgt geändert“ heißen. In Artikel 1 Nummer 6 muss die Überschrift der eingefügten Vorschrift auf Seite 6 richtig „§ 4a Preisgestaltung“ lauten.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "text": "§ 2 wird wie folgt geändert:",
+        "label": "4."
+      },
+      "field": "text",
+      "equals": "§ 2 wird wie folgt geändert:"
+    },
+    {
+      "target": {
+        "type": "paragraph",
+        "label": "§ 4a",
+        "title": "Preisgestaltung"
+      },
+      "field": "label",
+      "equals": "§ 4a"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "§ 2 wird wie folgt gefasst:",
+        "label": "4."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "§ 2 wird wie folgt gefasst:",
+      "value": "§ 2 wird wie folgt geändert:",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 1",
+      "effectiveDate": "2026-03-24"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 4",
+        "title": "Preisgestaltung"
+      },
+      "field": "label",
+      "expectedMatches": 1,
+      "expectedOld": "§ 4",
+      "value": "§ 4a",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 1",
+      "effectiveDate": "2026-03-24"
+    }
+  ]
+}

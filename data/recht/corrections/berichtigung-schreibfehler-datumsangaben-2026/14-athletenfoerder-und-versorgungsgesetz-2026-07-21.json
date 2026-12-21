@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    14
+  ],
+  "targetSlug": "athletenfoerder-und-versorgungsgesetz",
+  "targetVersionId": "2026-07-21",
+  "effectiveDate": "2026-07-21",
+  "changeNote": "Ziffer 14. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Begriffbestimmungen“ ist durch „Begriffsbestimmungen“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraph",
+        "title": "Begriffsbestimmungen",
+        "label": "§ 1"
+      },
+      "field": "title",
+      "equals": "Begriffsbestimmungen"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraph",
+        "title": "Begriffbestimmungen",
+        "label": "§ 1"
+      },
+      "field": "title",
+      "expectedMatches": 1,
+      "expectedOld": "Begriffbestimmungen",
+      "value": "Begriffsbestimmungen",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 14",
+      "effectiveDate": "2026-07-21"
+    }
+  ]
+}

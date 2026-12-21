@@ -26,7 +26,8 @@ export function leseDrucksachen(contentRoot, periode, { snapshot, zusatzmarken =
   const ordner = join(basis, 'drucksachen');
   const register = join(contentRoot, 'haushalt', 'perioden.json');
   const eintrag = existsSync(register) && JSON.parse(readFileSync(register, 'utf8')).perioden?.find((p) => p.id === periode);
-  const erforderlich = eintrag?.status === 'parlamentarische-beratung' && eintrag?.datenquelle === 'snapshot';
+  const erforderlich = eintrag?.datenquelle === 'snapshot'
+    && (eintrag.status === 'parlamentarische-beratung' || Boolean(eintrag.freigabe?.eingebrachtAm) || Object.hasOwn(fassungen, periode));
   if (!erforderlich && !existsSync(katalog) && !existsSync(ordner)) return [];
   const pruefe = (ok, grund) => {
     if (!ok) throw new HaushaltError(`Drucksachen ${periode}: ${grund}`);

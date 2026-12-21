@@ -9,6 +9,10 @@
     {
       "label": "Nummerierung in der Originalquelle",
       "text": "Artikel 4 zählt die Änderungen des Ostdeutschen Personennahverkehrsgesetzes im amtlichen Blatt (S. 38–42) mit 1., 2., 3. und erneut 3.; die Änderung zu § 7 trägt dieselbe Nummer wie die vorangehende Änderung. Die Zählung bleibt unverändert."
+    },
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4): Ziffer 11. In Nummer 47 muss es auf Seite 33 in § 26 Absatz 1 statt „Entschädiugungsbescheid“ richtig „Entschädigungsbescheid“ heißen. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-07-21."
     }
   ],
   "body": [
@@ -3396,7 +3400,7 @@
                     {
                       "type": "subparagraph",
                       "label": "(1)",
-                      "text": "Die Vergesellschaftungsbehörde setzt die Entschädigung durch einen Verwaltungsakt (Entschädiugungsbescheid) fest.",
+                      "text": "Die Vergesellschaftungsbehörde setzt die Entschädigung durch einen Verwaltungsakt (Entschädigungsbescheid) fest.",
                       "children": []
                     },
                     {
@@ -4677,6 +4681,32 @@
           "text": "Dieses Gesetz tritt am Tag nach seiner Verkündung in Kraft."
         }
       ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
     }
   ]
 }

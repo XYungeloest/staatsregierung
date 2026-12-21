@@ -64,6 +64,11 @@
   color: var(--text-secondary);
 }
 
+.norm-page-header__validity {
+  max-width: 80ch;
+  margin-block: var(--space-3);
+}
+
 .norm-page-header__status {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

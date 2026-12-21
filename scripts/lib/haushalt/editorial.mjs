@@ -340,7 +340,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       problems.add(`${label}: ${feld} „${text.slice(0, 120)}“ ist nicht klassifiziert (anzeige: öffentliche Formulierung oder null)`);
     }
     if (fehlend.length > 20) problems.add(`${label}: … sowie ${fehlend.length - 20} weitere nicht klassifizierte ${feld}-Texte`);
-    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis'] : feld === 'erlaeuterung' ? ['anzeige', 'titelreferenz'] : ['anzeige'];
+    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis', 'titelreferenz'] : ['anzeige', 'titelreferenz'];
     for (const [text, eintrag] of Object.entries(klassifikation)) {
       const at = `${feld} „${text.slice(0, 120)}“`;
       if (!texte[feld].has(text)) problems.add(`${label}: ${at} kommt im Snapshot nicht vor (veraltete Klassifikation entfernen)`);

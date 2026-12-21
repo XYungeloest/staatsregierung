@@ -1,7 +1,7 @@
 {
   "versionId": "2026-03-24",
   "title": "Gesetz über den öffentlichen Personennahverkehr im Ostdeutschen Freistaat",
-  "shortTitle": "Ostdeutsche Personennahverkehrsgesetz",
+  "shortTitle": "Ostdeutsches Personennahverkehrsgesetz",
   "abbr": "ÖPNVG",
   "validFrom": "2026-03-24",
   "validTo": "2026-07-20",
@@ -14,6 +14,54 @@
       "label": "OGVBl. 2026 Nr. 29",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 29.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sha256": "4b4e7756220ba1d11ba428a5762f9bee43e0c0fccd24df004a31b747da4cc919",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.pdf",
+      "sha256": "ea5748855f227bf77361e640553b5ceba9242d0fa8d068f885b3cebee0e11c3f",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 120.html"
     }
   ],
   "body": [
@@ -103,7 +151,7 @@
         {
           "type": "subparagraph",
           "label": "(1)",
-          "text": "Die Planung, Organisation und Ausgestaltung des öffentlichen Personennahverkehrs ist eine Aufgabe der Daseinsvorsorge. Aufgabenträger für den Schienenersonennahverkehr ist das zuständige Staatsministerium. Für den übrigen Personen- nahverkehr sind die Bezirke Aufgabenträger.",
+          "text": "Die Planung, Organisation und Ausgestaltung des öffentlichen Personennahverkehrs ist eine Aufgabe der Daseinsvorsorge. Aufgabenträger für den Schienenpersonennahverkehr ist das zuständige Staatsministerium. Für den übrigen Personen- nahverkehr sind die Bezirke Aufgabenträger.",
           "level": 0,
           "listId": "4pja3ejjgoyo",
           "numberingStyle": "decimal",
@@ -724,6 +772,16 @@
       "label": "§ 8",
       "title": "(aufgehoben)",
       "children": []
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4): Ziffer 8. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Schienenersonennahverkehr“ ist durch „Schienenpersonennahverkehr“ berichtigt. „Ostdeutsche Personennahverkehrsgesetz“ ist durch „Ostdeutsches Personennahverkehrsgesetz“ berichtigt. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-03-24."
+    },
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3): Ziffer 1. § 2 wurde geändert. Die Überschrift der eingefügten Vorschrift lautet „§ 4a Preisgestaltung“. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-03-24."
     }
   ]
 }

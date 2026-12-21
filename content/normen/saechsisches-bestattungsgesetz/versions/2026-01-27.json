@@ -14,6 +14,30 @@
       "label": "OGVBl. 2026 Nr. 11",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 11.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
     }
   ],
   "body": [
@@ -114,7 +138,7 @@
             {
               "type": "subparagraph",
               "label": "(1)",
-              "text": "Friedhöfe sind Einrichtungen, die den verstorbenen Personen als würdige Ruhestätte und der Pflege ihres Adenkens gewidmet sind. Friedhöfe sind so zu errichten und zu gestalten, dass die Totenruhe gewährleistet und das Wohl der Allgemeinheit nicht beeinträchtigt wird.",
+              "text": "Friedhöfe sind Einrichtungen, die den verstorbenen Personen als würdige Ruhestätte und der Pflege ihres Andenkens gewidmet sind. Friedhöfe sind so zu errichten und zu gestalten, dass die Totenruhe gewährleistet und das Wohl der Allgemeinheit nicht beeinträchtigt wird.",
               "level": 0,
               "listId": "9k4pf5prv4pp",
               "numberingStyle": "decimal",
@@ -159,12 +183,12 @@
         {
           "type": "paragraph",
           "label": "§ 2a",
-          "title": "Begräbsniswälder",
+          "title": "Begräbniswälder",
           "children": [
             {
               "type": "subparagraph",
               "label": "(1)",
-              "text": "Begräbniswälder außerhalb von umfriedeten Friedhöfen sind Friedhöfe auf festgelegten Waldgrundstücken, auf denen ausschließlich Feuerbestattungen oder das Ausbringen der Arsche zugelassen sind. Sie bedürfen grundsätzlich keiner Einfriedung, müssen aber räumlich von der Umgebung abgegrenzt und als Friedhof erkennbar sein.",
+              "text": "Begräbniswälder außerhalb von umfriedeten Friedhöfen sind Friedhöfe auf festgelegten Waldgrundstücken, auf denen ausschließlich Feuerbestattungen oder das Ausbringen der Asche zugelassen sind. Sie bedürfen grundsätzlich keiner Einfriedung, müssen aber räumlich von der Umgebung abgegrenzt und als Friedhof erkennbar sein.",
               "level": 0,
               "listId": "hckmbt85x3of",
               "numberingStyle": "decimal",
@@ -557,7 +581,7 @@
             {
               "type": "item",
               "label": "a.",
-              "text": "zusichert, dass ihr oder ihm keine Anhaltspunkte dafür bekantn sind, dass die verwendeten Grabmale oder Grabeinfassungen aus Naturstein unter schlimmsten Formen von Kinderarbeit hergestellt worden sind, und",
+              "text": "zusichert, dass ihr oder ihm keine Anhaltspunkte dafür bekannt sind, dass die verwendeten Grabmale oder Grabeinfassungen aus Naturstein unter schlimmsten Formen von Kinderarbeit hergestellt worden sind, und",
               "level": 0,
               "listId": "yb7878x10ce8",
               "numberingStyle": "lower-latin",
@@ -2107,6 +2131,12 @@
           "text": "Anlage 4"
         }
       ]
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4): Ziffer 6. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Adenkens“ ist durch „Andenkens“ berichtigt. „Begräbsniswälder“ ist durch „Begräbniswälder“ berichtigt. „Arsche“ ist durch „Asche“ berichtigt. „bekantn“ ist durch „bekannt“ berichtigt. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-01-27."
     }
   ]
 }

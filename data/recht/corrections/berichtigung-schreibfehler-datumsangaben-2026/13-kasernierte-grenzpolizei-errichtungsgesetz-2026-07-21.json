@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    13
+  ],
+  "targetSlug": "kasernierte-grenzpolizei-errichtungsgesetz",
+  "targetVersionId": "2026-07-21",
+  "effectiveDate": "2026-07-21",
+  "changeNote": "Ziffer 13. In Nummer 50 muss es auf Seite 2 in § 1 Absatz 1 des Kasernierten-Grenzpolizei-Gesetzes statt „Grenzssicherheit“ richtig „Grenzsicherheit“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Im Geschäftsbereich des Staatsministeriums für Staats- und Grenzsicherheit wird die ,,Kasernierte Grenzpolizei” errichtet.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "equals": "Im Geschäftsbereich des Staatsministeriums für Staats- und Grenzsicherheit wird die ,,Kasernierte Grenzpolizei” errichtet."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Im Geschäftsbereich des Staatsministeriums für Staats- und Grenzssicherheit wird die ,,Kasernierte Grenzpolizei” errichtet.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Im Geschäftsbereich des Staatsministeriums für Staats- und Grenzssicherheit wird die ,,Kasernierte Grenzpolizei” errichtet.",
+      "value": "Im Geschäftsbereich des Staatsministeriums für Staats- und Grenzsicherheit wird die ,,Kasernierte Grenzpolizei” errichtet.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 13",
+      "effectiveDate": "2026-07-21"
+    }
+  ]
+}

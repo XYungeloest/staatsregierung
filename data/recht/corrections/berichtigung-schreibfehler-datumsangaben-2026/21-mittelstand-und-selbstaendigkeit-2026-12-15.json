@@ -1,0 +1,65 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    21
+  ],
+  "targetSlug": "mittelstand-und-selbstaendigkeit",
+  "targetVersionId": "2026-12-15",
+  "effectiveDate": "2026-12-15",
+  "changeNote": "Ziffer 21. In Nummer 102 entfällt auf Seite 3 in Artikel 1 in § 2 Absatz 2 nach dem Wort „behandelt“ der zweite Punkt. Auf Seite 23 entfällt in Artikel 5 Absatz 2 das Anführungszeichen nach dem Schlusspunkt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "equals": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt."
+    },
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Soweit in anderen Vorschriften auf § 3 mit der Überschrift ‚Bau-, Liefer- und Dienstleistungen‘ oder auf § 8 mit der Überschrift ‚Nachweise‘ des Ostdeutschen Tariftreue- und Vergabegesetzes in der bis zum 31. Januar 2027 geltenden Fassung verwiesen wird, tritt ab dem 1. Februar 2027 an die Stelle des § 3 der § 3a und an die Stelle des § 8 der § 8a des Ostdeutschen Tariftreue- und Vergabegesetzes. Die Änderung der Paragraphenbezeichnungen lässt bereits übernommene Verpflichtungen unberührt.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "equals": "Soweit in anderen Vorschriften auf § 3 mit der Überschrift ‚Bau-, Liefer- und Dienstleistungen‘ oder auf § 8 mit der Überschrift ‚Nachweise‘ des Ostdeutschen Tariftreue- und Vergabegesetzes in der bis zum 31. Januar 2027 geltenden Fassung verwiesen wird, tritt ab dem 1. Februar 2027 an die Stelle des § 3 der § 3a und an die Stelle des § 8 der § 8a des Ostdeutschen Tariftreue- und Vergabegesetzes. Die Änderung der Paragraphenbezeichnungen lässt bereits übernommene Verpflichtungen unberührt."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt..",
+        "label": "(2)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt..",
+      "value": "Die Abgrenzung einer selbständigen Erwerbstätigkeit von einer Beschäftigung richtet sich nach § 7 Absatz 1 des Vierten Buches Sozialgesetzbuch. Zu den selbständigen Erwerbstätigkeiten gehören insbesondere gewerbliche, handwerkliche, land- und forstwirtschaftliche, freiberufliche, künstlerische und publizistische Tätigkeiten. Die bloße Verwaltung eigenen Vermögens begründet keine Leistungsberechtigung. Einkünfte aus einer Beschäftigung werden nicht als Einkünfte aus selbständiger Tätigkeit behandelt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 21",
+      "effectiveDate": "2026-12-15"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Soweit in anderen Vorschriften auf § 3 mit der Überschrift ‚Bau-, Liefer- und Dienstleistungen‘ oder auf § 8 mit der Überschrift ‚Nachweise‘ des Ostdeutschen Tariftreue- und Vergabegesetzes in der bis zum 31. Januar 2027 geltenden Fassung verwiesen wird, tritt ab dem 1. Februar 2027 an die Stelle des § 3 der § 3a und an die Stelle des § 8 der § 8a des Ostdeutschen Tariftreue- und Vergabegesetzes. Die Änderung der Paragraphenbezeichnungen lässt bereits übernommene Verpflichtungen unberührt.“",
+        "label": "(2)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Soweit in anderen Vorschriften auf § 3 mit der Überschrift ‚Bau-, Liefer- und Dienstleistungen‘ oder auf § 8 mit der Überschrift ‚Nachweise‘ des Ostdeutschen Tariftreue- und Vergabegesetzes in der bis zum 31. Januar 2027 geltenden Fassung verwiesen wird, tritt ab dem 1. Februar 2027 an die Stelle des § 3 der § 3a und an die Stelle des § 8 der § 8a des Ostdeutschen Tariftreue- und Vergabegesetzes. Die Änderung der Paragraphenbezeichnungen lässt bereits übernommene Verpflichtungen unberührt.“",
+      "value": "Soweit in anderen Vorschriften auf § 3 mit der Überschrift ‚Bau-, Liefer- und Dienstleistungen‘ oder auf § 8 mit der Überschrift ‚Nachweise‘ des Ostdeutschen Tariftreue- und Vergabegesetzes in der bis zum 31. Januar 2027 geltenden Fassung verwiesen wird, tritt ab dem 1. Februar 2027 an die Stelle des § 3 der § 3a und an die Stelle des § 8 der § 8a des Ostdeutschen Tariftreue- und Vergabegesetzes. Die Änderung der Paragraphenbezeichnungen lässt bereits übernommene Verpflichtungen unberührt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 21",
+      "effectiveDate": "2026-12-15"
+    }
+  ]
+}

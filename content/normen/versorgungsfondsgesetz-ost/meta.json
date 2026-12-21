@@ -45,8 +45,17 @@
       "verifiedAt": "2026-10-14",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 82.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 2 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
     }
   ],
   "effectiveDate": "2026-10-15",
-  "enactingNorm": "rohstoffwirtschafts-neuordnungsgesetz"
+  "enactingNorm": "rohstoffwirtschafts-neuordnungsgesetz",
+  "affectedByNorms": [
+    "ruecklagen-und-fondsneuordnungsgesetz"
+  ]
 }

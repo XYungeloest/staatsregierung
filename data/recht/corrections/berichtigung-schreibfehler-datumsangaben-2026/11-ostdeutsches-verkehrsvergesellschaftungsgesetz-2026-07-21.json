@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    11
+  ],
+  "targetSlug": "ostdeutsches-verkehrsvergesellschaftungsgesetz",
+  "targetVersionId": "2026-07-21",
+  "effectiveDate": "2026-07-21",
+  "changeNote": "Ziffer 11. Die Berichtigung der Ausgangsvorschrift ist in dieser Fassung berücksichtigt. „Entschädiugungsbescheid“ ist durch „Entschädigungsbescheid“ berichtigt.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Vergesellschaftungsbehörde setzt die Entschädigung durch einen Verwaltungsakt (Entschädigungsbescheid) fest.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "equals": "Die Vergesellschaftungsbehörde setzt die Entschädigung durch einen Verwaltungsakt (Entschädigungsbescheid) fest."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Die Vergesellschaftungsbehörde setzt die Entschädigung durch einen Verwaltungsakt (Entschädiugungsbescheid) fest.",
+        "label": "(1)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die Vergesellschaftungsbehörde setzt die Entschädigung durch einen Verwaltungsakt (Entschädiugungsbescheid) fest.",
+      "value": "Die Vergesellschaftungsbehörde setzt die Entschädigung durch einen Verwaltungsakt (Entschädigungsbescheid) fest.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 11",
+      "effectiveDate": "2026-07-21"
+    }
+  ]
+}

@@ -19,18 +19,26 @@
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 12656.4, gültig 2023-01-01 bis 2024-12-31",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/12656.4.html",
+      "label": "Amtliche REVOSax-Fassung, gültig 2023-01-01 bis 2024-12-31",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/verordnung-des-ostdeutschen-staatsministeriums-der-finanzen-ueber-die-zufuehrungen-an-den/12656.4.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/12656.4",
       "retrievedAt": "2026-09-03",
       "sha256": "52b410761bde8e73b750ebc0757754f592767e62a995a0c4d11738c95a60bdd5",
       "lawId": "12656",
       "sourceValidFrom": "2023-01-01",
       "sourceValidTo": "2024-12-31",
-      "fsnNumber": "520-8.1/2",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "520-8.1/2"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 5 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
     }
+  ],
+  "expiryDate": "2026-12-31",
+  "affectedByNorms": [
+    "ruecklagen-und-fondsneuordnungsgesetz"
   ]
 }

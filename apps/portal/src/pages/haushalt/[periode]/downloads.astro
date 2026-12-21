@@ -1,4 +1,7 @@
 ---
+import Haushaltsbeilage from '@ostrecht/shared/components/Haushaltsbeilage.astro';
+import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
 /**
  * Downloads einer Snapshot-Periode (/haushalt/<periode>/downloads/): alle Datendateien unter
  * /haushalt/<periode>/daten/ mit Beschreibung, Format, Größe, Datenstand, Status, Spalten und
@@ -70,11 +73,28 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
     variant="budget"
   />
 
+  {id === haushaltsplan.periode && periode.status === 'verkuendet' && <>
+    <section class="section hh-rl-abschnitt" aria-labelledby="grundlagen">
+      <h2 id="grundlagen">Verkündungen vom 21. Dezember 2026</h2>
+      <p>Die Volkskammer hat die fünf Gesetzentwürfe unverändert beschlossen. Das Haushaltsgesetz gilt ab 1. Januar 2027. Für die Begleitgesetze gelten eigene Fristen.</p>
+      <ul>
+        <li><a class="inline-link" href={getNormUrl('haushaltsgesetz-2027-2028')}>Haushaltsgesetz 2027/2028 (OGVBl. Nr. 123)</a></li>
+        <li><a class="inline-link" href={getNormUrl('haushaltsbegleitgesetz-2027-2028')}>Haushaltsbegleitgesetz 2027/2028 (OGVBl. Nr. 124)</a></li>
+        <li><a class="inline-link" href={getNormUrl('ruecklagen-und-fondsneuordnungsgesetz')}>Rücklagen- und Fondsneuordnungsgesetz (OGVBl. Nr. 125)</a></li>
+        <li><a class="inline-link" href={getNormUrl('gesellschafts-und-wirtschaftsplangesetz-2027-2031')}>Gesellschafts- und Wirtschaftsplangesetz 2027–2031 (OGVBl. Nr. 126)</a></li>
+        <li><a class="inline-link" href={getNormUrl('bezirksfinanzausgleichsverordnung')}>Bezirksfinanzausgleichsverordnung (OGVBl. Nr. 127)</a></li>
+        <li><a class="inline-link" href={getNormUrl('dienstrechtliches-begleitgesetz-2027-2028')}>Dienstrechtliches Begleitgesetz 2027/2028 (OGVBl. Nr. 128)</a></li>
+      </ul>
+      <p>Die Verordnung zum Bezirksfinanzausgleich regelt ab 23. Dezember die Verteilung und Zahlung. Die vier Anlagen zum Wirtschaftsplan sind in Nr. 126 enthalten.</p>
+    </section>
+    <Haushaltsbeilage />
+  </>}
+
   {vorlagen.length > 0 && (
     <section class="section hh-rl-abschnitt" aria-labelledby="vorlagen">
       <div class="section-header">
-        <h2 id="vorlagen">{periode.freigabe.eingebrachtAm ? 'Drucksachen der Volkskammer' : 'Vorlagen zum Regierungsentwurf'}</h2>
-        {periode.freigabe.eingebrachtAm && <p>Am <time datetime={periode.freigabe.eingebrachtAm}>{formatGermanDate(periode.freigabe.eingebrachtAm)}</time> hat der Staatsrat die Gesetzentwürfe eingebracht. Der Finanzplan gibt einen Ausblick auf die folgenden Jahre. Er ermächtigt nicht zu Ausgaben.</p>}
+        <h2 id="vorlagen">{periode.freigabe.eingebrachtAm ? 'Einbringungsfassung und Unterrichtung der Volkskammer' : 'Vorlagen zum Regierungsentwurf'}</h2>
+        {periode.freigabe.eingebrachtAm && <p>Am <time datetime={periode.freigabe.eingebrachtAm}>{formatGermanDate(periode.freigabe.eingebrachtAm)}</time> hat der Staatsrat die Gesetzentwürfe eingebracht. Die Drucksachen dokumentieren den damaligen Stand. Der gesonderte Finanzplan (Drs. 08/54) nach § 31 gibt einen Ausblick auf die folgenden Jahre. Er ermächtigt nicht zu Ausgaben.</p>}
         <ul class="hh-dokumente-nav">
           {gruppen.map((gruppe) => <li><a class="inline-link" href={`#${gruppe.id}`}>{gruppe.titel}</a></li>)}
           <li><a class="inline-link" href="#dateien">Tabellen und Daten</a></li>

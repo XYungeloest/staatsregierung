@@ -1,0 +1,61 @@
+{
+  "correctionAct": "berichtigung-verweisungen-fundstellen-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    4
+  ],
+  "targetSlug": "gesetz-zur-einfuehrung-von-hinweisgebermeldestellen",
+  "targetVersionId": "2026-10-01",
+  "effectiveDate": "2026-10-01",
+  "changeNote": "Ziffer 4. In Nummer 72 muss es auf Seite 3 in Artikel 2 in § 60a der Landkreisordnung und in Artikel 3 in § 24a der Bezirksordnung jeweils statt „nach § 71b Absatz 2 und 3“ richtig „nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Landkreise errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”"
+      },
+      "field": "text",
+      "equals": "Die Landkreise errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”"
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Bezirke errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”"
+      },
+      "field": "text",
+      "equals": "Die Bezirke errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Landkreise errichten nach § 71b Absatz 2 und 3 entsprechend Hinweisgeberstellen.”"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die Landkreise errichten nach § 71b Absatz 2 und 3 entsprechend Hinweisgeberstellen.”",
+      "value": "Die Landkreise errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 4",
+      "effectiveDate": "2026-10-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Bezirke errichten nach § 71b Absatz 2 und 3 entsprechend Hinweisgeberstellen.”"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Die Bezirke errichten nach § 71b Absatz 2 und 3 entsprechend Hinweisgeberstellen.”",
+      "value": "Die Bezirke errichten nach § 71h Absatz 2 und 3 der Ostdeutschen Gemeindeordnung entsprechend Hinweisgeberstellen.”",
+      "source": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sourceProvision": "Ziffer 4",
+      "effectiveDate": "2026-10-01"
+    }
+  ]
+}

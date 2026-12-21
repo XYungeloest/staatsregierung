@@ -3,18 +3,19 @@
   "title": "Haushalt und Finanzen",
   "pageType": "application",
   "application": "budget",
-  "teaser": "Was plant der Freistaat für Schulen, Nahverkehr und Gemeinden? Der Staatsrat hat den Doppelhaushalt 2027/2028 am 17. Dezember in die Volkskammer eingebracht.",
-  "status": "im-gesetzgebungsverfahren",
+  "teaser": "Was ist für Schulen, Nahverkehr und Gemeinden vorgesehen? Der Doppelhaushalt 2027/2028 ist verkündet und gilt ab 1. Januar 2027.",
+  "status": "verkuendet",
   "cluster": "staat-demokratie",
   "priority": 93,
   "featured": true,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-21",
   "knowledgeProjectRefs": [
     "project-haushalt-2025-2026",
     "project-rohstoffwirtschaft-generationenfonds",
     "project-rechnungshofneuordnung"
   ],
   "beschlossen": [
+    "Der Haushalt 2027/2028 wurde am 17. Dezember eingebracht und am 21. Dezember unverändert beschlossen und verkündet. Bis Ende Dezember gilt der Haushalt 2025/2026.",
     "Der Doppelhaushalt 2025/2026 legt die Ansätze und Planstellen für beide Haushaltsjahre fest.",
     "Ab 1. Januar 2027 zahlt der Freistaat für Beamt:innen und Richter:innen monatliche Versorgungspauschalen in den Versorgungsfonds Ost. Die Landesbank an der Elbe legt das Vermögen dieses Fonds und des Zukunfts- und Generationenfonds Ost nach den am 16. Dezember 2026 bekannt gemachten Anlagevorgaben an."
   ],
@@ -25,10 +26,11 @@
     "Nach der Neuordnung der Geschäftsbereiche gelten die bisherigen Haushaltsansätze und Planstellen bis zur Änderung des Haushaltsplans fort."
   ],
   "umgesetzt": [
-    "Die Volkskammer hat die fünf Gesetzentwürfe zum Doppelhaushalt und zur Wirtschaftsplanung erhalten. Der Staatsrat hat ihr außerdem den Finanzplan bis 2031 und den Bericht zur Finanzwirtschaft vorgelegt."
+    "Die Volkskammer hat die fünf Gesetze zu Haushalt, Wirtschaftsplanung und Dienstrecht beschlossen. Der Finanzplan bis 2031 bleibt eine eigene Unterrichtung und ermächtigt zu keinen Ausgaben."
   ],
   "naechsteSchritte": [
-    "Die Volkskammer berät über die Entwürfe. Die Abgeordneten können die Ansätze vor der Abstimmung ändern. Für das laufende Haushaltsjahr gilt der Doppelhaushalt 2025/2026."
+    "Ab 22. Dezember gelten das Haushaltsbegleitgesetz und die Regeln für den Wirtschaftsplan. Ab 23. Dezember regelt eine eigene Verordnung, wie die Bezirke ihre Zuweisungen erhalten. Die Bezirksschlüsselmasse liegt außerhalb der Finanzausgleichsmasse.",
+    "Die Rücklagen werden zum Jahreswechsel neu geordnet. Vor einer Entnahme sind der Bestand, die Zweckbindung und die nötigen Freigaben zu prüfen. Aus dem Zukunfts- und Generationenfonds sind keine Entnahmen zugelassen."
   ],
   "impacts": [
     {
@@ -124,6 +126,42 @@
       "label": "Anlageauftrag für den Generationenfonds Ost",
       "normSlug": "anlageauftrag-generationenfonds-ost",
       "note": "Legt fest, wie die Landesbank an der Elbe das Generationenvermögen anlegt, und veröffentlicht die Ausschlussliste, etwa für Kohle-, Öl- und Gasunternehmen, Waffenhersteller und Wertpapiere aus den Vereinigten Staaten. Gilt ab 17. Dezember 2026."
+    },
+    {
+      "label": "Haushaltsgesetz 2027/2028",
+      "normSlug": "haushaltsgesetz-2027-2028"
+    },
+    {
+      "label": "Haushaltsbegleitgesetz 2027/2028",
+      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+    },
+    {
+      "label": "Haushaltsdurchführungsgesetz 2027/2028",
+      "normSlug": "haushaltsdurchfuehrungsgesetz-2027-2028"
+    },
+    {
+      "label": "Finanzausgleichsmassengesetz 2027/2028",
+      "normSlug": "finanzausgleichsmassengesetz-2027-2028"
+    },
+    {
+      "label": "Bezirksfinanzausgleichsverordnung",
+      "normSlug": "bezirksfinanzausgleichsverordnung"
+    },
+    {
+      "label": "Rücklagen- und Fondsneuordnungsgesetz",
+      "normSlug": "ruecklagen-und-fondsneuordnungsgesetz"
+    },
+    {
+      "label": "Rücklagenverwendungsgesetz",
+      "normSlug": "ruecklagenverwendungsgesetz"
+    },
+    {
+      "label": "Gesellschafts- und Wirtschaftsplangesetz 2027–2031",
+      "normSlug": "gesellschafts-und-wirtschaftsplangesetz-2027-2031"
+    },
+    {
+      "label": "Dienstrechtliches Begleitgesetz 2027/2028",
+      "normSlug": "dienstrechtliches-begleitgesetz-2027-2028"
     }
   ],
   "faq": [

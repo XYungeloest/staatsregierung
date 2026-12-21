@@ -1,3 +1,4 @@
+import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import type { PortalSectionKey } from '@ostrecht/shared/config/site.ts';
 import {
   LEGACY_BUDGET_PERIOD_ID,
@@ -217,7 +218,7 @@ const SNAPSHOT_SEITEN: ReadonlyArray<{ slug: string; title: string; description:
   {
     slug: 'downloads',
     title: 'Downloads',
-    description: 'Haushaltswerk, Gesetzesvorlagen, Anlagen und offene Haushaltsdaten zum Herunterladen.',
+    description: 'Haushaltsplan, Drucksachen, Anlagen und offene Haushaltsdaten zum Herunterladen.',
     searchText: 'Downloads Daten CSV JSON Tabellen Haushaltsdaten herunterladen PDF XLSX Gesetzentwürfe Haushaltsgesetz Haushaltsbegleitgesetz Rücklagen Fondsneuordnung Dienstrechtliches Begleitgesetz Gesellschafts- und Wirtschaftsplan Drucksachen Einzelpläne Anlagen Unterrichtung',
   },
 ];
@@ -227,7 +228,10 @@ function snapshotPeriode(periode: Haushaltsperiode, eingaben: HaushaltInventarEi
   const jahre = formatPeriodenjahre(periode);
   const statusLabel = getPeriodeStatusInfo(periode, eingaben.perioden).label;
   const zusatz = `${periode.bezeichnung} (${statusLabel})`;
-  const vorlagen = loadDokumente(id).map(dokumentTitel).join(' ');
+  const vorlagen = [
+    ...(id === haushaltsplan.periode && periode.status === 'verkuendet' ? haushaltsplan.dokumente.map((d) => d.titel) : []),
+    ...loadDokumente(id).map(dokumentTitel),
+  ].join(' ');
   const plaene = loadEinzelplaene(id);
   const planOverlays = loadEinzelplanOverlays(id);
   const kapitel = loadKapitel(id);

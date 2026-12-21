@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    19
+  ],
+  "targetSlug": "fuenftes-gesetz-zur-grossen-staatsreform",
+  "targetVersionId": "2026-09-12",
+  "effectiveDate": "2026-09-12",
+  "changeNote": "Ziffer 19. In Nummer 76 muss auf Seite 20 Artikel 5 Nummer 3 richtig lauten: „3. In § 3 Absatz 1 Satz 1 werden die Wörter ‚den Landtag‘ durch die Wörter ‚die Volkskammer‘ ersetzt.“",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "text": "In § 3 Absatz 1 Satz 1 werden die Wörter „den Landtag“ durch die Wörter „die Volkskammer“ ersetzt.",
+        "label": "3."
+      },
+      "field": "text",
+      "equals": "In § 3 Absatz 1 Satz 1 werden die Wörter „den Landtag“ durch die Wörter „die Volkskammer“ ersetzt."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "In § 3 Absatz 1 Satz 1 wird das Wort „Landtag“ durch das Wort „Volkskammer“ ersetzt.",
+        "label": "3."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "In § 3 Absatz 1 Satz 1 wird das Wort „Landtag“ durch das Wort „Volkskammer“ ersetzt.",
+      "value": "In § 3 Absatz 1 Satz 1 werden die Wörter „den Landtag“ durch die Wörter „die Volkskammer“ ersetzt.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 19",
+      "effectiveDate": "2026-09-12"
+    }
+  ]
+}

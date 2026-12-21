@@ -1,0 +1,36 @@
+---
+import { haushaltsplan, dokumentLinks, ausgabeUrl } from '../lib/haushaltsplan.ts';
+import { getBudgetPeriodUrl } from '../lib/portal/routes.ts';
+import { getNormUrl } from '../lib/norms/routes.ts';
+
+interface Props {
+  dateien?: string[];
+}
+const { dateien } = Astro.props;
+const plaene = haushaltsplan.dokumente.filter((d) => !dateien || dateien.includes(d.id));
+---
+{plaene.length > 0 && (
+  <section class="haushaltsbeilage" id={dateien ? undefined : 'haushaltsplan'}>
+    <h2>{dateien ? 'Verkündete Fassung' : 'Haushaltsplan 2027/2028'}</h2>
+    {!dateien && <>
+      <p>Der <a href={getNormUrl(haushaltsplan.normSlug)}>Haushaltsplan zu § 1 des Haushaltsgesetzes</a> ist als Beilage zur <a href={ausgabeUrl}>OGVBl. 2026 Nr. 123</a> verkündet. Er gilt ab 1. Januar 2027.</p>
+      <p>Der Gesamtplan enthält die Haushaltsübersicht, die Finanzierungsübersicht und den Kreditfinanzierungsplan. Die Beilage zu den Kommunalfinanzen dient der Information und ermächtigt zu keinen weiteren Ausgaben.</p>
+    </>}
+    <ul>
+      {plaene.map((d) => (
+        <li id={dateien ? undefined : "plan-" + d.id}>
+          {d.art === 'beilage' && <strong>Nachrichtliche Beilage · </strong>}
+          <a type="text/html" href={dokumentLinks(d.id).html}>{d.titel} (HTML)</a>
+          {' · '}<a type="application/pdf" href={dokumentLinks(d.id).pdf} aria-label={'Amtliches PDF (' + d.pdf.pages + ' Seiten) – ' + d.titel}>Amtliches PDF ({d.pdf.pages} Seiten)</a>
+        </li>
+      ))}
+    </ul>
+    {!dateien && <p><a href={getBudgetPeriodUrl(haushaltsplan.periode)}>Haushalt im Staatsportal erkunden</a></p>}
+  </section>
+)}
+<style>
+  .haushaltsbeilage { margin-block: 1.5rem; overflow-wrap: anywhere; }
+  .haushaltsbeilage ul { padding-inline-start: 1.25rem; }
+  .haushaltsbeilage li { margin-block: .6rem; }
+  .haushaltsbeilage a { text-decoration: underline; text-underline-offset: .15em; }
+</style>

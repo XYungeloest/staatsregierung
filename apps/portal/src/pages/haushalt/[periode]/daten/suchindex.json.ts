@@ -19,6 +19,7 @@ import {
   getBudgetProjectUrl,
 } from '@ostrecht/shared/lib/portal/routes.ts';
 
+import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import { buildHaushaltRoutes } from '../../../../lib/haushalt/inventory.ts';
 import {
   PROJEKT_STATUS_LABELS,
@@ -214,6 +215,16 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
       w: route.path === `${periodeUrl}downloads/` ? 'Download Haushaltsplan PDF XLSX Arbeitsmappe CSV JSON' : route.searchText ?? '',
     }));
 
+  if (id === haushaltsplan.periode && periode.status === 'verkuendet') {
+    for (const d of haushaltsplan.dokumente) {
+      seiten.push({
+        t: d.titel,
+        u: `${periodeUrl}downloads/#plan-${d.id}`,
+        d: `Verkündete Fassung · ${d.bezug} · HTML und amtliches PDF`,
+        w: 'Haushaltsplan OGVBl. 2026 Nr. 123 Beilage',
+      });
+    }
+  }
   const unterlagen = loadDokumente(id);
   for (const d of unterlagen) {
     if (!d.datei) continue;
@@ -221,7 +232,7 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
     seiten.push({
       t: dokumentTitel(d),
       u: `${periodeUrl}downloads/#vorlage-${d.datei.slice(0, -4).toLowerCase()}`,
-      d: `${entwurf ? 'Gesetzentwurf' : d.art === 'unterrichtung' ? 'Unterrichtung' : 'Anlage'} zum ${periode.bezeichnung} (PDF)`,
+      d: `${d.art === 'unterrichtung' ? 'Unterrichtung' : entwurf ? 'Gesetzentwurf' : 'Einbringungsfassung'} zum ${periode.bezeichnung} (PDF)`,
       w: [d.datei.replaceAll('-', ' '), d.drucksache && `Drucksache Drs. ${d.drucksache}`].filter(Boolean).join(' '),
     });
   }

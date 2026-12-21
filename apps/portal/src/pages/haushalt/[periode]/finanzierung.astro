@@ -1,4 +1,5 @@
 ---
+import { getNormUrl as normLink } from '@ostrecht/shared/lib/norms/routes.ts';
 import DrucksachenLinks from '../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Finanzierung und Schulden einer Snapshot-Periode: Finanzierungsstruktur der Einnahmen,
@@ -129,6 +130,7 @@ const abschnitte = [
     lead={`Woraus sich der ${ctx.periode.bezeichnung} finanziert, welche Finanzierungsmaßnahmen vorgesehen sind und wie sich Kredite, Zinsen und Schuldenstand bis zum Ende der Finanzplanung entwickeln.`}
     variant="budget"
   />
+  <p>Die Bezirksschlüsselmasse liegt außerhalb der <a class="inline-link" href={normLink('finanzausgleichsmassengesetz-2027-2028')}>Finanzausgleichsmasse</a>. Die <a class="inline-link" href={normLink('bezirksfinanzausgleichsverordnung')}>Bezirksfinanzausgleichsverordnung</a> regelt ab 23. Dezember 2026 die Verteilung und die Festsetzung durch Bescheid.</p>
   <DrucksachenLinks periode={id} dateien={['Anlage-04.pdf', 'Anlage-05.pdf', 'Finanzbeziehungen-Kommunen.pdf']} />
 
   <Abschnittsliste items={abschnitte} />
@@ -339,7 +341,7 @@ const abschnitte = [
 
   <section class="section hh-fachabschnitt" aria-labelledby="massnahmen">
     <div class="section-header"><h2 id="massnahmen">Finanzierungsmaßnahmen</h2></div>
-    <p class="hh-fliesstext">Die Maßnahmen zeigen, wie sich erwartete Einnahmen, Einsparungen und zusätzliche Kosten gegenüber den bisherigen Planungen verändern. Einnahmen und Einsparungen abzüglich der Kosten ergeben die Nettoentlastung. Negative Werte bedeuten eine Mehrbelastung. Änderungen können sich überlagern. Verbindlich für die Höhe der Ansätze im Entwurf sind die einzelnen Haushaltstitel.</p>
+    <p class="hh-fliesstext">Die Maßnahmen zeigen, wie sich erwartete Einnahmen, Einsparungen und zusätzliche Kosten gegenüber den bisherigen Planungen verändern. Einnahmen und Einsparungen abzüglich der Kosten ergeben die Nettoentlastung. Negative Werte bedeuten eine Mehrbelastung. Änderungen können sich überlagern. Verbindlich für die Höhe der Ansätze im Haushaltsplan sind die einzelnen Haushaltstitel.</p>
     {massnahmen.length > 0 ? (
       <ul class="hh-massnahmen">
         {massnahmen.map((massnahme) => (
@@ -482,7 +484,7 @@ const abschnitte = [
       <div class="hh-kassenkredite" data-haushalt-kassenkredite>
         <h3 class="hh-unterueberschrift">{overlay.kassenkredite.titel}</h3>
         <p>{overlay.kassenkredite.text}</p>
-        <p class="hh-diagramm__hinweis">Rechtsgrundlage: {overlay.kassenkredite.rechtsbezug} (Entwurf)</p>
+        <p class="hh-diagramm__hinweis">Rechtsgrundlage: {overlay.kassenkredite.rechtsbezug}</p>
       </div>
     ) : null}
 

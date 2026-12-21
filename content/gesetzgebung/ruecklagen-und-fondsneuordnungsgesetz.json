@@ -5,13 +5,19 @@
   "documentNumber": "08/51",
   "initiator": "Staatsrat",
   "introducedOn": "2026-12-17",
-  "stage": "eingebracht",
-  "statusLabel": "Am 17. Dezember 2026 eingebracht. Die Volkskammer berät über die Verwendung zweckgebundener Mittel und die Vorsorge für künftige Versorgungsausgaben.",
+  "stage": "verkuendet",
+  "statusLabel": "Am 21. Dezember 2026 unverändert beschlossen und verkündet. Der Verkündungsvorbehalt ist erfüllt. Ab 1. Januar 2027 gelten die neuen Regeln. Eine Freigabe oder Entnahme folgt daraus noch nicht.",
   "sources": [
     {
       "label": "Drucksache 08/51",
       "kind": "drucksache",
       "localSource": "content/haushalt/2027-2028/drucksachen/Ruecklagen-und-Fondsneuordnungsgesetz.pdf",
+      "availability": "local"
+    },
+    {
+      "label": "OGVBl. 2026 Nr. 125",
+      "kind": "verkuendung",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html",
       "availability": "local"
     }
   ],
@@ -21,5 +27,12 @@
   "relatedMinistries": [
     "kapitalakkumulation-des-fiskus"
   ],
-  "relatedNorms": []
+  "relatedNorms": [
+    "ruecklagen-und-fondsneuordnungsgesetz",
+    "ruecklagenverwendungsgesetz"
+  ],
+  "decidedOn": "2026-12-21",
+  "promulgatedOn": "2026-12-21",
+  "effectiveOn": "2027-01-01",
+  "publicationSlug": "ogvbl-2026-125"
 }

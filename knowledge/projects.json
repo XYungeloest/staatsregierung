@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-21",
   "projects": [
     {
       "id": "project-state-awards",
@@ -2907,8 +2907,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-12-17",
-      "summary": "Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Es regelt den fünfjährigen Gesellschafts- und Wirtschaftsplan, Perspektivplan Ost, Staatsplankommission und Staatswirtschaftsrat sowie Beteiligung und Führung öffentlicher Unternehmen. Der erste Entwurf für 2027 bis 2031 wurde am 17. Dezember als Drucksache 08/52 eingebracht. Die Feststellung des Plans durch Gesetz steht aus.",
+      "asOf": "2026-12-21",
+      "summary": "Das Wirtschaftsplanungs- und Gemeinwirtschaftsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Es regelt den fünfjährigen Gesellschafts- und Wirtschaftsplan, Perspektivplan Ost, Staatsplankommission und Staatswirtschaftsrat sowie Beteiligung und Führung öffentlicher Unternehmen. Der erste Entwurf für 2027 bis 2031 wurde am 17. Dezember als Drucksache 08/52 eingebracht. Die Volkskammer hat den Plan mit vier Anlagen am 21. Dezember unverändert festgestellt. Das Gesetz gilt ab 22. Dezember 2026.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-80",
@@ -2934,6 +2934,11 @@
           "sourceId": "source-verfahrensannahme",
           "locator": "80-Prozent-Regel für Verfahren",
           "role": "context"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-126",
+          "locator": "§§ 1 bis 5 und Anlagen 1 bis 4",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -2945,14 +2950,18 @@
         "law"
       ],
       "notes": [
-        "Konsultation, Anhörung, Vorberatung und vorbereitende Prüfungen gelten als abgeschlossen. Die Einbringung am 17. Dezember 2026 (Drs. 08/52) wahrt die Frist bis 7. Januar 2027. Eine Verlängerung ist entbehrlich. Der 23. Dezember 2026 ist Plantermin. Die Volkskammer kann den Gesellschafts- und Wirtschaftsplan 2027 bis 2031 und den Doppelhaushalt 2027/2028 in derselben Sitzung gesondert beschließen. Die Verkündung beider Gesetze ist am selben Tag mit eigenen Fundstellen vorgesehen. Beschlüsse und Verkündungen stehen aus.",
-        "Anlagerichtlinien Versorgungsfonds Ost und Anlageauftrag Zukunfts- und Generationenfonds Ost sind binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 zu überprüfen (StAnzO. 2026 Nr. 73 Nummer 4, Nr. 80 Abschnitt V)."
+        "Planaufträge und Zielkennzahlen richten sich an die bezeichneten Adressaten. Investitionsprioritäten sind von Orientierungswerten zu unterscheiden. Die Zahlen in den Anlagen 3 und 4 sind nachrichtlich. § 3 Absatz 2 bezeichnet die Entwurfsfassung. Eine Ausgabenermächtigung folgt nur aus Haushaltsrecht.",
+        "Die Anlagerichtlinien zum Versorgungsfonds und der Anlageauftrag zum Generationenfonds sind bis 22. März 2027 zu überprüfen."
       ],
       "projectStage": "in-force",
       "normRefs": [
         {
           "normSlug": "wirtschaftsplanungs-und-gemeinwirtschaftsgesetz",
           "versionId": "2026-10-15"
+        },
+        {
+          "normSlug": "gesellschafts-und-wirtschaftsplangesetz-2027-2031",
+          "versionId": "2026-12-22"
         }
       ],
       "milestones": [
@@ -2971,11 +2980,19 @@
         {
           "date": "2026-12-17",
           "title": "Einbringung des ersten Plangesetzes für 2027 bis 2031"
+        },
+        {
+          "date": "2026-12-21",
+          "title": "Beschluss und Verkündung des ersten Plangesetzes"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Inkrafttreten des Plangesetzes"
         }
       ],
       "nextSteps": [
         "Besetzung der Gremien und Einrichtung der Geschäftsstelle getrennt vom Beteiligungsverfahren prüfen (Artikel 2 §§ 1 und 2).",
-        "Beratung des Plangesetzes 2027–2031 verfolgen. Den gesonderten Perspektivplan Ost 2040 hat der Staatsrat bis 31. Dezember 2027 zu beschließen (Artikel 2 § 4).",
+        "Ausgangswerte bis 30. Juni 2027 veröffentlichen und erstmals bis 30. Juni 2028 über 2027 berichten. Den gesonderten Perspektivplan Ost 2040 hat der Staatsrat bis 31. Dezember 2027 zu beschließen (Artikel 2 § 4).",
         "Kontrollorgane und Satzungen nach Artikel 2 § 5 sowie Artikel 11 anpassen; sektorale Unternehmensgesetze binnen zwölf Monaten überprüfen (Artikel 2 § 6)."
       ],
       "dependencies": [],
@@ -3128,7 +3145,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-21",
       "summary": "Sechs Stammgesetze sind am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Sie errichten die Ostdeutschen Rohstoffwerke, übertragen Zinnwald und die bezeichneten Kupfer- und Kali-Projektanteile, sehen bedingte Übergänge von Kupfer-Bergbauberechtigungen vor und regeln Generationen- und Versorgungsfonds. Eine Altersdividende wird erstmals für 2036 gewährt. Das Wahlausschreiben vom 17. Dezember 2026 setzt beide Wahlgänge zum Verwaltungsrat auf den 4. Januar 2027 in Dresden fest. Die Beschäftigten wählen vier Mitglieder, die betroffenen Gebietskörperschaften gemeinsam eines. Die Wahlversammlung ist einberufen. Wahlergebnisse liegen noch nicht vor.",
       "sourceRefs": [
         {
@@ -3160,6 +3177,21 @@
           "sourceId": "source-stanzo-2026-85",
           "locator": "S. 2–4",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-125",
+          "locator": "Artikel 2 bis 6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-123",
+          "locator": "§ 4 Absätze 4 bis 6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-126",
+          "locator": "§ 5",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -3175,7 +3207,8 @@
         "Seit dem 15. Oktober 2026 in Kraft (Inkrafttreten am Tag nach der Verkündung vom 14. Oktober 2026); der tatsächliche Vollzug ist bis zum Stichtag nicht belegt.",
         "Für die erste Bildung des Verwaltungsrats der Ostdeutschen Rohstoffwerke regelt die Rohstoffwerke-Erstwahlverordnung (OGVBl. 2026 Nr. 109) die Wahl von vier Beschäftigtenmitgliedern und einem Mitglied der betroffenen Gebietskörperschaften; die Wahlergebnisse sollen spätestens am 14. Januar 2027 festgestellt werden können. Wahl, Bestellungen der übrigen Mitglieder, Gründungsvorstand und Satzung sind nicht belegt.",
         "Die laufenden Zuführungen zum Versorgungsfonds Ost beginnen am 1. Januar 2027 (Artikel 12 Absatz 8); Bemessung und Verfahren regelt ab diesem Tag die Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112). Tatsächliche Zuführungen sind gesondert zu belegen.",
-        "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr."
+        "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr.",
+        "Ab 1. Januar 2027 bleibt der Zukunfts- und Generationenfonds Ost nach Nr. 82 mit getrennter Rechnung erhalten. Keine Entnahmen nach § 4 Absatz 6 HG. Das Altgesetz von 2012 und seine Zuführungsverordnung treten außer Kraft. Die Anstalt wird aufgelöst. Die Vorsorgezuführungen werden auf die Pauschale für 2026 angerechnet."
       ],
       "projectStage": "in-force",
       "normRefs": [
@@ -3259,7 +3292,7 @@
         "Bergbehördliche Zustimmungen zum Übergang der Kupfer-Bergbauberechtigungen beantragen; Übergang steht unter aufschiebender Bedingung (LKVG § 3, Artikel 12 Absatz 6).",
         "Erzgebirgische Bergbaugesellschaft binnen sechs Monaten errichten; beide Fonds binnen drei Monaten organisatorisch einrichten; Anlageauftrag und Anlagerichtlinien binnen sechs Monaten erlassen (Artikel 12). Die Anlagerichtlinien Versorgungsfonds Ost (StAnzO. 2026 Nr. 73) und der Anlageauftrag mit Ausschlusskriterien für den Zukunfts- und Generationenfonds Ost (StAnzO. 2026 Nr. 80) sind am 16. Dezember 2026 veröffentlicht.",
         "Fondsbuchhaltungen beider Fonds sowie Verrechnungskonto und Depot des Versorgungsfonds Ost bei der Landesbank an der Elbe bis 30. Dezember 2026 einrichten (StAnzO. 2026 Nr. 73 Nummer 1, Nr. 80 Abschnitt I); Einrichtung nur nach Nachweis dokumentieren.",
-        "Anlagerichtlinien und Anlageauftrag binnen drei Monaten nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 überprüfen (StAnzO. 2026 Nr. 73 Nummer 4, Nr. 80 Abschnitt V)."
+        "Anlagerichtlinien und Anlageauftrag bis 22. März 2027 überprüfen (StAnzO. 2026 Nr. 73 Nummer 4, Nr. 80 Abschnitt V)."
       ],
       "dependencies": [],
       "openQuestionIds": []

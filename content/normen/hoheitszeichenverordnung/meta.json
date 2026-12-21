@@ -51,6 +51,30 @@
       "label": "Neuregelung des Hoheitszeichenrechts, Artikel 2",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 70.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sha256": "4b4e7756220ba1d11ba428a5762f9bee43e0c0fccd24df004a31b747da4cc919",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.pdf",
+      "sha256": "ea5748855f227bf77361e640553b5ceba9242d0fa8d068f885b3cebee0e11c3f",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 120.html"
     }
   ],
   "relatedNorms": [
@@ -61,8 +85,9 @@
     "verwaltungsvorschrift-des-ministerprasidenten-uber-die-befla-5f4v7g"
   ],
   "affectedByNorms": [
-    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts"
+    "besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts",
+    "berichtigung-verweisungen-fundstellen-2026"
   ],
   "expiryDate": "2026-12-31",
-  "dateNote": "Seit 2. September 2026 gilt diese Verordnung nur nach den Maßgaben des Artikels 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts: Verweise auf das kleine Staatswappen bezeichnen das Staatswappen nach § 3 OHzG; Vorschriften über das große Staatswappen finden keine Anwendung mehr. Verweise auf das bisherige Gesetz und bisherige Behördenbezeichnungen richten sich nach den entsprechenden neuen Vorschriften und Zuständigkeiten. Die Verordnung tritt mit einer neuen Durchführungsverordnung, spätestens mit Ablauf des 31. Dezember 2026 außer Kraft. Der gespeicherte Wortlaut ist die ursprüngliche Fassung; eine vollständig konsolidierte Fassung liegt nicht vor. Die Ermächtigungsverweisung auf § 17 in Artikel 2 Absatz 2 widerspricht § 19 OHzG und bleibt ungeklärt."
+  "dateNote": "Seit 2. September 2026 gilt diese Verordnung nur nach den Maßgaben des Artikels 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts: Verweise auf das kleine Staatswappen bezeichnen das Staatswappen nach § 3 OHzG; Vorschriften über das große Staatswappen finden keine Anwendung mehr. Verweise auf das bisherige Gesetz und bisherige Behördenbezeichnungen richten sich nach den entsprechenden neuen Vorschriften und Zuständigkeiten. Die Verordnung tritt mit einer neuen Durchführungsverordnung, spätestens mit Ablauf des 31. Dezember 2026 außer Kraft. Der gespeicherte Wortlaut ist die ursprüngliche Fassung; eine vollständig konsolidierte Fassung liegt nicht vor. Die Verweisung auf § 19 OHzG ist durch OGVBl. 2026 Nr. 120 Ziffer 3 berichtigt. Die Zuordnung der übrigen Verweise ist nicht abschließend geklärt."
 }

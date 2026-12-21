@@ -1,0 +1,40 @@
+{
+  "amendmentAct": "ruecklagen-und-fondsneuordnungsgesetz",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Artikel 3 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "resultCitation": "Gesetz vom 14. Oktober 2026 (OGVBl. 2026 Nr. 82), geändert durch Artikel 3 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+  "changeNote": "Gemeinsame Verwaltung bei getrennter Verbuchung zugelassen. Gemeinsame Anlage, gegenseitige Haftung und Entnahmebefugnis sind ausgeschlossen.",
+  "commandCoverage": [
+    "Artikel 3"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 3 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 125 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 125.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertProvisionAfter",
+      "expectedMatches": 1,
+      "expectedHash": "3cf887ee2d1c5e988ee62204e553895659ea4bca1a6f73e6ac3a24f8304d2b05",
+      "source": "Gesetze/OGVBl. 2026 Nr. 125.html",
+      "sourceProvision": "Artikel 3",
+      "effectiveDate": "2027-01-01",
+      "target": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "parentLabel": "§ 4"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(4)",
+        "text": "Die Landesbank darf das Sondervermögen zusammen mit anderen von ihr nach § 2 Absatz 8 des Ostdeutschen Landesbankgesetzes vom 26. Januar 2026 (OGVBl. 2026 Nr. 8), das durch Artikel 8 des Gesetzes vom 14. Oktober 2026 (OGVBl. 2026 Nr. 82 S. 2) geändert worden ist, in der jeweils geltenden Fassung, verwalteten Vorsorgevermögen des Freistaates Ostdeutschland verwalten, wenn Depots, Konten, Erträge, Risiken und Kosten nach § 2 Absatz 9 des Ostdeutschen Landesbankgesetzes für jedes Vermögen getrennt gehalten und verbucht werden. Eine gemeinsame Anlage der Vermögenswerte ist unzulässig. Eine gegenseitige Haftung und eine Entnahmebefugnis werden nicht begründet. Die §§ 5 bis 10 bleiben unberührt.",
+        "children": []
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "id": "ostdeutsches-personennahverkehrsgesetz",
   "slug": "ostdeutsches-personennahverkehrsgesetz",
   "title": "Gesetz über den öffentlichen Personennahverkehr im Ostdeutschen Freistaat",
-  "shortTitle": "Ostdeutsche Personennahverkehrsgesetz",
+  "shortTitle": "Ostdeutsches Personennahverkehrsgesetz",
   "abbr": "ÖPNVG",
   "type": "gesetz",
   "originEnactingBody": "Sächsischer Landtag",
@@ -49,24 +49,75 @@
       "label": "OGVBl. 2026 Nr. 46",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 46.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.html",
+      "sha256": "4b4e7756220ba1d11ba428a5762f9bee43e0c0fccd24df004a31b747da4cc919",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 120 S. 2–3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 120.pdf",
+      "sha256": "ea5748855f227bf77361e640553b5ceba9242d0fa8d068f885b3cebee0e11c3f",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 120.html"
     }
   ],
   "affectedByNorms": [
     "erstes-gesetz-zur-anderung-des-gesetzes-uber-den-offentlichen-personennahverkehr",
     "kreis-und-bezirksneuordnungsgesetz",
-    "ostdeutsche-eisenbahn-neuordnungsgesetz"
+    "ostdeutsche-eisenbahn-neuordnungsgesetz",
+    "berichtigung-schreibfehler-datumsangaben-2026",
+    "berichtigung-verweisungen-fundstellen-2026"
   ],
   "editorialResolutions": [
     {
       "id": "personennahverkehr-paragrafen-2-und-4a-2026",
       "status": "resolved-source-conflict",
       "decisionDate": "2026-11-18",
-      "issue": "Artikel 1 des Gesetzes vom 23. März 2026 (OGVBl. 2026 Nr. 29) leitet in Nummer 4 (S. 2) mit „§ 2 wird wie folgt gefasst:“ ein, enthält aber nur drei Einzeländerungen (Buchstaben a bis c) und keinen Neufassungstext. Nummer 6 (S. 6) ordnet die Einfügung eines § 4a nach § 4 an; der zitierte Paragraph trägt die Bezeichnung „§ 4“.",
-      "publishedText": "4. § 2 wird wie folgt gefasst: a. In Absatz 1 Satz 2 … b. In Absatz 5 … c. In Absatz 7 Satz 3 … 6. Nach § 4 wird folgender § 4a eingefügt: „§ 4 Preisgestaltung (1) …“",
-      "resolvedApplication": "Nummer 4 wird als Änderung von § 2 angewandt: Die Buchstaben a bis c werden in Absatz 1 Satz 2, Absatz 5 und Absatz 7 Satz 3 umgesetzt, die übrigen Teile von § 2 bleiben unverändert. Der nach Nummer 6 eingefügte Paragraph wird nach § 4 als § 4a „Preisgestaltung“ geführt, wie es der Einleitungssatz und die Inhaltsübersicht nach Nummer 2 Buchstabe c bestimmen.",
+      "issue": "Artikel 1 Nummer 6 OGVBl. 2026 Nr. 29 S. 6 ordnet die Einfügung eines § 4a nach § 4 an. Das Zitat nennt § 4. Nummer 4 ist durch Nr. 120 Ziffer 1 klargestellt.",
+      "publishedText": "6. Nach § 4 wird folgender § 4a eingefügt: „§ 4 Preisgestaltung (1) …“",
+      "resolvedApplication": "Der eingefügte Paragraph wird nach Einleitungssatz und Inhaltsübersicht (Nummer 2 Buchstabe c) als § 4a „Preisgestaltung“ geführt.",
       "rationale": "Entscheidung der Projektleitung vom 18. November 2026: Ein Änderungsbefehl, der nicht wörtlich auf die Vorfassung passt, wird nach seinem erkennbar gemeinten Inhalt angewandt und dokumentiert.",
       "evidence": [
-        "Gesetze/OGVBl. 2026 Nr. 29.pdf"
+        "Gesetze/OGVBl. 2026 Nr. 29.pdf",
+        "Gesetze/OGVBl. 2026 Nr. 120.pdf"
       ]
     }
   ]

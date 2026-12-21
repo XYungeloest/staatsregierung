@@ -19,18 +19,44 @@
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 18273.1, gültig 2019-07-13 bis 2023-12-31",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/18273.1.html",
+      "label": "Amtliche REVOSax-Fassung, gültig 2019-07-13 bis 2023-12-31",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/ostdeutsche-jubilaeumszuwendungsverordnung/18273.1.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/18273.1",
       "retrievedAt": "2026-09-03",
       "sha256": "41622a7c7b46782b14dfdca4b67c1ca5c16f8a53cc4f6eed975db3be12cb9c1b",
       "lawId": "18273",
       "sourceValidFrom": "2019-07-13",
       "sourceValidTo": "2023-12-31",
-      "fsnNumber": "240-2.55/3",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "240-2.55/3"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 4 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html"
+    }
+  ],
+  "expiryDate": "2026-12-21",
+  "affectedByNorms": [
+    "dienstrechtliches-begleitgesetz-2027-2028"
+  ],
+  "editorialResolutions": [
+    {
+      "id": "dbg-2026-abwicklung",
+      "status": "resolved-source-conflict",
+      "decisionDate": "2026-12-21",
+      "issue": "Artikel 4 DBG (OGVBl. 2026 Nr. 128 S. 7) hebt die Verordnung bereits zum 22. Dezember auf und nimmt auf eine dann nicht mehr allgemein geltende Fassung Bezug.",
+      "publishedText": "Die Ostdeutsche Jubiläumszuwendungsverordnung vom 25. Juni 2019 (SächsGVBl. S. 532, 534) tritt außer Kraft. Für die Abwicklung der bis zum 31. Dezember 2026 gewährten Jubiläumszuwendungen bleibt sie in der an diesem Tag geltenden Fassung anwendbar. Bis zu diesem Tag entstandene Ansprüche bleiben unberührt.",
+      "resolvedApplication": "Letzter allgemeiner Geltungstag ist der 21. Dezember. Die Abwicklungsregel für bis 31. Dezember gewährte Zuwendungen und die Sicherung entstandener Ansprüche bleiben gesondert erhalten. Die Bezugnahme auf eine an diesem Tag geltende Fassung ist widersprüchlich.",
+      "rationale": "Artikel 5 Absatz 1 verschiebt die Aufhebung nicht. Artikel 4 bestimmt weder eine neue Fassung noch eine allgemeine Fortgeltung. Die Änderungen nach Nr. 100 zum Jahreswechsel bleiben selbständig.",
+      "evidence": [
+        "Gesetze/OGVBl. 2026 Nr. 128.html",
+        "Gesetze/OGVBl. 2026 Nr. 128.pdf",
+        "Gesetze/OGVBl. 2026 Nr. 100.html",
+        "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+        "content/haushalt/2027-2028/drucksachen/Dienstrechtliches-Begleitgesetz.pdf"
+      ]
     }
   ]
 }

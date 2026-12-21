@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    9
+  ],
+  "targetSlug": "gemeingut-wohnen-ubergangsverordnung",
+  "targetVersionId": "2026-03-24",
+  "effectiveDate": "2026-03-25",
+  "changeNote": "Ziffer 9. In Nummer 39 muss es auf Seite 3 in § 3 Absatz 2 Nummer 4 statt „Vertreter:innender“ richtig „Vertreter:innen der“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "text": "drei Vertreter:innen der Zivilgesellschaft mit besonderer Sachkunde im Wohnungs-, Sozial- oder Antidiskriminierungsrecht und",
+        "label": "4."
+      },
+      "field": "text",
+      "equals": "drei Vertreter:innen der Zivilgesellschaft mit besonderer Sachkunde im Wohnungs-, Sozial- oder Antidiskriminierungsrecht und"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "drei Vertreter:innender Zivilgesellschaft mit besonderer Sachkunde im Wohnungs-, Sozial- oder Antidiskriminierungsrecht und",
+        "label": "4."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "drei Vertreter:innender Zivilgesellschaft mit besonderer Sachkunde im Wohnungs-, Sozial- oder Antidiskriminierungsrecht und",
+      "value": "drei Vertreter:innen der Zivilgesellschaft mit besonderer Sachkunde im Wohnungs-, Sozial- oder Antidiskriminierungsrecht und",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 9",
+      "effectiveDate": "2026-03-25"
+    }
+  ]
+}

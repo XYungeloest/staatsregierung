@@ -1,0 +1,65 @@
+{
+  "correctionAct": "berichtigung-schreibfehler-datumsangaben-2026",
+  "correctionCitation": "Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+  "correctionPublicationDate": "2026-12-21",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    22
+  ],
+  "targetSlug": "einfuehrung-voelkerfreundschaftsgesetz",
+  "targetVersionId": "2027-01-01",
+  "effectiveDate": "2027-01-01",
+  "changeNote": "Ziffer 22. In Nummer 106 muss es auf Seite 4 in § 5 Absatz 1 Nummer 4 statt „reöiogiösen“ richtig „religiösen“ und in § 5 Absatz 2 Satz 1 statt „Beauftragte:nund“ richtig „Beauftragte:n und“ heißen.",
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "text": "zwei Vertreter:innen der religiösen Körperschaften des öffentlichen Rechts und",
+        "label": "4."
+      },
+      "field": "text",
+      "equals": "zwei Vertreter:innen der religiösen Körperschaften des öffentlichen Rechts und"
+    },
+    {
+      "target": {
+        "type": "subparagraph",
+        "text": "Der Beirat berät die oder den Beauftragte:n und gibt Empfehlungen zu Förderschwerpunkten. Die Mitglieder sind ehrenamtlich tätig.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "equals": "Der Beirat berät die oder den Beauftragte:n und gibt Empfehlungen zu Förderschwerpunkten. Die Mitglieder sind ehrenamtlich tätig."
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "item",
+        "text": "zwei Vertreter:innen der reöiogiösen Körperschaften des öffentlichen Rechts und",
+        "label": "4."
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "zwei Vertreter:innen der reöiogiösen Körperschaften des öffentlichen Rechts und",
+      "value": "zwei Vertreter:innen der religiösen Körperschaften des öffentlichen Rechts und",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 22",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "replaceText",
+      "target": {
+        "type": "subparagraph",
+        "text": "Der Beirat berät die oder den Beauftragte:nund gibt Empfehlungen zu Förderschwerpunkten. Die Mitglieder sind ehrenamtlich tätig.",
+        "label": "(2)"
+      },
+      "field": "text",
+      "expectedMatches": 1,
+      "expectedOld": "Der Beirat berät die oder den Beauftragte:nund gibt Empfehlungen zu Förderschwerpunkten. Die Mitglieder sind ehrenamtlich tätig.",
+      "value": "Der Beirat berät die oder den Beauftragte:n und gibt Empfehlungen zu Förderschwerpunkten. Die Mitglieder sind ehrenamtlich tätig.",
+      "source": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sourceProvision": "Ziffer 22",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

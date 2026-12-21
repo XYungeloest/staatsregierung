@@ -55,6 +55,7 @@ const bandLabels = { historical: 'HISTORISCHE FASSUNG', future: 'KÜNFTIGE FASSU
   </p>
   <h1 class="norm-page-header__title">{title.heading}{title.abbr && <> <span class="norm-page-header__abbr">({title.abbr})</span></>}</h1>
   {title.longTitle && title.longTitle !== title.heading && <p class="norm-page-header__long">{title.longTitle}</p>}
+  {model.validityNote && <p class="norm-page-header__validity r-meta">{toDisplayText(model.validityNote)}</p>}
   <div class="norm-page-header__status">
     <StatusMark status={model.mark.status} label={model.mark.label} />
     <div class="norm-page-header__line">

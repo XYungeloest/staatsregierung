@@ -1,0 +1,70 @@
+{
+  "amendmentAct": "dienstrechtliches-begleitgesetz-2027-2028",
+  "effectiveDate": "2026-12-22",
+  "versionId": "2026-12-22",
+  "amendmentCitation": "Artikel 3 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+  "resultCitation": "Ostdeutsches Beamtengesetz vom 18. Dezember 2013 (SächsGVBl. S. 970, 971), geändert durch Artikel 3 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+  "changeNote": "Ausbildungsanforderungen in § 18 Absatz 7 präzisiert. In § 133 Absatz 1 Nummer 1 und 2 die Verweisungen auf § 29 berichtigt.",
+  "commandCoverage": [
+    "Artikel 3 Nummer 1",
+    "Artikel 3 Nummer 3 zu Nummer 1",
+    "Artikel 3 Nummer 3 zu Nummer 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Artikel 3 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "expectedMatches": 1,
+      "expectedHash": "bdea199c469baa0f9a67b3da115796bf6a6d45a0bc2d1326aa0256299f5a11b3",
+      "source": "Gesetze/OGVBl. 2026 Nr. 128.html",
+      "sourceProvision": "Artikel 3 Nummer 1",
+      "effectiveDate": "2026-12-22",
+      "target": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "parentLabel": "§ 18"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "text": "Die praktische Ausbildung im Vorbereitungsdienst kann bis auf sechs Monate gekürzt werden, soweit Zeiten einer geeigneten berufspraktischen Ausbildung oder für die Laufbahnbefähigung gleichwertige berufliche Tätigkeiten nachgewiesen worden sind. Die in den Absätzen 3 bis 6 verwendeten Bezeichnungen der Laufbahngruppen und Einstiegsebenen kennzeichnen ausschließlich die am 31. Dezember 2026 diesen Ausbildungsgängen zugeordneten Ausbildungsanforderungen. Für neue Ausbildungsgänge bestimmt die Ausbildungs- und Prüfungsordnung das nach Ausbildungsziel und Abschluss entsprechende Anforderungsprofil. Eine laufbahnrechtliche Einstufung ist damit nicht verbunden.",
+        "children": []
+      }
+    },
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "187a9e45bdf52ecaad82321839e362db37082788eb3eebb92b5757a386e53be7",
+      "source": "Gesetze/OGVBl. 2026 Nr. 128.html",
+      "sourceProvision": "Artikel 3 Nummer 3 zu Nummer 1",
+      "effectiveDate": "2026-12-22",
+      "target": {
+        "type": "item",
+        "label": "1.",
+        "parentLabel": "§ 133"
+      },
+      "value": "von der Verordnung nach § 29 abweichende Regelungen und"
+    },
+    {
+      "op": "replaceText",
+      "expectedMatches": 1,
+      "expectedHash": "b60d02b320f01ed45336871e2b953b6a1b75f913205dafa06423ff63236e2b89",
+      "source": "Gesetze/OGVBl. 2026 Nr. 128.html",
+      "sourceProvision": "Artikel 3 Nummer 3 zu Nummer 2",
+      "effectiveDate": "2026-12-22",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "§ 133"
+      },
+      "value": "die Verordnung nach § 29 ergänzende Regelungen,"
+    }
+  ]
+}

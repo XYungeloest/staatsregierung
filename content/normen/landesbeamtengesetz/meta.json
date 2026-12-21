@@ -37,6 +37,12 @@
     },
     {
       "kind": "amendment-source",
+      "label": "Artikel 3 des Gesetzes vom 21. Dezember 2026 (OGVBl. 2026 Nr. 128 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 128.html"
+    },
+    {
+      "kind": "amendment-source",
       "label": "OGVBl. 2026 Nr. 100, Artikel 2",
       "availability": "versioned",
       "localSource": "Gesetze/OGVBl. 2026 Nr. 100.html"
@@ -44,7 +50,8 @@
   ],
   "affectedByNorms": [
     "sportneuordnungsgesetz",
-    "dienstrechtsneuordnungsgesetz"
+    "dienstrechtsneuordnungsgesetz",
+    "dienstrechtliches-begleitgesetz-2027-2028"
   ],
   "editorialResolutions": [
     {
@@ -73,6 +80,23 @@
         "Gesetze/OGVBl. 2026 Nr. 100.html",
         "Gesetze/OGVBl. 2026 Nr. 100.pdf",
         "data/recht/sources/revosax/landesbeamtengesetz/13871.15.html",
+        "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
+      ]
+    },
+    {
+      "id": "dbg-2026-beforderung",
+      "status": "resolved-source-conflict",
+      "decisionDate": "2026-12-21",
+      "issue": "Artikel 3 Nummer 2 DBG (OGVBl. 2026 Nr. 128 S. 6–7) gilt ab 22. Dezember. Die genannten Textstellen stehen im Dezember noch in § 27 Absatz 6 und 7.",
+      "publishedText": "2. § 27 wird wie folgt geändert: a) In Absatz 4 wird die Angabe „Absatz 4 und 5 Satz 1“ durch die Angabe „Absatz 3“ ersetzt. b) In Absatz 5 Satz 1 wird die Angabe „Absatz 4 Satz 1 Nummer 1 und 2“ durch die Angabe „Absatz 3 Satz 1 Nummer 1 und 2“ ersetzt.",
+      "resolvedApplication": "Die Dezemberabsätze bleiben unverändert. Erst zum 1. Januar 2027 nach Artikel 2 Nummer 7 der Nr. 100 in den neuen Absätzen 4 und 5 die Verweise auf Absatz 3 bzw. Absatz 3 Satz 1 Nummer 1 und 2 setzen. Der neue Absatz 6 bleibt gemäß dienstrecht-2026-beforderung berichtigt.",
+      "rationale": "Die Begründung zu Drs. 08/53 nennt ausdrücklich den Nachvollzug der geänderten Absatzfolge. Die alten Absätze 4 und 5 haben anderen Inhalt. Das Inkrafttreten nach Artikel 5 Absatz 1 bleibt unberührt.",
+      "evidence": [
+        "Gesetze/OGVBl. 2026 Nr. 128.html",
+        "Gesetze/OGVBl. 2026 Nr. 128.pdf",
+        "Gesetze/OGVBl. 2026 Nr. 100.html",
+        "Gesetze/OGVBl. 2026 Nr. 100.pdf",
+        "content/haushalt/2027-2028/drucksachen/Dienstrechtliches-Begleitgesetz.pdf",
         "content/normen/landesbeamtengesetz/versions/2026-07-21.json"
       ]
     }

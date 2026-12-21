@@ -1,7 +1,7 @@
 {
   "id": "verordnung-des-staatsministerium-fur-bildung-und-sportliche-193i80n",
   "slug": "verordnung-des-staatsministerium-fur-bildung-und-sportliche-193i80n",
-  "title": "Verordnung des Staatsministerium für Bildung und sportliche Ertüchtigung über die Nutzung privater mobiler Endgeräte in der Primarstufe",
+  "title": "Verordnung des Staatsministeriums für Bildung und sportliche Ertüchtigung über die Nutzung privater mobiler Endgeräte in der Primarstufe",
   "type": "verordnung",
   "responsibleMinistry": "Staatsministerium für Kultus, Jugend und Sport",
   "subjects": [
@@ -21,7 +21,8 @@
   "expiryDate": "2026-08-30",
   "dateNote": "Die Verordnung vom 1. Januar 2026 wurde am 5. März 2026 verkündet und sollte nach Artikel 3 am 1. September 2026 in Kraft treten. Artikel 4 der Bereinigungsverordnung Schulordnungsrecht hebt sie mit Wirkung vom 31. August 2026 auf; sie ist daher nicht in Kraft getreten. Ihre materiellen Regelungen werden durch § 20 SOPOS und § 20a SOFS ersetzt.",
   "affectedByNorms": [
-    "verordnung-zur-bereinigung-des-allgemeinbildenden-schulordnungsrechts-2026"
+    "verordnung-zur-bereinigung-des-allgemeinbildenden-schulordnungsrechts-2026",
+    "berichtigung-schreibfehler-datumsangaben-2026"
   ],
   "relatedNorms": [
     "schulordnung-polytechnische-oberschulen",
@@ -51,6 +52,30 @@
       "verifiedAt": "2026-08-28",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 15.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.html",
+      "sha256": "d514e6edbf98218199bea18e0386772fcce49a4c9c771b063cb5015a045c1c95",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 21. Dezember 2026 (OGVBl. 2026 Nr. 119 S. 2–4)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2026 Nr. 119.pdf",
+      "sha256": "c1d146a3eb105cc2d3c4c034147dcc153626e3b378aa93dfa04d76e809a6edb2",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-21",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2026 Nr. 119.html"
     }
   ]
 }
