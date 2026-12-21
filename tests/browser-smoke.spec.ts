@@ -367,6 +367,15 @@ async function withLawIndex(page: Page, handler: (route: import('@playwright/tes
   return () => calls;
 }
 
+/** Auch eine verdeckte Überschrift liegt im Viewport. Die erste Zeile muss frei bleiben. */
+async function expectSearchHeading(heading: Locator) {
+  await expect(heading).toBeInViewport();
+  await expect.poll(() => heading.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(box.left + 5, box.top + 5));
+  })).toBe(true);
+}
+
 siteTest(['portal'])('Portalsuche bewahrt den fokussierten Abschnitt beim Nachladen des Rechtsindex', async ({ page }) => {
   await prepareFunctionalPage(page);
   let release!: () => void;
@@ -391,7 +400,7 @@ siteTest(['portal'])('Portalsuche bewahrt den fokussierten Abschnitt beim Nachla
   await first.press('Enter');
   await expect(page).toHaveURL(/#fahrgastrechte$/u);
   const rights = page.locator('#fahrgastrechte');
-  await expect(rights.locator('h2')).toBeInViewport();
+  await expectSearchHeading(rights.locator('h2'));
   const content = (await rights.textContent())!;
   expect(content).toContain('Ersatzbeförderung');
   expect(content.indexOf('Ersatzbeförderung')).toBeLessThan(content.indexOf('Fahrradmitnahme'));
@@ -424,7 +433,7 @@ for (const [q, target, heading, selector, answer] of [
     const id = '#' + target.split('#')[1];
     const title = page.locator(`h2${id}, ${id} h2`).first();
     await expect(title).toHaveText(heading);
-    await expect(title).toBeInViewport();
+    await expectSearchHeading(title);
     await expect(page.locator(selector).filter({ hasText: answer }).first()).toBeInViewport();
     if (id === '#wer') {
       await expect(page.locator('#wer + p')).toContainText('Amt eines Mitglieds');
@@ -459,7 +468,7 @@ siteTest(['portal'])('Portalsuche verlinkt auf eindeutige sichtbare Fachabschnit
     await expect(section).toHaveAttribute('tabindex', '-1');
     await page.evaluate(async () => { await document.fonts.ready; });
     // Bei langen Abschnitten kann der untere Teil sichtbar sein, der Einstieg aber nicht.
-    await expect(page.locator(`h2${id}, ${id} h2`).first()).toBeInViewport();
+    await expectSearchHeading(page.locator(`h2${id}, ${id} h2`).first());
     await page.goto('/suche/');
   }
 });

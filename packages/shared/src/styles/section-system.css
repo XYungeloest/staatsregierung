@@ -1565,5 +1565,5 @@
 .topic-application-background > summary { border-block: 1px solid var(--color-border); }
 
 @media (min-width: 64.001rem) {
-  :is(#perioden, #bezirk-suche, #beteiligungsnavigator) { scroll-margin-block-start: 8rem; }
+  :is(#perioden, #bezirk-suche, #beteiligungsnavigator, #wer, #staatssekretaere) { scroll-margin-block-start: 8rem; }
 }
