@@ -401,8 +401,9 @@ ein Amt mit `canLeadMinistry`. Exklusive Ämter dürfen sich nicht überlappen.
 verboten. Wird ein Ressort dadurch führungslos, ist im selben Vorgang eine Nachfolge einzutragen
 oder das Ressortprofil samt aller Verweise aufzulösen.
 
-**Ressort umbenennen** heißt `name` und `kurzname` ändern; `slug`, Dateiname, Bildpfad und URL
-bleiben stabil. Folgeliste einer Umbenennung: `allowedNormMinistries` in
+**Ressort umbenennen** heißt `name` und `kurzname` ändern. Slug, Dateiname und URL bleiben stabil.
+Frühere Bezeichnungen unter `suchbegriffe` der fachlichen Nachfolge zuordnen. Die Auswahl der
+Rechtsgrundlagen in `normSlugs`, das Bildmotiv und den Nachweis prüfen. `allowedNormMinistries` in
 `scripts/check-content.mjs` ergänzen (alten Namen belassen), `responsibleMinistry` in der
 Importkonfiguration und in `content/normen/*/meta.json` prüfen,
 `knowledge/entities/institutions.json` und `knowledge/current-state.json` (`stateSecretariatIds`),
@@ -422,8 +423,8 @@ dieser Reihenfolge — `asOf`, `governmentSlug`, `headPersonSlug`, `deputyPerson
 (`scripts/check-organization.ts:51`): Schlüsselreihenfolge, Reihenfolge in `memberPersonSlugs`
 (nach kleinstem `sortOrder`) und Schlüsselreihenfolge in `ministryLeaders` (alphabetisch nach
 Ressort-Slug) sind alle signifikant. `memberPersonSlugs` enthält nur Personen mit einem Amt der
-`membership: 'member'`; die Leitung der Staatskanzlei steht dort **nicht**, wohl aber in
-`ministryLeaders`.
+`membership: 'member'`. Das Büro des Staatspräsidenten (Slug `staatskanzlei`) steht gesondert
+unter `ministryLeaders`. Die Büroleitung allein begründet keine Mitgliedschaft.
 
 **Ungeschriebene Konventionen des Personenprofils**, die die Browser-Smokes erzwingen: `bildAlt`
 beginnt mit „Porträt von “, `bildnachweis` gesetzt, `kontakt.email` gesetzt und auf

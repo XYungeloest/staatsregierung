@@ -9,6 +9,16 @@ maschinenlesbare Einzelstand der
 Normkonsolidierung steht in `data/recht/consolidation-manifest.json`, die Bilanz der
 REVOSax-Übernahme in `data/recht/revosax-import-audit/summary.json`.
 
+## Bildquellen für den Regierungssitz und die Einsatzmedaille Monschau
+
+- Für `public/images/ministerien/staatskanzlei.jpg` fehlen Originalquelle und Nutzungsnachweis.
+  Für den Regierungssitz sind die belegten Aufnahmen in `content/portal/fotos.json` zu verwenden.
+- Auf der Rückseite in `public/images/presse/einsatzmedaille-monschau-2026.png` steht
+  „GEMEINSAM DEM FEUER ENTGGEN“. Abschnitt VII der Bekanntmachung in StAnzO. 2026 Nr. 33
+  (`Gesetze/StAnzO.2026Nr.33.html`) verlangt „GEMEINSAM DEM FEUER ENTGEGEN“.
+  Der Zeitraum vom 18. bis 20. August 2026 ist vollständig abgebildet. Bis eine autorisierte
+  Darstellung mit der vorgeschriebenen Inschrift vorliegt, zeigt die Meldung den Einsatzort.
+
 ## Hoheitszeichenrecht: Ermächtigungsverweis und Fortgeltungsmaßgaben
 
 OGVBl. 2026 Nr. 70, Artikel 2 Absatz 2 (HTML und PDF S. 13), verweist für die neue

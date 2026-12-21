@@ -526,16 +526,20 @@ Ressort-Slug. Mehrere gleichzeitige Zuordnungen sind zulässig.
 
 ```json
 {
-  "id": "2026-07-21-wirtschaft-max-peterson",
+  "id": "2026-07-21-max-peterson-wirtschaft",
   "personSlug": "max-peterson",
   "officeSlug": "staatsratsmitglied",
   "ministrySlug": "wirtschaft-arbeitsmarkt-und-beschaeftigung",
   "governmentSlug": "erster-staatsrat",
   "title": "Staatsrat für Wirtschaft und Arbeit",
+  "leadershipLabel": "Staatsrat",
   "validFrom": "2026-07-21",
-  "validTo": null,
-  "sortOrder": 100,
-  "sourceRefs": ["redaktionelle-quelle"]
+  "validTo": "2026-09-06",
+  "sortOrder": 11,
+  "sourceRefs": [
+    "Übergang zum ersten Staatsrat am 21. Juli 2026"
+  ],
+  "historicalMinistryLabel": "Staatssekretariat für Wirtschaft und Arbeit"
 }
 ```
 
@@ -549,45 +553,37 @@ Leitung, legt die neue Zuordnung an, prüft alle Invarianten und liefert Diff, D
 
 Pfad: `content/ressorts/[slug].json`
 
-Ressorts beschreiben Staatssekretariate, Zuständigkeiten, Kontakt und Verknüpfungen. Die aktuelle
-Leitung wird aus `content/organisation/assignments.json` abgeleitet und darf hier nicht gepflegt werden.
+Die Profile beschreiben die Staatssekretariate und das unmittelbar unterstellte Büro des
+Staatspräsidenten. Der historische Slug `staatskanzlei` erhält die Adresse des Büros.
+Die Leitung und die Zuordnung zum Geschäftsbereich folgen aus `content/organisation/`.
 
-Pflichtfelder:
+Ein Profil enthält `slug`, `name`, `kurzname`, `teaser`, `aufgaben`, `kontakt`, `bild`, `themen`
+und `verknuepfteLinks`. Zu jedem Foto gehören ein Alternativtext und ein Eintrag im
+[Nachweisverzeichnis](#bilder-und-medien). Die Profilseite liest die Motivbeschreibung und
+den Nachweis aus diesem Verzeichnis. Ein alter Freitext in `bildnachweis` reicht dafür nicht.
 
-- `slug`
-- `name`
-- `kurzname`
-- `teaser`
-- `aufgaben`
-- `kontakt`
-- `bild`
-- `bildnachweis`
-- `themen`
-- `verknuepfteLinks`
+In `normSlugs` die passenden Rechtsgrundlagen gezielt auswählen. Unter `suchbegriffe` können
+auch frühere Behördennamen stehen, wenn das Ressort das jeweilige Fachgebiet heute betreut.
 
-Optionale Felder:
-
-- `bildAlt`
-
-Format:
+Beispiel für das Büro des Staatspräsidenten
 
 ```json
 {
   "slug": "staatskanzlei",
-  "name": "Staatskanzlei des Ostdeutschen Freistaates",
-  "kurzname": "Staatskanzlei",
-  "teaser": "Kurze Beschreibung.",
-  "aufgaben": ["Aufgabe"],
+  "name": "Büro des Staatspräsidenten",
+  "kurzname": "Büro des Staatspräsidenten",
+  "teaser": "Das Büro bereitet die Sitzungen des Staatsrates vor.",
+  "aufgaben": ["Das Büro stimmt die Beiträge der Fachbehörden ab."],
   "kontakt": {
-    "name": "Kontaktstelle",
-    "email": "kontakt@example.test",
-    "telefon": "+49 351 100-0000",
-    "referat": "Referat"
+    "name": "Büro des Staatspräsidenten",
+    "email": "staatspraesident@freistaat-ostdeutschland.de",
+    "referat": "Bürger- und Staatsratsreferat"
   },
-  "bild": "/images/ministerien/staatskanzlei.jpg",
-  "bildAlt": "Beschreibung des Bildes",
-  "bildnachweis": "Staatsrat",
-  "themen": ["Themenbezug"],
+  "bild": "/images/presse/regierung.jpg",
+  "bildAlt": "Luftbild des Gebäudes an der Archivstraße mit roten Dächern und Innenhöfen am Elbufer.",
+  "suchbegriffe": ["Staatskanzlei", "Protokoll"],
+  "normSlugs": ["organisationserlass-09-2026"],
+  "themen": ["Regierungskoordination"],
   "verknuepfteLinks": [
     {
       "label": "Zum Staatsrat",
@@ -603,8 +599,8 @@ Pfad: `content/regierung/mitglieder/[slug].json`
 
 Personendateien enthalten Biografie, Kontakt, Bild und Darstellungsangaben. Sortierung, aktueller
 Status, Ämter, Ressorts und Mitgliedschaft werden aus dem Organisationsmodell abgeleitet. Emma
-Müller kann dadurch als aktive Chefin der Staatskanzlei erscheinen, ohne Mitglied des Staatsrats zu
-sein; mehrere gleichzeitige Ämter werden ohne Freitextduplikate unterstützt.
+Müller erscheint als Chefin des Büros des Staatspräsidenten. Sie gehört dem Staatsrat nicht an.
+Mehrere gleichzeitige Ämter werden ohne Freitextduplikate unterstützt.
 
 Pflichtfelder:
 
@@ -632,7 +628,7 @@ Format:
   "langbiografie": ["Absatz eins.", "Absatz zwei."],
   "bild": "/images/regierung/max-mustermann.jpg",
   "bildAlt": "Porträt von Max Mustermann",
-  "bildnachweis": "Staatsrat",
+  "bildnachweis": "<geprüfte Urheberschaft und Nutzungsbedingungen des Porträts>",
   "kontakt": {
     "email": "max.mustermann@example.test",
     "telefon": "+49 351 100-0000"
@@ -739,12 +735,12 @@ Format:
 {
   "slug": "beispielmeldung",
   "title": "Titel der Pressemitteilung",
-  "date": "2026-04-17",
-  "ressort": "Staatskanzlei",
+  "date": "2026-12-09",
+  "ressort": "Büro des Staatspräsidenten",
   "teaser": "Kurzer Vorspann.",
   "image": "/images/presse/elbe.jpg",
   "imageAlt": "Die Kuppel des Regierungsgebäudes über der Elbe.",
-  "imageCaption": "Sitz des Staatsrates in Dresden. Archivbild.",
+  "imageCaption": "Der Staatsrat und das Büro des Staatspräsidenten haben ihren Sitz in Dresden. Archivbild.",
   "tags": ["Tag"],
   "body": ["Absatz eins.", "Absatz zwei."],
   "isFeatured": false,
@@ -803,7 +799,7 @@ Format:
   "slug": "beispieltermin",
   "title": "Titel des Termins",
   "date": "2026-04-17",
-  "location": "Dresden, Staatskanzlei",
+  "location": "Dresden",
   "teaser": "Kurzer Vorspann.",
   "body": ["Absatz eins.", "Absatz zwei."]
 }
@@ -835,9 +831,7 @@ Optionale Felder:
 - `payGrade`
 - `bewerbung` für die konkrete Aufgabe oder das Stichwort zur Bewerbung. Dieser Absatz und die Kontaktaufforderung entfallen im Archiv.
 - `contact`
-- `image`
-- `imageAlt`
-- `imageCredit`
+- `image` mit `imageAlt` und Eintrag im [Nachweisverzeichnis](#bilder-und-medien)
 
 Format:
 
