@@ -1060,8 +1060,14 @@ portalTest('Messung: die Themenübersicht führt jedes Thema genau einmal als Ka
   expect(new Set(cards).size, 'jede Karte steht genau einmal').toBe(cards.length);
   expect(cards.every((id) => id.startsWith('thema-')), 'jede Karte trägt ein Sprungziel').toBe(true);
   for (const href of references) {
-    const slug = href.match(/^\/themen\/([^/]+)\/$/u)?.[1];
+    const target = href.match(/^\/themen\/([a-z0-9-]+)\/(?:#([a-z0-9-]+))?$/u);
+    expect(target, `Direktzugang ${href} führt zu einem Thema oder Fachabschnitt`).not.toBeNull();
+    const [, slug, section] = target!;
     expect(cards, `Direktzugang ${href} gehört zu einem verzeichneten Thema`).toContain(`thema-${slug}`);
+    if (section) {
+      await page.goto(href);
+      await expect(page.locator(`main #${section}`), `Sprungziel ${href}`).toHaveCount(1);
+    }
   }
 });
 

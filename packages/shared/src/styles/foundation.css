@@ -233,6 +233,10 @@ h2 {
   line-height: var(--lh-display);
 }
 
+:where(.portal-site main h3) {
+  font-size: var(--text-md);
+}
+
 .skip-link {
   /* Erscheint über der dunklen Hinweisleiste: der Fokusschein macht den Umriss dort sichtbar. */
   --focus-halo: var(--focus-ring);
