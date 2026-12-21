@@ -155,7 +155,7 @@ if (root) {
     return `
       <li class="record-list__item search-hit">
         <div class="search-hit__header">
-          <h3><a class="inline-link" href="${escapeHtml(entry.url)}">${highlightWords(entry.title, terms)}</a></h3>
+          <h3><a class="inline-link" href="${escapeHtml(entry.url)}">${highlightWords(hit.question ?? entry.title, terms)}</a></h3>
           <span class="tag">${escapeHtml(entry.typeLabel)}</span>
         </div>
         ${body ? `<p class="search-hit__context">${body}</p>` : ''}

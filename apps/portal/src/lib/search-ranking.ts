@@ -25,6 +25,9 @@ export interface ScoredEntry<T extends RankableEntry = RankableEntry> {
   entry: T;
   area: SearchArea;
   score: number;
+  /** Die ganze Anfrage passt zu einer Bezeichnung oder einer redaktionellen Frage. */
+  precise: boolean;
+  question?: string;
   /** Wo der Treffer herkommt; steuert, ob ein Ausschnitt aus dem Volltext gezeigt wird. */
   matchedIn: 'title' | 'description' | 'text' | 'section';
 }
@@ -132,7 +135,7 @@ export function findTermRanges(text: string, terms: string[]): Array<{ start: nu
   }
   for (const term of terms) {
     // Kurze Kürzel nicht mitten im Wort markieren (z. B. HO in Hochschule).
-    if (term.length <= 2 || term === 'pos' || term === 'eos' || term === 'bus') continue;
+    if (term.length <= 2 || /\d/u.test(term) || ['pos', 'eos', 'bus', 'krank', 'staatssekretar'].includes(wordKey(term))) continue;
     let at = index.value.indexOf(term);
     while (at >= 0) {
       found.push({ start: index.starts[at], end: index.ends[at + term.length - 1] });
@@ -150,14 +153,24 @@ export function findTermRanges(text: string, terms: string[]): Array<{ start: nu
 }
 
 const stopWords = new Set((
-  'ich mich mir mein meine meinen meiner meinem meines wir uns unser unsere ihr ihre ihren sie sich du dein deine ' +
+  'ich mich mir mein meine meinen meiner meinem meines wir uns unser unsere unseren unserer unserem unseres ' +
+  'ihr ihre ihren sie sich du dein deine ' +
   'das der dem den des die ein eine einer einen einem eines und oder aber auch wenn bei an am im in aus um fur von vom ' +
   'zu zum zur mit auf nach vor als es ist sind war sein hat haben bin wird werden gibt kann muss soll ' +
-  'wie wo was wer wann welche welchen welcher welchem welches mache machen tun bekomme bekommen gehort'
+  'wie wo was wer wann welche welchen welcher welchem welches mache machen tun bekomme bekommen gehort ' +
+  'habe hast hatte hatten werde wirst wurde wurden bist seid darf konnte konnten sollte sollten'
+).split(' '));
+
+// Erst bei schwachen Treffern aus der Frage lösen. „Kommen“ und „gehören“ können
+// auch in einer gesuchten Überschrift stehen, „Kind“ oder „erster“ bleiben Sachbegriffe.
+const questionWords = new Set((
+  'komme kommst kommt kommen gehore gehorst gehoren gelange gelangt gelangen erreiche erreicht erreichen ' +
+  'liegt liegen fuhrt fuhren eigentlich denn genau bitte nun zwischen worin wohin uber'
 ).split(' '));
 
 export function toSearchTerms(query: string): string[] {
-  const tokens = normalizeSearchValue(query).match(/[\p{L}\p{N}]+/gu) ?? [];
+  const tokens = normalizeSearchValue(query).replace(/\bselbst[-‑ ](?=stae?ndig)/gu, 'selbst')
+    .match(/[\p{L}\p{N}]+/gu) ?? [];
   return [...new Set(tokens.filter((word) => !stopWords.has(word)))];
 }
 
@@ -167,10 +180,18 @@ function wordKey(word: string): string {
     .replace(/^selbststandig/u, 'selbstandig')
     .replace(/^selbstandig(?:e|en|er|em|es|keit)$/u, 'selbstandig')
     .replace(/^krank(?:heit|heitsfall|e|en)?$/u, 'krank')
+    .replace(/^(?:hilfen|hilft|helf(?:e|en))$/u, 'hilfe')
+    .replace(/^wechsel[nt]$/u, 'wechsel')
+    .replace(/^wege$/u, 'weg')
     .replace(/^letzt(?:e|en|er|es|em)$/u, 'letzt')
     .replace(/^verpass(?:e|t|te|ten|tem|ter|tes|en)?$/u, 'verpass')
     .replace(/^meld(?:e|et|en|ung)$/u, 'melden')
     .replace(/^ander(?:t|n|ung|ungen)$/u, 'andern')
+    .replace(/^unterscheid(?:e|et|en)$/u, 'unterschied')
+    .replace(/^staatsrat(?:s|es)$/u, 'staatsrat')
+    .replace(/^staatssekretariat(?:e|en)$/u, 'staatssekretariat')
+    .replace(/^kind(?:er|ern|es)$/u, 'kind')
+    .replace(/^bezirk(?:e|en|s|es)$/u, 'bezirk')
     .replace(/abschlusse$/u, 'abschluss')
     .replace(/^staatssekretar(?:e|en|in|innen)?$/u, 'staatssekretar')
     .replace(/^(miete|stelle|versorgungslucke)n$/u, '$1');
@@ -180,16 +201,21 @@ function words(value: string) {
   return toSearchTerms(value).map(wordKey);
 }
 
+function nameKey(value: string) {
+  return normalizeSearchValue(value).trim().replace(/[?!]+$/u, '');
+}
+
 const indexed = new WeakMap<RankableEntry, ReturnType<typeof prepare>>();
 function prepare(entry: RankableEntry) {
   const names = [entry.title, ...(entry.aliases ?? [])];
   return {
-    exact: names.map(normalizeSearchValue),
+    exact: names.map(nameKey),
     names: names.map(words),
     description: words(entry.description),
     text: words(entry.text),
     targets: (entry.targets ?? []).map((target) => ({
       target,
+      question: words(target.question),
       terms: words([target.question, ...(target.keywords ?? [])].join(' ')),
       direct: (target.keywords ?? []).map(words).filter((term) => term.length === 1).flat(),
     })),
@@ -198,23 +224,45 @@ function prepare(entry: RankableEntry) {
 
 function contains(tokens: string[], term: string) {
   if (tokens.includes(term)) return true;
-  if (term.length < 5 || term === 'krank') return false;
+  if (term.length < 5 || term === 'krank' || /\d/u.test(term)) return false;
   return tokens.some((word) => word.startsWith(term)
     && !(term === 'staatssekretar' && word.startsWith('staatssekretariat')));
 }
 
+function hasPhrase(name: string[], keys: string[]) {
+  return name.some((word, offset) => word === keys[0] && keys.every((key, i) => key === name[offset + i]));
+}
+
+function bestTarget(targets: ReturnType<typeof prepare>['targets'], keys: string[]) {
+  if (!keys.length) return;
+  let best: SearchTarget | undefined;
+  let weight = 0;
+  for (const { target, question, terms, direct } of targets) {
+    if (keys.length === 1 && !direct.includes(keys[0])) continue;
+    if (!keys.every((key) => contains(terms, key))) continue;
+    // Eine zusammenhängende Frage schlägt über mehrere Stichwörter verteilte Begriffe.
+    const match = 1 + keys.filter((key) => question.includes(key)).length + (hasPhrase(question, keys) ? keys.length : 0);
+    if (match > weight) {
+      best = target;
+      weight = match;
+    }
+  }
+  return best;
+}
+
 export function scoreEntry(entry: RankableEntry, area: SearchArea, terms: string[], query: string): ScoredEntry | null {
+  return scoreCandidate(entry, area, [...new Set(terms.map(wordKey))], nameKey(query));
+}
+
+function scoreCandidate(entry: RankableEntry, area: SearchArea, keys: string[], query: string): ScoredEntry | null {
   let index = indexed.get(entry);
   if (!index) {
     index = prepare(entry);
     indexed.set(entry, index);
   }
-  const exact = index.exact.includes(normalizeSearchValue(query).trim());
-  if (!terms.length && !exact) return null;
-  const keys = [...new Set(terms.map(wordKey))];
-  const target = keys.length ? index.targets.find(({ terms: candidates, direct }) =>
-    keys.every((key) => contains(candidates, key))
-    && (keys.length > 1 || direct.includes(keys[0])))?.target : undefined;
+  const exact = Boolean(query) && index.exact.includes(query);
+  if (!keys.length && !exact) return null;
+  const target = bestTarget(index.targets, keys);
   let nameHits = 0;
   let descriptionHits = 0;
   let textHits = 0;
@@ -225,15 +273,18 @@ export function scoreEntry(entry: RankableEntry, area: SearchArea, terms: string
   }
   // Ein einzelnes zufälliges Wort genügt bei mehrteiligen Anliegen nicht.
   const hits = nameHits + descriptionHits + textHits;
-  if (!exact && !target && (hits === 0 || hits < Math.min(keys.length, Math.max(2, Math.ceil(keys.length * .75))))) return null;
-  const phrase = keys.length > 0 && index.names.some((name) =>
-    name.some((word, offset) => word === keys[0] && keys.every((key, i) => key === name[offset + i])));
-  const score = (exact ? 160 : phrase ? 60 : 0) + (target ? 78 : 0)
+  // Bei einer Fundstelle sind Jahr und Nummer nicht austauschbar.
+  const required = keys.some((key) => /\d/u.test(key)) ? keys.length : Math.max(2, Math.ceil(keys.length * .75));
+  if (!exact && !target && hits < Math.min(keys.length, required)) return null;
+  const phrase = index.names.some((name) => hasPhrase(name, keys));
+  // Ein einzelnes verbleibendes Wort muss eine eigene Bezeichnung sein, z. B. „Bezirk“.
+  const named = keys.length === 1 ? index.names.some((name) => name.length === 1 && name[0] === keys[0]) : phrase;
+  const score = (exact ? 220 : target ? 120 : phrase ? 60 : 0)
     + 22 * nameHits + 9 * descriptionHits + 4 * textHits
     + (area === 'portal' ? (entry.landing ? 18 : 12) : 0);
   return {
     entry: target ? { ...entry, url: `${entry.url}#${target.anchor}`, description: target.excerpt } : entry,
-    area, score,
+    area, score, precise: exact || named || Boolean(target), question: target?.question,
     matchedIn: target ? 'section' : exact || nameHits ? 'title' : descriptionHits ? 'description' : 'text',
   };
 }
@@ -244,11 +295,32 @@ export function rankEntries(
   query: string,
   { sort = 'relevance' as 'relevance' | 'latest' } = {},
 ): ScoredEntry[] {
-  const terms = toSearchTerms(query);
-  const scored = [
-    ...portal.map((entry) => scoreEntry(entry, 'portal', terms, query)),
-    ...law.map((entry) => scoreEntry(entry, 'law', terms, query)),
-  ].filter((value): value is ScoredEntry => value !== null);
+  const keys = [...new Set(words(query))];
+  const name = nameKey(query);
+  const portalHits = new Map<string, ScoredEntry>();
+  for (const entry of portal) {
+    const hit = scoreCandidate(entry, 'portal', keys, name);
+    if (hit) portalHits.set(entry.id, hit);
+  }
+  // Auch eine gefüllte Liste kann nur aus Streufunden bestehen. Im bereits gefilterten
+  // Portal dann ausschließlich vollständige Bezeichnungen und Abschnittsziele ergänzen.
+  // Ein später eintreffender Rechtsindex darf diese Entscheidung nicht beeinflussen.
+  if (!Array.from(portalHits.values()).some((hit) => hit.precise)) {
+    const core = keys.filter((key) => !questionWords.has(key)
+      && !(key === 'gleiche' && /\bwie\b/u.test(name))
+      && !(key === 'wende' && /\bmich\b/u.test(name)));
+    if (core.length && core.length < keys.length) {
+      for (const entry of portal) {
+        const hit = scoreCandidate(entry, 'portal', core, name);
+        if (hit?.precise) portalHits.set(entry.id, hit);
+      }
+    }
+  }
+  const scored = [...portalHits.values()];
+  for (const entry of law) {
+    const hit = scoreCandidate(entry, 'law', keys, name);
+    if (hit) scored.push(hit);
+  }
 
   return scored.sort((left, right) => {
     if (sort === 'latest') {

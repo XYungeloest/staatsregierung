@@ -7,7 +7,7 @@ import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { getCabinetUrl, getCoalitionUrl, getGovernmentMemberUrl, getGovernmentMembersUrl, getHomeUrl, getMinisterPresidentUrl, getPreviousCabinetsUrl, getFreestatePageUrl, getMinistryUrl, getSchoolSystemUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { loadCabinetPageContent, loadCurrentGovernment, loadMinistries } from '@ostrecht/shared/lib/portal/content.ts';
 
-import { governmentDirectory } from '../../lib/government-directory.ts';
+import { councilRoles, governmentDirectory } from '../../lib/government-directory.ts';
 const [government, ministries, cabinetPage] = await Promise.all([loadCurrentGovernment(), loadMinistries(), loadCabinetPageContent()]);
 const { groups, office } = await governmentDirectory(ministries);
 const school = ministries.find((m) => m.slug === 'bildung-und-sportliche-ertuechtigung');
@@ -42,14 +42,16 @@ const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staa
         <p>Bei Fragen zu Schulabschlüssen hilft das <a href={getMinistryUrl(school.slug)}>{school.name}</a>. Es gehört zum Geschäftsbereich {example.area}.</p>
         <p><a href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Schulabschlüsse und Wege zum Abitur</a></p>
       </>}
-      <p>Ein Staatssekretariat ist eine Behörde. <a href={`${getGovernmentMembersUrl()}#staatssekretaere`}>Staatssekretär:innen</a> sind Personen, die ein Mitglied des Staatsrates bei einzelnen Aufgaben unterstützen. Das Amt allein verleiht weder die Leitung einer Behörde noch einen Sitz im Staatsrat.</p>
+      <p>Ein Staatssekretariat ist eine Behörde. <a href={`${getGovernmentMembersUrl()}#staatssekretaere`}>Staatssekretär:innen und ihre Aufgaben</a> finden Sie in der Personenübersicht.</p>
     </section>
   </div>
   <section class="section" aria-labelledby="wer">
     <div class="section-header">
       <h2 id="wer" tabindex="-1">Wer gehört dem Staatsrat an?</h2>
-      <p>Die {groups.length} Mitglieder des Staatsrates entscheiden gemeinsam über die Politik des Freistaates. Jedes Mitglied verantwortet einen Geschäftsbereich mit den zugeordneten Staatssekretariaten.</p>
-      {example && <p>„Staatsrat“ bezeichnet auch ein Amt. So ist {example.leader.name} {example.title} und damit für die Schulpolitik verantwortlich.</p>}
+      <p>{councilRoles.overview}</p>
+      <p>{councilRoles.deputies}</p>
+      <p>Jedes der {groups.length} Mitglieder verantwortet einen Geschäftsbereich mit den zugeordneten Staatssekretariaten.
+        {example && ` So ist ${example.leader.name} ${example.title} und damit für die Schulpolitik verantwortlich.`}</p>
     </div>
     <div class="card-grid card-grid--two" data-council>
       {groups.map(({ leader, area, agencies }) => (

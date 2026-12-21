@@ -118,7 +118,7 @@ function staticRoutes(): StaticRoute[] {
       title: 'Staat & Behörden',
       section: 'government',
       landing: true,
-      description: 'Der Staatsrat als Spitze der vollziehenden Gewalt: Mitglieder, Geschäftsbereiche und Vorhaben.',
+      description: 'Wer im Staatsrat entscheidet, welche Fachbehörden zu den Geschäftsbereichen gehören und was Staatssekretär:innen tun.',
       searchText: 'Staatsrat Staatsregierung Regierung Exekutive Staatspräsident Kabinett Geschäftsbereiche Regierungshandeln',
     },
     {

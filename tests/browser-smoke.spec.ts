@@ -375,16 +375,18 @@ siteTest(['portal'])('Portalsuche bewahrt den fokussierten Abschnitt beim Nachla
     await delayed;
     await route.continue();
   });
-  await page.goto('/suche/?q=letzter+Bus');
+  await page.goto('/suche/?q=Ich+habe+den+Bus+verpasst');
   const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
   try {
     await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');
+    await expect(page.locator('[aria-labelledby="search-group-portal"] .search-hit__context').first()).toContainText('Verspätung');
     await first.focus();
   } finally {
     release();
   }
   await expect(page.locator('[data-portal-search-root]')).toHaveAttribute('data-law-status', 'loaded');
   await expect(first).toBeFocused();
+  await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');
   expect(calls()).toEqual(1);
   await first.press('Enter');
   await expect(page).toHaveURL(/#fahrgastrechte$/u);
@@ -393,7 +395,48 @@ siteTest(['portal'])('Portalsuche bewahrt den fokussierten Abschnitt beim Nachla
   const content = (await rights.textContent())!;
   expect(content).toContain('Ersatzbeförderung');
   expect(content.indexOf('Ersatzbeförderung')).toBeLessThan(content.indexOf('Fahrradmitnahme'));
+  await page.goBack();
+  await expect(page.locator('[data-portal-search-query]')).toHaveValue('Ich habe den Bus verpasst');
+  await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');
 });
+
+for (const [q, target, heading, selector, answer] of [
+  ['Ich bin selbständig und werde krank', '/themen/gute-arbeit/#auswirkungen', 'Was bedeutet das konkret?',
+    '#auswirkungen li:first-child', 'Selbständig und krank'],
+  ['Wie komme ich von der POS zum Abitur?', '/themen/bildung-und-schule/schulsystem/#abschluesse-und-uebergaenge',
+    'Abschlüsse und Übergänge', '#abschluesse-und-uebergaenge h3 + p', 'zehnten Klasse der POS'],
+  ['Ich habe den Bus verpasst', '/themen/oepnv-und-mobilitaet/#fahrgastrechte', 'Was passiert, wenn ich den letzten Bus verpasse?',
+    '#fahrgastrechte p', 'solange es der Betrieb zulässt'],
+  ['Zu welchem Bezirk gehöre ich?', '/kreisreform/#bezirk-suche', 'Gebiet suchen',
+    '#bezirk-suche label', 'Gemeinde, Kreis oder Bezirk suchen'],
+  ['Was ist der Unterschied zwischen Staatsrat und Staatssekretariat?', '/staatsregierung/#wer', 'Wer gehört dem Staatsrat an?',
+    '#wer + p', 'Fachbehörde'],
+]) {
+  siteTest(['portal'])(`Portalsuche mit vollständiger Frage: ${q}`, async ({ page }) => {
+    await prepareFunctionalPage(page);
+    await page.goto('/suche/?' + new URLSearchParams({ q }));
+    await expect(page.locator('[data-portal-search-root]')).toHaveAttribute('data-law-status', 'loaded');
+    const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+    await expect(first).toHaveAttribute('href', target);
+    await first.press('Enter');
+    await expect(page).toHaveURL(target);
+    await page.evaluate(async () => { await document.fonts.ready; });
+    const id = '#' + target.split('#')[1];
+    const title = page.locator(`h2${id}, ${id} h2`).first();
+    await expect(title).toHaveText(heading);
+    await expect(title).toBeInViewport();
+    await expect(page.locator(selector).filter({ hasText: answer }).first()).toBeInViewport();
+    if (id === '#wer') {
+      await expect(page.locator('#wer + p')).toContainText('Amt eines Mitglieds');
+      await expect(page.locator('#wer + p + p')).toContainText('Staatssekretär:innen unterstützen');
+    }
+    if (id === '#bezirk-suche') {
+      await page.locator('[data-kreisreform-search-input]').fill('Potsdam');
+      await page.locator('[data-kreisreform-search-result]').first().click();
+      await expect(page.locator('[data-kreisreform-search-detail]')).toContainText('Potsdam');
+    }
+  });
+}
 
 siteTest(['portal'])('Portalsuche verlinkt auf eindeutige sichtbare Fachabschnitte', async ({ page }) => {
   await prepareFunctionalPage(page);
@@ -424,7 +467,7 @@ siteTest(['portal'])('Portalsuche verlinkt auf eindeutige sichtbare Fachabschnit
 siteTest(['portal'])('Portalsuche: ein Ausfall des Rechtsindex hält die Seite bedienbar', async ({ page }) => {
   await prepareFunctionalPage(page);
   const calls = await withLawIndex(page, (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
-  await page.goto('/suche/?q=Kreisreform');
+  await page.goto('/suche/?' + new URLSearchParams({ q: 'Zu welchem Bezirk gehöre ich?' }));
 
   const lawGroup = page.locator('[data-portal-search-law-status="error"]');
   await expect(lawGroup).toBeVisible();
@@ -433,6 +476,12 @@ siteTest(['portal'])('Portalsuche: ein Ausfall des Rechtsindex hält die Seite b
   await expect(page.locator('[data-portal-search-groups] .search-hit')).not.toHaveCount(0);
   await expect(page.locator('[data-portal-search-error]')).toBeHidden();
   await expect(page.locator('[data-portal-search-root]')).toHaveAttribute('data-law-status', 'error');
+  const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+  await expect(first).toHaveAttribute('href', '/kreisreform/#bezirk-suche');
+  await page.locator('[data-portal-search-area]').selectOption('portal:freestate');
+  await expect(first).toHaveAttribute('href', '/kreisreform/#bezirk-suche');
+  await expect(page.locator('#search-group-law')).toHaveCount(0);
+  await page.locator('[data-portal-search-area]').selectOption('');
   expect(calls()).toBe(1);
 
   // Lebendigkeitsnachweis: eine neue Eingabe wird verarbeitet (gegen den alten Stand lief hier

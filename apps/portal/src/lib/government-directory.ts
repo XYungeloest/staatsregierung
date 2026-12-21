@@ -7,6 +7,12 @@ import type { Ministerium } from '@ostrecht/shared/lib/portal/schema.ts';
 
 export const isOffice = (ministry: Ministerium) => ministry.slug === 'staatskanzlei';
 
+/** Die Erklärung unter #wer liefert auch den Ausschnitt für die Portalsuche. */
+export const councilRoles = {
+  overview: 'Der Staatsrat ist die Regierung des Freistaates. „Staatsrat“ bezeichnet auch das Amt eines Mitglieds. Ein Staatssekretariat ist eine Fachbehörde.',
+  deputies: 'Staatssekretär:innen unterstützen ein Mitglied des Staatsrates bei einzelnen Aufgaben. Das Amt allein verleiht weder die Leitung einer Behörde noch einen Sitz im Staatsrat.',
+};
+
 // Die Stellvertretung kann selbst eine Fachbehörde führen. Deshalb nach Person
 // gruppieren und die Amtsbezeichnung nur einmal für den Geschäftsbereich lesen.
 export async function governmentDirectory(ministries: Ministerium[]) {

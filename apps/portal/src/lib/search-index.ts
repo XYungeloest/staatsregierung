@@ -1,7 +1,7 @@
 import questions from '../../../../content/portal/themenfragen.json' with { type: 'json' };
 import type { SearchTarget } from './search-ranking.ts';
 import { jobStatus, isPast } from '@ostrecht/shared/lib/portal/dates.ts';
-import { isOffice } from './government-directory.ts';
+import { councilRoles, isOffice } from './government-directory.ts';
 import { loadAllNorms } from '@ostrecht/shared/lib/norms/content.ts';
 import { isInheritedAmendment } from '@ostrecht/shared/lib/norms/inventory.ts';
 import { getNormOriginInfo } from '@ostrecht/shared/lib/norms/origin.ts';
@@ -14,6 +14,7 @@ import { siteConfig, siteUrls, type PortalSectionKey } from '@ostrecht/shared/co
 import {
   loadBeteiligungsUebersicht,
   loadBudgetPages,
+  loadCabinetPageContent,
   loadCurrentGovernment,
   loadEvents,
   loadFreestatePages,
@@ -123,6 +124,7 @@ const sectionLabels = new Map(siteConfig.sections.map((section) => [section.key,
 export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
   const [
     government,
+    cabinetPage,
     inventory,
     members,
     ministries,
@@ -138,6 +140,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     legislativeProcedures,
   ] = await Promise.all([
     loadCurrentGovernment(),
+    loadCabinetPageContent(),
     buildPortalRouteInventory(),
     loadGovernmentMembers(),
     loadMinistries(),
@@ -168,18 +171,26 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     if (date) dateByPath.set(path, date);
   };
 
+  bodyByPath.set(getGovernmentUrl(), extractPortalSearchText([
+    government.title, cabinetPage.politicalContext, councilRoles.overview, councilRoles.deputies,
+  ]));
   const targets = new Map<string, SearchTarget[]>([
+    [getGovernmentUrl(), [{
+      anchor: 'wer', question: 'Wie unterscheiden sich Staatsrat, Staatssekretariat und Staatssekretär:innen?',
+      keywords: ['Regierung und Fachbehörde', 'Amtsbezeichnung'],
+      excerpt: councilRoles.overview,
+    }]],
     [getKreisreformUrl(), [{
       anchor: 'bezirk-suche', question: 'Zu welchem Bezirk gehört die Gemeinde?', keywords: ['Bezirk', 'Gebietssuche', 'Gemeinde suchen'],
       excerpt: 'Gemeinde, Kreis oder Bezirk eingeben und die Zuordnung ohne Karte nachschlagen.',
     }]],
     [getSchoolSystemUrl(), [{
-      anchor: 'abschluesse-und-uebergaenge', question: 'Welche Abschlüsse gibt es an POS und EOS?',
-      keywords: ['Abitur', 'Schulabschluss', 'Abschluss', 'Übergang', 'Wechsel', 'Schulabschlüsse'],
+      anchor: 'abschluesse-und-uebergaenge', question: 'Wie kommt mein Kind von der POS zum Abitur?',
+      keywords: ['Wege zur EOS', 'Abitur', 'Schulabschluss', 'Abschluss', 'Übergang', 'Wechsel', 'Schulabschlüsse'],
       excerpt: 'Abschlüsse nach Klasse 9 oder 10 der POS, Wechsel an die EOS und Wege zum Abitur.',
     }]],
     [getGovernmentMembersUrl(), [{
-      anchor: 'staatssekretaere', question: 'Wer ist als Staatssekretär oder Staatssekretärin beigeordnet?',
+      anchor: 'staatssekretaere', question: 'Wer sind die beigeordneten Staatssekretär:innen?',
       keywords: ['Staatssekretär', 'Staatssekretärin', 'Staatssekretäre'],
       excerpt: 'Welche Aufgaben übernehmen die Staatssekretär:innen? Hier finden Sie die Personen und ihre Zuständigkeiten.',
     }]],
@@ -209,7 +220,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     [getCareerUrl(), ['Jobs', 'Job', 'Stellen', 'Öffentlicher Dienst', 'Bewerbung', 'Stellenangebote']],
     [getTopicUrl('gute-arbeit'), ['Hilfe für Selbständige', 'Selbständigenhilfe']],
     [getTopicUrl('oeffentliche-wirtschaft-und-strukturwandel'), ['Nahversorgung', 'Dorfladen', 'HO']],
-    [getPressReleaseUrl('versorgungsluecken-vor-ort-melden'), ['Letzter Laden', 'Letzter Laden schließt', 'Versorgungslücke melden']],
+    [getPressReleaseUrl('versorgungsluecken-vor-ort-melden'), ['Letzter Laden', 'Letzter Laden schließt', 'Versorgungslücke', 'Versorgungslücke melden']],
     [getTopicUrl('wohnen-und-vergesellschaftung'), ['Miete', 'Mietpreis', 'Wohnungswirtschaft', 'Mietsenkung']],
     [getTopicUrl('oepnv-und-mobilitaet'), ['Bus', 'Bahn', 'Ost-Ticket', 'Anschluss verpasst']],
     [getTopicUrl('energie-und-klima'), ['Strompreis', 'Heizkosten', 'Wärme']],
