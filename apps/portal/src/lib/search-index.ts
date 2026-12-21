@@ -1,3 +1,5 @@
+import { jobStatus, isPast } from '@ostrecht/shared/lib/portal/dates.ts';
+import { isOffice } from './government-directory.ts';
 import { loadAllNorms } from '@ostrecht/shared/lib/norms/content.ts';
 import { isInheritedAmendment } from '@ostrecht/shared/lib/norms/inventory.ts';
 import { getNormOriginInfo } from '@ostrecht/shared/lib/norms/origin.ts';
@@ -10,6 +12,7 @@ import { siteConfig, siteUrls, type PortalSectionKey } from '@ostrecht/shared/co
 import {
   loadBeteiligungsUebersicht,
   loadBudgetPages,
+  loadCurrentGovernment,
   loadEvents,
   loadFreestatePages,
   loadGovernmentMembers,
@@ -25,6 +28,11 @@ import {
   getAccessibilityUrl,
   getBudgetPageUrl,
   getContactUrl,
+  getCareerUrl,
+  getCabinetUrl,
+  getGovernmentUrl,
+  getSchoolSystemUrl,
+  getEducationAndSchoolUrl,
   getEventUrl,
   getFreestatePageUrl,
   getGovernmentMemberUrl,
@@ -34,6 +42,7 @@ import {
   getKreisreformUrl,
   getMinistryUrl,
   getPressReleaseUrl,
+  getPreviousCabinetsUrl,
   getPrivacyUrl,
   getSpeechUrl,
   getTopicUrl,
@@ -109,6 +118,7 @@ const sectionLabels = new Map(siteConfig.sections.map((section) => [section.key,
 
 export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
   const [
+    government,
     inventory,
     members,
     ministries,
@@ -123,6 +133,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     jobOffers,
     legislativeProcedures,
   ] = await Promise.all([
+    loadCurrentGovernment(),
     buildPortalRouteInventory(),
     loadGovernmentMembers(),
     loadMinistries(),
@@ -153,18 +164,35 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     if (date) dateByPath.set(path, date);
   };
 
+  // Frühere Bezeichnungen weisen auf die fachliche Nachfolge. Slugs sind nur Adressen.
+  const aliasesByPath = new Map<string, string[]>([
+    [getGovernmentUrl(), ['Regierung', 'Staatsrat', 'Staatsregierung', 'Kabinett']],
+    [getCabinetUrl(), ['Ministerium', 'Ministerien', 'Behörde', 'Zuständigkeit', 'Staatssekretariate']],
+    [getEducationAndSchoolUrl(), ['Schule', 'Bildung']],
+    [getSchoolSystemUrl(), ['POS', 'EOS', 'Abitur', 'Schulabschlüsse', 'Schulabschluss', 'Schulsystem']],
+    [getKreisreformUrl(), ['Bezirk', 'Gemeinde', 'Kreis', 'Gebietssuche']],
+    [getCareerUrl(), ['Jobs', 'Job', 'Stellen', 'Öffentlicher Dienst', 'Bewerbung', 'Stellenangebote']],
+    [getTopicUrl('gute-arbeit'), ['Hilfe für Selbständige', 'Selbständig und krank', 'Selbstständig krank', 'Hilfe für Selbstständige', 'Selbstständige', 'Selbständigenhilfe']],
+    [getTopicUrl('oeffentliche-wirtschaft-und-strukturwandel'), ['Nahversorgung', 'Dorfladen', 'HO']],
+    [getPressReleaseUrl('versorgungsluecken-vor-ort-melden'), ['Letzter Laden', 'Letzter Laden schließt', 'Versorgungslücke melden']],
+    [getTopicUrl('wohnen-und-vergesellschaftung'), ['Miete', 'Mietpreis', 'Wohnungswirtschaft', 'Mietsenkung']],
+    [getTopicUrl('oepnv-und-mobilitaet'), ['Bus', 'Bahn', 'Ost-Ticket', 'Anschluss verpasst']],
+    [getTopicUrl('energie-und-klima'), ['Strompreis', 'Heizkosten', 'Wärme']],
+  ]);
   for (const member of members) {
     record(
       getGovernmentMemberUrl(member.slug),
       extractPortalSearchText([member.ressort, member.kurzbiografie, member.langbiografie]),
-      { type: 'government', typeLabel: member.current ? 'Staatsrat' : 'Regierungsarchiv' },
+      { type: 'government', typeLabel: !member.current ? 'Regierungsarchiv' :
+        government.memberPersonSlugs.includes(member.slug) ? 'Mitglied des Staatsrates' : member.amt },
     );
   }
   for (const ministry of ministries) {
+    aliasesByPath.set(getMinistryUrl(ministry.slug), [ministry.kurzname, ...(ministry.suchbegriffe ?? [])]);
     record(
       getMinistryUrl(ministry.slug),
       extractPortalSearchText([ministry.kurzname, ministry.leitung, ministry.aufgaben, ministry.themen]),
-      { type: 'ministry', typeLabel: 'Staatssekretariat' },
+      { type: 'ministry', typeLabel: isOffice(ministry) ? 'Büro des Staatspräsidenten' : 'Staatssekretariat' },
     );
   }
   for (const topic of topics) {
@@ -173,11 +201,11 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
       extractPortalSearchText([
         topic.teaser,
         topic.status,
-        topic.federfuehrendesRessort,
+        ministries.find((m) => m.slug === topic.federfuehrendesRessort)?.name,
         topic.beschlossen,
         topic.geltendesRecht ?? [],
         topic.umgesetzt,
-        topic.impacts?.map((impact) => impact.text) ?? [],
+        topic.impacts?.flatMap((impact) => [impact.label, impact.text]) ?? [],
         topic.naechsteSchritte,
         topic.rechtsgrundlagen.map((entry) => entry.label),
         topic.faq.flatMap((entry) => [entry.question, entry.answer]),
@@ -202,7 +230,8 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     record(
       getPressReleaseUrl(release.slug),
       extractPortalSearchText([release.teaser, release.ressort, release.tags, release.body]),
-      { type: 'press', typeLabel: 'Pressemitteilung' },
+      { type: 'press', typeLabel: release.ressort.startsWith('Staatsministerium') || release.ressort === 'Staatskanzlei'
+        ? 'Pressearchiv' : release.format ?? 'Pressemitteilung' },
       release.date,
     );
   }
@@ -218,7 +247,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     record(
       getEventUrl(event.slug),
       extractPortalSearchText([event.teaser, event.location, event.body, event.relatedLegislationSlugs]),
-      { type: 'event', typeLabel: 'Termin' },
+      { type: 'event', typeLabel: isPast(event.date) ? 'Terminarchiv' : 'Termin' },
       event.date,
     );
   }
@@ -238,7 +267,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     record(
       getJobUrl(job.slug),
       extractPortalSearchText([job.teaser, job.ressort, job.standort, job.arbeitsbereich, job.employmentType, job.payGrade, job.body]),
-      { type: 'job', typeLabel: 'Karriere' },
+      { type: 'job', typeLabel: jobStatus(job) === 'open' ? 'Offene Stelle' : 'Stellenarchiv' },
       job.datePosted,
     );
   }
@@ -270,9 +299,10 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     .map((route): PortalSearchEntry => {
       const kind = typeByPath.get(route.path) ?? {
         type: route.section,
-        typeLabel: sectionLabels.get(route.section) ?? 'Staatsportal',
+        typeLabel: route.path.startsWith(getPreviousCabinetsUrl()) ? 'Regierungsarchiv' : sectionLabels.get(route.section) ?? 'Staatsportal',
       };
-      const aliases = route.landing ? [sectionLabels.get(route.section) ?? ''].filter(Boolean) : [];
+      const aliases = [...(aliasesByPath.get(route.path) ?? [])];
+      if (route.landing) aliases.push(sectionLabels.get(route.section) ?? '');
       return {
         id: route.path,
         section: route.section,

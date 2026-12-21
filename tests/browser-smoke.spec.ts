@@ -561,7 +561,7 @@ siteTest(['portal'])('Lokale Bereichsnavigation und Ministeriumsverzeichnis sind
 
   const navigation = page.getByRole('navigation', { name: 'Staat & Behörden', exact: true });
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole('link', { name: 'Geschäftsbereiche', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(navigation.getByRole('link', { name: 'Behörden und Geschäftsbereiche', exact: true })).toHaveAttribute('aria-current', 'page');
 
   const directory = page.locator('[data-ministry-directory]');
   await expect(directory).toBeVisible();
@@ -2705,4 +2705,59 @@ siteTest(['law'])('Verfassungszugang leitet permanent weiter und explizite Fassu
   await page.goto(lawUrl(path + 'beziehungen/'));
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.norm-relations')).toBeVisible();
+});
+
+siteTest(['portal'])('Regierung, Fachbehörden und unmittelbar unterstelltes Büro bleiben unterscheidbar', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/staatsregierung/');
+  const council = page.locator('[data-council]');
+  const urls = (links: Locator) => links.evaluateAll((items) => items.map((item) => item.getAttribute('href')).sort());
+  const members = await urls(council.locator('article p a'));
+  const agencies = await urls(council.locator('article li a'));
+  expect(members.length).toBeGreaterThan(0);
+  expect(new Set(members).size).toEqual(members.length);
+  expect(new Set(agencies).size).toEqual(agencies.length);
+  await expect(council.locator('article')).toHaveCount(members.length);
+  await page.goto('/staatsregierung/kabinett/');
+  const directory = page.locator('[data-ministry-directory]');
+  expect(await urls(directory.locator('.agency-group > p a'))).toEqual(members);
+  expect(await urls(directory.locator('h4 a'))).toEqual(agencies);
+  const office = directory.locator('h3 a');
+  await expect(office).toHaveCount(1);
+  expect(agencies).not.toContain(await office.getAttribute('href'));
+  await office.press('Enter');
+  await expect(page.locator('h1')).toContainText('Büro');
+  await expect(page.getByRole('link', { name: 'Kontakt zum Büro' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Kontakt zum Staatssekretariat' })).toHaveCount(0);
+});
+
+siteTest(['portal'])('Leitmeldung zeigt auf der Detailseite ein geladenes Bild mit Nachweis und passender Vorschau', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/');
+  const story = page.locator('.home-story');
+  const src = await story.locator('img').getAttribute('src');
+  await story.getByRole('link').press('Enter');
+  const figure = page.locator('main #bildnachweis');
+  const photo = figure.locator('img');
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute('src', src!);
+  await expect(photo).toHaveAttribute('alt', /\S/);
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => Math.min(img.naturalHeight, img.naturalWidth))).toBeGreaterThan(1);
+  await expect(figure.locator('figcaption a').first()).toBeVisible();
+  const url = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(new URL(url!).pathname).toBe(src);
+});
+
+siteTest(['portal'])('Berufseinblicke bleiben erreichbar und Archivanzeigen werben nicht um Bewerbungen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/service/karriere/');
+  await expect(page.locator('#einblicke a').first()).toBeVisible();
+  const archive = page.locator('details').filter({ hasText: 'Archiv abgelaufener Stellenangebote' });
+  if (await archive.count()) {
+    await archive.locator('summary').press('Enter');
+    await archive.locator('.job-card h3 a').first().press('Enter');
+    await expect(page.locator('main .status-notice')).toContainText('abgelaufen');
+    await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'So bewerben Sie sich' })).toHaveCount(0);
+  }
 });

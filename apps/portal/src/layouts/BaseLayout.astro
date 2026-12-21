@@ -1,6 +1,7 @@
 ---
 import '@ostrecht/shared/styles/global.css';
 import AnalyticsConsentBanner from '@ostrecht/shared/components/analytics/AnalyticsConsentBanner.astro';
+import { creditsUrl } from '../lib/photos.ts';
 import PageHead from '@ostrecht/shared/components/PageHead.astro';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 import AreaNavigation from '../components/portal/AreaNavigation.astro';
@@ -98,6 +99,7 @@ const footerLegalLinks = [
   { href: getLawIndexUrl(), label: lawSiteConfig.targetLabels.index },
   { href: getLawPublicationsUrl(), label: lawSiteConfig.targetLabels.publications },
   { href: getSiteUrl('faq'), label: 'FAQ' },
+  { href: creditsUrl(), label: 'Bildnachweise' },
   { href: getSiteUrl('imprint'), label: 'Impressum' },
   { href: getSiteUrl('privacy'), label: 'Datenschutz' },
   { href: getSiteUrl('accessibility'), label: 'Erklärung zur Barrierefreiheit' },

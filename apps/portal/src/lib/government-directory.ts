@@ -1,0 +1,30 @@
+import { loadCurrentGovernment, loadCurrentGovernmentMembers, loadOrganizationData } from '@ostrecht/shared/lib/portal/content.ts';
+import { isActiveInterval } from '@ostrecht/shared/lib/portal/organization.ts';
+import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import type { Ministerium } from '@ostrecht/shared/lib/portal/schema.ts';
+
+export const isOffice = (ministry: Ministerium) => ministry.slug === 'staatskanzlei';
+
+// Die Stellvertretung kann selbst eine Fachbehörde führen. Deshalb nach Person
+// gruppieren und die Amtsbezeichnung nur einmal für den Geschäftsbereich lesen.
+export async function governmentDirectory(ministries: Ministerium[]) {
+  const [government, people, organization] = await Promise.all([
+    loadCurrentGovernment(), loadCurrentGovernmentMembers(), loadOrganizationData(),
+  ]);
+  const active = organization.assignments.filter((a) =>
+    a.governmentSlug === government.slug && isActiveInterval(a.validFrom, a.validTo, PORTAL_REFERENCE_DATE));
+  const groups = government.memberPersonSlugs.map((slug) => {
+    const leader = people.find((person) => person.slug === slug);
+    if (!leader) throw new Error(`Aktives Mitglied fehlt: ${slug}`);
+    const assignments = active.filter((a) => a.personSlug === slug && a.ministrySlug);
+    const title = assignments.find((a) => a.officeSlug === 'staatsratsmitglied')?.title ?? leader.amt;
+    const agencies = ministries.filter((m) => !isOffice(m) && assignments.some((a) => a.ministrySlug === m.slug));
+    return { leader, title, area: title.replace(/^Staatsr(?:at|ätin) für /u, ''), agencies };
+  });
+  const assigned = groups.flatMap((group) => group.agencies);
+  const office = ministries.find(isOffice);
+  if (!office || new Set(assigned).size !== assigned.length || assigned.length + 1 !== ministries.length) {
+    throw new Error('Das Büro und alle Staatssekretariate müssen eindeutig zugeordnet sein.');
+  }
+  return { groups, office };
+}

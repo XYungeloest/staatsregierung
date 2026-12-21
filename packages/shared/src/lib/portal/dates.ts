@@ -33,15 +33,23 @@ export function splitEventsByDate(
   return { upcoming, past };
 }
 
+export function jobStatus(
+  offer: Pick<Stellenangebot, 'datePosted' | 'applicationDeadline'>,
+  referenceDate = PORTAL_REFERENCE_DATE,
+): 'future' | 'open' | 'expired' {
+  if (offer.datePosted > referenceDate) return 'future';
+  return offer.applicationDeadline < referenceDate ? 'expired' : 'open';
+}
+
 export function splitJobOffersByDeadline(
   entries: Stellenangebot[],
   referenceDate = PORTAL_REFERENCE_DATE,
 ): { current: Stellenangebot[]; expired: Stellenangebot[] } {
   const current = entries
-    .filter((entry) => isCurrentOrFuture(entry.applicationDeadline, referenceDate))
+    .filter((entry) => jobStatus(entry, referenceDate) === 'open')
     .sort((left, right) => right.datePosted.localeCompare(left.datePosted));
   const expired = entries
-    .filter((entry) => isPast(entry.applicationDeadline, referenceDate))
+    .filter((entry) => jobStatus(entry, referenceDate) === 'expired')
     .sort((left, right) => right.applicationDeadline.localeCompare(left.applicationDeadline));
 
   return { current, expired };

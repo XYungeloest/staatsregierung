@@ -6,10 +6,8 @@ import SchoolSystemChart from '../../../../components/portal/SchoolSystemChart.a
 import SchoolSystemTable from '../../../../components/portal/SchoolSystemTable.astro';
 import SchoolTypeCards from '../../../../components/portal/SchoolTypeCards.astro';
 import {
-  getContactUrl,
   getEducationAndSchoolUrl,
   getHomeUrl,
-  getLawHomeUrl,
   getMinistryUrl,
   getSchoolSystemUrl,
   getTopicUrl,
@@ -46,7 +44,8 @@ const breadcrumbs = [
       schließen die Erweiterte Oberschule, berufliche Bildungswege und der zweite Bildungsweg an.
     </p>
     <nav class="hero-actions" aria-label="Direkteinstiege Schulsystem">
-      <a class="button-link" href="#grafik">Übersicht zum Schulsystem ansehen</a>
+      <a class="button-link" href="#abschluesse-und-uebergaenge">Von der POS zum Abitur</a>
+      <a class="button-link button-link--secondary" href="#grafik">Bildungswege im Überblick</a>
       <a class="button-link button-link--secondary" href="#allgemeinbildende-schulen">Schularten im Überblick</a>
     </nav>
   </section>
@@ -71,7 +70,7 @@ const breadcrumbs = [
       <p class="eyebrow">Rechts- und Umsetzungsstand</p>
       <h3 id="rechtsstand-title">Schulstruktur seit 1. August 2026</h3>
       <p>
-        Die neue Schulstruktur gilt seit dem 1. August 2026. Die dazugehörigen Schulordnungen
+        Die Schulordnungen
         wurden vom 14. bis 16. August 2026 verkündet und sind überwiegend seit dem 1. September
         2026 in Kraft. Die durch sie abgelösten bisherigen Schulordnungen sind mit Ablauf des
         31. August 2026 außer Kraft getreten.
@@ -116,12 +115,22 @@ const breadcrumbs = [
   <section id="abschluesse-und-uebergaenge" class="section" aria-labelledby="abschluesse-title">
     <div class="section-header">
       <h2 id="abschluesse-title">Abschlüsse und Übergänge</h2>
-      <p>
-        Die ab 1. September 2026 geltende Schulordnung verwendet eigene ostdeutsche
-        Abschlussbezeichnungen. Die herkömmlichen Begriffe erläutern nur, welchen Berechtigungen
-        die POS-Abschlüsse gleichgestellt sind.
-      </p>
     </div>
+    <h3>Von der POS zum Abitur</h3>
+    <p>Nach dem Abschluss der zehnten Klasse der POS oder mit einem gleichwertigen Abschluss kann Ihr Kind an die Erweiterte Oberschule wechseln. In den Jahrgangsstufen 11 und 12 bereitet es sich auf die Abiturprüfung vor.</p>
+    <ol class="record-list">
+      <li class="record-list__item"><strong>Fremdsprachen frühzeitig klären</strong>
+        <span>Fragen Sie bereits an der POS, wie Ihr Kind die zweite Fremdsprache nachweisen kann. Wer sie in Klasse 10 mit vier Wochenstunden beginnt, muss sie bis zum Ende der EOS fortführen. Ein Beginn erst in Klasse 11 reicht nicht.</span></li>
+      <li class="record-list__item"><strong>Zwei Durchschnitte getrennt prüfen</strong>
+        <span>In Deutsche Literatur und Sprache, Mathematik und Englisch muss der Durchschnitt besser als 2,5 sein. Dasselbe gilt für die übrigen Pflichtfächer zusammen, ohne Sport. An einer sorbischen POS kann Sorbisch das Fach Deutsche Literatur und Sprache ersetzen, wenn es Unterrichtssprache war.</span></li>
+      <li class="record-list__item"><strong>An der EOS anmelden</strong>
+        <span>Legen Sie das letzte Halbjahreszeugnis, die bisherige Fremdsprachenfolge und, falls vorhanden, die Empfehlung der POS vor. Reichen Sie das Abschlusszeugnis nach. Eine Aufnahme mit dem Halbjahreszeugnis bleibt bis zum Nachweis des Abschlusses vorläufig.</span></li>
+      <li class="record-list__item"><strong>Entscheidung der Schulleitung</strong>
+        <span>Die Leitung der EOS entscheidet im Rahmen der verfügbaren Plätze. Das Gutachten der Klassenkonferenz ergänzt die Noten. Es gibt keinen schriftlichen Eignungstest. Bei einer geringfügigen Abweichung kann die Schulaufsicht in einem besonders begründeten Härtefall nach Beratung und positiver Prognose eine Ausnahme genehmigen.</span></li>
+    </ol>
+    <p><a class="inline-link" href={getNormUrl('schulordnung-erweiterte-oberschulen-und-abiturpruefung')}>Aufnahme und Fremdsprachen nach §§ 4 bis 7 der Schulordnung für die EOS</a></p>
+    <p>Fragen zur Schulordnung beantwortet das <a class="inline-link" href={getMinistryUrl('bildung-und-sportliche-ertuechtigung')}>Staatssekretariat für Volksbildung und Wissenschaft</a>.</p>
+    <h3>Welche Abschlüsse sind gleichwertig?</h3>
     <ul class="record-list">
       <li class="record-list__item">
         <strong>Abschluss der Polytechnischen Oberschule nach Klassenstufe 9</strong>
@@ -130,14 +139,6 @@ const breadcrumbs = [
       <li class="record-list__item">
         <strong>Abschluss der Polytechnischen Oberschule nach Klassenstufe 10</strong>
         <span>Er ist in seinen Berechtigungen dem mittleren Schulabschluss (Realschulabschluss) gleichgestellt.</span>
-      </li>
-      <li class="record-list__item">
-        <strong>Klasse 10 als Brücke zur EOS</strong>
-        <span>Für Schüler:innen mit angestrebtem EOS-Übergang übernimmt sie die Funktion der Einführungsphase. Sie bleibt rechtlich, organisatorisch und schulartbezogen Teil der POS.</span>
-      </li>
-      <li class="record-list__item">
-        <strong>Allgemeine Hochschulreife</strong>
-        <span>Sie wird nach der Qualifikationsphase der EOS und der Abiturprüfung erworben.</span>
       </li>
     </ul>
   </section>
@@ -286,41 +287,15 @@ const breadcrumbs = [
 
   <section id="zustaendige-stellen" class="section school-system-section-muted" aria-labelledby="stellen-title">
     <div class="section-header">
-      <h2 id="stellen-title">Informationen zur zuständigen Behörde</h2>
-      <p>
-        Die fachliche Zuständigkeit für Schularten, Schulorganisation,
-        Unterrichtsentwicklung und Bildungswege liegt beim zuständigen Bildungsressort des
-        Ostdeutschen Freistaates.
-      </p>
+      <h2 id="stellen-title">Wer ist zuständig?</h2>
+      <p>Die gewünschte EOS berät Sie zur Aufnahme. Allgemeine Fragen zu Bildungswegen und Schulorganisation richten Sie an das <a class="inline-link" href={getMinistryUrl('bildung-und-sportliche-ertuechtigung')}>Staatssekretariat für Volksbildung und Wissenschaft</a>.</p>
     </div>
-    <article class="panel">
-      <h3>Zuständige Stelle</h3>
-      <p>Staatssekretariat für Volksbildung und Wissenschaft</p>
-      <p>
-        <a class="inline-link" href={getMinistryUrl('bildung-und-sportliche-ertuechtigung')}>Zum zuständigen Ressort</a>
-        <span aria-hidden="true"> · </span>
-        <a class="inline-link" href={getContactUrl()}>Kontakt</a>
-        <span aria-hidden="true"> · </span>
-        <a class="inline-link" href={getLawHomeUrl()}>Rechtsportal</a>
-        <span aria-hidden="true"> · </span>
-        <a class="inline-link" href={getEducationAndSchoolUrl()}>Themenbereich Bildung und Schule</a>
-      </p>
-    </article>
   </section>
-
   <section class="section" aria-labelledby="verwandte-title">
-    <div class="section-header">
-      <h2 id="verwandte-title">Verwandte Themen</h2>
-    </div>
-    <ul class="record-list">
-      <li class="record-list__item">
-        <strong><a class="inline-link" href={getTopicUrl('bildungsreform')}>Bildungsreform</a></strong>
-        <span>Umsetzungsstand und nächste Schritte der Bildungsreform.</span>
-      </li>
-      <li class="record-list__item">
-        <strong><a class="inline-link" href={getEducationAndSchoolUrl()}>Bildung und Schule</a></strong>
-        <span>Übergeordneter Einstieg zu schulischer Bildung.</span>
-      </li>
-    </ul>
+    <h2 id="verwandte-title">Schulalltag</h2>
+    <nav class="link-list" aria-label="Schulalltag">
+      <a href={`${getTopicUrl('bildungsreform')}#kosten-im-schulalltag`}>Was kosten Schulessen und Klassenfahrten?</a>
+      <a href={`${getTopicUrl('bildungsreform')}#unterricht-und-foerderung`}>Unterricht und Förderung</a>
+    </nav>
   </section>
 </BaseLayout>

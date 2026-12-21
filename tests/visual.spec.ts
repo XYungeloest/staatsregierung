@@ -484,7 +484,7 @@ const componentVisualPages: ComponentVisualPage[] = [
     // Eintragskomponente der Ministeriumsverzeichnisse; ein Ort statt zwei gleichen.
     name: 'staatsregierung-module',
     path: '/staatsregierung/kabinett/',
-    shots: [['regierung-ministerium', '[data-visual-section="cabinet-ministry-directory"] .ministry-directory__item:first-child']],
+    shots: [['regierung-ministerium', '[data-visual-section="cabinet-ministry-directory"] .agency-group:first-child .ministry-directory__item:first-child']],
   },
   {
     // Bildfläche mit Nachweiszeile und die Meta-Tafel; letztere vertritt alle `.meta-panel`.

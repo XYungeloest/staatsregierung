@@ -2,13 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/portal/FaqAccordion.astro';
-import { getHomeUrl, getLawHomeUrl, getLawSearchUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/index.ts';
+import { getHomeUrl, getBudgetUrl, getContactUrl, getCabinetUrl, getTopicUrl, getLawHomeUrl, getLawSearchUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/index.ts';
 
 const faqItems = [
   {
-    question: 'Wo finde ich die wichtigsten Bereiche?',
-    answer:
-      'Über die Hauptnavigation erreichen Sie Staatsrat, Themen, Recht, Presse und Service direkt.',
+    question: 'An welche Behörde kann ich mich wenden?',
+    answer: 'Wählen Sie Ihr Anliegen, etwa Schulabschlüsse, Miete oder Busverbindungen. Bei der zuständigen Behörde finden Sie die Ansprechstelle.',
+    href: getCabinetUrl(),
+    hrefLabel: 'Behörden und Geschäftsbereiche',
   },
   {
     question: 'Wo finde ich aktuelle Fassungen und historische Fassungen von Rechtsvorschriften?',
@@ -25,19 +26,23 @@ const faqItems = [
     hrefLabel: 'Zur Normensuche',
   },
   {
-    question: 'Gibt es Downloads oder offene Daten?',
-    answer:
-      'Einzelne Bereiche wie Haushalt oder Rechtsportal können schrittweise um Downloads oder strukturierte Datenausgaben ergänzt werden.',
+    question: 'Wo finde ich die Haushaltspläne zum Herunterladen?',
+    answer: 'Wählen Sie den Zeitraum und anschließend die Downloads. Bei der jeweiligen Periode steht, ob ein Entwurf vorliegt oder der Haushalt bereits gilt.',
+    href: `${getBudgetUrl()}#perioden`,
+    hrefLabel: 'Haushaltsperioden',
   },
   {
-    question: 'Wie gehe ich mit Informationsanträgen oder Transparenzanliegen um?',
-    answer:
-      'Für Informationsanträge und Transparenzanliegen nutzen Sie bitte den zuständigen Kontaktweg. Fachliche Anliegen richten Sie an das passende Ressort oder an die allgemeine Kontaktstelle.',
+    question: 'Wie erhalte ich Auskunft aus einer Akte?',
+    answer: 'Beschreiben Sie das Vorhaben oder den Vorgang so genau wie möglich. Ein Ort und ein ungefährer Zeitraum helfen der zuständigen Stelle bei der Suche.',
+    href: getTopicUrl('transparenz-und-lobbyregister'),
+    hrefLabel: 'Zugang zu Informationen',
   },
   {
     question: 'Kann ich Petitionen oder Beteiligungsanliegen direkt über das Portal einreichen?',
     answer:
       'Nein. Das Portal bietet derzeit kein Online-Formular für Petitionen oder Beteiligungsanliegen an. Bitte nutzen Sie die angegebenen Kontaktwege.',
+    href: getContactUrl(),
+    hrefLabel: 'Kontakt',
   },
   {
     question: 'Werden Nutzungsdaten mit Webanalyse erfasst?',
@@ -69,28 +74,8 @@ const faqItems = [
     <p class="eyebrow">Service</p>
     <h1>FAQ</h1>
     <p class="lead">
-      Kurze Hinweise zur Nutzung des Portals, des Rechtsbereichs, zu Informationsanträgen,
-      Downloads, Beteiligung und Kontaktwegen.
+      Häufige Fragen zu Behörden, Auskünften, Downloads und Datenschutz.
     </p>
-  </section>
-
-  <section class="section section-muted">
-    <div class="card-grid card-grid--three">
-      <article class="panel">
-        <h2>Rechtsportal</h2>
-        <p>Suche, Normansichten, Historien und Sachgebiete sind vollständig im Rechtsportal OstRecht gebündelt.</p>
-        <p><a class="inline-link" href={getLawHomeUrl()}>Zum Rechtsportal</a></p>
-      </article>
-      <article class="panel">
-        <h2>Normensuche</h2>
-        <p>Die Normensuche führt über Titel, Metadaten und Normtexte zu den passenden Rechtsvorschriften.</p>
-        <p><a class="inline-link" href={getLawSearchUrl()}>Zur Suche</a></p>
-      </article>
-      <article class="panel">
-        <h2>Servicehinweise</h2>
-        <p>Kontaktwege und organisatorische Informationen finden sich gesammelt im Servicebereich.</p>
-      </article>
-    </div>
   </section>
 
   <section class="section">

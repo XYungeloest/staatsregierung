@@ -2,12 +2,11 @@
   "slug": "kapitalakkumulation-des-fiskus",
   "name": "Staatssekretariat der Finanzen",
   "kurzname": "Finanzen",
-  "teaser": "Das Staatssekretariat der Finanzen steuert Haushalt, Finanzpolitik, Beteiligungen und die haushaltsmäßige Umsetzung der neuen Ressortstruktur.",
+  "teaser": "Wie viel Geld ist für eine Aufgabe vorgesehen? Das Finanzressort erklärt Haushaltspläne, Steuern und die Beteiligungen des Freistaates.",
   "aufgaben": [
-    "Aufstellung, Vollzug und Steuerung des Landeshaushalts",
-    "Finanzpolitische Begleitung der zweiten sozialstaatlichen Aufbauphase",
-    "Beteiligungssteuerung, Landesbank und öffentliche Investitionsinstrumente",
-    "Haushaltsmäßige Umsetzung des Organisationserlasses 09/2026"
+    "Bei Rückfragen zu einer Ausgabe nennen Sie bitte Haushaltsjahr, Einzelplan und möglichst die Titelnummer. Die Volkskammer entscheidet über den Haushaltsentwurf.",
+    "Im Beteiligungsnavigator können Sie nach einem Unternehmen suchen und nachvollziehen, über welche Träger der Freistaat beteiligt ist.",
+    "Zu einem persönlichen Steuerbescheid wenden Sie sich an das dort genannte Finanzamt. Das Staatssekretariat beantwortet allgemeine Fragen zur Steuerpolitik."
   ],
   "kontakt": {
     "name": "Leitungsstab Finanzen",
@@ -15,9 +14,8 @@
     "telefon": "+49 351 100-3000",
     "referat": "Haushalt und Beteiligungen"
   },
-  "bild": "/images/ministerien/kapitalakkumulation-des-fiskus.jpeg",
-  "bildAlt": "Ansichtsbild für das Staatssekretariat der Finanzen",
-  "bildnachweis": "Staatsrat",
+  "bild": "/images/presse/palais.jpg",
+  "bildAlt": "Das Palais im Großen Garten in Dresden spiegelt sich im Teich.",
   "themen": [
     "Haushalt",
     "Finanzpolitik",
@@ -26,8 +24,23 @@
   ],
   "verknuepfteLinks": [
     {
-      "label": "Zum Haushalt",
-      "href": "/haushalt/"
+      "label": "Haushaltsjahre und Einzelpläne",
+      "href": "/haushalt/#perioden"
+    },
+    {
+      "label": "Unternehmen nachschlagen",
+      "href": "/staatsregierung/beteiligungen/#beteiligungsnavigator"
     }
+  ],
+  "suchbegriffe": [
+    "Finanzministerium",
+    "Staatsministerium der Finanzen",
+    "Kapitalakkumulation des Fiskus",
+    "Steuern",
+    "Beteiligungen"
+  ],
+  "normSlugs": [
+    "gesetz-uber-die-feststellung-des-haushaltsplanes-des-freista-cc1hib-2",
+    "ostdeutsches-landesbankgesetz"
   ]
 }

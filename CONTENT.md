@@ -722,27 +722,16 @@ vergleicht es zu Beginn von `npm run content:check` byteweise.
 
 Pfad: `content/presse/mitteilungen/[slug].json`
 
-Pressemitteilungen können mit Themen, Normen und anderen Pressemitteilungen verknüpft werden.
+Eine Meldung braucht `slug`, `title`, `date`, `ressort`, `teaser`, `image`, `imageAlt`, `tags`,
+`body` und `isFeatured`. Den Bildzusammenhang im Pflichtfeld `imageCaption` ergänzen. Für Fotos gilt das
+[Nachweisverzeichnis](#bilder-und-medien). Die Darstellungsform steht in `format`, der zugehörige
+Termin in `eventSlug`. `links` führt mit `label` und `href` zur konkreten Auskunft, auch zum
+benannten Abschnitt eines Dossiers. Für weitere Bezüge dienen `relatedTopicSlugs`,
+`relatedNormSlugs` und `relatedPressSlugs`.
 
-Pflichtfelder:
-
-- `slug`
-- `title`
-- `date`
-- `ressort`
-- `teaser`
-- `image`
-- `imageAlt`
-- `imageCredit`
-- `tags`
-- `body`
-- `isFeatured`
-
-Optionale Felder:
-
-- `relatedTopicSlugs`
-- `relatedNormSlugs`
-- `relatedPressSlugs`
+Die Fragen unter „Politik & Vorhaben“ stehen in `content/portal/themenfragen.json`. Jeder Eintrag
+verweist über den Themenschlüssel und `section` auf die ID eines Fachabschnitts. Bei `impacts`
+kann eine kurze Überschrift in `label` die belegte Auskunft gliedern.
 
 Format:
 
@@ -753,9 +742,9 @@ Format:
   "date": "2026-04-17",
   "ressort": "Staatskanzlei",
   "teaser": "Kurzer Vorspann.",
-  "image": "/images/presse/beispielmeldung.png",
-  "imageAlt": "Beschreibung des Bildes",
-  "imageCredit": "Staatsregierung",
+  "image": "/images/presse/elbe.jpg",
+  "imageAlt": "Die Kuppel des Regierungsgebäudes über der Elbe.",
+  "imageCaption": "Sitz des Staatsrates in Dresden. Archivbild.",
   "tags": ["Tag"],
   "body": ["Absatz eins.", "Absatz zwei."],
   "isFeatured": false,
@@ -844,6 +833,7 @@ Pflichtfelder:
 Optionale Felder:
 
 - `payGrade`
+- `bewerbung` für die konkrete Aufgabe oder das Stichwort zur Bewerbung. Dieser Absatz und die Kontaktaufforderung entfallen im Archiv.
 - `contact`
 - `image`
 - `imageAlt`
@@ -869,14 +859,22 @@ Format:
     "email": "karriere@example.test",
     "telefon": "+49 351 100-0000"
   },
-  "image": "/images/jobs/beispielstelle.jpg",
-  "imageAlt": "Bild zur Ausschreibung",
-  "imageCredit": "Staatsregierung"
+  "image": "/images/presse/treppe.jpg",
+  "imageAlt": "Treppenabsatz im Dresdner Regierungsgebäude."
 }
 ```
 
-Die Karriereübersicht zeigt nur Stellen mit einer Bewerbungsfrist am oder nach dem redaktionellen
-Stichtag als aktuell. Abgelaufene Ausschreibungen bleiben als Archivbestand erreichbar.
+Eine Stelle ist vom Tag der Veröffentlichung bis einschließlich Bewerbungsfrist offen
+(`datePosted <= referenceDate <= applicationDeadline`). `jobStatus` gilt für alle Zugänge.
+Vor Veröffentlichung entstehen weder Detailseite noch Eintrag in Suche oder Sitemap. Danach
+bleibt eine abgelaufene Anzeige ohne Bewerbungsaufruf im Archiv. Anschrift und E-Mail der
+zuständigen Stelle prüfen. Bewerbungen betreffen ausschließlich Spielfiguren.
+
+Berufseinblicke unter `content/service/einblicke/<slug>.json` enthalten `slug`, `title`,
+`body` und `ressortSlug`. Ihr erster Absatz ist der Vorspann. Die Texte bleiben ohne offene
+Stelle erreichbar. Frei erzählte Anlässe, Anzeigen und Einblicke in
+`content/portal/redaktionelle-anlaesse.json` verzeichnen. Sie sind keine Vollzugsquellen
+für `reportedEvents` und keine Belege für bestätigtes Wissen.
 
 ### Service-Seiten
 
@@ -1552,17 +1550,19 @@ public/images/regierung/
 public/images/ui/
 ```
 
-In JSON wird daraus zum Beispiel:
+Neue Pressefotos als webtaugliche JPEGs unter `public/images/presse/` ablegen. Dasselbe Foto
+kann an einer Behörde, einer Stelle und einer Meldung über denselben Pfad erscheinen. In
+`content/portal/fotos.json` ist der öffentliche Pfad der Schlüssel. Zum Bild gehören
+`author`, `date` (Aufnahmedatum), `source` (Originaldateiseite), `license`, `licenseUrl`,
+`width`, `height` und die Motivbeschreibung `alt`. Die öffentliche Übersicht liegt unter
+`/service/bildnachweise/`. Dort und am Artikel werden Verkleinerung und Komprimierung benannt.
+Andere Bearbeitungen eigens dokumentieren. Lizenz und Motiv vor jedem neuen Einsatz prüfen.
+Ortsbesuche ohne eigenes Foto als Archiv- oder Symbolbild einordnen. Das freigegebene
+Wettbewerbsergebnis behält seine eigene Quelle und Datei.
 
-```json
-{
-  "image": "/images/presse/beispiel.png",
-  "imageAlt": "Beschreibung des Bildes",
-  "imageCredit": "Staatsregierung"
-}
-```
-
-Fotografische Motive sollten als webtaugliche JPEG-Dateien gepflegt werden. Transparente oder grafische Platzhalter können PNG bleiben.
+Das JPEG dient auch als Vorschau und Rückfallformat. Die WebP-Breiten stehen in
+`packages/shared/src/config/press-images.json`. Ausgangsbreite mindestens wie die größte
+Variante, Höhe mindestens 480 Pixel. Keine Platzhalter als Meldungsmotiv verwenden.
 
 Für neue oder geänderte responsive Motive beschreibt das [Einpflege-Playbook](docs/EINPFLEGE_PLAYBOOK.md#48-zweig-h--bilder-pdfs-assets) die Erzeugung und den Prüfsummenabgleich.
 

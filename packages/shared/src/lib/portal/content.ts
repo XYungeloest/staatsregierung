@@ -6,6 +6,7 @@ export {
   loadCabinetArchiveDetailSlugs,
   loadCabinetArchives,
   loadCabinetPageContent,
+  loadCareerStories,
   loadCurrentJobOffers,
   loadCurrentGovernmentMembers,
   loadCurrentGovernment,

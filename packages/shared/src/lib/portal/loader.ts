@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 
 import { portalCollections } from '@ostrecht/shared/lib/portal/collections.ts';
-import { isCurrentOrFuture, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import { jobStatus, splitJobOffersByDeadline, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import { CONTENT_ROOT, loadCollection, readJsonFile } from '@ostrecht/shared/lib/portal/json-collection.ts';
 import {
   deriveCurrentGovernment,
@@ -188,17 +188,22 @@ export async function loadBudgetPageBySlug(slug: string): Promise<Haushaltsseite
   return entries.find((entry) => entry.slug === slug);
 }
 
-export async function loadJobOffers(): Promise<Stellenangebot[]> {
+export async function loadJobOffers(referenceDate = PORTAL_REFERENCE_DATE): Promise<Stellenangebot[]> {
   const entries = await loadCollection(
     portalCollections.stellenangebot.directorySegments,
     parseStellenangebot,
   );
-  return entries.sort((left, right) => right.datePosted.localeCompare(left.datePosted));
+  return entries.filter((offer) => jobStatus(offer, referenceDate) !== 'future')
+    .sort((left, right) => right.datePosted.localeCompare(left.datePosted));
 }
 
 export async function loadJobOfferBySlug(slug: string): Promise<Stellenangebot | undefined> {
   const entries = await loadJobOffers();
   return entries.find((entry) => entry.slug === slug);
+}
+
+export async function loadCareerStories(): Promise<Seite[]> {
+  return loadCollection(['service', 'einblicke'], parseSeite);
 }
 
 export async function loadPages(): Promise<Seite[]> {
@@ -229,5 +234,5 @@ export async function loadFreestatePageBySlug(slug: string): Promise<Seite | und
 
 export async function loadCurrentJobOffers(limit = 3): Promise<Stellenangebot[]> {
   const entries = await loadJobOffers();
-  return entries.filter((entry) => isCurrentOrFuture(entry.applicationDeadline)).slice(0, limit);
+  return splitJobOffersByDeadline(entries).current.slice(0, limit);
 }

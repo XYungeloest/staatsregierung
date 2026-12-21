@@ -7,7 +7,7 @@
   "cluster": "infrastruktur-wohnen",
   "priority": 85,
   "featured": true,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "knowledgeProjectRefs": [
     "project-eisenbahn-verkehr",
     "project-ovv-ticket",
@@ -38,6 +38,11 @@
     "Die neuen Takt- und Betriebszeitstandards sollen zum nächstmöglichen betrieblich umsetzbaren Fahrplanwechsel schrittweise eingeführt werden."
   ],
   "impacts": [
+    {
+      "label": "Letzter Anschluss verpasst",
+      "text": "Kann der Anschluss nicht warten und erreichen Sie Ihr Ziel mit keiner regulären Verbindung mehr, ist nach den Fahrgastgarantien eine angemessene Ersatzbeförderung sicherzustellen. Kann das verursachende Unternehmen das nicht leisten oder sind mehrere Unternehmen beteiligt, sorgt der Ostdeutsche Verkehrsverbund dafür. Ihnen entstehen dafür keine zusätzlichen Kosten.",
+      "normSlug": "bekanntmachung-ovv-tarif-und-anschlusssicherung"
+    },
     {
       "text": "Seit dem 1. August 2026 kostet das landesweite Ost-Ticket 15 Euro im Monat. Wer für August mehr gezahlt hat, erhält den Mehrbetrag ohne Antrag zurück oder gutgeschrieben. Die Monatskarte ist auch ohne Abonnement erhältlich.",
       "normSlug": "bekanntmachung-ovv-tarif-und-anschlusssicherung"
@@ -73,7 +78,7 @@
     {
       "type": "facts",
       "id": "fahrgastrechte",
-      "title": "Fahrräder und Anschlüsse",
+      "title": "Was passiert, wenn ich den letzten Bus verpasse?",
       "items": [
         {
           "label": "Fahrradmitnahme",

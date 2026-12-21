@@ -1,33 +1,37 @@
 ---
-import { ministryIcon } from '@ostrecht/shared/config/portal-icons.ts';
-import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
-import { getMinistryUrl, type Ministerium } from '@ostrecht/shared/lib/portal/index.ts';
+import { getGovernmentMemberUrl, getMinistryUrl, type Ministerium } from '@ostrecht/shared/lib/portal/index.ts';
+import { governmentDirectory } from '../../lib/government-directory.ts';
 
-interface Props {
-  ministries: Ministerium[];
-}
-
-const { ministries } = Astro.props as Props;
+interface Props { ministries: Ministerium[] }
+const { groups, office } = await governmentDirectory(Astro.props.ministries);
 ---
 
-<div class="ministry-directory" data-ministry-directory>
-  {ministries.map((ministry) => (
-    <article class="ministry-directory__item">
-      <div class="ministry-directory__icon" aria-hidden="true"><PortalIcon name={ministryIcon(ministry.slug)} /></div>
-      <div class="ministry-directory__body">
-        <p class="ministry-directory__shortname">{ministry.kurzname}</p>
-        <h3><a href={getMinistryUrl(ministry.slug)}>{ministry.name}</a></h3>
-        <dl>
-          <div>
-            <dt>Leitung</dt>
-            <dd>{ministry.leitung}</dd>
-          </div>
-          <div>
-            <dt>Zentrale Aufgabe</dt>
-            <dd>{ministry.aufgaben[0] ?? ministry.teaser}</dd>
-          </div>
-        </dl>
+<div data-ministry-directory>
+  {groups.map(({ area, title, leader, agencies }) => (
+    <section class="agency-group" id={leader.slug}>
+      <h3>Geschäftsbereich {area}</h3>
+      <p>{title} · <a class="inline-link" href={getGovernmentMemberUrl(leader.slug)}>{leader.name}</a></p>
+      <div class="ministry-directory">
+        {agencies.map((agency) => (
+          <article class="ministry-directory__item">
+            <div class="ministry-directory__body">
+              <h4><a class="inline-link" href={getMinistryUrl(agency.slug)}>{agency.kurzname}</a></h4>
+              <p>{agency.teaser}</p>
+            </div>
+          </article>
+        ))}
       </div>
-    </article>
+    </section>
   ))}
+  {office && <section class="agency-group">
+    <h3><a class="inline-link" href={getMinistryUrl(office.slug)}>{office.name}</a></h3>
+    <p>{office.teaser}</p>
+    <p>{office.leitung}</p>
+  </section>}
 </div>
+<style>
+  .agency-group { margin-top: 2rem; }
+  .agency-group .ministry-directory__item { display: block; }
+  .agency-group h4 { font-size: 1.15rem; margin: 0; }
+  .agency-group article p { margin: .4rem 0 0; }
+</style>

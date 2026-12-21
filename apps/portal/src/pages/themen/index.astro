@@ -1,4 +1,5 @@
 ---
+import questions from '../../../../../content/portal/themenfragen.json';
 import { campaign, campaignPath, campaignSummary } from '../../lib/fresswuerfel/config.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
@@ -10,7 +11,7 @@ import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import {
   getActionPlanUrl,
   getActiveTopicHighlights,
-  getHomeUrl,
+  getHomeUrl, getSchoolSystemUrl,
   getKreisreformUrl,
   getLawHomeUrl, getTopicUrl, getCoalitionUrl,
   groupTopicsByCluster,
@@ -22,7 +23,10 @@ import { loadMinistries, loadTopics } from '@ostrecht/shared/lib/portal/content.
 const [topics, ministries] = await Promise.all([loadTopics(), loadMinistries()]);
 const ministryLookup = new Map(ministries.map((ministry) => [ministry.slug, ministry]));
 const currentTopics = getActiveTopicHighlights(topics, PORTAL_REFERENCE_DATE);
-const focusTopics = topics.filter((topic) => topic.pageType === 'dossier');
+const focusTopics = topics.filter((topic) => topic.pageType === 'dossier').map((topic) => {
+  const entry = questions[topic.slug as keyof typeof questions];
+  return { topic, href: getTopicUrl(topic.slug) + (entry ? `#${entry.section}` : ''), label: entry?.question ?? topic.title };
+});
 const topicGroups = groupTopicsByCluster(topics);
 ---
 
@@ -41,7 +45,7 @@ const topicGroups = groupTopicsByCluster(topics);
     variant="topics"
     items={[
       { label: 'Aktuell', href: '#aktuell' },
-      { label: 'Reformdossiers', href: '#schwerpunkte' },
+      { label: 'Häufige Fragen', href: '#schwerpunkte' },
       { label: 'Alle Themen', href: '#alle-themen' },
       { label: '15-Punkte-Plan', href: getActionPlanUrl() },
       { label: 'Koalition', href: getCoalitionUrl() },
@@ -73,15 +77,19 @@ const topicGroups = groupTopicsByCluster(topics);
 
   <section id="schwerpunkte" class="section section-muted topics-focus" aria-labelledby="topics-focus-title">
     <div class="section-header">
-      <h2 id="topics-focus-title">Reformdossiers</h2>
-      <p>Die Dossiers erläutern Teilvorhaben, rechtliche Grundlagen und ihre Auswirkungen.</p>
+      <h2 id="topics-focus-title">Häufige Fragen</h2>
     </div>
+    <nav class="link-list" aria-label="Häufige Anliegen">
+      <a href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Wie kommt mein Kind von der POS zum Abitur?</a>
+      <a href={`${getTopicUrl('gute-arbeit')}#auswirkungen`}>Welche Hilfe gibt es für Selbständige bei Krankheit?</a>
+      <a href={`${getKreisreformUrl()}#bezirk-suche`}>Zu welchem Bezirk gehöre ich und was wähle ich?</a>
+    </nav>
+    <h3>Aus den Reformdossiers</h3>
     <ul class="topic-reference-list">
-      {focusTopics.map((topic) => (
+      {focusTopics.map(({ topic, href, label }) => (
         <li class="topic-reference">
-          <StatusBadge status={topic.status} />
-          <a class="inline-link" href={getTopicUrl(topic.slug)}>{topic.title}</a>
-          <span>{TOPIC_CLUSTER_LABELS[topic.cluster]}</span>
+          <a class="inline-link" href={href}>{label}</a>
+          <span>{topic.title}</span>
         </li>
       ))}
     </ul>

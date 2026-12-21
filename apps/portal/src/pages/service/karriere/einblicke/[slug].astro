@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
+import { loadCareerStories, loadMinistries, loadJobOffers } from '@ostrecht/shared/lib/portal/content.ts';
+import { getHomeUrl, getCareerUrl, getJobUrl, getMinistryUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { splitJobOffersByDeadline } from '@ostrecht/shared/lib/portal/dates.ts';
+
+export async function getStaticPaths() {
+  return (await loadCareerStories()).map((story) => ({ params: { slug: story.slug }, props: { story } }));
+}
+const { story } = Astro.props;
+const ministry = (await loadMinistries()).find((m) => m.slug === story.ressortSlug);
+if (!ministry) throw new Error(`Behörde fehlt für ${story.slug}`);
+const jobs = splitJobOffersByDeadline(await loadJobOffers()).current.filter((j) => j.ressort === ministry.name);
+---
+<BaseLayout title={story.title} description={story.body[0]}>
+  <Breadcrumbs items={[{label:'Startseite',href:getHomeUrl()}, {label:'Service',href:getServiceUrl()}, {label:'Karriere',href:getCareerUrl()}, {label:story.title}]} />
+  <article class="section page-header">
+    <p class="eyebrow">Einblicke in die Arbeit</p>
+    <h1>{story.title}</h1>
+    <p class="lead">{story.body[0]}</p>
+    <div class="body-copy">{story.body.slice(1).map((text) => <p>{text}</p>)}</div>
+    <nav class="link-list" aria-label="Zum Beruf">
+      <a href={getMinistryUrl(ministry.slug)}>{ministry.name}</a>
+      {jobs.map((j) => <a href={getJobUrl(j.slug)}>Offene Stelle · {j.title}</a>)}
+      <a href={`${getCareerUrl()}#einblicke`}>Weitere Einblicke in die Arbeit</a>
+    </nav>
+  </article>
+</BaseLayout>

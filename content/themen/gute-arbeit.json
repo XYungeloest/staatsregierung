@@ -2,7 +2,7 @@
   "slug": "gute-arbeit",
   "title": "Gute Arbeit",
   "pageType": "compact",
-  "teaser": "Welche Regeln für öffentliche Aufträge und Bildungsfreistellung gelten und wann Selbständige bei Mutterschaft oder Krankheit Hilfe erhalten können.",
+  "teaser": "Hilfe für Selbständige bei Krankheit und Mutterschaft, Bildungsfreistellung für Beschäftigte und Regeln für öffentliche Aufträge.",
   "status": "in-umsetzung",
   "cluster": "wirtschaft-arbeit",
   "priority": 58,
@@ -23,17 +23,38 @@
     "Die Ostdeutsche Aufbaubank hat die Antragsformulare für die Selbständigenhilfe veröffentlicht. Seit dem 17. Dezember haben die zuständigen Staatssekretariate und die Bank den Auftrag, das Verfahren vorzubereiten."
   ],
   "naechsteSchritte": [
-    "Die Aufbaubank kann Leistungen frühestens für die Zeit ab dem 1. März 2027 gewähren. Einen Antrag können Sie schon vor dem erwarteten Beginn stellen.",
     "Das Regierungsprogramm sieht einen Gemeinwohlbonus bei der Vergabe, die Prüfung neuer Arbeitszeitmodelle und eine ostdeutsche Tarifstrategie vor. Eine Landesarbeiterkammer und ein Landesamt für Entfristung und Gute Arbeit sind politische Vorhaben."
   ],
   "impacts": [
     {
-      "text": "Sind Sie selbständig und fallen wegen Mutterschaft oder Krankheit aus? Reichen Sie den Antrag bei der Leistungsstelle Selbständigenhilfe der Ostdeutschen Aufbaubank in Leipzig ein. Zur Anlage 1 kommt für die persönliche Sicherungshilfe Anlage 2, für die Betriebshilfe Anlage 3. Senden Sie Gesundheitsnachweise nach Anlage 4 getrennt von den wirtschaftlichen Unterlagen.",
+      "label": "Selbständig und krank – wer kann Hilfe bekommen?",
+      "text": "Leistungen sind frühestens für die Zeit ab dem 1. März 2027 möglich. Sie müssen volljährig sein, Ihren gewöhnlichen Aufenthalt im Freistaat haben und hier vor dem Ausfall rechtmäßig hauptberuflich selbständig gearbeitet haben. Die Arbeitsunfähigkeit muss ärztlich festgestellt sein. Sie müssen die Tätigkeit nach dem Ausfall fortsetzen wollen. Die Bank prüft den Bedarf für beide Hilfen getrennt.",
+      "normSlug": "selbstaendigenhilfegesetz"
+    },
+    {
+      "label": "Persönliche Sicherungshilfe",
+      "text": "Bei Einkommensausfall und einer Lücke im Lebensunterhalt kommt die Hilfe vom 15. bis längstens zum 84. Kalendertag der ununterbrochenen Arbeitsunfähigkeit in Betracht. In zwölf aufeinanderfolgenden Monaten zählen höchstens 70 Leistungstage. Bei derselben Erkrankung innerhalb von sechs Monaten werden die Zeiten für die 84 Tage zusammengerechnet. Die 14 Tage Wartezeit fallen dann nur einmal an.",
+      "normSlug": "selbstaendigenhilfegesetz"
+    },
+    {
+      "label": "Betriebshilfe",
+      "text": "Für notwendige, angemessene und ungedeckte Ausgaben zur Erhaltung des Betriebs kann die Hilfe bereits am ersten Krankheitstag einsetzen. Sie ist auf 84 Kalendertage in zwölf aufeinanderfolgenden Monaten begrenzt. Die Fortführung des Betriebs muss überwiegend wahrscheinlich sein.",
+      "normSlug": "selbstaendigenhilfegesetz"
+    },
+    {
+      "label": "Antrag und Unterlagen",
+      "text": "Sie können beide Hilfen schon vor dem erwarteten Ausfall zusammen oder einzeln beantragen. Wenden Sie sich schriftlich oder über den elektronischen Zugang an die Ostdeutsche Aufbaubank – Förderbank –, Leistungsstelle Selbständigenhilfe, Leipzig. Zum Antrag (Anlage 1) gehören die Angaben zum Lebensunterhalt (Anlage 2) oder zum Betrieb (Anlage 3), gegebenenfalls beide. Belegen Sie Ihre Tätigkeit, bisheriges Einkommen, erwartete Einnahmen und Ausgaben sowie beantragte oder bewilligte Leistungen Dritter.",
+      "normSlug": "bekanntmachung-antragsverfahren-selbstaendigenhilfe"
+    },
+    {
+      "label": "Gesundheitsnachweis getrennt senden",
+      "text": "Für die ärztliche Bescheinigung (Anlage 4) nutzen Sie den geschützten Zugang der Bank oder einen verschlossenen Innenumschlag mit der Aufschrift „Vertraulich, Gesundheitsnachweis“. Geben Sie zur Zuordnung das Aktenzeichen oder, falls es noch fehlt, Name und Geburtsdatum an. Eine Diagnose gehört nicht in den Nachweis.",
       "normSlug": "bekanntmachung-antragsverfahren-selbstaendigenhilfe"
     },
     {
       "text": "Wer im Freistaat seit mehr als sechs Monaten beim selben Arbeitgeber beschäftigt ist, kann für anerkannte Weiterbildung bezahlte Bildungsfreistellung beanspruchen. Bei einer Fünftagewoche sind es fünf Arbeitstage im Kalenderjahr, bei anderer Verteilung entsprechend mehr oder weniger.",
-      "normSlug": "gesetz-uber-den-anspruch-auf-bildungsfreistellung-im-freistaat-ostdeutschland"
+      "normSlug": "gesetz-uber-den-anspruch-auf-bildungsfreistellung-im-freistaat-ostdeutschland",
+      "label": "Bildungsfreistellung für Beschäftigte"
     }
   ],
   "rechtsgrundlagen": [

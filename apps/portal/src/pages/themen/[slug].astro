@@ -24,7 +24,7 @@ import { getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { formatTopicStatus } from '@ostrecht/shared/lib/portal/presentation.ts';
 import { loadLegislativeProcedures } from '@ostrecht/shared/lib/portal/legislation.ts';
 import {
-  getBudgetUrl, getHoldingsUrl, getTopicUrl, getSchoolSystemUrl,
+  getCareerUrl, getBudgetUrl, getHoldingsUrl, getTopicUrl, getSchoolSystemUrl,
   getEventUrl,
   getFreestatePageUrl,
   getHomeUrl,
@@ -39,7 +39,7 @@ import {
   loadPressReleases,
   loadTopics,
 } from '@ostrecht/shared/lib/portal/content.ts';
-import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import { PORTAL_REFERENCE_DATE, splitEventsByDate } from '@ostrecht/shared/lib/portal/dates.ts';
 import type { Themenseite } from '@ostrecht/shared/lib/portal/index.ts';
 
 export async function getStaticPaths() {
@@ -80,9 +80,8 @@ const relatedProcedures = topic
 const relatedPress = topic
   ? pressReleases.filter((release) => release.relatedTopicSlugs?.includes(topic.slug)).slice(0, 3)
   : [];
-const relatedEvents = topic
-  ? events.filter((event) => event.relatedTopicSlugs?.includes(topic.slug)).slice(0, 3)
-  : [];
+const { upcoming, past } = splitEventsByDate(events.filter((event) => event.relatedTopicSlugs?.includes(topic.slug)));
+const relatedEvents = [...upcoming, ...past].slice(0, 3);
 const relatedPublications = [...new Map(
   legalReferences
     .flatMap((entry) => entry.publication ? [[entry.publication.slug, entry.publication] as const] : []),
@@ -140,11 +139,21 @@ const dossierLinks = [
     <div class={`topic-page topic-page--${pageType}`}>
     <SectionHero eyebrow={heading} title={topic.title} titleSize="long" lead={application ? topic.teaser : topic.hero ?? topic.teaser}
       status={formatTopicStatus(topic.status)} variant="topics" density={pageType === 'application' ? 'tool' : pageType}
-      actions={application ? [{ ...application, primary: true }] : []} />
+      actions={application ? [{ ...application, primary: true }] : topic.slug === 'gute-arbeit'
+        ? [{ label: 'Hilfe für Selbständige bei Krankheit', href: '#auswirkungen', primary: true }] : []} />
 
     {pageType === 'dossier' && <SectionNavigation collapsible label="In diesem Dossier" variant="topics" items={dossierLinks} />}
     {topic.modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
-      hasLegalGroup={legalReferences.some((entry) => entry.group === module.id)} />)}
+      hasLegalGroup={legalReferences.some((entry) => entry.group === module.id)}>
+      {module.id === 'schulweg' && <p><a class="inline-link" href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Von der POS zur EOS – Abschlüsse, Noten und Anmeldung</a></p>}
+      {module.id === 'kosten-im-schulalltag' && <p><a class="inline-link" href="#auswirkungen">Wer zahlt für die Klassenfahrt?</a></p>}
+      {module.id === 'gemeingut-wohnen' && <p><a class="inline-link" href="#auswirkungen">So prüfen Sie die Nettokaltmiete</a> · <a class="inline-link" href="#mietpreisgrenzen">Grenzen bei Neuvermietung</a></p>}
+      {module.id === 'handel' && <p><a class="inline-link" href={getPressReleaseUrl('versorgungsluecken-vor-ort-melden')}>Versorgungslücke melden – Anschrift und Angaben</a> · <a class="inline-link" href="#auswirkungen">Wer prüft den Bedarf?</a> · <a class="inline-link" href={campaignPath}>{campaignSummary(campaign).title}</a></p>}
+      {module.id === 'fahrgastrechte' && <p><a class="inline-link" href="#auswirkungen">Wann kommt eine Ersatzbeförderung infrage?</a></p>}
+      {module.id === 'strom-und-waermetarife' && <p><a class="inline-link" href="#auswirkungen">Preise und Mengen für Haushalte</a></p>}
+      {module.id === 'institutioneller-uebergang' && <p><a class="inline-link" href={getFreestatePageUrl('grosse-staatsreform')}>Die Reformschritte im Juli und September 2026</a></p>}
+      {module.id === 'oeffentlicher-dienst' && <p><a class="inline-link" href={getCareerUrl()}>Stellen und Einblicke in die Arbeit</a></p>}
+    </TopicModule>)}
     <TopicBriefing {topic} referenceDate={PORTAL_REFERENCE_DATE} compact={Boolean(application)} />
 
     {!application && <ThemaHaushalt topicSlug={topic.slug} />}
@@ -167,7 +176,7 @@ const dossierLinks = [
               <h3 id="termine-title"><PortalIcon name="calendar" /> Termine</h3>
               <ul>
                 {relatedEvents.map((event) => (
-                  <li><time datetime={event.date}>{siteConfig.date.formatLong(event.date)}</time><a href={getEventUrl(event.slug)}>{event.title}</a><p>{event.teaser}</p></li>
+                  <li><time datetime={event.date}>{siteConfig.date.formatLong(event.date)}{event.date < PORTAL_REFERENCE_DATE && ' · Archiv'}</time><a href={getEventUrl(event.slug)}>{event.title}</a><p>{event.teaser}</p></li>
                 ))}
               </ul>
             </section>
@@ -246,11 +255,9 @@ const dossierLinks = [
     ) : null}
 
     {topic.application === 'territory' && <p id="kreisreform-link-title"><a href={getFreestatePageUrl('berlin')}>Berlin im Freistaat</a></p>}
-    {topic.slug === 'bildungsreform' && <p class="section-link-row"><a href={getSchoolSystemUrl()}>Schularten, Übergänge und Abschlüsse</a></p>}
     {topic.slug === 'staatsreform-und-verfassung' && <p class="section-link-row"><a href={getFreestatePageUrl('staatsaufbau')}>Die heutige Staatsorganisation</a></p>}
     {topic.slug === 'oeffentliche-wirtschaft-und-strukturwandel' && <nav class="section link-list" aria-label="Unternehmen und Beteiligungen">
       <a href={applications.holdings.href}>Öffentliche Beteiligungen im Verzeichnis</a>
-      <a href={campaignPath}>{campaignSummary(campaign).title}</a>
     </nav>}
     </Background>
     </div>

@@ -2,12 +2,11 @@
   "slug": "staatskanzlei",
   "name": "Büro des Staatspräsidenten",
   "kurzname": "Büro des Staatspräsidenten",
-  "teaser": "Das Büro unterstützt den Staatspräsidenten bei seinen verfassungsmäßigen Aufgaben und koordiniert die Tätigkeit des Staatsrates.",
+  "teaser": "Das Büro bereitet Sitzungen und Staatsbesuche vor, stimmt die Beiträge der Fachbehörden ab und beantwortet allgemeine Anfragen an den Staatspräsidenten.",
   "aufgaben": [
-    "Vorbereitung und Durchführung der Sitzungen des Staatsrates",
-    "Koordinierung der Richtlinien der Regierungspolitik und ihrer Umsetzung",
-    "Ressortübergreifende Abstimmung, Staatsplanung und die Beziehungen zwischen Staatsrat und Volkskammer",
-    "Allgemeine Presse- und Öffentlichkeitsarbeit, Protokoll und zentrale Verwaltungsdienste des Staatsrates"
+    "Das Büro untersteht dem Staatspräsidenten unmittelbar. Es sammelt die Unterlagen für die Beratungen des Staatsrates und hält die Verbindung zur Volkskammer.",
+    "Zum Büro gehören die allgemeine Pressearbeit und das Protokoll. Als Ordenskanzlei führt es das Register der staatlichen Auszeichnungen.",
+    "Der Staatsrat und das Büro haben ihren Sitz in der Archivstraße 1, 01097 Dresden. Die Volkskammer tagt im Palais im Großen Garten."
   ],
   "kontakt": {
     "name": "Büro des Staatspräsidenten",
@@ -15,9 +14,8 @@
     "telefon": "+49 351 100-1000",
     "referat": "Bürger- und Staatsratsreferat"
   },
-  "bild": "/images/ministerien/staatskanzlei.jpg",
-  "bildAlt": "Ansichtsbild für das Büro des Staatspräsidenten",
-  "bildnachweis": "Staatsrat",
+  "bild": "/images/presse/regierung.jpg",
+  "bildAlt": "Luftbild des Gebäudes an der Archivstraße mit roten Dächern und Innenhöfen am Elbufer.",
   "themen": [
     "Regierungskoordination",
     "Staatsratsverfahren",
@@ -26,8 +24,30 @@
   ],
   "verknuepfteLinks": [
     {
-      "label": "Zum Staatsrat",
-      "href": "/staatsregierung/"
+      "label": "Amt des Staatspräsidenten",
+      "href": "/staatsregierung/ministerpraesident/"
+    },
+    {
+      "label": "Pressestelle und Abonnements",
+      "href": "/presse/#presse-service"
+    },
+    {
+      "label": "Wie ein Sitzplan entsteht",
+      "href": "/service/karriere/einblicke/sitzplan/"
     }
+  ],
+  "suchbegriffe": [
+    "Staatskanzlei",
+    "Ministerpräsident",
+    "Regierungssitz",
+    "Ordenskanzlei",
+    "Protokoll",
+    "Archivstraße"
+  ],
+  "normSlugs": [
+    "organisationserlass-09-2026",
+    "staatsverfassung-des-freistaates-ostdeutschland",
+    "bekanntmachung-formation-zweiter-staatsrat",
+    "bekanntmachung-einsatzmedaille-monschau-2026"
   ]
 }

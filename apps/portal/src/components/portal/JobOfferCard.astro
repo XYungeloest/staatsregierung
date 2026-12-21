@@ -1,7 +1,7 @@
 ---
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { getJobUrl, type Stellenangebot } from '@ostrecht/shared/lib/portal/index.ts';
-import { isToday } from '@ostrecht/shared/lib/portal/dates.ts';
+import { isToday, jobStatus } from '@ostrecht/shared/lib/portal/dates.ts';
 
 interface Props {
   offer: Stellenangebot;
@@ -14,6 +14,7 @@ const isCompact = variant === 'compact';
 
 <article class:list={['panel', 'job-card', isCompact && 'job-card--compact']}>
   <div class="job-card__body">
+    {jobStatus(offer) === 'expired' && <p class="eyebrow">Archiv · Bewerbungsfrist abgelaufen</p>}
     <h3><a class="inline-link" href={getJobUrl(offer.slug)}>{offer.title}</a></h3>
     <p>{offer.teaser}</p>
     <p class="detail-line">{offer.ressort}</p>

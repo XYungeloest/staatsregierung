@@ -1,4 +1,5 @@
 ---
+import { creditsUrl } from '../../lib/photos.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
@@ -68,8 +69,8 @@ const authorityNumber = siteConfig.contact.authorityNumber;
       <h2 id="service-orientierung">Orientierung und Angebote</h2>
     </div>
     <div class="service-entry-grid">
-      <ServiceCard title="Zuständiges Ressort finden" body="Staatssekretariate, Aufgaben und Kontaktstellen des Staatsrates." href={getCabinetUrl()} icon="ministry" />
-      <ServiceCard title="Karriere" body="Offene Stellen und Kontaktwege für die Arbeit in der Landesverwaltung." href={getCareerUrl()} icon="government" />
+      <ServiceCard title="Behörde finden" body="Staatssekretariate und Büro des Staatspräsidenten mit Kontakt." href={getCabinetUrl()} icon="ministry" />
+      <ServiceCard title="Karriere" body="Einblicke in die Arbeit, Stellenangebote und Bewerbungsfristen." href={getCareerUrl()} icon="government" />
       <ServiceCard title="Publikationen" body="Verkündungen, Presseformate und zentrale Veröffentlichungen." href={getPublicationsUrl()} icon="press" />
       <ServiceCard title="Hilfe und FAQ" body="Antworten zur Nutzung des Portals, zu Downloads und Kontaktwegen." href={getFaqUrl()} icon="topics" />
     </div>
@@ -93,6 +94,7 @@ const authorityNumber = siteConfig.contact.authorityNumber;
     </div>
     <div class="service-legal-links">
       <a href={getImprintUrl()}>Impressum</a>
+      <a href={creditsUrl()}>Bildnachweise</a>
       <a href={getPrivacyUrl()}>Datenschutz</a>
     </div>
   </section>

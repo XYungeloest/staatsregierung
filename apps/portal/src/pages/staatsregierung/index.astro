@@ -4,18 +4,21 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import GovernmentNavigation from '../../components/portal/GovernmentNavigation.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
-import { getCabinetUrl, getCoalitionUrl, getGovernmentMemberUrl, getGovernmentMembersUrl, getHomeUrl, getMinisterPresidentUrl, getPreviousCabinetsUrl } from '@ostrecht/shared/lib/portal/routes.ts';
-import { loadCabinetPageContent, loadCurrentGovernment, loadCurrentGovernmentMembers } from '@ostrecht/shared/lib/portal/content.ts';
+import { getCabinetUrl, getCoalitionUrl, getGovernmentMemberUrl, getGovernmentMembersUrl, getHomeUrl, getMinisterPresidentUrl, getPreviousCabinetsUrl, getFreestatePageUrl, getMinistryUrl, getSchoolSystemUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { loadCabinetPageContent, loadCurrentGovernment, loadMinistries } from '@ostrecht/shared/lib/portal/content.ts';
 
-const [government, members, cabinetPage] = await Promise.all([loadCurrentGovernment(), loadCurrentGovernmentMembers(), loadCabinetPageContent()]);
-const president = members.find((member) => member.slug === government.headPersonSlug);
+import { governmentDirectory } from '../../lib/government-directory.ts';
+const [government, ministries, cabinetPage] = await Promise.all([loadCurrentGovernment(), loadMinistries(), loadCabinetPageContent()]);
+const { groups, office } = await governmentDirectory(ministries);
+const school = ministries.find((m) => m.slug === 'bildung-und-sportliche-ertuechtigung');
+const example = groups.find((group) => group.agencies.some((agency) => agency === school));
 const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staat & Behörden' }];
 ---
-<BaseLayout title="Staatsrat" description="Politische Leitung, Zusammensetzung und Aufgaben des Staatsrates." {breadcrumbs}>
+<BaseLayout title="Staat & Behörden" description="Politische Leitung, Zusammensetzung und Aufgaben des Staatsrates." {breadcrumbs}>
   <Breadcrumbs items={breadcrumbs} />
   <SectionHero eyebrow="Staat & Behörden" title={government.title} variant="government"
-    lead="Die Volkskammer wählt die Mitglieder des Staatsrates. Als Spitze der vollziehenden Gewalt leitet er die Verwaltung und entscheidet über die Grundlinien der Regierungspolitik."
-    image={president ? { src: president.bild, alt: president.bildAlt ?? president.name, credit: president.bildnachweis, width: 352, height: 440, widths: [240, 360, 480], kind: 'portrait' } : undefined}
+    lead="Der Staatsrat ist die Regierung des Freistaates. Seine Mitglieder entscheiden gemeinsam über die Grundlinien der Politik. Jedes Mitglied verantwortet einen Geschäftsbereich. Die Fachbehörden in diesen Bereichen heißen Staatssekretariate."
+    actions={[{ label: 'Wer ist für mein Anliegen zuständig?', href: getCabinetUrl(), primary: true }]}
     facts={[
       { label: 'Im Amt seit', value: siteConfig.date.formatLong(government.formedOn) },
       { label: 'Regierungssitz', value: government.seatOfGovernment },
@@ -24,19 +27,43 @@ const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staa
   <GovernmentNavigation />
   <div class="content-grid" data-visual-section="government-leadership-entrypoints">
     <section class="section">
-      <div class="section-header"><h2>Leitung des Staatsrates</h2></div>
+      <div class="section-header"><h2>Wer entscheidet?</h2></div>
       {cabinetPage.politicalContext.map((paragraph) => <p>{paragraph}</p>)}
+      <p>Der Staatspräsident leitet die Sitzungen und vertritt den Freistaat nach außen. Die Richtlinien, die er bestimmt, brauchen die Zustimmung des Staatsrates.</p>
+      <p><a href={getFreestatePageUrl('staatsaufbau')}>Wie Parlament und Regierung zusammenwirken</a></p>
       <dl class="meta-list">
         <div><dt>Staatspräsident</dt><dd><a href={getMinisterPresidentUrl()}>{government.headOfGovernment}</a></dd></div>
         <div><dt>Stellvertretung</dt><dd><a href={getGovernmentMemberUrl(government.deputyPersonSlug)}>{government.deputyHead}</a></dd></div>
       </dl>
-      <p><a href={getGovernmentMembersUrl()}>Alle Mitglieder und ihre Ämter</a></p>
     </section>
     <section id="ministerien" class="section" data-visual-section="government-direct-entrypoints">
-      <div class="section-header"><h2>Geschäftsbereiche</h2></div>
-      <p>Die Staatssekretariate bearbeiten die Fachaufgaben des Staatsrates. Im Verzeichnis finden Sie die Zuständigkeiten, Leitungen und Kontaktwege.</p>
-      <p><a href={getCabinetUrl()}>Zuständiges Staatssekretariat finden</a></p>
-      <p><a href={getPreviousCabinetsUrl()}>Frühere Staatsräte und Kabinette</a></p>
+      <div class="section-header"><h2>Wer hilft mir weiter?</h2></div>
+      {school && example && <>
+        <p>Bei Fragen zu Schulabschlüssen hilft das <a href={getMinistryUrl(school.slug)}>{school.name}</a>. Es gehört zum Geschäftsbereich {example.area}.</p>
+        <p>„Staatsrat“ bezeichnet auch ein Amt. {example.leader.name} ist {example.title} und gehört damit der Regierung an.</p>
+        <p><a href={getSchoolSystemUrl()}>Schulabschlüsse und Wege zum Abitur</a></p>
+      </>}
+      <p>Staatssekretär:innen übernehmen einzelne Aufgaben. Ihr Titel allein verleiht ihnen weder die Leitung einer Behörde noch einen Sitz im Staatsrat.</p>
     </section>
   </div>
+  <section class="section" aria-labelledby="wer">
+    <div class="section-header">
+      <h2 id="wer">Wer gehört dem Staatsrat an?</h2>
+      <p>{groups.length} Mitglieder und ihre Geschäftsbereiche</p>
+    </div>
+    <div class="card-grid card-grid--two" data-council>
+      {groups.map(({ leader, area, agencies }) => (
+        <article class="panel">
+          <h3>{area}</h3>
+          <p>Politische Leitung · <a class="inline-link" href={getGovernmentMemberUrl(leader.slug)}>{leader.name}</a></p>
+          <ul>{agencies.map((m) => <li><a class="inline-link" href={getMinistryUrl(m.slug)}>{m.kurzname}</a></li>)}</ul>
+        </article>
+      ))}
+    </div>
+    {office && <p>Das <a class="inline-link" href={getMinistryUrl(office.slug)}>{office.name}</a> untersteht dem Staatspräsidenten unmittelbar und gehört zu keinem Geschäftsbereich.</p>}
+    <nav class="link-list" aria-label="Besetzung und Vorgänger">
+      <a href={getGovernmentMembersUrl()}>Mitglieder und weitere Amtsträger:innen</a>
+      <a href={getPreviousCabinetsUrl()}>Frühere Staatsregierungen</a>
+    </nav>
+  </section>
 </BaseLayout>

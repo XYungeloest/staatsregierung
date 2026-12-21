@@ -4,12 +4,13 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import FreestateNavigation from '../../components/portal/FreestateNavigation.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import {
+  getEventUrl, getGovernmentUrl, getKreisreformUrl, getPreviousCabinetsUrl, getTopicUrl,
   getFreestatePageUrl,
   getFreestateUrl,
   getHomeUrl,
   type Seite,
 } from '@ostrecht/shared/lib/portal/index.ts';
-import { loadCurrentGovernment, loadFreestatePages } from '@ostrecht/shared/lib/portal/content.ts';
+import { loadFreestatePages } from '@ostrecht/shared/lib/portal/content.ts';
 import { getLawConstitutionUrl, getNormUrl } from '@ostrecht/shared/lib/norms/index.ts';
 
 export async function getStaticPaths() {
@@ -20,8 +21,6 @@ export async function getStaticPaths() {
     props: { page },
   }));
 }
-
-const currentGovernment = await loadCurrentGovernment();
 
 type BodyBlock =
   | { type: 'heading'; text: string }
@@ -61,35 +60,24 @@ function buildBodyBlocks(entries: string[]): BodyBlock[] {
 }
 
 const { page } = Astro.props as { page: Seite };
-const relatedPages = (await loadFreestatePages()).filter((entry) => entry.slug !== page.slug);
+const districtLinks = [
+  { label: 'Gemeinde, Kreis und Bezirk finden', href: `${getKreisreformUrl()}#bezirk-suche` },
+  { label: 'Erste Wahl der Bezirkstage', href: getEventUrl('erste-bezirkstagswahl') },
+];
+const structure = { label: 'Staatsaufbau', href: getFreestatePageUrl('staatsaufbau') };
+const government = { label: 'Mitglieder und Zuständigkeiten des Staatsrates', href: getGovernmentUrl() };
+const reform = { label: 'Große Staatsreform', href: getFreestatePageUrl('grosse-staatsreform') };
+const relatedBySlug: Record<string, RelatedLink[]> = {
+  bezirke: districtLinks,
+  berlin: districtLinks,
+  hauptstaedte: [government, { label: 'Berlin im Freistaat', href: getFreestatePageUrl('berlin') }],
+  staatsaufbau: [government, { label: 'Verfassung und Staatsziele', href: getFreestatePageUrl('verfassung-und-staatsziele') }, reform],
+  geschichte: [reform, { label: 'Frühere Staatsregierungen', href: getPreviousCabinetsUrl() }],
+  'grosse-staatsreform': [structure, { label: 'Folgen der Reform für den öffentlichen Dienst', href: `${getTopicUrl('staatsreform-und-verfassung')}#oeffentlicher-dienst` }],
+  'land-und-leute': [districtLinks[0], { label: 'Geschichte und Erinnerungspolitik', href: getFreestatePageUrl('geschichte') }],
+};
+const related = relatedBySlug[page.slug] ?? [structure, reform];
 const bodyBlocks = buildBodyBlocks(page.body.slice(1));
-
-const districtCapitals = [
-  'Berlin – Berlin',
-  'Dresden – Elbsachsen',
-  'Cottbus/Chóśebuz – Lausitz',
-  'Leipzig – Leipzig-Mittelsachsen',
-  'Magdeburg – Magdeburg-Anhalt',
-  'Schwerin – Mecklenburg-Schwerin',
-  'Potsdam – Mittelmark-Fläming',
-  'Neuruppin – Nordmark',
-  'Frankfurt (Oder) – Oderland-Uckermark',
-  'Halle (Saale) – Saale-Harz',
-  'Jena – Saale-Pleiße',
-  'Erfurt – Thüringer Wald-Eichsfeld',
-  'Chemnitz – Vogtland-Erzgebirge',
-  'Greifswald – Vorpommern',
-];
-
-const historyMilestones = [
-  { datetime: '2023-12-01', label: '1. Dezember 2023', text: 'Gründung des Freistaates Ostdeutschland' },
-  { datetime: '2024-01', label: 'Januar 2024', text: 'Konstituierung des ersten Landtags' },
-  { datetime: '2025-12-20', label: '20. Dezember 2025', text: 'Bildung des Kabinetts Honecker I' },
-  { datetime: '2026-05-04', label: '4. Mai 2026', text: 'Bildung des Kabinetts Honecker II' },
-  { datetime: '2026-07-20', label: '20. Juli 2026', text: 'Verkündung der vier Gesetze zur Großen Staatsreform' },
-  { datetime: '2026-07-21', label: '21. Juli 2026', text: 'Volkskammer, Staatsrat und Staatspräsident treten an die Stelle der bisherigen Organbezeichnungen' },
-  { datetime: '2026-08-01', label: '1. August 2026', text: 'Wirksamwerden der neuen Kreis- und Bezirksgliederung' },
-];
 
 const legalLinksByPage: Record<string, RelatedLink[]> = {
   'verfassung-und-staatsziele': [
@@ -106,6 +94,7 @@ const legalLinksByPage: Record<string, RelatedLink[]> = {
     { label: 'Zweites Gesetz zur Großen Staatsreform', href: getNormUrl('zweites-gesetz-zur-grossen-staatsreform') },
     { label: 'Drittes Gesetz zur Großen Staatsreform', href: getNormUrl('drittes-gesetz-zur-grossen-staatsreform') },
     { label: 'Viertes Gesetz zur Großen Staatsreform', href: getNormUrl('viertes-gesetz-zur-grossen-staatsreform') },
+    { label: 'Fünftes Gesetz zur Großen Staatsreform', href: getNormUrl('fuenftes-gesetz-zur-grossen-staatsreform') },
   ],
   'bezirke': [
     { label: 'Kreis- und Bezirksneuordnungsgesetz', href: getNormUrl('kreis-und-bezirksneuordnungsgesetz') },
@@ -171,21 +160,10 @@ const legalLinks = legalLinksByPage[page.slug] ?? [
         ))}
       </div>
 
-      {page.slug === 'bezirke' ? (
-        <>
-          <div class="section-header">
-            <h2>Sitze der Bezirksverwaltungen</h2>
-          </div>
-          <div class="tag-list">
-            {districtCapitals.map((entry) => (
-              <span class="tag">{entry}</span>
-            ))}
-          </div>
-          <p class="section-link-row">
-            <a class="inline-link" href={getFreestatePageUrl('berlin')}>Zur Übersicht über Berlins Sonderstellung</a>
-          </p>
-        </>
-      ) : null}
+      {page.slug === 'bezirke' && <nav class="link-list" aria-label="Bezirke und Verwaltung">
+        <a href={`${getKreisreformUrl()}#bezirke`}>Alle Bezirke, Verwaltungssitze und Kreise</a>
+        <a href={getFreestatePageUrl('berlin')}>Sonderstellung Berlins</a>
+      </nav>}
 
       {page.slug === 'landesfarben-und-hoheitszeichen' ? (
         <>
@@ -200,76 +178,15 @@ const legalLinks = legalLinksByPage[page.slug] ?? [
         </>
       ) : null}
 
-      {page.slug === 'hauptstaedte' ? (
-        <>
-          <div class="section-header">
-            <h2>Hauptstadtfunktionen</h2>
-          </div>
-          <div class="card-grid card-grid--two">
-            <article class="panel">
-              <h3>Dresden</h3>
-              <p>Landeshauptstadt, Sitz des Staatsrates und Sitz der Volkskammer.</p>
-            </article>
-            <article class="panel">
-              <h3>Berlin</h3>
-              <p>Bundeshauptstadt, kreisfreie Stadt und eigener Bezirk mit rechtlich abgesicherter Sonderstellung. <a class="inline-link" href={getFreestatePageUrl('berlin')}>Berlin im Freistaat</a></p>
-            </article>
-          </div>
-        </>
-      ) : null}
-
-      {page.slug === 'geschichte' ? (
-        <>
-          <div class="section-header">
-            <h2>Wegmarken</h2>
-          </div>
-          <ul class="record-list">
-            {historyMilestones.map((entry) => (
-              <li class="record-list__item">
-                <span>
-                  {entry.datetime ? <time datetime={entry.datetime}>{entry.label}</time> : entry.label}
-                  {' – '}
-                  {entry.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
     </section>
 
     <aside class="section meta-panel">
       <div class="section-header section-header--compact">
-        <h2>Auf einen Blick</h2>
-      </div>
-      <dl class="meta-list">
-        <div>
-          <dt>Landeshauptstadt</dt>
-          <dd>{currentGovernment.seatOfGovernment}</dd>
-        </div>
-        <div>
-          <dt>Volksvertretung</dt>
-          <dd>{currentGovernment.legislature}</dd>
-        </div>
-        <div>
-          <dt>Vollziehende Gewalt</dt>
-          <dd>{currentGovernment.title}</dd>
-        </div>
-        <div>
-          <dt>Sprachen</dt>
-          <dd>Deutsch sowie Ober- und Niedersorbisch im sorbischen Siedlungsgebiet</dd>
-        </div>
-      </dl>
-
-      <div class="section-header section-header--compact">
         <h2>Weiterführend</h2>
       </div>
       <nav class="link-list">
-        {relatedPages.map((entry) => (
-          <a href={getFreestatePageUrl(entry.slug)}>{entry.title}</a>
-        ))}
+        {related.map((entry) => <a href={entry.href}>{entry.label}</a>)}
       </nav>
-
       <div class="section-header section-header--compact">
         <h2>Rechtsbezug</h2>
       </div>

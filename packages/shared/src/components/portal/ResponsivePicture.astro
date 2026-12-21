@@ -1,4 +1,5 @@
 ---
+import pressImages from '../../config/press-images.json' with { type: 'json' };
 import { resolvePortalPath } from '@ostrecht/shared/lib/portal/index.ts';
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
   className?: string;
   width: number;
   height: number;
-  widths: number[];
+  widths?: number[];
   sizes: string;
   loading?: 'eager' | 'lazy';
   fetchpriority?: 'high' | 'low' | 'auto';
@@ -19,11 +20,14 @@ const {
   className,
   width,
   height,
-  widths,
+  widths: requestedWidths = [],
   sizes,
   loading = 'lazy',
   fetchpriority = 'auto',
 } = Astro.props as Props;
+const press = src.startsWith('/images/presse/');
+const widths = press ? pressImages.widths : requestedWidths;
+const jpegSet = !press && widths.length > 0;
 const pathWithoutExtension = src.replace(/^\/images\//u, '').replace(/\.[a-z0-9]+$/iu, '');
 const variantUrl = (variantWidth: number, extension: 'avif' | 'webp' | 'jpg') =>
   resolvePortalPath(`/images/generated/${pathWithoutExtension}-${variantWidth}.${extension}`);
@@ -32,13 +36,13 @@ const srcset = (extension: 'avif' | 'webp' | 'jpg') =>
 ---
 
 <picture class="responsive-picture">
-  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
-  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  {jpegSet && <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />}
+  {widths.length > 0 && <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />}
   <img
     class={className}
     src={resolvePortalPath(src)}
-    srcset={srcset('jpg')}
-    sizes={sizes}
+    srcset={jpegSet ? srcset('jpg') : undefined}
+    sizes={jpegSet ? sizes : undefined}
     alt={alt}
     width={width}
     height={height}

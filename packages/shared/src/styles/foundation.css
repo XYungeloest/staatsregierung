@@ -2275,6 +2275,7 @@ article.panel > p:last-child > a.inline-link:hover {
 
 /* Verweise im Fließtext müssen ohne Farbwahrnehmung erkennbar bleiben. */
 .body-copy .inline-link,
+.portal-site main p > a:not(.button-link),
 .compare-grid .inline-link {
   font-weight: 650;
   text-decoration: underline;

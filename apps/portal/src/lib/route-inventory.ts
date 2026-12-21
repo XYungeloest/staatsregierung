@@ -1,3 +1,5 @@
+import { creditsUrl } from './photos.ts';
+import { jobStatus, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import { campaign, campaignPath, campaignSummary } from './fresswuerfel/config.ts';
 import { siteConfig, type PortalSectionKey } from '@ostrecht/shared/config/site.ts';
 import {
@@ -7,6 +9,7 @@ import {
   loadEvents,
   loadFreestatePages,
   loadGovernmentMembers,
+  loadCareerStories,
   loadJobOffers,
   loadMinistries,
   loadPressReleases,
@@ -17,6 +20,7 @@ import {
   getAccessibilityUrl,
   getActionPlanUrl,
   getCabinetUrl,
+  getCareerStoryUrl,
   getCareerUrl,
   getContactUrl,
   getCoalitionUrl,
@@ -111,7 +115,7 @@ function staticRoutes(): StaticRoute[] {
 
     {
       path: getGovernmentUrl(),
-      title: 'Staatsrat',
+      title: 'Staat & Behörden',
       section: 'government',
       landing: true,
       description: 'Der Staatsrat als Spitze der vollziehenden Gewalt: Mitglieder, Geschäftsbereiche und Vorhaben.',
@@ -133,9 +137,9 @@ function staticRoutes(): StaticRoute[] {
     },
     {
       path: getCabinetUrl(),
-      title: 'Staatssekretariate und Geschäftsbereiche',
+      title: 'Behörden und Geschäftsbereiche',
       section: 'government',
-      description: 'Die Staatssekretariate des Staatsrates mit Leitung und Aufgaben.',
+      description: 'Zuständigkeiten und Kontakt der zehn Staatssekretariate und des Büros des Staatspräsidenten.',
       searchText: 'Kabinett Staatssekretariate Ressorts Geschäftsbereiche Leitung Aufgaben Staatsrat',
     },
     {
@@ -179,7 +183,7 @@ function staticRoutes(): StaticRoute[] {
       path: getEducationAndSchoolUrl(),
       title: 'Bildung und Schule',
       section: 'topics',
-      description: 'Einstieg zu Schule, Bildungswegen, Zuständigkeiten und Rechtsgrundlagen.',
+      description: 'Von der POS zum Abitur, Schulessen, Klassenfahrten und Ansprechstellen für Familien.',
       searchText: 'Bildung Schule Schulsystem Schularten Bildungswege Abschlüsse zuständige Stelle Volksbildung Wissenschaft',
     },
     {
@@ -260,8 +264,14 @@ function staticRoutes(): StaticRoute[] {
       path: getCareerUrl(),
       title: 'Karriere',
       section: 'service',
-      description: 'Stellenangebote und Rahmenbedingungen für die Arbeit im öffentlichen Dienst.',
+      description: 'Stellenangebote, Bewerbungsfristen und Einblicke in die Arbeit im öffentlichen Dienst.',
       searchText: 'Karriere Stellen Stellenangebote Bewerbung Ausbildung öffentlicher Dienst Arbeitgeber',
+    },
+    {
+      path: creditsUrl(),
+      title: 'Bildnachweise',
+      section: 'service',
+      description: 'Quellen und Lizenzen der Fotografien aus Wikimedia Commons.',
     },
     {
       path: getContactUrl(),
@@ -336,6 +346,7 @@ export async function buildPortalRouteInventory(): Promise<PortalRoute[]> {
     events,
     budgetPages,
     freestatePages,
+    careerStories,
     jobOffers,
     cabinetArchives,
     cabinetArchiveDetailSlugs,
@@ -348,6 +359,7 @@ export async function buildPortalRouteInventory(): Promise<PortalRoute[]> {
     loadEvents(),
     loadBudgetPages(),
     loadFreestatePages(),
+    loadCareerStories(),
     loadJobOffers(),
     loadCabinetArchives(),
     loadCabinetArchiveDetailSlugs(),
@@ -422,7 +434,15 @@ export async function buildPortalRouteInventory(): Promise<PortalRoute[]> {
       section: 'press' as const,
       description: entry.teaser,
       overview: false,
-      lastmod: entry.date,
+      lastmod: entry.date <= PORTAL_REFERENCE_DATE ? entry.date : undefined,
+    })),
+    ...careerStories.map((entry) => ({
+      path: getCareerStoryUrl(entry.slug),
+      title: entry.title,
+      section: 'service' as const,
+      description: entry.body[0],
+      searchText: entry.body.join(' '),
+      overview: false,
     })),
     ...jobOffers.map((entry) => ({
       path: getJobUrl(entry.slug),
@@ -431,6 +451,7 @@ export async function buildPortalRouteInventory(): Promise<PortalRoute[]> {
       description: entry.teaser,
       overview: false,
       lastmod: entry.datePosted,
+      ...(jobStatus(entry) === 'expired' && { description: `Bewerbungsfrist abgelaufen. ${entry.teaser}` }),
     })),
   ];
 

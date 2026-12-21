@@ -70,6 +70,8 @@ export interface Ministerium {
   bild: string;
   bildAlt?: string;
   bildnachweis?: string;
+  normSlugs?: string[];
+  suchbegriffe?: string[];
   themen: string[];
   verknuepfteLinks: PortalLink[];
 }
@@ -189,7 +191,7 @@ export interface Themenseite {
   legalGroups?: Array<{ id: string; title: string }>;
   reportedEvents?: Array<{ kind: 'campaign-result' | 'press' | 'publication' | 'norm-effective'; slug: string }>;
   geltendesRecht?: string[];
-  impacts?: Array<{ text: string; normSlug: string }>;
+  impacts?: Array<{ label?: string; text: string; normSlug: string }>;
   slug: string;
   title: string;
   teaser: string;
@@ -222,7 +224,11 @@ export interface Pressemitteilung {
   teaser: string;
   image: string;
   imageAlt: string;
+  imageCaption?: string;
   imageCredit?: string;
+  format?: string;
+  links?: PortalLink[];
+  eventSlug?: string;
   tags: string[];
   body: string[];
   isFeatured: boolean;
@@ -271,6 +277,7 @@ export interface Stellenangebot {
   arbeitsbereich: string;
   datePosted: string;
   applicationDeadline: string;
+  bewerbung?: string;
   employmentType: string;
   payGrade?: string;
   teaser: string;
@@ -282,6 +289,7 @@ export interface Stellenangebot {
 }
 
 export interface Seite {
+  ressortSlug?: string;
   slug: string;
   title: string;
   body: string[];
@@ -697,6 +705,8 @@ export function parseMinisterium(value: unknown, path: string): Ministerium {
     bild: expectString(entry.bild, createPath(path, 'bild')),
     bildAlt: expectOptionalString(entry.bildAlt, createPath(path, 'bildAlt')),
     bildnachweis: expectOptionalString(entry.bildnachweis, createPath(path, 'bildnachweis')),
+    normSlugs: expectOptionalSlugArray(entry.normSlugs, createPath(path, 'normSlugs')),
+    suchbegriffe: entry.suchbegriffe ? expectStringArray(entry.suchbegriffe, createPath(path, 'suchbegriffe')) : undefined,
     themen: expectStringArray(entry.themen, createPath(path, 'themen')),
     verknuepfteLinks: parseLinks(entry.verknuepfteLinks, createPath(path, 'verknuepfteLinks')),
   };
@@ -715,6 +725,8 @@ export function parseMinisteriumProfil(value: unknown, path: string): Ministeriu
     bild: expectString(entry.bild, createPath(path, 'bild')),
     bildAlt: expectOptionalString(entry.bildAlt, createPath(path, 'bildAlt')),
     bildnachweis: expectOptionalString(entry.bildnachweis, createPath(path, 'bildnachweis')),
+    normSlugs: expectOptionalSlugArray(entry.normSlugs, createPath(path, 'normSlugs')),
+    suchbegriffe: entry.suchbegriffe ? expectStringArray(entry.suchbegriffe, createPath(path, 'suchbegriffe')) : undefined,
     themen: expectStringArray(entry.themen, createPath(path, 'themen')),
     verknuepfteLinks: parseLinks(entry.verknuepfteLinks, createPath(path, 'verknuepfteLinks')),
   };
@@ -951,7 +963,8 @@ export function parseThemenseite(value: unknown, path: string): Themenseite {
     if (!rechtsgrundlagen.some((source) => source.normSlug === normSlug)) {
       throw new PortalContentValidationError(`${itemPath}.normSlug: Rechtsgrundlage fehlt`);
     }
-    return { text: expectString(item.text, `${itemPath}.text`), normSlug };
+    const label = expectOptionalString(item.label, `${itemPath}.label`);
+    return { ...(label && { label }), text: expectString(item.text, `${itemPath}.text`), normSlug };
   });
   return {
     slug: expectSlug(entry.slug, createPath(path, 'slug')),
@@ -1000,6 +1013,10 @@ export function parsePressemitteilung(value: unknown, path: string): Pressemitte
     image: expectString(entry.image, createPath(path, 'image')),
     imageAlt: expectString(entry.imageAlt, createPath(path, 'imageAlt')),
     imageCredit: expectOptionalString(entry.imageCredit, createPath(path, 'imageCredit')),
+    imageCaption: expectOptionalString(entry.imageCaption, createPath(path, 'imageCaption')),
+    format: expectOptionalString(entry.format, createPath(path, 'format')),
+    links: entry.links ? parseLinks(entry.links, createPath(path, 'links')) : undefined,
+    eventSlug: entry.eventSlug ? expectSlug(entry.eventSlug, createPath(path, 'eventSlug')) : undefined,
     tags: expectStringArray(entry.tags, createPath(path, 'tags')),
     body: expectStringArray(entry.body, createPath(path, 'body')),
     isFeatured: expectBoolean(entry.isFeatured, createPath(path, 'isFeatured')),
@@ -1083,6 +1100,7 @@ export function parseStellenangebot(value: unknown, path: string): Stellenangebo
     standort: expectString(entry.standort ?? entry.location, createPath(path, 'standort')),
     arbeitsbereich: expectString(entry.arbeitsbereich, createPath(path, 'arbeitsbereich')),
     datePosted: expectDate(entry.datePosted, createPath(path, 'datePosted')),
+    bewerbung: expectOptionalString(entry.bewerbung, createPath(path, 'bewerbung')),
     applicationDeadline: expectDate(
       entry.applicationDeadline,
       createPath(path, 'applicationDeadline'),
@@ -1105,6 +1123,7 @@ export function parseSeite(value: unknown, path: string): Seite {
     slug: expectSlug(entry.slug, createPath(path, 'slug')),
     title: expectString(entry.title, createPath(path, 'title')),
     body: expectStringArray(entry.body, createPath(path, 'body')),
+    ressortSlug: entry.ressortSlug ? expectSlug(entry.ressortSlug, createPath(path, 'ressortSlug')) : undefined,
     accessibilityAudit: parseAccessibilityAudit(
       entry.accessibilityAudit,
       createPath(path, 'accessibilityAudit'),

@@ -88,5 +88,6 @@ const timelineState = (date: string, endDate?: string) => {
       ))}
     </div>
   ) : null}
+  <slot />
   {hasLegalGroup && <a class="inline-link topic-module__sources" href={`#recht-${module.id}`}>Rechtsgrundlagen zu „{module.title}“</a>}
 </section>

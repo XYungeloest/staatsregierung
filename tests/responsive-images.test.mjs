@@ -11,10 +11,15 @@ test('Einzelmotiv erzeugen, lesend prüfen und gezielt reparieren', async (t) =>
   const root = await mkdtemp(join(tmpdir(), 'responsive-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const manifestPath = join(root, 'index.json');
-  for (const group of ['regierung', 'ministerien', 'jobs', 'ui', 'social']) await mkdir(join(root, group));
+  for (const group of ['regierung', 'ministerien', 'jobs', 'presse', 'ui', 'social']) await mkdir(join(root, group));
+  await writeFile(manifestPath, '{}\n');
+  const pixel = await sharp({ create: { width: 1, height: 1, channels: 3, background: 'white' } }).jpeg().toBuffer();
+  const tiny = join(root, 'presse/pixel.jpg');
+  await writeFile(tiny, pixel);
+  await assert.rejects(responsiveImages({ manifestPath, imageRoot: root, source: 'presse/pixel.jpg' }), /Pressefoto zu klein/);
+  await rm(tiny);
   const preview = join(root, 'social/portal-preview.png');
   await writeFile(preview, 'redaktionelles Bild');
-  await writeFile(manifestPath, '{}\n');
   const source = 'regierung/motiv.png';
   const original = (background) => sharp({ create: { width: 16, height: 16, channels: 3, background } }).png().toBuffer();
   await writeFile(join(root, source), await original('green'));
@@ -35,6 +40,14 @@ test('Einzelmotiv erzeugen, lesend prüfen und gezielt reparieren', async (t) =>
   assert.deepEqual((await run({ check: true })).problems, []);
   await assert.rejects(run({ source: '../fremd' }), /Unbekanntes Original/);
   assert.equal(await readFile(preview, 'utf8'), 'redaktionelles Bild');
+  const photo = 'presse/stadt.jpg';
+  await writeFile(join(root, photo), await sharp({
+    create: { width: 1440, height: 960, channels: 3, background: 'blue' },
+  }).jpeg().toBuffer());
+  assert.equal((await run({ source: photo })).written, 3);
+  assert.deepEqual(Object.keys(JSON.parse(await readFile(manifestPath, 'utf8'))[photo].variants),
+    ['480.webp', '960.webp', '1280.webp']);
+  assert.deepEqual((await run({ check: true })).problems, []);
   await rm(join(root, source));
   assert.ok((await run({ check: true })).problems.some((message) => message.includes('Verwaiste Variante')));
 });
@@ -42,6 +55,7 @@ test('Einzelmotiv erzeugen, lesend prüfen und gezielt reparieren', async (t) =>
 test('Bildprüfung läuft auch für eine einzeln geänderte Variante oder Prüfsummendatei', () => {
   for (const [path, targets] of [
     ['data/responsive-images.json', []], ['public/images/generated/jobs/a-480.avif', ['portal']],
+    ['public/images/generated/presse/motiv-480.webp', ['portal']],
     ['public/images/ui/ost-flagge.png', ['portal', 'law']],
   ]) {
     const scope = classifyChangeScope([path]);

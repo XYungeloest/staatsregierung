@@ -7,7 +7,7 @@
   "cluster": "bildung-gesellschaft",
   "priority": 86,
   "featured": true,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "knowledgeProjectRefs": [
     "project-schulreform",
     "project-kostenfreie-kindheit-teilhabe"
@@ -26,15 +26,15 @@
     {
       "type": "facts",
       "id": "schulweg",
-      "title": "Von der ersten Klasse bis zum Abitur",
+      "title": "Was hat sich zum Schuljahr 2026/27 geändert?",
       "items": [
         {
-          "label": "Polytechnische Oberschule",
-          "value": "Die Klassen 1 bis 10 verbinden allgemeine Bildung mit praktischer und beruflicher Orientierung. Je nach Bildungsgang ist ein Abschluss nach Klasse 9 oder 10 möglich."
+          "label": "Nach Klasse 4",
+          "value": "Die Primarstufe und die Sekundarstufe I gehören zur Polytechnischen Oberschule (POS). Der Wechsel in die fünfte Klasse erfordert deshalb keine Entscheidung zwischen verschiedenen Schularten."
         },
         {
-          "label": "Erweiterte Oberschule",
-          "value": "Aufnahme und Kurswahl richten sich nach der Schulordnung. Die Jahrgangsstufen 11 und 12 führen in der Regel in vier Kurshalbjahren zur Abiturprüfung."
+          "label": "Vor der Oberstufe",
+          "value": "Für den Weg zur Erweiterten Oberschule (EOS) ist die zehnte Klasse bereits die Einführungsphase. Sie gehört noch zur POS. Klären Sie rechtzeitig mit der Schule, wie Ihr Kind die zweite Fremdsprache nachweisen kann."
         }
       ]
     },
@@ -104,10 +104,6 @@
     }
   ],
   "impacts": [
-    {
-      "text": "Beim Aufstieg von Klasse 4 nach Klasse 5 bleibt Ihr Kind in derselben Schulart. Die Schule berät Familien zu Lernentwicklung, Förderung und möglichen Abschlüssen.",
-      "normSlug": "schulordnung-polytechnische-oberschulen"
-    },
     {
       "text": "Ab Januar 2027 dürfen öffentliche Schulen und staatlich anerkannte, vom Freistaat geförderte Schulen in freier Trägerschaft für genehmigte Klassenfahrten keine Teilnahmeentgelte erheben. Die Kostenfreiheit umfasst notwendige Fahrt, Eintritt, Übernachtung und Programm. Persönliche Ausgaben tragen die Familien selbst.",
       "normSlug": "kostenfreie-kindheit-und-soziale-teilhabe"

@@ -3,8 +3,10 @@ import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promise
 import { join, parse } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
+import pressImages from '../packages/shared/src/config/press-images.json' with { type: 'json' };
 
 const groups = {
+  presse: pressImages.widths,
   jobs: [480, 720, 960, 1280],
   ministerien: [480, 720, 960],
   regierung: [240, 360, 480],
@@ -49,7 +51,9 @@ async function processImages({ imageRoot, manifestPath, source, check }) {
   let written = 0;
 
   for (const [group, widths] of Object.entries(groups)) {
-    const files = (await readdir(join(imageRoot, group))).filter((file) => /\.(?:jpe?g|png)$/iu.test(file)).sort();
+    // Pressefotos sind JPEGs. Historische Grafiken und Ein-Pixel-PNGs bleiben im Original erhalten.
+    const accepted = group === 'presse' ? /\.jpe?g$/iu : /\.(?:jpe?g|png)$/iu;
+    const files = (await readdir(join(imageRoot, group))).filter((file) => accepted.test(file)).sort();
     const names = files.map((file) => parse(file).name.toLowerCase());
     if (new Set(names).size !== names.length) throw new Error('Mehrdeutiger Bildname in ' + group);
     const targetDir = join(imageRoot, 'generated', group);
@@ -59,12 +63,20 @@ async function processImages({ imageRoot, manifestPath, source, check }) {
       originals.add(key);
       if (source && key !== source) continue;
       const bytes = await readFile(join(imageRoot, key));
+      if (group === 'presse') {
+        const { width, height } = await sharp(bytes).metadata();
+        if (width < Math.max(...widths) || height < 480) {
+          throw new Error(`${key}: Pressefoto zu klein (mindestens 1280 × 480 Pixel)`);
+        }
+      }
       const hash = digest(bytes);
       const old = manifest[key];
       const current = old?.source === hash && old.recipe === imageRecipe;
       const variants = {};
+      // Das lokale JPEG dient bereits als Vorschau und Rückfallformat.
+      const outputs = group === 'presse' ? { webp: formats.webp } : formats;
       for (const width of widths) {
-        for (const [extension, [encoder, options]] of Object.entries(formats)) {
+        for (const [extension, [encoder, options]] of Object.entries(outputs)) {
           const suffix = width + '.' + extension;
           const name = parse(file).name + '-' + suffix;
           expected.add(name);
