@@ -367,6 +367,57 @@ async function withLawIndex(page: Page, handler: (route: import('@playwright/tes
   return () => calls;
 }
 
+siteTest(['portal'])('Portalsuche bewahrt den fokussierten Abschnitt beim Nachladen des Rechtsindex', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  let release!: () => void;
+  const delayed = new Promise<void>((resolve) => { release = resolve; });
+  const calls = await withLawIndex(page, async (route) => {
+    await delayed;
+    await route.continue();
+  });
+  await page.goto('/suche/?q=letzter+Bus');
+  const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+  try {
+    await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');
+    await first.focus();
+  } finally {
+    release();
+  }
+  await expect(page.locator('[data-portal-search-root]')).toHaveAttribute('data-law-status', 'loaded');
+  await expect(first).toBeFocused();
+  expect(calls()).toEqual(1);
+  await first.press('Enter');
+  await expect(page).toHaveURL(/#fahrgastrechte$/u);
+  const rights = page.locator('#fahrgastrechte');
+  await expect(rights.locator('h2')).toBeInViewport();
+  const content = (await rights.textContent())!;
+  expect(content).toContain('Ersatzbeförderung');
+  expect(content.indexOf('Ersatzbeförderung')).toBeLessThan(content.indexOf('Fahrradmitnahme'));
+});
+
+siteTest(['portal'])('Portalsuche verlinkt auf eindeutige sichtbare Fachabschnitte', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/suche/?q=Bezirk');
+  const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
+  for (const [q, target] of [
+    ['Bezirk', '/kreisreform/#bezirk-suche'],
+    ['selbstständig krank', '/themen/gute-arbeit/#auswirkungen'],
+    ['Abitur', '/themen/bildung-und-schule/schulsystem/#abschluesse-und-uebergaenge'],
+    ['Was ändert sich an meiner Miete?', '/themen/wohnen-und-vergesellschaftung/#auswirkungen'],
+    ['Staatssekretär', '/staatsregierung/mitglieder/#staatssekretaere'],
+  ]) {
+    await page.locator('[data-portal-search-query]').fill(q);
+    await expect(first).toHaveAttribute('href', target);
+    await first.press('Enter');
+    await page.waitForURL('**' + target);
+    const section = page.locator('#' + target.split('#')[1]);
+    await expect(section).toHaveCount(1);
+    await expect(section).toBeInViewport();
+    await expect(section).toHaveAttribute('tabindex', '-1');
+    await page.goto('/suche/');
+  }
+});
+
 siteTest(['portal'])('Portalsuche: ein Ausfall des Rechtsindex hält die Seite bedienbar', async ({ page }) => {
   await prepareFunctionalPage(page);
   const calls = await withLawIndex(page, (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));

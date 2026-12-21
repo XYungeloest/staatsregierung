@@ -1,23 +1,15 @@
-/**
- * Bewertung und Ausschnittbildung der Portalsuche. Die Logik steht hier, damit sie ohne Browser
- * mit synthetischen Datensätzen geprüft werden kann (`tests/portal-search-ranking.test.ts`); die
- * Suchseite bindet dieselben Funktionen ein.
- *
- * Reihenfolge der Relevanz:
- * 1. Gleichheit mit einer Bezeichnung (Seitentitel, Bereichsname, Abkürzung einer Vorschrift),
- * 2. Bezeichnung beginnt mit der Anfrage,
- * 3. Bezeichnung enthält die Anfrage,
- * 4. Kurzbeschreibung,
- * 5. Volltext.
- *
- * Portalseiten erhalten darauf einen Bereichsbonus, Bereichseinstiege einen etwas höheren. Er
- * hebt eine Portalseite über gleich gut passende Vorschriften, ohne eine exakt eingegebene
- * Abkürzung zu verdrängen: „Haushalt“ führt zur Haushaltsseite, „OstSchulG“ zur Vorschrift.
- */
-
+/** Portalsuche mit Wortgrenzen und Abschnittszielen. Der Rechtsindex bleibt separat ladbar. */
 export type SearchArea = 'portal' | 'law';
 
+export interface SearchTarget {
+  anchor: string;
+  question: string;
+  keywords?: string[];
+  excerpt: string;
+}
+
 export interface RankableEntry {
+  targets?: SearchTarget[];
   id: string;
   title: string;
   aliases?: string[];
@@ -34,17 +26,8 @@ export interface ScoredEntry<T extends RankableEntry = RankableEntry> {
   area: SearchArea;
   score: number;
   /** Wo der Treffer herkommt; steuert, ob ein Ausschnitt aus dem Volltext gezeigt wird. */
-  matchedIn: 'title' | 'description' | 'text';
+  matchedIn: 'title' | 'description' | 'text' | 'section';
 }
-
-const NAME_EQUAL = 100;
-const NAME_PREFIX = 60;
-const NAME_CONTAINS = 40;
-const TERM_IN_NAME = 20;
-const TERM_IN_DESCRIPTION = 8;
-const TERM_IN_TEXT = 4;
-const PORTAL_BONUS = 12;
-const PORTAL_LANDING_BONUS = 18;
 
 export function normalizeSearchValue(value: string): string {
   return value
@@ -140,8 +123,16 @@ export function findTermRanges(text: string, terms: string[]): Array<{ start: nu
   const index = normalizeWithIndex(text);
   if (index.value !== normalizeSearchValue(text)) return [];
   const found: Array<{ start: number; end: number }> = [];
+  // Bei gebeugten Formen und Umschriften den Originalbereich des Wortes verwenden.
+  const keys = new Set(terms.map(wordKey));
+  for (const match of index.value.matchAll(/[\p{L}\p{N}]+/gu)) {
+    if (keys.has(wordKey(match[0]))) {
+      found.push({ start: index.starts[match.index], end: index.ends[match.index + match[0].length - 1] });
+    }
+  }
   for (const term of terms) {
-    if (!term) continue;
+    // Kurze Kürzel nicht mitten im Wort markieren (z. B. HO in Hochschule).
+    if (term.length <= 2 || term === 'pos' || term === 'eos' || term === 'bus') continue;
     let at = index.value.indexOf(term);
     while (at >= 0) {
       found.push({ start: index.starts[at], end: index.ends[at + term.length - 1] });
@@ -158,44 +149,93 @@ export function findTermRanges(text: string, terms: string[]): Array<{ start: nu
   return merged;
 }
 
+const stopWords = new Set((
+  'ich mich mir mein meine meinen meiner meinem meines wir uns unser unsere ihr ihre ihren sie sich du dein deine ' +
+  'das der dem den des die ein eine einer einen einem eines und oder aber auch wenn bei an am im in aus um fur von vom ' +
+  'zu zum zur mit auf nach vor als es ist sind war sein hat haben bin wird werden gibt kann muss soll ' +
+  'wie wo was wer wann welche welchen welcher welchem welches mache machen tun bekomme bekommen gehort'
+).split(' '));
+
 export function toSearchTerms(query: string): string[] {
-  return normalizeSearchValue(query).split(/\s+/u).filter(Boolean);
+  const tokens = normalizeSearchValue(query).match(/[\p{L}\p{N}]+/gu) ?? [];
+  return [...new Set(tokens.filter((word) => !stopWords.has(word)))];
+}
+
+// Nur Wortformen zusammenführen, keine Teilwortsuche nach Kürzeln wie HO und POS.
+function wordKey(word: string): string {
+  return word.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
+    .replace(/^selbststandig/u, 'selbstandig')
+    .replace(/^selbstandig(?:e|en|er|em|es|keit)$/u, 'selbstandig')
+    .replace(/^krank(?:heit|heitsfall|e|en)?$/u, 'krank')
+    .replace(/^letzt(?:e|en|er|es|em)$/u, 'letzt')
+    .replace(/^verpass(?:e|t|te|ten|tem|ter|tes|en)?$/u, 'verpass')
+    .replace(/^meld(?:e|et|en|ung)$/u, 'melden')
+    .replace(/^ander(?:t|n|ung|ungen)$/u, 'andern')
+    .replace(/abschlusse$/u, 'abschluss')
+    .replace(/^staatssekretar(?:e|en|in|innen)?$/u, 'staatssekretar')
+    .replace(/^(miete|stelle|versorgungslucke)n$/u, '$1');
+}
+
+function words(value: string) {
+  return toSearchTerms(value).map(wordKey);
+}
+
+const indexed = new WeakMap<RankableEntry, ReturnType<typeof prepare>>();
+function prepare(entry: RankableEntry) {
+  const names = [entry.title, ...(entry.aliases ?? [])];
+  return {
+    exact: names.map(normalizeSearchValue),
+    names: names.map(words),
+    description: words(entry.description),
+    text: words(entry.text),
+    targets: (entry.targets ?? []).map((target) => ({
+      target,
+      terms: words([target.question, ...(target.keywords ?? [])].join(' ')),
+      direct: (target.keywords ?? []).map(words).filter((term) => term.length === 1).flat(),
+    })),
+  };
+}
+
+function contains(tokens: string[], term: string) {
+  if (tokens.includes(term)) return true;
+  if (term.length < 5 || term === 'krank') return false;
+  return tokens.some((word) => word.startsWith(term)
+    && !(term === 'staatssekretar' && word.startsWith('staatssekretariat')));
 }
 
 export function scoreEntry(entry: RankableEntry, area: SearchArea, terms: string[], query: string): ScoredEntry | null {
-  const names = [entry.title, ...(entry.aliases ?? [])].map(normalizeSearchValue).filter(Boolean);
-  const description = normalizeSearchValue(entry.description);
-  const text = normalizeSearchValue(entry.text);
-  const normalizedQuery = normalizeSearchValue(query).trim();
-
-  let score = 0;
-  let matchedIn: ScoredEntry['matchedIn'] | null = null;
-
-  if (normalizedQuery) {
-    if (names.some((name) => name === normalizedQuery)) score += NAME_EQUAL;
-    else if (names.some((name) => name.startsWith(normalizedQuery))) score += NAME_PREFIX;
-    else if (names.some((name) => name.includes(normalizedQuery))) score += NAME_CONTAINS;
-    if (score > 0) matchedIn = 'title';
+  let index = indexed.get(entry);
+  if (!index) {
+    index = prepare(entry);
+    indexed.set(entry, index);
   }
-
-  for (const term of terms) {
-    if (names.some((name) => name.includes(term))) {
-      score += TERM_IN_NAME;
-      matchedIn ??= 'title';
-    }
-    if (description.includes(term)) {
-      score += TERM_IN_DESCRIPTION;
-      matchedIn ??= 'description';
-    }
-    if (text.includes(term)) {
-      score += TERM_IN_TEXT;
-      matchedIn ??= 'text';
-    }
+  const exact = index.exact.includes(normalizeSearchValue(query).trim());
+  if (!terms.length && !exact) return null;
+  const keys = [...new Set(terms.map(wordKey))];
+  const target = keys.length ? index.targets.find(({ terms: candidates, direct }) =>
+    keys.every((key) => contains(candidates, key))
+    && (keys.length > 1 || direct.includes(keys[0])))?.target : undefined;
+  let nameHits = 0;
+  let descriptionHits = 0;
+  let textHits = 0;
+  for (const key of keys) {
+    if (index.names.some((name) => contains(name, key))) nameHits++;
+    else if (contains(index.description, key)) descriptionHits++;
+    else if (contains(index.text, key)) textHits++;
   }
-
-  if (score <= 0 || !matchedIn) return null;
-  if (area === 'portal') score += entry.landing ? PORTAL_LANDING_BONUS : PORTAL_BONUS;
-  return { entry, area, score, matchedIn };
+  // Ein einzelnes zufälliges Wort genügt bei mehrteiligen Anliegen nicht.
+  const hits = nameHits + descriptionHits + textHits;
+  if (!exact && !target && (hits === 0 || hits < Math.min(keys.length, Math.max(2, Math.ceil(keys.length * .75))))) return null;
+  const phrase = keys.length > 0 && index.names.some((name) =>
+    name.some((word, offset) => word === keys[0] && keys.every((key, i) => key === name[offset + i])));
+  const score = (exact ? 160 : phrase ? 60 : 0) + (target ? 78 : 0)
+    + 22 * nameHits + 9 * descriptionHits + 4 * textHits
+    + (area === 'portal' ? (entry.landing ? 18 : 12) : 0);
+  return {
+    entry: target ? { ...entry, url: `${entry.url}#${target.anchor}`, description: target.excerpt } : entry,
+    area, score,
+    matchedIn: target ? 'section' : exact || nameHits ? 'title' : descriptionHits ? 'description' : 'text',
+  };
 }
 
 export function rankEntries(

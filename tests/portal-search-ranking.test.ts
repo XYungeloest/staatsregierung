@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { buildSnippet, rankEntries, scoreEntry, toSearchTerms, type RankableEntry } from '../apps/portal/src/lib/search-ranking.ts';
+import { buildSnippet, findTermRanges, rankEntries, scoreEntry, toSearchTerms, type RankableEntry } from '../apps/portal/src/lib/search-ranking.ts';
 
 /**
  * Die dauerhaften Rangregeln der Portalsuche laufen gegen synthetische Datensätze: eine
@@ -111,4 +111,44 @@ test('Portalsuche: Sortierung nach Aktualität stellt das jüngste Datum voran',
   const newer: RankableEntry = { ...portalDetail, id: 'neu', date: '2026-01-01' };
   const hits = rankEntries([older, newer], [], 'Teilplan', { sort: 'latest' });
   assert.equal(hits[0]?.entry.id, 'neu');
+});
+
+test('Ein Anliegen führt einmal zur Antwort, allgemeine Begriffe zur Übersichtsseite', () => {
+  const transit = { ...portalLanding, title: 'Mobilität', aliases: ['Bus', 'Anschluss verpasst'], targets: [{
+    anchor: 'rechte', question: 'Was passiert, wenn ich den letzten Bus verpasse?',
+    keywords: ['Anschluss', 'Ersatzbeförderung'], excerpt: 'Wartezeit und Ersatzfahrt',
+  }] };
+  const job = { ...portalDetail, title: 'Verkehrsplaner:in in Potsdam', aliases: ['Stelle', 'Anschlussplanung'],
+    text: 'Den letzten Bus verpasst? Aufgabe ist die Anschlussplanung.' };
+  for (const q of ['letzter Bus', 'Letzten Bus verpasst', 'Was mache ich, wenn ich den letzten Anschluss verpasse?',
+    'Verpasster Anschluss', 'Ersatzbefoerderung']) {
+    const hits = rankEntries([job, transit], [], q);
+    assert.equal(hits[0].entry.url, transit.url + '#rechte', q);
+    assert.equal(hits[0].entry.description, 'Wartezeit und Ersatzfahrt');
+    assert.equal(hits.filter((hit) => hit.entry.id === transit.id).length, 1);
+  }
+  assert.equal(rankEntries([job, transit], [], 'Bus')[0].entry.url, transit.url);
+  for (const q of ['Stellen Anschlussplanung', 'Verkehrsplaner Potsdam']) {
+    assert.equal(rankEntries([transit, job], [], q)[0].entry, job);
+  }
+});
+
+test('Schreibweisen und Füllwörter bewahren die Sachfrage und die Hervorhebung', () => {
+  const aid = { ...portalDetail, title: 'Hilfe für Selbständige bei Krankheit' };
+  const noise = { ...portalLanding, title: 'Selbständige Krankenhäuser', text: 'Wo bin ich und wer ist hier?' };
+  for (const q of ['Ich bin selbständig und krank', 'selbstständig krank', 'Krankheit bei Selbstaendigen']) {
+    assert.deepEqual(rankEntries([aid, noise], [lawGeneric], q).map((hit) => hit.entry), [aid]);
+  }
+  const ranges = findTermRanges(aid.title, toSearchTerms('selbststaendig krank'));
+  assert.deepEqual(ranges.map((r) => aid.title.slice(r.start, r.end)), ['Selbständige', 'Krankheit']);
+  for (const q of ['ich bin und', 'xyzunbekannt']) assert.deepEqual(rankEntries([aid, noise], LAW, q), []);
+});
+
+test('Kürzel und Amtsrollen sind keine beliebigen Wortteile', () => {
+  const accidental = { ...portalDetail, title: 'Hochschule, Post und Videos', text: 'Staatssekretariat' };
+  for (const term of ['HO', 'POS', 'EOS', 'Staatssekretär']) {
+    const exact = { ...portalLanding, aliases: [term] };
+    assert.deepEqual(rankEntries([accidental, exact], [], term).map((hit) => hit.entry), [exact]);
+  }
+  assert.deepEqual(findTermRanges(accidental.title, toSearchTerms('HO POS EOS')), []);
 });

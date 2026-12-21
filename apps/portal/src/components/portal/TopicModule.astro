@@ -20,7 +20,7 @@ const timelineState = (date: string, endDate?: string) => {
 };
 ---
 
-<section id={module.id} class:list={['section', 'topic-module', `topic-module--${module.type}`]} aria-labelledby={`${module.id}-title`} data-topic-module={module.type}>
+<section tabindex="-1" id={module.id} class:list={['section', 'topic-module', `topic-module--${module.type}`]} aria-labelledby={`${module.id}-title`} data-topic-module={module.type}>
   <div class="section-header topic-module__header">
     <h2 id={`${module.id}-title`}>{module.title}</h2>
     {module.intro ? <p>{module.intro}</p> : null}

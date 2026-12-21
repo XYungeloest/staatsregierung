@@ -39,11 +39,6 @@
   ],
   "impacts": [
     {
-      "label": "Letzter Anschluss verpasst",
-      "text": "Kann der Anschluss nicht warten und erreichen Sie Ihr Ziel mit keiner regulären Verbindung mehr, ist nach den Fahrgastgarantien eine angemessene Ersatzbeförderung sicherzustellen. Kann das verursachende Unternehmen das nicht leisten oder sind mehrere Unternehmen beteiligt, sorgt der Ostdeutsche Verkehrsverbund dafür. Ihnen entstehen dafür keine zusätzlichen Kosten.",
-      "normSlug": "bekanntmachung-ovv-tarif-und-anschlusssicherung"
-    },
-    {
       "text": "Seit dem 1. August 2026 kostet das landesweite Ost-Ticket 15 Euro im Monat. Wer für August mehr gezahlt hat, erhält den Mehrbetrag ohne Antrag zurück oder gutgeschrieben. Die Monatskarte ist auch ohne Abonnement erhältlich.",
       "normSlug": "bekanntmachung-ovv-tarif-und-anschlusssicherung"
     },
@@ -81,14 +76,19 @@
       "title": "Was passiert, wenn ich den letzten Bus verpasse?",
       "items": [
         {
+          "label": "Wenn der Zubringer verspätet ist",
+          "value": "Der letzte Anschluss des Betriebstages hat Vorrang",
+          "note": "Kommt Ihr Zug oder Bus verspätet an, soll der letzte Anschluss grundsätzlich warten, solange es der Betrieb zulässt. An wichtigen Umsteigeknoten legt der Ostdeutsche Verkehrsverbund die Wartezeiten fest."
+        },
+        {
+          "label": "Was geschieht, wenn der Anschluss nicht warten kann?",
+          "value": "Ersatzbeförderung ohne zusätzliche Kosten",
+          "note": "Erreichen Sie Ihr Ziel mit keiner regulären Verbindung mehr, muss das Verkehrsunternehmen, das die Verspätung verursacht hat, nach den Fahrgastgarantien eine angemessene Ersatzbeförderung sicherstellen. Kann es das nicht oder sind mehrere Unternehmen an Ihrer Reisekette beteiligt, übernimmt der Ostdeutsche Verkehrsverbund. Fragen Sie dort oder beim Verkehrsunternehmen nach der Ersatzfahrt. Die Regelung garantiert keine Erstattung für ein selbst bestelltes Taxi."
+        },
+        {
           "label": "Fahrradmitnahme",
           "value": "Grundsätzlich kostenfrei im Verbund",
           "note": "Bei knapper Kapazität haben Rollstühle, Mobilitätshilfen und Kinderwagen Vorrang. In freigegebenen IC- oder ICE-Zügen gelten die Bedingungen der Anerkennungsvereinbarung."
-        },
-        {
-          "label": "Letzter Anschluss des Tages",
-          "value": "Besondere Priorität",
-          "note": "Bei einer Verspätung soll der letzte Anschluss innerhalb der betrieblich vertretbaren Wartezeit grundsätzlich warten."
         }
       ]
     }

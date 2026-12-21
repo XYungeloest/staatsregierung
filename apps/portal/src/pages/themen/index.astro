@@ -81,7 +81,7 @@ const topicGroups = groupTopicsByCluster(topics);
     </div>
     <nav class="link-list" aria-label="Häufige Anliegen">
       <a href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Wie kommt mein Kind von der POS zum Abitur?</a>
-      <a href={`${getTopicUrl('gute-arbeit')}#auswirkungen`}>Welche Hilfe gibt es für Selbständige bei Krankheit?</a>
+      <a href={`${getTopicUrl('gute-arbeit')}#${questions['gute-arbeit'].section}`}>{questions['gute-arbeit'].question}</a>
       <a href={`${getKreisreformUrl()}#bezirk-suche`}>Zu welchem Bezirk gehöre ich und was wähle ich?</a>
     </nav>
     <h3>Aus den Reformdossiers</h3>

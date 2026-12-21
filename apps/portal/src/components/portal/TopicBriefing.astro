@@ -26,7 +26,7 @@ const groups = [
     {groups.map(({ title, items }) => <section><h3>{title}</h3><ul>{items.map((text) => <li>{text}</li>)}</ul></section>)}
   </div>}
 </section>
-{Boolean(topic.impacts?.length) && <section class="section topic-impacts" id="auswirkungen" aria-labelledby="topic-impacts-title">
+{Boolean(topic.impacts?.length) && <section class="section topic-impacts" id="auswirkungen" tabindex="-1" aria-labelledby="topic-impacts-title">
   <h2 id="topic-impacts-title">Was bedeutet das konkret?</h2>
   <ul>{topic.impacts?.map(({ label, text, normSlug }) => <li>{label && <h3>{label}</h3>}{text} <a href={getNormUrl(normSlug)}>{topic.rechtsgrundlagen.find((source) => source.normSlug === normSlug)?.label}</a></li>)}</ul>
 </section>}

@@ -1,3 +1,5 @@
+import questions from '../../../../content/portal/themenfragen.json' with { type: 'json' };
+import type { SearchTarget } from './search-ranking.ts';
 import { jobStatus, isPast } from '@ostrecht/shared/lib/portal/dates.ts';
 import { isOffice } from './government-directory.ts';
 import { loadAllNorms } from '@ostrecht/shared/lib/norms/content.ts';
@@ -31,6 +33,7 @@ import {
   getCareerUrl,
   getCabinetUrl,
   getGovernmentUrl,
+  getGovernmentMembersUrl,
   getSchoolSystemUrl,
   getEducationAndSchoolUrl,
   getEventUrl,
@@ -59,6 +62,7 @@ import { buildPortalRouteInventory } from './route-inventory.ts';
  * Volltext einer Vorschrift bleibt Sache der Rechtssuche, die dafür eine eigene Datenbank hat.
  */
 export interface PortalSearchEntry {
+  targets?: SearchTarget[];
   id: string;
   section: PortalSectionKey;
   type: string;
@@ -164,15 +168,46 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     if (date) dateByPath.set(path, date);
   };
 
+  const targets = new Map<string, SearchTarget[]>([
+    [getKreisreformUrl(), [{
+      anchor: 'bezirk-suche', question: 'Zu welchem Bezirk gehört die Gemeinde?', keywords: ['Bezirk', 'Gebietssuche', 'Gemeinde suchen'],
+      excerpt: 'Gemeinde, Kreis oder Bezirk eingeben und die Zuordnung ohne Karte nachschlagen.',
+    }]],
+    [getSchoolSystemUrl(), [{
+      anchor: 'abschluesse-und-uebergaenge', question: 'Welche Abschlüsse gibt es an POS und EOS?',
+      keywords: ['Abitur', 'Schulabschluss', 'Abschluss', 'Übergang', 'Wechsel', 'Schulabschlüsse'],
+      excerpt: 'Abschlüsse nach Klasse 9 oder 10 der POS, Wechsel an die EOS und Wege zum Abitur.',
+    }]],
+    [getGovernmentMembersUrl(), [{
+      anchor: 'staatssekretaere', question: 'Wer ist als Staatssekretär oder Staatssekretärin beigeordnet?',
+      keywords: ['Staatssekretär', 'Staatssekretärin', 'Staatssekretäre'],
+      excerpt: 'Welche Aufgaben übernehmen die Staatssekretär:innen? Hier finden Sie die Personen und ihre Zuständigkeiten.',
+    }]],
+  ]);
+  for (const [slug, item] of Object.entries(questions)) {
+    const topic = topics.find((t) => t.slug === slug);
+    const section = topic?.modules.find((m) => m.id === item.section);
+    if (!topic || !(section || (item.section === 'auswirkungen' && topic.impacts?.length))) {
+      throw new Error(`Fehlender Fachabschnitt: ${slug}#${item.section}`);
+    }
+    targets.set(getTopicUrl(slug), [{
+      anchor: item.section,
+      question: item.question,
+      keywords: 'keywords' in item ? item.keywords : [],
+      excerpt: 'excerpt' in item ? item.excerpt : section?.intro ?? section?.title ?? item.question,
+    }]);
+  }
+
   // Frühere Bezeichnungen weisen auf die fachliche Nachfolge. Slugs sind nur Adressen.
   const aliasesByPath = new Map<string, string[]>([
     [getGovernmentUrl(), ['Regierung', 'Staatsrat', 'Staatsregierung', 'Kabinett']],
-    [getCabinetUrl(), ['Ministerium', 'Ministerien', 'Behörde', 'Zuständigkeit', 'Staatssekretariate']],
+    [getCabinetUrl(), ['Ministerium', 'Ministerien', 'Behörde', 'Zuständigkeit', 'Staatssekretariat', 'Staatssekretariate']],
+    [getGovernmentMembersUrl(), ['Staatssekretär', 'Staatssekretärin', 'Staatssekretäre']],
     [getEducationAndSchoolUrl(), ['Schule', 'Bildung']],
     [getSchoolSystemUrl(), ['POS', 'EOS', 'Abitur', 'Schulabschlüsse', 'Schulabschluss', 'Schulsystem']],
     [getKreisreformUrl(), ['Bezirk', 'Gemeinde', 'Kreis', 'Gebietssuche']],
     [getCareerUrl(), ['Jobs', 'Job', 'Stellen', 'Öffentlicher Dienst', 'Bewerbung', 'Stellenangebote']],
-    [getTopicUrl('gute-arbeit'), ['Hilfe für Selbständige', 'Selbständig und krank', 'Selbstständig krank', 'Hilfe für Selbstständige', 'Selbstständige', 'Selbständigenhilfe']],
+    [getTopicUrl('gute-arbeit'), ['Hilfe für Selbständige', 'Selbständigenhilfe']],
     [getTopicUrl('oeffentliche-wirtschaft-und-strukturwandel'), ['Nahversorgung', 'Dorfladen', 'HO']],
     [getPressReleaseUrl('versorgungsluecken-vor-ort-melden'), ['Letzter Laden', 'Letzter Laden schließt', 'Versorgungslücke melden']],
     [getTopicUrl('wohnen-und-vergesellschaftung'), ['Miete', 'Mietpreis', 'Wohnungswirtschaft', 'Mietsenkung']],
@@ -229,7 +264,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
   for (const release of pressReleases) {
     record(
       getPressReleaseUrl(release.slug),
-      extractPortalSearchText([release.teaser, release.ressort, release.tags, release.body]),
+      extractPortalSearchText([release.reportingLocation, release.teaser, release.ressort, release.tags, release.body]),
       { type: 'press', typeLabel: release.ressort.startsWith('Staatsministerium') || release.ressort === 'Staatskanzlei'
         ? 'Pressearchiv' : release.format ?? 'Pressemitteilung' },
       release.date,
@@ -264,6 +299,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     });
   }
   for (const job of jobOffers) {
+    aliasesByPath.set(getJobUrl(job.slug), ['Stelle', job.standort, job.slug.replaceAll('-', ' ')]);
     record(
       getJobUrl(job.slug),
       extractPortalSearchText([job.teaser, job.ressort, job.standort, job.arbeitsbereich, job.employmentType, job.payGrade, job.body]),
@@ -305,6 +341,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
       if (route.landing) aliases.push(sectionLabels.get(route.section) ?? '');
       return {
         id: route.path,
+        targets: targets.get(route.path),
         section: route.section,
         type: kind.type,
         typeLabel: kind.typeLabel,
