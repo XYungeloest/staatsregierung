@@ -31,17 +31,17 @@
   "information": "Fristen, externe Verfahrensschritte und belegte Erfüllung ohne offenen Auftrag."
  },
  "totals": {
-  "open": 831,
+  "open": 836,
   "duplicates": 395,
   "listedByTier": {
    "ueberfaellig": 33,
-   "fristgebunden": 118,
+   "fristgebunden": 123,
    "rechtsetzung": 169,
    "ermaechtigung": 219,
-   "vollzug": 618,
+   "vollzug": 617,
    "nicht-pruefbar": 517,
    "verfallen": 4,
-   "information": 46
+   "information": 50
   }
  },
  "mandates": [
@@ -21161,7 +21161,7 @@
   },
   {
    "id": "mandate-erstes-gesetz-zur-grossen-staatsreform-12",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "erstes-gesetz-zur-grossen-staatsreform",
    "norm": "Erstes Gesetz zur Großen Staatsreform",
    "provision": "Artikel 1 Nummer 4 Buchstabe i (Artikel 67 Satz 2 StVerf)",
@@ -21172,13 +21172,28 @@
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "erfuellt",
    "evidence": [
-    "anordnung-begnadigungsrecht",
-    "verlaengerung-und-aenderung-anordnung-begnadigungsrecht"
+    "source-ogvbl-53",
+    "source-stanzo-2026-90"
    ],
-   "note": "Eine Übertragungsanordnung des Staatsrates nach Artikel 67 Satz 2 ist nicht belegt. Im Bestand liegt nur die alte Anordnung des Ministerpräsidenten.",
-   "quote": "Der Staatsrat übt das Begnadigungsrecht aus. Er kann es auf andere Stellen übertragen."
+   "note": "Der Staatsrat hat die Befugnis nach Artikel 67 für die in Nummer 2 und 3 des Beschlusses genannten Fälle ausgeübt. Die Übertragung an die Staatsrätin für Liebe endet mit Ablauf des 31. Januar 2027. Sonstige Gnadengesuche bleiben unberührt.",
+   "quote": "Der Staatsrat übt das Begnadigungsrecht aus. Er kann es auf andere Stellen übertragen.",
+   "versionId": "2026-07-21",
+   "validFrom": "2026-07-21",
+   "asOf": "2026-12-21",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-53",
+     "locator": "Artikel 1 Nummer 4 Buchstabe i (Artikel 67 Satz 2 StVerf)",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-90",
+     "locator": "Nummer 1 Absatz 2 und Nummer 6",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-erstes-gesetz-zur-grossen-staatsreform-13",
@@ -42116,6 +42131,264 @@
     "source-stanzo-2026-89"
    ],
    "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-90-durchfuehrung",
+   "tier": "information",
+   "normSlug": "sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Sammelgnadenerweis zu Weihnachten 2026",
+   "provision": "Nummer 1 Absatz 2",
+   "instrument": "verwaltungsvorschrift",
+   "instrumentLabel": "Verwaltungsvorschrift",
+   "addressee": "Staatsrätin für Liebe",
+   "subject": "Durchführung im eigenen Geschäftsbereich regeln.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-21",
+   "trigger": "Übertragung nach Artikel 67 der Staatsverfassung",
+   "asOf": "2026-12-21",
+   "status": "erfuellt",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-90",
+     "locator": "Nummer 1 Absatz 2",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Eingangssatz und Nummer 6 Absatz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-90",
+    "source-stanzo-2026-91"
+   ],
+   "note": "Die Regelung wurde als StAnzO. 2026 Nr. 91 nach dem Beschluss am selben Tag bekannt gemacht. Sie belegt keine Einzelentscheidung."
+  },
+  {
+   "id": "mandate-stanzo-2026-91-vorlagen",
+   "tier": "fristgebunden",
+   "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+   "provision": "Nummer 1 Absatz 3",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Justizvollzugsanstalten und Staatsanwaltschaften",
+   "subject": "Bis 16 Uhr entscheidungsreife Fälle vorlegen und offene Fälle samt fehlenden Unterlagen melden. Vollständige Vorlagen unverzüglich nachreichen. Unmittelbar bevorstehende Haftantritte vorrangig bearbeiten.",
+   "obligation": "muss",
+   "deadline": "Bis 22. Dezember 2026 um 16 Uhr",
+   "deadlineDate": "2026-12-22",
+   "validFrom": "2026-12-21",
+   "trigger": "Prüfung von Amts wegen ab Bekanntmachung",
+   "asOf": "2026-12-21",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Nummer 1 Absatz 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-91"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-91-entlassungsbeginn",
+   "tier": "information",
+   "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+   "provision": "Nummer 4 Absätze 2 und 3",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Justizvollzugsanstalten",
+   "subject": "Frühester Entlassungsbeginn um 8 Uhr nach Einzelfallentscheidung, unabhängiger Kontrolle durch zwei Bedienstete und Eingang der Entlassungsanordnung.",
+   "obligation": "muss",
+   "deadline": "Ab 23. Dezember 2026 um 8 Uhr",
+   "deadlineDate": "2026-12-23",
+   "validFrom": "2026-12-21",
+   "trigger": "Bewilligter Gnadenerweis und gesicherte Entlassungshilfe",
+   "asOf": "2026-12-21",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Nummer 4 Absätze 2 und 3",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-90",
+     "locator": "Nummer 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-91",
+    "source-stanzo-2026-90"
+   ],
+   "note": "Frühere gesetzliche Entlassungsansprüche bleiben unberührt."
+  },
+  {
+   "id": "mandate-stanzo-2026-91-sollabschluss",
+   "tier": "fristgebunden",
+   "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+   "provision": "Nummer 4 Absatz 3",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatsrätin für Liebe und Vollstreckungsstellen",
+   "subject": "Entscheidungsreife Fälle abschließen. Später entscheidungsreife Fälle unverzüglich nachholen.",
+   "obligation": "soll",
+   "deadline": "Bis 24. Dezember 2026",
+   "deadlineDate": "2026-12-24",
+   "validFrom": "2026-12-21",
+   "trigger": "Entscheidungsreife im Einzelfall",
+   "asOf": "2026-12-21",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Nummer 4 Absatz 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-91"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-91-behoerdenbericht",
+   "tier": "fristgebunden",
+   "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+   "provision": "Nummer 6 Absatz 1 Satz 1",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Justizvollzugsanstalten und Staatsanwaltschaften",
+   "subject": "Der Staatsrätin für Liebe anonymisiert nach Strafarten über Prüfungen, Bewilligungen, Ablehnungen, offene Fälle, vorzeitige Entlassungen, vermiedene Haftantritte und erlassene Hafttage berichten.",
+   "obligation": "muss",
+   "deadline": "Bis 8. Januar 2027",
+   "deadlineDate": "2027-01-08",
+   "validFrom": "2026-12-21",
+   "trigger": "Berichtspflicht nach Bekanntmachung",
+   "asOf": "2026-12-21",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Nummer 6 Absatz 1 Satz 1",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-91"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-91-staatsratsbericht",
+   "tier": "fristgebunden",
+   "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+   "provision": "Nummer 6 Absatz 1 Satz 2",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatsrätin für Liebe",
+   "subject": "Dem Staatsrat einen zusammengefassten Bericht ohne Rückschlüsse auf einzelne Personen vorlegen.",
+   "obligation": "muss",
+   "deadline": "Bis 15. Januar 2027",
+   "deadlineDate": "2027-01-15",
+   "validFrom": "2026-12-21",
+   "trigger": "Zusammenfassung der Behördenberichte",
+   "asOf": "2026-12-21",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Nummer 6 Absatz 1 Satz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-91"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-90-uebertragungsende",
+   "tier": "information",
+   "normSlug": "sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Sammelgnadenerweis zu Weihnachten 2026",
+   "provision": "Nummer 6",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatsrätin für Liebe",
+   "subject": "Ende der übertragenen Entscheidungsbefugnis mit Tagesablauf.",
+   "obligation": "muss",
+   "deadline": "Mit Ablauf des 31. Januar 2027",
+   "deadlineDate": "2027-01-31",
+   "validFrom": "2026-12-21",
+   "trigger": "Befristete Übertragung nach Nummer 1 Absatz 2",
+   "asOf": "2026-12-21",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-90",
+     "locator": "Nummer 6",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Nummer 6 Absatz 2 Satz 3",
+     "role": "corroborating"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-90",
+    "source-stanzo-2026-91"
+   ],
+   "note": "Der Beschluss bleibt bestehen. Bereits erteilte Gnadenerweise und die Befugnis zur Entscheidung über sonstige Gnadengesuche bleiben unberührt."
+  },
+  {
+   "id": "mandate-stanzo-2026-91-nachmeldungen",
+   "tier": "fristgebunden",
+   "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+   "versionId": "2026-12-21",
+   "norm": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+   "provision": "Nummer 6 Absatz 1 Sätze 3 und 4, Absatz 2",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Berichtspflichtige Stellen",
+   "subject": "Anfallende Nachmeldungen ohne Rückschlüsse auf einzelne Personen vorlegen.",
+   "obligation": "muss",
+   "deadline": "Bis 5. Februar 2027",
+   "deadlineDate": "2027-02-05",
+   "validFrom": "2026-12-21",
+   "trigger": "Nachmeldebedarf",
+   "asOf": "2026-12-21",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-91",
+     "locator": "Nummer 6 Absatz 1 Sätze 3 und 4, Absatz 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-91"
+   ],
+   "note": "Mit Tagesablauf tritt der Erlass außer Kraft. Die Frist für Gnadenentscheidungen verlängert sich dadurch nicht."
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -42203,6 +42476,9 @@
   "ergaenzungsbesoldungsgesetz/2027-01-01": "b3f5ff02ae45d51a5c6dbd1be8906486f3ac5062095e00118cd7cecf4fa72aa0",
   "dienstrechtliches-begleitgesetz-2027-2028/2026-12-22": "f3ed4097fd0c99bc2f02012fc1e6903100d078dc0be984261eed8c55ad61a182",
   "staatsprotokollordnung/2026-12-22": "78add6000f9f0e758f2f68eacba99a63c08a40ef4b0b3ba1820077156082bcb8",
-  "vwv-ehren-und-musikdienst/2026-12-22": "44067bc0769725a1518e0f936867cf9803617d08bb783dbcbcf7098c1566a7df"
+  "vwv-ehren-und-musikdienst/2026-12-22": "44067bc0769725a1518e0f936867cf9803617d08bb783dbcbcf7098c1566a7df",
+  "sammelgnadenerweis-weihnachten-2026/2026-12-21": "532f9a7e47a6f5005f741b7f687604ab8b2ccbb180308ee631e15d4d086c1877",
+  "erlass-sammelgnadenerweis-weihnachten-2026/2026-12-21": "3488745e841efb8cd49ab89420ff62409736012df769ef55373ba880272e9d44",
+  "erstes-gesetz-zur-grossen-staatsreform/2026-07-21": "5fd7f37e5d43ab63f532b25441b8dc3168e3dc2af671fb0897bee401d958bd86"
  }
 }

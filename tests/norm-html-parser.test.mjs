@@ -179,6 +179,37 @@ test('eine Ausgabe ohne Rechtsvorschrift bleibt Verkündungsblatt, ist aber kein
   }
 });
 
+test('Beschluss mit eigener Inkrafttretensregel und Erlass behalten die gedruckte Liste im einleitenden Absatz', () => {
+  const gazette = (form, final) => `<!doctype html><html><body>
+    <section class="ausgabe"><p>Staatsanzeiger für den Freistaat Ostdeutschland</p>
+    <p>Nr. 8</p><p>Ausgegeben zu Dresden am 10. Mai 2026</p>
+    <p>Inhaltsverzeichnis</p><table><tr><td>10. Mai 2026</td><td>${form} über Prüfungen</td><td>Seite 2</td></tr></table></section>
+    <h1>${form}<br>über Prüfungen<br>Vom 10. Mai 2026</h1>
+    <p>Es gelten folgende Bestimmungen:</p>
+    <h2>1. Maßstäbe</h2><p>(1) Geprüft werden:</p>
+    <p>1. die Dauer,</p><p>2. der Umfang und</p><p>3. die Kosten.</p>
+    <p>(2) Die Prüfung ist zu begründen.</p>
+    <h2>2. Geltung</h2><p>${final}</p>
+    <p>Dresden, den 10. Mai 2026</p><p style="text-align:center">Alex Beispiel<br>D i e &nbsp; V O R S I T Z E N D E</p>
+  </body></html>`;
+  const file = 'pruefung.html';
+  assert.equal(classifyHtmlSource(file, gazette('Beschluss', 'Der Bericht wird zur Kenntnis genommen.')).normative, false);
+  for (const form of ['Beschluss', 'Erlass']) {
+    const html = gazette(form, `Dieser ${form} tritt mit seiner Bekanntmachung in Kraft. Die Übertragung endet mit Ablauf des 31. Mai 2026.`);
+    assert.equal(classifyHtmlSource(file, html).normative, true, form);
+    const parsed = parsePublicationHtml(file, html);
+    assert.equal(parsed.type, 'verwaltungsvorschrift');
+    assert.equal(parsed.title, `${form} über Prüfungen`);
+    assert.equal(parsed.effectiveDate, '2026-05-10');
+    const sections = parsed.body.filter((block) => block.type === 'section');
+    assert.deepEqual(sections.map((block) => block.label), ['1.', '2.']);
+    assert.deepEqual(sections[0].children.map((block) => block.label), ['(1)', '(2)']);
+    assert.deepEqual(sections[0].children[0].children.map((block) => block.label), ['1.', '2.', '3.']);
+    assert.equal(parsed.body.at(-1).text, 'Alex Beispiel');
+  }
+  assert.equal(inferEffectiveDate('Dieser Erlass tritt mit seiner Bekanntmachung, frühestens jedoch mit dem Beschluss, in Kraft.', '2026-05-10'), null);
+});
+
 test('HTML-Tabellen bewahren leere Zellen, Kopfzellen, Spalten und Zellspannen', () => {
   const html = `<!doctype html><html><head><style></style></head><body>
     <p>Gesetz- und Verordnungsblatt für den Freistaat Ostdeutschland</p>

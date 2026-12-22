@@ -34,7 +34,7 @@ const OPENING_QUOTE_PATTERN = /^(?:„|“|‚|‘|,,|")/u;
 // Ein Text, der auf Artikel, Hilfsverb oder Präposition endet, setzt sich im nächsten Absatz fort.
 const OPEN_SENTENCE_END_PATTERN = /\b(?:der|die|das|den|dem|des|ein|eine|einer|einem|einen|ist|sind|bei|durch|für|mit|nach|von|vor|zu|zur|zum)\s*$/iu;
 const CLOSING_QUOTE_PATTERN = /(?:“|”|’|''|")\s*$/u;
-const SOURCE_HEADING_START_PATTERN = /^(?:(?:Erst|Zweit|Dritt|Viert|Fünft|Sechst|Siebt|Acht|Neunt|Zehnt|Elft|Zwölft|Dreizehnt|Vierzehnt|Fünfzehnt|Sechzehnt|Siebzehnt|Achtzehnt|Neunzehnt|Zwanzigst)(?:e|er|es)|Besonderes|Gemeinsame|Gemeinsamer|Gemeinsames|Allgemeine|Öffentlicher)?\s*(?:Gesetz|Verordnung|Änderungsgesetz|Rechtsverordnung|Satzung|Förderrichtlinie|Richtlinie|Verwaltungsvorschrift|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Organisationserlass|Erlass|Geschäftsordnung|Weisung|Anlageauftrag|Verwaltungsabkommen|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu;
+const SOURCE_HEADING_START_PATTERN = /^(?:(?:Erst|Zweit|Dritt|Viert|Fünft|Sechst|Siebt|Acht|Neunt|Zehnt|Elft|Zwölft|Dreizehnt|Vierzehnt|Fünfzehnt|Sechzehnt|Siebzehnt|Achtzehnt|Neunzehnt|Zwanzigst)(?:e|er|es)|Besonderes|Gemeinsame|Gemeinsamer|Gemeinsames|Allgemeine|Öffentlicher)?\s*(?:Gesetz|Verordnung|Änderungsgesetz|Rechtsverordnung|Satzung|Förderrichtlinie|Richtlinie|Verwaltungsvorschrift|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Beschluss\b|Organisationserlass|Erlass|Geschäftsordnung|Weisung|Anlageauftrag|Verwaltungsabkommen|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu;
 const OUTER_ARTICLE_TITLE_PATTERN = /^(?:Einführung|Änderung|Folgeänderungen?|Neufassung|Übergangsbestimmungen?|Übergangsrecht|Berichtspflicht|Einschränkung|Inkrafttreten|Außerkrafttreten|Bekanntmachung|Anpassung|Bereinigung|Rechtsbereinigung)/iu;
 const EMBEDDED_NORM_TITLE_PATTERN = /^(?:(?:Besonderes|Gemeinsames)\s+)?(?:Gesetz|Verordnung|Satzung|Staatsvertrag|Abkommen|Übereinkommen)\b/iu;
 const TABLE_HEADER_SCOPES = new Set(['col', 'row', 'colgroup', 'rowgroup']);
@@ -457,7 +457,7 @@ function parseIdentity(heading, rawTitle) {
 function sourceTypeFromHeading(heading, title) {
   if (/Berichtigung/iu.test(heading)) return 'berichtigung';
   if (/Verordnung/iu.test(heading)) return 'verordnung';
-  if (/Verwaltungsvorschrift|Geschäftsordnung|Weisung|Anlageauftrag/iu.test(heading)) return 'verwaltungsvorschrift';
+  if (/Verwaltungsvorschrift|Beschluss|Erlass|Geschäftsordnung|Weisung|Anlageauftrag/iu.test(heading)) return 'verwaltungsvorschrift';
   if (/Verwaltungsabkommen/iu.test(heading)) return 'verwaltungsabkommen';
   if (/Förderrichtlinie/iu.test(heading)) return 'foerderrichtlinie';
   if (/Allgemeinverfügung/iu.test(heading)) return 'allgemeinverfuegung';
@@ -2110,8 +2110,11 @@ function parseTokens(tokens, fileName, { inQuote = false, parseAmendmentQuotes =
       }
       let semanticLevel = token.level - baseline;
       let destination = currentChildren(stack);
-      if (token.opensPrintedSublist && lastBlock?.type === 'subparagraph' && !lastBlock.listId) {
-        // Gedruckte Buchstabenfolge unter einem als Absatz gesetzten „(n)“.
+      // Eine gedruckte Liste nach „(n) …:“ gehört zum Absatz. In flachen
+      // Abschnitten fehlt bei den Ziffern das sonst erkennbare Einrücken.
+      const numberedSublist = token.flatOutline && stack.at(-1).type === 'section' &&
+        token.listId === 'printed-outline' && token.label === '1.' && lastBlock?.text?.endsWith(':');
+      if ((token.opensPrintedSublist || numberedSublist) && lastBlock?.type === 'subparagraph' && !lastBlock.listId) {
         semanticLevel = 1;
         lastBlock.children ??= [];
         destination = lastBlock.children;
@@ -2472,6 +2475,9 @@ export function inferEffectiveDate(text, publicationDate) {
   if (/tritt\s+am\s+ersten\s+Tag\s+des\s+ersten\s+Monats\s+nach\s+(?:(?:seiner|der)\s+)?Verkündung\s+in\s+Kraft/iu.test(text)) {
     return firstDayOfNextMonth(publicationDate);
   }
+  if (/tritt\s+mit\s+(?:seiner|ihrer|der)\s+(?:Verkündung|Veröffentlichung|Bekanntmachung|Bekanntgabe)\s+in\s+Kraft/iu.test(text)) {
+    return publicationDate;
+  }
   const relative = text.match(/tritt\s+(?:am|mit\s+dem)\s+Tag(?:e)?\s+(nach\s+)?(?:seiner|ihrer|der)\s+(?:Verkündung|Veröffentlichung|Bekanntmachung|Bekanntgabe)\s+in\s+Kraft/iu);
   if (relative) {
     return relative[1] ? addUtcDays(publicationDate, 1) : publicationDate;
@@ -2578,6 +2584,7 @@ function headingRanges(nodes, tocIndex, css, publicationDate) {
         /^h[1-6]$/u.test(node.tagName) || linesOf(node).length > 1 || isBold(node, css) || isCentered(node, css)
       );
       if ((ranges.length > 0 && !presentedAsHeading) || !SOURCE_HEADING_START_PATTERN.test(text) || !/\bvom\s+\d{1,2}\./iu.test(text)) continue;
+      if (/^Beschluss\b/iu.test(text) && !presentedAsHeading) continue;
       // Ein im Langtitel genannter Termin gehört zum Titel. Die abschließende
       // „Vom …“-Zeile bestimmt sowohl das Datum als auch die Titelgrenze.
       const dateLine = text.match(HEADING_DATE);
@@ -2586,7 +2593,11 @@ function headingRanges(nodes, tocIndex, css, publicationDate) {
       break;
     }
   }
-  return ranges;
+  // Auch rein politische Beschlüsse erscheinen im Staatsanzeiger. Nur die
+  // Inkrafttretensregel des Beschlusses selbst zählt, nicht die des Folgeakts.
+  return ranges.filter((range, index) => !/^Beschluss\b/iu.test(range.text) ||
+    nodes.slice(range.end + 1, ranges[index + 1]?.start).some((node) =>
+      /^(?:Dieser|Der)\s+Beschluss\s+tritt\b.+\bin\s+Kraft\b/iu.test(textOf(node))));
 }
 
 function extractIntroducedNorms(tokens, publication, fileName, options = {}) {
@@ -2794,7 +2805,7 @@ function tocEntries(nodes, tocIndex, mainStart) {
       continue;
     }
     if (/^(?:Seite\s*)?\d+$/iu.test(candidate)) continue;
-    if (!/(?:Gesetz|Verordnung|Verwaltungsvorschrift|Förderrichtlinie|Richtlinie|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Erlass|Geschäftsordnung|Weisung|Anlageauftrag|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu.test(candidate)) continue;
+    if (!/(?:Gesetz|Verordnung|Verwaltungsvorschrift|Förderrichtlinie|Richtlinie|Allgemeinverfügung|Anordnung|Bekanntmachung|Berichtigung|Beschluss\b|Erlass|Geschäftsordnung|Weisung|Anlageauftrag|Staatsvertrag|Abkommen|Übereinkommen|Vertrag)/iu.test(candidate)) continue;
     result.push({ title: candidate, documentDate: pendingDate });
     pendingDate = null;
   }
