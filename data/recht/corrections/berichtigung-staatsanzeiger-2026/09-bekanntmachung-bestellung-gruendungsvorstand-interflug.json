@@ -1,0 +1,59 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    9
+  ],
+  "targetSlug": "bekanntmachung-bestellung-gruendungsvorstand-interflug",
+  "targetVersionId": "2026-09-03",
+  "effectiveDate": "2026-09-03",
+  "changeNote": "Ziffer 9. In Nummer 39 muss es auf Seite 2 bei den Aufgaben des Gründungsvorstandes der Interflug statt „§ 24 Absatz 4“ richtig „§ 23 Absatz 4“ und bei der Bestellung des ersten Vorstandes statt „§ 10 Absatz 2“ richtig „§ 14 Absatz 2“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "paragraphText",
+        "text": "Der Gründungsvorstand nimmt die ihm nach § 24 Absatz 4 des Interflug-Gesetzes übertragenen Aufgaben zum organisatorischen und betrieblichen Aufbau der Interflug sowie zur Vorbereitung der Beschaffung wahr."
+      },
+      "expectedOld": "§ 24 Absatz 4",
+      "value": "§ 23 Absatz 4",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 9 (StAnzO. 2026 Nr. 93 S. 3)",
+      "effectiveDate": "2026-09-03",
+      "expectedMatches": 1
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Bestellung endet mit dem Amtsantritt des ersten nach § 10 Absatz 2 des Interflug-Gesetzes durch den Verwaltungsrat bestellten Vorstandes, spätestens mit Ablauf des 3. März 2027."
+      },
+      "expectedOld": "§ 10 Absatz 2",
+      "value": "§ 14 Absatz 2",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 9 (StAnzO. 2026 Nr. 93 S. 3)",
+      "effectiveDate": "2026-09-03",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Der Gründungsvorstand nimmt die ihm nach § 23 Absatz 4 des Interflug-Gesetzes übertragenen Aufgaben zum organisatorischen und betrieblichen Aufbau der Interflug sowie zur Vorbereitung der Beschaffung wahr."
+      },
+      "field": "text",
+      "equals": "Der Gründungsvorstand nimmt die ihm nach § 23 Absatz 4 des Interflug-Gesetzes übertragenen Aufgaben zum organisatorischen und betrieblichen Aufbau der Interflug sowie zur Vorbereitung der Beschaffung wahr."
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "text": "Die Bestellung endet mit dem Amtsantritt des ersten nach § 14 Absatz 2 des Interflug-Gesetzes durch den Verwaltungsrat bestellten Vorstandes, spätestens mit Ablauf des 3. März 2027."
+      },
+      "field": "text",
+      "equals": "Die Bestellung endet mit dem Amtsantritt des ersten nach § 14 Absatz 2 des Interflug-Gesetzes durch den Verwaltungsrat bestellten Vorstandes, spätestens mit Ablauf des 3. März 2027."
+    }
+  ]
+}

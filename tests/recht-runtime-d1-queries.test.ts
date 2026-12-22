@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import test from 'node:test';
 
 import { createD1NormStore } from '../apps/recht/src/lib/runtime/store.ts';
@@ -221,6 +222,31 @@ test('Aktuelle Änderungen der Startseite: je Norm ein Ereignis über eine Fenst
   assert.ok(upcoming.sql.includes(`PARTITION BY h.norm_id ORDER BY ${effect} ASC`));
   assert.ok(upcoming.sql.includes(`${effect} > ?`));
   assert.ok(log.every((query) => !loadsCorpus(query)));
+});
+
+test('SQL des Änderungsdienstes nennt bei gleichzeitiger Erstgeltung und Änderung die Erstgeltung', async () => {
+  const { db, log } = recordingDatabase();
+  const store = createD1NormStore(db);
+  const sql = new DatabaseSync(':memory:');
+  try {
+    sql.exec(`
+      CREATE TABLE law_norms(id, slug, title, short_title, type, origin_kind, sort_title, effective_date);
+      CREATE TABLE law_norm_history(norm_id, entry_index, change_date, change_type, title, citation, note, affecting_version_id, related_norm);
+      INSERT INTO law_norms VALUES (1, 'beispiel', 'Beispiel', '', 'gesetz', NULL, 'b', '2031-01-01');
+      INSERT INTO law_norm_history VALUES
+        (1, 0, '2030-11-13', 'initial', 'Verkündung', 'Erstbeleg', NULL, '2031-01-01', NULL),
+        (1, 1, '2031-01-01', 'amendment', 'Änderung', 'Änderungsbeleg', NULL, '2031-01-01', 'aenderung'),
+        (1, 2, '2031-04-01', 'amendment', 'Folgefassung', 'Folgebeleg', NULL, '2031-04-01', 'folge');
+    `);
+    const query = { changeTypes: ['initial' as const, 'amendment' as const], limit: 5, distinctNorms: true };
+    await store.listChanges({ ...query, after: '2030-12-31', order: 'asc' });
+    await store.listChanges({ ...query, until: '2031-01-01', order: 'desc' });
+    await store.listChanges({ ...query, until: '2031-04-01', order: 'desc' });
+    assert.deepEqual(log.map((q) => sql.prepare(q.sql).all(...q.params as SQLInputValue[]).map((r) => r.citation)),
+      [['Erstbeleg'], ['Erstbeleg'], ['Folgebeleg']]);
+  } finally {
+    sql.close();
+  }
 });
 
 test('Übersichten ohne Suchbegriff sortieren nach jüngster Rechtsänderung (last_change_date), A–Z alphabetisch; die Volltextsuche bleibt nach Rang', async () => {

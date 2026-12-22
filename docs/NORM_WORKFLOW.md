@@ -110,7 +110,11 @@ git status --porcelain -- content/normen   # nur die Verzeichnisse der eingepfle
 ```
 
 Ziele mit redaktionell versionierter Ausgangsfassung (`existingVersionSeed` in
-`data/recht/consolidation-sources.json`) laufen bewusst nur über `--target`, nicht über `--all`.
+`data/recht/consolidation-sources.json`) laufen grundsätzlich über `--target`.
+Für eine Änderung schon am ersten Geltungstag nennt der Seed zusätzlich `publicationFile`
+und `sourceSha256` der amtlichen HTML-Ausgabe. In diesem Fall lesen auch `--all` und der
+Reimport den unveränderten Ausgangstext ein. Ursprüngliche Bekanntmachung und Änderung
+verweisen auf dieselbe einzige Erstfassung mit beiden Quellenbelegen.
 Die Rechtsüberleitung des Ergebnisses (`applyRechtsueberleitung`) wird nur auf Ziele mit
 REVOSax-Provenienz angewandt (`usesRechtsueberleitung`); eigene ostdeutsche Vorschriften behalten
 ihre Eigennamen. Beginnt die Geltung der Ausgangsfassung nach ihrer Fassungskennung (verkündet am

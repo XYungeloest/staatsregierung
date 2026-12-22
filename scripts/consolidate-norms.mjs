@@ -3,7 +3,9 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
-import { applyPatchRecipe, previousIsoDate, repealStatusAt, resolveSunsetDates, sunsetStatusAt } from './lib/consolidation-engine.mjs';
+import { parsePublicationHtml } from './lib/norm-html-parser.mjs';
+import { publicationParserOptions } from './lib/norm-parser-contract.mjs';
+import { sha256, applyPatchRecipe, previousIsoDate, repealStatusAt, resolveSunsetDates, sunsetStatusAt } from './lib/consolidation-engine.mjs';
 import { parseRevosaxSnapshot } from './lib/revosax-parser.mjs';
 import { historicalBaselineCitation } from './lib/revosax-citation.mjs';
 import { adaptBodyBlocks, adaptSaxonText, literalAmendmentStrings } from './lib/revosax-ost-adapter.mjs';
@@ -462,10 +464,30 @@ function historyEntryKey(entry) {
   ]);
 }
 
-async function consolidate(slug, config, sunsetDecisions = {}) {
+// Ändert sich der Text bereits am ersten Geltungstag, ist die gespeicherte Lesefassung
+// selbst das Ergebnis. Der Ausgangswortlaut kommt bei jedem Lauf aus dem geprüften Original.
+export function publicationSeed(seed, meta, html) {
+  const { publicationFile, sourceSha256 } = seed;
+  const references = (meta.sourceReferences ?? []).filter((reference) =>
+    reference.localSource === publicationFile || reference.derivedSource === publicationFile);
+  if (sha256(html) !== sourceSha256 || !references.some((reference) =>
+    reference.localSource === publicationFile && reference.sha256 === sourceSha256)) {
+    throw new Error(`${meta.slug}: Ausgangsquelle stimmt nicht mit dem geprüften HTML überein`);
+  }
+  const file = publicationFile.split('/').at(-1);
+  const parsed = parsePublicationHtml(file, html, publicationParserOptions(file));
+  if (parsed.title !== meta.title || parsed.publicationDate !== meta.publicationDate ||
+      parsed.documentDate !== meta.documentDate || !parsed.body?.length) {
+    throw new Error(`${meta.slug}: Ausgangsquelle gehört nicht zur Stammnorm`);
+  }
+  return { body: parsed.body, citation: meta.initialCitation, sourceReferences: references };
+}
+
+export async function buildConsolidation(slug, config, sunsetDecisions = {}, incoming = null) {
   const source = config.targets[slug];
   if (!source) throw new Error(`${slug}: Quellenkonfiguration fehlt`);
   const normDirectory = resolve(ROOT, 'content/normen', slug);
+  const publicationFile = source.existingVersionSeed?.publicationFile;
   let existingVersionSeed = null;
   let existingSeedMeta = null;
   if (source.existingVersionSeed) {
@@ -481,6 +503,15 @@ async function consolidate(slug, config, sunsetDecisions = {}) {
     const expectedValidFrom = source.existingVersionSeed.validFrom ?? versionId;
     if (existingVersionSeed.versionId !== versionId || existingVersionSeed.validFrom !== expectedValidFrom) {
       throw new Error(`${slug}: bestehender Fassungs-Seed ${versionId} ist nicht als passende Ausgangsfassung gespeichert`);
+    }
+    if (publicationFile) {
+      const original = publicationSeed(source.existingVersionSeed, existingSeedMeta,
+        await readFile(resolve(ROOT, publicationFile), 'utf8'));
+      if (incoming && (incoming.versionId !== versionId || incoming.validFrom !== expectedValidFrom ||
+          sha256(incoming.body) !== sha256(original.body))) {
+        throw new Error(`${slug}: importierte Erstfassung weicht vom geprüften Ausgangstext ab`);
+      }
+      existingVersionSeed = { versionId, validFrom: expectedValidFrom, ...original };
     }
   }
   let baselineSource = source;
@@ -538,7 +569,15 @@ async function consolidate(slug, config, sunsetDecisions = {}) {
     recipes = recipes.filter((recipe) => recipe.effectiveDate < blockedAt);
   }
   if (existingVersionSeed) {
-    recipes = recipes.filter((recipe) => recipe.effectiveDate > baselineVersionDate);
+    if (publicationFile) {
+      const first = recipes[0];
+      if (first?.effectiveDate !== baselineVersionDate || first.repealsLaw ||
+          (first.versionId ?? first.effectiveDate) !== existingVersionSeed.versionId) {
+        throw new Error(`${slug}: Änderung der Erstfassung benötigt denselben Geltungsbeginn und dieselbe Kennung`);
+      }
+    } else {
+      recipes = recipes.filter((recipe) => recipe.effectiveDate > baselineVersionDate);
+    }
   }
   // Ein gesperrtes Ziel (Quellenkonflikt ab einem Datum) darf ohne nutzbare Rezepte allein
   // aus der Ausgangsfassung bestehen; sonst sind Rezepte Pflicht.
@@ -624,6 +663,12 @@ async function consolidate(slug, config, sunsetDecisions = {}) {
       ...identityRecord(snapshotIdentity),
       body: state.body,
     }];
+  if (publicationFile) {
+    if (versions.length !== 1 || versions[0].versionId !== existingVersionSeed.versionId) {
+      throw new Error(`${slug}: keine eindeutige Erstfassung`);
+    }
+    versions.pop();
+  }
   const historyEntries = existingVersionSeed
     ? []
     : [{
@@ -741,7 +786,10 @@ async function consolidate(slug, config, sunsetDecisions = {}) {
         isCurrent: false,
         citation: group.at(-1).resultCitation,
         changeNote: group.map((recipe) => recipe.changeNote).join(' '),
-        sourceReferences: group.flatMap((recipe) => recipe.sourceReferences ?? []),
+        sourceReferences: [
+          ...(publicationFile && effectiveDate === baselineVersionDate ? existingVersionSeed.sourceReferences : []),
+          ...group.flatMap((recipe) => recipe.sourceReferences ?? []),
+        ],
         title: identityOfVersion.title,
         ...(identityOfVersion.shortTitle ? { shortTitle: identityOfVersion.shortTitle } : {}),
         ...(identityOfVersion.abbr ? { abbr: identityOfVersion.abbr } : {}),
@@ -837,11 +885,6 @@ async function consolidate(slug, config, sunsetDecisions = {}) {
     affectedActs.push({ path: actPath, value: affectingActMetadata(act, slug, recipe) });
   }
 
-  console.log(`${slug}: ${versions.length} vollständige Fassungen (${versions.map((version) => version.validFrom).join(', ')})`);
-  if (!write) {
-    console.error('Prüflauf: Schreiben erfordert --write.');
-    return;
-  }
   const versionsWithMetadata = await Promise.all(versions.map(async (version) => {
     const preserved = await existingVersionMetadata(normDirectory, version.versionId);
     const previousReferences = await existingVersionSourceReferences(normDirectory, version.versionId);
@@ -855,6 +898,17 @@ async function consolidate(slug, config, sunsetDecisions = {}) {
     { meta: updatedMeta, history, versions: versionsWithMetadata },
     { adapt: usesRechtsueberleitung(source), preserveByVersion },
   );
+  return { transitioned, affectedActs };
+}
+
+async function consolidate(slug, config, sunsetDecisions) {
+  const { transitioned, affectedActs } = await buildConsolidation(slug, config, sunsetDecisions);
+  const normDirectory = resolve(ROOT, 'content/normen', slug);
+  console.log(`${slug}: ${transitioned.versions.length} vollständige Fassungen (${transitioned.versions.map((version) => version.validFrom).join(', ')})`);
+  if (!write) {
+    console.error('Prüflauf: Schreiben erfordert --write.');
+    return;
+  }
   await Promise.all([
     writeJson(join(normDirectory, 'meta.json'), transitioned.meta),
     writeJson(join(normDirectory, 'history.json'), transitioned.history),
@@ -882,11 +936,9 @@ if (!isMain) {
   if (blocked.length) console.error(`Gesperrte Ziele werden höchstens bis vor den Konflikt fortgeschrieben: ${blocked.join(', ')}`);
   for (const [slug, source] of Object.entries(config.targets)) {
     if (config.blockedTargets?.[slug] && !config.blockedTargets[slug].effectiveDate) continue;
-    // Ziele mit redaktionell versionierter Ausgangsfassung (existingVersionSeed) laufen bewusst
-    // nur über --target: die Rechtsüberleitung des Ergebnisses (applyRechtsueberleitung) ist auf
-    // übernommenes sächsisches Recht gemünzt und würde in eigenen ostdeutschen Vorschriften auch
-    // Eigennamen überschreiben (Bezirk „Sachsen“ → „Ostdeutschland“).
-    if (!source.snapshot && !(source.adoptedSources ?? []).some((entry) => entry.snapshot)) {
+    // Eigene Stammfassungen laufen gezielt über --target, außer wenn für die Änderung
+    // am ersten Geltungstag das unveränderte HTML als Quelle hinterlegt ist.
+    if (!source.existingVersionSeed?.publicationFile && !usesRechtsueberleitung(source)) {
       console.error(`${slug}: kein REVOSax-Ausgangssnapshot, Konsolidierung übersprungen`);
       continue;
     }

@@ -13,7 +13,7 @@
   ],
   "beschlossen": [
     "Die am 13. November 2026 verkündeten Gesetze ordnen Polizei und Staatsschutz neu. Die Regelungen treten gestaffelt im November, Dezember und Januar in Kraft.",
-    "Seit 15. Dezember ist der Ehren- und Musikdienst der Bereitschaftspolizei gesetzlich vorgesehen. Seit dem 22. Dezember 2026 dürfen die zuständigen Stellen den Dienst vorbereiten. Der reguläre Dienst kann frühestens am 1. März 2027 beginnen und setzt das Inkrafttreten der Ehren- und Musikdienstverordnung voraus. Ein Termin dafür steht noch nicht fest.",
+    "Seit 15. Dezember ist der Ehren- und Musikdienst der Bereitschaftspolizei gesetzlich vorgesehen. Seit dem 22. Dezember 2026 dürfen die zuständigen Stellen den Dienst vorbereiten. Der reguläre Dienst kann frühestens am 1. März 2027 beginnen und setzt das Inkrafttreten der Ehren- und Musikdienstverordnung voraus. Der Einführungsplan für Dresden steht unter dem Vorbehalt der Freigabe jeder einzelnen Stufe.",
     "Ab 1. Januar 2027 sind Polizeireviere rund um die Uhr persönlich und telefonisch erreichbar. Polizeiposten bieten feste Sprechzeiten an, und auf Eingaben über das Internet gibt es binnen zwei Arbeitstagen eine erste inhaltliche Antwort."
   ],
   "geltendesRecht": [
@@ -189,6 +189,34 @@
         {
           "label": "Fristen",
           "value": "Für entscheidungsreife Fälle ist der 24. Dezember ein Solltermin. Die Übertragung an die Staatsrätin für Liebe gilt nur für die Fälle der Nummern 2 und 3 vom 21. Dezember 2026 bis einschließlich 31. Januar 2027. Erteilte Gnadenerweise bleiben wirksam. Für Nachmeldungen gilt der 5. Februar 2027. Mit Ablauf dieses Tages tritt der Durchführungserlass außer Kraft."
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "wachabloesung",
+      "title": "Wann kann ich die Wachablösung in Dresden sehen?",
+      "intro": "Für die öffentlichen Wachaufzüge und Platzkonzerte vor dem Amtssitz des Staatspräsidenten brauchen Sie weder Eintrittskarte noch Anmeldung. Die Termine sind geplant. Sie setzen die wirksame Ehren- und Musikdienstverordnung und die Freigabe der jeweiligen Stufe voraus.",
+      "items": [
+        {
+          "label": "Erste Termine",
+          "value": "Die Ehrenkompanie und das Staatsmusikkorps sollen am Donnerstag, 18. März 2027, um 12 Uhr den Dienst aufnehmen. Die erste Wachablösung ist für Samstag, 20. März, um 12 Uhr vorgesehen."
+        },
+        {
+          "label": "Samstags",
+          "value": "Die Ehrenposten sollen von 11.30 bis 12.30 Uhr vor dem Haupteingang stehen. Bis einschließlich 26. Juni ist samstags die einfache Ablösung vorgesehen. Sie dauert etwa zehn bis zwölf Minuten."
+        },
+        {
+          "label": "Großer Wachaufzug",
+          "value": "Ab 3. Juli ist am ersten Samstag jedes Monats um 12 Uhr der Große Wachaufzug mit anschließendem Platzkonzert vorgesehen. An den anderen Samstagen bleibt es bei der einfachen Ablösung."
+        },
+        {
+          "label": "Großer Zapfenstreich",
+          "value": "Er kommt frühestens ab 1. Oktober 2027 in Betracht. Dafür müssen die vorgeschriebenen Musikfassungen eingeführt sein. Der Staatsrat entscheidet über jeden Anlass einzeln."
+        },
+        {
+          "label": "Vor dem Besuch",
+          "value": "Das Büro des Staatspräsidenten gibt bestätigte Termine, barrierefreie Zugänge und Änderungen im Veranstaltungskalender bekannt. Bei einer Verschiebung gilt die zuletzt freigegebene Form weiter. Kurzfristige Ausfälle werden auch am Wachort bekannt gegeben."
         }
       ]
     }
@@ -506,6 +534,12 @@
       "label": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
       "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
       "group": "weihnachtsgnadenerweis"
+    },
+    {
+      "label": "Einführungsplan für die Wachaufzüge in Dresden",
+      "normSlug": "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+      "group": "wachabloesung",
+      "note": "Die Abschnitte I bis V regeln Stufen, Freigabe und kostenfreien Zugang."
     }
   ],
   "faq": [],
@@ -521,6 +555,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-91"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-92"
     }
   ]
 }

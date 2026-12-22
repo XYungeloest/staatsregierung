@@ -1,0 +1,40 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    10
+  ],
+  "targetSlug": "vwv-sysgastvergg",
+  "targetVersionId": "2026-12-17",
+  "effectiveDate": "2026-12-17",
+  "changeNote": "Ziffer 10. In Nummer 50 muss auf Seite 10 in Anlage 8 Nummer 2 Satz 2 richtig lauten: „Für die Höhe der Entschädigung ist die folgende Rechtsbehelfsbelehrung gesondert aufzunehmen.“ Bisher stand dort „Für die Höhe der Entschädigung ist gesondert aufzunehmen.“",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "Anlage 8 (zu Ziffer VII Nummer 1)",
+        "label": "2."
+      },
+      "expectedOld": "Für die Höhe der Entschädigung ist gesondert aufzunehmen.",
+      "value": "Für die Höhe der Entschädigung ist die folgende Rechtsbehelfsbelehrung gesondert aufzunehmen.",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 10 (StAnzO. 2026 Nr. 93 S. 3)",
+      "effectiveDate": "2026-12-17",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "Anlage 8 (zu Ziffer VII Nummer 1)",
+        "label": "2."
+      },
+      "field": "text",
+      "equals": "Bei der Entschädigungsfestsetzung ist der Anwendungsbereich der Belehrung nach Nummer 1 auf die übrigen Regelungen zu beschränken. Für die Höhe der Entschädigung ist die folgende Rechtsbehelfsbelehrung gesondert aufzunehmen."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    3
+  ],
+  "targetSlug": "bekanntmachung-eines-vereinsverbots-gemass-3-des-vereinsgesetzes-verbot-der-vereinigung-elblandrevolte",
+  "targetVersionId": "2026-04-14",
+  "effectiveDate": "2026-04-14",
+  "changeNote": "Ziffer 3. In den Nummern 10 und 11 muss es in der Amtsbezeichnung unter der Unterschrift jeweils statt „Rechtstaatlichkeit“ richtig „Rechtsstaatlichkeit“ und statt „Angelgenheiten“ richtig „Angelegenheiten“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "signature"
+      },
+      "expectedOld": "Rechtstaatlichkeit",
+      "value": "Rechtsstaatlichkeit",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 3 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-04-14",
+      "expectedMatches": 1
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "signature"
+      },
+      "expectedOld": "Angelgenheiten",
+      "value": "Angelegenheiten",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 3 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-04-14",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "signature"
+      },
+      "field": "title",
+      "equals": "Der Staatsminister für Rechtsstaatlichkeit und für die Angelegenheiten des Staates"
+    }
+  ]
+}

@@ -29,7 +29,8 @@ import {
   validatePublicationParserContract,
 } from './lib/norm-parser-contract.mjs';
 import { resolveSunsetDates, sunsetStatusAt } from './lib/consolidation-engine.mjs';
-import { applyCorrectionsToRecord, loadCorrectionBundles } from './lib/correction-engine.mjs';
+import { buildConsolidation } from './consolidate-norms.mjs';
+import { applyCorrectionsToRecord, correctPublicationTitle, loadCorrectionBundles } from './lib/correction-engine.mjs';
 import {
   preferReviewedSeedBodies,
   publicationEntryTitle,
@@ -532,7 +533,7 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Staatliche Organisation', 'Sicherheitsrecht und Polizeirecht'],
       summary: 'Die als Anlage bekannt gemachte Ordnung regelt Staatsehren, zeremonielle Anlässe, Ehrenformationen und die Zuständigkeit für das staatliche Protokoll.',
       effectiveOverride: '2026-12-22',
-      relatedNorms: ['vwv-ehren-und-musikdienst', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz'],
+      relatedNorms: ['vwv-ehren-und-musikdienst', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz', 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps'],
       dateNote: '§§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
       shortTitleSource: 'official',
       separateShortTitle: true,
@@ -556,7 +557,7 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Sicherheitsrecht und Polizeirecht', 'Staatliche Organisation'],
       summary: 'Regelt Dienstplanung, Personal, Ausbildung, Durchführung und Ausstattung. Sechs Anlagen konkretisieren den Ehren- und Musikdienst der Bereitschaftspolizei.',
       effectiveOverride: '2026-12-22',
-      relatedNorms: ['staatsprotokollordnung', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz'],
+      relatedNorms: ['staatsprotokollordnung', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz', 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps'],
       dateNote: 'Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
       shortTitleSource: 'official',
       separateShortTitle: true,
@@ -597,6 +598,127 @@ const NEW_PUBLICATION_CONFIG = {
       effectiveOverride: '2026-12-21',
       relatedNorms: ['sammelgnadenerweis-weihnachten-2026'],
       keywords: ['Weihnachtsamnestie', 'Entlassungshilfe', 'Strafvollstreckung', 'Opferschutz', 'Amnestie', 'Weihnachtsgnadenerweis', 'gelbextremistisch'],
+    },
+  ],
+  'StAnzO.|2026|92': [
+    {
+      slug: 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps',
+      shortTitle: 'Einführungsplan für die Wachablösung in Dresden',
+      type: 'bekanntmachung',
+      pageCount: 3,
+      verifiedAt: '2026-12-22',
+      enactingBody: 'Staatspräsident des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Büro des Staatspräsidenten',
+      subjects: ['Staatliche Organisation', 'Sicherheitsrecht und Polizeirecht'],
+      summary: 'Der Plan sieht die Indienststellung am 18. März 2027 und die erste Wachablösung am 20. März jeweils um 12 Uhr vor. Ab 3. Juli ist am ersten Samstag jedes Monats ein Großer Wachaufzug mit Platzkonzert vorgesehen. Der Zutritt ist kostenlos und ohne Anmeldung möglich.',
+      effectiveOverride: '2026-12-22',
+      dateNote: 'Der Plan ist seit 22. Dezember 2026 bekannt. Alle Termine setzen das Inkrafttreten der Ehren- und Musikdienstverordnung und die jeweilige Stufenfreigabe voraus. Bis dahin bleibt die zuletzt freigegebene Form bestehen.',
+      relatedNorms: ['staatsprotokollordnung', 'vwv-ehren-und-musikdienst'],
+      keywords: ['Ehrenposten', 'Platzkonzert', 'Großer Zapfenstreich', 'Staatsehren'],
+    },
+  ],
+  'StAnzO.|2026|93': [
+    {
+      slug: 'berichtigung-staatsanzeiger-2026',
+      shortTitle: 'Berichtigung von 16 Staatsanzeigerausgaben',
+      type: 'berichtigung',
+      pageCount: 3,
+      verifiedAt: '2026-12-22',
+      enactingBody: 'Staatspräsident des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Büro des Staatspräsidenten',
+      subjects: ['Staatliche Organisation'],
+      summary: 'Berichtigt in 14 Ziffern unter anderem Amtsbezeichnungen, Fundstellen, Vertragsmuster und die Überschrift einer Anlage der Bezügehinweise. Die ursprünglichen Geltungszeiten bleiben bestehen.',
+      effectiveOverride: '2026-12-22',
+      dateNote: 'Die Berichtigung vom 22. Dezember 2026 stellt den Wortlaut der jeweiligen Ausgangsfassung richtig.',
+      affectedNorms: [
+        'forderrichtlinie-des-staatsministeriums-fur-soziale-und-gesu-17lqyb5',
+        'vwv-vergesellschaftungswert',
+        'bekanntmachung-eines-vereinsverbots-gemass-3-des-vereinsgesetzes-verbot-der-vereinigung-elblandrevolte',
+        'bekanntmachung-eines-vereinsverbots-gemass-3-des-vereinsgesetzes-verbot-der-vereinigung-jagertruppe-berlin-bra',
+        'verwaltungsvorschrift-der-staatsregierung-des-freistaates-ostdeutschland-uber-die-aussetzung-und-beendigung-la',
+        'verwaltungsvorschrift-der-staatsregierung-des-freistaates-ostdeutschland-uber-den-einsatz-von-stroboskoplicht',
+        'verwaltungsvorschrift-des-staatsministeriums-fur-volksbildung-und-wissenschaft-zur-anderung-der-vwv-stundentaf',
+        'vwv-ethik-religion-und-weltanschauung',
+        'vwv-eos-abitur',
+        'aendvwv-radfahrausbildung-2026',
+        'bekanntmachung-bestellung-gruendungsvorstand-interflug',
+        'vwv-sysgastvergg',
+        'foerderrichtlinie-meisterkredit',
+        'bekanntmachung-verfahren-mittelstandsfoerderung',
+        'hinweise-dienstrechtsneuordnung',
+        'bezuegehinweise-2027',
+      ],
+      keywords: ['Schreibfehler', 'Interflug', 'Meisterkredit', 'Radfahrausbildung', 'Stundentafeln'],
+    },
+  ],
+  'StAnzO.|2026|94': [
+    {
+      slug: 'klarstellung-gruendungsauftrag-ho-gastronomie',
+      shortTitle: 'Klarstellung zum Auftrag der HO Gastronomie',
+      type: 'bekanntmachung',
+      pageCount: 2,
+      verifiedAt: '2026-12-22',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Gewerbe- und Berufsrecht', 'Haushaltwesen, Rechnungshof'],
+      summary: 'Fresswürfel soll alle Bezirke versorgen. Eine feste Zahl von Betriebsstätten je Bezirk ist nicht vorgegeben. Registergericht, Registernummer und Anschrift in den Mustern sind Ausfüllbeispiele. Sie belegen weder eine Eintragung noch die Vertretung der Gesellschaften.',
+      effectiveOverride: '2026-12-22',
+      dateNote: 'Die Klarstellung vom 22. Dezember 2026 erläutert den Gründungsauftrag und die Verwendung der Muster vom 16. Dezember.',
+      relatedNorms: ['bekanntmachung-gruendung-ho-gastronomie', 'ho-bewirtschaftungserlass', 'frl-ho-gastronomie', 'franchiseordnung-fresswuerfel'],
+      keywords: ['Fresswürfel', 'Systemgastronomie', 'Handelsregister', 'Musterverträge'],
+    },
+  ],
+  'StAnzO.|2026|95': [
+    {
+      slug: 'klarstellung-beihilfe-besoldungsstufe',
+      shortTitle: 'Beihilfegrenze und Stufenfeststellung ab 2027',
+      type: 'bekanntmachung',
+      pageCount: 2,
+      verifiedAt: '2026-12-22',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Krankenkassen, Unfallfürsorge'],
+      summary: 'Für beihilfeberechtigte Versorgungsempfänger:innen einschließlich Hinterbliebener mit Versorgungsbezügen liegt die jährliche Grenze bei 1,5 Prozent der Bruttoversorgungsbezüge. Für aktive Beamt:innen gelten 2 Prozent der Bruttodienstbezüge. In der Besoldungsordnung A zählt die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Alle späteren zeitabhängigen Aufstiege entfallen.',
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Bekannt gemacht am 22. Dezember 2026 für die Anwendung der Hinweise ab dem 1. Januar 2027.',
+      relatedNorms: ['beihilfehinweise-2027', 'bezuegehinweise-2027', 'landesbeamtengesetz', 'ostdeutsches-besoldungsgesetz'],
+      keywords: ['Hinterbliebene', 'Eigenanteil', 'Stufenaufstieg', 'Versorgungsbezüge'],
+    },
+  ],
+  'StAnzO.|2026|96': [
+    {
+      slug: 'aenderung-bekanntmachung-teilhabepass-ost',
+      shortTitle: 'Änderung der Hinweise zum Teilhabepass',
+      type: 'aenderungsvorschrift',
+      pageCount: 2,
+      verifiedAt: '2026-12-22',
+      enactingBody: 'Staatsrätin für Liebe',
+      responsibleMinistry: 'Staatssekretariat für Gesundheits- und Sozialwesen',
+      subjects: ['Allgemeines zum Sozialwesen', 'Jugendhilfe', 'Sport'],
+      summary: 'Die durch Rechtsverordnung nach § 9 des Kulturpassgesetzes bestimmte Behörde prüft den Anspruch von Amts wegen. Die Änderung regelt die Fristen für Familienservicestellen und Jugendorte und verweist auf die Voraussetzungen für die Heranziehung bestehender Beratungsstellen.',
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Die am 22. Dezember 2026 bekannt gemachten Änderungen sind beide ab 1. Januar 2027 anzuwenden.',
+      affectedNorms: ['bekanntmachung-teilhabepass-ost'],
+      relatedNorms: ['ostdeutsches-kulturpassgesetz', 'ostdeutsches-teilhabegesetz'],
+      keywords: ['Kulturpass', 'Familienservicestellen', 'Beratungsstellen', 'Jugendorte'],
+    },
+  ],
+  'StAnzO.|2026|97': [
+    {
+      slug: 'aenderung-abrechnungsmuster-verkehrsverbund',
+      shortTitle: 'Änderung der Abrechnungsmuster des Verkehrsverbundes',
+      type: 'aenderungsvorschrift',
+      pageCount: 2,
+      verifiedAt: '2026-12-22',
+      enactingBody: 'Staatssekretariat für Mobilität und regionale Entwicklung',
+      responsibleMinistry: 'Staatssekretariat für Mobilität und regionale Entwicklung',
+      subjects: ['Verkehr', 'Finanzverwaltung, Finanzausgleich'],
+      summary: 'Zur Jahresabrechnung gehören die Abrechnungen, Verteilungsschlüssel, die Berechnung der Grundumlage sowie eine Übersicht über Abschläge und offene Erstattungen Dritter. Zusätzliche Jahresnachweise der Verkehrsunternehmen entfallen.',
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Am 22. Dezember 2026 im Einvernehmen mit dem Staatssekretariat der Finanzen bekannt gemacht. Die Änderung gilt ab 1. Januar 2027. Die vollständige Abrechnung für 2027 bleibt bis 30. Juni 2028 vorzulegen.',
+      affectedNorms: ['bekanntmachung-abrechnungsmuster-verkehrsverbund'],
+      relatedNorms: ['ostticket-ausgleichsverordnung'],
+      keywords: ['Ostticket', 'OVV', 'Grundumlage', 'Jahresnachweise'],
     },
   ],
   'OGVBl.|2026|108': [
@@ -853,9 +975,9 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Gewerbe- und Berufsrecht', 'Haushaltwesen, Rechnungshof'],
       summary: 'Weist die Handelsorganisation Ost GmbH an, die HO Gastronomie GmbH als landeseigene Tochtergesellschaft für das öffentliche Gastronomieangebot „Fresswürfel“ zu gründen, und nennt die Fristen für die Anmeldung zum Handelsregister und den Unternehmensentwicklungsplan. Enthält Muster für den Gesellschafterbeschluss, die Gründungsvollmacht und den Gesellschaftsvertrag.',
       effectiveOverride: '2026-12-16',
-      relatedNorms: ['ausbau-oeffentliche-gastronomie', 'handelsorganisationsgesetz', 'gemeinvermoegensschutzgesetz', 'ho-bewirtschaftungserlass', 'ho-preisleitlinie', 'frl-ho-gastronomie', 'franchiseordnung-fresswuerfel'],
+      relatedNorms: ['ausbau-oeffentliche-gastronomie', 'handelsorganisationsgesetz', 'gemeinvermoegensschutzgesetz', 'ho-bewirtschaftungserlass', 'ho-preisleitlinie', 'frl-ho-gastronomie', 'franchiseordnung-fresswuerfel', 'klarstellung-gruendungsauftrag-ho-gastronomie'],
       dateNote: 'Am 16. Dezember 2026 verkündet. Die Bekanntmachung dient der Durchführung von Artikel 4 des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 104): Die Anmeldung der HO Gastronomie GmbH zum Handelsregister soll bis zum 15. März 2027 erfolgen, der Unternehmensentwicklungsplan für den Aufbau der öffentlichen Systemgastronomie ist bis zum 15. Juni 2027 aufzustellen. Gesellschafterbeschluss, Gründungsvollmacht und Gesellschaftsvertrag sind als Muster bekannt gemacht; der Gesellschaftsvertrag wird erst mit der notariellen Gründung wirksam. Eine eigene Geltungsdauer bestimmt die Bekanntmachung nicht.',
-      sourceNotes: [{ label: 'Zahl der Bezirke', text: 'Abschnitt I spricht von einem Angebot für „alle acht Bezirke“. Seit dem 1. August 2026 gliedert sich der Freistaat in vierzehn Bezirke. Der Wortlaut wird unverändert wiedergegeben.' }],
+      sourceNotes: [{ label: 'Klarstellung vom 22. Dezember 2026 (StAnzO. Nr. 94 S. 2)', text: 'Zum Auftrag für „Fresswürfel“ gehören alle Bezirke des Freistaates. Die Zahl der Betriebsstätten je Bezirk ist offen. Registergericht, Registernummer und Geschäftsanschrift in den Mustern sind Ausfüllbeispiele. Sie belegen weder eine Eintragung noch die Vertretungsverhältnisse.' }],
       keywords: ['Fresswürfel', 'Tochtergesellschaft', 'Handelsregister', 'Aufsichtsrat', 'Stammkapital', 'Satzung'],
     },
   ],
@@ -875,7 +997,6 @@ const NEW_PUBLICATION_CONFIG = {
       effectiveOverride: '2026-12-17',
       relatedNorms: ['systemgastronomie-vergesellschaftungsgesetz', 'vergesellschaftungsrahmengesetz', 'staatsverfassung-des-freistaates-ostdeutschland', 'bekanntmachung-mitteilungen-systemgastronomie', 'ho-bewirtschaftungserlass'],
       dateNote: 'Am 16. Dezember 2026 verkündet; tritt nach Abschnitt VIII am Tag nach der Veröffentlichung, also am 17. Dezember 2026, in Kraft. Grundlage ist Artikel 75 Absatz 3 der Verfassung; die Verwaltungsvorschrift ist nicht befristet und hebt keine Vorschrift auf.',
-      sourceNotes: [{ label: 'Unvollständiger Satz in Anlage 8', text: 'In Anlage 8 Nummer 2 fehlt im zweiten Satz das Bezugswort („Für die Höhe der Entschädigung ist gesondert aufzunehmen.“). Gemeint ist, dass für die Höhe der Entschädigung die anschließende Belehrung über den Weg zu den ordentlichen Gerichten gesondert in den Bescheid aufzunehmen ist.' }],
       keywords: ['Feststellungsbescheid', 'Entschädigung', 'Grundbuchberichtigung', 'Vergesellschaftungsbehörde', 'Wertgutachten', 'Abschlag'],
     },
   ],
@@ -894,8 +1015,9 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Regelt bis Ende 2027, wie der Freistaat die ab 1. Januar 2027 übergehenden Grundstücke und Betriebsmittel der Systemgastronomie sichert, der Handelsorganisation Ost GmbH zur Bewirtschaftung überlässt und den Betrieb unter Wahrung von Rechten Dritter und der Beschäftigten fortführt. Enthält Muster für die Bewirtschaftungsvereinbarung, das Übergabeprotokoll und das Angebot zur Weiterbeschäftigung.',
       effectiveOverride: '2026-12-16',
       expiryDate: '2027-12-31',
-      relatedNorms: ['systemgastronomie-vergesellschaftungsgesetz', 'gemeinvermoegensschutzgesetz', 'handelsorganisationsgesetz', 'vwv-sysgastvergg', 'bekanntmachung-gruendung-ho-gastronomie', 'bekanntmachung-mitteilungen-systemgastronomie'],
+      relatedNorms: ['systemgastronomie-vergesellschaftungsgesetz', 'gemeinvermoegensschutzgesetz', 'handelsorganisationsgesetz', 'vwv-sysgastvergg', 'bekanntmachung-gruendung-ho-gastronomie', 'bekanntmachung-mitteilungen-systemgastronomie', 'klarstellung-gruendungsauftrag-ho-gastronomie'],
       dateNote: 'Am 16. Dezember 2026 verkündet und nach Abschnitt V mit der Bekanntgabe am selben Tag in Kraft getreten. Der Erlass tritt mit Ablauf des 31. Dezember 2027 außer Kraft; bis zum 30. September 2027 ist für jeden noch vorläufig verwalteten Bestand eine Anschlussregelung vorzulegen. Nach dem Vereinbarungsmuster in Anlage 1 gilt eine Bewirtschaftungsvereinbarung frühestens ab 1. Januar 2027 und endet spätestens am 31. Dezember 2027.',
+      sourceNotes: [{ label: 'Klarstellung vom 22. Dezember 2026 (StAnzO. Nr. 94 S. 2)', text: 'Registergericht, Registernummer und Geschäftsanschrift in den Mustern sind Ausfüllbeispiele. Sie belegen weder eine Eintragung noch die Vertretungsverhältnisse.' }],
       keywords: ['Betriebsfortführung', 'Weiterbeschäftigung', 'Fortsetzungsangebot', 'Standortblatt', 'Gemeineigentum'],
     },
   ],
@@ -953,8 +1075,9 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Regelt, wie die HO Gastronomie Investitionen in allgemein zugängliche, preisgünstige gastronomische Angebote mit Zuschüssen von bis zu 30 Prozent und höchstens 75 000 Euro je Betriebsstätte sowie mit ermäßigten Franchisegebühren fördert. Bestimmt Antragsberechtigte, Auswahlpunkte, eine dreijährige Zweckbindung, Nachweise und Rückforderung.',
       effectiveOverride: '2027-01-01',
       expiryDate: '2028-12-31',
-      relatedNorms: ['handelsorganisationsgesetz', 'ausbau-oeffentliche-gastronomie', 'franchiseordnung-fresswuerfel', 'ho-preisleitlinie', 'bekanntmachung-gruendung-ho-gastronomie'],
+      relatedNorms: ['handelsorganisationsgesetz', 'ausbau-oeffentliche-gastronomie', 'franchiseordnung-fresswuerfel', 'ho-preisleitlinie', 'bekanntmachung-gruendung-ho-gastronomie', 'klarstellung-gruendungsauftrag-ho-gastronomie'],
       dateNote: 'Am 16. Dezember 2026 verkündet. Nach Ziffer X gilt die Richtlinie nach ihrer Einführung durch die zuständigen Organe der HO Gastronomie GmbH frühestens vom 1. Januar 2027 bis zum 31. Dezember 2028 für neue Verträge; Nachweis-, Bindungs- und Rückzahlungspflichten aus geschlossenen Verträgen bestehen bis zur Erfüllung fort. Grundlage ist § 8a Absatz 7 des Handelsorganisationsgesetzes.',
+      sourceNotes: [{ label: 'Klarstellung vom 22. Dezember 2026 (StAnzO. Nr. 94 S. 2)', text: 'Registergericht, Registernummer und Geschäftsanschrift in den Mustern sind Ausfüllbeispiele. Sie belegen weder eine Eintragung noch die Vertretungsverhältnisse.' }],
       keywords: ['Investitionszuschuss', 'Gebührenermäßigung', 'Fresswürfel', 'Existenzgründung', 'Franchise'],
     },
   ],
@@ -972,8 +1095,9 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Gewerbe- und Berufsrecht', 'Zivilrecht, Handelsrecht, Urheberrecht, gewerblicher Rechtsschutz'],
       summary: 'Regelt, wie die HO Gastronomie selbstständige Partner:innen für das System Fresswürfel öffentlich auswählt, vor Vertragsschluss aufklärt und vertraglich bindet. Der Mustervertrag sieht fünf Jahre Laufzeit, eine Franchisegebühr von 3 Prozent des Nettoumsatzes ohne Eintrittsgebühr, freie Preisgestaltung und den Schutz überlassenen öffentlichen Vermögens vor.',
       effectiveOverride: '2026-12-16',
-      relatedNorms: ['handelsorganisationsgesetz', 'gemeinvermoegensschutzgesetz', 'systemgastronomie-vergesellschaftungsgesetz', 'frl-ho-gastronomie', 'ho-preisleitlinie', 'bekanntmachung-gruendung-ho-gastronomie', 'ho-bewirtschaftungserlass'],
+      relatedNorms: ['handelsorganisationsgesetz', 'gemeinvermoegensschutzgesetz', 'systemgastronomie-vergesellschaftungsgesetz', 'frl-ho-gastronomie', 'ho-preisleitlinie', 'bekanntmachung-gruendung-ho-gastronomie', 'ho-bewirtschaftungserlass', 'klarstellung-gruendungsauftrag-ho-gastronomie'],
       dateNote: 'Am 16. Dezember 2026 verkündet. Einen kalendermäßigen Geltungsbeginn bestimmt die Bekanntmachung nicht: Nach Ziffer VII wird die Ordnung nach Zustimmung des Aufsichtsrats durch die Geschäftsführung der HO Gastronomie GmbH eingeführt und ist vor dem ersten Bewerbungsaufruf mit den Anlagen allgemein zugänglich zu machen. Sie setzt § 8a Absatz 4 bis 8 des Handelsorganisationsgesetzes um.',
+      sourceNotes: [{ label: 'Klarstellung vom 22. Dezember 2026 (StAnzO. Nr. 94 S. 2)', text: 'Registergericht, Registernummer und Geschäftsanschrift in den Mustern sind Ausfüllbeispiele. Sie belegen weder eine Eintragung noch die Vertretungsverhältnisse.' }],
       keywords: ['Franchise', 'Franchisevertrag', 'Franchisegebühr', 'Franchisenehmende', 'Schnellrestaurant'],
     },
   ],
@@ -1091,7 +1215,6 @@ const NEW_PUBLICATION_CONFIG = {
       predecessor: 'Förderrichtlinie zur Vergabe zum Meisterkredit vom 25. September 2025',
       relatedNorms: ['forderrichtlinie-zur-vergabe-zum-meisterkredit', 'saechsische-haushaltsordnung', 'foerderrichtlinie-gruendung-und-kleininvestitionen', 'bekanntmachung-foerderauftrag-aufbaubank', 'bekanntmachung-verfahren-mittelstandsfoerderung', 'gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank'],
       dateNote: 'Am 16. Dezember 2026 verkündet; tritt nach Ziffer IX am 1. Februar 2027 in Kraft. Gleichzeitig tritt die Förderrichtlinie zur Vergabe zum Meisterkredit vom 25. September 2025 außer Kraft; sie gilt nur noch für vorher abgelehnte Anträge. Bereits bewilligte Darlehen werden nach den bisherigen Bescheiden und Verträgen abgewickelt, die günstigeren Regeln zum Erlass bei Prüfungserfolg gelten auch für sie (Ziffer VIII).',
-      sourceNotes: [{ label: 'Verweis in Ziffer V Nummer 3 und 4', text: 'Ziffer V Nummer 3 Satz 3 und Nummer 4 Satz 4 verweisen auf „Nummer 2 Satz 3“. Gemeint sind erkennbar die in Nummer 2 Satz 4 genannten Unterbrechungen wegen Krankheit, Schwangerschaft, Geburt, Betreuung eines Kindes oder Pflege; Satz 3 betrifft die Wiederholung der Prüfung.' }],
       keywords: ['Meisterprüfung', 'Meisterschule', 'Aufstiegsfortbildung', 'Darlehenserlass', 'Handwerksmeister'],
     },
   ],
@@ -1185,7 +1308,6 @@ const NEW_PUBLICATION_CONFIG = {
       effectiveOverride: '2027-02-01',
       relatedNorms: ['foerderrichtlinie-gruendung-und-kleininvestitionen', 'aenderung-foerderrichtlinie-innostartbonus', 'aenderung-foerderrichtlinie-darlehen-fuer-den-mittelstand', 'foerderrichtlinie-meisterkredit', 'foerderrichtlinie-gewerbehoefe', 'foerderaufruf-gewerbehoefe-2027', 'bekanntmachung-foerderauftrag-aufbaubank', 'foerderrichtlinie-innostartbonus', 'foerderrichtlinie-darlehen-fuer-den-mittelstand', 'gesetz-zur-errichtung-der-ostdeutschen-aufbaubank-foerderbank'],
       dateNote: 'Am 16. Dezember 2026 verkündet; eine eigene Inkrafttretensregel enthält die Bekanntmachung nicht. Sie gilt nach ihrem Eingangssatz für die ab dem 1. Februar 2027 durchzuführenden Förderverfahren nach den Richtlinien vom 16. Dezember 2026 (StAnzO. 2026 Nr. 58 bis 62); die Ergänzung zum Programmmerkblatt Mikrodarlehen in Anlage 4 gilt ebenfalls ab dem 1. Februar 2027.',
-      sourceNotes: [{ label: 'Verweis im Mustervertrag', text: 'Der Mustervertrag verweist in § 4 Nummer 3 auf „Absatz 2“. § 4 ist in Nummern gegliedert; gemeint ist erkennbar § 4 Nummer 2, der Erlass des Darlehens nach bestandener Meisterprüfung.' }],
       keywords: ['Antragsformulare', 'Darlehensvertrag', 'Mikrodarlehen', 'Nachfolgedarlehen', 'Meisterkredit', 'Verwendungsnachweis'],
     },
   ],
@@ -1278,9 +1400,9 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Krankenkassen, Unfallfürsorge'],
       summary: 'Informiert Beamt:innen und Versorgungsempfänger:innen über die ab Januar 2027 wählbare pauschale Beihilfe für gesetzlich Versicherte und die neue Eigenbeteiligung von 20 Prozent mit jährlicher Belastungsgrenze. Enthält freiwillige Muster für Antrag, Änderungsanzeige und Angaben zur Jahresabrechnung.',
       effectiveOverride: '2026-12-16',
-      relatedNorms: ['landesbeamtengesetz', 'dienstrechtsneuordnungsgesetz', 'ostdeutsche-beihilfeverordnung', 'hinweise-dienstrechtsneuordnung', 'bezuegehinweise-2027'],
+      relatedNorms: ['landesbeamtengesetz', 'dienstrechtsneuordnungsgesetz', 'ostdeutsche-beihilfeverordnung', 'hinweise-dienstrechtsneuordnung', 'bezuegehinweise-2027', 'klarstellung-beihilfe-besoldungsstufe'],
       dateNote: 'Am 16. Dezember 2026 verkündet; die Bekanntmachung enthält keine eigene Inkrafttretensregel und gilt ab ihrer Verkündung. Sie erläutert § 80 Absatz 10 bis 12 des Ostdeutschen Beamtengesetzes und Artikel 9 Absatz 6 des Gesetzes zur Neuordnung des öffentlichen Dienstrechts, die am 1. Januar 2027 in Kraft treten. Die pauschale Beihilfe kann frühestens ab 1. Februar 2027 gezahlt werden.',
-      sourceNotes: [{ label: 'Belastungsgrenze', text: 'Die Bekanntmachung nennt die Belastungsgrenze von 1,5 Prozent nur für Personen im Ruhestand. § 80 Absatz 12 des Ostdeutschen Beamtengesetzes sieht sie für alle Versorgungsempfänger:innen vor, also auch für Bezieher:innen von Witwen- und Waisengeld.' }],
+      sourceNotes: [{ label: 'Klarstellung vom 22. Dezember 2026 (StAnzO. Nr. 95 S. 2)', text: 'Ab 1. Januar 2027 liegt die jährliche Belastungsgrenze für beihilfeberechtigte Versorgungsempfänger:innen einschließlich Hinterbliebener mit Versorgungsbezügen bei 1,5 Prozent der Bruttoversorgungsbezüge. Für aktive Beamt:innen gilt eine Grenze von 2 Prozent der jährlichen Bruttodienstbezüge.' }],
       keywords: ['Pauschalbeihilfe', 'Belastungsgrenze', 'Selbstbehalt', 'gesetzliche Krankenversicherung', 'Krankheitskosten'],
     },
   ],
@@ -1298,9 +1420,9 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
       summary: 'Erläutert die Umstellung von Besoldung und Versorgung zum 1. Januar 2027: feste Grundgehälter der Besoldungsordnung O, endgültige Stufen in der Besoldungsordnung A, die Neufestsetzung aller Ruhegehälter mit höchstens 60 Prozent und das Altersgeld beim Ausscheiden. Enthält Muster für Mitteilungen an die Bezügestelle und den Antrag auf Zahlung von Altersgeld.',
       effectiveOverride: '2026-12-16',
-      relatedNorms: ['dienstrechtsneuordnungsgesetz', 'ostdeutsches-besoldungsgesetz', 'ostdeutsches-beamtenversorgungsgesetz', 'landesbeamtengesetz', 'hinweise-dienstrechtsneuordnung', 'beihilfehinweise-2027'],
+      relatedNorms: ['dienstrechtsneuordnungsgesetz', 'ostdeutsches-besoldungsgesetz', 'ostdeutsches-beamtenversorgungsgesetz', 'landesbeamtengesetz', 'hinweise-dienstrechtsneuordnung', 'beihilfehinweise-2027', 'klarstellung-beihilfe-besoldungsstufe'],
       dateNote: 'Am 16. Dezember 2026 verkündet; die Bekanntmachung enthält keine eigene Inkrafttretensregel und gilt ab ihrer Verkündung. Sie dient dem Vollzug der Artikel 3, 4 und 8 des Gesetzes zur Neuordnung des öffentlichen Dienstrechts, die am 1. Januar 2027 in Kraft treten; die Ruhegehälter werden ab diesem Tag von Amts wegen neu festgesetzt.',
-      sourceNotes: [{ label: 'Stufenaufstiege', text: 'Die Bekanntmachung nennt den Wegfall der Stufenaufstiege für Januar 2027. Nach § 94a Absatz 2 des Ostdeutschen Besoldungsgesetzes entfallen alle ab 1. Januar 2027 vorgesehenen Stufenaufstiege.' }],
+      sourceNotes: [{ label: 'Klarstellung vom 22. Dezember 2026 (StAnzO. Nr. 95 S. 2)', text: 'In der Besoldungsordnung A zählt die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Vom 1. Januar 2027 an entfallen alle weiteren zeitabhängigen Aufstiege, auch die erst für spätere Monate und Jahre vorgesehenen.' }],
       keywords: ['Besoldungsordnung O', 'Grundgehalt', 'Erfahrungsstufen', 'Ruhegehalt', 'Altersgeld', 'Pension'],
     },
   ],
@@ -1392,8 +1514,7 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Erläutert, wie der Teilhabepass Ost ab 1. Januar 2027 ohne Antrag bereitgestellt wird, wie ein kostenloser analoger Nachweis auch persönlich oder telefonisch verlangt werden kann und wie Kultur- und Sportangebote einbezogen werden. Macht Muster für Nachweise und für die Abrechnung der Kommunen und teilnehmenden Einrichtungen bekannt.',
       effectiveOverride: '2027-01-01',
       relatedNorms: ['teilhabepassverordnung', 'ostdeutsches-teilhabegesetz', 'kostenfreie-kindheit-und-soziale-teilhabe', 'ostdeutsches-sportfoerdergesetz', 'ostdeutsches-kulturpassgesetz'],
-      dateNote: 'Am 16. Dezember 2026 verkündet. Die Hinweise und Muster gelten nach dem Einleitungssatz für die Anwendung des Ostdeutschen Teilhabegesetzes und der Teilhabepassverordnung ab dem 1. Januar 2027. Vor dem 1. Januar 2027 ausgestellte Nachweise und alte Sportpässe gelten bis zum Ende ihrer Gültigkeit fort. Familienservicestellen sind spätestens ab dem 1. Juli 2027, Jugendorte spätestens ab dem 1. Januar 2028 bereitzustellen; die Jugendhilfeplanung ist bis zum 30. Juni 2027 anzupassen.',
-      sourceNotes: [{ label: 'Beratungsstellen', text: 'Nummer 4 verpflichtet „Beratungsstellen“. Das Ostdeutsche Teilhabegesetz kennt dafür die Familienservicestellen nach § 6, die spätestens ab dem 1. Juli 2027 bereitstehen müssen.' }],
+      dateNote: 'Am 16. Dezember 2026 verkündet. Die Hinweise und Muster gelten nach dem Einleitungssatz für die Anwendung des Ostdeutschen Teilhabegesetzes und der Teilhabepassverordnung ab dem 1. Januar 2027. Vor dem 1. Januar 2027 ausgestellte Nachweise und alte Sportpässe gelten bis zum Ende ihrer Gültigkeit fort. Familienservicestellen sind spätestens ab dem 1. Juli 2027, Jugendorte spätestens ab dem 1. Januar 2028 bereitzustellen; die Jugendhilfeplanung ist bis zum 30. Juni 2027 anzupassen. Die Änderung der Nummern 3 und 4 vom 22. Dezember 2026 gilt bereits ab dem ersten Anwendungstag.',
       keywords: ['Teilhabepass', 'Sozialpass Ost', 'Landessportpass Ost', 'Kulturpass', 'analoger Nachweis'],
     },
   ],
@@ -1411,7 +1532,7 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Macht die Muster bekannt, mit denen der Ostdeutsche Verkehrsverbund ab 2027 Tarifunterdeckung, monatliche Abschläge, Grundumlage und Schlussabrechnung gegenüber dem Freistaat nachweist. Legt die ersten Abgabetermine für Januar 2027 und für die Jahresabrechnung 2027 fest.',
       effectiveOverride: '2027-01-01',
       relatedNorms: ['ostticket-ausgleichsverordnung', 'ostdeutsches-personennahverkehrsgesetz', 'bekanntmachung-ovv-tarif-und-anschlusssicherung'],
-      dateNote: 'Am 16. Dezember 2026 verkündet. Die Muster dienen der Anwendung der Ostticket-Ausgleichsverordnung, die am 1. Januar 2027 in Kraft tritt; Leistungen vor dem 1. Januar 2027 sind abzugrenzen. Die Mengen- und Deckungsrechnung für Januar 2027 ist bis zum 15. Februar 2027, die vollständige Abrechnung für 2027 bis zum 30. Juni 2028 vorzulegen. Die Bekanntmachung ergeht im Einvernehmen mit dem Staatssekretariat der Finanzen.',
+      dateNote: 'Am 16. Dezember 2026 verkündet. Die Muster dienen der Anwendung der Ostticket-Ausgleichsverordnung, die am 1. Januar 2027 in Kraft tritt; Leistungen vor dem 1. Januar 2027 sind abzugrenzen. Die Mengen- und Deckungsrechnung für Januar 2027 ist bis zum 15. Februar 2027, die vollständige Abrechnung für 2027 bis zum 30. Juni 2028 vorzulegen. Die Bekanntmachung ergeht im Einvernehmen mit dem Staatssekretariat der Finanzen. Ab 1. Januar 2027 sind nach der Änderung vom 22. Dezember 2026 keine zusätzlichen Jahresnachweise der Verkehrsunternehmen erforderlich.',
       keywords: ['Ost-Ticket', 'Grundumlage', 'OVV', 'Tarifausgleich', 'Abschläge'],
     },
   ],
@@ -2847,7 +2968,7 @@ const NEW_PUBLICATION_CONFIG = {
     effectiveOverride: '2026-09-03',
     relatedNorms: ['interflug-gesetz', 'gesetz-zur-errichtung-der-interflug', 'bekanntmachung-beschaffung-anfangsflotte-interflug'],
     expiryDate: '2027-03-03',
-    dateNote: 'Am 3. September 2026 verkündet; die Bestellung wirkt vom 3. September 2026 an und endet mit dem Amtsantritt des ersten vom Verwaltungsrat bestellten Vorstandes, spätestens mit Ablauf des 3. März 2027. Die Eingangsformel stützt die Bekanntmachung auf § 23 Abs. 3 und 4 und § 14 Abs. 2 des Interflug-Gesetzes (OGVBl. 2026 Nr. 74). Im Text nennt sie für die Aufgaben des Gründungsvorstandes weiterhin § 24 Absatz 4 und für die Bestellung des Vorstandes § 10 Absatz 2; im verkündeten Gesetz stehen diese Regelungen in § 23 Absatz 4 und § 14 Absatz 2. Der Wortlaut wird unverändert wiedergegeben.',
+    dateNote: 'Am 3. September 2026 verkündet; die Bestellung wirkt vom 3. September 2026 an und endet mit dem Amtsantritt des ersten vom Verwaltungsrat bestellten Vorstandes, spätestens mit Ablauf des 3. März 2027. Die Verweise auf § 23 Absatz 4 und § 14 Absatz 2 des Interflug-Gesetzes sind amtlich berichtigt.',
   }],
   'StAnzO.|2026|40': [{
     slug: 'bekanntmachung-beschaffung-anfangsflotte-interflug',
@@ -3865,6 +3986,19 @@ function resolveLegacyConsolidatedRecord(parsed, existingRecords) {
   };
 }
 
+async function buildPublicationRecords(parsed) {
+  const records = buildRecords(parsed);
+  for (const record of records) {
+    const { slug } = record.meta;
+    if (!consolidationSources.targets[slug]?.existingVersionSeed?.publicationFile) continue;
+    // Dieselbe Berechnung für Quellenvergleich und Reimport. Die HTML-Erstfassung darf
+    // eine zum ersten Anwendungstag geänderte Lesefassung nicht wieder überschreiben.
+    const { transitioned } = await buildConsolidation(slug, consolidationSources, {}, record.versions[0]);
+    record.versions[0] = transitioned.versions[0];
+  }
+  return records;
+}
+
 function buildRecords(parsed) {
   const configs = configuredNormsFor(parsed);
   const parsedNorms = [parsed, ...parsed.introducedNorms];
@@ -4333,7 +4467,7 @@ function publicationFrom(parsed, records) {
     : isVolksbefragung
       ? '2–7'
       : publicationEntryPages(index, { issuePageRange, configuredPages: configs[index]?.pages });
-  return {
+  const publication = {
     slug: `${publicationDetails.slugPrefix}-${parsed.year}-${publicationIssue}`,
     title: `${publicationDetails.longName} ${parsed.year} Nr. ${parsed.issue}`,
     year: parsed.year,
@@ -4361,6 +4495,7 @@ function publicationFrom(parsed, records) {
       versionId: record.versions[0].versionId,
     })), ...(config.additionalPublicationEntries ?? [])],
   };
+  return correctionBundles.reduce((result, { recipe }) => correctPublicationTitle(result, recipe), publication);
 }
 
 function gmblPublicationFrom(record) {
@@ -5129,7 +5264,7 @@ for (const fileName of htmlFiles) {
         throw new Error(`${fileName}: ${parsed.publication} ${parsed.year} Nr. ${parsed.issue} wurde bereits aus ${recognizedConfiguredSources.get(sourceKey)} erkannt; Quelle ist mehrdeutig.`);
       }
       recognizedConfiguredSources.set(sourceKey, fileName);
-      const issueRecords = buildRecords(parsed);
+      const issueRecords = await buildPublicationRecords(parsed);
       issueRecords.forEach(validateRecord);
       records.push(...issueRecords.map((record) =>
         preserveExistingHistoryForAudit(record, existingAuditRecords.get(record.meta.slug))));
@@ -5317,7 +5452,7 @@ for (const fileName of markdownFiles) {
         throw new Error(`${fileName}: Ausgabe ${parsed.issue} wurde bereits aus ${recognizedConfiguredSources.get(parsed.issue)} erkannt; Quelle ist mehrdeutig.`);
       }
       recognizedConfiguredSources.set(parsed.issue, fileName);
-      const issueRecords = buildRecords(parsed);
+      const issueRecords = await buildPublicationRecords(parsed);
       issueRecords.forEach(validateRecord);
       const preservedRecords = issueRecords.map((record) =>
         preserveExistingHistoryForAudit(record, existingAuditRecords.get(record.meta.slug)));

@@ -7,11 +7,15 @@
   "cluster": "bildung-gesellschaft",
   "priority": 66,
   "featured": false,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-22",
   "reportedEvents": [
     {
       "kind": "norm-effective",
       "slug": "ostdeutsches-teilhabegesetz"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-96"
     }
   ],
   "knowledgeProjectRefs": [
@@ -22,7 +26,7 @@
     "kultur-erinnerung-und-medien"
   ],
   "beschlossen": [
-    "Ab 1. Januar 2027 stellt die zuständige Stelle den Anspruch von Amts wegen fest und schaltet das Kulturmodul des Teilhabepasses frei. Auf Wunsch stellt sie einen eigenständigen Nachweis aus."
+    "Ab 1. Januar 2027 stellt die durch Rechtsverordnung bestimmte Behörde den Anspruch von Amts wegen fest und schaltet das Kulturmodul des Teilhabepasses frei. Auf Wunsch stellt sie einen eigenständigen Nachweis aus."
   ],
   "geltendesRecht": [
     "2026 gilt das Antragsverfahren. Wer in diesem Jahr 18 wird und bei der Freischaltung die Hauptwohnung im Freistaat hat, kann das persönliche Guthaben von 100 Euro einmalig beantragen."
@@ -55,6 +59,16 @@
       "label": "Teilhabepassverordnung",
       "normSlug": "teilhabepassverordnung",
       "note": "Regelt, wie Berechtigungen auf dem Teilhabepass Ost einzeln nachgewiesen werden, ohne andere Berechtigungen offenzulegen."
+    },
+    {
+      "label": "Ausgabe des Teilhabepasses Ost",
+      "normSlug": "bekanntmachung-teilhabepass-ost",
+      "note": "Nummer 3 erläutert, wie Sie von der Freischaltung erfahren."
+    },
+    {
+      "label": "Prüfung des Kulturpassanspruchs",
+      "normSlug": "aenderung-bekanntmachung-teilhabepass-ost",
+      "note": "Ab 1. Januar 2027 prüft die nach § 9 des Kulturpassgesetzes bestimmte Behörde von Amts wegen, ob die Voraussetzungen vorliegen."
     }
   ],
   "faq": [],

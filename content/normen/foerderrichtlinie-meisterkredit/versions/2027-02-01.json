@@ -5,12 +5,6 @@
   "isCurrent": true,
   "citation": "Förderrichtlinie vom 16. Dezember 2026 (StAnzO. 2026 Nr. 61 S. 2)",
   "changeNote": "Verkündete Fassung.",
-  "sourceNotes": [
-    {
-      "label": "Verweis in Ziffer V Nummer 3 und 4",
-      "text": "Ziffer V Nummer 3 Satz 3 und Nummer 4 Satz 4 verweisen auf „Nummer 2 Satz 3“. Gemeint sind erkennbar die in Nummer 2 Satz 4 genannten Unterbrechungen wegen Krankheit, Schwangerschaft, Geburt, Betreuung eines Kindes oder Pflege; Satz 3 betrifft die Wiederholung der Prüfung."
-    }
-  ],
   "body": [
     {
       "type": "section",
@@ -192,7 +186,7 @@
         {
           "type": "item",
           "label": "3.",
-          "text": "Die Rückzahlung nach Nummer 2 erfolgt in gleichbleibenden monatlichen Raten. Der Tilgungsplan ist so festzusetzen, dass die Rückzahlung spätestens 15 Jahre nach der ersten Auszahlung des Darlehens abgeschlossen ist. Zeiten einer nach Nummer 2 Satz 3 anerkannten Unterbrechung oder einer nach Nummer 4 Satz 3 bewilligten Fristverlängerung werden in diese Frist nicht eingerechnet. Sich überschneidende Zeiträume werden nur einmal berücksichtigt. Die erste Rate wird frühestens sechs Monate nach Bekanntgabe des Bescheids über die Rückzahlung fällig. Bereits geleistete Tilgungen sind anzurechnen. Eine vorzeitige Rückzahlung ist jederzeit kostenfrei zulässig.",
+          "text": "Die Rückzahlung nach Nummer 2 erfolgt in gleichbleibenden monatlichen Raten. Der Tilgungsplan ist so festzusetzen, dass die Rückzahlung spätestens 15 Jahre nach der ersten Auszahlung des Darlehens abgeschlossen ist. Zeiten einer nach Nummer 2 Satz 4 anerkannten Unterbrechung oder einer nach Nummer 4 Satz 3 bewilligten Fristverlängerung werden in diese Frist nicht eingerechnet. Sich überschneidende Zeiträume werden nur einmal berücksichtigt. Die erste Rate wird frühestens sechs Monate nach Bekanntgabe des Bescheids über die Rückzahlung fällig. Bereits geleistete Tilgungen sind anzurechnen. Eine vorzeitige Rückzahlung ist jederzeit kostenfrei zulässig.",
           "level": 0,
           "listId": "printed-outline",
           "numberingStyle": "decimal",
@@ -201,7 +195,7 @@
         {
           "type": "item",
           "label": "4.",
-          "text": "Die Bewilligungsstelle kann die Vorlage des Prüfungsnachweises innerhalb einer angemessenen Frist verlangen. Wird die Prüfung nicht binnen drei Jahren nach dem vorgesehenen Ende des letzten geförderten Vorbereitungslehrgangs erfolgreich abgelegt, ist nach Anhörung der geförderten Person über die Rückzahlung nach Nummer 2 zu entscheiden. Auf Antrag ist die Frist aus einem von der geförderten Person nicht zu vertretenden Grund zu verlängern. Dabei sind insbesondere die in Nummer 2 Satz 3 genannten Unterbrechungen und von der Handwerkskammer vorgegebene Prüfungstermine zu berücksichtigen.",
+          "text": "Die Bewilligungsstelle kann die Vorlage des Prüfungsnachweises innerhalb einer angemessenen Frist verlangen. Wird die Prüfung nicht binnen drei Jahren nach dem vorgesehenen Ende des letzten geförderten Vorbereitungslehrgangs erfolgreich abgelegt, ist nach Anhörung der geförderten Person über die Rückzahlung nach Nummer 2 zu entscheiden. Auf Antrag ist die Frist aus einem von der geförderten Person nicht zu vertretenden Grund zu verlängern. Dabei sind insbesondere die in Nummer 2 Satz 4 genannten Unterbrechungen und von der Handwerkskammer vorgegebene Prüfungstermine zu berücksichtigen.",
           "level": 0,
           "listId": "printed-outline",
           "numberingStyle": "decimal",
@@ -350,6 +344,38 @@
       "type": "signature",
       "title": "Der Staatsrat für Wahrheit",
       "text": "Tim Dieter"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sha256": "ef984a81ba46ccfa9bcbd49fa6c9c671822dab7b421d2d18dc5d408893280b1f",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.pdf",
+      "sha256": "708f82ae1474157bd90a8488c19e79b44401080a1e0e7353e758f68c6ff8adac",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 93.html"
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3): Ziffer 11. In Nummer 61 muss es auf Seite 5 in Ziffer V Nummer 3 Satz 3 und Nummer 4 Satz 4 jeweils statt „Nummer 2 Satz 3“ richtig „Nummer 2 Satz 4“ heißen. Die Gültigkeit dieser Fassung beginnt unverändert am 2027-02-01."
     }
   ]
 }

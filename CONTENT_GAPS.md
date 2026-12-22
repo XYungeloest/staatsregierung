@@ -264,14 +264,11 @@ jeweils eine amtliche Berichtigung.
 - **Nr. 4 (FRL Familienstartdarlehen)** — Abschnitt IV vergibt die Nummer 4 zweimal („Laufzeit
   und Tilgung“, „Reduzierung oder Erlass“, S. 4); Abschnitt VI springt von Nummer 5 auf 10 und 11
   (S. 5); V Nummer 2 Buchstabe b verweist auf „III.1.d“, obwohl III nur die Nummern 1 bis 5 ohne
-  Buchstaben hat (Wohnsitzbindung in III Nummer 4); III Nummer 5 lautet „wir nur einmalig
-  gewährt“ (S. 4).
+  Buchstaben hat (Wohnsitzbindung in III Nummer 4).
 - **Nr. 5 (FRL Landesbaukindergeld)** — Abschnitt III vergibt die Nummer 2 zweimal (S. 3),
   in Abschnitt VI fehlt Nummer 6 (S. 5), zwei Abschnitte tragen die Nummer VII (S. 5 und 6). Der
   Verweis in VII Nummer 2 auf „III.3“ (Selbstnutzungsbindung) folgt der Quellzählung; bei
   fortlaufender Zählung wäre es III Nummer 4.
-- **Nr. 6 (VwV Vergesellschaftungswert)** — Abschnitt II Nummer 1 (S. 2)
-  „Wohnvergesellschaftungsgesetzs“.
 - **Nr. 7 (Änderung der Verschlusssachenanweisung)** — Überschrift (S. 2) und Inhaltsverzeichnis
   (S. 1) datieren die Verwaltungsvorschrift „vom 27. März 2026“, die Unterschriftszeile (S. 3)
   „Dresden, den 28. März 2026“, zugleich Ausgabetag. Fassungskennung, Historiendatum,
@@ -279,48 +276,24 @@ jeweils eine amtliche Berichtigung.
   Inkrafttreten (Abschnitt II) liegen am 28. März 2026, der Datierungshinweis der Norm vermerkt die
   Abweichung. Zu Anlage 8 siehe „Inhalte nur als Abbildung“.
 - **Nr. 10 und 11 (Vereinsverbote „Elblandrevolte“ und „Jägertruppe Berlin-Brandenburg“)** —
-  die Amtsbezeichnung im Unterzeichnungsblock lautet „Der Staatsminister für Rechtstaatlichkeit
-  und für die Angelgenheiten des Staates“; Nummer 1 der Verfügung endet jeweils ohne Schlusspunkt.
-- **Nr. 12 (Aussetzung und Beendigung)** — XIII (S. 10) „Ausnahmen von dieser
-  Verwaltungsvorschrift können durch die Staatsregierung zugelassen, soweit diese
-  Verwaltungsvorschrift nichts anderes bestimmt, werden“ ohne Schlusspunkt; IV Nummer 2 (S. 4)
-  „zu beenden abzuwickeln“; V Nummer 2 (S. 5) „zum nächstmöglichen Zeitpunkt zu ordentlich
-  kündigen“; VII Nummer 2 Buchstabe b (S. 5) „Zurückzunehmen,“.
+  Nummer 1 der Verfügung endet jeweils ohne Schlusspunkt.
+- **Nr. 12 (Aussetzung und Beendigung)** — IV Nummer 2 (S. 4) lautet „zu beenden abzuwickeln“
+  und VII Nummer 2 Buchstabe b (S. 5) „Zurückzunehmen,“.
 - **Nr. 13 (Einsatz von Stroboskoplicht)** — die Überschrift (S. 2) datiert die Vorschrift „vom
-  27. Mai 2026“, Inhaltsverzeichnis (S. 1) und Unterschriftszeile den 19. Mai 2026; I Nummer 1
-  „Filmautnahmen“, I Nummer 2 endet „… ist, unterlassen.“ ohne „zu“.
-- **Nr. 14 (VwV Stundentafeln POS und Änderung der VwV Stundentafeln)** — das Inhaltsverzeichnis
-  (S. 1) nennt „… zur Änderung der VwV Stundentafel“, die Überschrift (S. 6) „… Stundentafeln“;
-  Titel und Verkündungseintrag folgen der Überschrift, die Abschnittsüberschrift „I. Änderung VwV
+  27. Mai 2026“, Inhaltsverzeichnis (S. 1) und Unterschriftszeile den 19. Mai 2026.
+- **Nr. 14 (VwV Stundentafeln POS und Änderung der VwV Stundentafeln)** — die Abschnittsüberschrift „I. Änderung VwV
   Stundentafel“ bleibt wörtlich. Die Neufassungen der Ziffern I und II der VwV Stundentafeln
   (S. 6–7) enden ohne Schlusspunkt; quellentreu gespeichert. Der Hinweis zu Anlage 1 der VwV Stundentafeln POS nennt
   „ESP“, die Tabelle „Einführung in die soziale Marktwirtschaft (ESM)“; Ziffer III Nummer 2 nennt
   „Deutsche Literatur und Sprache“, die Anlage „Deutsche Sprache und Literatur (DSL)“ (S. 3–5).
   Zur Außerkraftsetzung von Ziffer III siehe „Redaktionsentscheidungen zu Änderungsbefehlen“.
-- **Nr. 17 und 21 (VwV Ethik, Religion und Weltanschauung; VwV EOS-Abitur)** — Abschnitt X
-  Nummer 1 (Nr. 17 S. 5, Nr. 21 S. 6) datiert die Verordnung zur Bereinigung des
-  allgemeinbildenden Schulordnungsrechts auf den 15. August 2026; sie ist vom 16. August 2026
-  (OGVBl. 2026 Nr. 67).
-- **Nr. 31 (ÄndVwV Radfahrausbildung)** — Überschrift (S. 2) und Inhaltsverzeichnis (S. 1)
-  lauten „… zur Änderung der Gemeinsame Verwaltungsvorschrift über die Durchführung der
-  Radfahrausbildung“; die geänderte Vorschrift heißt „Gemeinsame Verwaltungsvorschrift … über die
-  Verkehrserziehung (VwV Radfahrausbildung)“. Das Änderungsziel ist über das Eingangsrecht
-  eindeutig.
 - **Nr. 48 bis 52 und 55 (Ausgaben vom 16. Dezember 2026)** — Inhaltsverzeichnis und
   Dokumenttitel tragen Zusätze wie „mit Meldebogen und Abschlagsantrag“, „mit Gesellschaftsvertrag
   und Gründungsvollmacht“ oder „mit Auswahlbogen und Musterfranchisevertrag“, die Überschriften
   der Bekanntmachungen nicht; Nr. 50 nennt im Inhaltsverzeichnis den Langtitel des Gesetzes. Der
   Normtitel folgt der Überschrift.
-- **Nr. 49, 51, 54 und 55 (Muster der HO Gastronomie)** — Nr. 49 Abschnitt I (S. 2) spricht von
-  einem Angebot „für alle acht Bezirke“; seit 1. August 2026 bestehen vierzehn Bezirke. Die
-  Vertragsmuster nennen für die erst zu gründende HO Gastronomie GmbH bereits „Amtsgericht
-  Dresden, HRB 104026“ (Nr. 51 S. 7, Nr. 54 S. 8, Nr. 55 S. 7) und eine Geschäftsanschrift (Nr. 51
-  S. 8), für die Handelsorganisation Ost GmbH „HRB 81026“ (Nr. 49 S. 3, Nr. 51 S. 5); eine
-  Eintragung ist nicht belegt. Nr. 51 Abschnitt I Nummer 1 (S. 2) adressiert eine
+- **Nr. 51 (HO-Bewirtschaftungserlass)** — Abschnitt I Nummer 1 (S. 2) adressiert eine
   „Vermögensverwaltung im Geschäftsbereich Überfluss“, die nirgends eingerichtet ist.
-- **Nr. 50 (VwV SysGastVergG)** — Anlage 8 Nummer 2 Satz 2 (S. 10) „Für die Höhe der
-  Entschädigung ist gesondert aufzunehmen.“ ohne Bezugswort; gemeint ist die folgende Belehrung über
-  den ordentlichen Rechtsweg.
 - **Nr. 54 (FRL HO-Gastronomie)** — Ziffer IV (S. 4) begrenzt in Nummer 1 und 2 „je
   Betriebsstätte“, in Nummer 3 „je Standort“.
 - **Nr. 55 (Franchiseordnung Fresswürfel)** — der Mustervertrag spricht vom „Betriebshandbuch“
@@ -330,34 +303,14 @@ jeweils eine amtliche Berichtigung.
   die gemeinte Stelle. Die neu gefasste Ziffer VII Nummer 3 trägt anders als die übrigen Nummern
   kein Stichwort „Antragsverfahren:“. Der Titel der Richtlinie nennt weiterhin das „Ostdeutsche
   Staatsministerium für Wirtschaft, Arbeit und Verkehr“.
-- **Nr. 61 (Förderrichtlinie Meisterkredit)** — Ziffer V Nummer 3 Satz 3 und Nummer 4 Satz 4
-  (S. 5) verweisen auf „Nummer 2 Satz 3“; die anerkannten Unterbrechungen stehen in Nummer 2
-  Satz 4.
 - **Nr. 65 (Antragsvordrucke Selbständigenhilfe)** — die Vordrucke verwenden die Paarformen
   „Ärztin, Arzt“ und „Ärztin oder Arzt“ (S. 4 und 7) neben „Kontoinhaber:in“.
-- **Nr. 66 (Verfahren der Mittelstandsförderung)** — der Mustervertrag (Anlage 7, S. 9) verweist in
-  § 4 Nummer 3 auf „Absatz 2“; § 4 ist in Nummern gegliedert, gemeint ist Nummer 2. Das
-  Ankreuzfeld in § 1 (S. 7) nennt ein „Meisterdarlehen“, Richtlinie und Anlage 8 den
-  „Meisterkredit“.
 - **Nr. 68 (Satzung der Landesenergiewerke Ost)** — die Bekanntmachung nennt weder das
   beschließende Organ noch den Tag des Satzungsbeschlusses. Eingangsformel und Unterschrift
   nennen nur den Vorstand. Die Bekanntmachung enthält keine Urkundendaten zur gesonderten
   Genehmigung nach § 9 Absatz 2 des Landesenergiewerke-Gesetzes.
-- **Nr. 70 (Hinweise zur Dienstrechtsneuordnung)** — Abschnitt II Absatz 3 (S. 3) zitiert § 5a
-  ohne Gesetzesbezeichnung (gemeint: Ostdeutsches Beamtengesetz); Abschnitt III nennt Anlage 3
-  „Niederschrift über die Vereidigung oder das Gelöbnis“, die Anlage ist „Niederschrift über die
-  Verpflichtung“ überschrieben.
-- **Nr. 71 und 72 (Beihilfe- und Bezügehinweise 2027)** — Nr. 71 Abschnitt II (S. 3) nennt die
-  Belastungsgrenze von 1,5 Prozent nur für „Personen im Ruhestand“; § 80 Absatz 12 OstBG erfasst
-  alle Versorgungsempfänger:innen. Nr. 72 Abschnitt I (S. 2) nennt nur den für Januar vorgesehenen
-  Stufenaufstieg; nach § 94a Absatz 2 OstBesG entfallen alle ab 1. Januar 2027 vorgesehenen
-  Stufenaufstiege. Anlage 1 der Nr. 72 ist „zu Ziffer III“ überschrieben, betrifft aber Ziffer I.
-- **Nr. 77 (Ausgabe des Teilhabepasses Ost)** — Nummer 4 (S. 3) verpflichtet „Beratungsstellen“;
-  gemeint sind die Familienservicestellen nach § 6 OstTeilhG. Nummer 3 nennt eine „zuständige
-  Kulturpassstelle“, die weder gesetzlich noch durch Verordnung bestimmt ist.
-- **Nr. 78 (Abrechnungsmuster des Verkehrsverbundes)** — Nummer 4 (S. 3) verlangt zusätzlich
-  „Jahresnachweise der Verkehrsunternehmen“, die § 7 Absatz 1 der Ostticket-Ausgleichsverordnung
-  nicht nennt.
+- **Nr. 77 (Teilhabepass Ost)** — die nach § 9 des Kulturpassgesetzes durch Rechtsverordnung
+  zu bestimmende Behörde ist im Bestand noch nicht benannt (Nr. 96 Nummer 1).
 - **Nr. 81 (GO Beschwerdestelle)** — § 8 Satz 2 (S. 4) setzt die bisherige Geschäftsordnung ohne
   Datum und Fundstelle außer Kraft; sie ist nicht veröffentlicht. Die Unterzeichnung nennt nur die
   Funktion „Die Leitung …“.
@@ -564,18 +517,6 @@ kennt:
   Bereinigungsverordnung); die Seitenangabe „S. 26“ stammt aus dem Vollzitat der nicht amtlichen
   Markdown-Lesefassung `OGVBl. 2024 Nr. 2 S. 2.md`. Die Fundstelle OGVBl. 2024 Nr. II S. 2 führen
   nur Fassung, Historie, Änderungsdatensatz und Verkündungsdatensatz.
-
-## Bekanntmachungen zur Interflug (StAnzO. 2026 Nr. 39 und 40)
-
-- **Bekanntmachung des Staatsrates über die Bestellung des Gründungsvorstandes der Interflug
-  (StAnzO. 2026 Nr. 39)** — die maßgebliche Ausgabe stützt die Bekanntmachung in der
-  Eingangsformel auf „§ 23 Abs. 3 und 4 und § 14 Abs. 2.“ des Interflug-Gesetzes. Im Text nennt
-  sie für die Aufgaben des Gründungsvorstandes weiterhin „§ 24 Absatz 4“ und für die Bestellung
-  des ersten Vorstandes „§ 10 Absatz 2 des Interflug-Gesetzes“. Im verkündeten Interflug-Gesetz
-  (OGVBl. 2026 Nr. 74) regelt § 23 Absatz 4 die Aufgaben des Gründungsvorstandes und § 14
-  Absatz 2 die Bestellung des Vorstandes durch den Verwaltungsrat; § 24 existiert nicht, § 10
-  betrifft das betriebsnotwendige Vermögen. Der Wortlaut wird unverändert wiedergegeben; die
-  Abweichung ist im Datierungshinweis der Norm dokumentiert. HTML und PDF stimmen überein.
 
 ## Vereinsverbote vom 28. Oktober 2026 (StAnzO. 2026 Nr. 46 und 47)
 

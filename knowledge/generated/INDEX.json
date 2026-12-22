@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22",
   "editorialAsOf": "2026-12-22",
-  "count": 3293,
+  "count": 3316,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -3234,6 +3234,95 @@
       ],
       "validFrom": "2026-12-21",
       "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-92-promulgated",
+      "title": "Bekanntmachung des Staatspräsidenten über die Indienststellung der Ehrenkompanie und des Staatsmusikkorps sowie die öffentlichen Wachaufzüge in Dresden",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-22",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Einführungsplan für die Wachablösung in Dresden"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": "2026-12-22",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-93-promulgated",
+      "title": "Berichtigung verschiedener Veröffentlichungen im Staatsanzeiger",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Berichtigung von 16 Staatsanzeigerausgaben"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": "2026-12-22",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-94-promulgated",
+      "title": "Bekanntmachung des Staatsrates für Überfluss zur Klarstellung des Gründungsauftrags der HO Gastronomie GmbH",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-22",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Klarstellung zum Auftrag der HO Gastronomie"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": "2026-12-22",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-95-promulgated",
+      "title": "Bekanntmachung des Staatsrates für Überfluss zur Belastungsgrenze bei der Beihilfe und zur Feststellung der Besoldungsstufe",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Beihilfegrenze und Stufenfeststellung ab 2027"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": "2026-12-22",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-96-promulgated",
+      "title": "Bekanntmachung der Staatsrätin für Liebe zur Änderung der Hinweise zum Teilhabepass Ost",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Änderung der Hinweise zum Teilhabepass"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": "2026-12-22",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-97-promulgated",
+      "title": "Bekanntmachung des Staatssekretariats für Mobilität und regionale Entwicklung zur Änderung der Abrechnungsmuster des Ostdeutschen Verkehrsverbundes",
+      "type": "timeline-event",
+      "effectiveDate": "2027-01-01",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Änderung der Abrechnungsmuster des Verkehrsverbundes"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": "2026-12-22",
       "target": "knowledge/timeline.json"
     },
     {
@@ -41268,10 +41357,10 @@
       "tags": [
         "staatsprotokollordnung",
         "Anlage § 24 Absatz 1 und § 25",
-        "vollzug",
+        "information",
         "bekanntmachung"
       ],
-      "status": "offen",
+      "status": "erfuellt",
       "validFrom": "2026-12-22",
       "validTo": null,
       "deadlineDate": null,
@@ -41462,6 +41551,74 @@
       "validFrom": "2026-12-21",
       "validTo": null,
       "deadlineDate": "2026-12-22",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-92-kalender",
+      "type": "implementation-mandate",
+      "title": "Bestätigte Termine, barrierefreie Zugänge und Änderungen im Veranstaltungskalender veröffentlichen. Kurzfristige Ausfälle zusätzlich am Wachort bekannt geben.",
+      "aliases": [],
+      "tags": [
+        "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+        "Abschnitt V, letzter Absatz",
+        "vollzug",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-92-stufen",
+      "type": "implementation-mandate",
+      "title": "Die Indienststellung in Dresden ist für den 18. März 2027, die erste Wachablösung für den 20. März jeweils um 12 Uhr vorgesehen. Die Ehrenposten sollen samstags von 11.30 bis 12.30 Uhr stehen. Bis einschließlich 26. Juni ist die einfache Form vorgesehen, ab 3. Juli am ersten Samstag jedes Monats der Große Wachaufzug mit Platzkonzert, sonst die einfache Form. Wachaufzüge und Platzkonzerte sind kostenlos und ohne Anmeldung zugänglich.",
+      "aliases": [],
+      "tags": [
+        "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+        "Abschnitte I bis V",
+        "information",
+        "vollzug"
+      ],
+      "status": "termin",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-92-verschiebung",
+      "type": "implementation-mandate",
+      "title": "Den neuen Termin im Staatsanzeiger bekannt machen. Die zuletzt freigegebene Form bleibt bis zum Beginn der neuen Stufe bestehen.",
+      "aliases": [],
+      "tags": [
+        "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+        "Abschnitt V, letzter Absatz",
+        "vollzug",
+        "bekanntmachung"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-92-zapfenstreich",
+      "type": "implementation-mandate",
+      "title": "Über den einzelnen Anlass eines Großen Zapfenstreichs entscheiden.",
+      "aliases": [],
+      "tags": [
+        "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+        "Abschnitt IV",
+        "vollzug",
+        "beschluss"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
     },
     {
@@ -49902,6 +50059,54 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-stanzo-2026-04",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 4",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-03-06",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-06",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 6",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-03-24",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-10",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 10",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-04-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-11",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 11",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-04-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-stanzo-2026-12",
       "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 12",
       "type": "source",
@@ -49912,6 +50117,30 @@
         "government"
       ],
       "validFrom": "2026-05-07",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-13",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 13",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-05-27",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-14",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 14",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-07-13",
       "validTo": null,
       "target": "knowledge/sources.json"
     },
@@ -50931,6 +51160,78 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-stanzo-2026-92",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 92",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-93",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 93",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-94",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 94",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-95",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 95",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-96",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 96",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-97",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 97",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-steelworks-valuation-2026-03-14",
       "title": "Unverbindliche Preisvorstellung Stahlwerk Eisenhüttenstadt",
       "type": "source",
@@ -51169,6 +51470,20 @@
       "validFrom": "2026-07-21",
       "validTo": null,
       "target": "knowledge/sources.json"
+    },
+    {
+      "id": "state-beihilfe-besoldungsstufe-2027",
+      "title": "Beihilfe und Besoldungsstufen zum Jahreswechsel",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "law",
+        "Beihilfe",
+        "Besoldung"
+      ],
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
     },
     {
       "id": "state-current-constitution",

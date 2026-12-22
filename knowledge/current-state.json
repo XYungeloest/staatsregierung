@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "editorialDateSourceId": "source-editorial-config",
   "sections": [
     {
@@ -8,7 +8,7 @@
       "status": "derived",
       "validFrom": "2023-12-01",
       "validTo": null,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-22",
       "summary": "Der öffentlich belegte Ausgangsbestand umfasst 666 Positionszeilen, darunter 217 unmittelbare und 449 mittelbare oder tieferliegende Positionen. Seitdem wurden bis zum 25. August 2026 neun gesamtostdeutsche Rechtsträger und zwei Sondervermögen neu errichtet; MDR und rbb gingen am 1. Mai 2026 durch Gesamtrechtsnachfolge im Ostdeutschen Fernsehfunk auf. Die am 2. September 2026 kraft Gesetzes in Gemeineigentum überführten Geschäftsanteile der Zinnwald Lithium GmbH sind seit 15. Oktober 2026 unentgeltlich auf die Ostdeutschen Rohstoffwerke übergegangen und werden unmittelbar von ihnen gehalten (§ 10 Absatz 1 ORWG, § 5 Absatz 1 ZinnVG); eine Festsetzung der Entschädigung durch Bescheid nach § 7 ZinnVG ist nicht belegt. Seit 3. September 2026 besteht die Interflug, seit 12. September 2026 der Landesbodenfonds Ostdeutschland und seit 15. Oktober 2026 die Ostdeutschen Rohstoffwerke mit Sitz in Freiberg als Anstalten des öffentlichen Rechts. Der 50Hertz-Erwerb ist noch nicht als vollzogen belegt. Der Zukunfts- und Generationenfonds Ost und der Versorgungsfonds Ost sind seit 15. Oktober gesetzlich errichtete, nicht rechtsfähige Sondervermögen. Am 16. Dezember 2026 hat das Staatssekretariat der Finanzen für den Versorgungsfonds Ost Einrichtung, Zuführungen und Anlagerichtlinien geregelt und für den Zukunfts- und Generationenfonds Ost einen öffentlichen Anlageauftrag erteilt; beide gelten ab 17. Dezember 2026, die operative Vermögensanlage liegt bei der Landesbank an der Elbe. Kontoeröffnung, Depoteinrichtung und Zuführungen sind nicht belegt. Das Amtsgericht Leipzig hat die Ostdeutsche Energiegesellschaft mbH am 17. Dezember 2026 unter HRB 90270 eingetragen. Die Landesenergiewerke Ost halten den einzigen Geschäftsanteil von 1.000.000 Euro.",
       "sourceRefs": [
         {
@@ -60,6 +60,11 @@
           "sourceId": "source-stanzo-2026-86",
           "locator": "S. 2 und Anlage §§ 1 bis 3",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-94",
+          "locator": "S. 2, Nummern 1 und 2",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -89,9 +94,16 @@
       ],
       "notes": [
         "Die Positionszeilen sind wegen Mehrländerpositionen und Beteiligungsketten nicht mit der Zahl unterschiedlicher Rechtsträger gleichzusetzen.",
-        "Der vollständige maschinenprüfbare Bestand steht in knowledge/holding-positions.json."
+        "Der vollständige maschinenprüfbare Bestand steht in knowledge/holding-positions.json.",
+        "Registerangaben in den Mustern zu StAnzO. 2026 Nr. 49, 51, 54 und 55 belegen weder eine Eintragung noch Vertretungsverhältnisse. Aus ihnen ergibt sich keine neue Beteiligung."
       ],
-      "holdingInventory": "knowledge/holding-positions.json"
+      "holdingInventory": "knowledge/holding-positions.json",
+      "normRefs": [
+        {
+          "normSlug": "klarstellung-gruendungsauftrag-ho-gastronomie",
+          "versionId": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "state-current-public-mobility-program-2026",
@@ -99,7 +111,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-08-23",
       "validTo": null,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-22",
       "summary": "Das Ost-Ticket kostet rückwirkend seit 1. August 2026 monatlich 15 Euro. Seit 1. September gelten ein sozialer Nulltarif, grundsätzlich kostenfreie Fahrradmitnahme und verbindliche Anschlussstandards; die Betriebsgrundsätze der Ostdeutschen Eisenbahn sowie Landesnetz Ost und Ostdeutschlandtakt gelten seit 24. August.",
       "sourceRefs": [
         {
@@ -131,6 +143,11 @@
           "sourceId": "source-stanzo-2026-78",
           "locator": "Nummern 1 bis 4, Anlage",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-97",
+          "locator": "S. 2, Neufassung der Nummer 4 Satz 2 und Anwendungshinweise",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -148,7 +165,8 @@
       ],
       "notes": [
         "Die konkret für die IC-/ICE-Anerkennung freigegebenen Verbindungen und Bedingungen werden gesondert veröffentlicht; vorgeschlagene Reaktivierungen sind damit nicht als bestellt oder in Betrieb belegt.",
-        "Ab 1. Januar 2027 trägt der Freistaat die tarifbedingte Unterdeckung beim Ost-Ticket und bei den Tarifen nach § 4a Absatz 2 des Ostdeutschen Personennahverkehrsgesetzes über monatliche Abschläge nach der Ostticket-Ausgleichsverordnung (OGVBl. 2026 Nr. 117, §§ 3 und 4); die Abrechnungsmuster sind in StAnzO. 2026 Nr. 78 bekannt gemacht. Ein verkündeter Haushaltsansatz für den Ausgleich ist nicht belegt."
+        "Ab 1. Januar 2027 trägt der Freistaat die tarifbedingte Unterdeckung beim Ost-Ticket und bei den Tarifen nach § 4a Absatz 2 des Ostdeutschen Personennahverkehrsgesetzes über monatliche Abschläge nach der Ostticket-Ausgleichsverordnung (OGVBl. 2026 Nr. 117, §§ 3 und 4); die Abrechnungsmuster sind in StAnzO. 2026 Nr. 78 bekannt gemacht. Ein verkündeter Haushaltsansatz für den Ausgleich ist nicht belegt.",
+        "Ab 1. Januar 2027 genügen zur Jahresabrechnung nach § 7 Absatz 1 der Ostticket-Ausgleichsverordnung die Abrechnungen nach § 1, die verwendeten Verteilungsschlüssel, die Berechnung der Grundumlage sowie eine Übersicht über geleistete Abschläge und ausstehende Erstattungen Dritter. Zusätzliche Jahresnachweise der Verkehrsunternehmen entfallen. Für 2027 bleibt der 30. Juni 2028 der Abgabetermin."
       ],
       "normRefs": [
         {
@@ -171,7 +189,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-03",
       "validTo": null,
-      "asOf": "2026-11-13",
+      "asOf": "2026-12-22",
       "summary": "Die Interflug besteht seit 3. September 2026 als Anstalt des öffentlichen Rechts. Der Gründungsvorstand (Joachim Hunold als Vorsitzender, Ralf Teckentrup, Klaus Wowereit) ist mit Wirkung vom 3. September 2026 bestellt und hat die Liefer- und Umrüstungsverträge für die Anfangsflotte aus zehn Löschflugzeugen abgeschlossen; das Beschaffungsprogramm umfasst bis zu 105,5 Millionen Euro. Die Zustimmung des Verwaltungsrates ist belegt; seine personelle Zusammensetzung, der Amtsantritt eines regulären Vorstandes sowie die Auslieferung und Einsatzbereitschaft der Flugzeuge sind noch nicht belegt. Nach § 23 des Interflug-Gesetzes waren die sechs Mitglieder des ersten Verwaltungsrates nach § 12 Absatz 2 Nummern 1 bis 6 innerhalb eines Monats nach Inkrafttreten, also bis zum 3. Oktober 2026, vom Staatsrat zu bestellen; eine Bekanntmachung der Bestellungen liegt nicht vor. Seit 15. Oktober 2026 besteht der Verwaltungsrat aus neun Mitgliedern, davon drei von den Beschäftigten gewählt (§ 12 Absätze 1 und 2 Nummer 7); diese Wahl ist unverzüglich nach Aufnahme eines regulären Beschäftigtenbestandes durchzuführen (§ 23 Absatz 2). Der erste Verwaltungsrat beschließt die Satzung spätestens drei Monate nach seiner konstituierenden Sitzung, und die Amtszeit des Gründungsvorstandes endet spätestens mit Ablauf des 3. März 2027.",
       "sourceRefs": [
         {
@@ -198,6 +216,11 @@
           "sourceId": "source-ogvbl-2026-79",
           "locator": "Artikel 10",
           "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-93",
+          "locator": "S. 2–3, Ziffern 1 bis 14",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -215,7 +238,7 @@
         "public-economy"
       ],
       "notes": [
-        "Die Bekanntmachung über den Gründungsvorstand stützt sich in der Eingangsformel auf § 23 Absatz 3 und 4 und § 14 Absatz 2 des Interflug-Gesetzes; im Text verweist sie weiterhin auf § 24 Absatz 4 und § 10 Absatz 2, die im verkündeten Gesetz § 23 Absatz 4 und § 14 Absatz 2 entsprechen. Der Wortlaut wird nicht redaktionell angepasst."
+        "Die Berichtigung in StAnzO. 2026 Nr. 93 Ziffer 9 verweist für die Aufgaben des Gründungsvorstands auf § 23 Absatz 4, für die Bestellung des ersten Vorstands auf § 14 Absatz 2 des Interflug-Gesetzes."
       ],
       "normRefs": [
         {
@@ -229,6 +252,10 @@
         {
           "normSlug": "bekanntmachung-beschaffung-anfangsflotte-interflug",
           "versionId": "2026-09-03"
+        },
+        {
+          "normSlug": "berichtigung-staatsanzeiger-2026",
+          "versionId": "2026-12-22"
         }
       ]
     },
@@ -1430,10 +1457,10 @@
       "id": "state-sicherheitsreform-2026",
       "title": "Verkündete Sicherheitsreform vom 13. November 2026",
       "status": "confirmed-primary",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "validFrom": "2026-11-13",
       "validTo": null,
-      "summary": "Seit dem 14. November 2026 gelten die Terrorismusabwehr-Novelle und § 3 Absatz 2 des KRITIS-Gesetzes. Am 1. Dezember traten die Neufassung des Polizeivollzugsdienstgesetzes, die Organisation der Volkspolizei neben der Kasernierten Grenzpolizei und die Vorschriften zur Fortführung der Beschwerdestelle in Kraft. Das Landesamt für Staatsschutz tritt am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform. Am 16. Dezember 2026 wurden die Ostdeutsche KRITIS-Verordnung, die ab 17. Dezember 2026 kritische Infrastrukturen nach Anlagenarten und Schwellenwerten bestimmt, und die Volkspolizei-Erreichbarkeitsverordnung, die ab 1. Januar 2027 Mindeststandards der Erreichbarkeit der Volkspolizei festlegt, verkündet. Ab 17. Dezember 2026 sind die kriminalistisch ausgebildeten Beschäftigten des Ermittlungsdienstes der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle nach Maßgabe der Beschwerdestellen-Ermittlungspersonenverordnung Ermittlungspersonen der Staatsanwaltschaft; die Staatsanwaltschaften beauftragen sie in den Fällen des § 9 Absatz 1 des Polizeibeschwerdestellengesetzes vorrangig. Die Erstbestimmung vom 17. Dezember 2026 zieht keine Betreiberpflichten vor. Die §§ 4 bis 14 OstKRITISG gelten ab 1. Januar 2027. Ab dann führt die Zentrale KRITIS-Stelle das nicht öffentliche Register. Die ersten Registrierungsangaben sind bis 17. März 2027 zu übermitteln. Die erste regelmäßige Neubewertung erfolgt am 1. April 2027. Für den bis Ende 2026 bestimmten Bestand sind Risikoanalyse und Resilienzplan bis 30. Juni 2027 zu erstellen. Die Staatsprotokollordnung und die Verwaltungsvorschrift über den Ehren- und Musikdienst sind bekannt gemacht. Ab 22. Dezember ist Vorbereitung zulässig. Die Verordnung für den regulären Dienst ist noch nicht belegt.",
+      "summary": "Seit dem 14. November 2026 gelten die Terrorismusabwehr-Novelle und § 3 Absatz 2 des KRITIS-Gesetzes. Am 1. Dezember traten die Neufassung des Polizeivollzugsdienstgesetzes, die Organisation der Volkspolizei neben der Kasernierten Grenzpolizei und die Vorschriften zur Fortführung der Beschwerdestelle in Kraft. Das Landesamt für Staatsschutz tritt am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform. Am 16. Dezember 2026 wurden die Ostdeutsche KRITIS-Verordnung, die ab 17. Dezember 2026 kritische Infrastrukturen nach Anlagenarten und Schwellenwerten bestimmt, und die Volkspolizei-Erreichbarkeitsverordnung, die ab 1. Januar 2027 Mindeststandards der Erreichbarkeit der Volkspolizei festlegt, verkündet. Ab 17. Dezember 2026 sind die kriminalistisch ausgebildeten Beschäftigten des Ermittlungsdienstes der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle nach Maßgabe der Beschwerdestellen-Ermittlungspersonenverordnung Ermittlungspersonen der Staatsanwaltschaft; die Staatsanwaltschaften beauftragen sie in den Fällen des § 9 Absatz 1 des Polizeibeschwerdestellengesetzes vorrangig. Die Erstbestimmung vom 17. Dezember 2026 zieht keine Betreiberpflichten vor. Die §§ 4 bis 14 OstKRITISG gelten ab 1. Januar 2027. Ab dann führt die Zentrale KRITIS-Stelle das nicht öffentliche Register. Die ersten Registrierungsangaben sind bis 17. März 2027 zu übermitteln. Die erste regelmäßige Neubewertung erfolgt am 1. April 2027. Für den bis Ende 2026 bestimmten Bestand sind Risikoanalyse und Resilienzplan bis 30. Juni 2027 zu erstellen. Die Staatsprotokollordnung und die Verwaltungsvorschrift über den Ehren- und Musikdienst sind bekannt gemacht. Ab 22. Dezember ist Vorbereitung zulässig. Die Verordnung für den regulären Dienst ist noch nicht belegt. Der Einführungsplan vom 22. Dezember 2026 steht unter dem Vorbehalt der Verordnung und der Freigabe jeder Stufe.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-85",
@@ -1564,6 +1591,11 @@
           "sourceId": "source-stanzo-2026-89",
           "locator": "S. 2",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-92",
+          "locator": "S. 2–3, Abschnitte I bis V",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1585,7 +1617,8 @@
         "Keine der Ausgaben bezeichnet sich als besonderes Gesetz nach Artikel 74a; mangels Beschlussunterlagen ist die Zweidrittelmehrheit nicht belegt.",
         "Die VwV Ausstattung Volkspolizei legt ab 17. Dezember 2026 Mindeststandards und Ersatzfristen für die Ausstattung fest (§ 14 Absatz 2 Volkspolizeiorganisationsgesetz; StAnzO. 2026 Nr. 76).",
         "Die VwV Einsatzstatistik regelt ab 17. Dezember 2026 die jährliche, nicht personenbezogene Statistik an die Beschwerdestelle; die erste Übermittlung erfasst nur Dezember 2026 und ist bis 31. Januar 2027 vorzunehmen (StAnzO. 2026 Nr. 79).",
-        "Die Beschwerdestelle hat sich am 16. Dezember 2026 eine Geschäftsordnung gegeben, die ab 17. Dezember 2026 gilt und die bisherige, nicht veröffentlichte Geschäftsordnung ablöst (StAnzO. 2026 Nr. 81, § 8)."
+        "Die Beschwerdestelle hat sich am 16. Dezember 2026 eine Geschäftsordnung gegeben, die ab 17. Dezember 2026 gilt und die bisherige, nicht veröffentlichte Geschäftsordnung ablöst (StAnzO. 2026 Nr. 81, § 8).",
+        "Die Indienststellung in Dresden ist für den 18. März 2027, die erste Wachablösung für den 20. März jeweils um 12 Uhr vorgesehen. Die Ehrenposten sollen samstags von 11.30 bis 12.30 Uhr stehen. Bis einschließlich 26. Juni ist die einfache Form vorgesehen, ab 3. Juli am ersten Samstag jedes Monats der Große Wachaufzug mit Platzkonzert, sonst die einfache Form. Wachaufzüge und Platzkonzerte sind kostenlos und ohne Anmeldung zugänglich. Erst nach Inkrafttreten der Ehren- und Musikdienstverordnung und Freigabe der jeweiligen Stufe kann der Dienst beginnen. Bei Verschiebung gilt die letzte freigegebene Form weiter. Ein Großer Zapfenstreich setzt frühestens ab 1. Oktober 2027 die Einführung der Dienstfassungen und einen Einzelbeschluss des Staatsrates voraus."
       ],
       "normRefs": [
         {
@@ -1599,6 +1632,10 @@
         {
           "normSlug": "bekanntmachung-kritis-erstbestimmung",
           "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+          "versionId": "2026-12-22"
         }
       ]
     },
@@ -1645,6 +1682,64 @@
         {
           "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
           "versionId": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "state-beihilfe-besoldungsstufe-2027",
+      "title": "Beihilfe und Besoldungsstufen zum Jahreswechsel",
+      "status": "confirmed-primary",
+      "asOf": "2026-12-22",
+      "validFrom": "2026-12-22",
+      "validTo": null,
+      "summary": "Ab 1. Januar 2027 gilt die Klarstellung zu Beihilfe und Besoldung. Für beihilfeberechtigte Versorgungsempfänger:innen einschließlich Hinterbliebener mit Versorgungsbezügen liegt die jährliche Grenze bei 1,5 Prozent der Bruttoversorgungsbezüge. Für aktive Beamt:innen gelten 2 Prozent der Bruttodienstbezüge. In der Besoldungsordnung A zählt die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Alle späteren zeitabhängigen Aufstiege entfallen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-95",
+          "locator": "S. 2, Nummern 1 und 2",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-71",
+          "locator": "Abschnitt II",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-72",
+          "locator": "Abschnitt I und Anlage 1",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-93",
+          "locator": "Ziffer 14",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "event-stanzo-2026-95-promulgated",
+        "event-stanzo-2026-93-promulgated",
+        "proceeding-beamtenrecht-vk-08-13"
+      ],
+      "tags": [
+        "law",
+        "Beihilfe",
+        "Besoldung"
+      ],
+      "notes": [
+        "StAnzO. 2026 Nr. 93 Ziffer 14 berichtigt den Bezug in der Überschrift der Anlage 1 der Bezügehinweise auf Ziffer I. Der ursprüngliche Geltungsbeginn bleibt bestehen."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "beihilfehinweise-2027",
+          "versionId": "2026-12-16"
+        },
+        {
+          "normSlug": "bezuegehinweise-2027",
+          "versionId": "2026-12-16"
+        },
+        {
+          "normSlug": "berichtigung-staatsanzeiger-2026",
+          "versionId": "2026-12-22"
         }
       ]
     }

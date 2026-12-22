@@ -168,7 +168,7 @@
         {
           "type": "item",
           "label": "5.",
-          "text": "Kein Antragsteller hat bereits einen vorherigen Antrag gestellt. Das Familienstartdarlehen wir nur einmalig gewährt.",
+          "text": "Kein Antragsteller hat bereits einen vorherigen Antrag gestellt. Das Familienstartdarlehen wird nur einmalig gewährt.",
           "level": 0,
           "listId": "printed-outline",
           "numberingStyle": "decimal",
@@ -478,6 +478,38 @@
           "children": []
         }
       ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sha256": "ef984a81ba46ccfa9bcbd49fa6c9c671822dab7b421d2d18dc5d408893280b1f",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.pdf",
+      "sha256": "708f82ae1474157bd90a8488c19e79b44401080a1e0e7353e758f68c6ff8adac",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 93.html"
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2): Ziffer 1. In Nummer 4 muss es auf Seite 4 in Abschnitt III Nummer 5 statt „wir nur einmalig gewährt“ richtig „wird nur einmalig gewährt“ heißen. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-03-07."
     }
   ]
 }

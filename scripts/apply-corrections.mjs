@@ -3,7 +3,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
-import { applyCorrectionToRecord, loadCorrectionBundles } from './lib/correction-engine.mjs';
+import { applyCorrectionToRecord, correctPublicationTitle, loadCorrectionBundles } from './lib/correction-engine.mjs';
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
@@ -46,6 +46,10 @@ async function applyRecipe({ recipe, correctionMeta, path }, siblingRecipes) {
   if (!result.applied) {
     throw new Error(`${recipe.targetSlug}: Berichtigungswert fehlt und es sind keine anwendbaren Patch-Operationen hinterlegt`);
   }
+  const publicationPath = recipe.publicationTitle
+    ? resolve(ROOT, 'content/verkuendungen', `${recipe.publicationTitle.slug}.json`)
+    : null;
+  const publication = publicationPath ? correctPublicationTitle(await readJson(publicationPath), recipe) : null;
   const [updatedVersion] = result.record.versions;
   const updatedCorrectionMeta = {
     ...correctionMeta,
@@ -59,6 +63,7 @@ async function applyRecipe({ recipe, correctionMeta, path }, siblingRecipes) {
     writeJson(join(targetDirectory, 'history.json'), result.record.history),
     writeJson(join(targetDirectory, 'versions', `${recipe.targetVersionId}.json`), updatedVersion),
     writeJson(join(correctionDirectory, 'meta.json'), updatedCorrectionMeta),
+    ...(publication ? [writeJson(publicationPath, publication)] : []),
   ]);
 }
 

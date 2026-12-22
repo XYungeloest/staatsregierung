@@ -44,7 +44,7 @@
         },
         {
           "type": "paragraphText",
-          "text": "Eine vorübergehende Aufgabe rechtfertigt für sich allein keine Ernennung auf Zeit. § 5a setzt ein Gesetz voraus, das die Aufgabe und die zulässige Dauer ausdrücklich bezeichnet."
+          "text": "Eine vorübergehende Aufgabe rechtfertigt für sich allein keine Ernennung auf Zeit. § 5a des Ostdeutschen Beamtengesetzes setzt ein Gesetz voraus, das die Aufgabe und die zulässige Dauer ausdrücklich bezeichnet."
         }
       ]
     },
@@ -55,7 +55,7 @@
       "children": [
         {
           "type": "paragraphText",
-          "text": "Anlage 1 ist als Einzelblatt je Funktion verwendbar. Anlage 2 dient der Zusammenstellung für den Staatsrat. Anlage 3 gibt die Erklärungen für die Niederschrift über die Vereidigung oder das Gelöbnis wieder. Die Muster begründen keine zusätzlichen Formvorschriften."
+          "text": "Anlage 1 ist als Einzelblatt je Funktion verwendbar. Anlage 2 dient der Zusammenstellung für den Staatsrat. Anlage 3 gibt die Erklärungen für die Niederschrift über die Verpflichtung wieder. Die Muster begründen keine zusätzlichen Formvorschriften."
         }
       ]
     },
@@ -309,6 +309,38 @@
         }
       ],
       "title": "Niederschrift über die Verpflichtung"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sha256": "ef984a81ba46ccfa9bcbd49fa6c9c671822dab7b421d2d18dc5d408893280b1f",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.pdf",
+      "sha256": "708f82ae1474157bd90a8488c19e79b44401080a1e0e7353e758f68c6ff8adac",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 93.html"
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3): Ziffer 13. In Nummer 70 muss es auf Seite 3 in Abschnitt II Absatz 3 statt „§ 5a setzt“ richtig „§ 5a des Ostdeutschen Beamtengesetzes setzt“ und in Abschnitt III statt „Niederschrift über die Vereidigung oder das Gelöbnis“ richtig „Niederschrift über die Verpflichtung“ heißen. Die Gültigkeit dieser Fassung beginnt unverändert am 2026-12-16."
     }
   ]
 }

@@ -23,7 +23,8 @@ const PAGE_FURNITURE_PATTERN = /^(?:Seite\s*\d*|(?:OABl|OGVBl|StAnzO|OVertrBl|GM
 // Ein Seitenverweis auf das Inhaltsverzeichnis ist selbst Normtext. Eine eigene
 // Inhaltsverzeichniszeile und sonstige Einsprengsel bleiben unzulässig.
 export function withoutTocPageReferences(text) {
-  return text.replace(/\bim Inhaltsverzeichnis auf Seite (?=\d)/giu, 'auf Seite ');
+  return text.replace(/\bim Inhaltsverzeichnis auf Seite (?=\d)/giu, 'auf Seite ')
+    .replace(/\b(auf Seite \d+) im Inhaltsverzeichnis(?= (?:beim (?:\p{L}+ )?Eintrag\b|und auf Seite \d+ in der Überschrift\b))/giu, '$1');
 }
 
 const CONTAMINATION_PATTERN = /data:image|;base64,|@font-face|@import\s+url|<style|Inhaltsverzeichnis|Nichtamtliches Inhaltsverzeichnis/iu;

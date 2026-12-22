@@ -1,0 +1,41 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2–3)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    8
+  ],
+  "targetSlug": "aendvwv-radfahrausbildung-2026",
+  "targetVersionId": "2026-09-01",
+  "effectiveDate": "2026-09-01",
+  "changeNote": "Ziffer 8. In Nummer 31 muss es auf Seite 1 im Inhaltsverzeichnis und auf Seite 2 in der Überschrift jeweils statt „zur Änderung der Gemeinsame Verwaltungsvorschrift“ richtig „zur Änderung der Gemeinsamen Verwaltungsvorschrift“ heißen.",
+  "publicationTitle": {
+    "slug": "stanzo-2026-31",
+    "expectedOld": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsame Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
+    "value": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsamen Verwaltungsvorschrift über die Durchführung der Radfahrausbildung"
+  },
+  "metaPatch": {
+    "title": {
+      "expectedOld": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsame Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
+      "value": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsamen Verwaltungsvorschrift über die Durchführung der Radfahrausbildung"
+    }
+  },
+  "operations": [
+    {
+      "op": "renameLaw",
+      "expectedOld": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsame Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
+      "value": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsamen Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 8 (StAnzO. 2026 Nr. 93 S. 2–3)",
+      "effectiveDate": "2026-09-01",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "scope": "title",
+      "equals": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsamen Verwaltungsvorschrift über die Durchführung der Radfahrausbildung"
+    }
+  ]
+}

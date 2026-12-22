@@ -39,6 +39,7 @@ const COMPATIBLE_NORM_TYPES = {
   gesetz: ['gesetz', 'zustimmungsgesetz', 'aenderungsvorschrift'],
   verordnung: ['verordnung', 'aenderungsvorschrift'],
   verwaltungsvorschrift: ['verwaltungsvorschrift', 'aenderungsvorschrift'],
+  bekanntmachung: ['bekanntmachung', 'aenderungsvorschrift'],
   // Ein Änderungsstaatsvertrag wird als Staatsvertrag verkündet und trägt nach der
   // Konsolidierung den Normtyp der Änderungsvorschrift.
   staatsvertrag: ['staatsvertrag', 'aenderungsvorschrift'],
@@ -47,7 +48,9 @@ const COMPATIBLE_NORM_TYPES = {
 export function publicationEntryTypeForNormType(normType, publication = {}) {
   if (normType === 'zustimmungsgesetz') return 'gesetz';
   if (normType === 'aenderungsvorschrift') {
-    if (publication.publication === 'StAnzO.') return 'verwaltungsvorschrift';
+    if (publication.publication === 'StAnzO.') {
+      return /^Bekanntmachung\b/u.test(publication.initialCitation ?? '') ? 'bekanntmachung' : 'verwaltungsvorschrift';
+    }
     if (/^Staatsvertrag\b/u.test(publication.initialCitation ?? '')) return 'staatsvertrag';
     return /^Verordnung\b/u.test(publication.initialCitation ?? '') ? 'verordnung' : 'gesetz';
   }
@@ -76,7 +79,7 @@ const CITATION_LABELS_BY_NORM_TYPE = {
   staatsvertrag: ['Staatsvertrag', 'Übereinkommen', 'Abkommen', 'Vertrag'],
   verwaltungsabkommen: ['Verwaltungsabkommen', 'Abkommen'],
   zustimmungsgesetz: ['Gesetz'],
-  aenderungsvorschrift: ['Gesetz', 'Verordnung', 'Verwaltungsvorschrift', 'Richtlinie', 'Staatsvertrag'],
+  aenderungsvorschrift: ['Gesetz', 'Verordnung', 'Verwaltungsvorschrift', 'Bekanntmachung', 'Richtlinie', 'Staatsvertrag'],
 };
 
 export function citationLabelsForNormType(normType) {

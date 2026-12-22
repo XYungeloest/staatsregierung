@@ -1455,6 +1455,25 @@ test('mehrere Zeichnungen behalten Ort, Behördenzusatz und Ämter in Quellreihe
   assert.throws(() => parse(annex), /Datumszeile/u);
 });
 
+test('Seitenverweise in Berichtigungen bleiben lesbar und verdecken keine Inhaltsverzeichniszeile', () => {
+  const references = [
+    'Im Inhaltsverzeichnis auf Seite 2 wird der Name berichtigt.',
+    'Es muss auf Seite 1 im Inhaltsverzeichnis beim zweiten Eintrag anders heißen.',
+    'Es muss auf Seite 1 im Inhaltsverzeichnis und auf Seite 2 in der Überschrift anders heißen.',
+  ];
+  const parse = (text) => parsePublicationHtml('muster.html', `<html><body>
+    <p>Staatsanzeiger für den Freistaat Ostdeutschland</p><p>Nr. 8</p>
+    <p>Ausgegeben zu Dresden am 22. Juli 2026</p><p>Inhaltsverzeichnis</p>
+    <p>20. Juli 2026 Berichtigung der Prüfregel Seite 2</p>
+    <p>Berichtigung<br>der Prüfregel<br>Vom 20. Juli 2026</p>
+    <p>${text}</p><p>Dresden, den 20. Juli 2026</p></body></html>`);
+  const text = bodyText(parse(references.join(' ')));
+  for (const reference of references) assert.ok(text.includes(reference));
+  for (const prefix of ['', ...references]) {
+    assert.throws(() => parse(prefix + '</p><p>Inhaltsverzeichnis</p><p>Prüfregel Seite 3'), /Inhaltsverzeichnis/u);
+  }
+});
+
 test('Deckblatthülle und Scrollbereich bewahren Gliederung, Tabelle und Zeichnung hinter der Anlage', () => {
   const kopf = '<p>Staatsanzeiger für den Freistaat Ostdeutschland</p><p>Nr. 98</p>' +
     '<p>Ausgegeben zu Dresden am 22. Juli 2026</p><p>Inhaltsverzeichnis</p>' +

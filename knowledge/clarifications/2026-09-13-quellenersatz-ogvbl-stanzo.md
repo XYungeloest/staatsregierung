@@ -53,13 +53,11 @@ Dateien.
 1. **OGVBl. 2026 Nr. 72, Artikel 2 und 3:** § 60a der Landkreisordnung und § 24a der
    Bezirksordnung verweisen „nach § 71b Absatz 2 und 3“, obwohl Artikel 1 die Hinweisgeberstellen
    als § 71h einfügt. Die Verweise bleiben unverändert.
-2. **StAnzO. 2026 Nr. 39:** Die Bekanntmachung nennt im Text weiterhin „§ 24 Absatz 4“ und
-   „§ 10 Absatz 2“ des Interflug-Gesetzes. Der Wortlaut bleibt unverändert.
-3. **OGVBl. 2026 Nr. 64, Artikel 1 Nummer 18 Buchstabe b und Nummer 30:** Die Befehle ersetzen in
+2. **OGVBl. 2026 Nr. 64, Artikel 1 Nummer 18 Buchstabe b und Nummer 30:** Die Befehle ersetzen in
    § 30 Absatz 4 die Wörter „Oberschule oder Gemeinschaftsschule“, die dort nicht stehen, und zielen
    auf § 18 Absatz 3 Satz 3, obwohl § 18 Absatz 3 nur einen Satz hat. Die Schulordnung Förderschulen
    wird ohne Berichtigung nicht konsolidiert.
-4. **Hoheitszeichenverordnung:** Die Quellenfrage zu Artikel 2 Absatz 2 des Besonderen Gesetzes
+3. **Hoheitszeichenverordnung:** Die Quellenfrage zu Artikel 2 Absatz 2 des Besonderen Gesetzes
    zur Neuregelung des Hoheitszeichenrechts (OGVBl. 2026 Nr. 70) ist von diesem Ersatz nicht
    betroffen; die Konsolidierung bleibt gesperrt.
 
