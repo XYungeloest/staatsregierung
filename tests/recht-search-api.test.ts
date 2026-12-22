@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { DatabaseSync } from 'node:sqlite';
 
 import { imZeitraum } from '../apps/recht/src/lib/rechtshinweis.ts';
 import { candidateFilterSql } from '../apps/recht/src/lib/runtime/store.ts';
@@ -117,4 +118,46 @@ test('Datums- und Ausgabensuche respektieren eine ausdrücklich gewählte Fassun
   assert.equal(effectiveVersionScope(searchState({ publicationSources: ['OGVBl.'], publicationYears: ['2099'], publicationIssue: '980' })), 'all');
   assert.equal(effectiveVersionScope(searchState({ versionScope: 'historical' }), true), 'historical');
   assert.equal(effectiveVersionScope(searchState({})), 'current');
+});
+
+test('SQL prüft vollständige Seitenintervalle je Beleg vor Anzahl, Gruppierung und Blätterung', () => {
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(`CREATE TABLE law_norms(id INTEGER PRIMARY KEY);
+      CREATE TABLE law_versions(norm_id INTEGER, publication_source TEXT, publication_year TEXT, publication_ref_json TEXT, temporal_kind TEXT);
+      INSERT INTO law_norms VALUES (1), (2), (3), (4), (5), (6), (7);`);
+    const insert = db.prepare("INSERT INTO law_versions VALUES (?, 'OGVBl.', '2026', ?, ?)");
+    const add = (n: number, ref: object, kind = 'current') => insert.run(n, JSON.stringify({ issue: '909', ...ref }), kind);
+    add(1, { pages: '2–5, 10–23' });
+    add(1, { pages: '6-9', issue: '910' });
+    add(2, { pages: '2 - 23' }, 'future');
+    add(3, { startPage: '12' });
+    add(4, {});
+    add(5, { pages: '12a, unklar, 15–2' });
+    add(6, { pages: '' });
+    add(7, { pages: 'S. 3 bis 5, 12' });
+    for (const free of [true, false]) {
+      const rows = (page: string, scope?: 'future' | 'current', slice = false) => {
+        const q = free ? 'OGVBl. 2026 Nr. 909 S. ' + page : '';
+        const filter = candidateFilterSql({ match: null, limit: 1, offset: 1, includeAmendments: true,
+          plan: buildSearchQueryPlan(searchState({ q })), versionScope: scope,
+          ...(!free ? { publicationIssue: '909', publicationYears: ['2026'], publicationSources: ['OGVBl.'], publicationPage: page } : {}) });
+        const from = ' FROM law_norms n WHERE 1' + filter.sql;
+        const statement = db.prepare('SELECT n.id' + from + ' ORDER BY n.id' + (slice ? ' LIMIT 1 OFFSET 1' : ''));
+        const ids = statement.all(...filter.params).map((r) => r.id);
+        if (!slice) assert.equal(db.prepare('SELECT count(*) AS total' + from).get(...filter.params)?.total, ids.length);
+        return ids;
+      };
+      for (const page of ['2', '4', '5', '10', '12', '23']) assert.ok(rows(page).includes(1), page);
+      for (const page of ['1', '6', '9', '24']) assert.ok(!rows(page).includes(1), page);
+      assert.deepEqual(rows('12'), [1, 2, 3, 7]);
+      assert.deepEqual(rows('12', 'current', true), [3]);
+      assert.deepEqual(rows('12a'), [5]);
+      assert.deepEqual(rows('4', 'current'), [1, 7]);
+      assert.deepEqual(rows('9', 'future'), [2]);
+      for (const page of ['0', 'abc', '-1', '2x', '2.5', '2-']) assert.deepEqual(rows(page), [], page);
+    }
+  } finally {
+    db.close();
+  }
 });

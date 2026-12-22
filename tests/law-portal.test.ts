@@ -1226,3 +1226,17 @@ test('der Spaltenvergleich streicht eine entfallene Überschrift links und zeigt
   // Der geglättete Gesamttext des Eintrags (mit Überschrift) erscheint nicht als eigener Absatz.
   assert.equal(html.match(/Bisherige Voraussetzungen/gu)?.length, 1);
 });
+
+test('Seitenfilter und freie Fundstelle prüfen dieselbe Fassung einschließlich Intervallgrenzen und Lücken', () => {
+  const ref = { publication: 'OGVBl. 2026 Nr. 901', publicationSlug: 'ogvbl-2026-901' };
+  const doc = searchDocument({ ...ref, publicationPage: '2–5, 10–23' });
+  for (const page of [1, 2, 4, 5, 6, 9, 10, 12, 23, 24]) {
+    const expected = [1, 6, 9, 24].includes(page) ? 0 : 1;
+    for (const request of [{ q: ref.publication + ' S. ' + page }, { publicationPage: String(page) }]) {
+      assert.equal(runNormSearch([doc], searchState(request)).length, expected, JSON.stringify(request));
+    }
+  }
+  for (const publicationPage of [undefined, '', '2b', 'XII', '15–2', '2xx', '1 2']) {
+    assert.equal(runNormSearch([searchDocument({ ...ref, publicationPage })], searchState({ publicationPage: '2' })).length, 0);
+  }
+});

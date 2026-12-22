@@ -38,6 +38,9 @@ import {
 } from '@ostrecht/recht-search/search.ts';
 import {
   SEARCH_FACETS,
+  containsPublicationPage,
+  matchesPublicationReference,
+  publicationPageKey,
   groupNormSearchResults,
   planCitationMatch,
   planExcludeMatch,
@@ -396,7 +399,7 @@ export interface SearchCandidateQuery {
   sort?: SortKey;
   /** Ausgabennummer der Fundstelle. */
   publicationIssue?: string;
-  /** Seite der Fundstelle (Teilstring). */
+  /** Einzelne Seite innerhalb der Fundstelle. */
   publicationPage?: string;
   /** Vorschriften einer in der Anfrage zitierten Ausgabe; sie stehen als Direkttreffer vorn. */
   citedSlugs?: string[];
@@ -449,6 +452,40 @@ export function summaryOrderBy(sort: NormSummarySort = 'title'): string {
  */
 function limitsToInventory(query: Pick<NormSummaryQuery, 'types' | 'includeInheritedAmendments'>): boolean {
   return !query.includeInheritedAmendments && !query.types?.includes('aenderungsvorschrift');
+}
+
+/**
+ * Dieselben Intervalle wie in containsPublicationPage. json_quote schützt den Text, json_each
+ * zerlegt nur die kommaseparierten Abschnitte des aktuellen Fassungsbelegs.
+ * Erst nach der Ziffernprüfung in Zahlen umwandeln (SQLite liest sonst „12a“ als 12).
+ */
+function publicationPageSql(page: string, params: Array<string | number>): string {
+  const key = publicationPageKey(page);
+  if (!key) return '0';
+  params.push(key);
+  const numeric = /^\d+$/u.test(key);
+  if (numeric) params.push(Number(key));
+  return `EXISTS (
+    WITH parts(raw) AS (
+      SELECT lower(trim(replace(replace(replace(value, char(160), ' '), char(9), ' '), char(8239), ' ')))
+      FROM json_each('[' || replace(json_quote(CAST(coalesce(
+        json_extract(v.publication_ref_json, '$.pages'),
+        json_extract(v.publication_ref_json, '$.startPage'), ''
+      ) AS TEXT)), ',', '","') || ']')
+    ), pages(label) AS (
+      SELECT replace(replace(replace(
+        CASE WHEN raw LIKE 's.%' THEN trim(substr(raw, 3)) ELSE raw END,
+        '–', '-'), '—', '-'), ' bis ', '-') FROM parts
+    ), bounds(label, first, last) AS (
+      SELECT label, trim(substr(label, 1, instr(label, '-') - 1)), trim(substr(label, instr(label, '-') + 1))
+      FROM pages
+    )
+    SELECT 1 FROM bounds WHERE label = ?${numeric ? ` OR (
+      first GLOB '[1-9]*' AND first NOT GLOB '*[^0-9]*'
+      AND last GLOB '[1-9]*' AND last NOT GLOB '*[^0-9]*'
+      AND ? BETWEEN CAST(first AS INTEGER) AND CAST(last AS INTEGER)
+    )` : ''}
+  )`;
 }
 
 /**
@@ -574,24 +611,19 @@ export function candidateFilterSql(query: SearchCandidateQuery): { sql: string; 
     versionClauses.push('v.valid_from <= ?');
     versionParams.push(query.validTo);
   }
-  // Ausgabennummer und Seite stehen in der gespeicherten Fundstelle der Fassung; beide vergleichen
-  // kleingeschrieben, die Seite als Teilstring („S. 1 bis 4“ enthält „2“ nicht).
+  // Blatt, Jahr, Ausgabe und Seite müssen zu derselben Fassung gehören.
   if (query.publicationIssue) {
     versionClauses.push("lower(json_extract(v.publication_ref_json, '$.issue')) = ?");
     versionParams.push(query.publicationIssue.trim().toLocaleLowerCase('de-DE'));
   }
-  if (query.publicationPage) {
-    versionClauses.push("instr(lower(coalesce(json_extract(v.publication_ref_json, '$.pages'), json_extract(v.publication_ref_json, '$.startPage'), '')), ?) > 0");
-    versionParams.push(query.publicationPage.trim().toLocaleLowerCase('de-DE'));
-  }
+  if (query.publicationPage) versionClauses.push(publicationPageSql(query.publicationPage, versionParams));
   // Freie Fundstelle zusätzlich zu den ausdrücklich gesetzten Filtern anwenden.
   // Auch Zählung und Facetten verwenden genau diese Fassungsauswahl.
   if (plan?.hasPublicationReference) {
     const alternatives = (plan.publicationReferences ?? []).map(({ source, year, issue, page }) => {
       versionParams.push(source, year, issue);
-      if (page) versionParams.push(page);
       return "(v.publication_source = ? COLLATE NOCASE AND v.publication_year = ? AND json_extract(v.publication_ref_json, '$.issue') = ? COLLATE NOCASE"
-        + (page ? " AND instr(lower(coalesce(json_extract(v.publication_ref_json, '$.pages'), json_extract(v.publication_ref_json, '$.startPage'), '')), ?) > 0" : '') + ')';
+        + (page !== undefined ? ' AND ' + publicationPageSql(page, versionParams) : '') + ')';
     });
     versionClauses.push(alternatives.length ? '(' + alternatives.join(' OR ') + ')' : '0');
   }
@@ -1625,12 +1657,21 @@ export function createFileNormStore(sources: FileStoreSources): NormStore {
       // Dieselben Bedingungen wie candidateFilterSql; die Fassungsbedingungen muss eine Fassung
       // gemeinsam erfüllen.
       const versionMatches = (record: NormRecord): boolean => {
-        if (!versionScope && !validOn && !validFrom && !validTo && publicationSources.length === 0 && publicationYears.length === 0) return true;
+        if (!versionScope && !validOn && !validFrom && !validTo && !query.publicationIssue && !query.publicationPage
+            && !query.plan?.hasPublicationReference && publicationSources.length === 0 && publicationYears.length === 0) return true;
         return record.versions.some((version) => {
           if (versionScope && versionScope !== 'all' && classifyNormVersion(record, version, ctx.asOf) !== versionScope) return false;
           const reference = ctx.publicationReferences.get(`${record.meta.slug}:${version.versionId}`);
           if (publicationSources.length > 0 && !publicationSources.includes(reference?.publication ?? '')) return false;
           if (publicationYears.length > 0 && !publicationYears.includes(reference?.publicationDate?.slice(0, 4) ?? '')) return false;
+          if (query.publicationIssue && reference?.issue.toLowerCase() !== query.publicationIssue.trim().toLowerCase()) return false;
+          const publicationPage = reference?.pages ?? reference?.startPage;
+          if (query.publicationPage && !containsPublicationPage(publicationPage, query.publicationPage)) return false;
+          if (query.plan?.hasPublicationReference && !query.plan.publicationReferences?.some((ref) =>
+            matchesPublicationReference({
+              publicationSource: reference?.publication, publicationYear: reference?.publicationDate.slice(0, 4),
+              publicationIssue: reference?.issue, publicationAliases: reference?.publicationAliases, publicationPage,
+            }, ref))) return false;
           if (validOn && !(version.validFrom <= validOn && (!version.validTo || version.validTo >= validOn))) return false;
           if (validFrom && version.validTo && version.validTo < validFrom) return false;
           if (validTo && version.validFrom > validTo) return false;

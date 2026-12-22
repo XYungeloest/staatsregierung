@@ -6,6 +6,7 @@ import {
   buildSearchSnippet,
   buildSearchVariants,
   publicationReferences,
+  matchesNormSearchFilters,
   findPublicationDirectHit,
   effectiveVersionScope,
   getActiveSearchSort,
@@ -306,7 +307,10 @@ export const GET: APIRoute = async ({ url, locals }) => {
       return [toHit(fuzzy ? { ...primary, matchKind: 'fuzzy', matchLabel: 'Ähnlicher Titel' } : primary, others)];
     }
     // Fail-safe: weicht die Bewertung von der Abfrage ab, bleibt die Vorschrift ein Treffer.
-    const fallback = documentsBySlug.get(slug)?.find((document) => document.isCurrent) ?? documentsBySlug.get(slug)?.[0];
+    const versions = documentsBySlug.get(slug) ?? [];
+    const fallback = (state.publicationPage || state.publicationIssue || plan.hasPublicationReference)
+      ? versions.find((document) => matchesNormSearchFilters(document, evaluationState))
+      : versions.find((document) => document.isCurrent) ?? versions[0];
     if (!fallback) return [];
     return [toHit({
       documentEntry: fallback,

@@ -168,13 +168,31 @@ const REFERENCE_PATTERN = /§{1,2}\s*([0-9]+[a-z]?(?:\s*(?:,|und)\s*[0-9]+[a-z]?
 const ARTICLE_PATTERN = /(?:Artikel|Art\.)\s*([0-9]+[a-z]?)(?:\s+(?:Abs(?:atz)?\.?)\s*([0-9]+))?/giu;
 const SUBSECTION_PATTERN = /(?:Absatz|Abs\.?)\s*([0-9]+)/giu;
 /** Fundstellen der eigenen Verkündungsorgane (OGVBl., OABl., StAnzO., OVertrBl., GMBl.) sowie SächsGVBl. und BGBl. */
-const PUBLICATION_REFERENCE_PATTERN = /\b(OGVBl|OABl|StAnzO|OVertrBl|GMBl|SächsGVBl|BGBl)\.?\s*(\d{4})(?:\s+[IVX]+)?\s*Nr\.?\s*([\p{L}\p{N}]+(?:[./\-–—][\p{L}\p{N}]+)*)(?:\s+S\.?\s*(\d+[a-z]?))?/giu;
+const PUBLICATION_REFERENCE_PATTERN = /\b(OGVBl|OABl|StAnzO|OVertrBl|GMBl|SächsGVBl|BGBl)\.?\s*(\d{4})(?:\s+[IVX]+)?\s*Nr\.?\s*([\p{L}\p{N}]+(?:[./\-–—][\p{L}\p{N}]+)*)(?:[\s,]+S(?:\.\s*|\s+|(?=\d))([^\s,;()]*))?/giu;
 
 /** Die Ausgabe bleibt auch ohne weitere Suchwörter eine Bedingung an dieselbe Fassung. */
 export function publicationReferences(text: string) {
   return [...text.matchAll(PUBLICATION_REFERENCE_PATTERN)].map(([, source, year, issue, page]) => ({
-    source: source + '.', year, issue, page,
+    source: source + '.', year, issue, page: page?.replace(/\.$/u, ''),
   }));
+}
+
+// Der Seitenfilter bezeichnet eine einzelne Seite. Ein Buchstabenzusatz gehört zur
+// Bezeichnung und ist nur als exakter Einzelwert zulässig.
+export function publicationPageKey(value: string): string | undefined {
+  const page = value.trim().replace(/^s\.\s*/iu, '').toLowerCase();
+  return /^[1-9]\d*[a-z]?$/u.test(page) && Number.isSafeInteger(Number.parseInt(page, 10)) ? page : undefined;
+}
+
+export function containsPublicationPage(pages: string | undefined, requested: string): boolean {
+  const key = publicationPageKey(requested);
+  if (!key || !pages) return false;
+  return pages.split(',').some((part) => {
+    const value = part.trim().replace(/^s\.\s*/iu, '').toLowerCase();
+    if (value === key) return true;
+    const range = /^([1-9]\d*)\s*(?:[-–—]| bis )\s*([1-9]\d*)$/u.exec(value);
+    return Boolean(range && Number(range[1]) <= Number(key) && Number(key) <= Number(range[2]));
+  });
 }
 
 /** Jahrespaare gehören zur Kurzbezeichnung. */
@@ -503,7 +521,7 @@ function matchesRawFilters(
   if (!anySelected(state.publicationSources, documentEntry.publicationSource ?? '')) return false;
   if (!anySelected(state.publicationYears, documentEntry.publicationYear ?? '')) return false;
   if (state.publicationIssue && normalizeSearchText(documentEntry.publicationIssue ?? '') !== normalizeSearchText(state.publicationIssue)) return false;
-  if (state.publicationPage && !normalizeSearchText(documentEntry.publicationPage ?? '').includes(normalizeSearchText(state.publicationPage))) return false;
+  if (state.publicationPage && !containsPublicationPage(documentEntry.publicationPage, state.publicationPage)) return false;
 
   if (options.citationQuery) {
     if (!textMatchesQuery(prepared.publicationDesignations, options.citationQuery)
@@ -517,7 +535,10 @@ export function matchesNormSearchFilters(
   documentEntry: SearchIndexDocument,
   state: NormSearchState,
 ): boolean {
+  const refs = publicationReferences(state.q);
+  if (refs.length && !refs.some((ref) => matchesPublicationReference(documentEntry, ref))) return false;
   return matchesRawFilters(documentEntry, state, prepareSearchDocument(documentEntry), {
+    ignoreVersionScope: effectiveVersionScope(state, refs.length > 0) === 'all',
     citationQuery: state.citation
       ? parseNormSearchQuery(state.citation, { allowTypeIntent: false })
       : undefined,
@@ -540,16 +561,15 @@ function hasExactIdentity(documents: PreparedSearchDocument[], query: string): b
   return documents.some((documentEntry) => exactIdentityKind(documentEntry, query) !== undefined);
 }
 
-function exactPublicationSlug(documents: PreparedSearchDocument[], query: string): string | undefined {
-  const ref = publicationReferences(query)[0];
-  const queryText = prepareText([ref ? ref.source + ' ' + ref.year + ' Nr. ' + ref.issue : query]);
-  if (!queryText.normalized) return undefined;
-  const matches = new Set(documents
-    .filter((documentEntry) => publicationDesignations(documentEntry.documentEntry)
-      .some((designation) => queryText.variants.some((value) => buildSearchVariants(designation).includes(value))))
-    .map((documentEntry) => documentEntry.documentEntry.publicationSlug)
-    .filter((slug): slug is string => Boolean(slug)));
-  return matches.size === 1 ? [...matches][0] : undefined;
+export function matchesPublicationReference(
+  document: Pick<SearchIndexDocument, 'publicationSource' | 'publicationYear' | 'publicationIssue' | 'publicationAliases' | 'publicationPage'>,
+  ref: ReturnType<typeof publicationReferences>[number],
+): boolean {
+  const label = ref.source + ' ' + ref.year + ' Nr. ' + ref.issue;
+  const matches = (document.publicationSource?.toLowerCase() === ref.source.toLowerCase()
+    && document.publicationYear === ref.year && document.publicationIssue?.toLowerCase() === ref.issue.toLowerCase())
+    || document.publicationAliases?.some((alias) => normalizeSearchText(alias) === normalizeSearchText(label));
+  return Boolean(matches && (ref.page === undefined || containsPublicationPage(document.publicationPage, ref.page)));
 }
 
 /** Ein gewählter Geltungstag oder eine bestimmte Ausgabe ersetzt nur den stillen Standard. */
@@ -752,7 +772,7 @@ interface PreparedSearchRequest {
   excludedTokens: QueryToken[];
   exact: PreparedSearchText;
   citationQuery?: ParsedNormSearchQuery;
-  publicationSlug?: string;
+  citations: ReturnType<typeof publicationReferences>;
 }
 
 function prepareSearchRequest(
@@ -767,7 +787,7 @@ function prepareSearchRequest(
     citationQuery: state.citation
       ? parseNormSearchQuery(state.citation, { allowTypeIntent: false })
       : undefined,
-    publicationSlug: query.hasPublicationReference ? exactPublicationSlug(documents, state.q) : undefined,
+    citations: query.hasPublicationReference ? publicationReferences(state.q) : [],
   };
 }
 
@@ -781,18 +801,18 @@ function evaluateDocument(
     excludedTokens,
     exact,
     citationQuery,
-    publicationSlug,
+    citations,
   } = request;
   const documentEntry = prepared.documentEntry;
   if (!matchesRawFilters(documentEntry, state, prepared, {
     citationQuery,
-    ignoreVersionScope: effectiveVersionScope(state, Boolean(publicationSlug)) === 'all',
+    ignoreVersionScope: effectiveVersionScope(state, query.hasPublicationReference) === 'all',
   })) return undefined;
   const code = datedAbbreviation(query.raw);
   if (code && ![documentEntry.abbr, documentEntry.shortTitle, documentEntry.title]
     .some((value) => value?.toLowerCase() === code.toLowerCase())) return undefined;
-  if (query.hasPublicationReference && !publicationSlug) return undefined;
-  if (publicationSlug && documentEntry.publicationSlug !== publicationSlug) return undefined;
+  const publicationMatches = citations.some((ref) => matchesPublicationReference(documentEntry, ref));
+  if (query.hasPublicationReference && !publicationMatches) return undefined;
 
   if (excludedTokens.some((token) => tokenMatches(prepared.fields.all, token))) return undefined;
 
@@ -804,9 +824,8 @@ function evaluateDocument(
   const titleStarts = queryStartsTitle(prepared, query);
   const strongRawTitlePrefix = hasSpecificRawTitleQuery(query) && Boolean(titleStarts);
   const strongRawTitlePhrase = fullSpecificQueryAppearsInTitle(prepared, query);
-  // Eine Fundstellensuche trifft die Vorschrift unmittelbar (publicationSlug ist hier bereits
-  // auf dieses Dokument geprüft): Änderungsvorschriften der zitierten Ausgabe bleiben sichtbar.
-  const amendmentDirectMatch = Boolean(identity || strongRawTitlePrefix || strongRawTitlePhrase || publicationSlug);
+  // Änderungsvorschriften der zitierten Ausgabe bleiben sichtbar.
+  const amendmentDirectMatch = Boolean(identity || strongRawTitlePrefix || strongRawTitlePhrase || publicationMatches);
   const amendmentExplicitlyRequested = state.types.includes('aenderungsvorschrift')
     || query.typeIntent?.type === 'aenderungsvorschrift';
   if (documentEntry.isAmendment && !state.includeAmendments && !amendmentExplicitlyRequested && !amendmentDirectMatch) return undefined;
@@ -821,7 +840,6 @@ function evaluateDocument(
   if (isTypeOnly && !typeIsExplicitlyFiltered && !isTypeMatch) return undefined;
 
   const scopeMatches = textMatchesQuery(prepared.fields[state.scope], query);
-  const publicationMatches = Boolean(publicationSlug && documentEntry.publicationSlug === publicationSlug);
   const browse = !hasSearchTerms(query) && !query.typeIntent;
   const fuzzyMatches = fuzzyTitleMatch(prepared, query);
   if (!browse && !scopeMatches && !isTypeOnly && !fuzzyMatches) return undefined;
