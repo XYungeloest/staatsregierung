@@ -25,7 +25,7 @@ import {
 } from '@ostrecht/shared/lib/norms/index.ts';
 import type { NormType } from '@ostrecht/shared/lib/norms/schema.ts';
 import { getNormStore } from '../lib/runtime/context.ts';
-import { CHANGE_FEED_PATH, CHANGE_SERVICE_LIMIT, changeDetail, columnEventLabel, eventLabel, futureEventLabel, loadChangeService } from '../lib/change-service.ts';
+import { CHANGE_FEED_PATH, changeDetail, columnEventLabel, loadChangeService } from '../lib/change-service.ts';
 import { formatCount, formatNormCount } from '../lib/counts.ts';
 import { referenceDateLabel } from '../lib/vocabulary.ts';
 import { formatShortDate } from '../lib/dates.ts';
@@ -38,7 +38,6 @@ export const prerender = false;
 const store = await getNormStore(Astro.locals);
 Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
 
-const HOME_CHANGE_LIMIT = CHANGE_SERVICE_LIMIT;
 const HOME_PUBLICATION_ENTRY_LIMIT = 6;
 
 const [stats, subjectAreas, columns, latestPublications] = await Promise.all([
@@ -137,14 +136,11 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
           <section class="r-home-changes__column" data-visual-section={column.key === 'current' ? 'law-latest-status' : column.key === 'future' ? 'law-future-changes' : 'law-repealed'}>
             <h3 class:list={['r-h3', 'r-home-changes__heading', `r-home-changes__heading--${column.tone}`]}>{column.heading}</h3>
             <ol class="r-home-changes__list" data-law-change-list={column.key} data-law-current-change-list={column.key === 'current' ? '' : undefined} data-law-future-change-list={column.key === 'future' ? '' : undefined}>
-              {column.entries.map((change, index) => (
+              {column.entries.map((change) => (
                 <li
                   data-law-change
                   data-effective-date={change.date}
                   data-change-type={change.changeType}
-                  data-current-label={eventLabel(change)}
-                  data-future-label={futureEventLabel(change)}
-                  hidden={index >= HOME_CHANGE_LIMIT}
                 >
                   <time class:list={['r-num', column.key === 'future' ? 'r-future-text' : 'r-muted']} datetime={change.date}>{column.key === 'future' ? `ab ${formatShortDate(change.date)}` : formatShortDate(change.date)}</time>
                   <div>
@@ -191,5 +187,4 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
     </div>
   </section>
 
-  <script>import '../scripts/law-future-changes.ts';</script>
 </LawLayout>
