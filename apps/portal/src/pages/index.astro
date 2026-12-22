@@ -245,7 +245,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
               <p class="eyebrow">Karriere</p>
               <h3>{latestJob.title}</h3>
               <p>
-                {latestJob.ressort} · Bewerbung bis{' '}
+                {latestJob.arbeitgeber ?? latestJob.ressort} · Bewerbung bis{' '}
                 <time datetime={latestJob.applicationDeadline}>{siteConfig.date.formatLong(latestJob.applicationDeadline)}</time>
               </p>
               <a href={getJobUrl(latestJob.slug)}>Zur Ausschreibung <PortalIcon name="arrow" /></a>

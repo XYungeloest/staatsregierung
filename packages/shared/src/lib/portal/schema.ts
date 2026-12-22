@@ -280,6 +280,9 @@ export interface Stellenangebot {
   datePosted: string;
   applicationDeadline: string;
   bewerbung?: string;
+  arbeitgeber?: string;
+  suchbegriffe?: string[];
+  links?: PortalLink[];
   employmentType: string;
   payGrade?: string;
   teaser: string;
@@ -1105,6 +1108,9 @@ export function parseStellenangebot(value: unknown, path: string): Stellenangebo
     standort: expectString(entry.standort ?? entry.location, createPath(path, 'standort')),
     arbeitsbereich: expectString(entry.arbeitsbereich, createPath(path, 'arbeitsbereich')),
     datePosted: expectDate(entry.datePosted, createPath(path, 'datePosted')),
+    arbeitgeber: expectOptionalString(entry.arbeitgeber, createPath(path, 'arbeitgeber')),
+    suchbegriffe: entry.suchbegriffe ? expectStringArray(entry.suchbegriffe, createPath(path, 'suchbegriffe')) : undefined,
+    links: entry.links ? parseLinks(entry.links, createPath(path, 'links')) : undefined,
     bewerbung: expectOptionalString(entry.bewerbung, createPath(path, 'bewerbung')),
     applicationDeadline: expectDate(
       entry.applicationDeadline,

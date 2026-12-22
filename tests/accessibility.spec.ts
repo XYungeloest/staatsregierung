@@ -118,6 +118,7 @@ const auditTargets: AuditTarget[] = [
   { name: 'Historische Fassung', site: 'law', resolve: async (request) => lawUrl((await multiVersionNorm(request)).historical.url) },
   { name: 'Bekanntmachung', site: 'law', resolve: async (request) => { const [notice] = (await currentDocuments(request)).filter((document) => document.type === 'bekanntmachung'); expect(notice, 'geltende Bekanntmachung').toBeTruthy(); return lawUrl(notice.currentUrl); } },
   { name: 'Rechtssuche', site: 'law', resolve: lawPage('/suche/') },
+  { name: 'Stellenarchiv', site: 'portal', resolve: staticPage('/service/karriere/#stellenarchiv') },
   { name: 'Rechtssuche mit Treffern', site: 'law', resolve: searchWithHits },
   { name: 'Stichwortregister', site: 'law', resolve: lawPage('/a-z/stichwortregister/?buchstabe=S') },
   { name: 'Abkürzungen und Kurztitel', site: 'law', resolve: lawPage('/a-z/abkuerzungen/?buchstabe=A') },

@@ -2919,9 +2919,12 @@ siteTest(['portal'])('Berufseinblicke bleiben erreichbar und Archivanzeigen werb
   await prepareFunctionalPage(page);
   await page.goto('/service/karriere/');
   await expect(page.locator('#einblicke a').first()).toBeVisible();
-  const archive = page.locator('details').filter({ hasText: 'Archiv abgelaufener Stellenangebote' });
+  const archive = page.locator('#stellenarchiv');
   if (await archive.count()) {
-    await archive.locator('summary').press('Enter');
+    const jump = page.locator('a[href="#stellenarchiv"]').first();
+    await jump.press('Enter');
+    await expect(archive).toBeFocused();
+    await expect(archive.locator('h2')).toContainText('(' + await archive.locator('.job-card').count() + ')');
     await archive.locator('.job-card h3 a').first().press('Enter');
     await expect(page.locator('main .status-notice')).toContainText('abgelaufen');
     await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);

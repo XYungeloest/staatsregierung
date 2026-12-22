@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
-import { campaign, campaignSummary } from '../../../lib/fresswuerfel/config.ts';
+import { campaign, campaignPath, campaignSummary } from '../../../lib/fresswuerfel/config.ts';
+import { getJobUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { loadJobOffers } from '@ostrecht/shared/lib/portal/content.ts';
+import { jobStatus } from '@ostrecht/shared/lib/portal/dates.ts';
+const rollen = (await loadJobOffers()).filter((job) => job.links?.some((link) => link.href === campaignPath));
 const { result } = campaign;
 const { title, description } = campaignSummary(campaign);
 const breadcrumbs = [{ label: 'Startseite', href: '/' }, { label: 'Politik & Vorhaben', href: '/themen/' }, { label: 'Fresswürfel-Maskottchen' }];
@@ -20,6 +24,7 @@ const breadcrumbs = [{ label: 'Startseite', href: '/' }, { label: 'Politik & Vor
       </div>
       {result.image && <img class="campaign-result-image" {...result.image} fetchpriority="high" />}
     </section>
+    {rollen.map((job) => <p><a class="inline-link" href={getJobUrl(job.slug)}>{jobStatus(job) === 'open' ? 'Offene Stelle' : 'Stellenarchiv'} · {job.title}</a></p>)}
   </div>
 </BaseLayout>
 <style>
