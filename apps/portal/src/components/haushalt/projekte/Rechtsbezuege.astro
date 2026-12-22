@@ -21,7 +21,7 @@ const { bezuege } = Astro.props as Props;
       <li class:list={['hh-rechtsbezug', `hh-rechtsbezug--${bezug.art}`]}>
         <p class="hh-rechtsbezug__art">{bezug.artLabel}</p>
         <p class="hh-rechtsbezug__label">
-          {bezug.normSlug && bezug.art !== 'entwurf' ? <a href={rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker)}>{bezug.label}</a> : bezug.label}
+          {bezug.normSlug && bezug.art !== 'entwurf' ? <a href={rechtsbezugUrl(bezug.normSlug, bezug.fassung, bezug.anker)}>{bezug.label}</a> : bezug.label}
         </p>
       </li>
     ))}

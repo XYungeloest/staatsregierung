@@ -40,7 +40,7 @@ import {
   publicTiteltexte,
   RECHTSBEZUG_ART_LABELS,
   rechtsgrundlageBezuege,
-  resolveRechtsbezugArt,
+  rechtsstand,
 } from '../../../lib/haushalt/oeffentlich.ts';
 import { getPeriodeStatusInfo, getVisibleSnapshotPeriods, type Haushaltsperiode } from '../../../lib/haushalt/perioden.ts';
 import {
@@ -369,7 +369,7 @@ function titelCsv(k: Kontext): Entwurf {
     { name: 'Einheit', beschreibung: 'Einheit der Mengenangabe.' },
     { name: 'Satz (Euro)', beschreibung: 'Betrag je Einheit in Euro (Dezimalkomma, kann Cent enthalten).' },
     { name: 'Rechtsgrundlage', beschreibung: 'Rechtsgrundlage des Titels, soweit veröffentlicht.' },
-    { name: 'Rechtsgrundlage (Art)', beschreibung: 'Geltendes Recht, verkündet, Entwurf, haushaltsrechtliche Regelung oder Verwaltungsabkommen.' },
+    { name: 'Rechtsgrundlage (Art)', beschreibung: 'Geltendes Recht, historische Fassung, verkündet, Entwurf, haushaltsrechtliche Regelung oder Verwaltungsabkommen.' },
     { name: 'Rechtsgrundlage (Adresse)', beschreibung: 'Adresse der Vorschrift im Rechtsportal, soweit vorhanden.' },
     { name: 'Hinweis zur Rechtsgrundlage', beschreibung: 'Redaktionelle Einordnung des Verweises in der Vorlage.' },
     { name: 'Finanzierung', beschreibung: 'Finanzierungsvermerk, soweit veröffentlicht.' },
@@ -411,7 +411,7 @@ function titelCsv(k: Kontext): Entwurf {
         dezimal(werte.satz),
         rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => bezug.text).join('; '),
         rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.art ? RECHTSBEZUG_ART_LABELS[bezug.art] : '')).join('; '),
-        rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.normSlug ? rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker) : '')).join('; '),
+        rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.normSlug ? rechtsbezugUrl(bezug.normSlug, bezug.fassung, bezug.anker) : '')).join('; '),
         texte.rechtsgrundlage?.hinweis ?? '',
         texte.finanzierung ?? '',
         texte.erlaeuterung ?? '',
@@ -470,8 +470,8 @@ function projektEintraege(k: Kontext): ProjektEintrag[] {
         kapitel: [...projekt.kapitel],
         beschreibung: overlay.beschreibung,
         rechtsbezuege: overlay.rechtsbezuege.map((bezug) => {
-          const art = resolveRechtsbezugArt(bezug.art, bezug.normSlug) ?? bezug.art;
-          return { bezeichnung: bezug.label, art: RECHTSBEZUG_ART_LABELS[art], ...(bezug.normSlug ? { adresse: rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker) } : {}) };
+          const { art = bezug.art, fassung } = rechtsstand(bezug);
+          return { bezeichnung: bezug.label, art: RECHTSBEZUG_ART_LABELS[art], ...(bezug.normSlug ? { adresse: rechtsbezugUrl(bezug.normSlug, fassung, bezug.anker) } : {}) };
         }),
         haushaltstitel: projekt.titel.map((bezug) => {
           const eintrag = titel.get(`${bezug.kapitel}/${bezug.titel}`);

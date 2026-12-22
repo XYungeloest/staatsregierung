@@ -31,7 +31,7 @@ import {
   publicBezeichnung,
   RECHTSBEZUG_ART_LABELS,
   RECHTSBEZUG_ARTEN,
-  resolveRechtsbezugArt,
+  rechtsstand,
   type RechtsbezugArt,
 } from '../../../lib/haushalt/oeffentlich.ts';
 import {
@@ -53,6 +53,7 @@ export interface TitelVerweis {
 
 export interface OverlayRechtsbezug {
   normSlug?: string;
+  fassung?: string;
   label: string;
   art: RechtsbezugArt;
 }
@@ -218,6 +219,7 @@ export function loadFondsOverlay(periode: string): FondsOverlayDatei {
 export interface AngezeigterRechtsbezug {
   label: string;
   normSlug?: string;
+  fassung?: string;
   art: RechtsbezugArt;
   artLabel: string;
 }
@@ -225,8 +227,8 @@ export interface AngezeigterRechtsbezug {
 /** Rechtsbezüge mit der zum Stichtag angezeigten Art (Normstatus bei Normverweisen). */
 export function zeigeRechtsbezuege(bezuege: readonly OverlayRechtsbezug[]): AngezeigterRechtsbezug[] {
   return bezuege.map((bezug) => {
-    const art = resolveRechtsbezugArt(bezug.art, bezug.normSlug) ?? bezug.art;
-    return { label: bezug.label, ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}), art, artLabel: RECHTSBEZUG_ART_LABELS[art] };
+    const { art = bezug.art, fassung } = rechtsstand(bezug);
+    return { label: bezug.label, ...(fassung ? { fassung } : {}), ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}), art, artLabel: RECHTSBEZUG_ART_LABELS[art] };
   });
 }
 

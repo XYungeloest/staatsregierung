@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
+import type { NormRecord } from '@ostrecht/shared/lib/norms/schema.ts';
+import { getRechtsbezugAnzeige } from '../apps/portal/src/components/haushalt/projekte/daten.ts';
 import { validateSnapshotOverlays } from '../scripts/lib/haushalt/editorial.mjs';
 import {
   METABEGRIFFE,
@@ -24,7 +26,8 @@ import {
   titelHerkunft,
   publicVermerk,
   rechtsgrundlageBezuege,
-  resolveRechtsbezugArt,
+  rechtsstand,
+  rechtsbezugUrl,
   type ProjektOverlay,
 } from '../apps/portal/src/lib/haushalt/oeffentlich.ts';
 import type { Titel } from '../apps/portal/src/lib/haushalt/types.ts';
@@ -155,19 +158,13 @@ test('Bezeichnungen: unauffällig unverändert, Metabegriff oder Paarform nur mi
 });
 
 test('Art eines Rechtsbezugs folgt bei Normverweis dem Normstatus zum Stichtag', () => {
-  const status = (slug: string) => ({ kuenftig: 'future-effective', geltend: 'in-force', aufgehoben: 'repealed' })[slug] ?? null;
-  assert.equal(resolveRechtsbezugArt('geltend', 'kuenftig', status), 'verkuendet', 'verkündet, noch nicht in Kraft');
-  assert.equal(resolveRechtsbezugArt('verkuendet', 'geltend', status), 'geltend', 'inzwischen in Kraft');
-  assert.equal(resolveRechtsbezugArt('geltend', 'geltend', status), 'geltend');
-  assert.equal(resolveRechtsbezugArt('verkuendet', undefined, status), 'verkuendet', 'ohne Norm redaktionell');
-  assert.equal(resolveRechtsbezugArt('entwurf', 'kuenftig', status), 'entwurf', 'Entwürfe bleiben Entwürfe');
-  assert.equal(resolveRechtsbezugArt(undefined, 'kuenftig', status), undefined);
-  // Ein ausdrücklich „verkündeter“ Bezug auf eine geltende Norm meint deren noch nicht wirksame
-  // Änderungsfassung und bleibt verkündet, bis der Stichtag sie erreicht.
-  const kuenftigeAenderung = (slug: string) => slug === 'geltend';
-  assert.equal(resolveRechtsbezugArt('verkuendet', 'geltend', status, kuenftigeAenderung), 'verkuendet');
-  assert.equal(resolveRechtsbezugArt('geltend', 'geltend', status, kuenftigeAenderung), 'geltend', 'als geltend eingestuft bleibt geltend');
-  assert.equal(resolveRechtsbezugArt('verkuendet', 'geltend', status, () => false), 'geltend', 'ohne künftige Fassung in Kraft');
+  const norm = musterstand('2028-12-31');
+  const bezug = { normSlug: 'muster', art: 'geltend' } as const;
+  assert.equal(rechtsstand(bezug, '2026-12-21', norm).art, 'verkuendet');
+  assert.equal(rechtsstand(bezug, '2026-12-22', norm).art, 'geltend');
+  assert.equal(rechtsstand({ art: 'verkuendet' }).art, 'verkuendet', 'ohne Norm redaktionell');
+  assert.equal(rechtsstand({ ...bezug, art: 'entwurf' }, '2026-12-21', norm).art, 'entwurf');
+  assert.equal(rechtsstand({ normSlug: 'muster' }, '2026-12-21', norm).art, undefined);
 });
 
 test('Interne Herkunfts- und Modellbezeichnungen sind auch in redaktionellen Texten gesperrt', () => {
@@ -431,3 +428,41 @@ test('haushalt:check: Finanzierungs-, Personal-, Fonds- und Suchzuordnungen verw
   assert.match(problems, /ziele\[2\]\.projekt „p9“ hat kein Projekt-Overlay/u);
   assert.match(problems, /ziele\[3\] hat keine zulässige Form/u);
 });
+
+function musterstand(bis: string, folge?: 'commencement' | 'amendment'): NormRecord {
+  return {
+    meta: { slug: 'muster', status: 'in-force' },
+    history: { entries: [{ type: folge ?? 'repeal', date: folge ? '2026-12-19' : '2029-01-01' }] },
+    versions: [
+      { versionId: 'ursprung', validFrom: '2026-12-22', validTo: bis, body: [] },
+      ...(folge ? [{ versionId: 'zweite-stufe', validFrom: '2027-01-01', validTo: null, body: [] }] : []),
+    ],
+  } as NormRecord;
+}
+
+test('Befristung beendet die einzige Fassung am letzten Geltungstag', () => {
+  const norm = musterstand('2028-12-31');
+  const stand = (tag: string) => getRechtsbezugAnzeige({ label: '§ 5', art: 'verkuendet', normSlug: 'muster' }, tag, norm);
+  assert.equal(stand('2026-12-21').art, 'verkuendet');
+  for (const tag of ['2026-12-22', '2026-12-31', '2027-01-01', '2028-12-31']) {
+    assert.equal(stand(tag).art, 'geltend');
+  }
+  assert.equal(stand('2029-01-01').art, 'historisch');
+  assert.equal(stand('2029-01-01').fassung, 'ursprung');
+});
+
+for (const typ of ['commencement', 'amendment'] as const) {
+  test('Nur die zitierte Folgestufe ist künftig, auch bei gleicher Norm (' + typ + ')', () => {
+    const norm = musterstand('2026-12-31', typ);
+    const bezug = { label: '§ 7', art: 'verkuendet', normSlug: 'muster' } as const;
+    const folge = { ...bezug, fassung: 'zweite-stufe' };
+    for (const tag of ['2026-12-22', '2026-12-31']) {
+      assert.equal(getRechtsbezugAnzeige(bezug, tag, norm).art, 'geltend');
+      const stand = getRechtsbezugAnzeige(folge, tag, norm);
+      assert.equal(stand.art, 'verkuendet');
+      assert.match(rechtsbezugUrl('muster', stand.fassung, 'paragraph-7'), /\/version\/zweite-stufe\/#paragraph-7$/u);
+    }
+    assert.equal(getRechtsbezugAnzeige(folge, '2027-01-01', norm).art, 'geltend');
+    assert.throws(() => getRechtsbezugAnzeige({ ...bezug, fassung: 'unbekannt' }, '2027-01-01', norm), /Fassung/u);
+  });
+}

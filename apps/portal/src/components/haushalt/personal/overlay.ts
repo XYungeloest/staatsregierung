@@ -20,6 +20,7 @@ export interface RechtsstandText {
 
 export interface PersonalRechtsbezug {
   normSlug?: string;
+  fassung?: string;
   label: string;
   art: RechtsbezugArt;
 }

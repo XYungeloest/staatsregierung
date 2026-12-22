@@ -22,17 +22,20 @@
     "Art. 8 Abs. 3 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); §§ 3a, 165a Abs. 3 OstBG": {
       "anzeige": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 8 Abs. 3; Ostdeutsches Beamtengesetz (OstBG), § 3a und § 165a Abs. 3",
       "art": "verkuendet",
-      "normSlug": "landesbeamtengesetz"
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01"
     },
     "Art. 8 Abs. 4 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); § 165a OstBG": {
       "anzeige": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 8 Abs. 4; Ostdeutsches Beamtengesetz (OstBG), § 165a",
       "art": "verkuendet",
-      "normSlug": "landesbeamtengesetz"
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01"
     },
     "Art. 8 Abs. 4 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); § 165a OstBG; § 107 OstBeamtVG": {
       "anzeige": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 8 Abs. 4; Ostdeutsches Beamtengesetz (OstBG), § 165a; Ostdeutsches Beamtenversorgungsgesetz (OstBeamtVG), § 107",
       "art": "verkuendet",
-      "normSlug": "landesbeamtengesetz"
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01"
     },
     "Doppelhaushaltsgesetz 2027/2028 § 3 Abs. 2; LHO § 18": {
       "anzeige": "Haushaltsgesetz 2027/2028, § 2 Abs. 2 und 3 (Nettotilgung und Anschlussfinanzierung)",
@@ -146,32 +149,58 @@
     "OGVBl. 2026 Nr. 83 Art. 1/6; KulturpassG §§ 1, 2, 5": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 1/6; KulturpassG §§ 1, 2, 5",
       "normSlug": "ostdeutsches-kulturpassgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OGVBl. 2026 Nr. 83 Art. 2; KitaG §§ 15, 16a": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 2; KitaG §§ 15, 16a",
       "normSlug": "kindertagesbetreuungsgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OGVBl.2026Nr.83 Art.1, TeilhabeG§§6/7/10": {
-      "anzeige": "OGVBl. 2026 Nr. 83 Art. 1; TeilhabeG §§ 6, 7, 10",
+      "anzeige": "§ 10 TeilhabeG (Übergangsvorschriften)",
       "normSlug": "ostdeutsches-teilhabegesetz",
-      "art": "verkuendet"
+      "art": "geltend",
+      "anker": "paragraph-10",
+      "titelreferenz": "OGVBl. 2026 Nr. 83 Art. 1; TeilhabeG §§ 6, 7, 10",
+      "weitere": [
+        {
+          "anzeige": "§§ 6 und 7 TeilhabeG (Familienservicestellen und Jugendorte ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-teilhabegesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-6",
+          "fassung": "2027-01-01"
+        }
+      ]
     },
     "OGVBl.2026Nr.83 Art.1/5, TeilhabeG§§3–4, SportförderG§7": {
-      "anzeige": "OGVBl. 2026 Nr. 83 Art. 1/5; TeilhabeG §§ 3–4; SportförderG § 7",
+      "anzeige": "§§ 3 und 4 TeilhabeG (Verfahren und Datenschutz)",
       "normSlug": "ostdeutsches-teilhabegesetz",
-      "art": "verkuendet"
+      "art": "geltend",
+      "anker": "paragraph-3",
+      "titelreferenz": "OGVBl. 2026 Nr. 83 Art. 1/5; TeilhabeG §§ 3–4; SportförderG § 7",
+      "weitere": [
+        {
+          "anzeige": "§ 7 SportförderG (Landessportpass Ost ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-sportfoerdergesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-7",
+          "fassung": "2027-01-01"
+        }
+      ]
     },
     "OGVBl.2026Nr.83 Art.3, SchulG§§38d–38f": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 3; SchulG §§ 38d–38f",
       "normSlug": "ostdeutsches-schulgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OGVBl.2026Nr.83 Art.4, HochschulG§118 Abs.4a": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 4; HochschulG § 118 Abs. 4a",
       "normSlug": "ostdeutsches-hochschulgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OstPNVG § 4a Abs. 2, 4, 5 und § 7; Ostticket-Ausgleichsverordnung (OGVBl. 2026 Nr. 117)": {
       "anzeige": "ÖPNVG § 4a Abs. 2, 4, 5 und § 7; Ostticket-Ausgleichsverordnung (OstTicketAusglV), OGVBl. 2026 Nr. 117",
@@ -267,7 +296,8 @@
     "Versorgungsfondsgesetz Ost § 4 (OGVBl. 2026 Nr. 82 Art. 5, Art. 12)": {
       "anzeige": "Versorgungsfondsgesetz Ost, § 4 (OGVBl. 2026 Nr. 82)",
       "normSlug": "versorgungsfondsgesetz-ost",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "Versorgungsfondsgesetz Ost § 6 Abs. 6 bis 8 in der Fassung des RFNG Art. 2": {
       "anzeige": "Versorgungsfondsgesetz Ost",
@@ -279,7 +309,8 @@
           "art": "verkuendet",
           "titelreferenz": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes (RFNG), Art. 2 (Änderung von § 6 Abs. 6 bis 8 des Versorgungsfondsgesetzes Ost)",
           "normSlug": "versorgungsfondsgesetz-ost",
-          "anker": "paragraph-6-abs-6"
+          "anker": "paragraph-6-abs-6",
+          "fassung": "2027-01-01"
         }
       ]
     },
@@ -336,7 +367,8 @@
         {
           "anzeige": "Ostdeutsches Polizeifachhochschulgesetz, § 22d Abs. 2 (Veröffentlichung), eingefügt durch OGVBl. 2026 Nr. 87",
           "normSlug": "ostdeutsches-polizeifachhochschulgesetz",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01"
         },
         {
           "anzeige": "Polizeidigitalisierungsgesetz (PolDigG), §§ 3 und 13 (OGVBl. 2026 Nr. 89)",
@@ -369,12 +401,31 @@
     "§ 22a OstPolFHG (Kompetenzen, Trainerqualifikation); § 22b OstPolFHG (Fortbildungspflicht VP und KGP); § 22c OstPolFHG (Führungsqualifizierung) (OGVBl. 2026 Nr. 87)": {
       "anzeige": "Ostdeutsches Polizeifachhochschulgesetz, § 22a (Pflichtkompetenzen), § 22b (Fortbildungspflicht) und § 22c (Führungsqualifizierung), eingefügt durch OGVBl. 2026 Nr. 87",
       "normSlug": "ostdeutsches-polizeifachhochschulgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "§ 3 Abs. 2 OstKRITISG (Verordnungsermächtigung, ab 14.11.2026); §§ 4–8 OstKRITISG (Registrierung, Risikoanalyse, Resilienzplan, Meldung, Übungen); § 9 OstKRITISG (Zentrale KRITIS-Stelle) (OGVBl. 2026 Nr. 94)": {
-      "anzeige": "Ostdeutsches KRITIS-Gesetz (OstKRITISG), § 3 Abs. 2 (Verordnungsermächtigung), §§ 4–8 (Pflichten der Betreiber:innen) und § 9 (Zentrale KRITIS-Stelle), OGVBl. 2026 Nr. 94",
+      "anzeige": "§ 3 Abs. 2 OstKRITISG (Verordnungsermächtigung seit 14. November 2026)",
       "normSlug": "ostdeutsches-kritis-gesetz",
-      "art": "verkuendet"
+      "art": "geltend",
+      "anker": "paragraph-3-abs-2",
+      "titelreferenz": "Ostdeutsches KRITIS-Gesetz (OstKRITISG), § 3 Abs. 2 (Verordnungsermächtigung), §§ 4–8 (Pflichten der Betreiber:innen) und § 9 (Zentrale KRITIS-Stelle), OGVBl. 2026 Nr. 94",
+      "weitere": [
+        {
+          "anzeige": "§§ 4 bis 8 OstKRITISG (Betreiberpflichten ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-kritis-gesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-4",
+          "fassung": "2027-01-01"
+        },
+        {
+          "anzeige": "§ 9 OstKRITISG (Zentrale KRITIS-Stelle ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-kritis-gesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-9",
+          "fassung": "2027-01-01"
+        }
+      ]
     },
     "§ 3 PolDigG (Digitalisierungsplan); § 4 PolDigG (Vorgangsbearbeitung, E-Akte); § 5 PolDigG (Online-Wache, Endgeräte, Verbot privater Geräte) (OGVBl. 2026 Nr. 89)": {
       "anzeige": "Polizeidigitalisierungsgesetz (PolDigG), § 3 (Digitalisierungsplan), § 4 (elektronische Vorgangsbearbeitung und Ermittlungsakte) und § 5 (Online-Wache und mobile Anzeigenaufnahme), OGVBl. 2026 Nr. 89",
@@ -511,13 +562,15 @@
         }
       ],
       "normSlug": "ostdeutsches-besoldungsgesetz",
-      "anker": "paragraph-42a-abs-3"
+      "anker": "paragraph-42a-abs-3",
+      "fassung": "2027-01-01"
     },
     "§ 4a Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO": {
       "anzeige": "§ 5 Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO",
-      "art": "verkuendet",
+      "art": "geltend",
       "titelreferenz": "§ 4a Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO",
-      "normSlug": "haushaltsdurchfuehrungsgesetz-2027-2028"
+      "normSlug": "haushaltsdurchfuehrungsgesetz-2027-2028",
+      "anker": "paragraph-5"
     },
     "§ 5 Abs. 4 OstSNDG (Anordnung Stufe 2 durch Kommission); § 8 OstSNDG (Vertrauenspersonen); § 11 OstSNDG (Benachrichtigung) (OGVBl. 2026 Nr. 92)": {
       "anzeige": "Staatsschutz- und Nachrichtendienstgesetz (OstSNDG), § 5 Abs. 4 (Anordnung durch die Staatsschutzkommission), § 8 (Vertrauenspersonen) und § 11 (Benachrichtigung), OGVBl. 2026 Nr. 92",

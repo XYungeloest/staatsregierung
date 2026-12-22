@@ -570,7 +570,7 @@ const ausgabenAnteil = (wert: number | null) => (wert === null ? undefined : `${
             {rechtsbezuege.map((bezug) => (
               <tr>
                 <th scope="row">
-                  {bezug.normSlug ? <a class="hh-browser-link" href={rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker)}>{bezug.text}</a> : bezug.text}
+                  {bezug.normSlug ? <a class="hh-browser-link" href={rechtsbezugUrl(bezug.normSlug, bezug.fassung, bezug.anker)}>{bezug.text}</a> : bezug.text}
                 </th>
                 <td>{bezug.artLabel ?? '–'}</td>
                 <td>

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { pruefeRechtsstand } from './fundstellen.mjs';
 import { sammleTitelFreitexte } from './artefakte.mjs';
 import { ProblemCollector, deepEqual } from './common.mjs';
 import {
@@ -8,6 +9,8 @@ import {
   PROJEKT_STATUS,
   RECHTSBEZUG_ARTEN,
   haushaltsNormstatus,
+  haushaltsnorm,
+  rechtsstand,
   braucheBezeichnungsfassung,
   enthaeltPaarform,
   findeMetabegriffeOeffentlich,
@@ -296,12 +299,23 @@ function metaProblem(problems, label, at, text) {
   if (enthaeltPaarform(text)) problems.add(`${label}: ${at} enthält eine Paarform; Personenbezeichnungen mit Doppelpunkt schreiben (z. B. „Schüler:innen“)`);
 }
 
-function normStatus(contentRoot, slug) {
+function pruefeNormbezug(contentRoot, bezug, probleme, ort) {
+  if (bezug.fassung !== undefined && (!bezug.normSlug || !nonEmptyString(bezug.fassung) || !['geltend', 'verkuendet'].includes(bezug.art))) {
+    probleme.add(ort + ': ungültiger Fassungsbezug');
+    return;
+  }
+  if (!['geltend', 'verkuendet'].includes(bezug.art) || typeof bezug.normSlug !== 'string') return;
   try {
-    const meta = JSON.parse(readFileSync(join(contentRoot, 'normen', slug, 'meta.json'), 'utf8'));
-    return haushaltsNormstatus(meta);
-  } catch {
-    return null;
+    const norm = haushaltsnorm(bezug.normSlug, contentRoot);
+    if (!norm) return; // Fehlende Normen prüft collectReferences.
+    const status = haushaltsNormstatus(norm.meta);
+    if (!['in-force', 'future-effective', 'repealed', 'historical'].includes(status)) {
+      probleme.add(ort + ': unzulässiger Normstatus „' + status + '“ für ' + bezug.normSlug);
+      return;
+    }
+    pruefeRechtsstand(bezug, rechtsstand(bezug, undefined, norm), norm);
+  } catch (error) {
+    probleme.add(ort + ': ' + error.message);
   }
 }
 
@@ -340,7 +354,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       problems.add(`${label}: ${feld} „${text.slice(0, 120)}“ ist nicht klassifiziert (anzeige: öffentliche Formulierung oder null)`);
     }
     if (fehlend.length > 20) problems.add(`${label}: … sowie ${fehlend.length - 20} weitere nicht klassifizierte ${feld}-Texte`);
-    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'anker', 'art', 'weitere', 'hinweis', 'titelreferenz'] : ['anzeige', 'titelreferenz'];
+    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'anker', 'fassung', 'art', 'weitere', 'hinweis', 'titelreferenz'] : ['anzeige', 'titelreferenz'];
     for (const [text, eintrag] of Object.entries(klassifikation)) {
       const at = `${feld} „${text.slice(0, 120)}“`;
       if (!texte[feld].has(text)) problems.add(`${label}: ${at} kommt im Snapshot nicht vor (veraltete Klassifikation entfernen)`);
@@ -359,7 +373,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
         problems.add(`${label}: ${at} braucht für eine abweichende Titelreferenz zwei nicht leere Texte`);
       }
       if (eintrag.anzeige === null) {
-        if (eintrag.normSlug !== undefined || eintrag.art !== undefined || eintrag.weitere !== undefined) {
+        if (eintrag.normSlug !== undefined || eintrag.fassung !== undefined || eintrag.art !== undefined || eintrag.weitere !== undefined) {
           problems.add(`${label}: ${at} wird nicht angezeigt und darf weder normSlug noch art oder weitere tragen`);
         }
         continue;
@@ -373,7 +387,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
         problems.add(`${label}: ${at}: art „${eintrag.art}“ ist nicht zulässig (${RECHTSBEZUG_ARTEN.join(', ')})`);
       }
       // normSlug prüft collectReferences (validateOverlays) gegen content/normen/. Bei „geltend“
-      // und „verkuendet“ folgt die angezeigte Art dem Normstatus; die Norm muss dann verkündet sein.
+      // und „verkuendet“ folgt die angezeigte Art der zitierten Fassung; die Norm muss dann verkündet sein.
       // Ein Entwurf verlinkt nie auf eine Norm: die verlinkte Fassung enthielte den Entwurfsinhalt nicht.
       const bezuege = [{ stelle: at, bezug: eintrag }];
       if (eintrag.weitere !== undefined) {
@@ -387,7 +401,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
               return;
             }
             for (const key of Object.keys(bezug)) {
-              if (!['anzeige', 'normSlug', 'anker', 'art', 'titelreferenz'].includes(key)) problems.add(`${label}: ${stelle} hat das unbekannte Feld „${key}“`);
+              if (!['anzeige', 'normSlug', 'anker', 'fassung', 'art', 'titelreferenz'].includes(key)) problems.add(`${label}: ${stelle} hat das unbekannte Feld „${key}“`);
             }
             if ('titelreferenz' in bezug && !nonEmptyString(bezug.titelreferenz)) {
               problems.add(`${label}: ${stelle}: titelreferenz muss ein nicht leerer Text sein`);
@@ -400,15 +414,10 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
         }
       }
       for (const { stelle, bezug } of bezuege) {
+        pruefeNormbezug(contentRoot, bezug, problems, label + ' ' + stelle);
         if (bezug.anker !== undefined && (!bezug.normSlug || !/^[a-z0-9-]+$/u.test(bezug.anker))) problems.add(`${label}: ${stelle}: ungültiger Normanker`);
         if (bezug.art === 'entwurf' && bezug.normSlug !== undefined) {
           problems.add(`${label}: ${stelle}: ein Entwurf verweist nicht auf eine Norm (normSlug entfernen; den geltenden Teil als eigenen Bezug unter „weitere“ führen)`);
-        }
-        if (typeof bezug.normSlug === 'string' && ['geltend', 'verkuendet'].includes(bezug.art)) {
-          const status = normStatus(contentRoot, bezug.normSlug);
-          if (status !== null && !['in-force', 'future-effective'].includes(status)) {
-            problems.add(`${label}: ${stelle}: art „${bezug.art}“, die Norm ${bezug.normSlug} hat aber den Status „${status}“`);
-          }
         }
       }
     }
@@ -565,15 +574,10 @@ function validateRechtsbezuege({ contentRoot, problems, label, at, bezuege }) {
     const stelle = `${at}[${index}]`;
     if (!nonEmptyString(bezug?.label)) problems.add(`${label}: ${stelle}.label fehlt`);
     metaProblem(problems, label, `${stelle}.label`, bezug?.label);
+    if (bezug) pruefeNormbezug(contentRoot, bezug, problems, label + ' ' + stelle);
     if (bezug?.anker !== undefined && (!bezug.normSlug || !/^[a-z0-9-]+$/u.test(bezug.anker))) problems.add(`${label}: ${stelle}: ungültiger Normanker`);
     if (bezug?.art === 'entwurf' && bezug.normSlug !== undefined) {
       problems.add(`${label}: ${stelle}: ein Entwurf verweist nicht auf eine Norm (normSlug entfernen)`);
-    }
-    if (typeof bezug?.normSlug === 'string' && ['geltend', 'verkuendet'].includes(bezug.art)) {
-      const status = normStatus(contentRoot, bezug.normSlug);
-      if (status !== null && !['in-force', 'future-effective'].includes(status)) {
-        problems.add(`${label}: ${stelle}: art „${bezug.art}“, die Norm ${bezug.normSlug} hat aber den Status „${status}“`);
-      }
     }
   });
 }

@@ -1,6 +1,10 @@
 import { HaushaltError } from './common.mjs';
 import { parseCsv } from './csv.mjs';
-import { publicBezeichnung, publicTiteltexte, rechtsgrundlageBezuege } from '../../../apps/portal/src/lib/haushalt/oeffentlich.ts';
+import { getApplicableVersion, getVersionById } from '@ostrecht/shared/lib/norms/versions.ts';
+import { anchorSlug, buildNormAnchorMap } from '@ostrecht/shared/lib/norms/presentation.ts';
+import { getNormAnchorUrl, getNormVersionUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getRedaktionellerStichtag } from '../../../apps/portal/src/lib/haushalt/perioden.ts';
+import { publicBezeichnung, publicTiteltexte, rechtsgrundlageBezuege, RECHTSBEZUG_ART_LABELS } from '../../../apps/portal/src/lib/haushalt/oeffentlich.ts';
 
 // Bei gleicher Titelnummer in verschiedenen Kapiteln darf kein Erläuterungsblock wandern.
 export function titelabsaetze(absaetze) {
@@ -62,14 +66,40 @@ export function pruefeFundstellen(key, original, anzeige, entscheidungen = {}, o
   }
 }
 
+// Gegenprobe am gespeicherten Text. Auch bei gleichem Paragraphen können
+// Standardfassung und ausdrücklich zitierte Folgestufe auseinanderfallen.
+export function pruefeRechtsstand(bezug, stand, norm, tag = getRedaktionellerStichtag()) {
+  const ziel = bezug.fassung ? getVersionById(norm, bezug.fassung) : getApplicableVersion(norm, tag);
+  const ort = bezug.normSlug + ' ' + (bezug.anker ?? '');
+  if (!ziel) throw new HaushaltError(ort + ': unbekannte Fassung ' + bezug.fassung);
+  const art = ziel.validFrom > tag ? 'verkuendet'
+    : (ziel.validTo && ziel.validTo < tag) || ['repealed', 'historical'].includes(norm.meta.status) ? 'historisch' : 'geltend';
+  if (stand.art !== art || stand.fassung !== (bezug.fassung ?? (art === 'historisch' ? ziel.versionId : undefined))) {
+    throw new HaushaltError(ort + ': falscher Rechtsstand für ' + ziel.versionId + ' am ' + tag);
+  }
+  if (!bezug.anker) return;
+  const [einheit, absatz] = bezug.anker.split('-abs-');
+  const pfad = [...buildNormAnchorMap(ziel.body)].find(([, id]) => id === einheit)?.[0];
+  const block = pfad?.split('.').reduce((b, i) => b.children[Number(i)], { children: ziel.body });
+  if (!block || (absatz && !block.children?.some((b) => b.type === 'subparagraph' && anchorSlug(b.label ?? '') === absatz))) {
+    throw new HaushaltError(ort + ': Sprungziel fehlt in ' + ziel.versionId);
+  }
+}
+
 export function titelansicht(t, jahr, texte) {
   const werte = t.jahre[jahr];
   const felder = publicTiteltexte(t, jahr, texte);
+  const bezuege = rechtsgrundlageBezuege(felder.rechtsgrundlage);
   return {
     Zweckbestimmung: publicBezeichnung(werte.zweckbestimmung ?? t.zweckbestimmung, texte),
     Erläuterung: felder.erlaeuterung ?? '',
     Haushaltsvermerk: felder.vermerk ?? '',
-    Rechtsgrundlage: rechtsgrundlageBezuege(felder.rechtsgrundlage).map((b) => b.text).join('; '),
+    Rechtsgrundlage: bezuege.map((b) => b.text).join('; '),
+    'Rechtsgrundlage (Art)': bezuege.map((b) => b.art ? RECHTSBEZUG_ART_LABELS[b.art] : '').join('; '),
+    'Rechtsgrundlage (Adresse)': bezuege.map((b) => {
+      if (!b.normSlug) return '';
+      return b.fassung ? getNormVersionUrl(b.normSlug, b.fassung) + (b.anker ? '#' + b.anker : '') : getNormAnchorUrl(b.normSlug, b.anker);
+    }).join('; '),
   };
 }
 

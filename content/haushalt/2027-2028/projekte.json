@@ -100,12 +100,22 @@
         {
           "normSlug": "ostdeutsches-kulturpassgesetz",
           "label": "Ostdeutsches Kulturpassgesetz, §§ 1, 2 und 5 in der ab 1. Januar 2027 geltenden Fassung (OGVBl. 2026 Nr. 83, Artikel 6)",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01",
+          "anker": "paragraph-1"
         },
         {
           "normSlug": "ostdeutsches-teilhabegesetz",
-          "label": "Ostdeutsches Teilhabegesetz, §§ 3 bis 6 (OGVBl. 2026 Nr. 83, Artikel 1)",
-          "art": "verkuendet"
+          "label": "Ostdeutsches Teilhabegesetz, §§ 3 und 4 (Verfahren und Datenschutz) seit 15. Oktober 2026",
+          "art": "geltend",
+          "anker": "paragraph-3"
+        },
+        {
+          "normSlug": "ostdeutsches-teilhabegesetz",
+          "label": "Ostdeutsches Teilhabegesetz, §§ 5 und 6 (Kultureinrichtungen und Familienservicestellen) ab 1. Januar 2027",
+          "art": "verkuendet",
+          "anker": "paragraph-5",
+          "fassung": "2027-01-01"
         }
       ]
     },
@@ -311,7 +321,8 @@
         {
           "normSlug": "kindertagesbetreuungsgesetz",
           "label": "Gesetz über Kindertagesbetreuung, §§ 15 und 16a in der ab 1. Januar 2027 geltenden Fassung (OGVBl. 2026 Nr. 83, Artikel 2)",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01"
         }
       ]
     },
@@ -347,12 +358,14 @@
         {
           "normSlug": "kindertagesbetreuungsgesetz",
           "label": "Gesetz über Kindertagesbetreuung, § 16a (OGVBl. 2026 Nr. 83, Artikel 2)",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01"
         },
         {
           "normSlug": "ostdeutsches-schulgesetz",
           "label": "Ostdeutsches Schulgesetz, §§ 38c und 38f (OGVBl. 2026 Nr. 83, Artikel 3)",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01"
         },
         {
           "label": "Haushaltsdurchführungsgesetz 2027/2028, § 3 (Gemeinsame Beschaffung der Schulverpflegung)",
@@ -375,7 +388,8 @@
         {
           "normSlug": "ostdeutsches-hochschulgesetz",
           "label": "Ostdeutsches Hochschulgesetz, § 118 Absatz 4a in der ab 1. Januar 2027 geltenden Fassung (OGVBl. 2026 Nr. 83, Artikel 4)",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01"
         }
       ]
     },
@@ -510,7 +524,8 @@
         {
           "normSlug": "ostdeutsches-schulgesetz",
           "label": "Ostdeutsches Schulgesetz, §§ 38d bis 38f in der ab 1. Januar 2027 geltenden Fassung (OGVBl. 2026 Nr. 83, Artikel 3)",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01"
         }
       ]
     },
@@ -553,12 +568,15 @@
         {
           "normSlug": "ostdeutsches-teilhabegesetz",
           "label": "Ostdeutsches Teilhabegesetz, §§ 3 und 4 (OGVBl. 2026 Nr. 83, Artikel 1)",
-          "art": "verkuendet"
+          "art": "geltend",
+          "anker": "paragraph-3"
         },
         {
           "normSlug": "ostdeutsches-sportfoerdergesetz",
           "label": "Ostdeutsches Sportfördergesetz, § 7 (Landessportpass Ost) in der ab 1. Januar 2027 geltenden Fassung (OGVBl. 2026 Nr. 83, Artikel 5)",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01",
+          "anker": "paragraph-7"
         }
       ]
     },
@@ -658,8 +676,16 @@
       "rechtsbezuege": [
         {
           "normSlug": "ostdeutsches-teilhabegesetz",
-          "label": "Ostdeutsches Teilhabegesetz, §§ 6, 7 und 10 (OGVBl. 2026 Nr. 83, Artikel 1)",
-          "art": "verkuendet"
+          "label": "Ostdeutsches Teilhabegesetz, § 10 (Übergangsvorschriften) seit 15. Oktober 2026",
+          "art": "geltend",
+          "anker": "paragraph-10"
+        },
+        {
+          "normSlug": "ostdeutsches-teilhabegesetz",
+          "label": "Ostdeutsches Teilhabegesetz, §§ 6 und 7 (Familienservicestellen und Jugendorte) ab 1. Januar 2027",
+          "art": "verkuendet",
+          "anker": "paragraph-6",
+          "fassung": "2027-01-01"
         }
       ]
     },

@@ -96,7 +96,7 @@ const zeilen = [...titel].sort(nachTitelnummer).map((eintrag) => {
         `Hauptgruppe ${eintrag.hauptgruppe}`,
         eintrag.titelgruppe ? `Titelgruppe ${eintrag.titelgruppe} TG ${eintrag.titelgruppe}` : '',
         vorhaben?.titel ?? '',
-        rechtsgrundlage?.text ?? '',
+        ...rechtsgrundlageBezuege(rechtsgrundlage).map((bezug) => bezug.text),
       ].join(' '),
     ),
   };
@@ -168,6 +168,7 @@ const gruppenSummen = gruppenCodes.map((code) => {
     { key: 'rechtshinweis', label: 'Hinweis zur Rechtsgrundlage' },
     ...jahre.map((jahr) => ({ key: `ve-${jahr}`, label: `Verpflichtungsermächtigung ${jahr} (Euro)` })),
     { key: 'rechtsgrundlage-art', label: 'Art der Rechtsgrundlage' },
+    { key: 'rechtsgrundlage-adresse', label: 'Rechtsgrundlage (Adresse)' },
     { key: 'einheit', label: 'Einheit' },
     { key: `menge-${j1}`, label: `Menge ${j1}` },
     { key: `menge-${j2}`, label: `Menge ${j2}` },
@@ -221,6 +222,7 @@ const gruppenSummen = gruppenCodes.map((code) => {
               data-export-vorhaben={zeile.vorhaben?.titel ?? ''}
               data-export-rechtsgrundlage={rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug) => bezug.text).join('; ')}
               data-export-rechtshinweis={zeile.rechtsgrundlage?.hinweis ?? ''}
+              data-export-rechtsgrundlage-adresse={rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((b) => b.normSlug ? rechtsbezugUrl(b.normSlug, b.fassung, b.anker) : '').join('; ')}
               data-export-rechtsgrundlage-art={rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug) => (bezug.art ? RECHTSBEZUG_ART_LABELS[bezug.art] : '')).join('; ')}
               data-export-einheit={zeile.einheit ?? ''}
               {...Object.fromEntries(
@@ -256,7 +258,7 @@ const gruppenSummen = gruppenCodes.map((code) => {
                       {rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug, index) => (
                         <>
                           {index > 0 ? '; ' : null}
-                          {bezug.normSlug ? <a class="hh-browser-link" href={rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker)}>{bindeKennungen(bezug.text)}</a> : bindeKennungen(bezug.text)}
+                          {bezug.normSlug ? <a class="hh-browser-link" href={rechtsbezugUrl(bezug.normSlug, bezug.fassung, bezug.anker)}>{bindeKennungen(bezug.text)}</a> : bindeKennungen(bezug.text)}
                           {bezug.art ? <> ({RECHTSBEZUG_ART_LABELS[bezug.art]})</> : null}
                         </>
                       ))}

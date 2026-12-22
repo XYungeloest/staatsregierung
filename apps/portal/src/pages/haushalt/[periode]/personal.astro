@@ -43,7 +43,7 @@ import {
   WIRKUNG_AUSGABEN,
   WIRKUNG_EINNAHMEN,
 } from '../../../components/haushalt/personal/daten.ts';
-import { getNormStatus, resolveRechtsbezugArt, RECHTSBEZUG_ART_LABELS } from '../../../lib/haushalt/oeffentlich.ts';
+import { rechtsstand, RECHTSBEZUG_ART_LABELS } from '../../../lib/haushalt/oeffentlich.ts';
 import { getBudgetPeriodPageUrl, getBudgetPeriodPlanUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { rechtsbezugUrl } from '../../../lib/haushalt/oeffentlich.ts';
@@ -160,9 +160,9 @@ const prozentAusDezimaltext = (text: string) => formatShare(Number(text), 1);
 
 // Rechtsbezüge: Verkündete Vorschriften mit dem Rechtsportal verknüpfen.
 const rechtsbezuege = overlay.rechtsbezuege.map((bezug) => {
-  const status = bezug.normSlug ? getNormStatus(bezug.normSlug) : null;
-  const verlinkt = bezug.art !== 'entwurf' && (status === 'in-force' || status === 'future-effective');
-  return { ...bezug, href: verlinkt && bezug.normSlug ? rechtsbezugUrl(bezug.normSlug, bezug.art) : null, artLabel: RECHTSBEZUG_ART_LABELS[resolveRechtsbezugArt(bezug.art, bezug.normSlug) ?? bezug.art] };
+  const { art = bezug.art, fassung } = rechtsstand(bezug);
+  const href = bezug.normSlug && art !== 'entwurf' ? rechtsbezugUrl(bezug.normSlug, fassung) : null;
+  return { ...bezug, art, href, artLabel: RECHTSBEZUG_ART_LABELS[art] };
 });
 
 const abschnitte = [

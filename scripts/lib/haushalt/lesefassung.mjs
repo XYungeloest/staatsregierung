@@ -24,6 +24,9 @@ export function pruefeTitelfassung(dateien, freitexte, hash) {
         if (!eintrag) throw new HaushaltError(`Titel.json: ${t.kapitel}/${t.titel} ${feld} nicht klassifiziert`);
         // Bei einer redaktionellen Kürzung oder einer geänderten Fundstelle im
         // Einzelplan bleibt für den Abgleich der genaue Wortlaut von Titel.json erhalten.
+        // Bei einer Aufteilung nur für die Anzeige kann die erste Referenz das
+        // gesamte ursprüngliche Feld belegen. Einzelbelege bleiben einzeln prüfbar.
+        if (eintrag.titelreferenz && !eintrag.weitere?.some((e) => e.titelreferenz)) return eintrag.titelreferenz;
         return [eintrag, ...(eintrag.weitere ?? [])].filter((e) => e.anzeige)
           .map((e) => e.titelreferenz ?? e.anzeige).join('; ');
       };

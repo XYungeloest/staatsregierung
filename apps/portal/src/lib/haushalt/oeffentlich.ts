@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import type { NormRecord } from '@ostrecht/shared/lib/norms/schema.ts';
+import { classifyNormVersion, getApplicableVersion, getVersionById } from '@ostrecht/shared/lib/norms/versions.ts';
 import { getNormAnchorUrl, getNormVersionUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { getRedaktionellerStichtag } from './perioden.ts';
 import { resolveHaushaltRepositoryRoot } from './snapshot.ts';
@@ -116,11 +118,12 @@ export function enthaeltPaarform(text: string): boolean {
 // Overlays
 
 export const RECHTSBEZUG_ARTEN = ['geltend', 'verkuendet', 'entwurf', 'haushaltsregelung', 'verwaltungsabkommen'] as const;
-export type RechtsbezugArt = (typeof RECHTSBEZUG_ARTEN)[number];
+export type RechtsbezugArt = (typeof RECHTSBEZUG_ARTEN)[number] | 'historisch';
 
 /** Öffentliche Bezeichnungen der Arten eines Rechtsbezugs. */
 export const RECHTSBEZUG_ART_LABELS: Record<RechtsbezugArt, string> = {
   geltend: 'Geltendes Recht',
+  historisch: 'Historische Fassung',
   verkuendet: 'Verkündet, noch nicht in Kraft',
   entwurf: 'Entwurf',
   haushaltsregelung: 'Haushaltsrechtliche Regelung',
@@ -129,6 +132,7 @@ export const RECHTSBEZUG_ART_LABELS: Record<RechtsbezugArt, string> = {
 
 export interface FreitextKlassifikation {
   anker?: string;
+  fassung?: string;
   /** Öffentliche Formulierung oder null (nicht anzeigen). */
   anzeige: string | null;
   /** Wortlaut für die Importprüfung, nie Anzeigetext. Für den Prüfsummenvergleich mit der Einbringungsfassung. */
@@ -137,8 +141,8 @@ export interface FreitextKlassifikation {
   /** Nur Rechtsgrundlagen: existierende content/normen/<slug>/; verlinkt über getNormUrl(). */
   normSlug?: string;
   /**
-   * Nur Rechtsgrundlagen. Bei „geltend“/„verkuendet“ mit normSlug entscheidet der Normstatus zum
-   * redaktionellen Stichtag (content/normen/<slug>/meta.json) über die angezeigte Art.
+   * Bei „geltend“/„verkuendet“ entscheidet das Geltungsintervall. Für eine bestimmte
+   * neue Vorschrift in einem schon geltenden Gesetz die Fassung ausdrücklich angeben.
    */
   art?: RechtsbezugArt;
   /**
@@ -146,7 +150,7 @@ export interface FreitextKlassifikation {
    * verschiedenem Stand nennt (z. B. eine geltende und eine erst verkündete Norm). Jeder Bezug
    * trägt seine eigene Art und gegebenenfalls seinen eigenen Normverweis.
    */
-  weitere?: Array<{ anzeige: string; anker?: string; titelreferenz?: string; normSlug?: string; art: RechtsbezugArt }>;
+  weitere?: Array<{ anzeige: string; anker?: string; fassung?: string; titelreferenz?: string; normSlug?: string; art: RechtsbezugArt }>;
 }
 
 export interface FreitextOverlay {
@@ -188,6 +192,7 @@ export const PROJEKT_STATUS_LABELS: Record<ProjektStatus, string> = {
 
 export interface ProjektRechtsbezug {
   anker?: string;
+  fassung?: string;
   normSlug?: string;
   label: string;
   art: RechtsbezugArt;
@@ -242,8 +247,7 @@ function ladeOverlay<T>(periode: string, datei: string, leer: () => T): T {
 /** Leert den Overlay-Zwischenspeicher (für Tests). */
 export function clearOverlayCache(): void {
   overlayCache.clear();
-  normStatusCache.clear();
-  kuenftigeFassungCache.clear();
+  normCache.clear();
 }
 
 /** Normalisiert ein (ggf. unvollständiges) Freitext-Overlay; fehlende Teile sind leer (= nichts freigegeben). */
@@ -302,6 +306,7 @@ export function hasProjektseite(projekt: Pick<Projekt, 'titel'>, overlay: Projek
 
 export interface OeffentlicheRechtsgrundlage {
   anker?: string;
+  fassung?: string;
   hinweis?: string;
   text: string;
   normSlug?: string;
@@ -317,8 +322,7 @@ export function rechtsgrundlageBezuege(rechtsgrundlage: OeffentlicheRechtsgrundl
   return [erster, ...(weitere ?? [])];
 }
 
-const normStatusCache = new Map<string, string | null>();
-const kuenftigeFassungCache = new Map<string, { vorhanden: boolean; versionId?: string }>();
+const normCache = new Map<string, NormRecord>();
 
 // Einmalgesetze haben einen eigenen Dokumentstatus. Vor ihrem Inkrafttreten
 // ist für den Haushaltsbezug das belegte Wirksamkeitsdatum maßgeblich.
@@ -327,77 +331,40 @@ export function haushaltsNormstatus(meta: { status?: unknown; effectiveDate?: un
   return typeof meta.status === 'string' ? meta.status : null;
 }
 
-/** Status einer Norm laut content/normen/<slug>/meta.json (z. B. „in-force“, „future-effective“) oder null. */
-export function getNormStatus(normSlug: string): string | null {
-  if (normStatusCache.has(normSlug)) return normStatusCache.get(normSlug) ?? null;
-  let status: string | null = null;
-  if (/^[a-z0-9][a-z0-9-]*$/u.test(normSlug)) {
-    const pfad = join(resolveHaushaltRepositoryRoot(), 'content', 'normen', normSlug, 'meta.json');
-    if (existsSync(pfad)) {
-      const meta = JSON.parse(readFileSync(pfad, 'utf8')) as { status?: unknown };
-      status = haushaltsNormstatus(meta);
-    }
-  }
-  normStatusCache.set(normSlug, status);
-  return status;
+// Nur die in den Haushaltsunterlagen genannten Normen beim Build einmal einlesen.
+export function haushaltsnorm(slug?: string, contentRoot = join(resolveHaushaltRepositoryRoot(), 'content')): NormRecord | undefined {
+  if (!slug || !/^[a-z0-9][a-z0-9-]*$/u.test(slug)) return;
+  const basis = join(contentRoot, 'normen', slug);
+  const cached = normCache.get(basis);
+  if (cached) return cached;
+  if (!existsSync(join(basis, 'meta.json'))) return;
+  const lese = (datei: string) => JSON.parse(readFileSync(join(basis, datei), 'utf8'));
+  const norm: NormRecord = {
+    meta: lese('meta.json'),
+    history: lese('history.json'),
+    versions: readdirSync(join(basis, 'versions')).filter((f) => f.endsWith('.json')).map((f) => lese(join('versions', f))),
+  };
+  normCache.set(basis, norm);
+  return norm;
 }
 
-/**
- * Hat die Norm eine verkündete, zum redaktionellen Stichtag noch nicht wirksame Fassung
- * (Historieneintrag nach dem Stichtag laut content/normen/<slug>/history.json)?
- */
-function naechsterWechsel(normSlug: string, stichtag = getRedaktionellerStichtag()) {
-  const key = `${normSlug}@${stichtag}`;
-  const cached = kuenftigeFassungCache.get(key);
-  if (cached !== undefined) return cached;
-  const ergebnis: { vorhanden: boolean; versionId?: string } = { vorhanden: false };
-  if (/^[a-z0-9][a-z0-9-]*$/u.test(normSlug)) {
-    const pfad = join(resolveHaushaltRepositoryRoot(), 'content', 'normen', normSlug, 'history.json');
-    if (existsSync(pfad)) {
-      const historie = JSON.parse(readFileSync(pfad, 'utf8')) as { entries?: Array<{ date?: unknown; type?: unknown; affectingVersionId?: string }> };
-      const wechsel = (historie.entries ?? []).filter(
-        (entry) =>
-          typeof entry.date === 'string'
-          && entry.date > stichtag
-          && (entry.type === 'amendment' || entry.type === 'initial' || entry.type === 'repeal'),
-      ).sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      ergebnis.vorhanden = wechsel.length > 0;
-      ergebnis.versionId = wechsel.find((entry) => entry.type === 'amendment')?.affectingVersionId;
-    }
-  }
-  kuenftigeFassungCache.set(key, ergebnis);
-  return ergebnis;
+/** Ein Zitat gilt der Standardfassung oder einer gezielt belegten einzelnen Stufe.
+ * Der Ablauf einer Befristung lässt den historischen Text erreichbar. */
+export function rechtsstand(
+  bezug: { art?: RechtsbezugArt; normSlug?: string; fassung?: string },
+  stichtag = getRedaktionellerStichtag(),
+  norm = haushaltsnorm(bezug.normSlug),
+): { art?: RechtsbezugArt; fassung?: string } {
+  if (!norm || (bezug.art !== 'geltend' && bezug.art !== 'verkuendet')) return { art: bezug.art };
+  const version = bezug.fassung ? getVersionById(norm, bezug.fassung) : getApplicableVersion(norm, stichtag);
+  if (!version) throw new Error(norm.meta.slug + ': unbekannte Fassung ' + bezug.fassung);
+  const stand = classifyNormVersion(norm, version, stichtag);
+  const art = stand === 'current' ? 'geltend' : stand === 'historical' ? 'historisch' : 'verkuendet';
+  return { art, ...(bezug.fassung || art === 'historisch' ? { fassung: version.versionId } : {}) };
 }
 
-export function hatKuenftigeFassung(normSlug: string, stichtag?: string): boolean {
-  return naechsterWechsel(normSlug, stichtag).vorhanden;
-}
-
-/** Ein erst verkündeter Absatz kann im geltenden Text noch fehlen. */
-export function rechtsbezugUrl(slug: string, art?: RechtsbezugArt, anker?: string): string {
-  const version = art === 'verkuendet' && getNormStatus(slug) === 'in-force'
-    ? naechsterWechsel(slug).versionId : undefined;
-  return version ? getNormVersionUrl(slug, version) + (anker ? '#' + encodeURIComponent(anker) : '') : getNormAnchorUrl(slug, anker);
-}
-
-/**
- * Angezeigte Art eines Rechtsbezugs: Bei „geltend“ oder „verkuendet“ mit Normverweis folgt die
- * Art dem Normstatus zum redaktionellen Stichtag (noch nicht in Kraft → „verkuendet“, in Kraft →
- * „geltend“); sonst gilt die redaktionelle Einstufung. Ausnahme: Ein ausdrücklich als
- * „verkuendet“ eingestufter Bezug auf eine geltende Norm mit noch nicht wirksamer Änderungs-
- * fassung meint diese Änderung und bleibt „verkuendet“, bis der Stichtag sie erreicht.
- */
-export function resolveRechtsbezugArt(
-  art: RechtsbezugArt | undefined,
-  normSlug: string | undefined,
-  normStatus: (slug: string) => string | null = getNormStatus,
-  kuenftigeFassung: (slug: string) => boolean = (slug) => hatKuenftigeFassung(slug),
-): RechtsbezugArt | undefined {
-  if (!normSlug || (art !== 'geltend' && art !== 'verkuendet')) return art;
-  const status = normStatus(normSlug);
-  if (status === 'future-effective') return 'verkuendet';
-  if (status === 'in-force') return art === 'verkuendet' && kuenftigeFassung(normSlug) ? 'verkuendet' : 'geltend';
-  return art;
+export function rechtsbezugUrl(slug: string, fassung?: string, anker?: string): string {
+  return fassung ? getNormVersionUrl(slug, fassung) + (anker ? '#' + encodeURIComponent(anker) : '') : getNormAnchorUrl(slug, anker);
 }
 
 /** Öffentliche Rechtsgrundlage eines Titels oder null (nicht klassifiziert oder unterdrückt). */
@@ -405,19 +372,18 @@ export function publicRechtsgrundlage(quelltext: string | undefined, overlay: Fr
   if (!quelltext) return null;
   const eintrag = overlay.rechtsgrundlage[quelltext];
   if (!eintrag || typeof eintrag.anzeige !== 'string' || eintrag.anzeige.trim() === '') return null;
-  const art = resolveRechtsbezugArt(eintrag.art, eintrag.normSlug);
+  const anzeige = (bezug: FreitextKlassifikation, text: string): OeffentlicheRechtsgrundlage => ({
+    text,
+    ...(bezug.anker ? { anker: bezug.anker } : {}),
+    ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}),
+    ...(bezug.art ? rechtsstand(bezug) : {}),
+  });
   const weitere = (eintrag.weitere ?? [])
-    .filter((bezug) => typeof bezug?.anzeige === 'string' && bezug.anzeige.trim() !== '')
-    .map((bezug): OeffentlicheRechtsgrundlage => {
-      const bezugArt = resolveRechtsbezugArt(bezug.art, bezug.normSlug);
-      return { text: bezug.anzeige, ...(bezug.anker ? { anker: bezug.anker } : {}), ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}), ...(bezugArt ? { art: bezugArt } : {}) };
-    });
+    .filter((bezug) => bezug.anzeige.trim() !== '')
+    .map((bezug) => anzeige(bezug, bezug.anzeige));
   return {
-    text: eintrag.anzeige,
-    ...(eintrag.anker ? { anker: eintrag.anker } : {}),
+    ...anzeige(eintrag, eintrag.anzeige),
     ...(eintrag.hinweis ? { hinweis: eintrag.hinweis } : {}),
-    ...(eintrag.normSlug ? { normSlug: eintrag.normSlug } : {}),
-    ...(art ? { art } : {}),
     ...(weitere.length > 0 ? { weitere } : {}),
   };
 }

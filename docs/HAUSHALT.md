@@ -114,6 +114,11 @@ dieselben Verweise für Downloads, Einzelpläne und Datenpaket. `haushalt:check`
 Einzelplansummen, die Titel je Kapitel, die Funktionen und die Jahresansätze mit dem Snapshot ab.
 Die Verpflichtungsermächtigungen werden je Titel und Jahr über die Vorhaben in Anlage 5 summiert.
 Abweichende Fundstellen im Rechenstand bleiben für den Hashabgleich als `titelreferenz` erhalten.
+Bei geteilten Zitaten steht dort der ganze Ausgangstext oder pro Bezug sein Teil. Die Anzeige trennt
+Vorschriften mit unterschiedlichen Rechtsständen über `weitere`. Ohne `fassung` gilt der dynamische
+Normlink. Eine bestimmte Folgestufe erhält die gespeicherte Fassungs-ID in `fassung` und den passenden
+`anker`. Maßgeblich ist das Geltungsintervall dieser Fassung. Die Prüfung kontrolliert Ziel, Status
+und die Zuordnung von Bezeichnung, Art und Adresse in den Jahreszeilen des Exports.
 
 Für den lokalen Import dieser Fassung benötigt `haushalt:sync` zusätzlich `pdftotext` aus Poppler.
 Es prüft Struktur und lesbaren Text getrennt, gleicht die Drucksachennummern und Seitenzahlen ab
