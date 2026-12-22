@@ -11,6 +11,8 @@ test('Fundstellen bleiben beim Kapitel und beim einzelnen Textfeld', () => {
     { tag: 'h3', text: 'Kapitel 99 02' }, { tag: 'p', text: '111 11 Haushaltsvermerk. § 8 Absatz 5' },
   ]);
   assert.equal(block.get(key).Haushaltsvermerk, original.Haushaltsvermerk);
+  assert.notEqual(fundstellen('§ 8 Abs. 7 TstG'), fundstellen('§ 8 Abs. 7 TstVO'));
+  assert.equal(fundstellen('TstG § 8 Absatz 7'), fundstellen('§ 8 Abs. 7 TstG'));
   assert.notEqual(fundstellen('§ 4 Abs. 2 bis 4'), fundstellen('§ 4 Abs. 2 und 4'));
   pruefeFundstellen(key, original, { ...original, Haushaltsvermerk: 'Siehe §8 Abs. 7.' });
   assert.throws(() => pruefeFundstellen(key, original, { ...original, ...block.get('9902/11111') }), /Haushaltsvermerk/);

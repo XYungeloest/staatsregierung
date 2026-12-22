@@ -131,7 +131,7 @@ export interface FreitextKlassifikation {
   anker?: string;
   /** Öffentliche Formulierung oder null (nicht anzeigen). */
   anzeige: string | null;
-  /** Wortlaut für die Importprüfung, nie Anzeigetext. Nur bei Erläuterungen. */
+  /** Wortlaut für die Importprüfung, nie Anzeigetext. Für den Prüfsummenvergleich mit der Einbringungsfassung. */
   titelreferenz?: string;
   hinweis?: string;
   /** Nur Rechtsgrundlagen: existierende content/normen/<slug>/; verlinkt über getNormUrl(). */

@@ -34,7 +34,10 @@ function normalisiere(text) {
 export function fundstellen(text) {
   const normal = normalisiere(text);
   const stellen = [...normal.matchAll(/(?:§+|\b(?:Abs\.|Art\.|Satz|Sätze|Nr\.|Anlage|Abschnitt))\s*(?:\d+[a-z]?|[IVX]+)\b(?:\s*(?:,|und|oder|bis|[–-])\s*\d+[a-z]?\b)*/gu)];
-  return stellen.map(([wert]) => wert.replace(/§+/gu, '§').replace(/\bund\b/gu, ',').replace(/\bbis\b|–/gu, '-').replace(/\s/gu, '')).join(' ');
+  // Auch das genannte Gesetz zählt. Das Kürzel kann vor oder nach dem Paragraphen stehen.
+  const kuerzel = normal.match(/\b[A-ZÄÖÜ][a-zäöüß]*[A-ZÄÖÜ][a-zA-ZäöüÄÖÜß]*\b/gu) ?? [];
+  const gesetze = kuerzel.filter((wort) => /(?:G|O|GB|Verf)$/u.test(wort));
+  return [...gesetze, ...stellen.map(([wert]) => wert.replace(/§+/gu, '§').replace(/\bund\b/gu, ',').replace(/\bbis\b|–/gu, '-').replace(/\s/gu, ''))].join(' ');
 }
 
 export function pruefeFundstellen(key, original, anzeige, entscheidungen = {}, offen = new Set()) {

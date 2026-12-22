@@ -35,16 +35,27 @@
       "normSlug": "landesbeamtengesetz"
     },
     "Doppelhaushaltsgesetz 2027/2028 § 3 Abs. 2; LHO § 18": {
-      "anzeige": "Haushaltsgesetz 2027/2028, § 2 Abs. 2 und 3 (Nettotilgung und Anschlussfinanzierung) und § 18 LHO",
+      "anzeige": "Haushaltsgesetz 2027/2028, § 2 Abs. 2 und 3 (Nettotilgung und Anschlussfinanzierung)",
       "art": "verkuendet",
-      "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 3 Abs. 2; LHO § 18",
-      "normSlug": "haushaltsgesetz-2027-2028"
+      "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 3 Abs. 2",
+      "normSlug": "haushaltsgesetz-2027-2028",
+      "anker": "paragraph-2-abs-2",
+      "weitere": [
+        {
+          "anzeige": "§ 18 LHO",
+          "art": "geltend",
+          "normSlug": "saechsische-haushaltsordnung",
+          "anker": "paragraph-18",
+          "titelreferenz": "LHO § 18"
+        }
+      ]
     },
     "Doppelhaushaltsgesetz § 4 Abs. 5, § 7 Abs. 4": {
       "anzeige": "Haushaltsgesetz 2027/2028, § 4 Abs. 7 und § 9 Abs. 4",
       "art": "verkuendet",
       "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 4 Abs. 5 und § 7 Abs. 4",
-      "normSlug": "haushaltsgesetz-2027-2028"
+      "normSlug": "haushaltsgesetz-2027-2028",
+      "anker": "paragraph-4-abs-7"
     },
     "Finanzausgleichsgesetz (Sim) § 11 Abs. 3": {
       "anzeige": "§ 11 Absatz 3 Finanzausgleichsgesetz"
@@ -125,10 +136,12 @@
           "anzeige": "Haushaltsgesetz 2027/2028, § 10 Abs. 1 und 2",
           "art": "verkuendet",
           "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Abs. 1 und 2",
-          "normSlug": "haushaltsgesetz-2027-2028"
+          "normSlug": "haushaltsgesetz-2027-2028",
+          "anker": "paragraph-10"
         }
       ],
-      "titelreferenz": "Landesenergiewerke-Gesetz, § 11"
+      "titelreferenz": "Landesenergiewerke-Gesetz, § 11",
+      "anker": "paragraph-11-abs-6"
     },
     "OGVBl. 2026 Nr. 83 Art. 1/6; KulturpassG §§ 1, 2, 5": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 1/6; KulturpassG §§ 1, 2, 5",
@@ -338,18 +351,20 @@
       "art": "verkuendet"
     },
     "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22d des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4": {
-      "anzeige": "§ 22 der Ostdeutschen Bezirksordnung, § 3 FAMG 2027/2028, § 22d OstFAG und ab 23. Dezember 2026 § 1 BzFAGVO",
+      "anzeige": "§ 22 der Ostdeutschen Bezirksordnung, § 3 FAMG 2027/2028, § 22d OstFAG",
       "art": "geltend",
       "titelreferenz": "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22d des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4",
       "normSlug": "finanzausgleichsmassengesetz-2027-2028",
-      "anker": "paragraph-3"
+      "anker": "paragraph-3",
+      "hinweis": "Ab 23. Dezember 2026 regelt § 1 der Bezirksfinanzausgleichsverordnung die Berechnung."
     },
     "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22e des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4": {
-      "anzeige": "§ 22 der Ostdeutschen Bezirksordnung, § 3 FAMG 2027/2028, § 22e OstFAG und ab 23. Dezember 2026 § 2 BzFAGVO",
+      "anzeige": "§ 22 der Ostdeutschen Bezirksordnung, § 3 FAMG 2027/2028, § 22e OstFAG",
       "art": "geltend",
       "titelreferenz": "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22e des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4",
       "normSlug": "finanzausgleichsmassengesetz-2027-2028",
-      "anker": "paragraph-3"
+      "anker": "paragraph-3",
+      "hinweis": "Ab 23. Dezember 2026 regelt § 2 der Bezirksfinanzausgleichsverordnung die Berechnung."
     },
     "§ 22a OstPolFHG (Kompetenzen, Trainerqualifikation); § 22b OstPolFHG (Fortbildungspflicht VP und KGP); § 22c OstPolFHG (Führungsqualifizierung) (OGVBl. 2026 Nr. 87)": {
       "anzeige": "Ostdeutsches Polizeifachhochschulgesetz, § 22a (Pflichtkompetenzen), § 22b (Fortbildungspflicht) und § 22c (Führungsqualifizierung), eingefügt durch OGVBl. 2026 Nr. 87",
@@ -495,7 +510,8 @@
           "normSlug": "ergaenzungsbesoldungsgesetz"
         }
       ],
-      "normSlug": "ostdeutsches-besoldungsgesetz"
+      "normSlug": "ostdeutsches-besoldungsgesetz",
+      "anker": "paragraph-42a-abs-3"
     },
     "§ 4a Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO": {
       "anzeige": "§ 5 Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO",
