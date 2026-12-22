@@ -564,6 +564,12 @@ a.norm-abs__addr:hover {
   line-height: var(--lh-ui);
 }
 
+/* Auf schmalen Bildschirmen reicht eine lange Tabelle bis ans dunkle Amtsband.
+   Der helle Außenrand hält den Fokus auch dort vor dem Hintergrund erkennbar. */
+.norm-table-wrap:focus-visible {
+  box-shadow: 0 0 0 calc(var(--focus-width) + var(--focus-offset) + 2px) var(--surface-page);
+}
+
 .norm-table {
   border-collapse: collapse;
   min-width: 100%;

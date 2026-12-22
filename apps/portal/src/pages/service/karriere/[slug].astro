@@ -53,7 +53,7 @@ const relatedOffers = splitJobOffersByDeadline(await loadJobOffers()).current
     <Fragment>
       <section class="section page-header">
         <p class="eyebrow">{open ? 'Stellenangebot' : 'Archiv · Bewerbungsfrist abgelaufen'}</p>
-        <h1>{offer.title}</h1>
+        <h1 class:list={{ 'page-header__long-word': /\p{L}{21,}/u.test(offer.title) }}>{offer.title}</h1>
         <p class="lead">{offer.teaser}</p>
         <p class="detail-line">
           {offer.arbeitgeber ?? offer.ressort} · {offer.standort} · veröffentlicht am{' '}

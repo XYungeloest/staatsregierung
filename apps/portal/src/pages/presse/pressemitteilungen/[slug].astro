@@ -95,7 +95,7 @@ const relatedReleases =
 
   <section class="section page-header">
     <p class="eyebrow">{release.format ?? 'Pressemitteilung'}</p>
-    <h1>{release.title}</h1>
+    <h1 class:list={{ 'page-header__long-word': /\p{L}{21,}/u.test(release.title) }}>{release.title}</h1>
     <p class="lead">{release.teaser}</p>
     <p class="detail-line"><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time> · {release.ressort}</p>
   </section>
