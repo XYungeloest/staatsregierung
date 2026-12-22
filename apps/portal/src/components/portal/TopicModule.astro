@@ -1,4 +1,5 @@
 ---
+import { resolvePortalPath } from '@ostrecht/shared/lib/portal/routes.ts';
 import { isMetricValue } from '@ostrecht/shared/lib/portal/presentation.ts';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import type { ThemenModul } from '@ostrecht/shared/lib/portal/index.ts';
@@ -67,7 +68,7 @@ const timelineState = (date: string, endDate?: string) => {
         <div>
           <dt>{item.label}</dt>
           <dd class:list={[isMetricValue(item.value) ? 'topic-data-grid__metric' : 'topic-data-grid__text']}>
-            {item.value}{item.note ? <p>{item.note}</p> : null}
+            {item.value}{item.link && <> <a class="inline-link" href={resolvePortalPath(item.link.href)}>{item.link.label}</a></>}{item.note ? <p>{item.note}</p> : null}
           </dd>
         </div>
       ))}

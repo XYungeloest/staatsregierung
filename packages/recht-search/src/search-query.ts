@@ -168,7 +168,21 @@ const REFERENCE_PATTERN = /§{1,2}\s*([0-9]+[a-z]?(?:\s*(?:,|und)\s*[0-9]+[a-z]?
 const ARTICLE_PATTERN = /(?:Artikel|Art\.)\s*([0-9]+[a-z]?)(?:\s+(?:Abs(?:atz)?\.?)\s*([0-9]+))?/giu;
 const SUBSECTION_PATTERN = /(?:Absatz|Abs\.?)\s*([0-9]+)/giu;
 /** Fundstellen der eigenen Verkündungsorgane (OGVBl., OABl., StAnzO., OVertrBl., GMBl.) sowie SächsGVBl. und BGBl. */
-const PUBLICATION_REFERENCE_PATTERN = /\b(?:OGVBl\.?|OABl\.?|StAnzO\.?|OVertrBl\.?|GMBl\.?|SächsGVBl\.?|BGBl\.?)\s+\d{4}(?:\s+[IVX]+)?\s+Nr\.?\s*[\p{L}\p{N}./\-–—]+(?:\s+S\.?\s*[\p{L}\p{N}./\-–—]+)?/giu;
+const PUBLICATION_REFERENCE_PATTERN = /\b(OGVBl|OABl|StAnzO|OVertrBl|GMBl|SächsGVBl|BGBl)\.?\s*(\d{4})(?:\s+[IVX]+)?\s*Nr\.?\s*([\p{L}\p{N}]+(?:[./\-–—][\p{L}\p{N}]+)*)(?:\s+S\.?\s*(\d+[a-z]?))?/giu;
+
+/** Die Ausgabe bleibt auch ohne weitere Suchwörter eine Bedingung an dieselbe Fassung. */
+export function publicationReferences(text: string) {
+  return [...text.matchAll(PUBLICATION_REFERENCE_PATTERN)].map(([, source, year, issue, page]) => ({
+    source: source + '.', year, issue, page,
+  }));
+}
+
+/** Jahrespaare gehören zur Kurzbezeichnung. */
+export function datedAbbreviation(text: string): string | undefined {
+  const match = text.trim().match(/^([\p{L}]{2,20})\s+(\d{4})\s*([/–-])\s*(\d{4})$/u);
+  if (!match) return undefined;
+  return match[1] + ' ' + match[2] + (match[3] === '/' ? '/' : '–') + match[4];
+}
 
 /**
  * Normiert Interpunktion, Groß-/Kleinschreibung und ß. Umlaut- und
@@ -527,7 +541,8 @@ function hasExactIdentity(documents: PreparedSearchDocument[], query: string): b
 }
 
 function exactPublicationSlug(documents: PreparedSearchDocument[], query: string): string | undefined {
-  const queryText = prepareText([query]);
+  const ref = publicationReferences(query)[0];
+  const queryText = prepareText([ref ? ref.source + ' ' + ref.year + ' Nr. ' + ref.issue : query]);
   if (!queryText.normalized) return undefined;
   const matches = new Set(documents
     .filter((documentEntry) => publicationDesignations(documentEntry.documentEntry)
@@ -766,6 +781,8 @@ function evaluateDocument(
     citationQuery,
     ignoreVersionScope: Boolean(publicationSlug && state.versionScopeExplicit !== true),
   })) return undefined;
+  const code = datedAbbreviation(query.raw);
+  if (code && code.toLowerCase() !== documentEntry.abbr?.toLowerCase()) return undefined;
   if (query.hasPublicationReference && !publicationSlug) return undefined;
   if (publicationSlug && documentEntry.publicationSlug !== publicationSlug) return undefined;
 
@@ -799,7 +816,7 @@ function evaluateDocument(
   const publicationMatches = Boolean(publicationSlug && documentEntry.publicationSlug === publicationSlug);
   const browse = !hasSearchTerms(query) && !query.typeIntent;
   const fuzzyMatches = fuzzyTitleMatch(prepared, query);
-  if (!browse && !publicationMatches && !scopeMatches && !isTypeOnly && !fuzzyMatches) return undefined;
+  if (!browse && !scopeMatches && !isTypeOnly && !fuzzyMatches) return undefined;
 
   const titleMatches = queryTextInTitle(prepared, query);
   const titlePhrase = phraseInTitle(prepared, query);
@@ -1036,6 +1053,8 @@ export interface SearchQueryPlan {
   scope: SearchScope;
   sort: SortKey;
   freeText: boolean;
+  publicationReferences?: ReturnType<typeof publicationReferences>;
+  datedAbbreviation?: string;
   /** Die Anfrage nennt eine Fundstelle (OGVBl. 2026 Nr. 73). */
   hasPublicationReference: boolean;
 }
@@ -1161,6 +1180,8 @@ export function buildSearchQueryPlan(state: NormSearchState): SearchQueryPlan {
     sort: getActiveSearchSort(state),
     freeText: hasFreeTextQuery(state),
     hasPublicationReference: query.hasPublicationReference,
+    publicationReferences: query.hasPublicationReference ? publicationReferences(state.q) : [],
+    datedAbbreviation: datedAbbreviation(state.q),
   };
 }
 
@@ -1194,6 +1215,9 @@ export function buildSearchSnippet(
  * Direkttreffer über der Trefferliste.
  */
 export function findPublicationDirectHit(publications: SearchPublication[], query: string): SearchPublication | undefined {
+  const ref = publicationReferences(query)[0];
+  if (ref) return publications.find((p) => p.publication.toLowerCase() === ref.source.toLowerCase()
+    && String(p.year) === ref.year && String(p.issue).toLowerCase() === ref.issue.toLowerCase());
   const queryForms = buildSearchVariants(query);
   if (queryForms.length === 0) return undefined;
   return publications.find((publication) => [publication.designation, ...publication.aliases]

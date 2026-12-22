@@ -502,6 +502,10 @@ export function candidateFilterSql(query: SearchCandidateQuery): { sql: string; 
     clauses.push(` AND (${[inventoryPredicateSql('n'), ...direct].join(' OR ')})`);
   }
   const plan = query.plan;
+  if (plan?.datedAbbreviation) {
+    clauses.push(' AND n.abbr = ? COLLATE NOCASE');
+    params.push(plan.datedAbbreviation);
+  }
   if (plan) {
     // Dokumentweite UND-Verknüpfung: jede Begriffsgruppe und jede Wortfolge muss in derselben
     // Vorschrift vorkommen; „Nur Metadaten“ liest ausschließlich die Metadateneinheit.
@@ -579,6 +583,17 @@ export function candidateFilterSql(query: SearchCandidateQuery): { sql: string; 
   if (query.publicationPage) {
     versionClauses.push("instr(lower(coalesce(json_extract(v.publication_ref_json, '$.pages'), json_extract(v.publication_ref_json, '$.startPage'), '')), ?) > 0");
     versionParams.push(query.publicationPage.trim().toLocaleLowerCase('de-DE'));
+  }
+  // Freie Fundstelle zusätzlich zu den ausdrücklich gesetzten Filtern anwenden.
+  // Auch Zählung und Facetten verwenden genau diese Fassungsauswahl.
+  if (plan?.hasPublicationReference) {
+    const alternatives = (plan.publicationReferences ?? []).map(({ source, year, issue, page }) => {
+      versionParams.push(source, year, issue);
+      if (page) versionParams.push(page);
+      return "(v.publication_source = ? COLLATE NOCASE AND v.publication_year = ? AND json_extract(v.publication_ref_json, '$.issue') = ? COLLATE NOCASE"
+        + (page ? " AND instr(lower(coalesce(json_extract(v.publication_ref_json, '$.pages'), json_extract(v.publication_ref_json, '$.startPage'), '')), ?) > 0" : '') + ')';
+    });
+    versionClauses.push(alternatives.length ? '(' + alternatives.join(' OR ') + ')' : '0');
   }
   if (versionClauses.length > 0) {
     clauses.push(` AND EXISTS (SELECT 1 FROM law_versions v WHERE v.norm_id = n.id AND ${versionClauses.join(' AND ')})`);

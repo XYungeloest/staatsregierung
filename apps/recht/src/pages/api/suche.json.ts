@@ -5,6 +5,7 @@ import {
   buildSearchQueryPlan,
   buildSearchSnippet,
   buildSearchVariants,
+  publicationReferences,
   findPublicationDirectHit,
   getActiveSearchSort,
   groupNormSearchResults,
@@ -25,6 +26,7 @@ import { getSubjectSlug } from '@ostrecht/shared/lib/norms/routes.ts';
 import { NORM_STATUSES } from '@ostrecht/shared/lib/norms/schema.ts';
 import { EDITORIAL_REFERENCE_DATE, VERSION_TEMPORAL_KINDS } from '@ostrecht/shared/lib/norms/versions.ts';
 
+import { rechtshinweis } from '../../lib/rechtshinweis.ts';
 import { getNormStore } from '../../lib/runtime/context.ts';
 
 /**
@@ -232,16 +234,14 @@ export const GET: APIRoute = async ({ url, locals }) => {
   const limit = parseLimit(params.get('limit'));
   const wantsFacets = params.get('facets') === '1' && offset === 0;
 
-  // Nennt die Anfrage eine Ausgabe, sind deren Vorschriften unmittelbare Treffer; ohne
-  // ausdrückliche Wahl der Fassungsart gilt dafür der volle Fassungsbestand.
   const publications = await store.listSearchPublications();
-  const cited = citedPublications([requested.q, requested.citation].filter(Boolean).join(' '), publications).slice(0, 3);
-  const citedSlugs = [...new Set((await Promise.all(cited.map((publication) => store.getPublication(publication.slug))))
-    .flatMap((publication) => (publication?.entries ?? []).map((entry) => entry.normSlug).filter((slug): slug is string => Boolean(slug))))];
-  const state: NormSearchState = citedSlugs.length > 0 && requested.versionScopeExplicit !== true
-    ? { ...requested, versionScope: 'all' }
-    : requested;
+  const directHit = findPublicationDirectHit(publications, requested.q);
+  // Auch ein ausgeschriebener Name einer Ausgabe erhält die strukturierte Bedingung.
+  const text = directHit && !publicationReferences(requested.q).length ? directHit.designation : requested.q;
+  const state: NormSearchState = { ...requested, q: text,
+    ...(directHit && !requested.versionScopeExplicit ? { versionScope: 'all' } : {}) };
   const plan = buildSearchQueryPlan(state);
+  const issue = directHit ? await store.getPublication(directHit.slug) : null;
   const match = buildFtsMatch(plan);
   // Ohne Suchtext braucht die Trefferstelle keinen Ausdruck; eine Anfrage nach einer
   // Strukturadresse („§ 2a“) liest die Einheiten trotzdem, damit der Ausschnitt sie zeigen kann.
@@ -266,7 +266,6 @@ export const GET: APIRoute = async ({ url, locals }) => {
     sort: state.sort,
     ...(state.publicationIssue ? { publicationIssue: state.publicationIssue } : {}),
     ...(state.publicationPage ? { publicationPage: state.publicationPage } : {}),
-    citedSlugs,
     state,
   };
 
@@ -278,10 +277,10 @@ export const GET: APIRoute = async ({ url, locals }) => {
   // Ähnlichkeitsstufe: erst wenn die Anfrage nichts trifft, werden die Bezeichnungen gelesen.
   let { slugs, total } = page;
   let fuzzy = false;
-  if (total === 0 && state.q.trim()) {
+  if (total === 0 && state.q.trim() && !plan.hasPublicationReference && !plan.datedAbbreviation) {
     const similar = fuzzySlugs(await store.listSearchSuggestions(), state.q);
     if (similar.length > 0) {
-      const fallback = await store.searchCandidates({ ...query, match: null, plan: undefined, citedSlugs: [], restrictSlugs: similar });
+      const fallback = await store.searchCandidates({ ...query, match: null, plan: undefined, restrictSlugs: similar });
       slugs = fallback.slugs;
       total = fallback.total;
       fuzzy = total > 0;
@@ -318,13 +317,23 @@ export const GET: APIRoute = async ({ url, locals }) => {
     }, [])];
   });
 
-  const directHit = state.q.trim() ? findPublicationDirectHit(publications, state.q) : undefined;
+  const hinweis = await rechtshinweis(store, { q: requested.q }, requested.geltungstag || EDITORIAL_REFERENCE_DATE);
+  let futureHit;
+  if (!total && !offset && plan.datedAbbreviation && state.versionScope === 'current'
+      && !state.versionScopeExplicit && !state.geltungstag && !state.validFrom && !state.validTo) {
+    const future = await store.searchCandidates({ ...query, limit: 1, versionScope: 'future', state: { ...state, versionScope: 'future' } });
+    if (future.total === 1) {
+      const docs = await store.getSearchDocuments(future.slugs, undefined);
+      const entry = docs.map(({ document }) => document).find((d) => d.versionKind === 'future' && d.validFrom);
+      if (entry) futureHit = { title: entry.shortTitle || entry.title, url: entry.url, validFrom: entry.validFrom };
+    }
+  }
   return new Response(JSON.stringify({
     generatedAt: new Date().toISOString(),
     // Redaktioneller Stichtag der Anzeige: Fassungsbezeichnungen werden erst im Browser gebildet.
     referenceDate: EDITORIAL_REFERENCE_DATE,
     query: {
-      q: state.q,
+      q: requested.q,
       exact: state.exact,
       exclude: state.exclude,
       citation: state.citation,
@@ -351,7 +360,9 @@ export const GET: APIRoute = async ({ url, locals }) => {
     countExact: true,
     hits,
     ...(facets ? { facets } : {}),
-    ...(directHit ? { publicationDirectHit: { slug: directHit.slug, url: directHit.url, designation: directHit.designation, title: directHit.title } } : {}),
+    ...(hinweis ? { hinweis } : {}),
+    ...(futureHit ? { futureHit } : {}),
+    ...(directHit ? { publicationDirectHit: { slug: directHit.slug, url: directHit.url, designation: directHit.designation, title: directHit.title, pdf: issue?.pdf } } : {}),
     ...(plan.typeIntent ? { typeIntent: { type: plan.typeIntent.type, label: plan.typeIntent.label } } : {}),
   }), {
     headers: {

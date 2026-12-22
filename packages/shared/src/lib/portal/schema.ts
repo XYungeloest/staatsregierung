@@ -158,6 +158,7 @@ export interface ThemenFaktenModul {
   items: Array<{
     label: string;
     value: string;
+    link?: PortalLink;
     note?: string;
   }>;
 }
@@ -863,6 +864,7 @@ function parseThemenModule(value: unknown, path: string): ThemenModul[] {
           const item = expectRecord(raw, entryPath);
           return {
             label: expectString(item.label, `${entryPath}.label`),
+            ...(item.link ? { link: parseLinks([item.link], entryPath)[0] } : {}),
             value: expectString(item.value, `${entryPath}.value`),
             note: expectOptionalString(item.note, `${entryPath}.note`),
           };

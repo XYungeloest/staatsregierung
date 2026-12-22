@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { buildFtsColumnMatch, buildFtsMatch, buildSearchQueryPlan, searchScopeColumns, type NormSearchState } from '@ostrecht/recht-search/search-query.ts';
+import { imZeitraum } from '../apps/recht/src/lib/rechtshinweis.ts';
+import { candidateFilterSql } from '../apps/recht/src/lib/runtime/store.ts';
+import { findPublicationDirectHit, buildFtsColumnMatch, buildFtsMatch, buildSearchQueryPlan, searchScopeColumns, type NormSearchState } from '@ostrecht/recht-search/search-query.ts';
 import type { SearchPublication } from '@ostrecht/recht-search/search.ts';
 
 import { citedPublications, parseLimit, parseOriginFilter, parseScope, parseSort, parseVersionScope } from '../apps/recht/src/pages/api/suche.json.ts';
@@ -72,4 +74,37 @@ test('Anfrageparameter der Such-API werden begrenzt und fail-safe gelesen', () =
   assert.equal(parseVersionScope('historical'), 'historical');
   assert.equal(parseVersionScope('all'), 'all');
   assert.equal(parseVersionScope('unbekannt'), undefined);
+});
+
+test('Freie Fundstellen sind verbindliche Bedingungen vor Zählung und Paginierung', () => {
+  for (const q of ['OGVBl. 2026 Nr. 909', 'OGVBl 2026 Nr 909', 'OGVBl.2026 Nr.909']) {
+    const plan = buildSearchQueryPlan(searchState({ q }));
+    assert.equal(plan.hasPublicationReference, true);
+    assert.deepEqual(plan.publicationReferences, [{ source: 'OGVBl.', year: '2026', issue: '909', page: undefined }]);
+    assert.equal(buildFtsMatch(plan), null);
+    const filter = candidateFilterSql({ match: null, limit: 1, offset: 1, plan, types: ['gesetz'], validOn: '2026-09-10' });
+    assert.match(filter.sql, /EXISTS .*law_versions.*publication_source.*publication_year.*issue/u);
+    for (const value of ['gesetz', '2026-09-10', 'OGVBl.', '2026', '909']) assert.ok(filter.params.includes(value));
+    assert.equal(findPublicationDirectHit(publications, q)?.issue, '909');
+  }
+  const combined = buildSearchQueryPlan(searchState({ q: 'Muster StAnzO. 2026 Nr. 9099 S. 7' }));
+  assert.match(buildFtsMatch(combined) ?? '', /muster/u);
+  assert.equal(combined.publicationReferences?.[0].page, '7');
+  assert.equal(findPublicationDirectHit(publications, 'OGVBl. 2026 Nr. 90999'), undefined);
+  const empty = buildSearchQueryPlan(searchState({}));
+  assert.equal(empty.hasPublicationReference, false);
+  assert.doesNotMatch(candidateFilterSql({ match: null, limit: 1, offset: 0, plan: empty }).sql, /publication_source/u);
+});
+
+test('Vollständiges Jahreskürzel verhindert ältere Ausgaben mit demselben Präfix', () => {
+  const plan = buildSearchQueryPlan(searchState({ q: 'TstG 2090/2091' }));
+  const filter = candidateFilterSql({ match: buildFtsMatch(plan), plan, limit: 1, offset: 0 });
+  assert.match(filter.sql, /AND n\.abbr = \? COLLATE NOCASE/u);
+  assert.ok(filter.params.includes('TstG 2090/2091'));
+  assert.equal(buildSearchQueryPlan(searchState({ q: 'TstG' })).datedAbbreviation, undefined);
+});
+
+test('Redaktionelle Zuständigkeit ist an beiden Grenztagen sichtbar und endet unabhängig von der Norm', () => {
+  const eintrag = { von: '2098-12-20', bis: '2099-01-30' };
+  assert.deepEqual(['2098-12-19', '2098-12-20', '2099-01-30', '2099-01-31'].map((tag) => imZeitraum(eintrag, tag)), [false, true, true, false]);
 });

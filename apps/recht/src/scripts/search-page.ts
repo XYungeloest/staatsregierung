@@ -57,6 +57,9 @@ let activeRequest: AbortController | undefined;
 let referenceDate = EDITORIAL_REFERENCE_DATE;
 let loadedHits: SearchHit[] = [];
 let loadedFacets: SearchFacetCounts | undefined;
+let hinweis: SearchPageResponse['hinweis'];
+let futureHit: SearchPageResponse['futureHit'];
+let resultScope: VersionScope | undefined;
 let directHit: SearchPageResponse['publicationDirectHit'];
 let typeIntent: SearchPageResponse['typeIntent'];
 let lastTotal = 0;
@@ -71,7 +74,10 @@ interface SearchPageResponse {
   limit: number;
   hits: SearchHit[];
   facets?: SearchFacetCounts;
-  publicationDirectHit?: { slug: string; url: string; designation: string; title: string };
+  query?: { versionScope?: VersionScope };
+  hinweis?: { titel: string; text: string; url: string; beleg: string };
+  futureHit?: { title: string; url: string; validFrom: string };
+  publicationDirectHit?: { pdf?: string; slug: string; url: string; designation: string; title: string };
   typeIntent?: { type: string; label: string };
 }
 
@@ -590,11 +596,15 @@ function updateFacetCounts(): void {
 }
 
 function renderPublicationDirectHit(): string {
+  if (hinweis) return `<aside class="r-note"><strong>${escapeHtml(hinweis.titel)}</strong>
+    <p>${escapeHtml(hinweis.text)} <a href="${escapeHtml(hinweis.url)}">${escapeHtml(hinweis.beleg)}</a></p></aside>`;
+  if (futureHit) return `<aside class="search-publication-direct-hit"><span class="r-label">Bereits verkündet · gültig ab ${escapeHtml(formatDate(futureHit.validFrom))}</span><h3><a href="${escapeHtml(futureHit.url)}">${escapeHtml(futureHit.title)}</a></h3></aside>`;
   if (!directHit) return '';
   return `<article class="search-publication-direct-hit">
     <span class="r-label">Ausgabe</span>
     <h3><a href="${escapeHtml(directHit.url)}">${escapeHtml(directHit.designation)}</a></h3>
     <span class="r-muted">${escapeHtml(directHit.title)}</span>
+    ${directHit.pdf ? `<a href="${escapeHtml(directHit.pdf)}">Original-PDF der Ausgabe</a>` : ''}
   </article>`;
 }
 
@@ -611,8 +621,10 @@ function sortLabel(state: NormSearchState): string {
 
 /** Überschrift der Trefferliste: die Gesamtzahl steht fest, weil die Suche vollständig zählt. */
 function summaryText(state: NormSearchState): string {
+  if (lastTotal === 0 && futureHit) return 'Keine geltende Fassung. Eine künftige Fassung ist bereits verkündet.';
   if (lastTotal === 0) return 'Keine Treffer für die aktuelle Suchanfrage.';
-  const scope = state.versionScope === 'current' ? 'geltende Fassungen' : state.versionScope === 'all' ? 'alle Fassungen' : versionKindLabel(state.versionScope, 'many');
+  const selected = resultScope ?? state.versionScope;
+  const scope = selected === 'current' ? 'geltende Fassungen' : selected === 'all' ? 'alle Fassungen' : versionKindLabel(selected, 'many');
   return `${lastTotal} Treffer · ${countNoun(lastTotal, 'Vorschrift', 'Vorschriften')} · ${scope} · ${referenceDateLabel(referenceDate)} · sortiert nach ${sortLabel(state)}`;
 }
 
@@ -693,6 +705,9 @@ async function loadPage(state: NormSearchState, offset: number, append: boolean)
     if (!append) {
       loadedFacets = payload.facets;
       directHit = payload.publicationDirectHit;
+      resultScope = payload.query?.versionScope;
+      hinweis = payload.hinweis;
+      futureHit = payload.futureHit;
       typeIntent = payload.typeIntent;
     }
     lastTotal = payload.total;

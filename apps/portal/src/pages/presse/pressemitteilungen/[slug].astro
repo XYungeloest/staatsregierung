@@ -104,9 +104,12 @@ const relatedReleases =
     <section class="section">
       <Photo src={release.image} alt={release.imageAlt} caption={release.imageCaption} />
       <div class="body-copy">
-        {release.body.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
+        {release.body.map((paragraph) => {
+          const link = release.links?.find(({ label }) => paragraph.includes(label));
+          if (!link) return <p>{paragraph}</p>;
+          const start = paragraph.indexOf(link.label);
+          return <p>{paragraph.slice(0, start)}<a class="inline-link" href={resolvePortalPath(link.href)}>{link.label}</a>{paragraph.slice(start + link.label.length)}</p>;
+        })}
       </div>
     </section>
 
