@@ -230,7 +230,7 @@ deren Normtyp (`publicationEntryTypeForNormType` in
 `verwaltungsvorschrift`, sonst `gesetz` oder `verordnung` –, alle übrigen Normtypen unverändert.
 `entries[].citation` enthält Normart, Dokumentdatum und die belegte Fundstelle. Die genannte
 Normart muss zum Normtyp passen; amtliche Sonderformen einer Verwaltungsvorschrift (Anordnung,
-Erlass, Organisationserlass, Dienstanordnung) und einer Förderrichtlinie (Richtlinie) bleiben
+Beschluss, Erlass, Organisationserlass, Dienstanordnung) und einer Förderrichtlinie (Richtlinie) bleiben
 erhalten. `startPage` bezeichnet
 ausschließlich eine belastbar bekannte Anfangsseite; `pages` ist vollständigen, belegten Seitenbereichen
 vorbehalten. Eine Anfangsseite darf nicht als vollständiger Seitenbereich ausgegeben und bei Mantelgesetzen
@@ -746,7 +746,9 @@ Für die verbindlichen Datenprüfungen bleibt `npm run content:check` maßgeblic
 Die Fragen unter „Politik & Vorhaben“ stehen in `content/portal/themenfragen.json`. Jeder Eintrag
 verweist über den Themenschlüssel und `section` auf die ID eines Fachabschnitts. Die Portalsuche verwendet für gezielte
 Fragen denselben Abschnitt. Optionale `keywords` ergänzen Suchbegriffe, `excerpt` erläutert das
-Ziel. Einzelne Stichwörter führen direkt zum Abschnitt, Wortgruppen grenzen eine Frage ein.
+Ziel. Unter `additionalSections` können im selben Format weitere Suchziele stehen. Der erste
+Eintrag bleibt der Einstieg in der Themenübersicht. Ohne `excerpt` übernimmt die Suche die
+Einleitung des Abschnitts. Einzelne Stichwörter führen direkt zum Abschnitt, Wortgruppen grenzen eine Frage ein.
 Für `impacts` heißt das Sprungziel `auswirkungen`. Hier kann eine kurze Überschrift in `label` die belegte Auskunft gliedern.
 
 Format:

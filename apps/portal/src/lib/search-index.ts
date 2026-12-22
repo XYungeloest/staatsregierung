@@ -195,18 +195,21 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
       excerpt: 'Welche Aufgaben übernehmen die Staatssekretär:innen? Hier finden Sie die Personen und ihre Zuständigkeiten.',
     }]],
   ]);
-  for (const [slug, item] of Object.entries(questions)) {
+  for (const [slug, primary] of Object.entries(questions)) {
     const topic = topics.find((t) => t.slug === slug);
-    const section = topic?.modules.find((m) => m.id === item.section);
-    if (!topic || !(section || (item.section === 'auswirkungen' && topic.impacts?.length))) {
-      throw new Error(`Fehlender Fachabschnitt: ${slug}#${item.section}`);
-    }
-    targets.set(getTopicUrl(slug), [{
-      anchor: item.section,
-      question: item.question,
-      keywords: 'keywords' in item ? item.keywords : [],
-      excerpt: 'excerpt' in item ? item.excerpt : section?.intro ?? section?.title ?? item.question,
-    }]);
+    const entries = 'additionalSections' in primary ? [primary, ...primary.additionalSections] : [primary];
+    targets.set(getTopicUrl(slug), entries.map((item) => {
+      const section = topic?.modules.find((m) => m.id === item.section);
+      if (!topic || !(section || (item.section === 'auswirkungen' && topic.impacts?.length))) {
+        throw new Error(`Fehlender Fachabschnitt: ${slug}#${item.section}`);
+      }
+      return {
+        anchor: item.section,
+        question: item.question,
+        keywords: 'keywords' in item ? item.keywords : [],
+        excerpt: 'excerpt' in item ? item.excerpt : section?.intro ?? section?.title ?? item.question,
+      };
+    }));
   }
 
   // Frühere Bezeichnungen weisen auf die fachliche Nachfolge. Slugs sind nur Adressen.

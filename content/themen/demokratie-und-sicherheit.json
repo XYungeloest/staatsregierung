@@ -19,7 +19,8 @@
   "geltendesRecht": [
     "Seit dem 14. November 2026 gelten die Änderungen des Polizeivollzugsdienstgesetzes zur Terrorismusabwehr. Vom neuen KRITIS-Gesetz gilt zunächst die Ermächtigung, Arten und Schwellenwerte kritischer Anlagen durch Verordnung festzulegen.",
     "Seit dem 1. Dezember 2026 gelten die neue Polizeiorganisation und das Gesetz zur unabhängigen Polizei-Beschwerde- und Ermittlungsstelle bei der Volkskammer.",
-    "Seit 17. Dezember 2026 legt die Ostdeutsche KRITIS-Verordnung anhand von Schwellenwerten fest, welche Anlagen als kritische Infrastruktur gelten. Seit demselben Tag können Ermittler:innen der unabhängigen Beschwerdestelle im Auftrag der Staatsanwaltschaft ermitteln; die Staatsanwaltschaften beauftragen sie bei schweren Vorfällen im Polizeidienst vorrangig."
+    "Seit 17. Dezember 2026 legt die Ostdeutsche KRITIS-Verordnung anhand von Schwellenwerten fest, welche Anlagen als kritische Infrastruktur gelten. Seit demselben Tag können Ermittler:innen der unabhängigen Beschwerdestelle im Auftrag der Staatsanwaltschaft ermitteln; die Staatsanwaltschaften beauftragen sie bei schweren Vorfällen im Polizeidienst vorrangig.",
+    "Seit dem 21. Dezember 2026 regeln der Beschluss des Staatsrates und der Erlass der Staatsrätin für Liebe die Prüfung des Sammelgnadenerweises zu Weihnachten."
   ],
   "umgesetzt": [
     "Am 10. September 2026 durchsuchten Staatsschutz, Landespolizei und Staatsanwaltschaften 31 Objekte und vollstreckten 13 Haftbefehle. Am 28. Oktober 2026 wurden die Verbote der Vereinigungen „Chemnitz Revolte“ und „Deutsche Jugend Voran“ bekannt gemacht."
@@ -148,6 +149,38 @@
         {
           "label": "Prüfung vor einer Einstellung",
           "value": "Für besonders sicherheitsrelevante Tätigkeiten regelt das Verfassungstreueprüfungsgesetz ab Januar 2027 die Prüfung, die Anhörung und den Umgang mit personenbezogenen Daten."
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "weihnachtsgnadenerweis",
+      "title": "Wer kommt für den Weihnachtsgnadenerweis 2026 infrage?",
+      "intro": "Was oft „Weihnachtsamnestie“ heißt, ist eine Prüfung im Einzelfall. Die Behörden prüfen von Amts wegen. Sie brauchen keinen Antrag zu stellen. Nur eine schriftliche Entscheidung der Staatsrätin für Liebe kann den noch offenen Strafrest ganz oder teilweise erlassen.",
+      "items": [
+        {
+          "label": "Freiheits- und Jugendstrafen",
+          "value": "Wer am 21. Dezember 2026 eine zeitige Strafe von höchstens drei Jahren verbüßt und regulär zwischen dem 24. Dezember und dem 31. Januar 2027 einschließlich entlassen würde, kann bis zu 39 Tage früher freikommen. Am Entlassungstag muss mindestens ein Drittel der Strafe verbüßt sein. Bei aufeinanderfolgenden Strafen zählen die Zeiten zusammen. Das Drittel muss für jede Strafe erreicht sein."
+        },
+        {
+          "label": "Geldstrafe und Ersatzfreiheitsstrafe",
+          "value": "Wer am 21. Dezember eine Ersatzfreiheitsstrafe verbüßt, kann ohne Mindesthaftzeit einen Erlass der offenen Geldstrafe erhalten. Die Grenze entspricht insgesamt 90 Tagen Ersatzfreiheitsstrafe pro Person. Getilgte Beträge werden nicht erstattet."
+        },
+        {
+          "label": "Vor dem Haftantritt",
+          "value": "Die Vollstreckung der Ersatzfreiheitsstrafe muss am 21. Dezember bereits angeordnet sein. Anhand aktueller Nachweise muss feststehen, dass auch zumutbare Raten nicht bezahlt werden können. Bewusste Zahlungsverweigerung trotz vorhandener Mittel schließt einen Erlass aus. Eine Ladung bleibt bis zu ihrer ausdrücklichen Änderung verbindlich."
+        },
+        {
+          "label": "Ausschlüsse und Schutz",
+          "value": "Schon eine der in Nummer 4 des Beschlusses genannten Taten schließt den Erlass aus. Das gilt auch für strafbaren Versuch und Teilnahme. Maßgeblich sind die Feststellungen zu den Taten. Politische Ansichten oder ein bloßer Verdacht reichen nicht aus. Die Behörden prüfen Gefahren für Dritte, den Schutz von Verletzten, das Verhalten im Vollzug und weitere Hafttitel."
+        },
+        {
+          "label": "Vor einer Entlassung",
+          "value": "Entlassungen sind frühestens ab 23. Dezember 2026 um 8 Uhr vorgesehen. Zwei Bedienstete prüfen unabhängig voneinander die Voraussetzungen. Die betroffene Person muss einverstanden sein. Unterkunft, Versorgung und Heimreise müssen gesichert sein. Fehlt eigener Wohnraum, vermittelt die Anstalt eine Unterkunft. Frühere Entlassungsansprüche bleiben bestehen."
+        },
+        {
+          "label": "Fristen",
+          "value": "Die Staatsrätin kann bis einschließlich 31. Januar 2027 entscheiden. Erteilte Gnadenerweise bleiben wirksam. Für Nachmeldungen gilt der 5. Februar 2027. Mit Ablauf dieses Tages tritt der Durchführungserlass außer Kraft."
         }
       ]
     }
@@ -455,11 +488,31 @@
       "label": "VwV Ehren- und Musikdienst",
       "normSlug": "vwv-ehren-und-musikdienst",
       "group": "polizei-vor-ort"
+    },
+    {
+      "label": "Sammelgnadenerweis zu Weihnachten 2026",
+      "normSlug": "sammelgnadenerweis-weihnachten-2026",
+      "group": "weihnachtsgnadenerweis"
+    },
+    {
+      "label": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+      "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+      "group": "weihnachtsgnadenerweis"
     }
   ],
   "faq": [],
   "federfuehrendesRessort": "inneres-bau-und-kommunale-angelegenheiten",
   "mitzeichnungsressorts": [
     "rechtsstaatlichkeit-und-angelegenheiten-des-staates"
+  ],
+  "reportedEvents": [
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-90"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-91"
+    }
   ]
 }

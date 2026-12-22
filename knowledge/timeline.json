@@ -6730,6 +6730,77 @@
         }
       ],
       "effectiveDate": "2026-12-22"
+    },
+    {
+      "id": "event-stanzo-2026-90-promulgated",
+      "title": "Beschluss des Staatsrates über den Sammelgnadenerweis zu Weihnachten 2026",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Der Beschluss gilt seit seiner Bekanntmachung am 21. Dezember 2026. Nur die Übertragung der Entscheidungsbefugnis auf die Staatsrätin für Liebe endet mit Ablauf des 31. Januar 2027. Bereits erteilte Gnadenerweise bleiben wirksam.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-90",
+          "locator": "S. 2–5, Eingangsformel und Nummern 1 bis 6",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-weihnachtsgnadenerweis-2026"
+      ],
+      "tags": [
+        "law",
+        "publication",
+        "Weihnachtsamnestie"
+      ],
+      "notes": [
+        "Dr. Karl Honecker hat für den Staatsrat gezeichnet. Artikel 67 der Staatsverfassung und § 452 StPO sind in der Eingangsformel genannt."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "sammelgnadenerweis-weihnachten-2026",
+          "versionId": "2026-12-21"
+        }
+      ],
+      "effectiveDate": "2026-12-21"
+    },
+    {
+      "id": "event-stanzo-2026-91-promulgated",
+      "title": "Erlass der Staatsrätin für Liebe zur Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+      "status": "confirmed-primary",
+      "date": "2026-12-21",
+      "asOf": "2026-12-21",
+      "summary": "Der Erlass wurde am 21. Dezember 2026 nach dem Beschluss in Nr. 90 bekannt gemacht und damit am selben Tag wirksam. Er beruht auf Nummer 1 Absatz 2 des Beschlusses und tritt mit Ablauf des 5. Februar 2027 außer Kraft. Die Entscheidungsbefugnis endet bereits mit Ablauf des 31. Januar 2027.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-91",
+          "locator": "S. 2–5, Eingangsformel und Nummern 1 bis 6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-90",
+          "locator": "Nummer 1 Absatz 2 und Nummer 6",
+          "role": "corroborating"
+        }
+      ],
+      "relatedIds": [
+        "state-weihnachtsgnadenerweis-2026"
+      ],
+      "tags": [
+        "law",
+        "publication",
+        "Weihnachtsamnestie"
+      ],
+      "notes": [
+        "Johanna Schwade hat als Staatsrätin für Liebe gezeichnet. Die Bekanntmachung folgte am selben Tag auf Nr. 90."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
+          "versionId": "2026-12-21"
+        }
+      ],
+      "effectiveDate": "2026-12-21"
     }
   ]
 }

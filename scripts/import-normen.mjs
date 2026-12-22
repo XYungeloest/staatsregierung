@@ -566,6 +566,38 @@ const NEW_PUBLICATION_CONFIG = {
       }],
     },
   ],
+  'StAnzO.|2026|90': [
+    {
+      slug: 'sammelgnadenerweis-weihnachten-2026',
+      shortTitle: 'Sammelgnadenerweis zu Weihnachten 2026',
+      type: 'verwaltungsvorschrift',
+      pageCount: 5,
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatsrat des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Rechtsstaatlichkeit und Justiz',
+      subjects: ['Strafrecht, Ordnungswidrigkeiten', 'Gerichtsverfahren'],
+      summary: 'Die Behörden prüfen jeden Fall von Amts wegen. Bei Freiheits- und Jugendstrafen bis drei Jahre sind bis zu 39 Tage Erlass möglich, wenn die reguläre Entlassung zwischen dem 24. Dezember 2026 und dem 31. Januar 2027 liegt und mindestens ein Drittel verbüßt ist. Bei Geldstrafen gilt je Person der Gegenwert von bis zu 90 Tagen Ersatzfreiheitsstrafe ohne Mindesthaftzeit. Vor Haftantritt muss die Vollstreckung am 21. Dezember bereits angeordnet und die Zahlung auch in zumutbaren Raten nachweislich unmöglich sein. Bestimmte Taten und konkrete erhebliche Gefahren für Dritte schließen eine Begnadigung aus.',
+      relatedNorms: ['erlass-sammelgnadenerweis-weihnachten-2026', 'staatsverfassung-des-freistaates-ostdeutschland'],
+      dateNote: 'Der Beschluss gilt seit seiner Bekanntmachung am 21. Dezember 2026. Nur die Übertragung der Entscheidungsbefugnis auf die Staatsrätin für Liebe endet mit Ablauf des 31. Januar 2027. Bereits erteilte Gnadenerweise bleiben wirksam.',
+      keywords: ['Weihnachtsamnestie', 'Weihnachtsgnadenerweis', 'Begnadigung', 'Strafrest', 'Ersatzfreiheitsstrafe'],
+    },
+  ],
+  'StAnzO.|2026|91': [
+    {
+      slug: 'erlass-sammelgnadenerweis-weihnachten-2026',
+      shortTitle: 'Durchführung des Sammelgnadenerweises zu Weihnachten 2026',
+      type: 'verwaltungsvorschrift',
+      pageCount: 5,
+      verifiedAt: '2026-12-21',
+      enactingBody: 'Staatsrätin für Liebe',
+      responsibleMinistry: 'Staatssekretariat für Rechtsstaatlichkeit und Justiz',
+      subjects: ['Strafrecht, Ordnungswidrigkeiten', 'Gerichtsverfahren'],
+      summary: 'Anstalten und Staatsanwaltschaften ermitteln die Fälle ohne Antrag. Sie prüfen Strafzeiten, Zahlungsfähigkeit, Ausschlussgründe für jede Tat und den Schutz Verletzter. Die Prüfung hält die Vollstreckung nicht an. Die Staatsrätin für Liebe entscheidet schriftlich im Einzelfall. Vor der Entlassung kontrollieren zwei Bedienstete die Voraussetzungen unabhängig voneinander. Einverständnis, Entlassungsanordnung, Unterkunft, Versorgung und Heimreise müssen gesichert sein.',
+      effectiveOverride: '2026-12-21',
+      relatedNorms: ['sammelgnadenerweis-weihnachten-2026'],
+      keywords: ['Weihnachtsamnestie', 'Entlassungshilfe', 'Strafvollstreckung', 'Opferschutz'],
+    },
+  ],
   'OGVBl.|2026|108': [
     {
       slug: 'ho-versorgungsverordnung',
@@ -3403,6 +3435,8 @@ function citationFor(parsed, startPage) {
     ? 'Berichtigung'
     : /Allgemeinverfügung/iu.test(parsed.heading ?? '') || parsed.type === 'allgemeinverfuegung'
     ? 'Allgemeinverfügung'
+    : parsed.heading === 'Beschluss'
+    ? 'Beschluss'
     : /Organisationserlass/iu.test(parsed.heading ?? '')
     ? 'Organisationserlass'
     : /Erlass/iu.test(parsed.heading ?? '')
@@ -3559,6 +3593,11 @@ const PUBLICATION_EXPIRY_CONFIG = {
     expiryDate: '2028-12-31',
     basis: 'nach § 6 mit Ablauf des 31. Dezember 2028',
     dateNote: 'Das Gesetz tritt nach § 6 mit Ablauf des 31. Dezember 2028 außer Kraft.',
+  },
+  'erlass-sammelgnadenerweis-weihnachten-2026': {
+    expiryDate: '2027-02-05',
+    basis: 'nach Nummer 6 Absatz 2 bis zum Ablauf des 5. Februar 2027',
+    dateNote: 'Der Erlass wurde am 21. Dezember 2026 nach dem Beschluss in Nr. 90 bekannt gemacht und damit am selben Tag wirksam. Er beruht auf Nummer 1 Absatz 2 des Beschlusses und tritt mit Ablauf des 5. Februar 2027 außer Kraft. Die Entscheidungsbefugnis endet bereits mit Ablauf des 31. Januar 2027.',
   },
   'wahlerlass-2027': {
     expiryDate: '2027-12-31',

@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-21",
   "editorialAsOf": "2026-12-21",
-  "count": 3280,
+  "count": 3293,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -3201,6 +3201,36 @@
       "tags": [
         "law",
         "publication"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-90-promulgated",
+      "title": "Beschluss des Staatsrates über den Sammelgnadenerweis zu Weihnachten 2026",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-21",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Weihnachtsamnestie"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-91-promulgated",
+      "title": "Erlass der Staatsrätin für Liebe zur Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-21",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "Weihnachtsamnestie"
       ],
       "validFrom": "2026-12-21",
       "validTo": "2026-12-21",
@@ -17537,11 +17567,11 @@
       "tags": [
         "erstes-gesetz-zur-grossen-staatsreform",
         "Artikel 1 Nummer 4 Buchstabe i (Artikel 67 Satz 2 StVerf)",
-        "vollzug",
+        "information",
         "sonstiges"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-07-21",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -41299,6 +41329,142 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
+      "id": "mandate-stanzo-2026-90-durchfuehrung",
+      "type": "implementation-mandate",
+      "title": "Durchführung im eigenen Geschäftsbereich regeln.",
+      "aliases": [],
+      "tags": [
+        "sammelgnadenerweis-weihnachten-2026",
+        "Nummer 1 Absatz 2",
+        "information",
+        "verwaltungsvorschrift"
+      ],
+      "status": "erfuellt",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-90-uebertragungsende",
+      "type": "implementation-mandate",
+      "title": "Ende der übertragenen Entscheidungsbefugnis mit Tagesablauf.",
+      "aliases": [],
+      "tags": [
+        "sammelgnadenerweis-weihnachten-2026",
+        "Nummer 6",
+        "information",
+        "sonstiges"
+      ],
+      "status": "termin",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": "2027-01-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-91-behoerdenbericht",
+      "type": "implementation-mandate",
+      "title": "Der Staatsrätin für Liebe anonymisiert nach Strafarten über Prüfungen, Bewilligungen, Ablehnungen, offene Fälle, vorzeitige Entlassungen, vermiedene Haftantritte und erlassene Hafttage berichten.",
+      "aliases": [],
+      "tags": [
+        "erlass-sammelgnadenerweis-weihnachten-2026",
+        "Nummer 6 Absatz 1 Satz 1",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": "2027-01-08",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-91-entlassungsbeginn",
+      "type": "implementation-mandate",
+      "title": "Frühester Entlassungsbeginn um 8 Uhr nach Einzelfallentscheidung, unabhängiger Kontrolle durch zwei Bedienstete und Eingang der Entlassungsanordnung.",
+      "aliases": [],
+      "tags": [
+        "erlass-sammelgnadenerweis-weihnachten-2026",
+        "Nummer 4 Absätze 2 und 3",
+        "information",
+        "sonstiges"
+      ],
+      "status": "termin",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": "2026-12-23",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-91-nachmeldungen",
+      "type": "implementation-mandate",
+      "title": "Anfallende Nachmeldungen ohne Rückschlüsse auf einzelne Personen vorlegen.",
+      "aliases": [],
+      "tags": [
+        "erlass-sammelgnadenerweis-weihnachten-2026",
+        "Nummer 6 Absatz 1 Sätze 3 und 4, Absatz 2",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": "2027-02-05",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-91-sollabschluss",
+      "type": "implementation-mandate",
+      "title": "Entscheidungsreife Fälle abschließen. Später entscheidungsreife Fälle unverzüglich nachholen.",
+      "aliases": [],
+      "tags": [
+        "erlass-sammelgnadenerweis-weihnachten-2026",
+        "Nummer 4 Absatz 3",
+        "fristgebunden",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": "2026-12-24",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-91-staatsratsbericht",
+      "type": "implementation-mandate",
+      "title": "Dem Staatsrat einen zusammengefassten Bericht ohne Rückschlüsse auf einzelne Personen vorlegen.",
+      "aliases": [],
+      "tags": [
+        "erlass-sammelgnadenerweis-weihnachten-2026",
+        "Nummer 6 Absatz 1 Satz 2",
+        "fristgebunden",
+        "bericht"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": "2027-01-15",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-91-vorlagen",
+      "type": "implementation-mandate",
+      "title": "Bis 16 Uhr entscheidungsreife Fälle vorlegen und offene Fälle samt fehlenden Unterlagen melden. Vollständige Vorlagen unverzüglich nachreichen. Unmittelbar bevorstehende Haftantritte vorrangig bearbeiten.",
+      "aliases": [],
+      "tags": [
+        "erlass-sammelgnadenerweis-weihnachten-2026",
+        "Nummer 1 Absatz 3",
+        "fristgebunden",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "deadlineDate": "2026-12-22",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
       "id": "mandate-vergesellschaftungsrahmengesetz-10",
       "type": "implementation-mandate",
       "title": "Anzeige- und Zustimmungsvorbehalt der Vergesellschaftungsbehörde für bestimmte Rechtsgeschäfte bei der Überführung in andere Formen der Gemeinwirtschaft.",
@@ -50741,6 +50907,30 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-stanzo-2026-90",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 90",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-91",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 91",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-21",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-steelworks-valuation-2026-03-14",
       "title": "Unverbindliche Preisvorstellung Stahlwerk Eisenhüttenstadt",
       "type": "source",
@@ -51243,6 +51433,21 @@
         "state-protection"
       ],
       "validFrom": "2026-11-13",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-weihnachtsgnadenerweis-2026",
+      "title": "Sammelgnadenerweis zu Weihnachten 2026",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "law",
+        "Justiz",
+        "Begnadigung",
+        "Weihnachtsamnestie"
+      ],
+      "validFrom": "2026-12-21",
       "validTo": null,
       "target": "knowledge/current-state.json"
     },

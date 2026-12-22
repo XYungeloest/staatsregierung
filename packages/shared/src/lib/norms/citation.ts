@@ -5,6 +5,7 @@ import type { NormHistoryEntry, NormRecord, NormVersion } from '@ostrecht/shared
 
 const ADDITIONAL_GENERIC_DOCUMENT_LEADS = [
   'Verfassung',
+  'Beschluss',
   'Organisationserlass',
   'Dienstanordnung',
   'Anordnung',
