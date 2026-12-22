@@ -7,7 +7,7 @@
   "cluster": "bildung-gesellschaft",
   "priority": 57,
   "featured": false,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-22",
   "knowledgeProjectRefs": [
     "project-soziale-grundversorgung",
     "project-kostenfreie-kindheit-teilhabe"
@@ -26,7 +26,7 @@
   ],
   "umgesetzt": [],
   "naechsteSchritte": [
-    "Die Ausgabe der Teilhabepässe und die vorgesehenen Leistungen beginnen am 1. Januar 2027. Die Familienservicestellen müssen ihre gesetzlichen Aufgaben spätestens ab 1. Juli 2027 erfüllen."
+    "Die Ausgabe der Teilhabepässe und die vorgesehenen Leistungen beginnen am 1. Januar 2027. Die Familienservicestellen müssen ihre gesetzlichen Aufgaben spätestens ab 1. Juli 2027 erfüllen. Dafür kommen auch am 1. Januar 2027 bestehende Beratungsstellen infrage, wenn sie die Aufgaben nach § 6 Absatz 2 des Teilhabegesetzes übernehmen. Die Jugendorte müssen spätestens ab 1. Januar 2028 bereitstehen."
   ],
   "modules": [
     {
@@ -70,7 +70,7 @@
         },
         {
           "label": "Kulturpass für 18-Jährige",
-          "value": "Wer im Kalenderjahr 18 wird und bei der Freischaltung die Hauptwohnung im Freistaat hat, kann 100 Euro Kulturguthaben beantragen. Ab Januar 2027 schaltet die zuständige Stelle den Kulturpass von Amts wegen als Teil des Teilhabepasses frei."
+          "value": "Für 2026 gilt das Antragsverfahren. Wer im jeweiligen Kalenderjahr 18 wird und bei der Freischaltung die Hauptwohnung im Freistaat hat, kann 100 Euro Kulturguthaben erhalten. Ab Januar 2027 prüft die durch Rechtsverordnung bestimmte Behörde den Anspruch von Amts wegen."
         }
       ]
     },
@@ -163,6 +163,12 @@
       "normSlug": "bekanntmachung-teilhabepass-ost",
       "group": "teilhabe-und-kultur",
       "note": "Erklärt die Ausgabe ohne Antrag, wie ein kostenloser analoger Nachweis auch persönlich oder telefonisch verlangt werden kann und wie Kultur- und Sportangebote einbezogen werden."
+    },
+    {
+      "label": "Änderung der Hinweise zum Teilhabepass Ost",
+      "normSlug": "aenderung-bekanntmachung-teilhabepass-ost",
+      "group": "teilhabe-und-kultur",
+      "note": "Regelt ab Januar 2027 die Prüfung für den Kulturpass und die Fristen für Familienservicestellen und Jugendorte."
     }
   ],
   "faq": [],
@@ -170,5 +176,11 @@
   "mitzeichnungsressorts": [
     "inneres-bau-und-kommunale-angelegenheiten",
     "kapitalakkumulation-des-fiskus"
+  ],
+  "reportedEvents": [
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-96"
+    }
   ]
 }

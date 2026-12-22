@@ -58,8 +58,35 @@
       "verifiedAt": "2026-12-16",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/StAnzO. 2026 Nr. 77.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Bekanntmachung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 96 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 96.html",
+      "sha256": "2ade91565b46cb38f8e90fe647f84758db2fa682b11ea9ad77fe2d5fc2a62e4b",
+      "mediaType": "text/html",
+      "pageRange": "2",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Bekanntmachung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 96 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 96.pdf",
+      "sha256": "44ff6ce2eb66ce1f3f6cae2455a7b76d9f99d2b7b7b4352842c0f4b1a4f34210",
+      "mediaType": "application/pdf",
+      "pageCount": 2,
+      "pageRange": "2",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 96.html"
     }
   ],
   "effectiveDate": "2027-01-01",
-  "dateNote": "Am 16. Dezember 2026 verkündet. Die Hinweise und Muster gelten nach dem Einleitungssatz für die Anwendung des Ostdeutschen Teilhabegesetzes und der Teilhabepassverordnung ab dem 1. Januar 2027. Vor dem 1. Januar 2027 ausgestellte Nachweise und alte Sportpässe gelten bis zum Ende ihrer Gültigkeit fort. Familienservicestellen sind spätestens ab dem 1. Juli 2027, Jugendorte spätestens ab dem 1. Januar 2028 bereitzustellen; die Jugendhilfeplanung ist bis zum 30. Juni 2027 anzupassen."
+  "dateNote": "Am 16. Dezember 2026 verkündet. Die Hinweise und Muster gelten nach dem Einleitungssatz für die Anwendung des Ostdeutschen Teilhabegesetzes und der Teilhabepassverordnung ab dem 1. Januar 2027. Vor dem 1. Januar 2027 ausgestellte Nachweise und alte Sportpässe gelten bis zum Ende ihrer Gültigkeit fort. Familienservicestellen sind spätestens ab dem 1. Juli 2027, Jugendorte spätestens ab dem 1. Januar 2028 bereitzustellen; die Jugendhilfeplanung ist bis zum 30. Juni 2027 anzupassen. Die Änderung der Nummern 3 und 4 vom 22. Dezember 2026 gilt bereits ab dem ersten Anwendungstag.",
+  "affectedByNorms": [
+    "aenderung-bekanntmachung-teilhabepass-ost"
+  ]
 }

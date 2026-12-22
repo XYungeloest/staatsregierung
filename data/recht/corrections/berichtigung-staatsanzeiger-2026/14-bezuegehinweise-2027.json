@@ -1,0 +1,38 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    14
+  ],
+  "targetSlug": "bezuegehinweise-2027",
+  "targetVersionId": "2026-12-16",
+  "effectiveDate": "2026-12-16",
+  "changeNote": "Ziffer 14. In Nummer 72 muss es auf Seite 4 in der Überschrift der Anlage 1 statt „zu Ziffer III“ richtig „zu Ziffer I“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "annex",
+        "label": "Anlage 1 (zu Ziffer III)"
+      },
+      "expectedOld": "zu Ziffer III",
+      "value": "zu Ziffer I",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 14 (StAnzO. 2026 Nr. 93 S. 3)",
+      "effectiveDate": "2026-12-16",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "annex",
+        "label": "Anlage 1 (zu Ziffer I)"
+      },
+      "field": "label",
+      "equals": "Anlage 1 (zu Ziffer I)"
+    }
+  ]
+}

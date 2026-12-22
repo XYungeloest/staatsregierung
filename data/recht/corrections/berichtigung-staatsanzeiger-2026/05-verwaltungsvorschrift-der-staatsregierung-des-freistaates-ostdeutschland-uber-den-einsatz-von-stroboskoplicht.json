@@ -1,0 +1,63 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    5
+  ],
+  "targetSlug": "verwaltungsvorschrift-der-staatsregierung-des-freistaates-ostdeutschland-uber-den-einsatz-von-stroboskoplicht",
+  "targetVersionId": "2026-05-27",
+  "effectiveDate": "2026-05-27",
+  "changeNote": "Ziffer 5. In Nummer 13 muss es auf Seite 2 in Abschnitt I Nummer 1 statt „Filmautnahmen“ richtig „Filmaufnahmen“ und in Nummer 2 statt „ist, unterlassen.“ richtig „ist, zu unterlassen.“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "I.",
+        "label": "1."
+      },
+      "expectedOld": "Filmautnahmen",
+      "value": "Filmaufnahmen",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 5 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-05-27",
+      "expectedMatches": 1
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "I.",
+        "label": "2."
+      },
+      "expectedOld": "ist, unterlassen.",
+      "value": "ist, zu unterlassen.",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 5 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-05-27",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "I.",
+        "label": "1."
+      },
+      "field": "text",
+      "equals": "Der Einsatz von Stroboskoplicht um Dokumentationen von Vertreter*innen der Presse oder von Bürger*innen durch Filmaufnahmen zu verhindern ist unzulässig."
+    },
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "I.",
+        "label": "2."
+      },
+      "field": "text",
+      "equals": "Darüber hinaus ist auch der Einsatz von Lampen und Lichtern, deren einziger Zweck die Verhinderung der Informationsbeschaffung durch die Presse ist, zu unterlassen."
+    }
+  ]
+}

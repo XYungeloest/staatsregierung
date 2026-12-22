@@ -87,3 +87,11 @@ test('die Zitierbezeichnung eines Eintrags muss zum Normtyp passen', () => {
   assert.equal(citationLabelMatchesNormType('Verwaltungsvorschrift (StAnzO. 2026 Nr. 1 S. 2)', 'verwaltungsvorschrift'), true);
   assert.equal(citationLabelMatchesNormType('Gesetz (StAnzO. 2026 Nr. 1 S. 2)', 'verwaltungsvorschrift'), false);
 });
+
+test('Änderungsbekanntmachungen behalten ihre amtliche Rechtsaktbezeichnung', () => {
+  const source = { publication: 'StAnzO.', initialCitation: 'Bekanntmachung vom 1. Mai 2026' };
+  assert.equal(scriptEntryType('aenderungsvorschrift', source), 'bekanntmachung');
+  assert.equal(publicationEntryTypeForNormType('aenderungsvorschrift', source), 'bekanntmachung');
+  assert.ok(citationLabelMatchesNormType(source.initialCitation, 'aenderungsvorschrift'));
+  assert.ok(!citationLabelMatchesNormType(source.initialCitation, 'verwaltungsvorschrift'));
+});

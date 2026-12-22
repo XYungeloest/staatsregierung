@@ -1,0 +1,40 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    2
+  ],
+  "targetSlug": "vwv-vergesellschaftungswert",
+  "targetVersionId": "2026-03-24",
+  "effectiveDate": "2026-03-25",
+  "changeNote": "Ziffer 2. In Nummer 6 muss es auf Seite 2 in Abschnitt II Nummer 1 statt „Wohnvergesellschaftungsgesetzs“ richtig „Wohnvergesellschaftungsgesetzes“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "II.",
+        "label": "1."
+      },
+      "expectedOld": "Wohnvergesellschaftungsgesetzs",
+      "value": "Wohnvergesellschaftungsgesetzes",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 2 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-03-25",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "II.",
+        "label": "1."
+      },
+      "field": "text",
+      "equals": "Zuständig sind die Finanzämter nach Maßgabe des § 20 Absatz 1 des Wohnvergesellschaftungsgesetzes."
+    }
+  ]
+}

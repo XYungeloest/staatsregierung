@@ -1,0 +1,61 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    4
+  ],
+  "targetSlug": "verwaltungsvorschrift-der-staatsregierung-des-freistaates-ostdeutschland-uber-die-aussetzung-und-beendigung-la",
+  "targetVersionId": "2026-05-07",
+  "effectiveDate": "2026-05-08",
+  "changeNote": "Ziffer 4. In Nummer 12 muss es auf Seite 5 in Abschnitt V Nummer 2 statt „zum nächstmöglichen Zeitpunkt zu ordentlich kündigen“ richtig „zum nächstmöglichen Zeitpunkt ordentlich zu kündigen“ heißen. Auf Seite 10 ist am Ende des Abschnitts XIII ein Punkt zu setzen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "V.",
+        "label": "2."
+      },
+      "expectedOld": "zum nächstmöglichen Zeitpunkt zu ordentlich kündigen",
+      "value": "zum nächstmöglichen Zeitpunkt ordentlich zu kündigen",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 4 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-05-08",
+      "expectedMatches": 1
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "paragraphText",
+        "parentLabel": "XIII."
+      },
+      "expectedOld": "Ausnahmen von dieser Verwaltungsvorschrift können durch die Staatsregierung zugelassen, soweit diese Verwaltungsvorschrift nichts anderes bestimmt, werden",
+      "value": "Ausnahmen von dieser Verwaltungsvorschrift können durch die Staatsregierung zugelassen, soweit diese Verwaltungsvorschrift nichts anderes bestimmt, werden.",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 4 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-05-08",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "V.",
+        "label": "2."
+      },
+      "field": "text",
+      "equals": "Soweit rechtlich zulässig, sind diese Kooperationen in angemessener Weise zu beenden. Soweit möglich ist die Kooperation zum nächstmöglichen Zeitpunkt ordentlich zu kündigen oder sofern möglich außerordentlich auszusetzen oder zu kündigen."
+    },
+    {
+      "target": {
+        "type": "paragraphText",
+        "parentLabel": "XIII."
+      },
+      "field": "text",
+      "equals": "Ausnahmen von dieser Verwaltungsvorschrift können durch die Staatsregierung zugelassen, soweit diese Verwaltungsvorschrift nichts anderes bestimmt, werden."
+    }
+  ]
+}

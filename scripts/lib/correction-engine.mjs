@@ -24,6 +24,17 @@ function applyMetaPatch(meta, patch, targetSlug) {
   return result;
 }
 
+// Ein berichtigter Deckblatttitel betrifft genau einen Eintrag, nicht die ganze Ausgabe.
+export function correctPublicationTitle(publication, recipe) {
+  const { publicationTitle, targetSlug, targetVersionId } = recipe;
+  if (!publicationTitle || publicationTitle.slug !== publication.slug) return publication;
+  const matches = publication.entries.filter((entry) =>
+    entry.normSlug === targetSlug && entry.versionId === targetVersionId);
+  if (matches.length !== 1) throw new Error(`${targetSlug}: kein eindeutiger Verkündungseintrag`);
+  const corrected = applyMetaPatch(matches[0], { title: publicationTitle }, targetSlug);
+  return { ...publication, entries: publication.entries.map((entry) => entry === matches[0] ? corrected : entry) };
+}
+
 export async function loadCorrectionBundles(root, correctionSlug = null) {
   const correctionRoot = join(root, 'data/recht/corrections');
   const correctionSlugs = correctionSlug

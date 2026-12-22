@@ -1067,8 +1067,11 @@ export function createD1NormStore(db: D1Database): NormStore {
         params.push(after);
       }
       const direction = order === 'asc' ? 'ASC' : 'DESC';
+      // Bei Änderung schon zum ersten Geltungstag tritt die Norm erstmals in Kraft.
+      // Die ungekürzte Historie enthält weiterhin beide Belege.
       const rank = distinctNorms
-        ? `, row_number() OVER (PARTITION BY h.norm_id ORDER BY ${effectDate} ${direction}, h.change_type, h.title, h.entry_index) AS rn`
+        ? `, row_number() OVER (PARTITION BY h.norm_id ORDER BY ${effectDate} ${direction},
+            (h.change_type = 'initial') DESC, h.change_type, h.title, h.entry_index) AS rn`
         : '';
       const select = `SELECT n.slug, n.title, n.short_title, n.type, n.origin_kind, n.sort_title, ${effectDate} AS change_date,
         h.change_type, h.title AS entry_title, h.citation, h.note, h.affecting_version_id, h.related_norm${rank}
@@ -1516,6 +1519,7 @@ export function createFileNormStore(sources: FileStoreSources): NormStore {
           }));
       });
       entries.sort((left, right) => (order === 'asc' ? left.date.localeCompare(right.date) : right.date.localeCompare(left.date))
+        || (distinctNorms ? Number(right.changeType === 'initial') - Number(left.changeType === 'initial') : 0)
         || left.changeType.localeCompare(right.changeType)
         || left.title.localeCompare(right.title, 'de')
         || left.normTitle.localeCompare(right.normTitle, 'de')

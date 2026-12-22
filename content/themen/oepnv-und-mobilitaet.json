@@ -7,7 +7,7 @@
   "cluster": "infrastruktur-wohnen",
   "priority": 85,
   "featured": true,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-22",
   "knowledgeProjectRefs": [
     "project-eisenbahn-verkehr",
     "project-ovv-ticket",
@@ -31,6 +31,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-37"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-97"
     }
   ],
   "naechsteSchritte": [
@@ -204,6 +208,18 @@
       "normSlug": "ostticket-ausgleichsverordnung",
       "group": "fahrgastrechte",
       "note": "Regelt ab 1. Januar 2027, wie der Freistaat die Kosten des Ost-Tickets und der unentgeltlichen und ermäßigten Tarife ausgleicht und wie die Grundumlage des Verkehrsverbundes verteilt wird. Die Fahrpreise ändern sich dadurch nicht."
+    },
+    {
+      "label": "Abrechnung des Ostdeutschen Verkehrsverbundes",
+      "normSlug": "bekanntmachung-abrechnungsmuster-verkehrsverbund",
+      "group": "fahrgastrechte",
+      "note": "Für 2027 muss die vollständige Abrechnung bis 30. Juni 2028 vorliegen."
+    },
+    {
+      "label": "Änderung der Abrechnungsmuster",
+      "normSlug": "aenderung-abrechnungsmuster-verkehrsverbund",
+      "group": "fahrgastrechte",
+      "note": "Ab 1. Januar 2027 genügen die Abrechnungen, Verteilungsschlüssel, die Berechnung der Grundumlage und die Übersicht über Abschläge und offene Erstattungen Dritter. Gesonderte Jahresnachweise der Verkehrsunternehmen sind entbehrlich."
     }
   ],
   "faq": [

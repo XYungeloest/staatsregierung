@@ -301,3 +301,23 @@ test('Eine Verkündung vor dem Stichtag erscheint erst am belegten Geltungsbegin
   delete record.meta.effectiveDate;
   assert.deepEqual(await corpus.listChanges(query), []);
 });
+
+test('Eine am ersten Geltungstag geänderte Vorschrift tritt einmal in Kraft und behält beide Nachweise', async () => {
+  const record = structuredClone(norms[0]);
+  record.meta.effectiveDate = '2031-01-01';
+  record.history.entries = [
+    { type: 'initial', date: '2030-11-13', title: 'Verkündung', citation: 'Erstbeleg' },
+    { type: 'amendment', date: '2031-01-01', title: 'Änderung', citation: 'Änderungsbeleg' },
+    { type: 'amendment', date: '2031-04-01', title: 'Folgefassung', citation: 'Folgebeleg' },
+  ];
+  const corpus = createFileNormStore({ loadAllNorms: async () => [record], loadAllVerkuendungen: async () => [], buildSearchDocument });
+  const query = { changeTypes: ['initial' as const, 'amendment' as const], limit: 5, distinctNorms: true };
+  const upcoming = await corpus.listChanges({ ...query, order: 'asc', after: '2030-12-31' });
+  assert.deepEqual(upcoming.map((e) => [e.date, e.changeType]), [['2031-01-01', 'initial']]);
+  const current = await corpus.listChanges({ ...query, order: 'desc', until: '2031-01-01' });
+  assert.deepEqual(current, upcoming);
+  const later = await corpus.listChanges({ ...query, order: 'desc', until: '2031-04-01' });
+  assert.deepEqual(later.map((e) => e.citation), ['Folgebeleg']);
+  const both = await corpus.listChanges({ ...query, order: 'asc', until: '2031-01-01', distinctNorms: false });
+  assert.deepEqual(both.map((e) => e.citation).sort(), ['Erstbeleg', 'Änderungsbeleg']);
+});

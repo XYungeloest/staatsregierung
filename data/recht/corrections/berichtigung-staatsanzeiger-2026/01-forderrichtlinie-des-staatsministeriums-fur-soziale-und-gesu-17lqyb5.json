@@ -1,0 +1,40 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    1
+  ],
+  "targetSlug": "forderrichtlinie-des-staatsministeriums-fur-soziale-und-gesu-17lqyb5",
+  "targetVersionId": "2026-03-06",
+  "effectiveDate": "2026-03-07",
+  "changeNote": "Ziffer 1. In Nummer 4 muss es auf Seite 4 in Abschnitt III Nummer 5 statt „wir nur einmalig gewährt“ richtig „wird nur einmalig gewährt“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "III.",
+        "label": "5."
+      },
+      "expectedOld": "wir nur einmalig gewährt",
+      "value": "wird nur einmalig gewährt",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 1 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-03-07",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "III.",
+        "label": "5."
+      },
+      "field": "text",
+      "equals": "Kein Antragsteller hat bereits einen vorherigen Antrag gestellt. Das Familienstartdarlehen wird nur einmalig gewährt."
+    }
+  ]
+}

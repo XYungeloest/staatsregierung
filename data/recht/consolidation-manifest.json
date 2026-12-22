@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T22:19:53.295Z",
+  "generatedAt": "2026-12-22T20:31:42.572Z",
   "baselineSnapshotDate": "2023-11-01",
   "counts": {
-    "recognizedAmendmentActs": 107,
-    "recognizedTargetNorms": 158,
-    "completeTargetNorms": 157,
+    "recognizedAmendmentActs": 109,
+    "recognizedTargetNorms": 160,
+    "completeTargetNorms": 159,
     "blockedSourceConflicts": 1,
     "missingPrimarySources": 0
   },
@@ -206,6 +206,76 @@
       "correctionActs": [],
       "effectiveDates": [
         "2026-07-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "bekanntmachung-teilhabepass-ost",
+      "title": "Bekanntmachung der Staatsrätin für Liebe über die Ausgabe des Teilhabepasses Ost und die Abrechnung von Teilhabeleistungen",
+      "aliases": [
+        "Ausgabe des Teilhabepasses Ost",
+        "Bekanntmachung der Staatsrätin für Liebe über die Ausgabe des Teilhabepasses Ost und die Abrechnung von Teilhabeleistungen"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2027-01-01",
+      "sourceValidFrom": "2027-01-01",
+      "sourceValidTo": null,
+      "sourceSha256": "485f7dca28b2b7c1ad597bd1859d9a8d1c8385342e47e49daab97fa1a4f8c640",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "bekanntmachung-teilhabepass-ost",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-bekanntmachung-teilhabepass-ost",
+          "title": "Bekanntmachung der Staatsrätin für Liebe zur Änderung der Hinweise zum Teilhabepass Ost",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "bekanntmachung-abrechnungsmuster-verkehrsverbund",
+      "title": "Bekanntmachung des Staatssekretariats für Mobilität und regionale Entwicklung über die Abrechnungsmuster des Ostdeutschen Verkehrsverbundes",
+      "aliases": [
+        "Abrechnungsmuster des Ostdeutschen Verkehrsverbundes",
+        "Bekanntmachung des Staatssekretariats für Mobilität und regionale Entwicklung über die Abrechnungsmuster des Ostdeutschen Verkehrsverbundes"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2027-01-01",
+      "sourceValidFrom": "2027-01-01",
+      "sourceValidTo": null,
+      "sourceSha256": "de2f82b6af9c7851797765cd98a4f5c9596de7707f8028c8db90ae61d4d85ebe",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "bekanntmachung-abrechnungsmuster-verkehrsverbund",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-abrechnungsmuster-verkehrsverbund",
+          "title": "Bekanntmachung des Staatssekretariats für Mobilität und regionale Entwicklung zur Änderung der Abrechnungsmuster des Ostdeutschen Verkehrsverbundes",
+          "effectiveDate": "2027-01-01",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-01"
       ],
       "status": "complete",
       "problems": [],
@@ -6729,7 +6799,7 @@
       "title": "VwV Radfahrausbildung",
       "aliases": [
         "Gemeinsame Verwaltungsvorschrift des Ostdeutschen Staatsministeriums für Kultus und des Ostdeutschen Staatsministerium des Innern über die Verkehrserziehung",
-        "Gemeinsame Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
+        "Gemeinsamen Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
         "VwV Radfahrausbildung"
       ],
       "revosaxLawId": "19216",
@@ -6745,7 +6815,7 @@
       "amendmentActs": [
         {
           "slug": "aendvwv-radfahrausbildung-2026",
-          "title": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsame Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
+          "title": "Gemeinsame Verwaltungsvorschrift des Staatssekretariats für Volksbildung und Wissenschaft und des Staatssekretariats für Staats- und Grenzsicherheit zur Änderung der Gemeinsamen Verwaltungsvorschrift über die Durchführung der Radfahrausbildung",
           "effectiveDate": "2026-09-01",
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,

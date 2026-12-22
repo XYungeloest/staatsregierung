@@ -4,7 +4,7 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
-1732 eigenständige Befunde, davon 836 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
+1736 eigenständige Befunde, davon 838 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
 
 ## Frist verstrichen, Vollzugsbeleg offen (33)
 
@@ -562,7 +562,7 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 - OGVBl. 2026 Nr. 105, Artikel 1 § 8 — Gemeinsames Jugendwerk mit Gebietskörperschaften Polens und Tschechiens vereinbaren. Bei Verpflichtungen für künftige Haushalte die Zustimmung der Volkskammer einholen. (offen · wirksam ab 2027-08-01) Auslöser: Geltung ab 1. August 2027.
 - Haushaltsdurchführungsgesetz 2027/2028, § 5 — Abrechnung durchlaufender Posten mit der Stadt Berlin vereinbaren. (befugnis) Auslöser: Ab Inkrafttreten.
 
-## Weitere Vollzugsaufträge (617)
+## Weitere Vollzugsaufträge (619)
 
 - **2027-06-30** · Verwaltungsabkommen zur Kasernierten Grenzpolizei, § 7 — Kündigung des Verwaltungsabkommens mit sechsmonatiger Frist zum Ende eines Kalenderjahres. (offen)
 - **2029-08-31** · NDR-Staatsvertrag, § 49 Absatz 1 — Kündigung des Staatsvertrags und Anschlusserklärung anderer Länder. (offen)
@@ -582,6 +582,7 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 - Dienstrechtliches Begleitgesetz 2027/2028 (1)
 - Einführungsgesetz Boden- und Naturvermögen (5)
 - Einführungsgesetz Soziale Grundversorgung (5)
+- Einführungsplan für die Wachablösung in Dresden (3)
 - Einsatzmedaille „Monschau 2026“ (2)
 - Energie- und Wärmevergesellschaftungspaket (3)
 - EnWärmeFinG (4)
@@ -664,7 +665,7 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 - SOPOS (4)
 - SorbSchulVO (1)
 - SportStFG (2)
-- Staatsprotokollordnung (2)
+- Staatsprotokollordnung (1)
 - Staatsvertrag zur Änderung des Staatsvertrages über den Norddeutschen Rundfunk und zur Überleitung der in Mecklenburg-Vorpommern belegenen NDR-Strukturen auf den Ostdeutschen Fernsehfunk (3)
 - StAnzO. 2026 Nr. 56 (1)
 - StAnzO. 2026 Nr. 58 (1)
@@ -838,7 +839,7 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-08-31** · Ostdeutsches Sportneuordnungsgesetz, Artikel 12 Absatz 5 und 6 — Einmalige Verlängerung der vorläufigen Anerkennung bestehender Stützpunkte, Leistungszentren und vergleichbarer Einrichtungen durch Allgemeinverfügung um bis zu zwölf Monate. (offen)
 - **2026-09-01** · GWÜberGVO, § 6 Absatz 2 — Mögliche Verlängerung der befristeten Übergangsverordnung durch eine weitere Rechtsverordnung, bevor sie außer Kraft tritt. (offen)
 
-## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (50)
+## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (52)
 
 - **2026-09-21** · Energie- und Wärmevergesellschaftungspaket, Artikel 5 Absatz 1 — Konstituierende Sitzungen der beiden Verwaltungsräte einberufen. (extern-fristgerecht) Die Einberufung gilt als rechtzeitig erfolgt. Daraus ergeben sich keine Sitzungstermine, Besetzungen oder Bestellungen. Für die Landesenergiewerke Ost ist die Tätigkeit der Organe belegt.
 - **2026-10-29** · OGVBl. 2026 Nr. 80, Artikel 2 § 1 Abs. 1, PDF S. 32; Artikel 12 — Erstes Zusammentreten der Staatsplankommission. (extern-fristgerecht) Auslöser: Inkrafttreten am 15.10.2026. Die organisatorische Vorbereitung und Beratung gelten als fristgerecht. Kein Datum, keine Besetzung und kein Beschluss abgeleitet.
@@ -889,4 +890,6 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **Stellungnahmen und Konsultation jeweils mindestens vier Wochen, teilweise gleichzeitig möglich. Zwischen Zuleitung und Stellungnahme des Staatswirtschaftsrates sollen mindestens vierzehn Tage liegen.** · OGVBl. 2026 Nr. 80, Artikel 2 § 3 Absätze 5 bis 7 und 10 — Beteiligung, öffentliche Konsultation, Anhörung des Staatswirtschaftsrats, Vorberatung und vorbereitende Prüfungen zum ersten Plan. (extern-fristgerecht) Auslöser: Aufstellung des ersten Plans. Anhörung zu Orientierungsdokument und Planentwurf, Vorberatung und vorbereitende Prüfungen sind abgeschlossen. Die erforderlichen Vorläufe sind berücksichtigt.
 - **unverzüglich** · OGVBl. 2026 Nr. 109, § 2 Absatz 1 Satz 1 — Wahlleitung und Stellvertretung für die erste Verwaltungsratswahl der Ostdeutschen Rohstoffwerke unverzüglich bestellen. (extern-fristgerecht) Auslöser: Geltung ab 17. Dezember 2026. Die Wahlleitung handelt nach StAnzO. Nr. 85. Organisation und Feiertagsdienst gelten als gesichert. Einzelne Personen und Bestellungsdaten werden daraus nicht abgeleitet.
 - Haushaltsbegleitgesetz 2027/2028, Artikel 4, §§ 22d und 22e OstFAG — Näheres zur Verteilung und zum Ausgleich durch Rechtsverordnung regeln. (erfuellt) Auslöser: Ab Inkrafttreten. OGVBl. 2026 Nr. 127, §§ 1 bis 4. Wirksam ab 23. Dezember 2026.
+- **Regulärer Dienst frühestens am 1. März 2027 und erst nach Inkrafttreten der Ehren- und Musikdienstverordnung** · Staatsprotokollordnung, Anlage § 24 Absatz 1 und § 25 — Beginn und Stufen des öffentlichen Dienstes nach Abstimmung im Staatsanzeiger bekannt geben. (erfuellt) Auslöser: Regulärer Dienst frühestens am 1. März 2027 und erst nach Inkrafttreten der Ehren- und Musikdienstverordnung. Beginn und Stufen sind mit dem Einführungsplan vom 22. Dezember 2026 bekannt gemacht. Freigaben und tatsächliche Dienstaufnahme bleiben gesondert nachzuweisen.
 - Sammelgnadenerweis zu Weihnachten 2026, Nummer 1 Absatz 2 — Durchführung im eigenen Geschäftsbereich regeln. (erfuellt) Auslöser: Übertragung nach Artikel 67 der Staatsverfassung. Die Regelung wurde als StAnzO. 2026 Nr. 91 nach dem Beschluss am selben Tag bekannt gemacht. Sie belegt keine Einzelentscheidung.
+- **Unter dem Vorbehalt der Verordnung und der Freigabe der jeweiligen Stufe** · Einführungsplan für die Wachablösung in Dresden, Abschnitte I bis V — Die Indienststellung in Dresden ist für den 18. März 2027, die erste Wachablösung für den 20. März jeweils um 12 Uhr vorgesehen. Die Ehrenposten sollen samstags von 11.30 bis 12.30 Uhr stehen. Bis einschließlich 26. Juni ist die einfache Form vorgesehen, ab 3. Juli am ersten Samstag jedes Monats der Große Wachaufzug mit Platzkonzert, sonst die einfache Form. Wachaufzüge und Platzkonzerte sind kostenlos und ohne Anmeldung zugänglich. (termin) Auslöser: Unter dem Vorbehalt der Verordnung und der Freigabe der jeweiligen Stufe. Erst nach Inkrafttreten der Ehren- und Musikdienstverordnung und Freigabe der jeweiligen Stufe kann der Dienst beginnen. Bei Verschiebung gilt die letzte freigegebene Form weiter. Ein Großer Zapfenstreich setzt frühestens ab 1. Oktober 2027 die Einführung der Dienstfassungen und einen Einzelbeschluss des Staatsrates voraus.

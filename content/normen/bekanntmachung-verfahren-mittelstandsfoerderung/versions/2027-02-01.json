@@ -5,12 +5,6 @@
   "isCurrent": true,
   "citation": "Bekanntmachung vom 16. Dezember 2026 (StAnzO. 2026 Nr. 66 S. 2)",
   "changeNote": "Verkündete Fassung.",
-  "sourceNotes": [
-    {
-      "label": "Verweis im Mustervertrag",
-      "text": "Der Mustervertrag verweist in § 4 Nummer 3 auf „Absatz 2“. § 4 ist in Nummern gegliedert; gemeint ist erkennbar § 4 Nummer 2, der Erlass des Darlehens nach bestandener Meisterprüfung."
-    }
-  ],
   "body": [
     {
       "type": "paragraphText",
@@ -400,7 +394,7 @@
           "children": [
             {
               "type": "paragraphText",
-              "text": "Die Bank gewährt ein □ Mikrodarlehen □ Nachfolgedarlehen □ Meisterdarlehen in Höhe von ______ Euro für ______. Der bezeichnete Bescheid, die dort einbezogenen Nebenbestimmungen und der beigefügte Auszahlungs- und Tilgungsplan sind Vertragsbestandteile. Auszahlungsempfänger:in ______ Fälligkeit und erforderliche Belege je Auszahlung ______. Die nicht zutreffenden Programmregelungen entfallen."
+              "text": "Die Bank gewährt ein □ Mikrodarlehen □ Nachfolgedarlehen □ Meisterkredit in Höhe von ______ Euro für ______. Der bezeichnete Bescheid, die dort einbezogenen Nebenbestimmungen und der beigefügte Auszahlungs- und Tilgungsplan sind Vertragsbestandteile. Auszahlungsempfänger:in ______ Fälligkeit und erforderliche Belege je Auszahlung ______. Die nicht zutreffenden Programmregelungen entfallen."
             }
           ]
         },
@@ -475,7 +469,7 @@
             {
               "type": "item",
               "label": "3.",
-              "text": "Die erste Rate wird frühestens sechs Monate nach Bekanntgabe des Rückzahlungsbescheids fällig. Die Tilgung endet spätestens 15 Jahre nach der ersten Auszahlung zuzüglich der nach Ziffer V Nummer 3 ausgenommenen Zeiten. Vorzeitige Tilgung ist kostenfrei. Ein späterer Prüfungserfolg bleibt nach Absatz 2 zu berücksichtigen.",
+              "text": "Die erste Rate wird frühestens sechs Monate nach Bekanntgabe des Rückzahlungsbescheids fällig. Die Tilgung endet spätestens 15 Jahre nach der ersten Auszahlung zuzüglich der nach Ziffer V Nummer 3 ausgenommenen Zeiten. Vorzeitige Tilgung ist kostenfrei. Ein späterer Prüfungserfolg bleibt nach Nummer 2 zu berücksichtigen.",
               "level": 0,
               "listId": "printed-outline",
               "numberingStyle": "decimal",
@@ -560,6 +554,38 @@
       "type": "signature",
       "label": "Leipzig, den 16. Dezember 2026",
       "text": "Ostdeutsche Aufbaubank – Förderbank – Anstalt des öffentlichen Rechts Der Vorstand"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sha256": "ef984a81ba46ccfa9bcbd49fa6c9c671822dab7b421d2d18dc5d408893280b1f",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Berichtigung Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 93.pdf",
+      "sha256": "708f82ae1474157bd90a8488c19e79b44401080a1e0e7353e758f68c6ff8adac",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 93.html"
+    }
+  ],
+  "sourceNotes": [
+    {
+      "label": "Amtliche Berichtigung",
+      "text": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3): Ziffer 12. In Nummer 66 muss es in Anlage 7 auf Seite 7 in § 1 statt „Meisterdarlehen“ richtig „Meisterkredit“ und auf Seite 9 in § 4 Nummer 3 statt „nach Absatz 2“ richtig „nach Nummer 2“ heißen. Die Gültigkeit dieser Fassung beginnt unverändert am 2027-02-01."
     }
   ]
 }

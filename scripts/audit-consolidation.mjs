@@ -229,18 +229,31 @@ function hasPlaceholder(record) {
   })) ?? false;
 }
 
-export function completeIntervals(record, effectiveDates, baselineDate = BASELINE_DATE) {
+export function completeIntervals(record, effectiveDates, baselineDate = BASELINE_DATE, seed = null) {
   if (!record) return false;
   const repealDates = record.history.entries
     .filter((entry) => entry.type === 'repeal')
     .map((entry) => entry.date);
   const amendmentDates = effectiveDates.filter((date) => !repealDates.includes(date));
-  if (record.versions.length < amendmentDates.length + 1) return false;
+  if (amendmentDates.includes(baselineDate)) {
+    // Eine zum ersten Tag geänderte Fassung muss beide Belege und beide Historieneinträge haben.
+    const first = record.versions.find((version) => version.validFrom === baselineDate);
+    if (!first || !seed?.publicationFile || !seed.sourceSha256 || first.versionId !== seed.versionId ||
+        record.history.initialVersionId !== seed.versionId) return false;
+    const references = first.sourceReferences ?? [];
+    const entries = record.history.entries.filter((entry) => entry.affectingVersionId === first.versionId);
+    if (!references.some((ref) => ref.localSource === seed.publicationFile && ref.sha256 === seed.sourceSha256) ||
+        !references.some((ref) => ref.kind === 'amendment-source' && ref.localSource !== seed.publicationFile) ||
+        !entries.some((entry) => entry.type === 'initial') ||
+        !entries.some((entry) => entry.type === 'amendment' && entry.date === baselineDate && entry.relatedNorm)) return false;
+  }
+  if (record.versions.length < new Set([baselineDate, ...amendmentDates]).size) return false;
   const versions = [...record.versions].sort((a, b) => a.validFrom.localeCompare(b.validFrom));
   if (versions[0].validFrom !== baselineDate) return false;
   if (amendmentDates.some((date) => !versions.some((version) => version.validFrom === date))) return false;
   return versions.every((version, index) => {
     const next = versions[index + 1];
+    if (version.validTo && version.validTo < version.validFrom) return false;
     if (!next) {
       if (repealDates.length === 0) return version.validTo === null;
       const repealDate = [...repealDates].sort().at(-1);
@@ -463,14 +476,14 @@ async function main() {
     // keine eigenständige offene Arbeitsklasse, sondern Teil des Baseline-Fehlers.
     if (!stem && !blocked && sourceAvailable) problems.push('Eigenständiger Stammnormdatensatz fehlt.');
     if (hasPlaceholder(stem) && !historicalNonConsolidatable) problems.push('Gespeicherte Stammnorm enthält Platzhalter oder eine nicht aufgelöste Auslassungsfundstelle.');
-    if (!historicalNonConsolidatable && (sourceAvailable || introducedStem) && stem && !completeIntervals(stem, effectiveDates, requiredBaseline)) {
+    if (!historicalNonConsolidatable && (sourceAvailable || introducedStem) && stem && !completeIntervals(stem, effectiveDates, requiredBaseline, source.existingVersionSeed)) {
       problems.push('Fassungsfolge ist nicht vollständig oder besitzt lückenhafte Intervalle.');
     }
     if (
       introducedStem &&
       amendmentActs.length > 0 &&
       !blocked &&
-      !completeIntervals(stem, effectiveDates, requiredBaseline)
+      !completeIntervals(stem, effectiveDates, requiredBaseline, source.existingVersionSeed)
     ) {
       problems.push('Neu eingeführte Stammnorm besitzt weitere Änderungen; deren vollständige Folgefassung ist noch zu prüfen.');
     }
@@ -486,7 +499,7 @@ async function main() {
             ? 'incomplete-placeholder'
             : introducedStem && amendmentActs.length === 0
               ? 'complete'
-              : completeIntervals(stem, effectiveDates, requiredBaseline)
+              : completeIntervals(stem, effectiveDates, requiredBaseline, source.existingVersionSeed)
               ? 'complete'
               : 'incomplete-placeholder';
     const nextAction = historicalNonConsolidatable
@@ -506,10 +519,12 @@ async function main() {
       aliases: [...new Set([...(source.aliases ?? []), ...target.aliases])].sort((a, b) => a.localeCompare(b, 'de')),
       revosaxLawId: source.revosaxLawId ?? null,
       baselineUrl: source.baselineUrl ?? adoptedPrimarySource?.baselineUrl ?? null,
-      baselineSnapshotDate: source.baselineSnapshotDate ?? adoptedPrimarySource?.versionDate ?? BASELINE_DATE,
-      sourceValidFrom: source.sourceValidFrom ?? adoptedPrimarySource?.sourceValidFrom ?? null,
+      baselineSnapshotDate: source.baselineSnapshotDate ?? adoptedPrimarySource?.versionDate ??
+        (source.existingVersionSeed?.publicationFile ? requiredBaseline : BASELINE_DATE),
+      sourceValidFrom: source.sourceValidFrom ?? adoptedPrimarySource?.sourceValidFrom ??
+        (source.existingVersionSeed?.publicationFile ? requiredBaseline : null),
       sourceValidTo: source.sourceValidTo ?? adoptedPrimarySource?.sourceValidTo ?? null,
-      sourceSha256: source.sourceSha256 ?? adoptedPrimarySource?.sourceSha256 ?? null,
+      sourceSha256: source.sourceSha256 ?? adoptedPrimarySource?.sourceSha256 ?? source.existingVersionSeed?.sourceSha256 ?? null,
       historicalNonConsolidatable,
       editorialResolutions: [
         ...(source.editorialResolutions ?? []),

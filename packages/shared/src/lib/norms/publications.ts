@@ -45,7 +45,9 @@ export function publicationEntryTypeForNormType(
 ): PublicationEntryType {
   if (normType === 'zustimmungsgesetz') return 'gesetz';
   if (normType === 'aenderungsvorschrift') {
-    if (publication?.publication === 'StAnzO.') return 'verwaltungsvorschrift';
+    if (publication?.publication === 'StAnzO.') {
+      return /^Bekanntmachung\b/u.test(publication.initialCitation ?? '') ? 'bekanntmachung' : 'verwaltungsvorschrift';
+    }
     if (/^Staatsvertrag\b/u.test(publication?.initialCitation ?? '')) return 'staatsvertrag';
     return /^Verordnung\b/u.test(publication?.initialCitation ?? '') ? 'verordnung' : 'gesetz';
   }
@@ -56,6 +58,7 @@ const COMPATIBLE_NORM_TYPES: Partial<Record<PublicationEntryType, readonly NormT
   gesetz: ['gesetz', 'zustimmungsgesetz', 'aenderungsvorschrift'],
   verordnung: ['verordnung', 'aenderungsvorschrift'],
   verwaltungsvorschrift: ['verwaltungsvorschrift', 'aenderungsvorschrift'],
+  bekanntmachung: ['bekanntmachung', 'aenderungsvorschrift'],
   // Ein Änderungsstaatsvertrag wird als Staatsvertrag verkündet und trägt nach der
   // Konsolidierung den Normtyp der Änderungsvorschrift.
   staatsvertrag: ['staatsvertrag', 'aenderungsvorschrift'],

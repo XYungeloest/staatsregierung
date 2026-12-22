@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "projects": [
     {
       "id": "project-state-awards",
@@ -483,7 +483,7 @@
       "status": "confirmed-official",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-22",
       "summary": "Das Ost-Ticket kostet rückwirkend seit 1. August 2026 monatlich 15 Euro. Seit 1. September gelten ein sozialer Nulltarif, grundsätzlich kostenfreie Fahrradmitnahme und verbindliche Anschlussstandards. Die konkret für IC und ICE freigegebenen Verbindungen und Bedingungen werden gesondert veröffentlicht. Den Ausgleich der Tarifunterdeckung beim Ost-Ticket und bei den Tarifen nach § 4a Absatz 2 des Ostdeutschen Personennahverkehrsgesetzes sowie die Grundumlage regelt ab 1. Januar 2027 die Ostticket-Ausgleichsverordnung (OGVBl. 2026 Nr. 117); die Abrechnungsmuster sind in StAnzO. 2026 Nr. 78 bekannt gemacht.",
       "sourceRefs": [
         {
@@ -520,6 +520,11 @@
           "sourceId": "source-stanzo-2026-78",
           "locator": "Nummern 1 bis 4, Anlage",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-97",
+          "locator": "S. 2, Neufassung der Nummer 4 Satz 2 und Anwendungshinweise",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -534,7 +539,8 @@
         "fare"
       ],
       "notes": [
-        "Der 57-Millionen-Euro-Deal betrifft ausdrücklich nur die Ticketanerkennung und ist kein Vollzugsbeleg für Bestellung oder Betriebsaufnahme fehlender Fernverkehrsverbindungen."
+        "Der 57-Millionen-Euro-Deal betrifft ausdrücklich nur die Ticketanerkennung und ist kein Vollzugsbeleg für Bestellung oder Betriebsaufnahme fehlender Fernverkehrsverbindungen.",
+        "Ab 1. Januar 2027 genügen zur Jahresabrechnung nach § 7 Absatz 1 der Ostticket-Ausgleichsverordnung die Abrechnungen nach § 1, die verwendeten Verteilungsschlüssel, die Berechnung der Grundumlage sowie eine Übersicht über geleistete Abschläge und ausstehende Erstattungen Dritter. Zusätzliche Jahresnachweise der Verkehrsunternehmen entfallen. Für 2027 bleibt der 30. Juni 2028 der Abgabetermin."
       ],
       "aliases": [],
       "projectStage": "partly-implemented",
@@ -548,6 +554,10 @@
         },
         {
           "normSlug": "ostticket-ausgleichsverordnung",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "aenderung-abrechnungsmuster-verkehrsverbund",
           "versionId": "2027-01-01"
         }
       ],
@@ -1487,7 +1497,7 @@
       "status": "confirmed-primary",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-22",
       "summary": "Gesetzlich geregelter Kulturpass für junge Erwachsene.",
       "sourceRefs": [
         {
@@ -1514,6 +1524,11 @@
           "sourceId": "source-stanzo-2026-77",
           "locator": "Nummer 3",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-96",
+          "locator": "S. 2, Nummern 1 und 2 und Anwendungssatz",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1525,7 +1540,7 @@
       ],
       "notes": [
         "Ab 1. Januar 2027 wird der Kulturpass von Amts wegen als Kulturmodul des Teilhabepasses bereitgestellt.",
-        "Nachweis, Sperrung und Ersatz der Berechtigungen des Teilhabepasses richten sich ab 1. Januar 2027 nach der Teilhabepassverordnung (OGVBl. 2026 Nr. 116, §§ 4 und 5); die Kulturpassstelle prüft die Voraussetzungen von Amts wegen und teilt die Freischaltung mit (StAnzO. 2026 Nr. 77 Nummer 3)."
+        "Nachweis, Sperrung und Ersatz der Berechtigungen des Teilhabepasses richten sich ab 1. Januar 2027 nach der Teilhabepassverordnung (OGVBl. 2026 Nr. 116, §§ 4 und 5). Nach § 9 des Kulturpassgesetzes prüft die durch Rechtsverordnung bestimmte Behörde die Voraussetzungen von Amts wegen. Die Bekanntmachung benennt keine Behörde."
       ],
       "aliases": [],
       "projectStage": "in-force",
@@ -1536,6 +1551,10 @@
         {
           "normSlug": "ostdeutsches-kulturpassgesetz",
           "versionId": null
+        },
+        {
+          "normSlug": "aenderung-bekanntmachung-teilhabepass-ost",
+          "versionId": "2027-01-01"
         }
       ],
       "milestones": [
@@ -2358,7 +2377,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-03",
       "validTo": null,
-      "asOf": "2026-11-19",
+      "asOf": "2026-12-22",
       "summary": "Das Interflug-Gesetz vom 2. September 2026 errichtet die Interflug als Anstalt des öffentlichen Rechts für Löschflug-, Katastrophenschutz- und Hilfsaufgaben. Seit 3. September 2026 ist das Gesetz in Kraft; der Staatsrat hat den Gründungsvorstand bestellt, der die Anfangsflotte aus zehn Löschflugzeugen (Beschaffungsprogramm bis zu 105,5 Millionen Euro) beschafft hat. Seit 12. September 2026 stellt § 10 Absatz 4 des Interflug-Gesetzes den Schutz des betriebsnotwendigen Vermögens unter den Vorbehalt des Artikels 95a der Staatsverfassung und des Gemeinvermögensschutzgesetzes.",
       "sourceRefs": [
         {
@@ -2385,6 +2404,11 @@
           "sourceId": "source-gespraechsabgleich-2026-11",
           "locator": "C-INTERFLUG · Prüfauftrag vom 17. November",
           "role": "context"
+        },
+        {
+          "sourceId": "source-stanzo-2026-93",
+          "locator": "S. 2–3, Ziffern 1 bis 14",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -2399,7 +2423,8 @@
         "public-economy"
       ],
       "notes": [
-        "Die Prüfung kommerzieller Passagier-, Fracht- und Agrarflüge ist als Ausbauvorhaben in der Agenda erschlossen."
+        "Die Prüfung kommerzieller Passagier-, Fracht- und Agrarflüge ist als Ausbauvorhaben in der Agenda erschlossen.",
+        "Die Berichtigung in StAnzO. 2026 Nr. 93 Ziffer 9 verweist für die Aufgaben des Gründungsvorstands auf § 23 Absatz 4, für die Bestellung des ersten Vorstands auf § 14 Absatz 2 des Interflug-Gesetzes."
       ],
       "aliases": [],
       "projectStage": "in-force",
@@ -2423,6 +2448,10 @@
         {
           "normSlug": "bekanntmachung-beschaffung-anfangsflotte-interflug",
           "versionId": "2026-09-03"
+        },
+        {
+          "normSlug": "berichtigung-staatsanzeiger-2026",
+          "versionId": "2026-12-22"
         }
       ],
       "milestones": [
@@ -2781,7 +2810,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-07-21",
       "validTo": null,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-22",
       "summary": "Das Ostdeutsche Sportneuordnungsgesetz vom 20. Juli 2026 führt fünf Stammgesetze ein: das Ostdeutsche Sportfördergesetz (Landessportplan, Landessportpass Ost, Stützpunktsystem, Kaderförderung, Ombudsstelle Sport, Meldestelle Sportintegrität, Landessportrat Ost sowie Errichtung eines Landesamtes für Sport und Körperkultur, des Instituts für Angewandte Sportwissenschaft Ost und der Trainerakademie Ostdeutschland), das Landesagentur-Spitzensport-Gesetz (Landesagentur Spitzensport Ost als rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Leipzig), das Sportstiftungs- und Sportfondsgesetz (Sportstiftung Ostdeutschland als rechtsfähige Stiftung des öffentlichen Rechts mit Sitz in Magdeburg und Sportfonds Ost als unselbständiger Sonderfonds), das Athletenförder- und Versorgungsgesetz (Athletenversorgungswerk Ost bei der Landesagentur, Altersvorsorgezuschuss von mindestens 500 Euro monatlich ab dem Perspektivkader Ost) und das Betriebssportgemeinschaftengesetz; es ändert zugleich Schul-, Kindertagesbetreuungs-, Bezirks-, Hochschul-, Beamten- und Gesundheitsdienstrecht. Das Paket ist seit 21. Juli 2026 in Kraft; die Änderung der Bezirksordnung (Artikel 8) wird auf die ab 1. August 2026 geltende Neufassung angewendet, auf die auch die Berichtigung vom 14. August 2026 den Einleitungssatz des Artikels 8 bezieht. Bestehende Sportförderungen können bis zum Ablauf des 31. Dezember 2026 nach bisherigem Recht fortgeführt werden; bestehende Stützpunkte und Leistungszentren gelten nach Artikel 12 Absatz 5 bis zum Ablauf des 31. August 2026 als vorläufig anerkannt; eine Verlängerung durch Allgemeinverfügung nach Artikel 12 Absatz 6 ist bis zum Stichtag nicht belegt. Organe, Satzungen und Geschäftsaufnahme der neuen Träger sind bis zum Stichtag nicht amtlich belegt.",
       "sourceRefs": [
         {
@@ -2808,6 +2837,11 @@
           "sourceId": "source-stanzo-2026-77",
           "locator": "Nummer 3",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-96",
+          "locator": "S. 2, Nummern 1 und 2 und Anwendungssatz",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -2830,7 +2864,8 @@
         "Artikel 12 Absatz 6 des Sportneuordnungsgesetzes verweist auf die Frist nach Absatz 6; gemeint ist Absatz 5.",
         "Bis zum 12. September 2026 sind weder Satzungen noch Organe der Landesagentur Spitzensport Ost und der Sportstiftung Ostdeutschland noch Sitz, Leitung und Aufnahme des Dienstbetriebs des nach § 34 des Ostdeutschen Sportfördergesetzes errichteten Landesamtes für Sport und Körperkultur amtlich belegt.",
         "Ab 1. Januar 2027 wird der Sportpass in den Teilhabepass eingebunden; der kostenfreie Zugang zu geförderten Sportstätten ist dann von einer Vereinsmitgliedschaft unabhängig.",
-        "Ab 1. Januar 2027 wird der Landessportpass Ost als Sportmodul des Teilhabepasses Ost geführt und ist auch ohne Teilhabepass eigenständig erhältlich (StAnzO. 2026 Nr. 77 Nummer 3); eine Rechtsverordnung nach § 7 Absatz 4 des Ostdeutschen Sportfördergesetzes liegt nicht vor."
+        "Ab 1. Januar 2027 wird der Landessportpass Ost als Sportmodul des Teilhabepasses Ost geführt und ist auch ohne Teilhabepass eigenständig erhältlich (StAnzO. 2026 Nr. 77 Nummer 3); eine Rechtsverordnung nach § 7 Absatz 4 des Ostdeutschen Sportfördergesetzes liegt nicht vor.",
+        "Die Änderung ab 1. Januar 2027 lässt das Sportmodul und die Nachweismuster unberührt."
       ],
       "aliases": [
         "OstSportNOG",
@@ -2870,6 +2905,10 @@
         {
           "normSlug": "berichtigung-verschiedener-verkuendungen-2026",
           "versionId": "2026-08-27"
+        },
+        {
+          "normSlug": "aenderung-bekanntmachung-teilhabepass-ost",
+          "versionId": "2027-01-01"
         }
       ],
       "milestones": [
@@ -3004,7 +3043,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-22",
       "summary": "Das Handelsorganisationsgesetz ist am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Der Freistaat soll eine vollständig landeseigene Handelsorganisation Ost GmbH mit Grundversorgungssortiment und besonderen Versorgungsaufträgen gründen. Handelsregistereintragung, Gesellschaftsvertrag und Geschäftsbetrieb sind noch nicht belegt. Ab 15. Dezember 2026 ist die HO Gastronomie GmbH für das öffentliche Gastronomieangebot mit der Marke Fresswürfel vorgesehen. Dieser Tag ist Bestandsstichtag. Für die erfassten Vermögensgegenstände ist der 1. Januar 2027 Überführungsstichtag. Gründung, konkrete Zuordnungen und Betriebsaufnahme sind gesondert nachzuweisen. Ab 17. Dezember 2026 regelt die HO-Versorgungsverordnung (OGVBl. 2026 Nr. 108) Bedarfsprüfung, Feststellung, Betrauung, Ausgleich und Kontrolle besonderer Versorgungsaufträge; konkrete Feststellungen oder Betrauungen sind nicht belegt. Am 16. Dezember 2026 wurde der Gründungsvollzug der HO Gastronomie GmbH mit Muster-Gesellschaftsvertrag bekannt gemacht (StAnzO. 2026 Nr. 49); Beurkundung und Eintragung sind nicht belegt.",
       "sourceRefs": [
         {
@@ -3071,6 +3110,11 @@
           "sourceId": "source-stanzo-2026-55",
           "locator": "Einleitung, Ziffern I und II, Musterfranchisevertrag",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-94",
+          "locator": "S. 2, Nummern 1 und 2",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -3087,7 +3131,8 @@
         "Hinweise auf erhebliche Versorgungslücken können seit 16. Dezember 2026 an das Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft, Bereich Versorgung, gerichtet werden (StAnzO. 2026 Nr. 52 Abschnitt I). Feststellungen und Betrauungen werden nur bei amtlichem Nachweis fortgeschrieben.",
         "Die HO-Preisleitlinie (StAnzO. 2026 Nr. 53) legt Preisbildungsgrundsätze für das Grundversorgungssortiment und das öffentliche Mahlzeitenangebot fest; sie ist den Gesellschaftsorganen zur Anwendung ab 1. Januar 2027 vorzulegen. Einführungsbeschlüsse sind nicht belegt.",
         "Für Errichtung, Übernahme und Umstellung gastronomischer Betriebe besteht eine Förderrichtlinie der HO Gastronomie GmbH (StAnzO. 2026 Nr. 54), die nach Einführung durch die Gesellschaftsorgane frühestens vom 1. Januar 2027 bis 31. Dezember 2028 für neue Verträge gilt. Förderaufrufe und Förderungen sind nicht belegt.",
-        "Auswahlverfahren und Musterfranchisevertrag für Fresswürfel-Betriebe sind bekannt gemacht (StAnzO. 2026 Nr. 55). Einführung durch die Gesellschaft, Bewerbungsaufrufe und Vertragsschlüsse sind nicht belegt."
+        "Auswahlverfahren und Musterfranchisevertrag für Fresswürfel-Betriebe sind bekannt gemacht (StAnzO. 2026 Nr. 55). Einführung durch die Gesellschaft, Bewerbungsaufrufe und Vertragsschlüsse sind nicht belegt.",
+        "Fresswürfel soll alle Bezirke versorgen. Eine feste Zahl von Betriebsstätten je Bezirk ist nicht vorgegeben. Registergericht, Registernummer und Anschrift in den Mustern sind Ausfüllbeispiele. Sie belegen weder eine Eintragung noch die Vertretung der Gesellschaften."
       ],
       "projectStage": "in-implementation",
       "normRefs": [
@@ -3106,6 +3151,10 @@
         {
           "normSlug": "ho-preisleitlinie",
           "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "klarstellung-gruendungsauftrag-ho-gastronomie",
+          "versionId": "2026-12-22"
         }
       ],
       "milestones": [
@@ -3303,7 +3352,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-22",
       "summary": "Das Kindheits- und Teilhabepaket ist am 14. Oktober 2026 verkündet worden. Artikel 8 Absatz 1 setzt zum 15. Oktober 2026 Artikel 1 §§ 3, 4, 9 und 10 sowie Artikel 7 in Kraft. Artikel 2 Nummer 3 gilt ab diesem Tag nur für die Verordnungsermächtigung in § 16a Absatz 4 Satz 3 des Kindertagesstättenrechts, Artikel 3 Nummer 1 nur für die Verordnungsermächtigung in § 38f Absatz 2 des Ostdeutschen Schulgesetzes. Im Übrigen gilt das Gesetz ab 1. Januar 2027. Teilhabepass und Sozialpass, Familienservicestellen, Jugendorte, kostenfreie Kita- und Schulverpflegung sowie Mensa-Grundgerichte sind gesetzlich vorgesehen. Ab 1. Januar 2027 regeln die Verpflegungserstattungsverordnung (OGVBl. 2026 Nr. 113) die Erstattung der kostenfreien Kita- und Schulverpflegung sowie die Teilhabepassverordnung (OGVBl. 2026 Nr. 116) und die Bekanntmachung StAnzO. 2026 Nr. 77 Ausgabeverfahren, Nachweis, Datenschutz und kommunalen Kostenausgleich des Teilhabepasses; tatsächliche Ausgabe und Leistungserbringung sind nicht belegt.",
       "sourceRefs": [
         {
@@ -3330,6 +3379,11 @@
           "sourceId": "source-stanzo-2026-77",
           "locator": "Nummern 1 bis 4, Anlage",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-96",
+          "locator": "S. 2, Nummern 1 und 2 und Anwendungssatz",
+          "role": "primary"
         }
       ],
       "relatedIds": [],
@@ -3340,7 +3394,8 @@
       "notes": [
         "Teilweise seit dem 15. Oktober 2026 in Kraft (Artikel 8 Absatz 1); im Übrigen tritt das Gesetz am 1. Januar 2027 in Kraft (Artikel 8 Absatz 2).",
         "Abrechnungshinweise und Muster für Kita, Schule und Mensa sind am 16. Dezember 2026 bekannt gemacht (StAnzO. 2026 Nr. 74). Höchstbeträge für Schulveranstaltungen und eine Verordnung zum Mensa-Grundgericht fehlen weiterhin.",
-        "Ausgabestelle ist das Staatssekretariat für Gesundheits- und Sozialwesen; der Teilhabepass wird ohne Antrag von Amts wegen ausgestellt, ein analoger Nachweis auf formloses Verlangen ausgegeben (StAnzO. 2026 Nr. 77 Nummern 1 und 2, Anlage). Die tatsächliche Ausgabe ist erst nach dem 1. Januar 2027 zu belegen."
+        "Ausgabestelle ist das Staatssekretariat für Gesundheits- und Sozialwesen; der Teilhabepass wird ohne Antrag von Amts wegen ausgestellt, ein analoger Nachweis auf formloses Verlangen ausgegeben (StAnzO. 2026 Nr. 77 Nummern 1 und 2, Anlage). Die tatsächliche Ausgabe ist erst nach dem 1. Januar 2027 zu belegen.",
+        "Familienservicestellen sind spätestens ab 1. Juli 2027 einzurichten. Am 1. Januar 2027 bestehende Beratungsstellen können unter den Voraussetzungen des § 10 Absatz 3 Satz 2 OstTeilhG herangezogen werden. Jugendorte müssen spätestens ab 1. Januar 2028 bereitstehen."
       ],
       "projectStage": "partly-in-force",
       "normRefs": [
@@ -3358,6 +3413,10 @@
         },
         {
           "normSlug": "teilhabepassverordnung",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "aenderung-bekanntmachung-teilhabepass-ost",
           "versionId": "2027-01-01"
         }
       ],

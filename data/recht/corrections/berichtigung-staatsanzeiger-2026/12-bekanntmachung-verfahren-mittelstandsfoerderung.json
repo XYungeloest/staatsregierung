@@ -1,0 +1,61 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 3)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    12
+  ],
+  "targetSlug": "bekanntmachung-verfahren-mittelstandsfoerderung",
+  "targetVersionId": "2027-02-01",
+  "effectiveDate": "2027-02-01",
+  "changeNote": "Ziffer 12. In Nummer 66 muss es in Anlage 7 auf Seite 7 in § 1 statt „Meisterdarlehen“ richtig „Meisterkredit“ und auf Seite 9 in § 4 Nummer 3 statt „nach Absatz 2“ richtig „nach Nummer 2“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "paragraphText",
+        "parentLabel": "§ 1"
+      },
+      "expectedOld": "Meisterdarlehen",
+      "value": "Meisterkredit",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 12 (StAnzO. 2026 Nr. 93 S. 3)",
+      "effectiveDate": "2027-02-01",
+      "expectedMatches": 1
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "§ 4",
+        "label": "3."
+      },
+      "expectedOld": "nach Absatz 2",
+      "value": "nach Nummer 2",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 12 (StAnzO. 2026 Nr. 93 S. 3)",
+      "effectiveDate": "2027-02-01",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "paragraphText",
+        "parentLabel": "§ 1"
+      },
+      "field": "text",
+      "equals": "Die Bank gewährt ein □ Mikrodarlehen □ Nachfolgedarlehen □ Meisterkredit in Höhe von ______ Euro für ______. Der bezeichnete Bescheid, die dort einbezogenen Nebenbestimmungen und der beigefügte Auszahlungs- und Tilgungsplan sind Vertragsbestandteile. Auszahlungsempfänger:in ______ Fälligkeit und erforderliche Belege je Auszahlung ______. Die nicht zutreffenden Programmregelungen entfallen."
+    },
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "§ 4",
+        "label": "3."
+      },
+      "field": "text",
+      "equals": "Die erste Rate wird frühestens sechs Monate nach Bekanntgabe des Rückzahlungsbescheids fällig. Die Tilgung endet spätestens 15 Jahre nach der ersten Auszahlung zuzüglich der nach Ziffer V Nummer 3 ausgenommenen Zeiten. Vorzeitige Tilgung ist kostenfrei. Ein späterer Prüfungserfolg bleibt nach Nummer 2 zu berücksichtigen."
+    }
+  ]
+}

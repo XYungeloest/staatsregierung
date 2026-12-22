@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { applyPatchRecipe, sha256, repealStatusAt } from '../scripts/lib/consolidation-engine.mjs';
-import { applyCorrectionToRecord, applyCorrectionsToRecord } from '../scripts/lib/correction-engine.mjs';
+import { applyCorrectionToRecord, applyCorrectionsToRecord, correctPublicationTitle } from '../scripts/lib/correction-engine.mjs';
 
 /**
  * Konsolidierungs- und Berichtigungsmaschine auf synthetischen Vorschriften: Patch-Rezepte sind
@@ -496,4 +496,90 @@ test('eine übernommene Zusatzfassung mit gleicher Kennzeile führt die Bezeichn
     snapshotIdentity,
   }), snapshotIdentity);
   assert.deepEqual(adoptedVersionIdentity({ previousParsed: null, adoptedParsed: kennzeile, previousIdentity: { title: 'Testgesetz' }, snapshotIdentity }), snapshotIdentity);
+});
+
+test('Berichtigung des Inhaltsverzeichnisses verlangt Ausgabe, Fassung, eindeutigen Eintrag und Altwert', () => {
+  const entry = { normSlug: 'regel', versionId: 'v1', title: 'Alt' };
+  const sibling = { ...entry, normSlug: 'andere-regel' };
+  const issue = { slug: 'blatt', entries: [sibling, entry] };
+  const recipe = {
+    publicationTitle: { slug: 'blatt', expectedOld: 'Alt', value: 'Richtig' },
+    targetSlug: entry.normSlug, targetVersionId: entry.versionId,
+  };
+  const result = correctPublicationTitle(issue, recipe);
+  assert.deepEqual(result.entries, [sibling, { ...entry, title: 'Richtig' }]);
+  assert.deepEqual(correctPublicationTitle(result, recipe), result);
+  assert.equal(correctPublicationTitle({ ...issue, slug: 'anderes' }, recipe).entries, issue.entries);
+  assert.throws(() => correctPublicationTitle(issue, { ...recipe, targetVersionId: 'v2' }), /eindeutiger/);
+  assert.throws(() => correctPublicationTitle({ ...issue, entries: [entry, entry] }, recipe), /eindeutiger/);
+  assert.throws(() => correctPublicationTitle({ ...issue, entries: [{ ...entry, title: 'Fremd' }] }, recipe), /Metadatenfeld/);
+});
+
+test('Änderung ab dem ersten Tag verwendet bei jedem Lauf das belegte Original und nur eine Fassung', async (t) => {
+  const { mkdir, mkdtemp, readFile, rm, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { dirname, join, resolve } = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const cwd = await mkdtemp(join(tmpdir(), 'erstfassung-'));
+  t.after(() => rm(cwd, { force: true, recursive: true }));
+  const write = async (path, value) => {
+    await mkdir(dirname(join(cwd, path)), { recursive: true });
+    await writeFile(join(cwd, path), typeof value === 'string' ? value : JSON.stringify(value));
+  };
+  const read = async (file) => JSON.parse(await readFile(join(cwd, file), 'utf8'));
+  const run = () => spawnSync(process.execPath, [resolve('scripts/consolidate-norms.mjs'), '--all', '--write'],
+    { cwd, encoding: 'utf8' });
+  const title = 'Bekanntmachung über Prüfungen';
+  const html = `<html><body><section class="ausgabe">
+    <p>Staatsanzeiger für den Freistaat Ostdeutschland</p><p>Nr. 8</p>
+    <p>Ausgegeben zu Dresden am 10. Mai 2030</p><p>Inhaltsverzeichnis</p>
+    <p>10. Mai 2030 ${title} Seite 2</p></section>
+    <h1>${title}<br>Vom 10. Mai 2030</h1>
+    <h2>1. Prüfung</h2><p>Die Stelle prüft. Die Frist bleibt.</p>
+    <p>Dresden, den 10. Mai 2030</p><p style="text-align:center">Alex Beispiel<br>D i e &nbsp; V O R S I T Z E N D E</p></body></html>`;
+  const versionId = '2030-07-01';
+  const seed = { versionId, publicationFile: 'Gesetze/Erstfassung.html', sourceSha256: sha256(html) };
+  const meta = {
+    slug: 'regel', title, publicationDate: '2030-05-10', documentDate: '2030-05-10',
+    initialCitation: 'Erstfassung', type: 'bekanntmachung',
+    sourceReferences: [{ kind: 'structured-html-transcription', localSource: seed.publicationFile, sha256: seed.sourceSha256 }],
+  };
+  const dir = 'content/normen/regel';
+  const path = `${dir}/versions/${versionId}.json`;
+  await write('packages/shared/src/config/editorial.json', { referenceDate: '2030-05-20' });
+  await write('data/recht/consolidation-sources.json', { targets: { regel: { existingVersionSeed: seed } } });
+  await write(seed.publicationFile, html);
+  await write(`${dir}/meta.json`, meta);
+  await write(`${dir}/history.json`, { initialVersionId: versionId, entries: [
+    { type: 'initial', affectingVersionId: versionId, date: meta.publicationDate },
+  ] });
+  await write(path, { versionId, validFrom: versionId, validTo: null });
+  await write('content/normen/neu/meta.json', { slug: 'neu' });
+  const recipe = {
+    amendmentAct: 'neu', amendmentCitation: 'Änderung', resultCitation: 'Erstfassung mit Änderung',
+    effectiveDate: versionId, versionId, changeNote: 'Zuständigkeit',
+    sourceReferences: [{ kind: 'amendment-source', localSource: 'Änderung.html' }],
+    operations: [{ op: 'designationReplacement', target: { type: 'section', label: '1.' },
+      expectedMatches: 1, expectedOld: 'Die Stelle prüft.', value: 'Das Amt prüft.',
+      source: 'Änderung.html', sourceProvision: 'Satz 1', effectiveDate: versionId }],
+  };
+  const file = 'data/recht/amendments/neu/regel.json';
+  await write(file, recipe);
+  const generate = async () => {
+    const result = run();
+    assert.equal(result.status, 0, result.stderr);
+    return { history: await read(`${dir}/history.json`), versions: [await read(path)] };
+  };
+  const result = await generate();
+  assert.match(JSON.stringify(result.versions[0].body), /Das Amt prüft. Die Frist bleibt\./u);
+  assert.deepEqual(await generate(), result);
+  assert.equal(completeIntervals(result, [versionId], versionId, seed), true);
+  assert.equal(completeIntervals(result, [versionId], versionId), false);
+  result.versions[0].sourceReferences.pop();
+  assert.equal(completeIntervals(result, [versionId], versionId, seed), false);
+  await write(file, { ...recipe, versionId: 'andere' });
+  assert.match(run().stderr, /dieselbe Kennung/);
+  await write(file, recipe);
+  await write(seed.publicationFile, html + ' ');
+  assert.match(run().stderr, /Ausgangsquelle/);
 });

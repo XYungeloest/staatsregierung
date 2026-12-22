@@ -3,8 +3,58 @@
   "validFrom": "2027-01-01",
   "validTo": null,
   "isCurrent": true,
-  "citation": "Bekanntmachung vom 16. Dezember 2026 (StAnzO. 2026 Nr. 78 S. 2)",
-  "changeNote": "Verkündete Fassung.",
+  "citation": "Bekanntmachung vom 16. Dezember 2026 (StAnzO. 2026 Nr. 78 S. 2), geändert durch Bekanntmachung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 97 S. 2)",
+  "changeNote": "Die Abrechnungen nach § 1 der Ostticket-Ausgleichsverordnung und die weiteren Unterlagen nach Nummer 4 Satz 2 genügen. Zusätzliche Jahresnachweise der Verkehrsunternehmen sind entbehrlich.",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 78.html",
+      "sha256": "de2f82b6af9c7851797765cd98a4f5c9596de7707f8028c8db90ae61d4d85ebe",
+      "mediaType": "text/html",
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-16",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 78.pdf",
+      "sha256": "f381302a8868850f0cfc8ecac3a8c44c23a6dbcb30e8f3258c7da860f6d599a3",
+      "mediaType": "application/pdf",
+      "pageCount": 4,
+      "pageRange": "2–4",
+      "verifiedAt": "2026-12-16",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 78.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Bekanntmachung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 97 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 97.html",
+      "sha256": "7388f2457a6398be8854a420a101c8caf4edaf41f0db29f7d72e535aa317ab52",
+      "mediaType": "text/html",
+      "pageRange": "2",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Bekanntmachung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 97 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 97.pdf",
+      "sha256": "7548c88e6a0ab98051a441d845708e9943cd062a4ae2e1e00f0c82845f1578ca",
+      "mediaType": "application/pdf",
+      "pageCount": 2,
+      "pageRange": "2",
+      "verifiedAt": "2026-12-22",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 97.html"
+    }
+  ],
   "body": [
     {
       "type": "paragraphText",
@@ -54,7 +104,7 @@
       "children": [
         {
           "type": "paragraphText",
-          "text": "Die vollständige Abrechnung für 2027 ist bis zum 30. Juni 2028 vorzulegen. Sie wird um die Jahresnachweise der Verkehrsunternehmen, die Verteilungsschlüssel, die Berechnung der Grundumlage und die Übersicht der noch offenen Erstattungen ergänzt. Zu berichtigen ist jeweils die betroffene Abrechnungszeile unter Angabe des Grundes. Angaben zu einzelnen Fahrgästen werden nicht übermittelt."
+          "text": "Die vollständige Abrechnung für 2027 ist bis zum 30. Juni 2028 vorzulegen. Beizufügen sind die Abrechnungen nach § 1 der Ostticket-Ausgleichsverordnung, die verwendeten Verteilungsschlüssel, die Berechnung der Grundumlage sowie eine Übersicht über die geleisteten Abschläge und noch ausstehenden Erstattungen Dritter. Zu berichtigen ist jeweils die betroffene Abrechnungszeile unter Angabe des Grundes. Angaben zu einzelnen Fahrgästen werden nicht übermittelt."
         }
       ]
     },

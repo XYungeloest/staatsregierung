@@ -388,6 +388,11 @@
   margin-top: var(--space-8);
 }
 
+/* Ausfülllinien in amtlichen Mustern auch auf schmalen Bildschirmen umbrechen. */
+.norm-annex .norm-text {
+  overflow-wrap: anywhere;
+}
+
 .norm-unit__head {
   display: flex;
   gap: var(--space-3);

@@ -1,0 +1,40 @@
+{
+  "correctionAct": "berichtigung-staatsanzeiger-2026",
+  "correctionCitation": "Berichtigung vom 22. Dezember 2026 (StAnzO. 2026 Nr. 93 S. 2)",
+  "correctionPublicationDate": "2026-12-22",
+  "legalEffect": "declaratory-correction",
+  "points": [
+    7
+  ],
+  "targetSlug": "vwv-eos-abitur",
+  "targetVersionId": "2026-09-01",
+  "effectiveDate": "2026-09-01",
+  "changeNote": "Ziffer 7. In Nummer 17 auf Seite 5 und in Nummer 21 auf Seite 6 muss es jeweils in Abschnitt X Nummer 1 bei der Angabe des Datums der Verordnung zur Bereinigung des allgemeinbildenden Schulordnungsrechts im Freistaat Ostdeutschland statt „15. August 2026“ richtig „16. August 2026“ heißen.",
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "item",
+        "parentLabel": "X.",
+        "label": "1."
+      },
+      "expectedOld": "15. August 2026",
+      "value": "16. August 2026",
+      "source": "Gesetze/StAnzO. 2026 Nr. 93.html",
+      "sourceProvision": "Ziffer 7 (StAnzO. 2026 Nr. 93 S. 2)",
+      "effectiveDate": "2026-09-01",
+      "expectedMatches": 1
+    }
+  ],
+  "resultAssertions": [
+    {
+      "target": {
+        "type": "item",
+        "parentLabel": "X.",
+        "label": "1."
+      },
+      "field": "text",
+      "equals": "Die Aufbewahrung und Aussonderung richtet sich nach der Verwaltungsvorschrift über die Aufbewahrung und Aussonderung schulischer Unterlagen in der am 1. November 2023 übernommenen Fassung. Für die in Artikel 3 § 3 der Verordnung zur Bereinigung des allgemeinbildenden Schulordnungsrechts im Freistaat Ostdeutschland vom 16. August 2026 bestimmte Übergangskohorte werden ausschließlich die bisher geltenden Formulare und für alle übrigen Prüflinge ausschließlich die Formulare dieser Verwaltungsvorschrift verwendet."
+    }
+  ]
+}

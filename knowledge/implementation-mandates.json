@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-21",
+ "asOf": "2026-12-22",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -31,17 +31,17 @@
   "information": "Fristen, externe Verfahrensschritte und belegte Erfüllung ohne offenen Auftrag."
  },
  "totals": {
-  "open": 836,
+  "open": 838,
   "duplicates": 395,
   "listedByTier": {
    "ueberfaellig": 33,
    "fristgebunden": 123,
    "rechtsetzung": 169,
    "ermaechtigung": 219,
-   "vollzug": 617,
+   "vollzug": 619,
    "nicht-pruefbar": 517,
    "verfallen": 4,
-   "information": 50
+   "information": 52
   }
  },
  "mandates": [
@@ -36292,7 +36292,7 @@
    "deadlineDate": "2027-01-01",
    "validFrom": "2026-10-15",
    "trigger": "Vorbereitungsvorschriften seit 15.10.2026; vorgesehener Leistungsbeginn 01.01.2027",
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-22",
    "status": "teilweise",
    "sourceRefs": [
     {
@@ -36309,14 +36309,20 @@
      "sourceId": "source-stanzo-2026-77",
      "locator": "Nummern 1 und 2, Anlage Nummern 1 und 2 (PDF S. 2 und 4)",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-96",
+     "locator": "S. 2, Nummern 1 und 2 und Anwendungssatz",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-83",
     "source-ogvbl-2026-116",
-    "source-stanzo-2026-77"
+    "source-stanzo-2026-77",
+    "source-stanzo-2026-96"
    ],
-   "note": "Teilweise belegt durch OGVBl. 2026 Nr. 116 und StAnzO. 2026 Nr. 77 vom 16. Dezember 2026."
+   "note": "Teilweise belegt durch OGVBl. 2026 Nr. 116 und StAnzO. 2026 Nr. 77 vom 16. Dezember 2026. Nach § 9 des Kulturpassgesetzes prüft die durch Rechtsverordnung bestimmte Behörde die Voraussetzungen von Amts wegen. Die Bekanntmachung benennt keine Behörde."
   },
   {
    "id": "mandate-ogvbl-87-ausbildungspruefungsordnung",
@@ -37078,19 +37084,25 @@
    "deadlineDate": "2027-07-01",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-11-19",
+   "asOf": "2026-12-22",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-83",
      "locator": "Artikel 1 § 10 Absatz 3 und § 6 Absatz 1",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-96",
+     "locator": "S. 2, Nummern 1 und 2 und Anwendungssatz",
+     "role": "primary"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-83"
+    "source-ogvbl-2026-83",
+    "source-stanzo-2026-96"
    ],
-   "note": ""
+   "note": "Familienservicestellen sind spätestens ab 1. Juli 2027 einzurichten. Am 1. Januar 2027 bestehende Beratungsstellen können unter den Voraussetzungen des § 10 Absatz 3 Satz 2 OstTeilhG herangezogen werden. Jugendorte müssen spätestens ab 1. Januar 2028 bereitstehen."
   },
   {
    "id": "mandate-ogvbl-83-jugendhilfeplanung",
@@ -37138,19 +37150,25 @@
    "deadlineDate": "2028-01-01",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-11-19",
+   "asOf": "2026-12-22",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-83",
      "locator": "Artikel 1 § 10 Absatz 4",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-96",
+     "locator": "S. 2, Nummern 1 und 2 und Anwendungssatz",
+     "role": "primary"
     }
    ],
    "evidence": [
-    "source-ogvbl-2026-83"
+    "source-ogvbl-2026-83",
+    "source-stanzo-2026-96"
    ],
-   "note": ""
+   "note": "Familienservicestellen sind spätestens ab 1. Juli 2027 einzurichten. Am 1. Januar 2027 bestehende Beratungsstellen können unter den Voraussetzungen des § 10 Absatz 3 Satz 2 OstTeilhG herangezogen werden. Jugendorte müssen spätestens ab 1. Januar 2028 bereitstehen."
   },
   {
    "id": "mandate-ogvbl-86-kontaktbereich",
@@ -37504,7 +37522,7 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Geltung ab 1. Januar 2027",
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-22",
    "status": "teilweise",
    "sourceRefs": [
     {
@@ -37516,13 +37534,25 @@
      "sourceId": "source-stanzo-2026-72",
      "locator": "Einleitung („Zum Vollzug der Artikel 3, 4 und 8“), Abschnitte I bis III und Anlagen 1 und 2, PDF S. 2–5",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-93",
+     "locator": "S. 2–3, Ziffern 1 bis 14",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-95",
+     "locator": "S. 2, Nummern 1 und 2",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-100",
-    "source-stanzo-2026-72"
+    "source-stanzo-2026-72",
+    "source-stanzo-2026-93",
+    "source-stanzo-2026-95"
    ],
-   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 72 vom 16. Dezember 2026."
+   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 72 vom 16. Dezember 2026. StAnzO. 2026 Nr. 93 Ziffer 14 berichtigt den Bezug in der Überschrift der Anlage 1 der Bezügehinweise auf Ziffer I. Der ursprüngliche Geltungsbeginn bleibt bestehen. Ab 1. Januar 2027 gilt die Klarstellung zu Beihilfe und Besoldung. Für beihilfeberechtigte Versorgungsempfänger:innen einschließlich Hinterbliebener mit Versorgungsbezügen liegt die jährliche Grenze bei 1,5 Prozent der Bruttoversorgungsbezüge. Für aktive Beamt:innen gelten 2 Prozent der Bruttodienstbezüge. In der Besoldungsordnung A zählt die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Alle späteren zeitabhängigen Aufstiege entfallen."
   },
   {
    "id": "mandate-ogvbl-102-vergabebericht",
@@ -37658,7 +37688,7 @@
    "deadlineDate": "",
    "validFrom": "2026-12-15",
    "trigger": "Geltung ab 15. Dezember 2026",
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-22",
    "status": "teilweise",
    "sourceRefs": [
     {
@@ -37670,13 +37700,19 @@
      "sourceId": "source-stanzo-2026-49",
      "locator": "Abschnitte I und II, Anlage 1 Nummern 1 bis 3 (PDF S. 2–4)",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-94",
+     "locator": "S. 2, Nummern 1 und 2",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-104",
-    "source-stanzo-2026-49"
+    "source-stanzo-2026-49",
+    "source-stanzo-2026-94"
    ],
-   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 49 vom 16. Dezember 2026."
+   "note": "Teilweise belegt durch StAnzO. 2026 Nr. 49 vom 16. Dezember 2026. Fresswürfel soll alle Bezirke versorgen. Eine feste Zahl von Betriebsstätten je Bezirk ist nicht vorgegeben. Registergericht, Registernummer und Anschrift in den Mustern sind Ausfüllbeispiele. Sie belegen weder eine Eintragung noch die Vertretung der Gesellschaften."
   },
   {
    "id": "mandate-ogvbl-104-register",
@@ -38872,7 +38908,7 @@
    "deadlineDate": "2028-06-30",
    "validFrom": "2027-01-01",
    "trigger": "Geltung ab 1. Januar 2027",
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-22",
    "status": "nicht-pruefbar",
    "sourceRefs": [
     {
@@ -38884,13 +38920,19 @@
      "sourceId": "source-stanzo-2026-78",
      "locator": "Nummer 4 und Anlage Teil D",
      "role": "corroborating"
+    },
+    {
+     "sourceId": "source-stanzo-2026-97",
+     "locator": "S. 2, Neufassung der Nummer 4 Satz 2 und Anwendungshinweise",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-117",
-    "source-stanzo-2026-78"
+    "source-stanzo-2026-78",
+    "source-stanzo-2026-97"
    ],
-   "note": "Interne Abrechnung und Festsetzung; ein Beleg läge außerhalb des Bestands."
+   "note": "Interne Abrechnung und Festsetzung; ein Beleg läge außerhalb des Bestands. Ab 1. Januar 2027 genügen zur Jahresabrechnung nach § 7 Absatz 1 der Ostticket-Ausgleichsverordnung die Abrechnungen nach § 1, die verwendeten Verteilungsschlüssel, die Berechnung der Grundumlage sowie eine Übersicht über geleistete Abschläge und ausstehende Erstattungen Dritter. Zusätzliche Jahresnachweise der Verkehrsunternehmen entfallen. Für 2027 bleibt der 30. Juni 2028 der Abgabetermin."
   },
   {
    "id": "mandate-stanzo-2026-50-arbeitsbereich",
@@ -42014,7 +42056,7 @@
   },
   {
    "id": "mandate-stanzo-2026-88-einfuehrung",
-   "tier": "vollzug",
+   "tier": "information",
    "normSlug": "staatsprotokollordnung",
    "versionId": "2026-12-22",
    "norm": "Staatsprotokollordnung",
@@ -42028,19 +42070,25 @@
    "deadlineDate": "",
    "validFrom": "2026-12-22",
    "trigger": "Regulärer Dienst frühestens am 1. März 2027 und erst nach Inkrafttreten der Ehren- und Musikdienstverordnung",
-   "asOf": "2026-12-21",
-   "status": "offen",
+   "asOf": "2026-12-22",
+   "status": "erfuellt",
    "sourceRefs": [
     {
      "sourceId": "source-stanzo-2026-88",
      "locator": "Anlage § 24 Absatz 1 und § 25",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-92",
+     "locator": "S. 2–3, Abschnitte I bis V",
+     "role": "primary"
     }
    ],
    "evidence": [
-    "source-stanzo-2026-88"
+    "source-stanzo-2026-88",
+    "source-stanzo-2026-92"
    ],
-   "note": ""
+   "note": "Beginn und Stufen sind mit dem Einführungsplan vom 22. Dezember 2026 bekannt gemacht. Freigaben und tatsächliche Dienstaufnahme bleiben gesondert nachzuweisen."
   },
   {
    "id": "mandate-stanzo-2026-88-musik",
@@ -42088,19 +42136,25 @@
    "deadlineDate": "",
    "validFrom": "2026-12-22",
    "trigger": "Vor dem ersten Einsatz jeder Stufe",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-22",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-stanzo-2026-89",
      "locator": "Abschnitt V Nummer 1 und Abschnitt VI",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-92",
+     "locator": "S. 2–3, Abschnitte I bis V",
+     "role": "primary"
     }
    ],
    "evidence": [
-    "source-stanzo-2026-89"
+    "source-stanzo-2026-89",
+    "source-stanzo-2026-92"
    ],
-   "note": ""
+   "note": "Erst nach Inkrafttreten der Ehren- und Musikdienstverordnung und Freigabe der jeweiligen Stufe kann der Dienst beginnen. Bei Verschiebung gilt die letzte freigegebene Form weiter. Ein Großer Zapfenstreich setzt frühestens ab 1. Oktober 2027 die Einführung der Dienstfassungen und einen Einzelbeschluss des Staatsrates voraus."
   },
   {
    "id": "mandate-stanzo-2026-89-jahresuebersicht",
@@ -42389,6 +42443,126 @@
     "source-stanzo-2026-91"
    ],
    "note": "Mit Tagesablauf tritt der Erlass außer Kraft. Die Frist für Gnadenentscheidungen verlängert sich dadurch nicht."
+  },
+  {
+   "id": "mandate-stanzo-2026-92-kalender",
+   "tier": "vollzug",
+   "normSlug": "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+   "versionId": "2026-12-22",
+   "norm": "Einführungsplan für die Wachablösung in Dresden",
+   "provision": "Abschnitt V, letzter Absatz",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Büro des Staatspräsidenten",
+   "subject": "Bestätigte Termine, barrierefreie Zugänge und Änderungen im Veranstaltungskalender veröffentlichen. Kurzfristige Ausfälle zusätzlich am Wachort bekannt geben.",
+   "obligation": "muss",
+   "deadline": "Nach Bestätigung oder bei Änderungen",
+   "deadlineDate": "",
+   "validFrom": "2026-12-22",
+   "trigger": "Nach Bestätigung oder bei Änderungen",
+   "asOf": "2026-12-22",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-92",
+     "locator": "Abschnitt V, letzter Absatz",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-92"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-92-verschiebung",
+   "tier": "vollzug",
+   "normSlug": "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+   "versionId": "2026-12-22",
+   "norm": "Einführungsplan für die Wachablösung in Dresden",
+   "provision": "Abschnitt V, letzter Absatz",
+   "instrument": "bekanntmachung",
+   "instrumentLabel": "Bekanntmachung",
+   "addressee": "Staatspräsident",
+   "subject": "Den neuen Termin im Staatsanzeiger bekannt machen. Die zuletzt freigegebene Form bleibt bis zum Beginn der neuen Stufe bestehen.",
+   "obligation": "muss",
+   "deadline": "Bei Verschiebung eines Stufenbeginns",
+   "deadlineDate": "",
+   "validFrom": "2026-12-22",
+   "trigger": "Bei Verschiebung eines Stufenbeginns",
+   "asOf": "2026-12-22",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-92",
+     "locator": "Abschnitt V, letzter Absatz",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-92"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-92-stufen",
+   "tier": "information",
+   "normSlug": "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+   "versionId": "2026-12-22",
+   "norm": "Einführungsplan für die Wachablösung in Dresden",
+   "provision": "Abschnitte I bis V",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Präsidium der Bereitschaftspolizei",
+   "subject": "Die Indienststellung in Dresden ist für den 18. März 2027, die erste Wachablösung für den 20. März jeweils um 12 Uhr vorgesehen. Die Ehrenposten sollen samstags von 11.30 bis 12.30 Uhr stehen. Bis einschließlich 26. Juni ist die einfache Form vorgesehen, ab 3. Juli am ersten Samstag jedes Monats der Große Wachaufzug mit Platzkonzert, sonst die einfache Form. Wachaufzüge und Platzkonzerte sind kostenlos und ohne Anmeldung zugänglich.",
+   "obligation": "muss",
+   "deadline": "Unter dem Vorbehalt der Verordnung und der Freigabe der jeweiligen Stufe",
+   "deadlineDate": "",
+   "validFrom": "2026-12-22",
+   "trigger": "Unter dem Vorbehalt der Verordnung und der Freigabe der jeweiligen Stufe",
+   "asOf": "2026-12-22",
+   "status": "termin",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-92",
+     "locator": "Abschnitte I bis V",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-92"
+   ],
+   "note": "Erst nach Inkrafttreten der Ehren- und Musikdienstverordnung und Freigabe der jeweiligen Stufe kann der Dienst beginnen. Bei Verschiebung gilt die letzte freigegebene Form weiter. Ein Großer Zapfenstreich setzt frühestens ab 1. Oktober 2027 die Einführung der Dienstfassungen und einen Einzelbeschluss des Staatsrates voraus."
+  },
+  {
+   "id": "mandate-stanzo-2026-92-zapfenstreich",
+   "tier": "vollzug",
+   "normSlug": "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
+   "versionId": "2026-12-22",
+   "norm": "Einführungsplan für die Wachablösung in Dresden",
+   "provision": "Abschnitt IV",
+   "instrument": "beschluss",
+   "instrumentLabel": "Beschluss",
+   "addressee": "Staatsrat",
+   "subject": "Über den einzelnen Anlass eines Großen Zapfenstreichs entscheiden.",
+   "obligation": "muss",
+   "deadline": "Frühestens ab 1. Oktober 2027 nach Einführung der erforderlichen Dienstfassungen und bei konkretem Anlass",
+   "deadlineDate": "",
+   "validFrom": "2026-12-22",
+   "trigger": "Frühestens ab 1. Oktober 2027 nach Einführung der erforderlichen Dienstfassungen und bei konkretem Anlass",
+   "asOf": "2026-12-22",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-92",
+     "locator": "Abschnitt IV",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-92"
+   ],
+   "note": ""
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -42430,7 +42604,7 @@
   "volkspolizei-erreichbarkeitsverordnung/2027-01-01": "17b33ccca28b44fb7d1c5909ba61d40282397e91401ff74176e319bc6e58d880",
   "teilhabepassverordnung/2027-01-01": "02398e0ce4b58d15529aad4b81793baedca251676750495ace64a02949d50214",
   "ostticket-ausgleichsverordnung/2027-01-01": "c9bdcf9cb019c5794156c883e5f91902e517f56f7ed2ebd0dd2f0e0eda77d51f",
-  "vwv-sysgastvergg/2026-12-17": "90cecc5e302622c718987f628bce02bb18768518e6838b744a28eaaa6712a9fb",
+  "vwv-sysgastvergg/2026-12-17": "8eae6d2e7b42b0e6fbc74f26b146695d0d7bce6d29b56a5953dea24c7cd0d4b2",
   "ho-bewirtschaftungserlass/2026-12-16": "eb97584b84368a259635a07de2a5637420ff511f6787dd16ba8d5fcb77990b12",
   "ho-preisleitlinie/2027-01-01": "19e00e1143e49e069cb62f73f2ad8db9b58f52092da3946f70b5b350fd5599db",
   "frl-ho-gastronomie/2027-01-01": "daaa806a4ba0121f77ae154838f12d48a56f45452f178adc386df8cf30f2ac67",
@@ -42479,6 +42653,7 @@
   "vwv-ehren-und-musikdienst/2026-12-22": "44067bc0769725a1518e0f936867cf9803617d08bb783dbcbcf7098c1566a7df",
   "sammelgnadenerweis-weihnachten-2026/2026-12-21": "532f9a7e47a6f5005f741b7f687604ab8b2ccbb180308ee631e15d4d086c1877",
   "erlass-sammelgnadenerweis-weihnachten-2026/2026-12-21": "3488745e841efb8cd49ab89420ff62409736012df769ef55373ba880272e9d44",
-  "erstes-gesetz-zur-grossen-staatsreform/2026-07-21": "5fd7f37e5d43ab63f532b25441b8dc3168e3dc2af671fb0897bee401d958bd86"
+  "erstes-gesetz-zur-grossen-staatsreform/2026-07-21": "5fd7f37e5d43ab63f532b25441b8dc3168e3dc2af671fb0897bee401d958bd86",
+  "einfuehrungsplan-ehrenkompanie-staatsmusikkorps/2026-12-22": "38702a7c774e910318b5a116f06bd19d30dbb7f58aa9e07fd670d4e84308ac55"
  }
 }
