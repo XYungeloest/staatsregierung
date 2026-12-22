@@ -1522,6 +1522,7 @@ export function createFileNormStore(sources: FileStoreSources): NormStore {
         .flatMap((record) => record.versions.map((version) => ({ slug: record.meta.slug, versionId: version.versionId, validFrom: version.validFrom, temporalKind: classifyNormVersion(record, version) })));
     },
     async listChanges({ changeTypes, until, after, order, limit, distinctNorms = false }) {
+      if (changeTypes.length === 0 || limit <= 0) return [];
       const wanted = new Set(changeTypes);
       const originBySlug = new Map((await summaries()).map((summary) => [summary.slug, summary.originKind]));
       const entries = (await context()).norms.flatMap((record) => {
@@ -1549,17 +1550,24 @@ export function createFileNormStore(sources: FileStoreSources): NormStore {
             relatedNorm: entry.relatedNorm ?? null,
           }));
       });
-      entries.sort((left, right) => (order === 'asc' ? left.date.localeCompare(right.date) : right.date.localeCompare(left.date))
-        || (distinctNorms ? Number(right.changeType === 'initial') - Number(left.changeType === 'initial') : 0)
-        || left.changeType.localeCompare(right.changeType)
-        || left.title.localeCompare(right.title, 'de')
-        || left.normTitle.localeCompare(right.normTitle, 'de')
-        || left.slug.localeCompare(right.slug));
-      const selected = distinctNorms ? entries.filter((entry, index) => entries.findIndex((candidate) => candidate.slug === entry.slug) === index) : entries;
-      selected.sort((left, right) => (order === 'asc' ? left.date.localeCompare(right.date) : right.date.localeCompare(left.date))
-        || left.normTitle.localeCompare(right.normTitle, 'de')
-        || left.slug.localeCompare(right.slug));
-      return selected.slice(0, limit);
+      // Wie in D1: sort_title ist kleingeschrieben. Die Auswahl des Belegs
+      // innerhalb einer Norm folgt der binären Ordnung von change_type und title.
+      const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+      entries.sort((left, right) => (order === 'asc' ? compare(left.date, right.date) : compare(right.date, left.date))
+        || compare(left.normTitle.toLocaleLowerCase('de'), right.normTitle.toLocaleLowerCase('de'))
+        || compare(left.slug, right.slug)
+        || (distinctNorms ? Number(right.changeType === 'initial') - Number(left.changeType === 'initial')
+          || compare(left.changeType, right.changeType) || compare(left.title, right.title) : 0));
+      if (!distinctNorms) return entries.slice(0, limit);
+      const seen = new Set<string>();
+      const selected: NormChange[] = [];
+      for (const entry of entries) {
+        if (seen.has(entry.slug)) continue;
+        seen.add(entry.slug);
+        selected.push(entry);
+        if (selected.length >= limit) break;
+      }
+      return selected;
     },
     async listSubjectSummaries() {
       return getSubjectGroups(await inventoryRecords()).map((group) => ({ name: group.name, slug: group.slug, ...subjectFacts(group.name), normCount: group.norms.length }));

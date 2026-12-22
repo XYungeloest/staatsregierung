@@ -71,6 +71,18 @@ test('Berichtigung und materielle Änderung werden in beiden Richtungen genau ei
   assert.deepEqual(relations.get('hinweis'), []);
 });
 
+test('Gleiche Tage und mehrere Belege folgen auch im Dateispeicher der binären D1-Reihenfolge', async () => {
+  const records = ['Ämter', 'Zulagen'].map((title, i) => {
+    const norm = record('ziel-' + i, 'gesetz');
+    for (const version of norm.versions) version.title = title;
+    norm.history.entries = ['Änderung', 'Beitrag'].map((text) => ({ ...entries[1], title: text, citation: text }));
+    return norm;
+  });
+  const store = createFileNormStore({ loadAllNorms: async () => records, loadAllVerkuendungen: async () => [] });
+  const rows = await store.listChanges({ changeTypes: ['amendment'], limit: 2, order: 'asc', distinctNorms: true });
+  assert.deepEqual(rows.map((row) => [row.normTitle, row.citation]), [['Zulagen', 'Beitrag'], ['Ämter', 'Beitrag']]);
+});
+
 test('Eine veröffentlichte Berichtigung erscheint ohne Neugeltung mit stabiler Feed-Kennung', async () => {
   const act = record('korrektur', 'berichtigung');
   act.meta.publicationDate = '2030-12-10';
