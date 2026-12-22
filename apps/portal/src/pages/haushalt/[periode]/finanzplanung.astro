@@ -191,7 +191,7 @@ const tabellen = [
           jahre={wachstum.map(({ jahr }) => ({ jahr, art: art(jahr) }))} format="number" typ="linie"
           series={[{ label: 'Erwerbstätige', values: wachstum.map((z) => z.erwerbstaetige) }]} />
       </div>
-      <p><a class="inline-link" href={getBudgetPeriodPageUrl(id, 'downloads') + '#vorlagen'}>Gesetzentwurf zum Gesellschafts- und Wirtschaftsplan und Begleitunterlagen</a></p>
+      <p><a class="inline-link" href={normLink('gesellschafts-und-wirtschaftsplangesetz-2027-2031')}>Gesellschafts- und Wirtschaftsplangesetz 2027–2031 mit den vier verkündeten Anlagen</a></p>
     </section>
   )}
 

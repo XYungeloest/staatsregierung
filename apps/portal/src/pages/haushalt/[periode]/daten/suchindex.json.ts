@@ -20,6 +20,7 @@ import {
 } from '@ostrecht/shared/lib/portal/routes.ts';
 
 import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
+import { haushaltsrecht } from '../../../../lib/haushalt/verkuendungen.ts';
 import { buildHaushaltRoutes } from '../../../../lib/haushalt/inventory.ts';
 import {
   PROJEKT_STATUS_LABELS,
@@ -216,6 +217,14 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
     }));
 
   if (id === haushaltsplan.periode && periode.status === 'verkuendet') {
+    for (const { nr, slug, titel } of haushaltsrecht) {
+      seiten.push({
+        t: titel,
+        u: `${periodeUrl}downloads/#${slug}`,
+        d: `Verkündete Fassung · OGVBl. 2026 Nr. ${nr} · OstRecht`,
+        w: slug.replaceAll('-', ' '),
+      });
+    }
     for (const d of haushaltsplan.dokumente) {
       seiten.push({
         t: d.titel,
@@ -232,7 +241,7 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
     seiten.push({
       t: dokumentTitel(d),
       u: `${periodeUrl}downloads/#vorlage-${d.datei.slice(0, -4).toLowerCase()}`,
-      d: `${d.art === 'unterrichtung' ? 'Unterrichtung' : entwurf ? 'Gesetzentwurf' : 'Einbringungsfassung'} zum ${periode.bezeichnung} (PDF)`,
+      d: `${d.art === 'unterrichtung' ? 'Unterrichtung' : entwurf ? 'Gesetzentwurf der Einbringung' : 'Einbringungsfassung'} zum ${periode.bezeichnung} (PDF)`,
       w: [d.datei.replaceAll('-', ' '), d.drucksache && `Drucksache Drs. ${d.drucksache}`].filter(Boolean).join(' '),
     });
   }

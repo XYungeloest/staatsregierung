@@ -118,7 +118,7 @@ function stabilesJson(value: unknown): string {
 
 const GEMEINSAME_SPALTEN: Spalte[] = [
   { name: 'Periode', beschreibung: 'Kennung der Haushaltsperiode, z. B. 2027-2028.' },
-  { name: 'Status', beschreibung: 'Stand des Haushaltsverfahrens der Periode, z. B. Regierungsentwurf.' },
+  { name: 'Status', beschreibung: 'Stand des Haushaltsverfahrens für diese Periode.' },
   { name: 'Datenversion', beschreibung: 'Kurzkennung des veröffentlichten Datenstands; die vollständige Kennung nennen die Metadaten des Datenpakets (datenpaket.json).' },
 ];
 
@@ -592,8 +592,8 @@ const ARTEFAKTE: ReadonlyArray<{ endung: 'pdf' | 'xlsx'; format: DateiFormat; ti
   {
     endung: 'xlsx',
     format: 'XLSX',
-    titel: 'Haushaltsplan (Tabellenkalkulation)',
-    beschreibung: 'Tabellen des Haushaltsplans als Arbeitsmappe.',
+    titel: 'Arbeitsmappe zum Regierungsentwurf (XLSX)',
+    beschreibung: 'Tabellen aus der Aufstellung des Haushalts.',
     contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   },
 ];

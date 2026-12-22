@@ -12,6 +12,8 @@
  * und `rechtsgrundlage` der Wirtschaftspläne werden nicht angezeigt; der Bezug zum Kernhaushalt
  * entsteht aus den redaktionellen Titelverweisen, die hier gegen die Ansätze geprüft werden.
  */
+import type { Haushaltsperiode } from '../../../lib/haushalt/perioden.ts';
+import type { StatusTone } from '../format.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -66,6 +68,15 @@ const QUELLART: Record<string, FondsArt> = {
 };
 
 export type InstrumentStatus = 'entwurf' | 'beschlussentwurf' | 'verkuendet' | 'option';
+
+/** Die Übersichtsseite und der Verwendungsplan folgen derselben Haushaltsperiode. */
+export function verwendungsplanStatus(periode: Pick<Haushaltsperiode, 'status'>): InstrumentStatus {
+  return periode.status === 'verkuendet' || periode.status === 'historisch' ? 'verkuendet' : 'entwurf';
+}
+
+export function statusTon(wert: InstrumentStatus): StatusTone {
+  return wert === 'option' ? 'vorschau' : wert === 'verkuendet' ? 'beschlossen' : 'entwurf';
+}
 
 export const INSTRUMENT_STATUS_LABELS: Record<InstrumentStatus, string> = {
   entwurf: 'Im Entwurf',

@@ -108,7 +108,7 @@ const {
       {nachtrag ? <p class="hh-periodenkopf__text" data-haushalt-nachtrag>{nachtrag.text}</p> : null}
       {datenstand || fassung ? (
         <p class="hh-periodenkopf__stand">
-          {datenstand ? <span>Datenstand <time datetime={isoDateOnly(datenstand)}>{formatGermanDate(datenstand)}</time></span> : null}
+          {datenstand ? <span>Stand der Haushaltszahlen <time datetime={isoDateOnly(datenstand)}>{formatGermanDate(datenstand)}</time></span> : null}
           {fassung ? <span>Fassung: {fassung}</span> : null}
         </p>
       ) : null}

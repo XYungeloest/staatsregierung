@@ -22,7 +22,7 @@ import SourceNote from '../../../components/haushalt/SourceNote.astro';
 import StatusBadge from '../../../components/haushalt/StatusBadge.astro';
 import TimeSeriesChart from '../../../components/haushalt/TimeSeriesChart.astro';
 import Rechtsbezuege from '../../../components/haushalt/ruecklagen/Rechtsbezuege.astro';
-import { formatEuroRounded, normalizeSearch, slugifyId, type StatusTone } from '../../../components/haushalt/format.ts';
+import { formatEuroRounded, normalizeSearch, slugifyId } from '../../../components/haushalt/format.ts';
 import {
   findeTitel,
   getArtSummen,
@@ -32,7 +32,8 @@ import {
   INSTRUMENT_STATUS_LABELS,
   loadFondsOverlay,
   type FondsZeile,
-  type InstrumentStatus,
+  statusTon,
+  verwendungsplanStatus,
   type TitelInfo,
 } from '../../../components/haushalt/ruecklagen/fonds.ts';
 import { getPeriodenSeite, getSnapshotPeriodenPfade, jahresart } from '../../../components/haushalt/ruecklagen/seite.ts';
@@ -57,7 +58,7 @@ const gp = (jahr: string, feld: string): number | null => {
   return typeof wert === 'number' ? wert : null;
 };
 
-const statusTon = (wert: InstrumentStatus): StatusTone => (wert === 'option' ? 'vorschau' : wert === 'verkuendet' ? 'beschlossen' : 'entwurf');
+const planStatus = verwendungsplanStatus(periode);
 const summeTitel = (titel: readonly TitelInfo[], jahr: string) => titel.reduce((summe, eintrag) => summe + (eintrag.betraege[jahr] ?? 0), 0);
 
 // ------------------------------------------------------------------ Allgemeine Rücklage
@@ -196,7 +197,7 @@ const instrumente = [
     name: summe.art === 'versorgungsfonds' ? (versorgung?.overlay.name ?? summe.overlay.plural) : `${summe.overlay.plural} (${summe.anzahl} Positionen)`,
     href: summe.art === 'versorgungsfonds' ? '#versorgungsfonds' : '#fonds',
     wirkung: summe.art === 'versorgungsfonds' ? 'Einnahme (Erstattung)' : 'Einnahme (Verwendung)',
-    status: 'verkuendet' as InstrumentStatus,
+    status: planStatus,
     werte: jahre.map((jahr) => summe.betraege[jahr] ?? 0),
   })),
 ];
@@ -555,7 +556,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
     </DataTableFrame>
 
     <DefinitionNote titel="Keine Doppelzählung" id="konsolidierung">
-      <p>Die Mittel der Zweckrücklagen, der Sondervermögen und des Versorgungsfonds fließen dem Kernhaushalt als Einnahmen zu und werden dort über die Fachkapitel verausgabt. Bei konsolidierter Betrachtung entfallen diese inneren Zahlungen ({jahre.map((jahr, index) => <>{index > 0 ? '; ' : ''}{jahr}: <Amount value={eliminierungGesamt(jahr)} /></>)}). Fondsmittel werden deshalb nicht zusätzlich zum Kernhaushalt gezählt.</p>
+      <p>Die veranschlagten Entnahmen aus Zweckrücklagen und Sondervermögen sind Einnahmen des Kernhaushalts. Sie finanzieren Ausgaben der Fachkapitel. Erstattungen aus dem Versorgungsfonds sind in beiden Jahren mit null Euro angesetzt. Bei konsolidierter Betrachtung entfallen diese inneren Zahlungen ({jahre.map((jahr, index) => <>{index > 0 ? '; ' : ''}{jahr}: <Amount value={eliminierungGesamt(jahr)} /></>)}). Fondsmittel werden deshalb nicht zusätzlich zum Kernhaushalt gezählt.</p>
     </DefinitionNote>
 
     <GroupedBarChart
@@ -637,8 +638,8 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
                 {positionsSpalten.map((spalte) => (
                   <td class="hh-zahl" data-export-value={spalte.wert(zeile)}><Amount value={spalte.wert(zeile)} exakt /></td>
                 ))}
-                <td data-export-value={`${INSTRUMENT_STATUS_LABELS.verkuendet}${zeile.rechtsaenderung ? ', Rechtsänderung ab 1. Januar 2027' : ''}`}>
-                  <StatusBadge tone="beschlossen" label={INSTRUMENT_STATUS_LABELS.verkuendet} />
+                <td data-export-value={`${INSTRUMENT_STATUS_LABELS[planStatus]}${zeile.rechtsaenderung ? ', Rechtsänderung ab 1. Januar 2027' : ''}`}>
+                  <StatusBadge tone={statusTon(planStatus)} label={INSTRUMENT_STATUS_LABELS[planStatus]} />
                   {zeile.rechtsaenderung ? <strong class="hh-rl-merkmal">Rechtsänderung ab 1. Januar 2027</strong> : null}
                 </td>
               </tr>
@@ -691,7 +692,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
         <div><dt>Rechtsgrundlage</dt><dd><Rechtsbezuege bezuege={versorgung.art.rechtsbezuege} /></dd></div>
         <div>
           <dt>Status</dt>
-          <dd><StatusBadge tone="beschlossen" label={INSTRUMENT_STATUS_LABELS.verkuendet} /> <span class="hh-rl-statustext">{versorgung.art.statusText}{versorgung.rechtsaenderung ? ` ${versorgung.art.rechtsaenderungText}` : ''}</span></dd>
+          <dd><StatusBadge tone={statusTon(planStatus)} label={INSTRUMENT_STATUS_LABELS[planStatus]} /> <span class="hh-rl-statustext">{versorgung.art.statusText}{versorgung.rechtsaenderung ? ` ${versorgung.art.rechtsaenderungText}` : ''}</span></dd>
         </div>
         {versorgung.einnahmetitel ? (
           <div>

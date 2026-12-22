@@ -30,6 +30,8 @@ import {
   INSTRUMENT_STATUS_LABELS,
   loadFondsOverlay,
   type OverlayRechtsbezug,
+  statusTon,
+  verwendungsplanStatus,
   type InstrumentStatus,
   type TitelInfo,
 } from '../../components/haushalt/ruecklagen/fonds.ts';
@@ -115,9 +117,11 @@ const perioden = getVisibleSnapshotPeriods().map((periode) => {
         ausstattung: null,
         entnahme: jahre.map((jahr) => summe.betraege[jahr] ?? 0),
         zufuehrung: jahre.map(() => null),
-        kernhaushalt: 'Die Mittel fließen dem Kernhaushalt als Einnahmen zu und werden in den Fachkapiteln verausgabt; bei konsolidierter Betrachtung entfallen sie.',
+        kernhaushalt: summe.art === 'versorgungsfonds'
+          ? 'Erstattungen aus dem Versorgungsfonds sind in beiden Jahren mit null Euro angesetzt.'
+          : 'Veranschlagte Entnahmen finanzieren bereits angesetzte Ausgaben der Fachkapitel. Sie erhöhen das Haushaltsvolumen nicht.',
         titel: [...titel.values()].sort((left, right) => left.titel.localeCompare(right.titel)),
-        status: 'entwurf',
+        status: verwendungsplanStatus(periode),
         statusText: `${summe.overlay.statusText}${rechtsaenderung ? ` ${alleMitRechtsaenderung ? '' : 'Für einzelne Positionen gilt: '}${summe.overlay.rechtsaenderungText}` : ''}`,
       };
     }),
@@ -218,7 +222,7 @@ const vorschau = perioden.some((eintrag) => eintrag.preview);
               </div>
               <div>
                 <dt>Status</dt>
-                <dd><StatusBadge tone={beziehung.status === 'option' ? 'vorschau' : 'entwurf'} label={INSTRUMENT_STATUS_LABELS[beziehung.status]} /> <span class="hh-rl-statustext">{beziehung.statusText}</span></dd>
+                <dd><StatusBadge tone={statusTon(beziehung.status)} label={INSTRUMENT_STATUS_LABELS[beziehung.status]} /> <span class="hh-rl-statustext">{beziehung.statusText}</span></dd>
               </div>
             </dl>
             <p><a class="inline-link" href={`${getBudgetPeriodPageUrl(eintrag.id, 'ruecklagen')}#${beziehung.anker}`}>Einzelheiten im {eintrag.periode.bezeichnung}</a></p>
