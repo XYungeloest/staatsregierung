@@ -340,7 +340,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
       problems.add(`${label}: ${feld} „${text.slice(0, 120)}“ ist nicht klassifiziert (anzeige: öffentliche Formulierung oder null)`);
     }
     if (fehlend.length > 20) problems.add(`${label}: … sowie ${fehlend.length - 20} weitere nicht klassifizierte ${feld}-Texte`);
-    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'art', 'weitere', 'hinweis', 'titelreferenz'] : ['anzeige', 'titelreferenz'];
+    const erlaubteFelder = feld === 'rechtsgrundlage' ? ['anzeige', 'normSlug', 'anker', 'art', 'weitere', 'hinweis', 'titelreferenz'] : ['anzeige', 'titelreferenz'];
     for (const [text, eintrag] of Object.entries(klassifikation)) {
       const at = `${feld} „${text.slice(0, 120)}“`;
       if (!texte[feld].has(text)) problems.add(`${label}: ${at} kommt im Snapshot nicht vor (veraltete Klassifikation entfernen)`);
@@ -387,7 +387,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
               return;
             }
             for (const key of Object.keys(bezug)) {
-              if (!['anzeige', 'normSlug', 'art', 'titelreferenz'].includes(key)) problems.add(`${label}: ${stelle} hat das unbekannte Feld „${key}“`);
+              if (!['anzeige', 'normSlug', 'anker', 'art', 'titelreferenz'].includes(key)) problems.add(`${label}: ${stelle} hat das unbekannte Feld „${key}“`);
             }
             if ('titelreferenz' in bezug && !nonEmptyString(bezug.titelreferenz)) {
               problems.add(`${label}: ${stelle}: titelreferenz muss ein nicht leerer Text sein`);
@@ -400,6 +400,7 @@ function validateFreitextOverlay({ contentRoot, snapshotDirectory, periode, prob
         }
       }
       for (const { stelle, bezug } of bezuege) {
+        if (bezug.anker !== undefined && (!bezug.normSlug || !/^[a-z0-9-]+$/u.test(bezug.anker))) problems.add(`${label}: ${stelle}: ungültiger Normanker`);
         if (bezug.art === 'entwurf' && bezug.normSlug !== undefined) {
           problems.add(`${label}: ${stelle}: ein Entwurf verweist nicht auf eine Norm (normSlug entfernen; den geltenden Teil als eigenen Bezug unter „weitere“ führen)`);
         }
@@ -564,6 +565,7 @@ function validateRechtsbezuege({ contentRoot, problems, label, at, bezuege }) {
     const stelle = `${at}[${index}]`;
     if (!nonEmptyString(bezug?.label)) problems.add(`${label}: ${stelle}.label fehlt`);
     metaProblem(problems, label, `${stelle}.label`, bezug?.label);
+    if (bezug?.anker !== undefined && (!bezug.normSlug || !/^[a-z0-9-]+$/u.test(bezug.anker))) problems.add(`${label}: ${stelle}: ungültiger Normanker`);
     if (bezug?.art === 'entwurf' && bezug.normSlug !== undefined) {
       problems.add(`${label}: ${stelle}: ein Entwurf verweist nicht auf eine Norm (normSlug entfernen)`);
     }

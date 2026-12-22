@@ -413,6 +413,7 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Ordnet Rücklagen und Versorgungsvermögen neu. Ändert zwei Fondsgesetze und die Haushaltsordnung und hebt die Grundlagen der bisherigen Anstalt Generationenfonds auf.',
       effectiveOverride: '2027-01-01',
       abbr: 'RFNG',
+      keywords: ['Rücklagenneuordnung', 'Fondsneuordnung'],
       relatedNorms: ['haushaltsgesetz-2027-2028', 'versorgungspauschalenverordnung'],
       dateNote: 'Beide in Artikel 6 genannten Gesetze wurden am 21. Dezember 2026 verkündet. Daraus allein folgen weder Freigabe noch Entnahme oder Erstattung.',
       affectedNorms: [

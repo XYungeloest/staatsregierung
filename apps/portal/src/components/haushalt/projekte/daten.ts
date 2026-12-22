@@ -121,6 +121,7 @@ export function getPeriodenRahmen(periode: Haushaltsperiode, aktuell: string): P
 // Rechtsbezüge
 
 export interface AngezeigterRechtsbezug {
+  anker?: string;
   label: string;
   normSlug?: string;
   art: RechtsbezugArt;
@@ -138,6 +139,7 @@ export function getRechtsbezugAnzeige(bezug: ProjektRechtsbezug, stichtag = getR
   return {
     label: bezug.label,
     ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}),
+    ...(bezug.anker ? { anker: bezug.anker } : {}),
     art,
     artLabel: RECHTSBEZUG_ART_LABELS[art],
   };

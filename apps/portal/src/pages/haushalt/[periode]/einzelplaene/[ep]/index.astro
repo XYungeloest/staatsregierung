@@ -48,7 +48,7 @@ import { formatKapitelnummer, formatTitelnummer, publicBezeichnung } from '../..
 import { loadGesamtplan, loadKapitelForPlan, loadPersonal } from '../../../../../lib/haushalt/snapshot.ts';
 import type { HauptgruppenSchluessel, Titel } from '../../../../../lib/haushalt/types.ts';
 import { getBudgetPeriodPageUrl, getBudgetTitleUrl } from '@ostrecht/shared/lib/portal/routes.ts';
-import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { rechtsbezugUrl } from '../../../../../lib/haushalt/oeffentlich.ts';
 import '../../../../../styles/haushalt/browser.css';
 
 export function getStaticPaths() {
@@ -570,7 +570,7 @@ const ausgabenAnteil = (wert: number | null) => (wert === null ? undefined : `${
             {rechtsbezuege.map((bezug) => (
               <tr>
                 <th scope="row">
-                  {bezug.normSlug ? <a class="hh-browser-link" href={getNormUrl(bezug.normSlug)}>{bezug.text}</a> : bezug.text}
+                  {bezug.normSlug ? <a class="hh-browser-link" href={rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker)}>{bezug.text}</a> : bezug.text}
                 </th>
                 <td>{bezug.artLabel ?? '–'}</td>
                 <td>

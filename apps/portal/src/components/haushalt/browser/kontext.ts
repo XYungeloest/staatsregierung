@@ -35,6 +35,7 @@ import {
   loadProjektOverlays,
   publicBezeichnung,
   publicTiteltexte,
+  resolveRechtsbezugArt,
   rechtsgrundlageBezuege,
   RECHTSBEZUG_ART_LABELS,
   type EinzelplanOverlay,
@@ -403,6 +404,7 @@ export function getPlanProjekte(periode: string, plan: Einzelplan, titel: readon
 // Rechtsbezüge
 
 export interface Rechtsbezug {
+  anker?: string;
   text: string;
   normSlug?: string;
   art?: RechtsbezugArt;
@@ -425,7 +427,7 @@ export function getRechtsbezuege(
   titelHref: (entry: Titel) => string,
 ): Rechtsbezug[] {
   const map = new Map<string, Rechtsbezug>();
-  const eintragFuer = (eintrag: { text: string; normSlug?: string; art?: RechtsbezugArt }): Rechtsbezug => {
+  const eintragFuer = (eintrag: { text: string; anker?: string; normSlug?: string; art?: RechtsbezugArt }): Rechtsbezug => {
     const key = `${eintrag.normSlug ?? ''}|${eintrag.text}|${eintrag.art ?? ''}`;
     let vorhanden = map.get(key);
     if (!vorhanden) {
@@ -436,7 +438,7 @@ export function getRechtsbezuege(
   };
   for (const projekt of projekte) {
     for (const bezug of projekt.overlay.rechtsbezuege) {
-      const ziel = eintragFuer({ text: bezug.label, normSlug: bezug.normSlug, art: bezug.art });
+      const ziel = eintragFuer({ text: bezug.label, normSlug: bezug.normSlug, anker: bezug.anker, art: resolveRechtsbezugArt(bezug.art, bezug.normSlug) });
       if (!ziel.vorhaben.some((entry) => entry.label === projekt.titel)) ziel.vorhaben.push({ label: projekt.titel, href: projekt.href });
     }
   }

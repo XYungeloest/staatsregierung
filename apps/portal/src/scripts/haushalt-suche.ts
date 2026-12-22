@@ -43,7 +43,7 @@ export interface SuchindexDatei {
   titel: SuchindexTitel[];
   synonyme: Array<{ w: string[]; z: Suchziel[] }>;
   /** Übersichtsseiten der Periode: t Titel, u Adresse, d Beschreibung, w Suchwörter. */
-  seiten: Array<{ t: string; u: string; d: string; w: string }>;
+  seiten: Array<{ t: string; u: string; d: string; w: string; begriffe?: string[] }>;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -60,6 +60,7 @@ export interface Treffer {
 }
 
 interface Eintrag {
+  begriffe?: string[];
   gruppe: Gruppe;
   schluessel: string;
   basis: number;
@@ -191,7 +192,8 @@ export function erstelleSuche(index: SuchindexDatei) {
       schluessel: seite.u,
       basis: BASIS.seiten,
       gewicht: 0,
-      primaer: woerter(seite.t),
+      begriffe: seite.begriffe?.map(normalisiere),
+      primaer: woerter([seite.t, ...(seite.begriffe ?? [])].join(' ')),
       sekundaer: woerter(`${seite.w} ${seite.d}`),
       text: normalisiere(seite.t),
     });
@@ -315,7 +317,8 @@ export function erstelleSuche(index: SuchindexDatei) {
     for (const eintrag of eintraege) {
       const key = `${eintrag.gruppe}|${eintrag.schluessel}`;
       const ganz = tokens.length > 1 ? ganzeAnfrage.get(key) ?? 0 : 0;
-      let score = 0;
+      // Nur die vollständige Bezeichnung bzw. ein exakter Fachbegriff rangiert vor Titelzeilen.
+      let score = eintrag.begriffe?.includes(phrase) ? BASIS.projekte : 0;
       let synonym = ganz;
       let passt = true;
       if (ganz === 0) {

@@ -1,7 +1,7 @@
 ---
 import Haushaltsbeilage from '@ostrecht/shared/components/Haushaltsbeilage.astro';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
-import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
+import { haushaltsplan, planUrl } from '@ostrecht/shared/lib/haushaltsplan.ts';
 /**
  * Downloads einer Snapshot-Periode (/haushalt/<periode>/downloads/): alle Datendateien unter
  * /haushalt/<periode>/daten/ mit Beschreibung, Format, Größe, Datenstand, Status, Spalten und
@@ -45,7 +45,7 @@ const werk = dateien.filter((datei) => !vorlagen.some((d) => d.datei === datei.n
 const tabellen = dateien.filter((datei) => datei.format === 'CSV');
 const datenstandText = formatGermanDate(seite.datenstand);
 const formate = new Set(dateien.map((datei) => datei.format));
-const zusatz = [formate.has('PDF') ? 'Haushaltsplan als PDF' : null, formate.has('XLSX') ? 'Arbeitsmappe (XLSX)' : null].filter(Boolean);
+const zusatz = [formate.has('PDF') ? 'Haushaltsplan als PDF' : null, formate.has('XLSX') ? werk.find((d) => d.format === 'XLSX')?.titel : null].filter(Boolean);
 const beschreibung = `Haushaltsdaten des ${getPeriodenGenitiv(periode)} (${status.label}) als CSV- und JSON-Dateien: Gesamtplan, Einzelpläne, Kapitel, Titel und Vorhaben${zusatz.length > 0 ? `; dazu ${zusatz.join(' und ')}` : ''}.`;
 const zeilenText = (zeilen: number | undefined, format: string) =>
   zeilen === undefined ? '–' : `${formatNumber(zeilen)} ${format === 'JSON' ? (zeilen === 1 ? 'Eintrag' : 'Einträge') : zeilen === 1 ? 'Zeile' : 'Zeilen'}`;
@@ -153,7 +153,12 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
                 <a class="inline-link hh-rl-dateiname" href={getBudgetDataUrl(id, datei.name)} download={`haushalt-${id}-${datei.name}`} type={datei.contentType.split(';')[0]}>{datei.titel}</a>
                 <span class="hh-rl-nebenzeile">{datei.format}, <data value={String(datei.bytes)}>{formatDateigroesse(datei.bytes)}</data></span>
               </th>
-              <td>{datei.beschreibung}</td>
+              <td>{datei.beschreibung}
+                {datei.format === 'XLSX' && id === haushaltsplan.periode && (
+                  <p><a class="inline-link" href={getBudgetDataUrl(id, 'titel.csv')}>Aktuelle Titel als CSV</a>
+                    {' · '}<a class="inline-link" href={planUrl}>Amtliche Beilage zum Haushaltsgesetz</a></p>
+                )}
+              </td>
               <td class="hh-zahl">{zeilenText(datei.zeilen, datei.format)}</td>
             </tr>
           ))}

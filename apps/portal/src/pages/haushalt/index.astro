@@ -436,13 +436,17 @@ const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
     lead={lead}
     variant="budget"
     facts={heroFacts}
-    actions={[{ label: kopf.statusTone === 'geltend' ? `Geltender Haushalt ${formatPeriodenjahre(kopf.periode)}` : kopf.periode.bezeichnung, href: getBudgetPeriodUrl(kopf.periode.id), primary: true }]}
+    actions={[{ label: kopf.statusTone === 'geltend' ? `Geltender Haushalt ${formatPeriodenjahre(kopf.periode)}` : kopf.periode.bezeichnung, href: getBudgetPeriodUrl(kopf.periode.id), primary: true },
+      ...perioden.filter((entry) => entry.periode.id !== kopf.periode.id && entry.periode.status === 'verkuendet' && entry.periode.jahre[0] > kopf.periode.jahre[0])
+        .map((entry) => ({ label: entry.periode.bezeichnung, href: getBudgetPeriodUrl(entry.periode.id) }))]}
   />
 
   <section class="section" id="perioden" aria-labelledby="perioden-titel">
     <div class="section-header">
       <h2 id="perioden-titel">Haushaltsperioden</h2>
-      <p>Jeder Doppelhaushalt umfasst zwei Haushaltsjahre. Der Status zeigt, ob ein Haushalt gilt oder noch im Verfahren ist.</p>
+      {perioden.filter((entry) => entry.periode.freigabe.eingebrachtAm && entry.periode.freigabe.hinweis).map(({ periode }) => (
+        <p><strong>{periode.bezeichnung}</strong> · {periode.freigabe.hinweis}</p>
+      ))}
     </div>
     <ul class="hh-einstieg-perioden">
       {perioden.map((entry) => (

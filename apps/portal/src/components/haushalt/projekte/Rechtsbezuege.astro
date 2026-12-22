@@ -5,7 +5,7 @@
  * Recht, verkündet und noch nicht in Kraft, Entwurf, haushaltsrechtliche Regelung oder
  * Verwaltungsabkommen. Entwürfe tragen nie einen Normlink.
  */
-import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { rechtsbezugUrl } from '../../../lib/haushalt/oeffentlich.ts';
 import type { AngezeigterRechtsbezug } from './daten.ts';
 
 interface Props {
@@ -21,7 +21,7 @@ const { bezuege } = Astro.props as Props;
       <li class:list={['hh-rechtsbezug', `hh-rechtsbezug--${bezug.art}`]}>
         <p class="hh-rechtsbezug__art">{bezug.artLabel}</p>
         <p class="hh-rechtsbezug__label">
-          {bezug.normSlug && bezug.art !== 'entwurf' ? <a href={getNormUrl(bezug.normSlug)}>{bezug.label}</a> : bezug.label}
+          {bezug.normSlug && bezug.art !== 'entwurf' ? <a href={rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker)}>{bezug.label}</a> : bezug.label}
         </p>
       </li>
     ))}

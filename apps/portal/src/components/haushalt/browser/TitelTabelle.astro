@@ -26,7 +26,7 @@ import {
 } from '../../../lib/haushalt/oeffentlich.ts';
 import type { Kapitel, Projekt, Seite, Titel } from '../../../lib/haushalt/types.ts';
 import { getBudgetTitleAnchor } from '@ostrecht/shared/lib/portal/routes.ts';
-import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { rechtsbezugUrl } from '../../../lib/haushalt/oeffentlich.ts';
 
 interface Props {
   id: string;
@@ -256,7 +256,7 @@ const gruppenSummen = gruppenCodes.map((code) => {
                       {rechtsgrundlageBezuege(zeile.rechtsgrundlage).map((bezug, index) => (
                         <>
                           {index > 0 ? '; ' : null}
-                          {bezug.normSlug ? <a class="hh-browser-link" href={getNormUrl(bezug.normSlug)}>{bindeKennungen(bezug.text)}</a> : bindeKennungen(bezug.text)}
+                          {bezug.normSlug ? <a class="hh-browser-link" href={rechtsbezugUrl(bezug.normSlug, bezug.art, bezug.anker)}>{bindeKennungen(bezug.text)}</a> : bindeKennungen(bezug.text)}
                           {bezug.art ? <> ({RECHTSBEZUG_ART_LABELS[bezug.art]})</> : null}
                         </>
                       ))}

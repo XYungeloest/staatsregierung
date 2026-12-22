@@ -3,6 +3,15 @@
 Runbook für den Haushaltsbereich des Staatsportals (`/haushalt/`): Datenherkunft, Import,
 Freigabe, redaktionelle Overlays, Ausgabedateien und Tests.
 
+## Fundstellen der verkündeten Einzelpläne
+
+`haushalt:check` ordnet die amtlichen Textblöcke nach Kapitel und Titel zu. Zweckbestimmung,
+Haushaltsvermerk, Erläuterung und Rechtsgrundlage werden einzeln mit der öffentlichen Fassung
+verglichen, anschließend alle Jahressätze mit der Titeltabelle im CSV-Format. Begründete
+Abweichungen stehen je Titel und Feld in `content/haushalt/<periode>/fundstellen.json`.
+Beide Wortlaute, Fundstelle und Grund sind erforderlich. Bei einer Textänderung ist die
+Entscheidung neu zu prüfen. `titelreferenz` bleibt der Nachweis der früheren Fassung.
+
 ## Grundsätze
 
 - Das Haushaltsrepo (`osthaushalt-2027-2028`) rechnet, das Portal zeigt an. Das Portal ändert

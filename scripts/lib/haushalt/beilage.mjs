@@ -15,12 +15,16 @@ export function leseBeilage(html) {
   const kopf = dokument.childNodes.find((n) => n.tagName === 'head');
   const titel = text(kopf.childNodes.find((n) => n.tagName === 'title')).trim();
   const zeilen = [];
+  const absaetze = [];
   function render(node, imKopf = false) {
     if (node.nodeName === '#text') return escape(node.value);
     const tag = node.tagName;
     if (tag === 'img' && node.attrs.some((a) => a.name === 'src' && a.value.startsWith('data:image/png;base64,'))) return '';
     if (!erlaubt.has(tag)) throw new Error('Unbekanntes Element im Haushaltsplan: ' + node.nodeName);
     if (tag === 'br') return '<br>';
+    if (tag === 'p' || tag === 'h2' || tag === 'h3') {
+      absaetze.push({ tag, text: text(node).replace(/\s+/gu, ' ').trim() });
+    }
     if (tag === 'tr') zeilen.push(node.childNodes.filter((n) => ['td', 'th'].includes(n.tagName)).map((n) => text(n).trim()));
     if (tag === 'h2' || tag === 'h3') zeilen.push([text(node).trim()]);
     const inhalt = node.childNodes.map((child) => render(child, imKopf || tag === 'thead')).join('');
@@ -37,5 +41,5 @@ export function leseBeilage(html) {
     }
     return '<' + name + attribute + '>' + inhalt + '</' + name + '>';
   }
-  return { titel, html: render(body), zeilen, sichttext: text(body) };
+  return { titel, html: render(body), zeilen, absaetze, sichttext: text(body) };
 }

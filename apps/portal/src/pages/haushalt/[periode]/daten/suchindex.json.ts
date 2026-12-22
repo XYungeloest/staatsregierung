@@ -20,6 +20,7 @@ import {
 } from '@ostrecht/shared/lib/portal/routes.ts';
 
 import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
+import { artefaktName, historischesArbeitsblatt } from '../../../../components/haushalt/ruecklagen/downloads.ts';
 import { haushaltsrecht } from '../../../../lib/haushalt/verkuendungen.ts';
 import { buildHaushaltRoutes } from '../../../../lib/haushalt/inventory.ts';
 import {
@@ -213,16 +214,29 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
       t: route.title.replace(` – ${periode.bezeichnung}`, ''),
       u: route.path,
       d: route.description,
-      w: route.path === `${periodeUrl}downloads/` ? 'Download Haushaltsplan PDF XLSX Arbeitsmappe CSV JSON' : route.searchText ?? '',
+      w: route.path === `${periodeUrl}downloads/` ? 'Download Haushaltsplan PDF CSV JSON' : route.searchText ?? '',
     }));
 
   if (id === haushaltsplan.periode && periode.status === 'verkuendet') {
+    const mappe = historischesArbeitsblatt(id, periode.freigabe.eingebrachtAm);
+    if (mappe) seiten.push({
+      t: mappe, u: periodeUrl + 'downloads/#datei-' + artefaktName(id, 'xlsx').replace(/[^a-z0-9]+/giu, '-').toLowerCase(),
+      d: 'Enthält frühere Verweise. Aktuell sind die CSV-Tabelle und die amtliche Beilage.', w: 'Excel',
+      begriffe: ['Arbeitsmappe', 'Excel', 'XLSX'],
+    });
+    seiten.push({
+      t: 'Entnahmereserven im Verwendungsplan', u: periodeUrl + 'ruecklagen/#positionen',
+      d: 'Nicht veranschlagte Beträge und Voraussetzungen für eine Entnahme', w: '§ 4 Absatz 3 HG',
+      begriffe: ['Entnahmereserve', 'Entnahmereserven'],
+    });
     for (const { nr, slug, titel } of haushaltsrecht) {
+      const { abbr, title, shortTitle, keywords } = JSON.parse(readFileSync(join(resolveHaushaltRepositoryRoot(), 'content', 'normen', slug, 'meta.json'), 'utf8'));
       seiten.push({
         t: titel,
         u: `${periodeUrl}downloads/#${slug}`,
         d: `Verkündete Fassung · OGVBl. 2026 Nr. ${nr} · OstRecht`,
         w: slug.replaceAll('-', ' '),
+        begriffe: [abbr, abbr?.split(' ')[0], title, shortTitle, titel, ...(keywords ?? [])].filter(Boolean),
       });
     }
     for (const d of haushaltsplan.dokumente) {

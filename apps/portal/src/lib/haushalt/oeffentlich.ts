@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { getNormAnchorUrl, getNormVersionUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { getRedaktionellerStichtag } from './perioden.ts';
 import { resolveHaushaltRepositoryRoot } from './snapshot.ts';
 import type { Projekt, Titel, TitelJahr } from './types.ts';
@@ -127,6 +128,7 @@ export const RECHTSBEZUG_ART_LABELS: Record<RechtsbezugArt, string> = {
 };
 
 export interface FreitextKlassifikation {
+  anker?: string;
   /** Öffentliche Formulierung oder null (nicht anzeigen). */
   anzeige: string | null;
   /** Wortlaut für die Importprüfung, nie Anzeigetext. Nur bei Erläuterungen. */
@@ -144,7 +146,7 @@ export interface FreitextKlassifikation {
    * verschiedenem Stand nennt (z. B. eine geltende und eine erst verkündete Norm). Jeder Bezug
    * trägt seine eigene Art und gegebenenfalls seinen eigenen Normverweis.
    */
-  weitere?: Array<{ anzeige: string; titelreferenz?: string; normSlug?: string; art: RechtsbezugArt }>;
+  weitere?: Array<{ anzeige: string; anker?: string; titelreferenz?: string; normSlug?: string; art: RechtsbezugArt }>;
 }
 
 export interface FreitextOverlay {
@@ -185,6 +187,7 @@ export const PROJEKT_STATUS_LABELS: Record<ProjektStatus, string> = {
 };
 
 export interface ProjektRechtsbezug {
+  anker?: string;
   normSlug?: string;
   label: string;
   art: RechtsbezugArt;
@@ -298,6 +301,7 @@ export function hasProjektseite(projekt: Pick<Projekt, 'titel'>, overlay: Projek
 // Öffentliche Texte
 
 export interface OeffentlicheRechtsgrundlage {
+  anker?: string;
   hinweis?: string;
   text: string;
   normSlug?: string;
@@ -314,7 +318,7 @@ export function rechtsgrundlageBezuege(rechtsgrundlage: OeffentlicheRechtsgrundl
 }
 
 const normStatusCache = new Map<string, string | null>();
-const kuenftigeFassungCache = new Map<string, boolean>();
+const kuenftigeFassungCache = new Map<string, { vorhanden: boolean; versionId?: string }>();
 
 // Einmalgesetze haben einen eigenen Dokumentstatus. Vor ihrem Inkrafttreten
 // ist für den Haushaltsbezug das belegte Wirksamkeitsdatum maßgeblich.
@@ -342,25 +346,38 @@ export function getNormStatus(normSlug: string): string | null {
  * Hat die Norm eine verkündete, zum redaktionellen Stichtag noch nicht wirksame Fassung
  * (Historieneintrag nach dem Stichtag laut content/normen/<slug>/history.json)?
  */
-export function hatKuenftigeFassung(normSlug: string, stichtag: string = getRedaktionellerStichtag()): boolean {
+function naechsterWechsel(normSlug: string, stichtag = getRedaktionellerStichtag()) {
   const key = `${normSlug}@${stichtag}`;
   const cached = kuenftigeFassungCache.get(key);
   if (cached !== undefined) return cached;
-  let ergebnis = false;
+  const ergebnis: { vorhanden: boolean; versionId?: string } = { vorhanden: false };
   if (/^[a-z0-9][a-z0-9-]*$/u.test(normSlug)) {
     const pfad = join(resolveHaushaltRepositoryRoot(), 'content', 'normen', normSlug, 'history.json');
     if (existsSync(pfad)) {
-      const historie = JSON.parse(readFileSync(pfad, 'utf8')) as { entries?: Array<{ date?: unknown; type?: unknown }> };
-      ergebnis = (historie.entries ?? []).some(
+      const historie = JSON.parse(readFileSync(pfad, 'utf8')) as { entries?: Array<{ date?: unknown; type?: unknown; affectingVersionId?: string }> };
+      const wechsel = (historie.entries ?? []).filter(
         (entry) =>
           typeof entry.date === 'string'
           && entry.date > stichtag
           && (entry.type === 'amendment' || entry.type === 'initial' || entry.type === 'repeal'),
-      );
+      ).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      ergebnis.vorhanden = wechsel.length > 0;
+      ergebnis.versionId = wechsel.find((entry) => entry.type === 'amendment')?.affectingVersionId;
     }
   }
   kuenftigeFassungCache.set(key, ergebnis);
   return ergebnis;
+}
+
+export function hatKuenftigeFassung(normSlug: string, stichtag?: string): boolean {
+  return naechsterWechsel(normSlug, stichtag).vorhanden;
+}
+
+/** Ein erst verkündeter Absatz kann im geltenden Text noch fehlen. */
+export function rechtsbezugUrl(slug: string, art?: RechtsbezugArt, anker?: string): string {
+  const version = art === 'verkuendet' && getNormStatus(slug) === 'in-force'
+    ? naechsterWechsel(slug).versionId : undefined;
+  return version ? getNormVersionUrl(slug, version) + (anker ? '#' + encodeURIComponent(anker) : '') : getNormAnchorUrl(slug, anker);
 }
 
 /**
@@ -393,10 +410,11 @@ export function publicRechtsgrundlage(quelltext: string | undefined, overlay: Fr
     .filter((bezug) => typeof bezug?.anzeige === 'string' && bezug.anzeige.trim() !== '')
     .map((bezug): OeffentlicheRechtsgrundlage => {
       const bezugArt = resolveRechtsbezugArt(bezug.art, bezug.normSlug);
-      return { text: bezug.anzeige, ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}), ...(bezugArt ? { art: bezugArt } : {}) };
+      return { text: bezug.anzeige, ...(bezug.anker ? { anker: bezug.anker } : {}), ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}), ...(bezugArt ? { art: bezugArt } : {}) };
     });
   return {
     text: eintrag.anzeige,
+    ...(eintrag.anker ? { anker: eintrag.anker } : {}),
     ...(eintrag.hinweis ? { hinweis: eintrag.hinweis } : {}),
     ...(eintrag.normSlug ? { normSlug: eintrag.normSlug } : {}),
     ...(art ? { art } : {}),
