@@ -225,6 +225,59 @@ siteTest(['portal'])('Kernnavigation, Suche und Kontaktwegweiser funktionieren',
   await expect(contactSelect).toBeFocused();
 });
 
+for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 }]) {
+  siteTest(['portal'])(`Karrierefilter bleibt bei Zurück und Vorwärts synchron (${viewport.width} px)`, async ({ page }) => {
+    await prepareFunctionalPage(page);
+    await page.setViewportSize(viewport);
+    await page.goto('/service/karriere/');
+    const cards = page.locator('.job-filter-card');
+    const total = await cards.count();
+    if (!total) {
+      await expect(page.locator('#career-filter')).toHaveCount(0);
+      await expect(page.locator('#einblicke')).toBeVisible();
+      await expect(page.locator('#stellenarchiv')).toBeVisible();
+      return;
+    }
+    const visible = page.locator('.job-filter-card:visible');
+    const count = page.locator('#career-filter-count');
+    const query = page.locator('#career-filter input');
+    const selects = page.locator('#career-filter select');
+    const title = await cards.first().locator('h3 a').innerText();
+    const href = await cards.first().locator('h3 a').getAttribute('href');
+    const filters = await cards.first().evaluate((el) => [el.dataset.ressort!, el.dataset.standort!, el.dataset.employmentType!]);
+    const check = async (n: number) => {
+      await expect(visible).toHaveCount(n);
+      await expect(count).toHaveText(n + (n === 1 ? ' Stellenangebot sichtbar' : ' Stellenangebote sichtbar'));
+      await expect(page.locator('#career-filter-empty')).toBeVisible({ visible: n === 0 });
+    };
+    await check(total);
+    await query.fill(title);
+    for (const [i, value] of filters.entries()) await selects.nth(i).selectOption(value);
+    const matches = await visible.count();
+    expect(matches).toBeGreaterThan(0);
+    const open = async () => {
+      await visible.first().locator('h3 a').press('Enter');
+      await expect(page).toHaveURL(new URL(href!, page.url()).href);
+    };
+    await open();
+    for (let turn = 0; turn < 2; turn++) {
+      await page.goBack();
+      await expect(query).toHaveValue(title);
+      for (const [i, value] of filters.entries()) await expect(selects.nth(i)).toHaveValue(value);
+      await check(matches);
+      if (!turn) await page.goForward();
+    }
+    await query.fill('zzzz-kein-stellenangebot');
+    await check(0);
+    await query.fill('');
+    for (const field of await selects.all()) await field.selectOption('');
+    await check(total);
+    await open();
+    await page.goBack();
+    await check(total);
+  });
+}
+
 siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und Gemeindesuche ohne Kartenstart', async ({ page }) => {
   await prepareFunctionalPage(page);
   await page.goto('/kreisreform/');
@@ -2572,7 +2625,22 @@ siteTest(['law'])('Restpunkte Richtung E: der Änderungsdienst hat einen RSS-Fee
   expect(response.headers()['content-type']).toMatch(/application\/rss\+xml/u);
   const xml = await response.text();
   expect(xml).toMatch(/^<\?xml version="1\.0" encoding="UTF-8"\?>\n<rss version="2\.0"/u);
-  expect((xml.match(/<item>/gu) ?? []).length).toBeLessThanOrEqual(15);
+  const changes = page.locator('[data-law-change-list] [data-law-change]');
+  expect((xml.match(/<item>/gu) ?? []).length).toBe(await changes.count());
+  const ids = [...xml.matchAll(/<guid[^>]*>([^<]+)/gu)].map((match) => match[1]);
+  expect(new Set(ids).size).toBe(await changes.count());
+  for (const list of await page.locator('[data-law-change-list]').all()) {
+    const dates = await list.locator('time').evaluateAll((times) => times.map((time) => time.dateTime));
+    for (const date of dates.slice(5)) expect(date).toBe(dates[4]);
+    const more = list.locator('li[id]');
+    if (await more.count()) {
+      const link = page.locator('a[href="#' + await more.getAttribute('id') + '"]');
+      await expect(link).toContainText(String(dates.length - 5) + ' weitere');
+      await link.press('Enter');
+      await expect(more).toBeFocused();
+      await expect(list.locator('li:visible')).toHaveCount(dates.length);
+    }
+  }
   expect((xml.match(/<item>/gu) ?? []).length).toBeGreaterThan(0);
   for (const [, date] of xml.matchAll(/<pubDate>([^<]+)<\/pubDate>/gu)) expect(date).toMatch(/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/u);
   // Jeder Eintrag führt auf den Änderungsverlauf einer Vorschrift.
@@ -2904,9 +2972,12 @@ siteTest(['portal'])('Berufseinblicke bleiben erreichbar und Archivanzeigen werb
   await prepareFunctionalPage(page);
   await page.goto('/service/karriere/');
   await expect(page.locator('#einblicke a').first()).toBeVisible();
-  const archive = page.locator('details').filter({ hasText: 'Archiv abgelaufener Stellenangebote' });
+  const archive = page.locator('#stellenarchiv');
   if (await archive.count()) {
-    await archive.locator('summary').press('Enter');
+    const jump = page.locator('a[href="#stellenarchiv"]').first();
+    await jump.press('Enter');
+    await expect(archive).toBeFocused();
+    await expect(archive.locator('h2')).toContainText('(' + await archive.locator('.job-card').count() + ')');
     await archive.locator('.job-card h3 a').first().press('Enter');
     await expect(page.locator('main .status-notice')).toContainText('abgelaufen');
     await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);

@@ -121,6 +121,23 @@
   font-size: var(--fs-ui);
 }
 
+/* Der Link springt zum ersten weiteren Eintrag des Tages. Ohne :has bleibt die Liste vollständig. */
+.r-home-changes__more {
+  display: none;
+}
+
+@supports selector(:has(:target)) {
+  .r-home-changes__list:not(:has(:target)) > li[id],
+  .r-home-changes__list:not(:has(:target)) > li[id] ~ li {
+    display: none;
+  }
+
+  .r-home-changes__list:not(:has(:target)) + .r-home-changes__more {
+    display: inline-block;
+    padding-block: var(--space-3);
+  }
+}
+
 .r-home-changes__list time {
   font-size: var(--fs-meta);
 }

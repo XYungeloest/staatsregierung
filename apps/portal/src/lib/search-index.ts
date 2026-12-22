@@ -1,4 +1,7 @@
 import questions from '../../../../content/portal/themenfragen.json' with { type: 'json' };
+import { getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
+import { ladeSuchbegriffe, loadTitelForKapitel } from './haushalt/snapshot.ts';
+import { loadFreitextOverlay, publicBezeichnung, formatKapitelnummer, formatTitelnummer } from './haushalt/oeffentlich.ts';
 import type { SearchTarget } from './search-ranking.ts';
 import { jobStatus, isPast } from '@ostrecht/shared/lib/portal/dates.ts';
 import { councilRoles, isOffice } from './government-directory.ts';
@@ -30,6 +33,7 @@ import { loadLegislativeProcedures } from '@ostrecht/shared/lib/portal/legislati
 import {
   getAccessibilityUrl,
   getBudgetPageUrl,
+  getBudgetChapterUrl,
   getContactUrl,
   getCareerUrl,
   getCabinetUrl,
@@ -195,6 +199,24 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
       excerpt: 'Welche Aufgaben übernehmen die Staatssekretär:innen? Hier finden Sie die Personen und ihre Zuständigkeiten.',
     }]],
   ]);
+  // Nur redaktionell ausgewählte Titelfragen ergänzen die Haushaltssuche im Staatsportal.
+  for (const { id } of getVisibleSnapshotPeriods()) {
+    for (const { portalfrage, woerter, ziele } of ladeSuchbegriffe(id)) {
+      if (!portalfrage) continue;
+      for (const { kapitel, titel } of ziele) {
+        if (typeof kapitel !== 'string' || !titel) throw new Error('Titelfrage ohne eindeutiges Ziel: ' + portalfrage);
+        const zeile = loadTitelForKapitel(id, kapitel).find((t) => t.titel === titel);
+        if (!zeile) throw new Error('Fehlender Haushaltstitel für ' + portalfrage);
+        const path = getBudgetChapterUrl(id, kapitel.slice(0, 2), kapitel);
+        const ziel = {
+          anchor: 'titel-' + titel, question: portalfrage, keywords: woerter,
+          excerpt: [publicBezeichnung(zeile.zweckbestimmung, loadFreitextOverlay(id)),
+            'Kapitel ' + formatKapitelnummer(kapitel), 'Titel ' + formatTitelnummer(titel)].join(' · '),
+        };
+        targets.set(path, [...(targets.get(path) ?? []), ziel]);
+      }
+    }
+  }
   for (const [slug, primary] of Object.entries(questions)) {
     const topic = topics.find((t) => t.slug === slug);
     const entries = 'additionalSections' in primary ? [primary, ...primary.additionalSections] : [primary];
@@ -313,10 +335,10 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     });
   }
   for (const job of jobOffers) {
-    aliasesByPath.set(getJobUrl(job.slug), ['Stelle', job.standort, job.slug.replaceAll('-', ' ')]);
+    aliasesByPath.set(getJobUrl(job.slug), ['Stelle', job.standort, job.slug.replaceAll('-', ' '), ...(job.suchbegriffe ?? [])]);
     record(
       getJobUrl(job.slug),
-      extractPortalSearchText([job.teaser, job.ressort, job.standort, job.arbeitsbereich, job.employmentType, job.payGrade, job.body]),
+      extractPortalSearchText([job.teaser, job.arbeitgeber, job.ressort, job.standort, job.arbeitsbereich, job.employmentType, job.payGrade, job.body]),
       { type: 'job', typeLabel: jobStatus(job) === 'open' ? 'Offene Stelle' : 'Stellenarchiv' },
       job.datePosted,
     );

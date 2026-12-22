@@ -7,6 +7,7 @@
  * redaktionellen Overlays (`oeffentlich.ts`); Arbeitsvermerke der Quelle (Rechtsgrundlage,
  * Beschreibung, Kredithinweis, Bezahlstand) werden nie ausgegeben.
  */
+import type { NormRecord } from '@ostrecht/shared/lib/norms/schema.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -26,16 +27,14 @@ import {
   formatKapitelnummer,
   formatTitelnummer,
   getEinzelplanOverlay,
-  getNormStatus,
   hasProjektseite,
-  hatKuenftigeFassung,
   loadFreitextOverlay,
   loadProjektOverlays,
   PROJEKT_STATUS_LABELS,
   publicBezeichnung,
   publicSuchbegriffe,
   RECHTSBEZUG_ART_LABELS,
-  resolveRechtsbezugArt,
+  rechtsstand,
   type ProjektOverlay,
   type ProjektRechtsbezug,
   type ProjektStatus,
@@ -121,23 +120,25 @@ export function getPeriodenRahmen(periode: Haushaltsperiode, aktuell: string): P
 // Rechtsbezüge
 
 export interface AngezeigterRechtsbezug {
+  anker?: string;
+  fassung?: string;
   label: string;
   normSlug?: string;
   art: RechtsbezugArt;
   artLabel: string;
 }
 
-/**
- * Öffentliche Art eines Projekt-Rechtsbezugs zum redaktionellen Stichtag (`resolveRechtsbezugArt`:
- * Normstatus; ein ausdrücklich als „verkündet“ eingestufter Bezug auf eine geltende Norm mit noch
- * nicht wirksamer Änderungsfassung bleibt „verkündet“).
- */
-export function getRechtsbezugAnzeige(bezug: ProjektRechtsbezug, stichtag = getRedaktionellerStichtag()): AngezeigterRechtsbezug {
-  const art: RechtsbezugArt =
-    resolveRechtsbezugArt(bezug.art, bezug.normSlug, getNormStatus, (slug) => hatKuenftigeFassung(slug, stichtag)) ?? bezug.art;
+export function getRechtsbezugAnzeige(
+  bezug: ProjektRechtsbezug,
+  stichtag = getRedaktionellerStichtag(),
+  norm?: NormRecord,
+): AngezeigterRechtsbezug {
+  const { art = bezug.art, fassung } = rechtsstand(bezug, stichtag, norm);
   return {
+    ...(fassung ? { fassung } : {}),
     label: bezug.label,
     ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}),
+    ...(bezug.anker ? { anker: bezug.anker } : {}),
     art,
     artLabel: RECHTSBEZUG_ART_LABELS[art],
   };

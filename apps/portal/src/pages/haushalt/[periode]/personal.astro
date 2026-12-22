@@ -43,9 +43,10 @@ import {
   WIRKUNG_AUSGABEN,
   WIRKUNG_EINNAHMEN,
 } from '../../../components/haushalt/personal/daten.ts';
-import { getNormStatus, RECHTSBEZUG_ART_LABELS } from '../../../lib/haushalt/oeffentlich.ts';
+import { rechtsstand, RECHTSBEZUG_ART_LABELS } from '../../../lib/haushalt/oeffentlich.ts';
 import { getBudgetPeriodPageUrl, getBudgetPeriodPlanUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { rechtsbezugUrl } from '../../../lib/haushalt/oeffentlich.ts';
 
 export function getStaticPaths() {
   return getFachseitenPfade();
@@ -159,9 +160,9 @@ const prozentAusDezimaltext = (text: string) => formatShare(Number(text), 1);
 
 // Rechtsbezüge: Verkündete Vorschriften mit dem Rechtsportal verknüpfen.
 const rechtsbezuege = overlay.rechtsbezuege.map((bezug) => {
-  const status = bezug.normSlug ? getNormStatus(bezug.normSlug) : null;
-  const verlinkt = bezug.art !== 'entwurf' && (status === 'in-force' || status === 'future-effective');
-  return { ...bezug, href: verlinkt && bezug.normSlug ? getNormUrl(bezug.normSlug) : null, artLabel: RECHTSBEZUG_ART_LABELS[bezug.art] };
+  const { art = bezug.art, fassung } = rechtsstand(bezug);
+  const href = bezug.normSlug && art !== 'entwurf' ? rechtsbezugUrl(bezug.normSlug, fassung) : null;
+  return { ...bezug, art, href, artLabel: RECHTSBEZUG_ART_LABELS[art] };
 });
 
 const abschnitte = [
@@ -484,7 +485,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
     <div class="section-header"><h2 id="dienstrecht">Gesetz zur Neuordnung des öffentlichen Dienstrechts</h2></div>
     <div class="hh-entwurfshinweis" role="note" aria-label="Inkrafttreten und Begleitgesetz">
       <p><strong>Das Gesetz vom 14. Dezember 2026 wurde im OGVBl. 2026 Nr. 100 verkündet und tritt am 1. Januar 2027 in Kraft.</strong></p>
-      <p>Das <a class="inline-link" href={getNormUrl('dienstrechtliches-begleitgesetz-2027-2028')}>Dienstrechtliche Begleitgesetz</a> wurde am 21. Dezember 2026 verkündet. Artikel 3 und 4 treten am 22. Dezember in Kraft, die Artikel 1 und 2 zur ergänzenden Besoldung und zum Besoldungsrecht am 1. Januar 2027.</p>
+      <p>Das <a class="inline-link" href={getNormUrl('dienstrechtliches-begleitgesetz-2027-2028')}>Dienstrechtliche Begleitgesetz</a> wurde am 21. Dezember 2026 verkündet. Artikel 3 und 4 gelten seit dem 22. Dezember 2026. Die Artikel 1 und 2 zur ergänzenden Besoldung und zum Besoldungsrecht treten am 1. Januar 2027 in Kraft.</p>
     </div>
 
     {overlay.reformpunkte.length > 0 ? (

@@ -15,6 +15,7 @@ import {
   getSubjectUrl,
 } from '@ostrecht/shared/lib/norms/index.ts';
 
+import { haushaltsplan, dokumentLinks } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import { getNormStore } from '../lib/runtime/context.ts';
 
 // Die Sitemap wird aus der D1-Projektion erzeugt und am Rand gecacht.
@@ -58,10 +59,15 @@ export const GET: APIRoute = async ({ site, locals }) => {
       ]),
     ]),
     ...publications.map((publication) => getPublicationUrl(publication.slug)),
+    ...haushaltsplan.dokumente.map((d) => dokumentLinks(d.id).html),
     ...subjects.map((subject) => getSubjectUrl(subject.name)),
   ];
   const lastmodByPath = new Map<string, string>();
   for (const publication of publications) lastmodByPath.set(getPublicationUrl(publication.slug), publication.date);
+  const edition = publications.find((p) => p.slug === haushaltsplan.publication);
+  if (edition) {
+    for (const d of haushaltsplan.dokumente) lastmodByPath.set(dokumentLinks(d.id).html, edition.date);
+  }
   for (const norm of norms) {
     // lastmod meint die zuletzt geänderte Darstellung, nicht die Rechtsänderung: ein reiner
     // Hinweis erscheint auf der Norm- und Historienseite und zählt deshalb mit.

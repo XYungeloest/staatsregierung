@@ -22,29 +22,43 @@
     "Art. 8 Abs. 3 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); §§ 3a, 165a Abs. 3 OstBG": {
       "anzeige": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 8 Abs. 3; Ostdeutsches Beamtengesetz (OstBG), § 3a und § 165a Abs. 3",
       "art": "verkuendet",
-      "normSlug": "dienstrechtsneuordnungsgesetz"
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01"
     },
     "Art. 8 Abs. 4 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); § 165a OstBG": {
       "anzeige": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 8 Abs. 4; Ostdeutsches Beamtengesetz (OstBG), § 165a",
       "art": "verkuendet",
-      "normSlug": "dienstrechtsneuordnungsgesetz"
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01"
     },
     "Art. 8 Abs. 4 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); § 165a OstBG; § 107 OstBeamtVG": {
       "anzeige": "Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 8 Abs. 4; Ostdeutsches Beamtengesetz (OstBG), § 165a; Ostdeutsches Beamtenversorgungsgesetz (OstBeamtVG), § 107",
       "art": "verkuendet",
-      "normSlug": "dienstrechtsneuordnungsgesetz"
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01"
     },
     "Doppelhaushaltsgesetz 2027/2028 § 3 Abs. 2; LHO § 18": {
-      "anzeige": "Haushaltsgesetz 2027/2028, § 2 Abs. 3 und § 18 LHO",
+      "anzeige": "Haushaltsgesetz 2027/2028, § 2 Abs. 2 und 3 (Nettotilgung und Anschlussfinanzierung)",
       "art": "verkuendet",
-      "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 3 Abs. 2; LHO § 18",
-      "normSlug": "haushaltsgesetz-2027-2028"
+      "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 3 Abs. 2",
+      "normSlug": "haushaltsgesetz-2027-2028",
+      "anker": "paragraph-2-abs-2",
+      "weitere": [
+        {
+          "anzeige": "§ 18 LHO",
+          "art": "geltend",
+          "normSlug": "saechsische-haushaltsordnung",
+          "anker": "paragraph-18",
+          "titelreferenz": "LHO § 18"
+        }
+      ]
     },
     "Doppelhaushaltsgesetz § 4 Abs. 5, § 7 Abs. 4": {
-      "anzeige": "Haushaltsgesetz 2027/2028, § 4 Abs. 7",
+      "anzeige": "Haushaltsgesetz 2027/2028, § 4 Abs. 7 und § 9 Abs. 4",
       "art": "verkuendet",
       "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 4 Abs. 5 und § 7 Abs. 4",
-      "normSlug": "haushaltsgesetz-2027-2028"
+      "normSlug": "haushaltsgesetz-2027-2028",
+      "anker": "paragraph-4-abs-7"
     },
     "Finanzausgleichsgesetz (Sim) § 11 Abs. 3": {
       "anzeige": "§ 11 Absatz 3 Finanzausgleichsgesetz"
@@ -125,40 +139,68 @@
           "anzeige": "Haushaltsgesetz 2027/2028, § 10 Abs. 1 und 2",
           "art": "verkuendet",
           "titelreferenz": "Entwurf des Haushaltsgesetzes 2027/2028, § 8 Abs. 1 und 2",
-          "normSlug": "haushaltsgesetz-2027-2028"
+          "normSlug": "haushaltsgesetz-2027-2028",
+          "anker": "paragraph-10"
         }
       ],
-      "titelreferenz": "Landesenergiewerke-Gesetz, § 11"
+      "titelreferenz": "Landesenergiewerke-Gesetz, § 11",
+      "anker": "paragraph-11-abs-6"
     },
     "OGVBl. 2026 Nr. 83 Art. 1/6; KulturpassG §§ 1, 2, 5": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 1/6; KulturpassG §§ 1, 2, 5",
       "normSlug": "ostdeutsches-kulturpassgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OGVBl. 2026 Nr. 83 Art. 2; KitaG §§ 15, 16a": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 2; KitaG §§ 15, 16a",
       "normSlug": "kindertagesbetreuungsgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OGVBl.2026Nr.83 Art.1, TeilhabeG§§6/7/10": {
-      "anzeige": "OGVBl. 2026 Nr. 83 Art. 1; TeilhabeG §§ 6, 7, 10",
+      "anzeige": "§ 10 TeilhabeG (Übergangsvorschriften)",
       "normSlug": "ostdeutsches-teilhabegesetz",
-      "art": "verkuendet"
+      "art": "geltend",
+      "anker": "paragraph-10",
+      "titelreferenz": "OGVBl. 2026 Nr. 83 Art. 1; TeilhabeG §§ 6, 7, 10",
+      "weitere": [
+        {
+          "anzeige": "§§ 6 und 7 TeilhabeG (Familienservicestellen und Jugendorte ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-teilhabegesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-6",
+          "fassung": "2027-01-01"
+        }
+      ]
     },
     "OGVBl.2026Nr.83 Art.1/5, TeilhabeG§§3–4, SportförderG§7": {
-      "anzeige": "OGVBl. 2026 Nr. 83 Art. 1/5; TeilhabeG §§ 3–4; SportförderG § 7",
+      "anzeige": "§§ 3 und 4 TeilhabeG (Verfahren und Datenschutz)",
       "normSlug": "ostdeutsches-teilhabegesetz",
-      "art": "verkuendet"
+      "art": "geltend",
+      "anker": "paragraph-3",
+      "titelreferenz": "OGVBl. 2026 Nr. 83 Art. 1/5; TeilhabeG §§ 3–4; SportförderG § 7",
+      "weitere": [
+        {
+          "anzeige": "§ 7 SportförderG (Landessportpass Ost ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-sportfoerdergesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-7",
+          "fassung": "2027-01-01"
+        }
+      ]
     },
     "OGVBl.2026Nr.83 Art.3, SchulG§§38d–38f": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 3; SchulG §§ 38d–38f",
       "normSlug": "ostdeutsches-schulgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OGVBl.2026Nr.83 Art.4, HochschulG§118 Abs.4a": {
       "anzeige": "OGVBl. 2026 Nr. 83 Art. 4; HochschulG § 118 Abs. 4a",
       "normSlug": "ostdeutsches-hochschulgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "OstPNVG § 4a Abs. 2, 4, 5 und § 7; Ostticket-Ausgleichsverordnung (OGVBl. 2026 Nr. 117)": {
       "anzeige": "ÖPNVG § 4a Abs. 2, 4, 5 und § 7; Ostticket-Ausgleichsverordnung (OstTicketAusglV), OGVBl. 2026 Nr. 117",
@@ -206,37 +248,37 @@
       "anzeige": null
     },
     "RFNG Art. 1 § 4 Abs. 3": {
-      "anzeige": "Rücklagen- und Fondsneuordnungsgesetz (RFNG), Art. 1 § 4 Abs. 3",
+      "anzeige": "Rücklagenverwendungsgesetz (Art. 1 RFNG), § 4 Abs. 3",
       "art": "verkuendet",
       "titelreferenz": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes (RFNG), Art. 1 § 4 Abs. 3",
-      "normSlug": "ruecklagen-und-fondsneuordnungsgesetz"
+      "normSlug": "ruecklagenverwendungsgesetz"
     },
     "RFNG Art. 1 § 4 Abs. 4": {
-      "anzeige": "Rücklagen- und Fondsneuordnungsgesetz (RFNG), Art. 1 § 4 Abs. 4",
+      "anzeige": "Rücklagenverwendungsgesetz (Art. 1 RFNG), § 4 Abs. 4",
       "art": "verkuendet",
       "titelreferenz": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes (RFNG), Art. 1 § 4 Abs. 4",
-      "normSlug": "ruecklagen-und-fondsneuordnungsgesetz"
+      "normSlug": "ruecklagenverwendungsgesetz"
     },
     "RFNG Art. 1 § 4; Anlage 2": {
-      "anzeige": "Rücklagen- und Fondsneuordnungsgesetz (RFNG), Art. 1 § 4 und Anlage 2",
+      "anzeige": "Rücklagenverwendungsgesetz (Art. 1 RFNG), § 4 und Anlage 2",
       "art": "verkuendet",
       "titelreferenz": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes (RFNG), Art. 1 § 4 und Anlage 2",
-      "normSlug": "ruecklagen-und-fondsneuordnungsgesetz"
+      "normSlug": "ruecklagenverwendungsgesetz"
     },
     "RFNG Art. 1 § 5": {
-      "anzeige": "Rücklagen- und Fondsneuordnungsgesetz (RFNG), Art. 1 § 5",
+      "anzeige": "Rücklagenverwendungsgesetz (Art. 1 RFNG), § 5",
       "art": "verkuendet",
       "titelreferenz": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes (RFNG), Art. 1 § 5",
-      "normSlug": "ruecklagen-und-fondsneuordnungsgesetz"
+      "normSlug": "ruecklagenverwendungsgesetz"
     },
     "Reales FAG als Referenz; Überleitung im Simulationsbundesrecht nicht nachgewiesen": {
       "anzeige": null
     },
     "Rücklagen- und Fondsneuordnungsgesetz Art. 1 § 3; Doppelhaushaltsgesetz § 4 Abs. 1": {
-      "anzeige": "Rücklagen- und Fondsneuordnungsgesetz (RFNG), Art. 1 § 3; Haushaltsgesetz 2027/2028, § 4 Abs. 1",
+      "anzeige": "Rücklagenverwendungsgesetz (Art. 1 RFNG), § 3; Haushaltsgesetz 2027/2028, § 4 Abs. 1",
       "art": "verkuendet",
       "titelreferenz": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes (RFNG), Art. 1 § 3; Entwurf des Haushaltsgesetzes 2027/2028, § 4 Abs. 1",
-      "normSlug": "ruecklagen-und-fondsneuordnungsgesetz"
+      "normSlug": "ruecklagenverwendungsgesetz"
     },
     "Schwammstadtförderungsgesetz (Sim-BGBl. 2026 I Nr. 91) §§ 3, 5": {
       "anzeige": "Schwammstadtförderungsgesetz des Bundes, §§ 3 und 5 (Fundstelle BGBl. 2026 I Nr. 91)",
@@ -254,18 +296,21 @@
     "Versorgungsfondsgesetz Ost § 4 (OGVBl. 2026 Nr. 82 Art. 5, Art. 12)": {
       "anzeige": "Versorgungsfondsgesetz Ost, § 4 (OGVBl. 2026 Nr. 82)",
       "normSlug": "versorgungsfondsgesetz-ost",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "Versorgungsfondsgesetz Ost § 6 Abs. 6 bis 8 in der Fassung des RFNG Art. 2": {
       "anzeige": "Versorgungsfondsgesetz Ost",
       "normSlug": "versorgungsfondsgesetz-ost",
-      "art": "verkuendet",
+      "art": "geltend",
       "weitere": [
         {
-          "anzeige": "Rücklagen- und Fondsneuordnungsgesetz (RFNG), Art. 2 (Änderung von § 6 Abs. 6 bis 8 des Versorgungsfondsgesetzes Ost)",
+          "anzeige": "§ 6 Abs. 6 bis 8 Versorgungsfondsgesetz Ost ab 2027 (Art. 2 RFNG, OGVBl. 2026 Nr. 125)",
           "art": "verkuendet",
           "titelreferenz": "Entwurf des Rücklagen- und Fondsneuordnungsgesetzes (RFNG), Art. 2 (Änderung von § 6 Abs. 6 bis 8 des Versorgungsfondsgesetzes Ost)",
-          "normSlug": "ruecklagen-und-fondsneuordnungsgesetz"
+          "normSlug": "versorgungsfondsgesetz-ost",
+          "anker": "paragraph-6-abs-6",
+          "fassung": "2027-01-01"
         }
       ]
     },
@@ -322,7 +367,8 @@
         {
           "anzeige": "Ostdeutsches Polizeifachhochschulgesetz, § 22d Abs. 2 (Veröffentlichung), eingefügt durch OGVBl. 2026 Nr. 87",
           "normSlug": "ostdeutsches-polizeifachhochschulgesetz",
-          "art": "verkuendet"
+          "art": "verkuendet",
+          "fassung": "2027-01-01"
         },
         {
           "anzeige": "Polizeidigitalisierungsgesetz (PolDigG), §§ 3 und 13 (OGVBl. 2026 Nr. 89)",
@@ -337,26 +383,49 @@
       "art": "verkuendet"
     },
     "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22d des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4": {
-      "anzeige": "§ 3 FAMG 2027/2028, § 22d OstFAG und § 1 BzFAGVO",
-      "art": "verkuendet",
+      "anzeige": "§ 22 der Ostdeutschen Bezirksordnung, § 3 FAMG 2027/2028, § 22d OstFAG",
+      "art": "geltend",
       "titelreferenz": "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22d des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4",
-      "normSlug": "finanzausgleichsmassengesetz-2027-2028"
+      "normSlug": "finanzausgleichsmassengesetz-2027-2028",
+      "anker": "paragraph-3",
+      "hinweis": "Ab 23. Dezember 2026 regelt § 1 der Bezirksfinanzausgleichsverordnung die Berechnung."
     },
     "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22e des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4": {
-      "anzeige": "§ 3 FAMG 2027/2028, § 22e OstFAG und § 2 BzFAGVO",
-      "art": "verkuendet",
+      "anzeige": "§ 22 der Ostdeutschen Bezirksordnung, § 3 FAMG 2027/2028, § 22e OstFAG",
+      "art": "geltend",
       "titelreferenz": "§ 22 der Ostdeutschen Bezirksordnung, Artikel 3 § 3 des Haushaltsbegleitgesetzes 2027/2028 und § 22e des Ostdeutschen Finanzausgleichsgesetzes in der vorgeschlagenen Fassung seines Artikels 4",
-      "normSlug": "finanzausgleichsmassengesetz-2027-2028"
+      "normSlug": "finanzausgleichsmassengesetz-2027-2028",
+      "anker": "paragraph-3",
+      "hinweis": "Ab 23. Dezember 2026 regelt § 2 der Bezirksfinanzausgleichsverordnung die Berechnung."
     },
     "§ 22a OstPolFHG (Kompetenzen, Trainerqualifikation); § 22b OstPolFHG (Fortbildungspflicht VP und KGP); § 22c OstPolFHG (Führungsqualifizierung) (OGVBl. 2026 Nr. 87)": {
       "anzeige": "Ostdeutsches Polizeifachhochschulgesetz, § 22a (Pflichtkompetenzen), § 22b (Fortbildungspflicht) und § 22c (Führungsqualifizierung), eingefügt durch OGVBl. 2026 Nr. 87",
       "normSlug": "ostdeutsches-polizeifachhochschulgesetz",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "fassung": "2027-01-01"
     },
     "§ 3 Abs. 2 OstKRITISG (Verordnungsermächtigung, ab 14.11.2026); §§ 4–8 OstKRITISG (Registrierung, Risikoanalyse, Resilienzplan, Meldung, Übungen); § 9 OstKRITISG (Zentrale KRITIS-Stelle) (OGVBl. 2026 Nr. 94)": {
-      "anzeige": "Ostdeutsches KRITIS-Gesetz (OstKRITISG), § 3 Abs. 2 (Verordnungsermächtigung), §§ 4–8 (Pflichten der Betreiber:innen) und § 9 (Zentrale KRITIS-Stelle), OGVBl. 2026 Nr. 94",
+      "anzeige": "§ 3 Abs. 2 OstKRITISG (Verordnungsermächtigung seit 14. November 2026)",
       "normSlug": "ostdeutsches-kritis-gesetz",
-      "art": "verkuendet"
+      "art": "geltend",
+      "anker": "paragraph-3-abs-2",
+      "titelreferenz": "Ostdeutsches KRITIS-Gesetz (OstKRITISG), § 3 Abs. 2 (Verordnungsermächtigung), §§ 4–8 (Pflichten der Betreiber:innen) und § 9 (Zentrale KRITIS-Stelle), OGVBl. 2026 Nr. 94",
+      "weitere": [
+        {
+          "anzeige": "§§ 4 bis 8 OstKRITISG (Betreiberpflichten ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-kritis-gesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-4",
+          "fassung": "2027-01-01"
+        },
+        {
+          "anzeige": "§ 9 OstKRITISG (Zentrale KRITIS-Stelle ab 1. Januar 2027)",
+          "normSlug": "ostdeutsches-kritis-gesetz",
+          "art": "verkuendet",
+          "anker": "paragraph-9",
+          "fassung": "2027-01-01"
+        }
+      ]
     },
     "§ 3 PolDigG (Digitalisierungsplan); § 4 PolDigG (Vorgangsbearbeitung, E-Akte); § 5 PolDigG (Online-Wache, Endgeräte, Verbot privater Geräte) (OGVBl. 2026 Nr. 89)": {
       "anzeige": "Polizeidigitalisierungsgesetz (PolDigG), § 3 (Digitalisierungsplan), § 4 (elektronische Vorgangsbearbeitung und Ermittlungsakte) und § 5 (Online-Wache und mobile Anzeigenaufnahme), OGVBl. 2026 Nr. 89",
@@ -365,98 +434,117 @@
     },
     "§ 35b Abs. 1 Nr. 1 und §§ 4 bis 9 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 1 und §§ 4 bis 9 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 10 und § 17 Abs. 1 Nr. 2a, § 20b OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 10 und § 17 Abs. 1 Nr. 2a, § 20b OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 11 und § 17 Abs. 1 Nr. 3, § 20c OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 11 und § 17 Abs. 1 Nr. 3, § 20c OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 12 und § 17 Abs. 1 Nr. 4, § 21 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 12 und § 17 Abs. 1 Nr. 4, § 21 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 13 und § 17, § 35b Abs. 6 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 13 und § 17, § 35b Abs. 6 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 14 und § 17, § 35b Abs. 6 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 14 und § 17, § 35b Abs. 6 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 15 und §§ 22, 22a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 15 und §§ 22, 22a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 16 und §§ 22, 22a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 16 und §§ 22, 22a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 17 und § 24, § 35b Abs. 8 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 17 und § 24, § 35b Abs. 8 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 18 und § 29 Abs. 2 Nr. 4 Buchst. c OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 18 und § 29 Abs. 2 Nr. 4 Buchst. c OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 19 und § 29, § 34 Abs. 4 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 19 und § 29, § 34 Abs. 4 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 2 und §§ 4, 5, 11 bis 14 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 2 und §§ 4, 5, 11 bis 14 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 3 und §§ 4, 5, 10 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 3 und §§ 4, 5, 10 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 4 und § 4 Abs. 5, § 15 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 4 und § 4 Abs. 5, § 15 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 5 und § 16 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 5 und § 16 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 6 und § 17 Abs. 1 Nr. 1, § 18 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 6 und § 17 Abs. 1 Nr. 1, § 18 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 7 und § 17 Abs. 1 Nr. 1, § 19 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 7 und § 17 Abs. 1 Nr. 1, § 19 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 8 und § 17 Abs. 1 Nr. 1, § 20 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 8 und § 17 Abs. 1 Nr. 1, § 20 OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 35b Abs. 1 Nr. 9 und § 17 Abs. 1 Nr. 2, § 20a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028": {
       "anzeige": "§ 35b Abs. 1 Nr. 9 und § 17 Abs. 1 Nr. 2, § 20a OstFAG in der Fassung des Haushaltsbegleitgesetzes 2027/2028",
-      "art": "verkuendet",
-      "normSlug": "haushaltsbegleitgesetz-2027-2028"
+      "art": "geltend",
+      "normSlug": "finanzausgleichsgesetz",
+      "anker": "paragraph-35b-abs-1"
     },
     "§ 42 der Ostdeutschen Haushaltsordnung": {
       "anzeige": "§ 42 der Ostdeutschen Haushaltsordnung",
@@ -467,18 +555,22 @@
       "art": "verkuendet",
       "weitere": [
         {
-          "anzeige": "Ergänzungsbesoldungsgesetz (Artikel 1 DBG 2027/2028)",
+          "anzeige": "Ergänzungsbesoldungsgesetz (Artikel 1 des Dienstrechtlichen Begleitgesetzes 2027/2028, OGVBl. Nr. 128)",
           "art": "verkuendet",
           "titelreferenz": "Entwurf des Ergänzungsbesoldungsgesetzes (Artikel 5 des Entwurfs des Haushaltsbegleitgesetzes 2027/2028)",
           "normSlug": "ergaenzungsbesoldungsgesetz"
         }
-      ]
+      ],
+      "normSlug": "ostdeutsches-besoldungsgesetz",
+      "anker": "paragraph-42a-abs-3",
+      "fassung": "2027-01-01"
     },
     "§ 4a Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO": {
       "anzeige": "§ 5 Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO",
-      "art": "verkuendet",
+      "art": "geltend",
       "titelreferenz": "§ 4a Haushaltsdurchführungsgesetz 2027/2028, §§ 11, 14 und 15 LHO",
-      "normSlug": "haushaltsdurchfuehrungsgesetz-2027-2028"
+      "normSlug": "haushaltsdurchfuehrungsgesetz-2027-2028",
+      "anker": "paragraph-5"
     },
     "§ 5 Abs. 4 OstSNDG (Anordnung Stufe 2 durch Kommission); § 8 OstSNDG (Vertrauenspersonen); § 11 OstSNDG (Benachrichtigung) (OGVBl. 2026 Nr. 92)": {
       "anzeige": "Staatsschutz- und Nachrichtendienstgesetz (OstSNDG), § 5 Abs. 4 (Anordnung durch die Staatsschutzkommission), § 8 (Vertrauenspersonen) und § 11 (Benachrichtigung), OGVBl. 2026 Nr. 92",
@@ -490,8 +582,11 @@
       "art": "geltend"
     },
     "§ 56d Satz 3 Kommunalwahlgesetz; Wahltagsverordnung (OGVBl. 2026 Nr. 110)": {
-      "anzeige": "Kommunalwahlgesetz, § 56d Satz 3; Wahltagsverordnung zur ersten Bezirkstagswahl, OGVBl. 2026 Nr. 110",
-      "art": "verkuendet"
+      "anzeige": "Kommunalwahlgesetz, § 56d Satz 3; Wahltagsverordnung zur ersten Bezirkstagswahl, OGVBl. 2026 Nr. 110 und Abschnitt IV des Wahlerlasses (StAnzO. 2026 Nr. 83)",
+      "art": "geltend",
+      "titelreferenz": "Kommunalwahlgesetz, § 56d Satz 3; Wahltagsverordnung zur ersten Bezirkstagswahl, OGVBl. 2026 Nr. 110",
+      "normSlug": "wahlerlass-2027",
+      "anker": "abschnitt-iv"
     },
     "§ 8 Abs. 1 VPOG (Reviere ständig besetzt); § 9 VPOG (KBB und Vertretung je Gemeinde/Kontaktbereich); § 17 Abs. 1 VPOG (Bestellung bis 31.12.2026) (OGVBl. 2026 Nr. 86)": {
       "anzeige": "Volkspolizeiorganisationsgesetz (VPOG), § 8 Abs. 1 (ständig besetzte Reviere), § 9 (Kontaktbereichsbeamt:innen) und § 17 Abs. 1 (Übergangsbestimmung), OGVBl. 2026 Nr. 86",
@@ -630,7 +725,7 @@
       "titelreferenz": "100.000 Berechtigte × 160 Tage × 2,50 EUR = 40 Mio. EUR zuzüglich 10 Mio. EUR Abwicklung; bestehende Förderung 15 Mio. EUR (Titel 686 01) angerechnet."
     },
     "100.000 zusätzliche regionale Beratungs- und Versorgungsfälle zu 4.500/5.500 EUR; bestehende Leistungen 250/300 Mio. EUR angerechnet. Rechtsgrundlage: Grundversorgungsgesetz (OGVBl. 2026 Nr. 77).": {
-      "anzeige": "Zusätzliche Beratung und Versorgung in den Regionen nach dem Grundversorgungsgesetz. Bestehende Leistungen sind berücksichtigt.",
+      "anzeige": "Zusätzliche Beratung und Versorgung in den Regionen nach dem Grundversorgungsgesetz (OGVBl. 2026 Nr. 77). Bestehende Leistungen sind berücksichtigt.",
       "titelreferenz": "100.000 zusätzliche regionale Beratungs- und Versorgungsfälle zu 4.500/5.500 EUR; bestehende Leistungen 250/300 Mio. EUR angerechnet. Rechtsgrundlage: Grundversorgungsgesetz (OGVBl. 2026 Nr. 77)."
     },
     "100/120 Mio. EUR werden aus dem ungebundenen Infrastrukturrest des Kapitels 1010 der Fahrzeugbeschaffung zugeordnet (Zweckpräzisierung bestehender Kernmittel, keine Einsparung, keine neue Kreditaufnahme).": {
@@ -658,7 +753,8 @@
       "anzeige": "Angebotsausbau für den Anschluss an den Verbundverkehr. Zusätzliche Fahrten werden 2027 aus freien Landesmitteln bestellt. Ab 2028 hat die Abrechnung der Tarife einschließlich des Dezemberbedarfs Vorrang. Bestehende Fahrpläne und Vertragsleistungen sind vor weiteren Bestellungen zu sichern."
     },
     "Anschubfinanzierung nach § 22 OstKrBzNG; Höhe und Verteilung nach § 9 Abs. 2 HG. 2027 Halbjahreswirkung: Haushaltssatzungen der Bezirke erst nach Konstituierung der am 21. März 2027 zu wählenden Bezirkstage (§ 15 Abs. 5 OstKrBzNG).": {
-      "anzeige": "Anschubfinanzierung nach § 22 OstKrBzNG; Höhe und Verteilung nach § 9 Abs. 2 HG. 2027 Halbjahreswirkung: Haushaltssatzungen der Bezirke erst nach Konstituierung der am 21. März 2027 zu wählenden Bezirkstage (§ 15 Abs. 5 OstKrBzNG)."
+      "anzeige": "§ 22 OstKrBzNG regelt die Anschubfinanzierung. Höhe und Verteilung folgen aus § 11 Absatz 2 HG. Für 2027 ist ein halbes Jahr angesetzt. Die Bezirke können ihre Haushaltssatzungen erst nach der Konstituierung der am 21. März 2027 zu wählenden Bezirkstage beschließen (§ 15 Absatz 5 OstKrBzNG).",
+      "titelreferenz": "Anschubfinanzierung nach § 22 OstKrBzNG; Höhe und Verteilung nach § 9 Abs. 2 HG. 2027 Halbjahreswirkung: Haushaltssatzungen der Bezirke erst nach Konstituierung der am 21. März 2027 zu wählenden Bezirkstage (§ 15 Abs. 5 OstKrBzNG)."
     },
     "Anteil des Freistaates an den Finanzhilfen des Bundes nach § 5 Abs. 2 SchwammFG (Einwohnerschlüssel 19,231 %). Die Einnahmen werden in voller Höhe an Gemeinden und Gemeindeverbände weitergeleitet (Kapitel 0321 Titel 883 91).": {
       "anzeige": "Anteil des Freistaates an den Finanzhilfen des Bundes nach § 5 Abs. 2 SchwammFG (Einwohnerschlüssel 19,231 %). Die Einnahmen werden in voller Höhe an Gemeinden und Gemeindeverbände weitergeleitet (Kapitel 03 21 Titel 883 91)."
@@ -688,7 +784,7 @@
       "anzeige": "Beschaffung von zehn Löschflugzeugen nach bestehendem Vertrag: sechs Agrar- und Löschflugzeuge AT-802F, zwei Dash 8-400AT (Mehrzweck-Löschflugzeuge) und zwei umgebaute Boeing 737. Gesamtkosten 105,5 Mio. EUR (Flugzeuge 90,2 Mio. EUR, Erstausstattung 10,8 Mio. EUR, Risikovorsorge 4,5 Mio. EUR). Veranschlagt ist vorsichtig der volle Restbetrag (70 Mio. EUR 2027, 35,5 Mio. EUR 2028) abzüglich eingeplanter EU-Kofinanzierung. Nach 2028 entstehen keine weiteren Vertragsraten; eine zweite Erstbeschaffung ist ausgeschlossen."
     },
     "Besondere Finanzierungsausgaben der Herkunftshaushalte (überwiegend Berlin, Sachsen-Anhalt und Mecklenburg-Vorpommern): Zuführungen an Rücklagen und Vorsorgemittel sowie die Rücknahme nicht konkretisierter globaler Minderausgaben (D-34), bisher 2,186 Mrd. EUR (2027) und 1,005 Mrd. EUR (2028). Der Sammelansatz enthielt zudem die planmäßige Tilgung (HG 9 der Herkunftshaushalte einschließlich Tilgung); sie ist im Kapitel 2005 Titel 595 01 veranschlagt. Die übrigen Mittel werden für die gesetzliche Vorsorgezuführung benötigt und gehen vollständig in der Versorgungspauschale nach § 4 VersFOG auf (Kapitel 2070 Titel 634 01, HG § 4 Abs. 3a); kein Ansatz mehr.\n": {
-      "anzeige": "Dieser Titel entfällt. Die Tilgung steht in Kapitel 20 05 Titel 595 01, die Versorgungspauschale in Kapitel 20 70 Titel 634 01.",
+      "anzeige": "Dieser Titel entfällt. Die Tilgung steht in Kapitel 20 05 Titel 595 01, die Versorgungspauschale in Kapitel 20 70 Titel 634 01 (§ 4 VersFOG, § 4 Abs. 5 HG).",
       "titelreferenz": "Besondere Finanzierungsausgaben der Herkunftshaushalte (überwiegend Berlin, Sachsen-Anhalt und Mecklenburg-Vorpommern): Zuführungen an Rücklagen und Vorsorgemittel sowie die Rücknahme nicht konkretisierter globaler Minderausgaben, bisher 2,186 Mrd. EUR (2027) und 1,005 Mrd. EUR (2028). Der Ansatz enthielt zudem die planmäßige Tilgung der Herkunftshaushalte; sie ist im Kapitel 20 05 Titel 595 01 veranschlagt. Die übrigen Mittel werden für die gesetzliche Vorsorgezuführung benötigt und gehen vollständig in der Versorgungspauschale nach § 4 VersFOG auf (Kapitel 20 70 Titel 634 01, HG § 4 Abs. 3a); ein Ansatz ist nicht mehr veranschlagt."
     },
     "Betriebliche Unterhaltung, Winterdienst und kleine Instandsetzungen auf rd. 25.000 km Landes- und übernommenen Kreisstraßen zu 36.000 EUR/km (2028: +2 %).": {
@@ -786,10 +882,12 @@
       "anzeige": "Erstattung anteiliger Projektkosten nach Prüfung der förderfähigen Ausgaben. Bundesanteile und Investitionszuschüsse sind abzusetzen."
     },
     "Erstattung bereits im Kernhaushalt veranschlagter Versorgungs- und Beihilfeausgaben der dem Fonds zugeordneten Versorgungskohorten, nur in Höhe des Deckungsbedarfs des Haushaltsjahres (HG § 4 Abs. 2 und 3); nur als letztes Mittel, wenn übertragbare Rücklagen- und Fondsmittel nicht ausreichen (HG § 4 Abs. 3). Höchstens 750 Mio. EUR und die zugeordneten Ausgaben der Kohorte; nach geltendem Recht (§ 6 Abs. 1 VersFOG) bis 2035 ausgeschlossen. Voraussetzung ist der Nachweis der auskömmlichen Kapitaldeckung einschließlich 10 % Sicherheitsmarge; die Versorgungsreform (1,5 % je Dienstjahr, höchstens 60 %) ist in der Bewertung berücksichtigt. Erstattungen gehen nur zu Lasten des übergeleiteten Altvermögens.\n": {
-      "anzeige": "Erstattung bereits im Kernhaushalt veranschlagter Versorgungs- und Beihilfeausgaben der dem Fonds zugeordneten Versorgungskohorten, nur in Höhe des Deckungsbedarfs des Haushaltsjahres (HG § 4 Abs. 2 und 3); nur als letztes Mittel, wenn übertragbare Rücklagen- und Fondsmittel nicht ausreichen (Begründung zu § 4 HG). Höchstens 750 Mio. EUR und die zugeordneten Ausgaben der Kohorte; nach geltendem Recht (§ 6 Abs. 1 VersFOG) bis 2035 ausgeschlossen. Voraussetzung ist der Nachweis der auskömmlichen Kapitaldeckung einschließlich 10 % Sicherheitsmarge; die Versorgungsreform (1,5 % je Dienstjahr, höchstens 60 %) ist in der Bewertung berücksichtigt. Erstattungen gehen nur zu Lasten des übergeleiteten Altvermögens."
+      "anzeige": "Für 2027 und 2028 sind keine Erstattungen veranschlagt (§ 4 Abs. 2 und 4 HG). Die enge Ausnahme nach § 4 Abs. 3 Satz 2 HG betrifft nur das Altvermögen und setzt die Einwilligung des Haushalts- und Finanzausschusses voraus. Erstattet werden dürfen nur tatsächlich geleistete, im Haushalt veranschlagte Versorgungs- und Beihilfeausgaben für die dem Fonds zugeordneten Personen. Es gelten die Obergrenzen und der Deckungsnachweis nach § 6 Abs. 6 bis 8 VersFOG in der Fassung des Artikels 2 RFNG.",
+      "titelreferenz": "Erstattung bereits im Kernhaushalt veranschlagter Versorgungs- und Beihilfeausgaben der dem Fonds zugeordneten Versorgungskohorten, nur in Höhe des Deckungsbedarfs des Haushaltsjahres (HG § 4 Abs. 2 und 3); nur als letztes Mittel, wenn übertragbare Rücklagen- und Fondsmittel nicht ausreichen (Begründung zu § 4 HG). Höchstens 750 Mio. EUR und die zugeordneten Ausgaben der Kohorte; nach geltendem Recht (§ 6 Abs. 1 VersFOG) bis 2035 ausgeschlossen. Voraussetzung ist der Nachweis der auskömmlichen Kapitaldeckung einschließlich 10 % Sicherheitsmarge; die Versorgungsreform (1,5 % je Dienstjahr, höchstens 60 %) ist in der Bewertung berücksichtigt. Erstattungen gehen nur zu Lasten des übergeleiteten Altvermögens."
     },
     "Erstattung der ausschließlich zusätzlich entstandenen Aufwendungen der Wahl am 21. März 2027 (Wahlerlass StAnzO. 2026 Nr. 83, Ausgabe vorgesehen 17.12.2026, Abschnitt IV).": {
-      "anzeige": "Erstattung der ausschließlich zusätzlich entstandenen Aufwendungen der Wahl am 21. März 2027 (Wahlerlass, zur Bekanntmachung im StAnzO. 2026 Nr. 83 am 17. Dezember 2026 vorgesehen, Abschnitt IV)."
+      "anzeige": "Die Gemeinden erhalten für die Wahl am 21. März 2027 ausschließlich die zusätzlich entstandenen Aufwendungen erstattet. Abschnitt IV des Wahlerlasses wurde am 17. Dezember 2026 in StAnzO. Nr. 83 bekannt gemacht.",
+      "titelreferenz": "Erstattung der ausschließlich zusätzlich entstandenen Aufwendungen der Wahl am 21. März 2027 (Wahlerlass, zur Bekanntmachung im StAnzO. 2026 Nr. 83 am 17. Dezember 2026 vorgesehen, Abschnitt IV)."
     },
     "Erstattung nach der Verpflegungserstattungsverordnung (OGVBl. 2026 Nr. 113: Mittagessen 4,30 EUR 2027, 4,39 EUR 2028). Kassenansatz 2027 ohne den im Folgejahr fälligen Dezemberabschlag (§ 5 Abs. 3 und 4 VO). Die Bestandsfinanzierung der Herkunftsländer steht in den Titeln 633 04 und 686 61.": {
       "anzeige": "Erstattung nach der Verpflegungserstattungsverordnung (OGVBl. 2026 Nr. 113: Mittagessen 4,30 EUR 2027, 4,39 EUR 2028). Kassenansatz 2027 ohne den im Folgejahr fälligen Dezemberabschlag (§ 5 Abs. 3 und 4 der Verordnung). Die bisherige Finanzierung steht in den Titeln 633 04 und 686 61.",
@@ -999,7 +1097,7 @@
       "titelreferenz": "Rest der investiven Zuweisungen und Kapitalzuführungen der Finanzverwaltungen der Herkunftsländer, die noch keinem Einzeltitel zugeordnet sind; der überwiegende Teil wurde auf die Fachkapitel verteilt, der verbleibende Betrag ist gesperrt."
     },
     "Ruhegehälter und Hinterbliebenenbezüge der übergeleiteten Versorgungsempfängerinnen und -empfänger aller Herkunftsländer. Basis sind die Versorgungsansätze der Herkunftshaushalte (Basisbereinigung K-02a). Die Neuberechnung nach dem Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100) (neue Grundgehaltstabellen, § 107: 1,5 % je Dienstjahr, höchstens 60 %, Mindestversorgung, laufende Hinterbliebenenbezüge ohne Neuberechnung) ist im Versorgungsmodell enthalten (K-02b); die bisherige pauschale 60-%-Vorbuchung ist ersetzt, nicht zusätzlich abgezogen. Eine Erstattung aus dem Versorgungsfonds Ost (Kapitel 2007 Titel 234 01) ist nicht veranschlagt; sie ist nur nach HG § 4 Abs. 2a Satz 2 als letztes Mittel zulässig (HG § 4 Abs. 3; § 6 Abs. 6 bis 8 VersFOG in der Fassung des RFNG).\n": {
-      "anzeige": "Ruhegehälter und Hinterbliebenenbezüge. Die Änderungen nach dem Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 sind berücksichtigt. Eine Erstattung aus dem Versorgungsfonds Ost ist nicht veranschlagt. Nach § 4 Absatz 3 und 4 HG kommt sie nur als letztes Mittel in Betracht.",
+      "anzeige": "Ruhegehälter und Hinterbliebenenbezüge. Die Änderungen nach dem Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100, § 107 OstBeamtVG) sind berücksichtigt. Eine Erstattung aus dem Versorgungsfonds Ost ist nicht veranschlagt. Nach § 4 Abs. 3 Satz 2 und § 4 Abs. 4 HG kommt sie nur als letztes Mittel in Betracht (§ 6 Abs. 6 bis 8 VersFOG ab 2027).",
       "titelreferenz": "Ruhegehälter und Hinterbliebenenbezüge der übergeleiteten Versorgungsempfänger:innen aller Herkunftsländer auf Grundlage der Versorgungsansätze der Herkunftshaushalte. Die Neuberechnung nach dem Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100) (neue Grundgehaltstabellen, § 107: 1,5 % je Dienstjahr, höchstens 60 %, Mindestversorgung, laufende Hinterbliebenenbezüge ohne Neuberechnung) ist berücksichtigt. Eine Erstattung aus dem Versorgungsfonds Ost (Kapitel 20 07 Titel 234 01) ist nicht veranschlagt; sie ist nur nach § 4 Abs. 2a Satz 2 HG als letztes Mittel zulässig (§ 4 Abs. 3 HG; § 6 Abs. 6 bis 8 VersFOG in der Fassung des Entwurfs des Rücklagen- und Fondsneuordnungsgesetzes)."
     },
     "Rückflüsse aus abgeschlossenen Förderaufträgen ohne erneute Bindung an den Zuwendungszweck. Die Gewinnverwendung der Bank wird gesondert ausgewiesen.": {
@@ -1057,7 +1155,7 @@
       "anzeige": "Weiterleitung der Bundesfinanzhilfen (höchstens 70 % der förderfähigen Kosten); Eigenanteil der Gemeinden 30 %; kein Landesanteil."
     },
     "Werthaltige Eigenkapitalzuführung an die Landesenergiewerke für Wind- und Offshore-Projekte von 300 MW (2027) und 400 MW (2028) zu 1,5 Mio. EUR/MW: Investitionen 450/600 Mio. EUR, davon 35 % Eigenkapital aus dem Kernhaushalt (157,5/210 Mio. EUR), 50 Mio. EUR Eigenmittel und eigenwirtschaftliche Projektkredite 242,5/340 Mio. EUR (F06; Kreditnehmer sind die Ostdeutsche Energiegesellschaft mbH und ihre Projektgesellschaften nach § 11 Abs. 6 des Landesenergiewerke-Gesetzes und § 8 Abs. 2 HG; keine Kredite der Landesenergiewerke Ost, keine Landesbürgschaft). Wirtschaftlichkeit: 2.500 Volllaststunden, 70 EUR/MWh, Betriebskosten 45.000 EUR/MW; Schuldendienstdeckungsgrad 3,2 (2027) bzw. 2,3 (2028). Einlagen und Gesellschafterdarlehen an die Ostdeutsche Energiegesellschaft mbH richten sich nach § 11 Abs. 5 des Landesenergiewerke-Gesetzes in der Fassung des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 101); der Freistaat haftet nicht, Ausbauziele und Finanzierungspläne begründen keinen Anspruch auf Haushaltsmittel (§ 3c Abs. 2).\n": {
-      "anzeige": "Werthaltige Eigenkapitalzuführung an die Landesenergiewerke für Wind- und Offshore-Projekte von 300 MW (2027) und 400 MW (2028) zu 1,5 Mio. EUR je MW: Investitionen 450 bzw. 600 Mio. EUR, davon 35 % Eigenkapital aus dem Kernhaushalt (157,5 bzw. 210 Mio. EUR), 50 Mio. EUR Eigenmittel und eigenwirtschaftliche Projektkredite von 242,5 bzw. 340 Mio. EUR. Kreditnehmer sind die Ostdeutsche Energiegesellschaft mbH und ihre Projektgesellschaften (§ 11 Abs. 6 des Landesenergiewerke-Gesetzes, § 10 Abs. 2 HG); Kredite der Landesenergiewerke Ost selbst sind nicht zugelassen, eine Landesbürgschaft besteht nicht. Wirtschaftlichkeit: 2.500 Volllaststunden, 70 EUR je MWh, Betriebskosten 45.000 EUR je MW; Schuldendienstdeckungsgrad 3,2 (2027) bzw. 2,3 (2028). Einlagen und Gesellschafterdarlehen an die Ostdeutsche Energiegesellschaft mbH richten sich nach § 11 Abs. 5 des Landesenergiewerke-Gesetzes in der Fassung des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 101); der Freistaat haftet nicht, Ausbauziele und Finanzierungspläne begründen keinen Anspruch auf Haushaltsmittel (§ 3c Abs. 2 des Landesenergiewerke-Gesetzes).",
+      "anzeige": "Werthaltige Eigenkapitalzuführung an die Landesenergiewerke nach § 10 Abs. 1 HG für Wind- und Offshore-Projekte von 300 MW (2027) und 400 MW (2028) zu 1,5 Mio. EUR je MW: Investitionen 450 bzw. 600 Mio. EUR, davon 35 % Eigenkapital aus dem Kernhaushalt (157,5 bzw. 210 Mio. EUR), 50 Mio. EUR Eigenmittel und eigenwirtschaftliche Projektkredite von 242,5 bzw. 340 Mio. EUR. Kreditnehmer sind die Ostdeutsche Energiegesellschaft mbH und ihre Projektgesellschaften (§ 11 Abs. 6 des Landesenergiewerke-Gesetzes, § 10 Abs. 2 HG); Kredite der Landesenergiewerke Ost selbst sind nicht zugelassen, eine Landesbürgschaft besteht nicht. Wirtschaftlichkeit: 2.500 Volllaststunden, 70 EUR je MWh, Betriebskosten 45.000 EUR je MW; Schuldendienstdeckungsgrad 3,2 (2027) bzw. 2,3 (2028). Einlagen und Gesellschafterdarlehen an die Ostdeutsche Energiegesellschaft mbH richten sich nach § 11 Abs. 5 des Landesenergiewerke-Gesetzes in der Fassung des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 101); der Freistaat haftet nicht, Ausbauziele und Finanzierungspläne begründen keinen Anspruch auf Haushaltsmittel (§ 3c Abs. 2 des Landesenergiewerke-Gesetzes).",
       "titelreferenz": "Werthaltige Eigenkapitalzuführung an die Landesenergiewerke für Wind- und Offshore-Projekte von 300 MW (2027) und 400 MW (2028) zu 1,5 Mio. EUR je MW: Investitionen 450 bzw. 600 Mio. EUR, davon 35 % Eigenkapital aus dem Kernhaushalt (157,5 bzw. 210 Mio. EUR), 50 Mio. EUR Eigenmittel und eigenwirtschaftliche Projektkredite von 242,5 bzw. 340 Mio. EUR. Kreditnehmer sind die Ostdeutsche Energiegesellschaft mbH und ihre Projektgesellschaften (§ 11 Abs. 6 des Landesenergiewerke-Gesetzes, § 8 Abs. 2 HG); Kredite der Landesenergiewerke Ost selbst sind nicht zugelassen, eine Landesbürgschaft besteht nicht. Wirtschaftlichkeit: 2.500 Volllaststunden, 70 EUR je MWh, Betriebskosten 45.000 EUR je MW; Schuldendienstdeckungsgrad 3,2 (2027) bzw. 2,3 (2028). Einlagen und Gesellschafterdarlehen an die Ostdeutsche Energiegesellschaft mbH richten sich nach § 11 Abs. 5 des Landesenergiewerke-Gesetzes in der Fassung des Gesetzes vom 14. Dezember 2026 (OGVBl. 2026 Nr. 101); der Freistaat haftet nicht, Ausbauziele und Finanzierungspläne begründen keinen Anspruch auf Haushaltsmittel (§ 3c Abs. 2 des Landesenergiewerke-Gesetzes)."
     },
     "Zentrale Abrechnung fortgeführter Verwaltungs- und Förderaufgaben der Herkunftsländer, soweit keinem einzelnen Fachprogramm zuzurechnen. Die Abrechnung mit dem Mittelgeber steht aus.": {
@@ -1072,7 +1170,7 @@
       "anzeige": "Zubringer für öffentliche Unternehmen im ländlichen Raum, getrennt von den gemeindlichen Anschlüssen auf der letzten Meile in Kapitel 0923."
     },
     "Zuführung eines rechnerischen Planüberschusses an die Liquiditätsrücklage nach der Finanzierungsregel des Finanzrahmens (c0-v2: 311.191.306 EUR 2028). Weil Entnahmen aus Rücklagen, Sondervermögen und dem Versorgungsfonds nur in Höhe des Deckungsbedarfs veranschlagt sind (HG § 4 Abs. 2 und 3), entsteht 2027 und 2028 kein aus Entnahmen finanzierter Überschuss; die Risikovorsorge nach § 7 Abs. 4 HG bilden die nicht veranschlagten Entnahmereserven (§ 4 Abs. 2a HG).": {
-      "anzeige": "Für 2027 und 2028 werden nur die zur Deckung der Ausgaben benötigten Entnahmen veranschlagt. Die übrigen Entnahmereserven dienen der Risikovorsorge nach § 7 Absatz 4 des Haushaltsgesetzentwurfs.",
+      "anzeige": "Für 2027 und 2028 ist kein Planüberschuss veranschlagt. Die Ansätze für Entnahmen und Erstattungen richten sich nach dem Deckungsbedarf (§ 4 Abs. 2 und 4 HG). Die nicht veranschlagten Entnahmereserven nach § 4 Abs. 3 HG dienen der Risikovorsorge nach § 9 Abs. 4 HG. Der Haushalts- und Finanzausschuss muss vor einer Entnahme einwilligen.",
       "titelreferenz": "Zuführung eines rechnerischen Planüberschusses an die Liquiditätsrücklage nach der Finanzierungsregel des Finanzrahmens. Weil Entnahmen aus Rücklagen, Sondervermögen und dem Versorgungsfonds nur in Höhe des Deckungsbedarfs veranschlagt sind (HG § 4 Abs. 2 und 3), entsteht 2027 und 2028 kein aus Entnahmen finanzierter Überschuss; die Risikovorsorge nach § 7 Abs. 4 HG bilden die nicht veranschlagten Entnahmereserven (§ 4 Abs. 2a HG)."
     },
     "Zuschläge im Rahmen der Umsatzsteuerverteilung (Finanzkraftausgleich) nach dem Referenzvektor 2025 der Herkunftsländer; die Herkunftsländer-FAG-Methode bleibt als politische Planungsannahme bestehen. Eine Änderung setzt eine Regelung des Simulationsbundes voraus.": {
@@ -1098,7 +1196,8 @@
       "anzeige": "Ausgaben dürfen bis zur Höhe der Einnahmen bei Titel 331 91 geleistet werden. Ausgabereste sind übertragbar."
     },
     "Ausgaben dürfen nur aufgrund eines bekanntgegebenen Entschädigungsbescheides nach § 7 ZinnVG, § 8 LKVG oder § 7 OhmVG geleistet werden. Die Mittel sind übertragbar. Mehrausgaben bei höheren Festsetzungen sind nach § 37 LHO zu leisten (HG § 6 Abs. 4). Zahlungen an Pfand- oder Sicherungsgläubiger sind auf die Entschädigung anzurechnen; bei unklarer Berechtigung wird hinterlegt.": {
-      "anzeige": "Ausgaben dürfen nur aufgrund eines bekanntgegebenen Entschädigungsbescheides nach § 7 ZinnVG, § 8 LKVG oder § 7 OhmVG geleistet werden. Die Mittel sind übertragbar. Mehrausgaben bei höheren Festsetzungen sind nach § 37 LHO zu leisten (HG § 6 Abs. 4). Zahlungen an Pfand- oder Sicherungsgläubiger sind auf die Entschädigung anzurechnen; bei unklarer Berechtigung wird hinterlegt."
+      "anzeige": "Ausgaben dürfen nur aufgrund eines bekanntgegebenen Entschädigungsbescheides nach § 7 ZinnVG, § 8 LKVG oder § 7 OhmVG geleistet werden. Die Mittel sind übertragbar. Mehrausgaben bei höheren Festsetzungen sind nach § 37 LHO zu leisten (HG § 8 Abs. 4). Zahlungen an Pfand- oder Sicherungsgläubiger sind auf die Entschädigung anzurechnen; bei unklarer Berechtigung wird hinterlegt.",
+      "titelreferenz": "Ausgaben dürfen nur aufgrund eines bekanntgegebenen Entschädigungsbescheides nach § 7 ZinnVG, § 8 LKVG oder § 7 OhmVG geleistet werden. Die Mittel sind übertragbar. Mehrausgaben bei höheren Festsetzungen sind nach § 37 LHO zu leisten (HG § 6 Abs. 4). Zahlungen an Pfand- oder Sicherungsgläubiger sind auf die Entschädigung anzurechnen; bei unklarer Berechtigung wird hinterlegt."
     },
     "Ausgaben nur bis zur Höhe der auf Grundsicherung entfallenden Einnahmen bei Kapitel 0802 Titel 231 01.": {
       "anzeige": "Ausgaben nur bis zur Höhe der auf Grundsicherung entfallenden Einnahmen bei Kapitel 0802 Titel 231 01."
@@ -1157,7 +1256,8 @@
       "anzeige": "Die Überschüsse dienen nach § 9 Abs. 3 SysGastVergG vorrangig der Deckung der Ausgaben für die öffentliche Gastronomie (Kapitel 07 10 und 07 12)."
     },
     "Ein Überschuss im Vollzug mindert vorrangig die Entnahmen aus der allgemeinen Rücklage, den Zweckrücklagen und den Sondervermögen (§ 4 Abs. 1 und 2 HG) und dient der Tilgung; der Rest fließt der allgemeinen Rücklage zu (§ 4 Abs. 5 HG).": {
-      "anzeige": "Ein Überschuss im Vollzug mindert vorrangig die Entnahmen aus der allgemeinen Rücklage, den Zweckrücklagen und den Sondervermögen (§ 4 Abs. 1 und 2 HG) und dient der Tilgung; der Rest fließt der allgemeinen Rücklage zu (§ 4 Abs. 5 HG)."
+      "anzeige": "Ein Überschuss im Vollzug mindert vorrangig die Entnahmen aus der allgemeinen Rücklage, den Zweckrücklagen und den Sondervermögen (§ 4 Abs. 1 und 2 HG) und dient der Tilgung; der Rest fließt der allgemeinen Rücklage zu (§ 4 Abs. 7 HG).",
+      "titelreferenz": "Ein Überschuss im Vollzug mindert vorrangig die Entnahmen aus der allgemeinen Rücklage, den Zweckrücklagen und den Sondervermögen (§ 4 Abs. 1 und 2 HG) und dient der Tilgung; der Rest fließt der allgemeinen Rücklage zu (§ 4 Abs. 5 HG)."
     },
     "Eine Inanspruchnahme setzt einen Einzelbeschluss unter Beachtung des § 65 LHO und die Zustimmung des Haushalts- und Finanzausschusses voraus. Kapitalzuführungen an die Landesbank an der Elbe sind nicht veranschlagt. Für die Landesenergiewerke Ost, die Handelsorganisation Ost, die Rohstoffwerke und Gemeingut Wohnen gelten ausschließlich die Ansätze der Fachkapitel. Für neue Bindungen gilt die Sperre nach § 11 Absatz 5 und 6 des Haushaltsgesetzes.": {
       "anzeige": "Eine Inanspruchnahme setzt einen Einzelbeschluss unter Beachtung des § 65 LHO und die Zustimmung des Haushalts- und Finanzausschusses voraus. Kapitalzuführungen an die Landesbank an der Elbe sind nicht veranschlagt. Für die Landesenergiewerke Ost, die Handelsorganisation Ost, die Rohstoffwerke und Gemeingut Wohnen gelten ausschließlich die Ansätze der Fachkapitel. Für neue Bindungen gilt die Sperre nach § 13 Absatz 5 und 6 des Haushaltsgesetzes.",
@@ -1291,5 +1391,5 @@
     "Investitionsförderung Agrarprogramme – Empfängerrest": "Investitionsförderung Agrarprogramme – zentrale Bewilligungen",
     "Abschlussfassung: Rechtsstand 16.12.2026, Bundeshaushalt 2027, Entnahmen nach Bedarf (K-07)": "Folgen des aktuellen Landesrechts und der Bundesplanung"
   },
-  "hinweisArbeitsmappe": "Bei Kapitel 20 72, Titel 461 01 verweist die Arbeitsmappe noch auf das Haushaltsbegleitgesetz. Die ergänzende Besoldung steht in Artikel 1 des Dienstrechtlichen Begleitgesetzes (OGVBl. 2026 Nr. 128)."
+  "hinweisArbeitsmappe": "Diese Arbeitsmappe dokumentiert den Regierungsentwurf vom 17. Dezember 2026. Die Ansätze blieben unverändert. Einzelne Verweise und Statusangaben entsprechen noch dem Entwurf. Die ergänzende Besoldung (Kapitel 20 72, Titel 461 01) regelt Artikel 1 des Dienstrechtlichen Begleitgesetzes (OGVBl. 2026 Nr. 128). Für die aktuellen Verweise verwenden Sie die Titeltabelle (CSV) und die verkündeten Gesetze."
 }

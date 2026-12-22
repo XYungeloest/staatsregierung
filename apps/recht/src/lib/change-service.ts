@@ -3,7 +3,7 @@ import { getLawPortalUrl, getNormHistoryUrl, toDisplayText } from '@ostrecht/sha
 
 import { describeChange, describeChangeCause, isSunsetEntry } from './history-labels.ts';
 import { shortCitation } from './norm-head.ts';
-import type { NormChange, NormStore } from './runtime/store.ts';
+import type { ChangeQuery, NormChange, NormStore } from './runtime/store.ts';
 import { referenceDateLabel } from './vocabulary.ts';
 
 /**
@@ -12,7 +12,21 @@ import { referenceDateLabel } from './vocabulary.ts';
  * laden. Startseite und RSS-Feed lesen dieselben Spalten und dieselben Wörter.
  */
 export const CHANGE_SERVICE_LIMIT = 5;
-export const CHANGE_SERVICE_CANDIDATE_LIMIT = 12;
+// Die Eingabe ist nach Datum und innerhalb des Tages stabil sortiert.
+export function ganzeTage(eintraege: NormChange[]): NormChange[] {
+  const grenze = eintraege[CHANGE_SERVICE_LIMIT - 1]?.date;
+  const ende = eintraege.findIndex((e, i) => i >= CHANGE_SERVICE_LIMIT && e.date !== grenze);
+  return ende < 0 ? eintraege : eintraege.slice(0, ende);
+}
+
+async function spalte(store: NormStore, query: Omit<ChangeQuery, 'limit' | 'distinctNorms'>) {
+  // Auch eine volle Kandidatenseite kann mitten im selben Tag enden.
+  for (let limit = CHANGE_SERVICE_LIMIT + 1; ; limit *= 2) {
+    const rows = await store.listChanges({ ...query, limit, distinctNorms: true });
+    const sichtbar = ganzeTage(rows);
+    if (sichtbar.length < limit) return sichtbar;
+  }
+}
 
 export type ChangeServiceColumnKey = 'current' | 'future' | 'repealed';
 
@@ -70,11 +84,11 @@ export async function loadChangeService(store: NormStore, referenceDate: string 
   const inForceTypes = changeTypes.filter((type) => type !== 'repeal');
   const [inForce, future, repealed] = await Promise.all([
     // Neu in Kraft getreten: Erlass und Änderung bis zum Stichtag, je Norm das jüngste Ereignis.
-    store.listChanges({ changeTypes: inForceTypes, until: referenceDate, order: 'desc', limit: CHANGE_SERVICE_CANDIDATE_LIMIT, distinctNorms: true }),
+    spalte(store, { changeTypes: inForceTypes, until: referenceDate, order: 'desc' }),
     // Verkündet, noch nicht in Kraft: alle Rechtsereignisse nach dem Stichtag, nächstes zuerst.
-    store.listChanges({ changeTypes, after: referenceDate, order: 'asc', limit: CHANGE_SERVICE_CANDIDATE_LIMIT, distinctNorms: true }),
+    spalte(store, { changeTypes, after: referenceDate, order: 'asc' }),
     // Außer Kraft getreten: Aufhebungen bis zum Stichtag.
-    store.listChanges({ changeTypes: ['repeal'], until: referenceDate, order: 'desc', limit: CHANGE_SERVICE_CANDIDATE_LIMIT, distinctNorms: true }),
+    spalte(store, { changeTypes: ['repeal'], until: referenceDate, order: 'desc' }),
   ]);
   return [
     { key: 'current', heading: 'Neu in Kraft getreten', tone: 'in-force', entries: inForce, empty: 'Im Bestand ist keine neu in Kraft getretene Vorschrift verzeichnet.' },
@@ -96,7 +110,7 @@ export const CHANGE_FEED_PATH = '/aenderungsdienst/rss.xml';
 export const CHANGE_FEED_TITLE = 'OstRecht – Änderungsdienst';
 
 /**
- * RSS 2.0 des gesamten Änderungsdiensts (E38): je Spalte höchstens fünf Einträge, jeder mit
+ * RSS 2.0 des gesamten Änderungsdiensts (E38): je Spalte fünf Einträge samt restlichem Tag, jeder mit
  * Titel „<Kurztitel> <Ereigniswort>“, Ursache und Fundstelle, Kategorie der Spalte, Link auf den
  * Änderungsverlauf der Vorschrift, Datum der Rechtswirkung und stabiler Kennung aus Slug, Datum
  * und Ereignisart. Keine Feeds je Vorschrift, keine E-Mail.
@@ -104,7 +118,7 @@ export const CHANGE_FEED_TITLE = 'OstRecht – Änderungsdienst';
 export function buildChangeFeed(columns: ChangeServiceColumn[], options: { baseUrl: URL; referenceDate?: string }): string {
   const referenceDate = options.referenceDate ?? EDITORIAL_REFERENCE_DATE;
   const absolute = (path: string): string => new URL(path, options.baseUrl).toString();
-  const items = columns.flatMap((column) => column.entries.slice(0, CHANGE_SERVICE_LIMIT).map((change) => {
+  const items = columns.flatMap((column) => ganzeTage(column.entries).map((change) => {
     const link = absolute(getNormHistoryUrl(change.slug));
     const title = `${toDisplayText(change.normShortTitle || change.normTitle)} ${columnEventLabel(column.key, change)}`;
     return [

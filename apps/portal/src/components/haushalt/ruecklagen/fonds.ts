@@ -12,6 +12,8 @@
  * und `rechtsgrundlage` der Wirtschaftspläne werden nicht angezeigt; der Bezug zum Kernhaushalt
  * entsteht aus den redaktionellen Titelverweisen, die hier gegen die Ansätze geprüft werden.
  */
+import type { Haushaltsperiode } from '../../../lib/haushalt/perioden.ts';
+import type { StatusTone } from '../format.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -29,7 +31,7 @@ import {
   publicBezeichnung,
   RECHTSBEZUG_ART_LABELS,
   RECHTSBEZUG_ARTEN,
-  resolveRechtsbezugArt,
+  rechtsstand,
   type RechtsbezugArt,
 } from '../../../lib/haushalt/oeffentlich.ts';
 import {
@@ -51,6 +53,7 @@ export interface TitelVerweis {
 
 export interface OverlayRechtsbezug {
   normSlug?: string;
+  fassung?: string;
   label: string;
   art: RechtsbezugArt;
 }
@@ -66,6 +69,15 @@ const QUELLART: Record<string, FondsArt> = {
 };
 
 export type InstrumentStatus = 'entwurf' | 'beschlussentwurf' | 'verkuendet' | 'option';
+
+/** Die Übersichtsseite und der Verwendungsplan folgen derselben Haushaltsperiode. */
+export function verwendungsplanStatus(periode: Pick<Haushaltsperiode, 'status'>): InstrumentStatus {
+  return periode.status === 'verkuendet' || periode.status === 'historisch' ? 'verkuendet' : 'entwurf';
+}
+
+export function statusTon(wert: InstrumentStatus): StatusTone {
+  return wert === 'option' ? 'vorschau' : wert === 'verkuendet' ? 'beschlossen' : 'entwurf';
+}
 
 export const INSTRUMENT_STATUS_LABELS: Record<InstrumentStatus, string> = {
   entwurf: 'Im Entwurf',
@@ -207,6 +219,7 @@ export function loadFondsOverlay(periode: string): FondsOverlayDatei {
 export interface AngezeigterRechtsbezug {
   label: string;
   normSlug?: string;
+  fassung?: string;
   art: RechtsbezugArt;
   artLabel: string;
 }
@@ -214,8 +227,8 @@ export interface AngezeigterRechtsbezug {
 /** Rechtsbezüge mit der zum Stichtag angezeigten Art (Normstatus bei Normverweisen). */
 export function zeigeRechtsbezuege(bezuege: readonly OverlayRechtsbezug[]): AngezeigterRechtsbezug[] {
   return bezuege.map((bezug) => {
-    const art = resolveRechtsbezugArt(bezug.art, bezug.normSlug) ?? bezug.art;
-    return { label: bezug.label, ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}), art, artLabel: RECHTSBEZUG_ART_LABELS[art] };
+    const { art = bezug.art, fassung } = rechtsstand(bezug);
+    return { label: bezug.label, ...(fassung ? { fassung } : {}), ...(bezug.normSlug ? { normSlug: bezug.normSlug } : {}), art, artLabel: RECHTSBEZUG_ART_LABELS[art] };
   });
 }
 

@@ -10,7 +10,7 @@
   "featured": true,
   "highlightFrom": "2026-12-17",
   "highlightUntil": "2027-03-21",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-22",
   "knowledgeProjectRefs": [
     "project-kreisreform"
   ],
@@ -33,7 +33,8 @@
   ],
   "naechsteSchritte": [
     "Am Sonntag, dem 21. März 2027, werden die Bezirkstage gewählt. In den neu gebildeten Landkreisen und kreisfreien Städten finden in der Regel am selben Tag auch die Kreistags- und Stadtratswahlen statt. In Berlin übernimmt der Stadtrat die Aufgaben des Bezirkstags. Dort wird keine zusätzliche Vertretung gewählt.",
-    "Der 15-Punkte-Plan II sieht vor, den kommunalen Finanzausgleich zu reformieren, einen Fonds für kommunale Souveränität zu prüfen und die soziale Infrastruktur vor Ort zu erfassen."
+    "Ab 23. Dezember 2026 regelt die Bezirksfinanzausgleichsverordnung, wie das Staatssekretariat der Finanzen die Zuweisungen berechnet. Für übertragene Aufgaben melden die Bezirke bis zum 1. März des Ausgleichsjahres die Rechtsgrundlagen, Fallzahlen und voraussichtlichen Kosten. Für 2027 muss dafür mindestens ein Monat ab Inkrafttreten verbleiben. Da die Verordnung bereits im Dezember in Kraft tritt, gilt auch 2027 der 1. März.",
+    "Der 15-Punkte-Plan II sieht außerdem vor, einen Fonds für kommunale Souveränität zu prüfen und die soziale Infrastruktur vor Ort zu erfassen."
   ],
   "impacts": [
     {
@@ -130,12 +131,26 @@
       "label": "Wahlerlass 2027",
       "normSlug": "wahlerlass-2027",
       "note": "Wahlvorschläge können ab dem Tag nach der örtlichen Bekanntmachung bis zum 14. Januar 2027 um 18 Uhr eingereicht werden. Die Anlage enthält ein Muster für die örtliche Bekanntmachung."
+    },
+    {
+      "label": "Ostdeutsches Finanzausgleichsgesetz",
+      "normSlug": "finanzausgleichsgesetz",
+      "note": "Die §§ 22d und 22e regeln die Finanzierung der Bezirke."
+    },
+    {
+      "label": "Bezirksfinanzausgleichsverordnung",
+      "normSlug": "bezirksfinanzausgleichsverordnung",
+      "note": "Verkündet am 21. Dezember 2026, in Kraft ab 23. Dezember 2026."
     }
   ],
   "faq": [
     {
       "question": "Was zeigt mir die Gebietssuche?",
       "answer": "Geben Sie Ihren Wohnort ein. Sie sehen, zu welchem Kreis und Bezirk er gehört. Für die Suche müssen Sie die Karte nicht öffnen."
+    },
+    {
+      "question": "Erhalten alle Bezirke gleich viel Geld?",
+      "answer": "Ein Fünftel der Bezirksschlüsselmasse verteilt sich zu gleichen Teilen auf alle Bezirke. Beim Rest zählen vor allem die Einwohnerzahl, aber auch Fläche und besondere Belastungen wie Küstenlänge oder Hauptstadtaufgaben. Für übertragene Aufgaben zählt der notwendige Aufwand nach Abzug von Erstattungen. Das Finanzressort gibt den Bezirken zwei Wochen Zeit zur Stellungnahme und setzt die Jahresbeträge durch Bescheid fest. Die Zahlungen erfolgen in zwölf Monatsraten zur Monatsmitte. Der erste Bescheid und eine Auszahlung stehen damit noch nicht fest."
     }
   ],
   "federfuehrendesRessort": "inneres-bau-und-kommunale-angelegenheiten",

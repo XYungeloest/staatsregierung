@@ -13,10 +13,21 @@ import {
   type NormRecord,
   type NormVersion,
 } from '@ostrecht/shared/lib/norms/schema.ts';
-import { getApplicableVersion, validateVersionIntervals } from '@ostrecht/shared/lib/norms/versions.ts';
+import { validateVersionIntervals } from '@ostrecht/shared/lib/norms/versions.ts';
 import { resolveRepositoryRoot } from '@ostrecht/shared/lib/repository-root.ts';
 
 const CONTENT_ROOT = join(resolveRepositoryRoot(), 'content', 'normen');
+
+// Pro Norm laufen Metadaten, Verlauf und Fassungen gleichzeitig. Den gesamten
+// Bestand in Eingabereihenfolge lesen, ohne Tausende Dateien auf einmal zu öffnen.
+async function ladeBestand<T>(slugs: string[], lesen: (slug: string) => Promise<T>): Promise<T[]> {
+  const daten: T[] = [];
+  const block = 24;
+  for (let i = 0; i < slugs.length; i += block) {
+    daten.push(...await Promise.all(slugs.slice(i, i + block).map(lesen)));
+  }
+  return daten;
+}
 
 async function readJsonFile(filePath: string): Promise<unknown> {
   try {
@@ -91,7 +102,7 @@ export async function loadNormMeta(slug: string): Promise<NormMeta> {
 
 export async function loadAllNormMetas(): Promise<NormMeta[]> {
   const slugs = await listNormSlugs();
-  const metas = await Promise.all(slugs.map((slug) => loadNormMeta(slug)));
+  const metas = await ladeBestand(slugs, loadNormMeta);
   return metas.sort((left, right) => left.title.localeCompare(right.title));
 }
 
@@ -139,7 +150,7 @@ export async function loadNorm(slug: string): Promise<NormRecord> {
 
 export async function loadAllNorms(): Promise<NormRecord[]> {
   const slugs = await listNormSlugs();
-  const records = await Promise.all(slugs.map((slug) => loadNorm(slug)));
+  const records = await ladeBestand(slugs, loadNorm);
 
   return records.sort((left, right) => left.meta.title.localeCompare(right.meta.title));
 }

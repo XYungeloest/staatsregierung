@@ -1,5 +1,5 @@
 ---
-import { getNormUrl as normLink } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getNormUrl as normLink, getNormVersionUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import DrucksachenLinks from '../../../components/haushalt/DrucksachenLinks.astro';
 /**
  * Rücklagen, Fonds und Landesunternehmen einer Snapshot-Periode (/haushalt/<periode>/ruecklagen/):
@@ -22,7 +22,7 @@ import SourceNote from '../../../components/haushalt/SourceNote.astro';
 import StatusBadge from '../../../components/haushalt/StatusBadge.astro';
 import TimeSeriesChart from '../../../components/haushalt/TimeSeriesChart.astro';
 import Rechtsbezuege from '../../../components/haushalt/ruecklagen/Rechtsbezuege.astro';
-import { formatEuroRounded, normalizeSearch, slugifyId, type StatusTone } from '../../../components/haushalt/format.ts';
+import { formatEuroRounded, normalizeSearch, slugifyId } from '../../../components/haushalt/format.ts';
 import {
   findeTitel,
   getArtSummen,
@@ -32,7 +32,8 @@ import {
   INSTRUMENT_STATUS_LABELS,
   loadFondsOverlay,
   type FondsZeile,
-  type InstrumentStatus,
+  statusTon,
+  verwendungsplanStatus,
   type TitelInfo,
 } from '../../../components/haushalt/ruecklagen/fonds.ts';
 import { getPeriodenSeite, getSnapshotPeriodenPfade, jahresart } from '../../../components/haushalt/ruecklagen/seite.ts';
@@ -57,7 +58,7 @@ const gp = (jahr: string, feld: string): number | null => {
   return typeof wert === 'number' ? wert : null;
 };
 
-const statusTon = (wert: InstrumentStatus): StatusTone => (wert === 'option' ? 'vorschau' : wert === 'verkuendet' ? 'beschlossen' : 'entwurf');
+const planStatus = verwendungsplanStatus(periode);
 const summeTitel = (titel: readonly TitelInfo[], jahr: string) => titel.reduce((summe, eintrag) => summe + (eintrag.betraege[jahr] ?? 0), 0);
 
 // ------------------------------------------------------------------ Allgemeine Rücklage
@@ -196,7 +197,7 @@ const instrumente = [
     name: summe.art === 'versorgungsfonds' ? (versorgung?.overlay.name ?? summe.overlay.plural) : `${summe.overlay.plural} (${summe.anzahl} Positionen)`,
     href: summe.art === 'versorgungsfonds' ? '#versorgungsfonds' : '#fonds',
     wirkung: summe.art === 'versorgungsfonds' ? 'Einnahme (Erstattung)' : 'Einnahme (Verwendung)',
-    status: 'verkuendet' as InstrumentStatus,
+    status: planStatus,
     werte: jahre.map((jahr) => summe.betraege[jahr] ?? 0),
   })),
 ];
@@ -268,6 +269,9 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
     variant="budget"
   />
   <p>Das <a class="inline-link" href={normLink('ruecklagen-und-fondsneuordnungsgesetz')}>Rücklagen- und Fondsneuordnungsgesetz</a> gilt ab 1. Januar 2027. Die gemeinsame Verkündung mit dem Haushalt gibt noch keine Mittel frei. Das Gesetz von 2012 und seine Zuführungsverordnung treten außer Kraft. Der Zukunfts- und Generationenfonds Ost von 2026 bleibt bestehen. Aus ihm sind keine Entnahmen zugelassen.</p>
+  <h2>Wohin fließt Geld, das übrig bleibt?</h2>
+  <p>Schon bei der Aufstellung stehen mehr Einnahmen als Ausgaben im Plan? Dann gehört der Überschuss in die <a class="inline-link" href={normLink('ruecklagenverwendungsgesetz') + '#paragraph-3-abs-3'}>Liquiditätsrücklage</a>. Für beide Jahre ist hier kein Überschuss eingeplant.</p>
+  <p>Fällt dagegen die Heizkostenrechnung einer Schule niedriger aus als geplant, zeigt sich die Ersparnis erst im laufenden Jahr. Bei solchen Minderausgaben oder zusätzlichen Einnahmen entnimmt der Freistaat zuerst weniger aus Rücklagen und Sondervermögen und tilgt Schulden. Was dann übrig bleibt, fließt nach <a class="inline-link" href={normLink('haushaltsgesetz-2027-2028') + '#paragraph-4-abs-7'}>§ 4 Abs. 7 HG</a> in die allgemeine Rücklage. Dort müssen mindestens <Amount value={allgemein[0].mindestliquiditaet} exakt /> verfügbar bleiben.</p>
   <DrucksachenLinks periode={id} dateien={['Ruecklagen-und-Fondsneuordnungsgesetz.pdf', 'Anlage-06.pdf', 'Anlage-07.pdf']} />
 
   <nav class="hh-rl-sprung" aria-label="Abschnitte dieser Seite">
@@ -555,7 +559,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
     </DataTableFrame>
 
     <DefinitionNote titel="Keine Doppelzählung" id="konsolidierung">
-      <p>Die Mittel der Zweckrücklagen, der Sondervermögen und des Versorgungsfonds fließen dem Kernhaushalt als Einnahmen zu und werden dort über die Fachkapitel verausgabt. Bei konsolidierter Betrachtung entfallen diese inneren Zahlungen ({jahre.map((jahr, index) => <>{index > 0 ? '; ' : ''}{jahr}: <Amount value={eliminierungGesamt(jahr)} /></>)}). Fondsmittel werden deshalb nicht zusätzlich zum Kernhaushalt gezählt.</p>
+      <p>Die veranschlagten Entnahmen aus Zweckrücklagen und Sondervermögen sind Einnahmen des Kernhaushalts. Sie finanzieren Ausgaben der Fachkapitel. Erstattungen aus dem Versorgungsfonds sind in beiden Jahren mit null Euro angesetzt. Bei konsolidierter Betrachtung entfallen diese inneren Zahlungen ({jahre.map((jahr, index) => <>{index > 0 ? '; ' : ''}{jahr}: <Amount value={eliminierungGesamt(jahr)} /></>)}). Fondsmittel werden deshalb nicht zusätzlich zum Kernhaushalt gezählt.</p>
     </DefinitionNote>
 
     <GroupedBarChart
@@ -567,7 +571,10 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
       hinweis="Ohne Versorgungsfonds. Die Ausgaben selbst sind in den Fachkapiteln veranschlagt."
     />
 
-    <h3 class="hh-rl-h3" id="positionen">Positionen des Verwendungsplans</h3>
+    <h3 class="hh-rl-h3" id="positionen" tabindex="-1">Positionen des Verwendungsplans</h3>
+    <p>Die Ansätze zeigen, was eingeplant ist. Ob tatsächlich Geld fließt, hängt vom Bedarf und von der Freigabe ab. Die <a class="inline-link" href={normLink('haushaltsgesetz-2027-2028') + '#paragraph-4-abs-3'}>Entnahmereserve</a> ist nicht veranschlagt. Sie darf nur mit Einwilligung des Haushalts- und Finanzausschusses für Mehrausgaben nach § 9 Abs. 4 oder für Einnahmeausfälle nach § 13 Abs. 2 HG genutzt werden.</p>
+    <p>Beim <a class="inline-link" href={getNormVersionUrl('versorgungsfondsgesetz-ost', '2027-01-01') + '#paragraph-6-abs-6'}>Versorgungsfonds Ost</a> gilt zusätzlich eine enge Ausnahme. Nur aus dem Altvermögen dürfen bereits veranschlagte und tatsächlich gezahlte laufende Versorgungs- und Beihilfeausgaben der zugeordneten Jahrgänge erstattet werden. Die neuen Pauschalen bleiben getrennt. Es zählt die niedrigste Grenze aus gesetzlichem Jahresmaximum, tatsächlichen Ausgaben und verfügbarer Deckung. Die Reserve verfällt am Jahresende.</p>
+    <p>Vor der ersten Erstattung braucht die Volkskammer einen Wiederauffüllungs- und Belastungsplan bis 2060. Ein unabhängiges versicherungsmathematisches Gutachten muss vorab und danach jährlich die Deckung prüfen. Nach der Erstattung muss das Altvermögen noch mindestens 110 Prozent des Barwerts der Ansprüche decken.</p>
     <p class="hh-rl-hinweis">Der Planbetrag ist der Höchstbetrag der zweckgleichen Verwendung im Haushaltsjahr; veranschlagt ist nur der Deckungsbedarf. {jahre.length > 1 ? `${j1} nicht benötigte, übertragbare Planbeträge stehen im Jahr ${j2}. ` : ''}Der nicht veranschlagte Teil eines Planbetrags ist nach § 4 Absatz 3 des Haushaltsgesetzes eine Entnahmereserve.</p>
     <DataTableFrame
       id="tabelle-fonds"
@@ -637,8 +644,8 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
                 {positionsSpalten.map((spalte) => (
                   <td class="hh-zahl" data-export-value={spalte.wert(zeile)}><Amount value={spalte.wert(zeile)} exakt /></td>
                 ))}
-                <td data-export-value={`${INSTRUMENT_STATUS_LABELS.verkuendet}${zeile.rechtsaenderung ? ', Rechtsänderung ab 1. Januar 2027' : ''}`}>
-                  <StatusBadge tone="beschlossen" label={INSTRUMENT_STATUS_LABELS.verkuendet} />
+                <td data-export-value={`${INSTRUMENT_STATUS_LABELS[planStatus]}${zeile.rechtsaenderung ? ', Rechtsänderung ab 1. Januar 2027' : ''}`}>
+                  <StatusBadge tone={statusTon(planStatus)} label={INSTRUMENT_STATUS_LABELS[planStatus]} />
                   {zeile.rechtsaenderung ? <strong class="hh-rl-merkmal">Rechtsänderung ab 1. Januar 2027</strong> : null}
                 </td>
               </tr>
@@ -691,7 +698,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
         <div><dt>Rechtsgrundlage</dt><dd><Rechtsbezuege bezuege={versorgung.art.rechtsbezuege} /></dd></div>
         <div>
           <dt>Status</dt>
-          <dd><StatusBadge tone="beschlossen" label={INSTRUMENT_STATUS_LABELS.verkuendet} /> <span class="hh-rl-statustext">{versorgung.art.statusText}{versorgung.rechtsaenderung ? ` ${versorgung.art.rechtsaenderungText}` : ''}</span></dd>
+          <dd><StatusBadge tone={statusTon(planStatus)} label={INSTRUMENT_STATUS_LABELS[planStatus]} /> <span class="hh-rl-statustext">{versorgung.art.statusText}{versorgung.rechtsaenderung ? ` ${versorgung.art.rechtsaenderungText}` : ''}</span></dd>
         </div>
         {versorgung.einnahmetitel ? (
           <div>
@@ -809,7 +816,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
     {bank.length > 0 && (
       <>
         <h3 class="hh-rl-h3" id="landesbank">ElbeLB und Gewinnanteil des Freistaates</h3>
-        <p>Für jedes Zuflussjahr sind 40 Prozent des Bilanzgewinns des Vorjahres zur Ausschüttung vorgesehen. Auf den Freistaat entfallen davon 75 Prozent. Die Auszahlung setzt den festgestellten Abschluss, den Beschluss der Hauptversammlung und ausreichende Eigenmittel und Liquidität voraus.</p>
+        <p>Für die Landesbank an der Elbe sind nach § 10 Abs. 3 HG in beiden Jahren keine Kapitalzuführungen veranschlagt. Die Gewinnverwendung folgt eigenen Regeln. Für jedes Zuflussjahr sind 40 Prozent des Bilanzgewinns des Vorjahres zur Ausschüttung vorgesehen. Auf den Freistaat entfallen davon 75 Prozent. Die Auszahlung setzt den festgestellten Abschluss, den Beschluss der Hauptversammlung und ausreichende Eigenmittel und Liquidität voraus.</p>
         <TimeSeriesChart id="bankgewinn" caption="Vom Vorjahresgewinn zum Landesanteil nach Zuflussjahr"
           jahre={bank.map(({ jahr }) => ({ jahr, art: jahresart(periode, jahr) }))}
           series={[

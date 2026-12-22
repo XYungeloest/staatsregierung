@@ -3,6 +3,15 @@
 Runbook für den Haushaltsbereich des Staatsportals (`/haushalt/`): Datenherkunft, Import,
 Freigabe, redaktionelle Overlays, Ausgabedateien und Tests.
 
+## Fundstellen der verkündeten Einzelpläne
+
+`haushalt:check` ordnet die amtlichen Textblöcke nach Kapitel und Titel zu. Zweckbestimmung,
+Haushaltsvermerk, Erläuterung und Rechtsgrundlage werden einzeln mit der öffentlichen Fassung
+verglichen, anschließend alle Jahressätze mit der Titeltabelle im CSV-Format. Begründete
+Abweichungen stehen je Titel und Feld in `content/haushalt/<periode>/fundstellen.json`.
+Beide Wortlaute, Fundstelle und Grund sind erforderlich. Bei einer Textänderung ist die
+Entscheidung neu zu prüfen. `titelreferenz` bleibt der Nachweis der früheren Fassung.
+
 ## Grundsätze
 
 - Das Haushaltsrepo (`osthaushalt-2027-2028`) rechnet, das Portal zeigt an. Das Portal ändert
@@ -105,6 +114,11 @@ dieselben Verweise für Downloads, Einzelpläne und Datenpaket. `haushalt:check`
 Einzelplansummen, die Titel je Kapitel, die Funktionen und die Jahresansätze mit dem Snapshot ab.
 Die Verpflichtungsermächtigungen werden je Titel und Jahr über die Vorhaben in Anlage 5 summiert.
 Abweichende Fundstellen im Rechenstand bleiben für den Hashabgleich als `titelreferenz` erhalten.
+Bei geteilten Zitaten steht dort der ganze Ausgangstext oder pro Bezug sein Teil. Die Anzeige trennt
+Vorschriften mit unterschiedlichen Rechtsständen über `weitere`. Ohne `fassung` gilt der dynamische
+Normlink. Eine bestimmte Folgestufe erhält die gespeicherte Fassungs-ID in `fassung` und den passenden
+`anker`. Maßgeblich ist das Geltungsintervall dieser Fassung. Die Prüfung kontrolliert Ziel, Status
+und die Zuordnung von Bezeichnung, Art und Adresse in den Jahreszeilen des Exports.
 
 Für den lokalen Import dieser Fassung benötigt `haushalt:sync` zusätzlich `pdftotext` aus Poppler.
 Es prüft Struktur und lesbaren Text getrennt, gleicht die Drucksachennummern und Seitenzahlen ab

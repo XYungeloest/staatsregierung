@@ -3,15 +3,15 @@ import test from 'node:test';
 
 import { getNormHistoryUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 
-import { buildChangeFeed, CHANGE_FEED_PATH, eventLabel, futureEventLabel, type ChangeServiceColumn } from '../apps/recht/src/lib/change-service.ts';
-import type { NormChange } from '../apps/recht/src/lib/runtime/store.ts';
+import { buildChangeFeed, loadChangeService, CHANGE_FEED_PATH, eventLabel, futureEventLabel, type ChangeServiceColumn } from '../apps/recht/src/lib/change-service.ts';
+import type { NormChange, NormStore } from '../apps/recht/src/lib/runtime/store.ts';
 
 /** Verlaufslinks folgen den Routen des Rechtsportals (relativ im Rechtsportal, sonst absolut) und werden gegen die Feed-Adresse aufgelöst. */
 const BASE = new URL('https://recht.example.test/');
 const historyLink = (slug: string): string => new URL(getNormHistoryUrl(slug), BASE).toString().replace(/[.*+?^${}()|[\]\\/]/gu, '\\$&');
 
 /**
- * RSS des Änderungsdiensts (E38): wohlgeformt, höchstens fünf Einträge je Spalte (15 gesamt),
+ * RSS des Änderungsdiensts (E38): wohlgeformt, fünf Einträge je Spalte samt letztem Tag,
  * Datum der Rechtswirkung nach RFC 822, stabile Kennung, Titel wie auf der Startseite.
  */
 function change(overrides: Partial<NormChange> & Pick<NormChange, 'slug' | 'date' | 'changeType'>): NormChange {
@@ -51,7 +51,7 @@ function assertWellFormed(xml: string): void {
   assert.doesNotMatch(text, /[<>]/u, 'nackte spitze Klammern im Text');
 }
 
-test('der Feed ist wohlgeformt, nennt höchstens 15 Einträge und datiert nach RFC 822', () => {
+test('der Feed ist wohlgeformt, nennt bei verschiedenen Tagen 15 Einträge und datiert nach RFC 822', () => {
   const xml = buildChangeFeed(columns(9), { baseUrl: BASE, referenceDate: '2026-09-08' });
   assertWellFormed(xml);
   const items = xml.match(/<item>/gu) ?? [];
@@ -86,4 +86,26 @@ test('eine Befristung heißt im Änderungsdienst nicht „aufgehoben“, eine Au
   const repealed = change({ slug: 'aufgehoben', date: '2026-06-01', changeType: 'repeal', title: 'Befristung aufgehoben.', relatedNorm: 'testaufhebungsgesetz' });
   assert.equal(eventLabel(repealed), 'aufgehoben');
   assert.equal(futureEventLabel(repealed), 'tritt außer Kraft');
+});
+
+test('Tagesgrenzen gelten getrennt pro Rubrik, auch jenseits der ersten Kandidatenseite', async () => {
+  const testdaten = columns(18);
+  for (const { key, entries } of testdaten) {
+    entries.forEach((row, i) => {
+      row.date = key === 'future' ? (i < 9 ? '2099-01-01' : '2099-01-02')
+        : i < 2 ? '2026-04-04' : i < 15 ? '2026-04-03' : '2026-04-02';
+    });
+  }
+  const store: Pick<NormStore, 'listChanges'> = {
+    async listChanges({ after, changeTypes, limit }) {
+      return testdaten[after ? 1 : changeTypes?.length === 1 ? 2 : 0].entries.slice(0, limit);
+    },
+  };
+  const auswahl = await loadChangeService(store as NormStore, '2026-04-04');
+  assert.deepEqual(auswahl.map(({ entries }) => entries.length), [15, 9, 15]);
+  const feed = buildChangeFeed(testdaten, { baseUrl: BASE });
+  assert.equal(feed, buildChangeFeed(auswahl, { baseUrl: BASE }));
+  const ids = [...feed.matchAll(/<guid[^>]*>([^<]+)/gu)].map((match) => match[1]);
+  assert.equal(ids.length, 39);
+  assert.equal(new Set(ids).size, ids.length);
 });

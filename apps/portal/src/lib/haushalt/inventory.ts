@@ -207,7 +207,7 @@ const SNAPSHOT_SEITEN: ReadonlyArray<{ slug: string; title: string; description:
     slug: 'ruecklagen',
     title: 'Rücklagen, Fonds und Landesunternehmen',
     description: 'Allgemeine Rücklage und Liquiditätsrücklage, Fonds und Sondervermögen sowie Wirtschaftspläne der Landesunternehmen.',
-    searchText: 'Rücklagen Liquiditätsrücklage Fonds Sondervermögen Landesunternehmen Wirtschaftspläne Konsolidierung ElbeLB Landesbank Ausschüttung Gemeingut Wohnen Modernisierung Handelsorganisation Versorgungsaufträge HO',
+    searchText: 'Rücklagen Rücklagenneuordnung Liquiditätsrücklage Fonds Sondervermögen Landesunternehmen Wirtschaftspläne Konsolidierung ElbeLB Landesbank Ausschüttung Gemeingut Wohnen Modernisierung Handelsorganisation Versorgungsaufträge HO',
   },
   {
     slug: 'finanzplanung',
@@ -218,8 +218,8 @@ const SNAPSHOT_SEITEN: ReadonlyArray<{ slug: string; title: string; description:
   {
     slug: 'downloads',
     title: 'Downloads',
-    description: 'Haushaltsplan, Drucksachen, Anlagen und offene Haushaltsdaten zum Herunterladen.',
-    searchText: 'Downloads Daten CSV JSON Tabellen Haushaltsdaten herunterladen PDF XLSX Gesetzentwürfe Haushaltsgesetz Haushaltsbegleitgesetz Rücklagen Fondsneuordnung Dienstrechtliches Begleitgesetz Gesellschafts- und Wirtschaftsplan Drucksachen Einzelpläne Anlagen Unterrichtung',
+    description: 'Aktuelle Titeltabelle als CSV, amtliche Beilage, Drucksachen und historische Arbeitsmappe zum Regierungsentwurf.',
+    searchText: 'Downloads Daten CSV JSON Tabellen Haushaltsdaten herunterladen PDF XLSX historische Arbeitsmappe Gesetzentwürfe Haushaltsgesetz Haushaltsbegleitgesetz Rücklagen Fondsneuordnung Dienstrechtliches Begleitgesetz Gesellschafts- und Wirtschaftsplan Drucksachen Einzelpläne Anlagen Unterrichtung',
   },
 ];
 

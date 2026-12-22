@@ -32,6 +32,10 @@ export function getNormUrl(slug: string): string {
   return getLawUrl(`/norm/${slug}/`);
 }
 
+export function getNormAnchorUrl(slug: string, anchor?: string): string {
+  return getNormUrl(slug) + (anchor ? '#' + encodeURIComponent(anchor) : '');
+}
+
 export function getNormFactsUrl(slug: string): string {
   return getLawUrl(`/norm/${slug}/daten/`);
 }

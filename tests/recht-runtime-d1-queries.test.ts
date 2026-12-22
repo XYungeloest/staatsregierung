@@ -277,7 +277,8 @@ test('Kandidatenabfrage drückt jeden tragbaren Filter als SQL aus; Zählung und
   assert.match(page.sql, /EXISTS \(SELECT 1 FROM law_norm_subjects sub WHERE sub\.norm_id = n\.id AND sub\.subject_slug IN \(\?\)\)/u);
   // Fassungsart, Verkündungsblatt, Jahr, Gültigkeit, Ausgabennummer und Seite muss dieselbe
   // Fassung erfüllen: genau ein EXISTS.
-  assert.match(page.sql, /EXISTS \(SELECT 1 FROM law_versions v WHERE v\.norm_id = n\.id AND v\.temporal_kind = \? AND v\.publication_source IN \(\?\) AND v\.publication_year IN \(\?\) AND v\.valid_from <= \? AND \(v\.valid_to IS NULL OR v\.valid_to >= \?\) AND lower\(json_extract\(v\.publication_ref_json, '\$\.issue'\)\) = \? AND instr\(lower\(coalesce\(json_extract\(v\.publication_ref_json, '\$\.pages'\), json_extract\(v\.publication_ref_json, '\$\.startPage'\), ''\)\), \?\) > 0\)/u);
+  assert.match(page.sql, /EXISTS \(SELECT 1 FROM law_versions v WHERE v\.norm_id = n\.id AND v\.temporal_kind = \? AND v\.publication_source IN \(\?\) AND v\.publication_year IN \(\?\) AND v\.valid_from <= \? AND \(v\.valid_to IS NULL OR v\.valid_to >= \?\) AND lower\(json_extract\(v\.publication_ref_json, '\$\.issue'\)\) = \? AND EXISTS \(/u);
+  assert.match(page.sql, /json_each.*'\$\.pages'.*'\$\.startPage'.*\? BETWEEN CAST\(first AS INTEGER\) AND CAST\(last AS INTEGER\)/su);
   assert.equal((page.sql.match(/FROM law_versions v/gu) ?? []).length, 1);
   // Die Zählung darf keine andere Menge beschreiben als die Seite.
   assert.match(count.sql, /^SELECT count\(\*\) AS total FROM law_norms n WHERE 1 = 1/u);

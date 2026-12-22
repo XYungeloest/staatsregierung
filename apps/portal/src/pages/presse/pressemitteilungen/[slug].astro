@@ -95,7 +95,7 @@ const relatedReleases =
 
   <section class="section page-header">
     <p class="eyebrow">{release.format ?? 'Pressemitteilung'}</p>
-    <h1>{release.title}</h1>
+    <h1 class:list={{ 'page-header__long-word': /\p{L}{21,}/u.test(release.title) }}>{release.title}</h1>
     <p class="lead">{release.teaser}</p>
     <p class="detail-line"><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time> · {release.ressort}</p>
   </section>
@@ -104,9 +104,12 @@ const relatedReleases =
     <section class="section">
       <Photo src={release.image} alt={release.imageAlt} caption={release.imageCaption} />
       <div class="body-copy">
-        {release.body.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
+        {release.body.map((paragraph) => {
+          const link = release.links?.find(({ label }) => paragraph.includes(label));
+          if (!link) return <p>{paragraph}</p>;
+          const start = paragraph.indexOf(link.label);
+          return <p>{paragraph.slice(0, start)}<a class="inline-link" href={resolvePortalPath(link.href)}>{link.label}</a>{paragraph.slice(start + link.label.length)}</p>;
+        })}
       </div>
     </section>
 

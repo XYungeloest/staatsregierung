@@ -1,13 +1,14 @@
 ---
 import Haushaltsbeilage from '@ostrecht/shared/components/Haushaltsbeilage.astro';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
-import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
+import { haushaltsplan, planUrl } from '@ostrecht/shared/lib/haushaltsplan.ts';
 /**
  * Downloads einer Snapshot-Periode (/haushalt/<periode>/downloads/): alle Datendateien unter
  * /haushalt/<periode>/daten/ mit Beschreibung, Format, Größe, Datenstand, Status, Spalten und
  * SHA-256-Prüfsumme. Die Dateien selbst erzeugt `components/haushalt/ruecklagen/downloads.ts`;
  * PDF und XLSX erscheinen nur, wenn der Datenbestand sie enthält.
  */
+import { haushaltsrecht } from '../../../lib/haushalt/verkuendungen.ts';
 import { getPeriodenGenitiv } from '../../../lib/haushalt/seite.ts';
 import { loadDokumente } from '../../../lib/haushalt/snapshot.ts';
 import HaushaltLayout from '../../../layouts/HaushaltLayout.astro';
@@ -44,7 +45,7 @@ const werk = dateien.filter((datei) => !vorlagen.some((d) => d.datei === datei.n
 const tabellen = dateien.filter((datei) => datei.format === 'CSV');
 const datenstandText = formatGermanDate(seite.datenstand);
 const formate = new Set(dateien.map((datei) => datei.format));
-const zusatz = [formate.has('PDF') ? 'Haushaltsplan als PDF' : null, formate.has('XLSX') ? 'Arbeitsmappe (XLSX)' : null].filter(Boolean);
+const zusatz = [formate.has('PDF') ? 'Haushaltsplan als PDF' : null, formate.has('XLSX') ? werk.find((d) => d.format === 'XLSX')?.titel : null].filter(Boolean);
 const beschreibung = `Haushaltsdaten des ${getPeriodenGenitiv(periode)} (${status.label}) als CSV- und JSON-Dateien: Gesamtplan, Einzelpläne, Kapitel, Titel und Vorhaben${zusatz.length > 0 ? `; dazu ${zusatz.join(' und ')}` : ''}.`;
 const zeilenText = (zeilen: number | undefined, format: string) =>
   zeilen === undefined ? '–' : `${formatNumber(zeilen)} ${format === 'JSON' ? (zeilen === 1 ? 'Eintrag' : 'Einträge') : zeilen === 1 ? 'Zeile' : 'Zeilen'}`;
@@ -78,15 +79,13 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
       <h2 id="grundlagen">Verkündungen vom 21. Dezember 2026</h2>
       <p>Die Volkskammer hat die fünf Gesetzentwürfe unverändert beschlossen. Das Haushaltsgesetz gilt ab 1. Januar 2027. Für die Begleitgesetze gelten eigene Fristen.</p>
       <ul>
-        <li><a class="inline-link" href={getNormUrl('haushaltsgesetz-2027-2028')}>Haushaltsgesetz 2027/2028 (OGVBl. Nr. 123)</a></li>
-        <li><a class="inline-link" href={getNormUrl('haushaltsbegleitgesetz-2027-2028')}>Haushaltsbegleitgesetz 2027/2028 (OGVBl. Nr. 124)</a></li>
-        <li><a class="inline-link" href={getNormUrl('ruecklagen-und-fondsneuordnungsgesetz')}>Rücklagen- und Fondsneuordnungsgesetz (OGVBl. Nr. 125)</a></li>
-        <li><a class="inline-link" href={getNormUrl('gesellschafts-und-wirtschaftsplangesetz-2027-2031')}>Gesellschafts- und Wirtschaftsplangesetz 2027–2031 (OGVBl. Nr. 126)</a></li>
-        <li><a class="inline-link" href={getNormUrl('bezirksfinanzausgleichsverordnung')}>Bezirksfinanzausgleichsverordnung (OGVBl. Nr. 127)</a></li>
-        <li><a class="inline-link" href={getNormUrl('dienstrechtliches-begleitgesetz-2027-2028')}>Dienstrechtliches Begleitgesetz 2027/2028 (OGVBl. Nr. 128)</a></li>
+        {haushaltsrecht.map(({ nr, slug, titel }) => (
+          <li id={slug}><a class="inline-link" href={getNormUrl(slug)}>{titel} (OGVBl. Nr. {nr})</a></li>
+        ))}
       </ul>
       <p>Die Verordnung zum Bezirksfinanzausgleich regelt ab 23. Dezember die Verteilung und Zahlung. Die vier Anlagen zum Wirtschaftsplan sind in Nr. 126 enthalten.</p>
     </section>
+    <p>Einzelne Verweise in den Originalen nennen noch die damaligen Entwürfe. Die Verweise in der Titelsuche und der CSV-Tabelle folgen den verkündeten Gesetzen.</p>
     <Haushaltsbeilage />
   </>}
 
@@ -125,7 +124,7 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
     <dl class="hh-rl-fakten">
       <div><dt>Haushaltsperiode</dt><dd>{periode.bezeichnung}</dd></div>
       <div><dt>Status</dt><dd><StatusBadge tone={status.tone} label={status.label} /></dd></div>
-      <div><dt>Datenstand</dt><dd><time datetime={isoDateOnly(seite.datenstand)}>{datenstandText}</time></dd></div>
+      <div><dt>Stand der Haushaltszahlen</dt><dd><time datetime={isoDateOnly(seite.datenstand)}>{datenstandText}</time></dd></div>
       {periode.freigabe.datum && <div><dt>Erstveröffentlichung</dt><dd>{formatGermanDate(periode.freigabe.datum)}</dd></div>}
       <div><dt>Datenversion</dt><dd>{seite.datenversion}</dd></div>
     </dl>
@@ -154,7 +153,12 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
                 <a class="inline-link hh-rl-dateiname" href={getBudgetDataUrl(id, datei.name)} download={`haushalt-${id}-${datei.name}`} type={datei.contentType.split(';')[0]}>{datei.titel}</a>
                 <span class="hh-rl-nebenzeile">{datei.format}, <data value={String(datei.bytes)}>{formatDateigroesse(datei.bytes)}</data></span>
               </th>
-              <td>{datei.beschreibung}</td>
+              <td>{datei.beschreibung}
+                {datei.format === 'XLSX' && id === haushaltsplan.periode && (
+                  <p><a class="inline-link" href={getBudgetDataUrl(id, 'titel.csv')}>Aktuelle Titel als CSV</a>
+                    {' · '}<a class="inline-link" href={planUrl}>Amtliche Beilage zum Haushaltsgesetz</a></p>
+                )}
+              </td>
               <td class="hh-zahl">{zeilenText(datei.zeilen, datei.format)}</td>
             </tr>
           ))}

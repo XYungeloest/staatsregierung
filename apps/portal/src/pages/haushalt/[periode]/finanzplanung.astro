@@ -156,7 +156,7 @@ const tabellen = [
     lead={`Mittelfristige Entwicklung von Einnahmen, Ausgaben, Zinsen, Schuldenstand und Rücklagen von ${erstesJahr} bis ${letztesJahr}.`}
     variant="budget"
   />
-  <p>Der Finanzplan nach § 31 der Haushaltsordnung ist eine gesonderte Unterrichtung. Die vier Anlagen zum <a class="inline-link" href={normLink('gesellschafts-und-wirtschaftsplangesetz-2027-2031')}>Gesellschafts- und Wirtschaftsplan 2027–2031</a> sind mit dem Gesetz verkündet. Die Beträge in den Anlagen 3 und 4 dienen der Information.</p>
+  <p>Der Finanzplan (Drs. 08/54) nach § 31 der Haushaltsordnung ist eine gesonderte Unterrichtung. Die vier Anlagen zum <a class="inline-link" href={normLink('gesellschafts-und-wirtschaftsplangesetz-2027-2031')}>Gesellschafts- und Wirtschaftsplan 2027–2031</a> sind mit dem Gesetz verkündet. Die Beträge in den Anlagen 3 und 4 sind nachrichtlich. Sie ermächtigen zu keiner Ausgabe.</p>
   <DrucksachenLinks periode={id} dateien={['Finanzplan-2027-2031.pdf', 'Anlagen-Gesellschafts-und-Wirtschaftsplan-2027-2031.pdf']} />
 
   <section class="section hh-ue" aria-labelledby="einordnung">
@@ -191,7 +191,7 @@ const tabellen = [
           jahre={wachstum.map(({ jahr }) => ({ jahr, art: art(jahr) }))} format="number" typ="linie"
           series={[{ label: 'Erwerbstätige', values: wachstum.map((z) => z.erwerbstaetige) }]} />
       </div>
-      <p><a class="inline-link" href={getBudgetPeriodPageUrl(id, 'downloads') + '#vorlagen'}>Gesetzentwurf zum Gesellschafts- und Wirtschaftsplan und Begleitunterlagen</a></p>
+      <p><a class="inline-link" href={normLink('gesellschafts-und-wirtschaftsplangesetz-2027-2031')}>Gesellschafts- und Wirtschaftsplangesetz 2027–2031 mit den vier verkündeten Anlagen</a></p>
     </section>
   )}
 

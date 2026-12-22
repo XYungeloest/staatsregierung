@@ -833,6 +833,11 @@ Vergangene Einträge bleiben im Archiv sichtbar.
 
 ### Stellenangebote
 
+Im Archiv dürfen die trockenen Pointen und die damaligen Amtsbezeichnungen bleiben. Der Witz
+trifft die Arbeitsabläufe, nie Betroffene. Frei erzählte Szenen in Anzeigen werden unter
+`stellen` in `content/portal/redaktionelle-anlaesse.json` erfasst. Eine bearbeitete
+Archivfassung behält das Ausschreibungsdatum und die zuletzt belegte Frist.
+
 Pfad: `content/service/stellen/[slug].json`
 
 Pflichtfelder:
@@ -851,6 +856,7 @@ Pflichtfelder:
 Optionale Felder:
 
 - `payGrade`
+- `arbeitgeber`, falls die ausschreibende Stelle vom Kontaktressort abweicht, sowie `suchbegriffe` und `links`
 - `bewerbung` für die konkrete Aufgabe oder das Stichwort zur Bewerbung. Dieser Absatz und die Kontaktaufforderung entfallen im Archiv.
 - `contact`
 - `image` mit `imageAlt` und Eintrag im [Nachweisverzeichnis](#bilder-und-medien)

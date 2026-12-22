@@ -2,8 +2,6 @@
 import { lawSiteConfig } from '@ostrecht/shared/config/site.ts';
 import LawLayout from '../layouts/LawLayout.astro';
 import {
-  EDITORIAL_REFERENCE_DATE,
-  LEGAL_CHANGE_ENTRY_TYPES,
   formatPublicationEntryType,
   getAdministrativeRulesUrl,
   getFundingUrl,
@@ -25,7 +23,7 @@ import {
 } from '@ostrecht/shared/lib/norms/index.ts';
 import type { NormType } from '@ostrecht/shared/lib/norms/schema.ts';
 import { getNormStore } from '../lib/runtime/context.ts';
-import { CHANGE_FEED_PATH, CHANGE_SERVICE_LIMIT, changeDetail, columnEventLabel, eventLabel, futureEventLabel, loadChangeService } from '../lib/change-service.ts';
+import { CHANGE_FEED_PATH, CHANGE_SERVICE_LIMIT, changeDetail, columnEventLabel, loadChangeService } from '../lib/change-service.ts';
 import { formatCount, formatNormCount } from '../lib/counts.ts';
 import { referenceDateLabel } from '../lib/vocabulary.ts';
 import { formatShortDate } from '../lib/dates.ts';
@@ -38,7 +36,6 @@ export const prerender = false;
 const store = await getNormStore(Astro.locals);
 Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
 
-const HOME_CHANGE_LIMIT = CHANGE_SERVICE_LIMIT;
 const HOME_PUBLICATION_ENTRY_LIMIT = 6;
 
 const [stats, subjectAreas, columns, latestPublications] = await Promise.all([
@@ -140,11 +137,10 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
               {column.entries.map((change, index) => (
                 <li
                   data-law-change
+                  id={index === CHANGE_SERVICE_LIMIT ? 'weitere-' + column.key : undefined}
+                  tabindex={index === CHANGE_SERVICE_LIMIT ? -1 : undefined}
                   data-effective-date={change.date}
                   data-change-type={change.changeType}
-                  data-current-label={eventLabel(change)}
-                  data-future-label={futureEventLabel(change)}
-                  hidden={index >= HOME_CHANGE_LIMIT}
                 >
                   <time class:list={['r-num', column.key === 'future' ? 'r-future-text' : 'r-muted']} datetime={change.date}>{column.key === 'future' ? `ab ${formatShortDate(change.date)}` : formatShortDate(change.date)}</time>
                   <div>
@@ -155,6 +151,11 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
                 </li>
               ))}
             </ol>
+            {column.entries.length > CHANGE_SERVICE_LIMIT && (
+              <a class="r-home-changes__more" href={'#weitere-' + column.key}>
+                {column.entries.length - CHANGE_SERVICE_LIMIT} weitere {column.entries.length === CHANGE_SERVICE_LIMIT + 1 ? 'Änderung' : 'Änderungen'} vom {formatShortDate(column.entries[CHANGE_SERVICE_LIMIT].date)}
+              </a>
+            )}
             <p class="r-meta r-home-changes__empty" data-law-change-empty hidden={column.entries.length > 0}>{column.empty}</p>
           </section>
         ))}
@@ -191,5 +192,4 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
     </div>
   </section>
 
-  <script>import '../scripts/law-future-changes.ts';</script>
 </LawLayout>

@@ -17,7 +17,7 @@ const isCompact = variant === 'compact';
     {jobStatus(offer) === 'expired' && <p class="eyebrow">Archiv · Bewerbungsfrist abgelaufen</p>}
     <h3><a class="inline-link" href={getJobUrl(offer.slug)}>{offer.title}</a></h3>
     <p>{offer.teaser}</p>
-    <p class="detail-line">{offer.ressort}</p>
+    <p class="detail-line">{offer.arbeitgeber ?? offer.ressort}</p>
     <p class="job-card__meta">
       {offer.standort} · {offer.employmentType} · Bewerbungsfrist{' '}
       <time datetime={offer.applicationDeadline}>{siteConfig.date.formatLong(offer.applicationDeadline)}</time>

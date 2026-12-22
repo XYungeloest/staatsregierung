@@ -19,7 +19,7 @@ export class CsvError extends Error {
  * @param {string} [label] Bezeichnung der Quelle für Fehlermeldungen
  * @returns {string[][]}
  */
-export function parseCsvRows(text, label = 'CSV') {
+export function parseCsvRows(text, label = 'CSV', delimiter = ',') {
   let input = text;
   if (input.charCodeAt(0) === 0xfeff) input = input.slice(1);
 
@@ -66,7 +66,7 @@ export function parseCsvRows(text, label = 'CSV') {
       continue;
     }
 
-    if (char === ',') {
+    if (char === delimiter) {
       endField();
       index += 1;
       continue;
@@ -121,8 +121,8 @@ export function parseCsvRows(text, label = 'CSV') {
  * @param {string} [label]
  * @returns {{ header: string[], records: Record<string, string>[] }}
  */
-export function parseCsv(text, label = 'CSV') {
-  const rows = parseCsvRows(text, label);
+export function parseCsv(text, label = 'CSV', delimiter = ',') {
+  const rows = parseCsvRows(text, label, delimiter);
   if (rows.length === 0) {
     throw new CsvError(`${label}: Datei ist leer (Kopfzeile fehlt)`);
   }

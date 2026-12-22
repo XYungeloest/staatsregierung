@@ -14,6 +14,7 @@ import {
   getBudgetSearchUrl,
   getBudgetTitleUrl,
 } from '@ostrecht/shared/lib/portal/routes.ts';
+import { statusTon, verwendungsplanStatus } from '../apps/portal/src/components/haushalt/ruecklagen/fonds.ts';
 import { buildHaushaltRoutes } from '../apps/portal/src/lib/haushalt/inventory.ts';
 import {
   getGeltendePeriode,
@@ -154,6 +155,14 @@ test('Statusangaben: Entwurf nie als geltender Haushalt, verkündet nur im Stich
     ['Geltender Haushalt', 'geltend'],
   );
   assert.equal(getPeriodeStatusInfo(alt, { stichtag: '2090-11-01' }).label, 'Verkündeter Haushalt');
+  const hinweis = 'Die Ansätze wurden unverändert beschlossen. Der Haushalt gilt ab Januar.';
+  const mitHinweis = { ...alt, freigabe: { ...alt.freigabe, hinweis } };
+  assert.equal(getPeriodeStatusInfo(mitHinweis, { stichtag: '2090-11-01' }).text, hinweis);
+  assert.notEqual(getPeriodeStatusInfo(mitHinweis, { stichtag: '2091-02-01' }).text, hinweis);
+  assert.equal(verwendungsplanStatus(alt), 'verkuendet');
+  assert.equal(statusTon(verwendungsplanStatus(alt)), 'beschlossen');
+  assert.equal(verwendungsplanStatus(freigegeben), 'entwurf');
+  assert.equal(statusTon('option'), 'vorschau');
   assert.equal(getPeriodeStatusInfo(alt, { stichtag: '2094-01-01' }).tone, 'historisch');
   assert.equal(getPeriodeStatusInfo(arbeit, { stichtag: '2094-01-01' }).label, 'Arbeitsentwurf');
 

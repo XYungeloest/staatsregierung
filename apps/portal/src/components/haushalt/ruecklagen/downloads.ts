@@ -16,9 +16,10 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { formatGermanDate } from '../format.ts';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { siteUrls } from '@ostrecht/shared/config/site-routing.ts';
-import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { rechtsbezugUrl } from '../../../lib/haushalt/oeffentlich.ts';
 import {
   getBudgetDataUrl,
   getBudgetPeriodPlanUrl,
@@ -39,7 +40,7 @@ import {
   publicTiteltexte,
   RECHTSBEZUG_ART_LABELS,
   rechtsgrundlageBezuege,
-  resolveRechtsbezugArt,
+  rechtsstand,
 } from '../../../lib/haushalt/oeffentlich.ts';
 import { getPeriodeStatusInfo, getVisibleSnapshotPeriods, type Haushaltsperiode } from '../../../lib/haushalt/perioden.ts';
 import {
@@ -118,7 +119,7 @@ function stabilesJson(value: unknown): string {
 
 const GEMEINSAME_SPALTEN: Spalte[] = [
   { name: 'Periode', beschreibung: 'Kennung der Haushaltsperiode, z. B. 2027-2028.' },
-  { name: 'Status', beschreibung: 'Stand des Haushaltsverfahrens der Periode, z. B. Regierungsentwurf.' },
+  { name: 'Status', beschreibung: 'Stand des Haushaltsverfahrens für diese Periode.' },
   { name: 'Datenversion', beschreibung: 'Kurzkennung des veröffentlichten Datenstands; die vollständige Kennung nennen die Metadaten des Datenpakets (datenpaket.json).' },
 ];
 
@@ -368,7 +369,7 @@ function titelCsv(k: Kontext): Entwurf {
     { name: 'Einheit', beschreibung: 'Einheit der Mengenangabe.' },
     { name: 'Satz (Euro)', beschreibung: 'Betrag je Einheit in Euro (Dezimalkomma, kann Cent enthalten).' },
     { name: 'Rechtsgrundlage', beschreibung: 'Rechtsgrundlage des Titels, soweit veröffentlicht.' },
-    { name: 'Rechtsgrundlage (Art)', beschreibung: 'Geltendes Recht, verkündet, Entwurf, haushaltsrechtliche Regelung oder Verwaltungsabkommen.' },
+    { name: 'Rechtsgrundlage (Art)', beschreibung: 'Geltendes Recht, historische Fassung, verkündet, Entwurf, haushaltsrechtliche Regelung oder Verwaltungsabkommen.' },
     { name: 'Rechtsgrundlage (Adresse)', beschreibung: 'Adresse der Vorschrift im Rechtsportal, soweit vorhanden.' },
     { name: 'Hinweis zur Rechtsgrundlage', beschreibung: 'Redaktionelle Einordnung des Verweises in der Vorlage.' },
     { name: 'Finanzierung', beschreibung: 'Finanzierungsvermerk, soweit veröffentlicht.' },
@@ -410,7 +411,7 @@ function titelCsv(k: Kontext): Entwurf {
         dezimal(werte.satz),
         rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => bezug.text).join('; '),
         rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.art ? RECHTSBEZUG_ART_LABELS[bezug.art] : '')).join('; '),
-        rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.normSlug ? getNormUrl(bezug.normSlug) : '')).join('; '),
+        rechtsgrundlageBezuege(texte.rechtsgrundlage).map((bezug) => (bezug.normSlug ? rechtsbezugUrl(bezug.normSlug, bezug.fassung, bezug.anker) : '')).join('; '),
         texte.rechtsgrundlage?.hinweis ?? '',
         texte.finanzierung ?? '',
         texte.erlaeuterung ?? '',
@@ -469,8 +470,8 @@ function projektEintraege(k: Kontext): ProjektEintrag[] {
         kapitel: [...projekt.kapitel],
         beschreibung: overlay.beschreibung,
         rechtsbezuege: overlay.rechtsbezuege.map((bezug) => {
-          const art = resolveRechtsbezugArt(bezug.art, bezug.normSlug) ?? bezug.art;
-          return { bezeichnung: bezug.label, art: RECHTSBEZUG_ART_LABELS[art], ...(bezug.normSlug ? { adresse: getNormUrl(bezug.normSlug) } : {}) };
+          const { art = bezug.art, fassung } = rechtsstand(bezug);
+          return { bezeichnung: bezug.label, art: RECHTSBEZUG_ART_LABELS[art], ...(bezug.normSlug ? { adresse: rechtsbezugUrl(bezug.normSlug, fassung, bezug.anker) } : {}) };
         }),
         haushaltstitel: projekt.titel.map((bezug) => {
           const eintrag = titel.get(`${bezug.kapitel}/${bezug.titel}`);
@@ -592,8 +593,8 @@ const ARTEFAKTE: ReadonlyArray<{ endung: 'pdf' | 'xlsx'; format: DateiFormat; ti
   {
     endung: 'xlsx',
     format: 'XLSX',
-    titel: 'Haushaltsplan (Tabellenkalkulation)',
-    beschreibung: 'Tabellen des Haushaltsplans als Arbeitsmappe.',
+    titel: 'Arbeitsmappe zum Regierungsentwurf (XLSX)',
+    beschreibung: 'Tabellen aus der Aufstellung des Haushalts.',
     contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   },
 ];
@@ -603,6 +604,11 @@ export function artefaktName(periode: string, endung: 'pdf' | 'xlsx'): string {
   return `Haushalt_${periode.replace('-', '_')}.${endung}`;
 }
 
+export function historischesArbeitsblatt(id: string, einbringung?: string, format: string = 'XLSX') {
+  if (format !== 'XLSX' || !einbringung || !loadFreitextOverlay(id).hinweisArbeitsmappe) return undefined;
+  return 'Historische Arbeitsmappe zum Regierungsentwurf vom ' + formatGermanDate(einbringung) + ' (XLSX)';
+}
+
 function artefakte(k: Kontext): Entwurf[] {
   return ARTEFAKTE.flatMap((artefakt): Entwurf[] => {
     const name = artefaktName(k.id, artefakt.endung);
@@ -610,7 +616,8 @@ function artefakte(k: Kontext): Entwurf[] {
     if (!pfad) return [];
     const hinweis = artefakt.endung === 'xlsx' && loadFreitextOverlay(k.id).hinweisArbeitsmappe;
     const beschreibung = [artefakt.beschreibung, hinweis].filter(Boolean).join(' ');
-    return [{ name, format: artefakt.format, titel: artefakt.titel, beschreibung, contentType: artefakt.contentType, spalten: [], inhalt: new Uint8Array(readFileSync(pfad)) }];
+    const titel = historischesArbeitsblatt(k.id, k.periode.freigabe.eingebrachtAm, artefakt.format) ?? artefakt.titel;
+    return [{ name, format: artefakt.format, titel, beschreibung, contentType: artefakt.contentType, spalten: [], inhalt: new Uint8Array(readFileSync(pfad)) }];
   });
 }
 
@@ -727,6 +734,11 @@ function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
       name: datei.name,
       adresse: absolut(getBudgetDataUrl(k.id, datei.name)),
       ...original.get(datei.name),
+      ...(historischesArbeitsblatt(k.id, k.periode.freigabe.eingebrachtAm, datei.format) ? {
+        fassung: 'regierungsentwurf', stand: k.periode.freigabe.eingebrachtAm, historisch: true,
+        aktuelleTitel: absolut(getBudgetDataUrl(k.id, 'titel.csv')),
+        ...(k.id === haushaltsplan.periode ? { amtlicheBeilage: planUrl } : {}),
+      } : {}),
       format: datei.format,
       titel: datei.titel,
       beschreibung: datei.beschreibung,

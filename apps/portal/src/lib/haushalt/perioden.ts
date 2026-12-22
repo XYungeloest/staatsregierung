@@ -432,7 +432,7 @@ export function getPeriodeStatusInfo(periode: Haushaltsperiode, options?: Pick<P
         info = {
           label: 'Verkündeter Haushalt',
           tone: 'beschlossen',
-          text: `Das Haushaltsgesetz ist verkündet; der Haushalt gilt ab dem 1. Januar ${erstesJahr}.`,
+          text: periode.freigabe.hinweis || `Das Haushaltsgesetz ist verkündet. Der Haushalt gilt ab dem 1. Januar ${erstesJahr}.`,
         };
       } else {
         info = {

@@ -413,6 +413,7 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Ordnet Rücklagen und Versorgungsvermögen neu. Ändert zwei Fondsgesetze und die Haushaltsordnung und hebt die Grundlagen der bisherigen Anstalt Generationenfonds auf.',
       effectiveOverride: '2027-01-01',
       abbr: 'RFNG',
+      keywords: ['Rücklagenneuordnung', 'Fondsneuordnung'],
       relatedNorms: ['haushaltsgesetz-2027-2028', 'versorgungspauschalenverordnung'],
       dateNote: 'Beide in Artikel 6 genannten Gesetze wurden am 21. Dezember 2026 verkündet. Daraus allein folgen weder Freigabe noch Entnahme oder Erstattung.',
       affectedNorms: [
@@ -579,7 +580,7 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Die Behörden prüfen jeden Fall von Amts wegen. Bei Freiheits- und Jugendstrafen bis drei Jahre sind bis zu 39 Tage Erlass möglich, wenn die reguläre Entlassung zwischen dem 24. Dezember 2026 und dem 31. Januar 2027 liegt und mindestens ein Drittel verbüßt ist. Bei Geldstrafen gilt je Person der Gegenwert von bis zu 90 Tagen Ersatzfreiheitsstrafe ohne Mindesthaftzeit. Vor Haftantritt muss die Vollstreckung am 21. Dezember bereits angeordnet und die Zahlung auch in zumutbaren Raten nachweislich unmöglich sein. Bestimmte Taten und konkrete erhebliche Gefahren für Dritte schließen eine Begnadigung aus.',
       relatedNorms: ['erlass-sammelgnadenerweis-weihnachten-2026', 'staatsverfassung-des-freistaates-ostdeutschland'],
       dateNote: 'Der Beschluss gilt seit seiner Bekanntmachung am 21. Dezember 2026. Nur die Übertragung der Entscheidungsbefugnis auf die Staatsrätin für Liebe endet mit Ablauf des 31. Januar 2027. Bereits erteilte Gnadenerweise bleiben wirksam.',
-      keywords: ['Weihnachtsamnestie', 'Weihnachtsgnadenerweis', 'Begnadigung', 'Strafrest', 'Ersatzfreiheitsstrafe'],
+      keywords: ['Weihnachtsamnestie', 'Weihnachtsgnadenerweis', 'Begnadigung', 'Strafrest', 'Ersatzfreiheitsstrafe', 'Amnestie', 'gelbextremistisch'],
     },
   ],
   'StAnzO.|2026|91': [
@@ -595,7 +596,7 @@ const NEW_PUBLICATION_CONFIG = {
       summary: 'Anstalten und Staatsanwaltschaften ermitteln die Fälle ohne Antrag. Sie prüfen Strafzeiten, Zahlungsfähigkeit, Ausschlussgründe für jede Tat und den Schutz Verletzter. Die Prüfung hält die Vollstreckung nicht an. Die Staatsrätin für Liebe entscheidet schriftlich im Einzelfall. Vor der Entlassung kontrollieren zwei Bedienstete die Voraussetzungen unabhängig voneinander. Einverständnis, Entlassungsanordnung, Unterkunft, Versorgung und Heimreise müssen gesichert sein.',
       effectiveOverride: '2026-12-21',
       relatedNorms: ['sammelgnadenerweis-weihnachten-2026'],
-      keywords: ['Weihnachtsamnestie', 'Entlassungshilfe', 'Strafvollstreckung', 'Opferschutz'],
+      keywords: ['Weihnachtsamnestie', 'Entlassungshilfe', 'Strafvollstreckung', 'Opferschutz', 'Amnestie', 'Weihnachtsgnadenerweis', 'gelbextremistisch'],
     },
   ],
   'OGVBl.|2026|108': [

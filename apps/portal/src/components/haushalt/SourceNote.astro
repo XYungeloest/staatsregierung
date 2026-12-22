@@ -20,7 +20,7 @@ const { datenstand, datenversion, fassung, quelle, downloadsHref, downloadsLabel
 ---
 
 <p class="hh-quelle" data-haushalt-datenversion={datenversion}>
-  <span>Datenstand <time datetime={isoDateOnly(datenstand)}>{formatGermanDate(datenstand)}</time></span>
+  <span>Stand der Haushaltszahlen <time datetime={isoDateOnly(datenstand)}>{formatGermanDate(datenstand)}</time></span>
   {fassung ? <span>Fassung: {fassung}</span> : null}
   {quelle ? <span>Quelle: {quelle}</span> : null}
   {downloadsHref ? <a class="inline-link hh-quelle__link" href={downloadsHref}>{downloadsLabel}</a> : null}
