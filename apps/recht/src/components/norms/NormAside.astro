@@ -22,10 +22,12 @@ interface Props {
   fullCitation: string;
   publicationReference?: NormPublicationReference;
   publication?: Verkuendung;
+  amendmentSources: { slug: string; label: string }[];
   immutableLink?: boolean;
 }
 
-const { norm, version, origin, fullCitation, publicationReference, publication, immutableLink = false } = Astro.props;
+const { norm, version, origin, fullCitation, publicationReference, publication, amendmentSources, immutableLink = false } = Astro.props;
+const correction = norm.meta.type === 'berichtigung';
 const identity = getNormVersionIdentity(norm, version);
 const abbr = toDisplayText(identity.abbr ?? '') || toDisplayText(identity.shortTitle);
 const entries = classifyNormVersions(norm)
@@ -40,7 +42,7 @@ const citeSuffix = immutable
 const normLinkLabel = immutable ? 'Link zu dieser Fassung kopieren' : 'Link zur Vorschrift kopieren';
 const normLinkHint = immutable
   ? 'Der Fassungslink führt dauerhaft genau zu dieser Fassung. Verweise auf andere Vorschriften öffnen deren geltende Fassung.'
-  : 'Der Vorschriftslink führt stets zur geltenden Fassung.';
+  : correction ? 'Der Link führt zur veröffentlichten Berichtigung.' : 'Der Vorschriftslink führt stets zur geltenden Fassung.';
 const sources = (version.sourceReferences ?? norm.meta.sourceReferences ?? []).filter((source) => source.url);
 const shownEntry = entries.find((entry) => entry.isShown);
 const currentEntry = entries.find((entry) => entry.kind === 'current');
@@ -49,7 +51,7 @@ const versionsSummary = [
   `${entries.length} ${entries.length === 1 ? 'Fassung' : 'Fassungen'}`,
   shownEntry && shownEntry.kind !== 'current'
     ? `angezeigt: ${versionKindLabel(shownEntry.kind)} vom ${formatShortDate(shownEntry.version.validFrom)}`
-    : currentEntry ? `geltend seit ${formatShortDate(currentEntry.version.validFrom)}` : '',
+    : currentEntry && !correction ? `geltend seit ${formatShortDate(currentEntry.version.validFrom)}` : '',
 ].filter(Boolean);
 
 function versionHref(entry: (typeof entries)[number]): string {
@@ -58,6 +60,7 @@ function versionHref(entry: (typeof entries)[number]): string {
 
 function entryLabel(entry: (typeof entries)[number]): string {
   const from = formatShortDate(entry.version.validFrom);
+  if (correction) return `veröffentlicht am ${from}`;
   if (entry.isBaseline) return `${from} Ausgangsfassung (sächs.)`;
   if (entry.kind === 'future' || entry.kind === 'current') return `ab ${from}`;
   if (entry.kind === 'unknown-effective') return 'Inkrafttreten nicht belegt';
@@ -69,6 +72,7 @@ function entryCitation(entry: (typeof entries)[number]): string {
 }
 
 function entryNote(entry: (typeof entries)[number]): string[] {
+  if (correction) return ['Berichtigung'];
   const parts: string[] = [];
   if (entry.kind === 'future') parts.push('künftig, verkündet, noch nicht in Kraft');
   else if (entry.kind === 'current') parts.push('geltend', entry.isShown ? 'angezeigt' : '');
@@ -108,7 +112,7 @@ function entryNote(entry: (typeof entries)[number]): string[] {
     <p class="norm-aside__cite-text r-serif" id="norm-cite-text" data-cite-text>{abbr}{citeSuffix}</p>
     <div class="norm-aside__actions">
       <button class="r-btn r-btn--block" type="button" data-copy-text="norm-cite-text" data-copy-done="Zitat wurde kopiert.">Normzitat kopieren</button>
-      <button class="r-btn r-btn--block" type="button" data-copy-url data-copy-href={immutable ? getNormVersionUrl(norm.meta.slug, version.versionId) : getNormUrl(norm.meta.slug)} data-cite-link data-copy-done="Link wurde kopiert.">{immutable ? 'Link zu dieser Fassung kopieren' : 'Link zur Vorschrift kopieren'}</button>
+      <button class="r-btn r-btn--block" type="button" data-copy-url data-copy-href={immutable ? getNormVersionUrl(norm.meta.slug, version.versionId) : getNormUrl(norm.meta.slug)} data-cite-link data-copy-done="Link wurde kopiert.">{normLinkLabel}</button>
     </div>
     <p class="r-feedback" aria-live="polite" data-copy-feedback></p>
     <p class="r-caption">{normLinkHint}</p>
@@ -119,7 +123,7 @@ function entryNote(entry: (typeof entries)[number]): string[] {
     <p class="r-meta" id="norm-aside-full-citation">{toDisplayText(fullCitation)}</p>
     <div class="norm-aside__actions">
       <button class="r-btn r-btn--block" type="button" data-copy-text="norm-aside-full-citation" data-copy-done="Vollzitat wurde kopiert.">Vollzitat kopieren</button>
-      {immutable && currentEntry ? <a class="r-btn r-btn--quiet r-btn--block" href={getNormUrl(norm.meta.slug)}>Link zur Vorschrift (geltend)</a> : null}
+      {immutable && currentEntry && !correction ? <a class="r-btn r-btn--quiet r-btn--block" href={getNormUrl(norm.meta.slug)}>Link zur Vorschrift (geltend)</a> : null}
     </div>
     <p class="r-feedback" aria-live="polite" data-copy-feedback></p>
   </section>
@@ -127,9 +131,10 @@ function entryNote(entry: (typeof entries)[number]): string[] {
   <section class="norm-aside__source" aria-labelledby="norm-source-title">
     <h2 id="norm-source-title" class="r-label">Amtliche Quelle</h2>
     <ul class="norm-aside__source-list r-meta">
-      {publication?.pdf ? <li><a href={publication.pdf}>{publicationReference ? toDisplayText(publicationReference.publicationTitle) : toDisplayText(publication.title)} (PDF)</a> <span class="r-muted">· amtliche Ausgabe</span></li> : null}
+      {publication?.pdf ? <li><a href={publication.pdf}>{publicationReference ? toDisplayText(publicationReference.publicationTitle) : toDisplayText(publication.title)} (PDF)</a> <span class="r-muted">· {amendmentSources.length ? 'Ursprungsausgabe' : 'amtliche Ausgabe'}</span></li> : null}
       {publicationReference && !publication?.pdf ? <li><a href={getPublicationUrl(publicationReference.publicationSlug)}>{toDisplayText(publicationReference.publicationTitle)}</a> <span class="r-muted">· Verkündung dieser Fassung, ohne hinterlegte PDF-Datei</span></li> : null}
       {publicationReference && publication?.pdf ? <li><a href={getPublicationUrl(publicationReference.publicationSlug)}>Amtliche Veröffentlichung</a> <span class="r-muted">· Inhalt der Ausgabe</span></li> : null}
+      {amendmentSources.map((source) => <li><a href={getPublicationUrl(source.slug)}>Änderung · {toDisplayText(source.label)}</a></li>)}
       {sources.map((source) => <li><a href={source.url}>{formatSourceLabel(source.label)}</a>{source.pageRange ? <span class="r-muted"> · Seiten {source.pageRange}</span> : null}</li>)}
       <li><a href={getNormVersionPdfPath(norm.meta.slug, version.versionId)} type="application/pdf">Fassung als PDF</a> <span class="r-muted">· Portalfassung mit Vollzitat, keine amtliche Verkündung</span></li>
     </ul>

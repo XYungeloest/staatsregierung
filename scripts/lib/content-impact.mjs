@@ -205,9 +205,9 @@ export function analyzeImpact(model, { publication, norm }) {
       }
     }
     for (const rel of relations.get(act) ?? []) {
-      if (!['amends', 'repeals', 'enacts'].includes(rel.kind)) continue;
+      if (!['amends', 'corrects', 'repeals', 'enacts'].includes(rel.kind)) continue;
       const target = rel.norm.meta.slug;
-      const kind = { amends: 'amendment', repeals: 'repeal', enacts: 'initial' }[rel.kind];
+      const kind = { amends: 'amendment', corrects: 'notice', repeals: 'repeal', enacts: 'initial' }[rel.kind];
       const index = rel.norm.history.entries.findIndex((h) => h.relatedNorm === act && h.type === kind
         && (!rel.date || h.date === rel.date) && (!rel.resultingVersionId || h.affectingVersionId === rel.resultingVersionId));
       let evidence;

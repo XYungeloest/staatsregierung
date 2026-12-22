@@ -2,6 +2,7 @@
 import { haushaltsplan, planUrl } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import LawLayout from '../../../../layouts/LawLayout.astro';
 import NormBody from '../../../../components/norms/NormBody.astro';
+import NormClarifications from '../../../../components/norms/NormClarifications.astro';
 import NormHead from '../../../../components/norms/NormHead.astro';
 import NormOutline from '../../../../components/norms/NormOutline.astro';
 import NormOutlineSheet from '../../../../components/norms/NormOutlineSheet.astro';
@@ -30,7 +31,7 @@ if (!norm || !version) return Astro.rewrite('/404');
 const view = await loadNormView(store, norm, version);
 if (!view) return Astro.rewrite('/404');
 const { derived, fullCitation, publicationReference, publication, amendmentLabels, nextFutureReference, changeMarks } = view;
-const model = buildNormHeadModel(norm, version, { origin: derived.origin, publicationReference, amendmentLabels, nextFutureReference });
+const model = buildNormHeadModel(norm, version, { origin: derived.origin, amendmentReference: view.amendmentReference, amendmentLabels, nextFutureReference });
 const changes = changeMarks ? { marks: changeMarks.marks, validFrom: changeMarks.validFrom, compareHref: getNormCompareSelectionUrl(norm.meta.slug, changeMarks.previousVersionId, version.versionId), historyHref: `${getNormHistoryUrl(norm.meta.slug)}#historieneintraege` } : undefined;
 const temporalKind = classifyNormVersion(norm, version);
 // Artikel, die ein eigenes Gesetz einführen, verweisen auf dessen Stammeintrag statt es zu zitieren.
@@ -70,12 +71,13 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600'
     <article class="norm-document" id="normtext" data-visual-section="norm-text" aria-labelledby="normtext-title" data-affected-url={`${getNormUrl(norm.meta.slug)}betroffen.json`} data-compare-base={getNormCompareUrl(norm.meta.slug)} data-history-url={`${getNormHistoryUrl(norm.meta.slug)}#historieneintraege`}>
       <h2 id="normtext-title" class="visually-hidden">{temporalKind === 'future' ? 'Künftiger Normtext' : temporalKind === 'historical' ? 'Historischer Normtext' : 'Veröffentlichter Normtext'}</h2>
       {changeNote ? <p class="norm-document__lead">{changeNote}</p> : null}
+      <NormClarifications notes={view.clarifications} />
       <div class="norm-body">
         <NormBody planUrl={norm.meta.slug === haushaltsplan.normSlug ? planUrl : undefined} blocks={presented.body} anchorMap={anchorMap} references={derived.textReferences} changes={changes} enactedLinks={presented.links} />
       </div>
     </article>
 
-    <NormAside immutableLink norm={norm} version={version} origin={derived.origin} fullCitation={fullCitation} publicationReference={publicationReference} publication={publication} />
+    <NormAside immutableLink norm={norm} version={version} origin={derived.origin} fullCitation={fullCitation} publicationReference={publicationReference} publication={publication} amendmentSources={view.amendmentSources} />
   </div>
 
   <script>import '../../../../scripts/norm-page.ts';</script>

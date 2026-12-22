@@ -135,11 +135,30 @@
         {
           "label": "Bereits besetzte Stellen",
           "value": "Auch sie werden geprüft. Die Behörde beurteilt die Aufgaben der Stelle. Die Prüfung allein beendet kein bestehendes Beamtenverhältnis."
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "beihilfe",
+      "title": "Wie hoch ist die Belastungsgrenze bei der Beihilfe?",
+      "intro": "Ab 1. Januar 2027 richtet sich die jährliche Belastungsgrenze danach, welche Bezüge Sie erhalten.",
+      "items": [
+        {
+          "label": "Aktive Beamt:innen",
+          "value": "Die Grenze beträgt 2 Prozent der jährlichen Bruttodienstbezüge."
         },
         {
-          "label": "Belastungsgrenze bei der Beihilfe ab 2027",
-          "value": "Für aktive Beamt:innen beträgt die jährliche Grenze 2 Prozent der Bruttodienstbezüge. Für beihilfeberechtigte Versorgungsempfänger:innen gilt eine Grenze von 1,5 Prozent der jährlichen Bruttoversorgungsbezüge. Das schließt beihilfeberechtigte Hinterbliebene mit Versorgungsbezügen ein."
-        },
+          "label": "Beihilfeberechtigte Versorgungsempfänger:innen",
+          "value": "Es gelten 1,5 Prozent der jährlichen Bruttoversorgungsbezüge. Das schließt beihilfeberechtigte Hinterbliebene mit Versorgungsbezügen ein."
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "besoldungsstufe",
+      "title": "Welche Besoldungsstufe gilt in der Besoldungsordnung A?",
+      "items": [
         {
           "label": "Besoldungsordnung A",
           "value": "Es zählt die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Ab 1. Januar 2027 entfallen alle weiteren zeitabhängigen Stufenaufstiege. Das gilt auch, wenn Ihr nächster Aufstieg erst später vorgesehen war."

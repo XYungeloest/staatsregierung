@@ -47,14 +47,14 @@ const defaultFrom = versions.find((version) => version.versionId === defaultFrom
 const headerVersion = getCurrentVersion(norm);
 const view = await loadNormView(store, norm, headerVersion);
 if (!view) return Astro.rewrite('/404');
-const { derived, fullCitation, publicationReference, amendmentLabels, nextFutureReference } = view;
+const { derived, fullCitation, amendmentLabels, nextFutureReference } = view;
 // Wie die Fassungsseiten: eingeführte Gesetze erscheinen mit ihrer Bezeichnung statt als Zitat.
 const [comparedFrom, comparedTo] = presentEnactedVersions([defaultFrom, defaultTo], enactedNormReferences(derived.relations));
 const defaultComparison = buildVersionComparison(comparedFrom, comparedTo);
 const defaultProvisions = defaultComparison.provisions;
 const defaultUnitKind = getNormUnitKind([...comparedFrom.body, ...comparedTo.body]);
 Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
-const model = buildNormHeadModel(norm, headerVersion, { origin: derived.origin, publicationReference, amendmentLabels, nextFutureReference });
+const model = buildNormHeadModel(norm, headerVersion, { origin: derived.origin, amendmentReference: view.amendmentReference, amendmentLabels, nextFutureReference });
 const currentIdentity = getNormVersionIdentity(norm, headerVersion);
 const normTitle = toDisplayText(currentIdentity.title);
 const normShortTitle = toDisplayText(currentIdentity.shortTitle || currentIdentity.title);

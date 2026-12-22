@@ -99,17 +99,12 @@
     {
       "type": "facts",
       "id": "handel",
-      "title": "Nahversorgung und Fresswürfel",
+      "title": "Nahversorgung und Handel",
       "items": [
         {
           "label": "Handelsorganisation Ost",
           "value": "Gesetzlicher Versorgungsauftrag",
           "note": "Seit dem 15. Oktober 2026 regelt das Handelsorganisationsgesetz die Nahversorgung. Seit dem 15. Dezember umfasst der Auftrag auch ein flächendeckendes, preisgünstiges Angebot an zubereiteten Speisen und Getränken."
-        },
-        {
-          "label": "Fresswürfel",
-          "value": "Die Gastronomiemarke der HO",
-          "note": "Die HO hat Marcus Würfel aus 15 Ideen als Maskottchen ausgewählt und am 18. November vorgestellt. Das Ergebnis des Wettbewerbs sagt noch nichts über die Eröffnung einzelner Gaststätten aus. Der Auftrag gilt für alle Bezirke. Wie viele Gaststätten es in einem Bezirk geben soll, ist nicht festgelegt."
         },
         {
           "label": "Systemgastronomie",
@@ -118,6 +113,19 @@
         }
       ],
       "intro": "Der letzte Laden schließt. Wann fährt der Bus vom nächsten Markt zurück? Wenn er schon vor Ladenöffnung abfährt, sagt die Entfernung zum Markt wenig aus. Nennen Sie in Ihrem Hinweis auch Wartezeiten und Fußwege mit den Einkäufen."
+    },
+    {
+      "type": "facts",
+      "id": "fresswuerfel",
+      "title": "Was bedeutet der Auftrag für Fresswürfel in meinem Bezirk?",
+      "intro": "Der Auftrag der HO Gastronomie GmbH gilt für alle Bezirke. Wie viele Gaststätten es in einem Bezirk geben soll, ist nicht festgelegt. Aus dem Auftrag lässt sich kein Standort oder Eröffnungstermin ableiten.",
+      "items": [
+        {
+          "label": "Fresswürfel",
+          "value": "Die Gastronomiemarke der HO",
+          "note": "Die HO hat Marcus Würfel aus 15 Ideen als Maskottchen ausgewählt und am 18. November vorgestellt. Das Ergebnis des Wettbewerbs sagt noch nichts über die Eröffnung einzelner Gaststätten aus."
+        }
+      ]
     },
     {
       "type": "facts",

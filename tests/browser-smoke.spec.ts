@@ -1844,6 +1844,30 @@ siteTest(['law'])('Ausgabeseiten lassen die verknüpfte Fassung auch mobil öffn
   await expect(page.locator('main h1')).toBeVisible();
 });
 
+siteTest(['law'])('Das Protokoll verknüpft Verkündungsdatum und Ausgabe in der Zeile des jeweiligen Rechtsakts', async ({ page, request }) => {
+  const { publications } = await publicationIndex(request);
+  // Die Quelle unabhängig vom Protokoll über die Beziehung auf der Ausgabenseite ermitteln.
+  for (const issue of publications.slice(0, 20)) {
+    const path = `/verkuendungen/${issue.slug}/`;
+    await page.goto(lawUrl(path));
+    const links = await page.locator('.r-issue__table tbody tr').evaluateAll((rows) => rows.map((row) => ({
+      act: row.querySelector('td:last-child a')?.getAttribute('href'),
+      target: row.querySelector('td:nth-child(2) a')?.getAttribute('href'),
+    })));
+    for (const { act, target } of links) {
+      if (!act?.startsWith('/norm/') || !target?.startsWith('/norm/')) continue;
+      await page.goto(lawUrl(target + 'history/'));
+      const row = page.locator('.norm-protocol tbody tr').filter({ has: page.locator(`a[href="${act}"]`) }).first();
+      if (!await row.count()) continue; // Metadaten ohne eigene Verlaufszeile
+      await expect(row.locator('td:nth-child(2) time')).toHaveAttribute('datetime', issue.date);
+      await expect(row.locator('a[href^="/verkuendungen/"]')).toHaveAttribute('href', path);
+      await expect(row.locator('a[href^="/verkuendungen/"]')).toContainText(issue.issue);
+      return;
+    }
+  }
+  throw new Error('Keine verknüpfte Änderung im Prüfbestand gefunden.');
+});
+
 siteTest(['law'])('Förderrichtlinien sind nach Förderbereichen gegliedert und über Sprungziele erreichbar', async ({ page }) => {
   await page.goto(lawUrl('/foerderrichtlinien/'));
   const sections = page.locator('[data-funding-section]');

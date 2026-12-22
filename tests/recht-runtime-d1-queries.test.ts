@@ -214,7 +214,7 @@ test('Aktuelle Änderungen der Startseite: je Norm ein Ereignis über eine Fenst
   await store.listChanges({ changeTypes: ['initial', 'amendment', 'repeal'], until: '2026-09-04', order: 'desc', limit: 12, distinctNorms: true });
   await store.listChanges({ changeTypes: ['initial', 'amendment', 'repeal'], after: '2026-09-04', order: 'asc', limit: 12, distinctNorms: true });
   const [latest, upcoming] = log.filter((query) => query.sql.includes('FROM law_norm_history h'));
-  const effect = "CASE WHEN h.change_type = 'initial' THEN n.effective_date ELSE h.change_date END";
+  const effect = "CASE WHEN h.change_type = 'initial' AND n.type = 'berichtigung' THEN n.publication_date WHEN h.change_type = 'initial' THEN n.effective_date ELSE h.change_date END";
   assert.ok(latest.sql.includes(`row_number() OVER (PARTITION BY h.norm_id ORDER BY ${effect} DESC`));
   assert.ok(latest.sql.includes(`${effect} <= ?`));
   assert.ok(latest.sql.includes('WHERE rn = 1 ORDER BY change_date DESC, sort_title, slug LIMIT ?'));
@@ -230,10 +230,12 @@ test('SQL des Änderungsdienstes nennt bei gleichzeitiger Erstgeltung und Änder
   const sql = new DatabaseSync(':memory:');
   try {
     sql.exec(`
-      CREATE TABLE law_norms(id, slug, title, short_title, type, origin_kind, sort_title, effective_date);
+      CREATE TABLE law_norms(id, slug, title, short_title, type, origin_kind, sort_title, effective_date, publication_date);
       CREATE TABLE law_norm_history(norm_id, entry_index, change_date, change_type, title, citation, note, affecting_version_id, related_norm);
-      INSERT INTO law_norms VALUES (1, 'beispiel', 'Beispiel', '', 'gesetz', NULL, 'b', '2031-01-01');
+      INSERT INTO law_norms VALUES (1, 'beispiel', 'Beispiel', '', 'gesetz', NULL, 'b', '2031-01-01', '2030-11-13'),
+        (2, 'korrektur', 'Berichtigung', '', 'berichtigung', NULL, 'k', NULL, '2030-12-03');
       INSERT INTO law_norm_history VALUES
+        (2, 0, '2030-12-01', 'initial', 'Berichtigung', 'Korrekturbeleg', NULL, '2030-12-03', NULL),
         (1, 0, '2030-11-13', 'initial', 'Verkündung', 'Erstbeleg', NULL, '2031-01-01', NULL),
         (1, 1, '2031-01-01', 'amendment', 'Änderung', 'Änderungsbeleg', NULL, '2031-01-01', 'aenderung'),
         (1, 2, '2031-04-01', 'amendment', 'Folgefassung', 'Folgebeleg', NULL, '2031-04-01', 'folge');
@@ -243,7 +245,8 @@ test('SQL des Änderungsdienstes nennt bei gleichzeitiger Erstgeltung und Änder
     await store.listChanges({ ...query, until: '2031-01-01', order: 'desc' });
     await store.listChanges({ ...query, until: '2031-04-01', order: 'desc' });
     assert.deepEqual(log.map((q) => sql.prepare(q.sql).all(...q.params as SQLInputValue[]).map((r) => r.citation)),
-      [['Erstbeleg'], ['Erstbeleg'], ['Folgebeleg']]);
+      [['Erstbeleg'], ['Erstbeleg', 'Korrekturbeleg'], ['Folgebeleg', 'Korrekturbeleg']]);
+    assert.equal(sql.prepare(log[1].sql).all(...log[1].params as SQLInputValue[])[1].change_date, '2030-12-03');
   } finally {
     sql.close();
   }
@@ -452,4 +455,12 @@ test('Buchstabengruppen, Stichwortindex und Herkunftszähler lesen nur Aggregat-
   assert.match(joinQuery.sql, /WHERE k\.index_letter = \? AND k\.kind IN \(\?, \?\) AND lower\(k\.keyword\) LIKE \? ESCAPE '\\' AND k\.keyword BETWEEN \? AND \? ORDER BY k\.keyword/u);
   assert.deepEqual(joinQuery.params, ['A', 'abbr', 'short-title', '%abg%', 'Abgaben', 'Abgaben'], 'höchstens sechs Parameter, unabhängig von der Seitengröße (D1-Grenze 100)');
   assert.ok(log.every((query) => !loadsCorpus(query)));
+});
+
+test('Quellen langer Historien werden gebündelt und ohne Normkörper abgefragt', async () => {
+  const { db, log } = recordingDatabase();
+  const related = Array.from({ length: 205 }, (_, i) => 'beleg-' + i);
+  await createD1NormStore(db).getVersionSources('stamm', [...related, ...related]);
+  assert.equal(log.length, 3);
+  assert.ok(log.every((query) => query.params.length <= 100 && !loadsCorpus(query)));
 });

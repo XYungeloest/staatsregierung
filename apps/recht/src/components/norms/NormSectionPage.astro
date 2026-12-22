@@ -18,7 +18,7 @@ interface Props {
 }
 const { data: { norm, version, view }, section, versionId } = Astro.props;
 const { derived, fullCitation, publicationReference, publication, amendmentLabels, nextFutureReference } = view;
-const model = buildNormHeadModel(norm, version, { origin: derived.origin, publicationReference, amendmentLabels, nextFutureReference });
+const model = buildNormHeadModel(norm, version, { origin: derived.origin, amendmentReference: view.amendmentReference, amendmentLabels, nextFutureReference });
 const identity = getNormVersionIdentity(norm, version);
 const label = toDisplayText(identity.shortTitle || identity.title);
 const sectionLabel = section === 'facts' ? 'Vorschriftendaten' : 'Rechtsbeziehungen';

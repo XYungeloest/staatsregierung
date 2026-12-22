@@ -294,6 +294,15 @@ export interface SearchCandidate {
   units: SearchUnitRow[];
 }
 
+export interface VersionSource {
+  versionId: string;
+  type: NormType;
+  fullCitation?: string;
+  reference?: NormPublicationReference;
+}
+
+export type VersionSources = Map<string, VersionSource[]>;
+
 export interface NormStore {
   readonly kind: 'd1' | 'files';
   /** Übersichtszeilen; Filter laufen als SQL (Typ, Status, Sachgebiet). Liest nur law_norms(+aktuelle Fassungszeile). */
@@ -333,6 +342,8 @@ export interface NormStore {
   getNorm(slug: string, bodies?: BodySelection): Promise<NormRecord | null>;
   getDerived(slug: string): Promise<NormDerivedData | null>;
   getFullCitation(slug: string, versionId: string): Promise<string | undefined>;
+  /** Vollzitate der Vorschrift und Belege der zugehörigen Rechtsakte, ohne Normkörper. */
+  getVersionSources(slug: string, related: string[]): Promise<VersionSources>;
   getPublicationReference(slug: string, versionId: string): Promise<NormPublicationReference | undefined>;
   /** Verkündungen, neueste zuerst (nur law_publications; lädt keine Normen); optional begrenzt. */
   listPublications(options?: { limit?: number }): Promise<Verkuendung[]>;
@@ -1052,10 +1063,10 @@ export function createD1NormStore(db: D1Database): NormStore {
     },
     async listChanges({ changeTypes, until, after, order, limit, distinctNorms = false }) {
       if (changeTypes.length === 0 || limit <= 0) return [];
-      // Die Historie datiert den Verkündungsakt. Im Änderungsdienst zählt bei der
-      // Erstfassung allein der belegte Geltungsbeginn, auch bei einer Teilgeltung.
+      // Bei einer Berichtigung zählt die Veröffentlichung, sonst bei der
+      // Erstfassung der belegte Geltungsbeginn, auch bei einer Teilgeltung.
       const effectDate = changeTypes.includes('initial')
-        ? "CASE WHEN h.change_type = 'initial' THEN n.effective_date ELSE h.change_date END" : 'h.change_date';
+        ? "CASE WHEN h.change_type = 'initial' AND n.type = 'berichtigung' THEN n.publication_date WHEN h.change_type = 'initial' THEN n.effective_date ELSE h.change_date END" : 'h.change_date';
       const conditions = [`h.change_type IN (${changeTypes.map(() => '?').join(', ')})`, `${effectDate} IS NOT NULL`];
       const params: unknown[] = [...changeTypes];
       if (until) {
@@ -1179,6 +1190,25 @@ export function createD1NormStore(db: D1Database): NormStore {
     async getFullCitation(slug, versionId) {
       const row = await db.prepare('SELECT v.full_citation FROM law_versions v JOIN law_norms n ON n.id = v.norm_id WHERE n.slug = ? AND v.version_id = ?').bind(slug, versionId).first<{ full_citation: string | null }>();
       return row?.full_citation ?? undefined;
+    },
+    async getVersionSources(slug, related) {
+      const sources: VersionSources = new Map();
+      for (const chunk of chunked([...new Set([slug, ...related])], 80)) {
+        const rows = await db.prepare(`SELECT n.slug, n.type, v.version_id, v.publication_ref_json,
+          CASE WHEN n.slug = ? THEN v.full_citation END AS full_citation
+          FROM law_norms n JOIN law_versions v ON v.norm_id = n.id
+          WHERE n.slug IN (${chunk.map(() => '?').join(', ')}) AND (n.slug = ? OR v.publication_ref_json IS NOT NULL)`)
+          .bind(slug, ...chunk, slug).all<VersionRow & { slug: string; type: NormType }>();
+        for (const row of rows.results) {
+          const entries = sources.get(row.slug) ?? [];
+          entries.push({
+            versionId: row.version_id, type: row.type, fullCitation: row.full_citation ?? undefined,
+            reference: row.publication_ref_json ? JSON.parse(row.publication_ref_json) : undefined,
+          });
+          sources.set(row.slug, entries);
+        }
+      }
+      return sources;
     },
     async getPublicationReference(slug, versionId) {
       const row = await db.prepare('SELECT v.publication_ref_json FROM law_versions v JOIN law_norms n ON n.id = v.norm_id WHERE n.slug = ? AND v.version_id = ?').bind(slug, versionId).first<{ publication_ref_json: string | null }>();
@@ -1499,7 +1529,8 @@ export function createFileNormStore(sources: FileStoreSources): NormStore {
         const originKind = originBySlug.get(record.meta.slug);
         return record.history.entries
           .flatMap((entry) => {
-            const date = entry.type === 'initial' ? record.meta.effectiveDate : entry.date;
+            const date = entry.type !== 'initial' ? entry.date
+              : record.meta.type === 'berichtigung' ? record.meta.publicationDate : record.meta.effectiveDate;
             return date && wanted.has(entry.type) && (!until || date <= until) && (!after || date > after)
               ? [{ ...entry, date }] : [];
           })
@@ -1578,6 +1609,22 @@ export function createFileNormStore(sources: FileStoreSources): NormStore {
       const record = await find(slug);
       const version = record?.versions.find((entry) => entry.versionId === versionId);
       return record && version ? fullCitationFor(record, version, await context()) : undefined;
+    },
+    async getVersionSources(slug, related) {
+      const sources: VersionSources = new Map();
+      const ctx = await context();
+      for (const key of new Set([slug, ...related])) {
+        const record = await find(key);
+        if (!record) continue;
+        const entries = record.versions.flatMap((version) => {
+          const reference = ctx.publicationReferences.get(`${key}:${version.versionId}`);
+          if (key !== slug && !reference) return [];
+          return [{ versionId: version.versionId, type: record.meta.type, reference,
+            fullCitation: key === slug ? fullCitationFor(record, version, ctx) : undefined }];
+        });
+        if (entries.length) sources.set(key, entries);
+      }
+      return sources;
     },
     async getPublicationReference(slug, versionId) {
       return (await context()).publicationReferences.get(`${slug}:${versionId}`);

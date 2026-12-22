@@ -9,7 +9,7 @@ import { referenceDateLabel } from './vocabulary.ts';
 /**
  * Änderungsdienst (P1): drei Spalten der Rechtswirkung – „Neu in Kraft getreten“, „Verkündet,
  * noch nicht in Kraft“, „Außer Kraft getreten“ – aus der D1-Projektion, ohne den Normenbestand zu
- * laden. Startseite und RSS-Feed lesen dieselben Spalten und dieselben Wörter.
+ * laden. Berichtigungen stehen gesondert. Startseite und RSS lesen dieselben Rubriken.
  */
 export const CHANGE_SERVICE_LIMIT = 5;
 // Die Eingabe ist nach Datum und innerhalb des Tages stabil sortiert.
@@ -28,12 +28,12 @@ async function spalte(store: NormStore, query: Omit<ChangeQuery, 'limit' | 'dist
   }
 }
 
-export type ChangeServiceColumnKey = 'current' | 'future' | 'repealed';
+export type ChangeServiceColumnKey = 'current' | 'future' | 'repealed' | 'corrections';
 
 export interface ChangeServiceColumn {
   key: ChangeServiceColumnKey;
   heading: string;
-  tone: 'in-force' | 'future' | 'repealed';
+  tone: 'in-force' | 'future' | 'repealed' | 'notice';
   entries: NormChange[];
   empty: string;
 }
@@ -49,6 +49,7 @@ function isSunset(change: NormChange): boolean {
 }
 
 export function eventLabel(change: NormChange): string {
+  if (change.type === 'berichtigung' && change.changeType === 'initial') return 'Berichtigung veröffentlicht';
   if (isSunset(change)) return 'außer Kraft getreten (Befristung)';
   if (change.changeType === 'repeal') return 'aufgehoben';
   if (change.changeType === 'commencement') return 'weitere Vorschriften in Kraft';
@@ -56,6 +57,7 @@ export function eventLabel(change: NormChange): string {
 }
 
 export function futureEventLabel(change: NormChange): string {
+  if (change.type === 'berichtigung' && change.changeType === 'initial') return 'Berichtigung wird veröffentlicht';
   if (isSunset(change)) return 'tritt außer Kraft (Befristung)';
   if (change.changeType === 'repeal') return 'tritt außer Kraft';
   if (change.changeType === 'commencement') return 'weitere Vorschriften treten in Kraft';
@@ -90,11 +92,18 @@ export async function loadChangeService(store: NormStore, referenceDate: string 
     // Außer Kraft getreten: Aufhebungen bis zum Stichtag.
     spalte(store, { changeTypes: ['repeal'], until: referenceDate, order: 'desc' }),
   ]);
-  return [
-    { key: 'current', heading: 'Neu in Kraft getreten', tone: 'in-force', entries: inForce, empty: 'Im Bestand ist keine neu in Kraft getretene Vorschrift verzeichnet.' },
+  // Die Tagesauswahl bleibt erhalten. Deklaratorische Veröffentlichungen stehen
+  // separat und behalten im Feed die Kennung des ursprünglichen Eintrags.
+  const corrections = inForce.filter((row) => row.type === 'berichtigung' && row.changeType === 'initial');
+  const columns: ChangeServiceColumn[] = [
+    { key: 'current', heading: 'Neu in Kraft getreten', tone: 'in-force', entries: inForce.filter((row) => !corrections.includes(row)), empty: 'Im Bestand ist keine neu in Kraft getretene Vorschrift verzeichnet.' },
     { key: 'future', heading: 'Verkündet, noch nicht in Kraft', tone: 'future', entries: future, empty: 'Derzeit ist keine künftige Änderung verkündet.' },
     { key: 'repealed', heading: 'Außer Kraft getreten', tone: 'repealed', entries: repealed, empty: 'Im Bestand ist keine Aufhebung verzeichnet.' },
   ];
+  if (corrections.length) columns.push({
+    key: 'corrections', heading: 'Berichtigungen', tone: 'notice', entries: corrections, empty: '',
+  });
+  return columns;
 }
 
 function escapeXml(value: string): string {
@@ -120,7 +129,9 @@ export function buildChangeFeed(columns: ChangeServiceColumn[], options: { baseU
   const absolute = (path: string): string => new URL(path, options.baseUrl).toString();
   const items = columns.flatMap((column) => ganzeTage(column.entries).map((change) => {
     const link = absolute(getNormHistoryUrl(change.slug));
-    const title = `${toDisplayText(change.normShortTitle || change.normTitle)} ${columnEventLabel(column.key, change)}`;
+    const name = toDisplayText(change.normShortTitle || change.normTitle);
+    const event = columnEventLabel(column.key, change);
+    const title = column.key === 'corrections' ? `${name} – ${event}` : `${name} ${event}`;
     return [
       '<item>',
       `<title>${escapeXml(title)}</title>`,
