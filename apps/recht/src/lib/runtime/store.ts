@@ -503,8 +503,8 @@ export function candidateFilterSql(query: SearchCandidateQuery): { sql: string; 
   }
   const plan = query.plan;
   if (plan?.datedAbbreviation) {
-    clauses.push(' AND n.abbr = ? COLLATE NOCASE');
-    params.push(plan.datedAbbreviation);
+    clauses.push(' AND (n.abbr = ? COLLATE NOCASE OR n.short_title = ? COLLATE NOCASE OR n.title = ? COLLATE NOCASE)');
+    params.push(plan.datedAbbreviation, plan.datedAbbreviation, plan.datedAbbreviation);
   }
   if (plan) {
     // Dokumentweite UND-Verknüpfung: jede Begriffsgruppe und jede Wortfolge muss in derselben

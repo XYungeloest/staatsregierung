@@ -2572,13 +2572,21 @@ siteTest(['law'])('Restpunkte Richtung E: der Änderungsdienst hat einen RSS-Fee
   expect(response.headers()['content-type']).toMatch(/application\/rss\+xml/u);
   const xml = await response.text();
   expect(xml).toMatch(/^<\?xml version="1\.0" encoding="UTF-8"\?>\n<rss version="2\.0"/u);
-  const changes = page.locator('[data-law-change-list] [data-law-change]:visible');
+  const changes = page.locator('[data-law-change-list] [data-law-change]');
   expect((xml.match(/<item>/gu) ?? []).length).toBe(await changes.count());
   const ids = [...xml.matchAll(/<guid[^>]*>([^<]+)/gu)].map((match) => match[1]);
   expect(new Set(ids).size).toBe(await changes.count());
   for (const list of await page.locator('[data-law-change-list]').all()) {
     const dates = await list.locator('time').evaluateAll((times) => times.map((time) => time.dateTime));
     for (const date of dates.slice(5)) expect(date).toBe(dates[4]);
+    const more = list.locator('li[id]');
+    if (await more.count()) {
+      const link = page.locator('a[href="#' + await more.getAttribute('id') + '"]');
+      await expect(link).toContainText(String(dates.length - 5) + ' weitere');
+      await link.press('Enter');
+      await expect(more).toBeFocused();
+      await expect(list.locator('li:visible')).toHaveCount(dates.length);
+    }
   }
   expect((xml.match(/<item>/gu) ?? []).length).toBeGreaterThan(0);
   for (const [, date] of xml.matchAll(/<pubDate>([^<]+)<\/pubDate>/gu)) expect(date).toMatch(/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/u);

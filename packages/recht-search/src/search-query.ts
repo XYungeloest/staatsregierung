@@ -782,7 +782,8 @@ function evaluateDocument(
     ignoreVersionScope: Boolean(publicationSlug && state.versionScopeExplicit !== true),
   })) return undefined;
   const code = datedAbbreviation(query.raw);
-  if (code && code.toLowerCase() !== documentEntry.abbr?.toLowerCase()) return undefined;
+  if (code && ![documentEntry.abbr, documentEntry.shortTitle, documentEntry.title]
+    .some((value) => value?.toLowerCase() === code.toLowerCase())) return undefined;
   if (query.hasPublicationReference && !publicationSlug) return undefined;
   if (publicationSlug && documentEntry.publicationSlug !== publicationSlug) return undefined;
 

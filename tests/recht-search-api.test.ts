@@ -99,7 +99,7 @@ test('Freie Fundstellen sind verbindliche Bedingungen vor Zählung und Paginieru
 test('Vollständiges Jahreskürzel verhindert ältere Ausgaben mit demselben Präfix', () => {
   const plan = buildSearchQueryPlan(searchState({ q: 'TstG 2090/2091' }));
   const filter = candidateFilterSql({ match: buildFtsMatch(plan), plan, limit: 1, offset: 0 });
-  assert.match(filter.sql, /AND n\.abbr = \? COLLATE NOCASE/u);
+  assert.match(filter.sql, /AND \(n\.abbr = \? COLLATE NOCASE OR n\.short_title = \? COLLATE NOCASE/u);
   assert.ok(filter.params.includes('TstG 2090/2091'));
   assert.equal(buildSearchQueryPlan(searchState({ q: 'TstG' })).datedAbbreviation, undefined);
 });

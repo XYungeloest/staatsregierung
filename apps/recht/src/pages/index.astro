@@ -23,7 +23,7 @@ import {
 } from '@ostrecht/shared/lib/norms/index.ts';
 import type { NormType } from '@ostrecht/shared/lib/norms/schema.ts';
 import { getNormStore } from '../lib/runtime/context.ts';
-import { CHANGE_FEED_PATH, changeDetail, columnEventLabel, loadChangeService } from '../lib/change-service.ts';
+import { CHANGE_FEED_PATH, CHANGE_SERVICE_LIMIT, changeDetail, columnEventLabel, loadChangeService } from '../lib/change-service.ts';
 import { formatCount, formatNormCount } from '../lib/counts.ts';
 import { referenceDateLabel } from '../lib/vocabulary.ts';
 import { formatShortDate } from '../lib/dates.ts';
@@ -134,9 +134,11 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
           <section class="r-home-changes__column" data-visual-section={column.key === 'current' ? 'law-latest-status' : column.key === 'future' ? 'law-future-changes' : 'law-repealed'}>
             <h3 class:list={['r-h3', 'r-home-changes__heading', `r-home-changes__heading--${column.tone}`]}>{column.heading}</h3>
             <ol class="r-home-changes__list" data-law-change-list={column.key} data-law-current-change-list={column.key === 'current' ? '' : undefined} data-law-future-change-list={column.key === 'future' ? '' : undefined}>
-              {column.entries.map((change) => (
+              {column.entries.map((change, index) => (
                 <li
                   data-law-change
+                  id={index === CHANGE_SERVICE_LIMIT ? 'weitere-' + column.key : undefined}
+                  tabindex={index === CHANGE_SERVICE_LIMIT ? -1 : undefined}
                   data-effective-date={change.date}
                   data-change-type={change.changeType}
                 >
@@ -149,6 +151,11 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
                 </li>
               ))}
             </ol>
+            {column.entries.length > CHANGE_SERVICE_LIMIT && (
+              <a class="r-home-changes__more" href={'#weitere-' + column.key}>
+                {column.entries.length - CHANGE_SERVICE_LIMIT} weitere {column.entries.length === CHANGE_SERVICE_LIMIT + 1 ? 'Änderung' : 'Änderungen'} vom {formatShortDate(column.entries[CHANGE_SERVICE_LIMIT].date)}
+              </a>
+            )}
             <p class="r-meta r-home-changes__empty" data-law-change-empty hidden={column.entries.length > 0}>{column.empty}</p>
           </section>
         ))}
