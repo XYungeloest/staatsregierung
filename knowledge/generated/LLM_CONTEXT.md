@@ -2,7 +2,7 @@
 
 > Diese Datei ist ein generierter Überblick. Für rechtliche Detailfragen sind die verknüpften Primärquellen und Normfassungen maßgeblich.
 
-**Redaktioneller Stand:** 2026-12-21
+**Redaktioneller Stand:** 2026-12-22
 
 ## Quellenregeln
 
@@ -110,11 +110,11 @@ Aus der Planungsagenda: Perspektivplan Ost 2040 (programme), Weitere Windenergie
 
 Seit dem 14. November 2026 gelten die Terrorismusabwehr-Novelle und § 3 Absatz 2 des KRITIS-Gesetzes. Am 1. Dezember traten die Neufassung des Polizeivollzugsdienstgesetzes, die Organisation der Volkspolizei neben der Kasernierten Grenzpolizei und die Vorschriften zur Fortführung der Beschwerdestelle in Kraft. Das Landesamt für Staatsschutz tritt am 1. Januar 2027 die Rechtsnachfolge des Landesamtes für Verfassungsschutz an. Dann gelten auch die übrigen KRITIS-Vorschriften und der Großteil der weiteren Sicherheitsreform. Am 16. Dezember 2026 wurden die Ostdeutsche KRITIS-Verordnung, die ab 17. Dezember 2026 kritische Infrastrukturen nach Anlagenarten und Schwellenwerten bestimmt, und die Volkspolizei-Erreichbarkeitsverordnung, die ab 1. Januar 2027 Mindeststandards der Erreichbarkeit der Volkspolizei festlegt, verkündet. Ab 17. Dezember 2026 sind die kriminalistisch ausgebildeten Beschäftigten des Ermittlungsdienstes der unabhängigen Polizei-Beschwerde- und Ermittlungsstelle nach Maßgabe der Beschwerdestellen-Ermittlungspersonenverordnung Ermittlungspersonen der Staatsanwaltschaft; die Staatsanwaltschaften beauftragen sie in den Fällen des § 9 Absatz 1 des Polizeibeschwerdestellengesetzes vorrangig. Die Erstbestimmung vom 17. Dezember 2026 zieht keine Betreiberpflichten vor. Die §§ 4 bis 14 OstKRITISG gelten ab 1. Januar 2027. Ab dann führt die Zentrale KRITIS-Stelle das nicht öffentliche Register. Die ersten Registrierungsangaben sind bis 17. März 2027 zu übermitteln. Die erste regelmäßige Neubewertung erfolgt am 1. April 2027. Für den bis Ende 2026 bestimmten Bestand sind Risikoanalyse und Resilienzplan bis 30. Juni 2027 zu erstellen. Die Staatsprotokollordnung und die Verwaltungsvorschrift über den Ehren- und Musikdienst sind bekannt gemacht. Ab 22. Dezember ist Vorbereitung zulässig. Die Verordnung für den regulären Dienst ist noch nicht belegt.
 
-- 2026-12-22 · Haushaltsbegleitgesetz 2027/2028 – Verkündung (Haupttermin, Teilgeltung im Ereigniseintrag).
-- 2026-12-22 · Gesellschafts- und Wirtschaftsplangesetz 2027–2031 – Verkündung (Haupttermin, Teilgeltung im Ereigniseintrag).
-- 2026-12-22 · Dienstrechtliches Begleitgesetz 2027/2028 – Verkündung (Haupttermin, Teilgeltung im Ereigniseintrag).
-- 2026-12-22 · Staatsprotokollordnung – Bekanntmachung (Haupttermin, Teilgeltung im Ereigniseintrag).
-- 2026-12-22 · VwV Ehren- und Musikdienst – Bekanntmachung (Haupttermin, Teilgeltung im Ereigniseintrag).
+- 2026-12-23 · Bezirksfinanzausgleichsverordnung – Verkündung (Haupttermin, Teilgeltung im Ereigniseintrag).
+- 2027-01-01 · Kostenfreie Kindheit, Teilhabepass und Sozialpass Ost: Gesetzgebung verkündet (Haupttermin, Teilgeltung im Ereigniseintrag).
+- 2027-01-01 · Reform der Polizeiausbildung: Gesetzgebung verkündet (Haupttermin, Teilgeltung im Ereigniseintrag).
+- 2027-01-01 · Digitalisierung der Volkspolizei: Gesetzgebung verkündet (Haupttermin, Teilgeltung im Ereigniseintrag).
+- 2027-01-01 · Sicherheitsarchitektur und Krisenbewältigung: Gesetzgebung verkündet (Haupttermin, Teilgeltung im Ereigniseintrag).
 
 ## Prioritäre Vollzugsaufträge
 
