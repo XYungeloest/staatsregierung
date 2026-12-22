@@ -250,7 +250,8 @@ function initCareerFilterModule(): void {
     let visibleCount = 0;
 
     for (const card of cards) {
-      const matchesQuery = !query || String(card.getAttribute('data-search') ?? '').includes(query);
+      const text = card.dataset.search ?? '';
+      const matchesQuery = !query || (query.length <= 2 ? text.split(/[^\p{L}\p{N}]+/u).includes(query) : text.includes(query));
       const matchesRessort = !ressort || card.getAttribute('data-ressort') === ressort;
       const matchesStandort = !standort || card.getAttribute('data-standort') === standort;
       const matchesEmployment =
@@ -264,7 +265,7 @@ function initCareerFilterModule(): void {
     }
 
     if (countNode) {
-      countNode.textContent = `${visibleCount} Stellenangebote sichtbar`;
+      countNode.textContent = `${visibleCount} ${visibleCount === 1 ? 'Stellenangebot' : 'Stellenangebote'} sichtbar`;
     }
 
     if (emptyNode) {
@@ -272,9 +273,24 @@ function initCareerFilterModule(): void {
     }
   };
 
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
-  update();
+  // Der Verlaufseintrag gehört zu dieser Kombination, auch wenn der Browser nur
+  // einzelne Formularfelder wiederherstellt. Keine zusätzlichen Zurück-Schritte.
+  const restore = () => {
+    const saved = history.state?.careerFilter;
+    if (saved) {
+      for (const field of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')) {
+        if (typeof saved[field.name] === 'string') field.value = saved[field.name];
+      }
+    }
+    update();
+  };
+  form.addEventListener('input', () => {
+    history.replaceState({ ...history.state, careerFilter: Object.fromEntries(new FormData(form)) }, '');
+    update();
+  });
+  // Die native Formularwiederherstellung kann erst nach pageshow erfolgen.
+  window.addEventListener('pageshow', () => requestAnimationFrame(restore));
+  restore();
 }
 
 function initPressReleaseFilterModule(): void {

@@ -42,11 +42,11 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
             <label class="search-field"><span>Beschäftigungsart</span><select name="employmentType"><option value="">Alle Arten</option>{employmentTypes.map((entry) => <option value={entry}>{entry}</option>)}</select></label>
           </div>
         </form>
-        <p class="search-feedback" id="career-filter-count" role="status" aria-live="polite">{offers.length} Stellenangebote sichtbar</p>
+        <p class="search-feedback" id="career-filter-count" role="status" aria-live="polite">{offers.length} {offers.length === 1 ? 'Stellenangebot' : 'Stellenangebote'} sichtbar</p>
         <p class="search-feedback search-feedback--warning" id="career-filter-empty" hidden>Für diese Auswahl wurden keine Stellenangebote gefunden.</p>
         <div class="card-grid card-grid--two" id="career-filter-results">
           {offers.map((offer) => (
-            <div class="job-filter-card" data-ressort={offer.ressort} data-standort={offer.standort} data-employment-type={offer.employmentType} data-search={`${offer.title} ${offer.teaser} ${offer.arbeitsbereich} ${offer.ressort} ${offer.arbeitgeber ?? ''} ${offer.suchbegriffe?.join(' ') ?? ''}`.toLowerCase()}><JobOfferCard offer={offer} /></div>
+            <div class="job-filter-card" data-ressort={offer.ressort} data-standort={offer.standort} data-employment-type={offer.employmentType} data-search={`${offer.title} ${offer.teaser} ${offer.arbeitsbereich} ${offer.standort} ${offer.employmentType} ${offer.ressort} ${offer.arbeitgeber ?? ''} ${offer.suchbegriffe?.join(' ') ?? ''}`.toLowerCase()}><JobOfferCard offer={offer} /></div>
           ))}
         </div>
       </Fragment>

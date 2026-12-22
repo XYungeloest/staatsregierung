@@ -225,6 +225,59 @@ siteTest(['portal'])('Kernnavigation, Suche und Kontaktwegweiser funktionieren',
   await expect(contactSelect).toBeFocused();
 });
 
+for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 }]) {
+  siteTest(['portal'])(`Karrierefilter bleibt bei Zurück und Vorwärts synchron (${viewport.width} px)`, async ({ page }) => {
+    await prepareFunctionalPage(page);
+    await page.setViewportSize(viewport);
+    await page.goto('/service/karriere/');
+    const cards = page.locator('.job-filter-card');
+    const total = await cards.count();
+    if (!total) {
+      await expect(page.locator('#career-filter')).toHaveCount(0);
+      await expect(page.locator('#einblicke')).toBeVisible();
+      await expect(page.locator('#stellenarchiv')).toBeVisible();
+      return;
+    }
+    const visible = page.locator('.job-filter-card:visible');
+    const count = page.locator('#career-filter-count');
+    const query = page.locator('#career-filter input');
+    const selects = page.locator('#career-filter select');
+    const title = await cards.first().locator('h3 a').innerText();
+    const href = await cards.first().locator('h3 a').getAttribute('href');
+    const filters = await cards.first().evaluate((el) => [el.dataset.ressort!, el.dataset.standort!, el.dataset.employmentType!]);
+    const check = async (n: number) => {
+      await expect(visible).toHaveCount(n);
+      await expect(count).toHaveText(n + (n === 1 ? ' Stellenangebot sichtbar' : ' Stellenangebote sichtbar'));
+      await expect(page.locator('#career-filter-empty')).toBeVisible({ visible: n === 0 });
+    };
+    await check(total);
+    await query.fill(title);
+    for (const [i, value] of filters.entries()) await selects.nth(i).selectOption(value);
+    const matches = await visible.count();
+    expect(matches).toBeGreaterThan(0);
+    const open = async () => {
+      await visible.first().locator('h3 a').press('Enter');
+      await expect(page).toHaveURL(new URL(href!, page.url()).href);
+    };
+    await open();
+    for (let turn = 0; turn < 2; turn++) {
+      await page.goBack();
+      await expect(query).toHaveValue(title);
+      for (const [i, value] of filters.entries()) await expect(selects.nth(i)).toHaveValue(value);
+      await check(matches);
+      if (!turn) await page.goForward();
+    }
+    await query.fill('zzzz-kein-stellenangebot');
+    await check(0);
+    await query.fill('');
+    for (const field of await selects.all()) await field.selectOption('');
+    await check(total);
+    await open();
+    await page.goBack();
+    await check(total);
+  });
+}
+
 siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und Gemeindesuche ohne Kartenstart', async ({ page }) => {
   await prepareFunctionalPage(page);
   await page.goto('/kreisreform/');
