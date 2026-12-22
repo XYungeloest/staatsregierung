@@ -552,6 +552,9 @@ function otherVersionsMarkup(hit: SearchHit): string {
 
 /** Leerzustand (P2): Anfrage zitieren, Auswahl nennen, konkrete Auswege. */
 function renderEmptyState(state: NormSearchState): string {
+  if (futureHit) {
+    return '<p><button class="r-link-btn" type="button" data-search-empty-all-versions>Alle Fassungen einbeziehen</button></p>';
+  }
   const active = collectActiveFilters();
   const query = state.q.trim();
   const selection = active.map((entry) => entry.label).join(' · ');
@@ -621,7 +624,7 @@ function sortLabel(state: NormSearchState): string {
 
 /** Überschrift der Trefferliste: die Gesamtzahl steht fest, weil die Suche vollständig zählt. */
 function summaryText(state: NormSearchState): string {
-  if (lastTotal === 0 && futureHit) return 'Keine geltende Fassung. Eine künftige Fassung ist bereits verkündet.';
+  if (lastTotal === 0 && futureHit) return 'Keine Treffer im geltenden Recht. Eine künftige Fassung ist bereits verkündet.';
   if (lastTotal === 0) return 'Keine Treffer für die aktuelle Suchanfrage.';
   const selected = resultScope ?? state.versionScope;
   const scope = selected === 'current' ? 'geltende Fassungen' : selected === 'all' ? 'alle Fassungen' : versionKindLabel(selected, 'many');
@@ -674,8 +677,7 @@ function buildRequestUrl(state: NormSearchState, offset: number): string {
     ['publicationIssue', state.publicationIssue],
     ['publicationPage', state.publicationPage],
   ] as Array<[string, string]>) if (value) params.set(name, value);
-  // Nur eine ausdrücklich gewählte Fassungsart geht mit: eine Fundstellensuche darf den
-  // stillschweigenden Standard „geltende Fassungen“ auf alle Fassungen anheben.
+  // Den stillen Standard bei einem gewählten Geltungstag oder einer Fundstelle nicht erzwingen.
   if (state.versionScopeExplicit || state.versionScope !== 'current') params.set('versionScope', state.versionScope);
   params.set('includeAmendments', state.includeAmendments ? '1' : '0');
   params.set('sort', getActiveSearchSort(state));

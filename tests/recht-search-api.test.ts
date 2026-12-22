@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import { imZeitraum } from '../apps/recht/src/lib/rechtshinweis.ts';
 import { candidateFilterSql } from '../apps/recht/src/lib/runtime/store.ts';
-import { findPublicationDirectHit, buildFtsColumnMatch, buildFtsMatch, buildSearchQueryPlan, searchScopeColumns, type NormSearchState } from '@ostrecht/recht-search/search-query.ts';
+import { effectiveVersionScope, findPublicationDirectHit, buildFtsColumnMatch, buildFtsMatch, buildSearchQueryPlan, searchScopeColumns, type NormSearchState } from '@ostrecht/recht-search/search-query.ts';
 import type { SearchPublication } from '@ostrecht/recht-search/search.ts';
 
 import { citedPublications, parseLimit, parseOriginFilter, parseScope, parseSort, parseVersionScope } from '../apps/recht/src/pages/api/suche.json.ts';
@@ -107,4 +107,14 @@ test('Vollst채ndiges Jahresk체rzel verhindert 채ltere Ausgaben mit demselben Pr�
 test('Redaktionelle Zust채ndigkeit ist an beiden Grenztagen sichtbar und endet unabh채ngig von der Norm', () => {
   const eintrag = { von: '2098-12-20', bis: '2099-01-30' };
   assert.deepEqual(['2098-12-19', '2098-12-20', '2099-01-30', '2099-01-31'].map((tag) => imZeitraum(eintrag, tag)), [false, true, true, false]);
+});
+
+test('Datums- und Ausgabensuche respektieren eine ausdr체cklich gew채hlte Fassungsart', () => {
+  const datum = searchState({ geltungstag: '2099-01-01' });
+  assert.equal(effectiveVersionScope(datum), 'all');
+  assert.equal(effectiveVersionScope({ ...datum, versionScopeExplicit: true }), 'current');
+  assert.equal(effectiveVersionScope(searchState({}), true), 'all');
+  assert.equal(effectiveVersionScope(searchState({ publicationSources: ['OGVBl.'], publicationYears: ['2099'], publicationIssue: '980' })), 'all');
+  assert.equal(effectiveVersionScope(searchState({ versionScope: 'historical' }), true), 'historical');
+  assert.equal(effectiveVersionScope(searchState({})), 'current');
 });

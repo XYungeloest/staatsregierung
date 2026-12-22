@@ -7,6 +7,7 @@ import {
   buildSearchVariants,
   publicationReferences,
   findPublicationDirectHit,
+  effectiveVersionScope,
   getActiveSearchSort,
   groupNormSearchResults,
   levenshteinDistance,
@@ -238,8 +239,9 @@ export const GET: APIRoute = async ({ url, locals }) => {
   const directHit = findPublicationDirectHit(publications, requested.q);
   // Auch ein ausgeschriebener Name einer Ausgabe erhält die strukturierte Bedingung.
   const text = directHit && !publicationReferences(requested.q).length ? directHit.designation : requested.q;
-  const state: NormSearchState = { ...requested, q: text,
-    ...(directHit && !requested.versionScopeExplicit ? { versionScope: 'all' } : {}) };
+  const state: NormSearchState = {
+    ...requested, q: text, versionScope: effectiveVersionScope(requested, Boolean(directHit)),
+  };
   const plan = buildSearchQueryPlan(state);
   const issue = directHit ? await store.getPublication(directHit.slug) : null;
   const match = buildFtsMatch(plan);

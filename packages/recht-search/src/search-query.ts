@@ -552,6 +552,13 @@ function exactPublicationSlug(documents: PreparedSearchDocument[], query: string
   return matches.size === 1 ? [...matches][0] : undefined;
 }
 
+/** Ein gewählter Geltungstag oder eine bestimmte Ausgabe ersetzt nur den stillen Standard. */
+export function effectiveVersionScope(state: NormSearchState, publicationMatch = false): VersionScope {
+  if (state.versionScopeExplicit || state.versionScope !== 'current') return state.versionScope;
+  const issue = state.publicationSources.length && state.publicationYears.length && state.publicationIssue;
+  return state.geltungstag || publicationMatch || issue ? 'all' : state.versionScope;
+}
+
 function hasSearchTerms(query: ParsedNormSearchQuery): boolean {
   return query.tokens.length > 0
     || query.phrases.length > 0
@@ -779,7 +786,7 @@ function evaluateDocument(
   const documentEntry = prepared.documentEntry;
   if (!matchesRawFilters(documentEntry, state, prepared, {
     citationQuery,
-    ignoreVersionScope: Boolean(publicationSlug && state.versionScopeExplicit !== true),
+    ignoreVersionScope: effectiveVersionScope(state, Boolean(publicationSlug)) === 'all',
   })) return undefined;
   const code = datedAbbreviation(query.raw);
   if (code && ![documentEntry.abbr, documentEntry.shortTitle, documentEntry.title]
