@@ -255,3 +255,16 @@ export function getArtifactPath(periode: string, datei: string): string | null {
 export function clearSnapshotCache(): void {
   cache.clear();
 }
+
+interface Suchbegriffseintrag {
+  portalfrage?: string;
+  woerter: string[];
+  ziele: Array<{ projekt?: string; einzelplan?: string; kapitel?: string | string[]; titel?: string; gruppe?: string }>;
+}
+
+export function ladeSuchbegriffe(periode: string): Suchbegriffseintrag[] {
+  const pfad = join(resolveHaushaltRepositoryRoot(), 'content', 'haushalt', periode, 'suchbegriffe.json');
+  if (!existsSync(pfad)) return [];
+  const json = JSON.parse(readFileSync(pfad, 'utf8')) as { begriffe?: Suchbegriffseintrag[] };
+  return json.begriffe ?? [];
+}

@@ -9,7 +9,7 @@
  * ohne Vorschau keinen Index (`getVisibleSnapshotPeriods`).
  */
 import type { APIRoute } from 'astro';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   getBudgetChapterUrl,
@@ -43,6 +43,7 @@ import {
   loadProjekte,
   loadTitelForPlan,
   resolveHaushaltRepositoryRoot,
+  ladeSuchbegriffe,
 } from '../../../../lib/haushalt/snapshot.ts';
 import type { SuchindexDatei, SuchindexTitel, Suchziel } from '../../../../scripts/haushalt-suche.ts';
 
@@ -50,18 +51,6 @@ export const prerender = true;
 
 export function getStaticPaths() {
   return getVisibleSnapshotPeriods().map((periode) => ({ params: { periode: periode.id }, props: { periode } }));
-}
-
-interface Suchbegriffseintrag {
-  woerter: string[];
-  ziele: Array<{ projekt?: string; einzelplan?: string; kapitel?: string | string[]; titel?: string; gruppe?: string }>;
-}
-
-function ladeSuchbegriffe(periode: string): Suchbegriffseintrag[] {
-  const pfad = join(resolveHaushaltRepositoryRoot(), 'content', 'haushalt', periode, 'suchbegriffe.json');
-  if (!existsSync(pfad)) return [];
-  const json = JSON.parse(readFileSync(pfad, 'utf8')) as { begriffe?: Suchbegriffseintrag[] };
-  return json.begriffe ?? [];
 }
 
 /** Werte je Jahr in der Reihenfolge der Periodenjahre; fehlende Jahre oder Nicht-Ganzzahlen brechen ab. */
@@ -236,7 +225,7 @@ function buildSuchindex(periode: Haushaltsperiode): SuchindexDatei {
         u: `${periodeUrl}downloads/#${slug}`,
         d: `Verkündete Fassung · OGVBl. 2026 Nr. ${nr} · OstRecht`,
         w: slug.replaceAll('-', ' '),
-        begriffe: [abbr, abbr?.split(' ')[0], title, shortTitle, titel, ...(keywords ?? [])].filter(Boolean),
+        begriffe: [abbr, abbr?.split(' ')[0], title, shortTitle, titel, titel.replace(/\s+\d{4}[/–-]\d{4}$/u, ''), ...(keywords ?? [])].filter(Boolean),
       });
     }
     for (const d of haushaltsplan.dokumente) {
