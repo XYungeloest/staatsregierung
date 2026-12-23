@@ -58,6 +58,7 @@ function normTarget(normSlug: string | undefined, versionId: string | undefined)
   const summary = normSummaries.get(normSlug);
   const kind = versionId ? versionKinds.get(`${normSlug}:${versionId}`) : undefined;
   const date = versionId ? versionDates.get(`${normSlug}:${versionId}`) : undefined;
+  if (summary?.type === 'berichtigung') return { href: getNormUrl(normSlug), label: 'Berichtigung öffnen' };
   if (summary?.type === 'aenderungsvorschrift') return { href: getNormUrl(normSlug), label: 'Als Vorschrift öffnen', history: getNormHistoryUrl(normSlug) };
   if (!kind || kind === 'current') return { href: getNormUrl(normSlug), label: 'Geltende Fassung' };
   if (kind === 'future') return { href: getNormVersionUrl(normSlug, versionId as string), label: `Künftige Fassung${date ? ` ab ${formatShortDate(date)}` : ''}` };
@@ -108,7 +109,7 @@ const issuePages = formatIssuePageRange(publication);
           <tbody>
             {publication.entries.map((entry) => {
               const target = normTarget(entry.normSlug, entry.versionId);
-              const legalRelations = entry.normSlug ? (relationLookup.get(entry.normSlug) ?? []).filter((relation) => relation.kind === 'amends' || relation.kind === 'repeals') : [];
+              const legalRelations = entry.normSlug ? (relationLookup.get(entry.normSlug) ?? []).filter((relation) => relation.kind === 'amends' || relation.kind === 'repeals' || relation.kind === 'corrects') : [];
               return (
                 <tr id={entry.id}>
                   <td class="r-muted r-nowrap">{entry.startPage ? `S. ${toDisplayText(entry.startPage)}` : entry.pages ? `S. ${toDisplayText(entry.pages)}` : '—'}</td>
@@ -117,7 +118,7 @@ const issuePages = formatIssuePageRange(publication);
                     <div class="r-meta">
                       {toDisplayText(entry.citation)}
                       {entry.documentDate ? ` · vom ${formatShortDate(entry.documentDate)}` : ''}
-                      {legalRelations.length > 0 ? <> · {legalRelations.map((relation, relationIndex) => <>{relationIndex > 0 ? '; ' : ''}{relation.kind === 'repeals' ? 'hebt auf: ' : 'ändert: '}<a href={getNormUrl(relation.slug)}>{toDisplayText(relation.shortTitle)}</a>{relation.resultingVersionUrl ? <> (<a href={relation.resultingVersionUrl}>entstandene Fassung</a>)</> : null}</>)}</> : null}
+                      {legalRelations.length > 0 ? <> · {legalRelations.map((relation, relationIndex) => <>{relationIndex > 0 ? '; ' : ''}{relation.kind === 'corrects' ? 'berichtigt ' : relation.kind === 'repeals' ? 'hebt auf: ' : 'ändert: '}<a href={getNormUrl(relation.slug)}>{toDisplayText(relation.shortTitle)}</a>{relation.resultingVersionUrl ? <> (<a href={relation.resultingVersionUrl}>{relation.kind === 'corrects' ? 'berichtigte Fassung' : 'entstandene Fassung'}</a>)</> : null}</>)}</> : null}
                     </div>
                   </td>
                   <td class="r-nowrap">{formatPublicationEntryType(entry.type)}</td>

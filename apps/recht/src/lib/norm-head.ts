@@ -115,7 +115,8 @@ export function amendingCitation(citation: string | null | undefined): string {
 
 /**
  * Fundstelle einer Fassung in der Fassungsliste: bei der Stamm- und der Ausgangsfassung die erste
- * Klammer des Vollzitats, bei Folgefassungen die Fundstelle der ändernden Vorschrift (letzte
+ * Klammer des Vollzitats, bei einer bereits am ersten Geltungstag geänderten Fassung und
+ * bei Folgefassungen die Fundstelle der ändernden Vorschrift (letzte
  * Klammer) – nie die Stammfundstelle, sonst trügen alle Fassungen dieselbe Quelle. Ohne
  * benannte Stammfassung gilt die früheste Fassung als Stammfassung.
  */
@@ -123,6 +124,8 @@ export function versionListCitation(norm: NormRecord, version: NormVersion, base
   const initialVersionId = norm.history.initialVersionId
     ?? [...norm.versions].sort((left, right) => left.validFrom.localeCompare(right.validFrom))[0]?.versionId;
   const initial = version.versionId === initialVersionId || version.versionId === baselineVersionId;
+  const amendment = norm.history.entries.findLast((entry) => entry.type === 'amendment' && entry.affectingVersionId === version.versionId);
+  if (initial && amendment?.citation) return amendingCitation(amendment.citation);
   return initial ? shortCitation(version.citation) : amendingCitation(version.citation);
 }
 
@@ -207,12 +210,12 @@ export function buildNormHeadModel(
   version: NormVersion,
   {
     origin,
-    publicationReference,
+    amendmentReference,
     amendmentLabels,
     nextFutureReference,
   }: {
     origin: NormOriginInfo;
-    publicationReference?: NormPublicationReference;
+    amendmentReference?: NormPublicationReference;
     /** Bezeichnungen der Änderungsvorschriften (Slug → Titel). */
     amendmentLabels?: Map<string, { title: string; shortTitle?: string | null }>;
     /** Fundstelle der nächsten künftigen Fassung, wenn bekannt. */
@@ -238,9 +241,11 @@ export function buildNormHeadModel(
   const amendmentText = amendment
     ? (amendment.relatedNorm && amendmentLabels?.get(amendment.relatedNorm)?.shortTitle) || describeChangeAgent(amendment)
     : '';
-  const publicationHref = publicationReference ? getPublicationUrl(publicationReference.publicationSlug) : undefined;
+  const publicationHref = amendmentReference ? getPublicationUrl(amendmentReference.publicationSlug) : undefined;
 
-  if (temporalKind === 'current') {
+  if (norm.meta.type === 'berichtigung') {
+    primary = norm.meta.publicationDate ? `Berichtigung veröffentlicht am ${formatShortDate(norm.meta.publicationDate)}` : 'Berichtigung';
+  } else if (temporalKind === 'current') {
     if (status === 'in-force') {
       primary = since && since !== version.validFrom ? `Geltende Fassung seit ${versionFrom}` : `Geltende Fassung · in Kraft seit ${versionFrom}`;
       if (since && since !== version.validFrom) parts.push({ text: `Vorschrift in Kraft seit ${formatShortDate(since)}` });
@@ -259,7 +264,7 @@ export function buildNormHeadModel(
     }
     if (amendment && status !== 'one-time-act') {
       parts.push({ text: amendmentText ? `zuletzt geändert durch ${amendmentText} mit Wirkung vom ${formatShortDate(amendment.date)}` : `zuletzt geändert mit Wirkung vom ${formatShortDate(amendment.date)}`, href: amendment.relatedNorm ? getNormUrl(amendment.relatedNorm) : undefined });
-      const citation = shortCitation(amendment.citation);
+      const citation = amendingCitation(amendment.citation);
       if (citation) parts.push({ text: citation, href: publicationHref });
     }
   } else if (temporalKind === 'historical') {

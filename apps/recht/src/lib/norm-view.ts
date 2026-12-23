@@ -1,10 +1,11 @@
 import { summarizeAffectedUnits, type AffectedUnits } from '@ostrecht/shared/lib/norms/affected-units.ts';
 import { marksFromAffectedUnits, type NormChangeMarks } from '@ostrecht/shared/lib/norms/change-marks.ts';
 import type { NormOutlineItem } from '@ostrecht/shared/lib/norms/display.ts';
-import type { NormPublicationReference } from '@ostrecht/shared/lib/norms/publications.ts';
 import type { NormRecord, NormVersion } from '@ostrecht/shared/lib/norms/schema.ts';
 import { classifyNormVersions, getCurrentVersion } from '@ostrecht/shared/lib/norms/versions.ts';
 
+import { historySource } from './history-sources.ts';
+import { klarstellungen } from './rechtshinweis.ts';
 import { latestAmendment } from './norm-head.ts';
 import type { NormStore } from './runtime/store.ts';
 
@@ -117,15 +118,28 @@ export async function loadNormView(store: NormStore, norm: NormRecord, version: 
   const future = classifyNormVersions(norm)
     .filter((entry) => entry.kind === 'future' && entry.version.validFrom > version.validFrom)
     .sort((left, right) => left.version.validFrom.localeCompare(right.version.validFrom))[0]?.version;
-  const [derived, fullCitation, publicationReference, nextFutureReference, changeMarks] = await Promise.all([
+  const amendment = latestAmendment(norm);
+  const amendments = norm.history.entries.filter((entry) => entry.type === 'amendment'
+    && (entry.affectingVersionId === version.versionId || (future && entry.affectingVersionId === future.versionId) || entry === amendment));
+  const related = amendments.flatMap((entry) => entry.relatedNorm ? [entry.relatedNorm] : []);
+  if (version.sourceNotes?.length) related.push(...norm.meta.relatedNorms ?? []);
+  const [derived, sources, changeMarks] = await Promise.all([
     store.getDerived(slug),
-    store.getFullCitation(slug, version.versionId),
-    store.getPublicationReference(slug, version.versionId),
-    future ? store.getPublicationReference(slug, future.versionId) : Promise.resolve(undefined),
+    store.getVersionSources(slug, related),
     loadChangeMarks(store, norm, version),
   ]);
   if (!derived) return null;
-  const amendment = latestAmendment(norm);
+  const own = sources.get(slug) ?? [];
+  const { fullCitation, reference: publicationReference } = own.find((source) => source.versionId === version.versionId) ?? {};
+  const nextChange = future && amendments.findLast((entry) => entry.affectingVersionId === future.versionId);
+  const nextFutureReference = nextChange ? historySource(norm, nextChange, sources).reference
+    : own.find((source) => source.versionId === future?.versionId)?.reference;
+  const amendmentSources = amendments.flatMap((entry) => {
+    if (entry.affectingVersionId !== version.versionId) return [];
+    const { reference, label } = historySource(norm, entry, sources);
+    return reference && reference.publicationSlug !== publicationReference?.publicationSlug
+      ? [{ slug: reference.publicationSlug, label }] : [];
+  });
   const labelSlugs = [
     ...derived.origin.ownChanges.map((entry) => entry.relatedNormSlug),
     amendment?.relatedNorm,
@@ -138,8 +152,9 @@ export async function loadNormView(store: NormStore, norm: NormRecord, version: 
   return {
     derived,
     fullCitation: fullCitation ?? version.citation,
-    publicationReference: publicationReference as NormPublicationReference | undefined,
-    nextFutureReference: nextFutureReference as NormPublicationReference | undefined,
+    publicationReference, nextFutureReference, amendmentSources,
+    amendmentReference: amendment && historySource(norm, amendment, sources).reference,
+    clarifications: klarstellungen(norm, version, sources),
     publication: publication ?? undefined,
     amendmentLabels,
     changeMarks,

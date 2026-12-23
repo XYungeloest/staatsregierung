@@ -28,6 +28,8 @@ const { norm, relations, references, portalLinks, standalone = false } = Astro.p
 const sections: Array<{ kind: NormRelationKind; heading: string }> = [
   { kind: 'amended-by', heading: 'Geändert durch' },
   { kind: 'amends', heading: 'Ändert' },
+  { kind: 'corrected-by', heading: 'Berichtigt durch' },
+  { kind: 'corrects', heading: 'Berichtigt' },
   { kind: 'enacted-by', heading: 'Erlassen durch' },
   { kind: 'enacts', heading: 'Führt ein' },
   { kind: 'repealed-by', heading: 'Aufgehoben durch' },

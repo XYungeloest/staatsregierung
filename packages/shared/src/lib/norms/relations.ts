@@ -3,6 +3,8 @@ import type { NormRecord } from '@ostrecht/shared/lib/norms/schema.ts';
 export const NORM_RELATION_KINDS = [
   'amends',
   'amended-by',
+  'corrects',
+  'corrected-by',
   'enacts',
   'enacted-by',
   'repeals',
@@ -90,9 +92,11 @@ export function buildNormRelations(records: NormRecord[]): NormRelationLookup {
 
   for (const target of records) {
     for (const entry of target.history.entries) {
-      if (!entry.relatedNorm || (entry.type !== 'amendment' && entry.type !== 'repeal')) continue;
+      if (!entry.relatedNorm) continue;
       const act = recordsBySlug.get(entry.relatedNorm);
       if (!act) continue;
+      const correction = entry.type === 'notice' && act.meta.type === 'berichtigung';
+      if (!correction && entry.type !== 'amendment' && entry.type !== 'repeal') continue;
       const details = {
         date: entry.date,
         citation: entry.citation,
@@ -101,34 +105,33 @@ export function buildNormRelations(records: NormRecord[]): NormRelationLookup {
       };
       addPair(
         target,
-        entry.type === 'repeal' ? 'repealed-by' : 'amended-by',
+        correction ? 'corrected-by' : entry.type === 'repeal' ? 'repealed-by' : 'amended-by',
         act,
-        entry.type === 'repeal' ? 'repeals' : 'amends',
+        correction ? 'corrects' : entry.type === 'repeal' ? 'repeals' : 'amends',
         details,
       );
     }
   }
 
-  for (const act of records) {
-    for (const targetSlug of act.meta.affectedNorms ?? []) {
-      const target = recordsBySlug.get(targetSlug);
-      if (!target) continue;
-      const historyEntry = target.history.entries.find((entry) =>
-        entry.relatedNorm === act.meta.slug
-        && (entry.type === 'amendment' || entry.type === 'repeal'),
-      );
-      if (historyEntry) continue;
+  // Unpräzise Metadaten ergänzen nur fehlende Beziehungen. Ein Hinweis allein
+  // belegt keine Rechtsänderung, auch wenn der Akt das Ziel als betroffen nennt.
+  const addAffected = (act: NormRecord, target: NormRecord) => {
+    if (target.history.entries.some((entry) => entry.relatedNorm === act.meta.slug
+      && ['amendment', 'repeal', 'notice'].includes(entry.type))) return;
+    if (act.meta.type === 'berichtigung') {
+      addPair(act, 'corrects', target, 'corrected-by', { resultingNorm: target });
+    } else {
       addPair(act, 'amends', target, 'amended-by', { resultingNorm: target });
     }
-    for (const actSlug of act.meta.affectedByNorms ?? []) {
-      const affectingAct = recordsBySlug.get(actSlug);
-      if (!affectingAct) continue;
-      const historyEntry = act.history.entries.find((entry) =>
-        entry.relatedNorm === affectingAct.meta.slug
-        && (entry.type === 'amendment' || entry.type === 'repeal'),
-      );
-      if (historyEntry) continue;
-      addPair(act, 'amended-by', affectingAct, 'amends', { resultingNorm: act });
+  };
+  for (const record of records) {
+    for (const slug of record.meta.affectedNorms ?? []) {
+      const target = recordsBySlug.get(slug);
+      if (target) addAffected(record, target);
+    }
+    for (const slug of record.meta.affectedByNorms ?? []) {
+      const act = recordsBySlug.get(slug);
+      if (act) addAffected(act, record);
     }
   }
 

@@ -85,6 +85,13 @@
   align-items: baseline;
 }
 
+/* Bei Umbruch dürfen sich die Klickflächen von Fundstelle und Folgefassung nicht überlagern. */
+.norm-page-header__line a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-dense);
+}
+
 .norm-page-header__tools {
   display: flex;
   flex-wrap: wrap;

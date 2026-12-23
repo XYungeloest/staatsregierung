@@ -16,7 +16,8 @@ import {
 } from '@ostrecht/shared/lib/norms/index.ts';
 import { getCurrentVersion, getVersionById } from '@ostrecht/shared/lib/norms/versions.ts';
 import { getNormStore } from '../../../lib/runtime/context.ts';
-import { describeChange, displayChangeNote, displayHistoryNote, displayHistoryTitle, futureHistoryTypeLabel, historyCitationLabel, historyEffectiveDate, historyNoteSlug, historyTypeLabel } from '../../../lib/history-labels.ts';
+import { describeChange, displayChangeNote, displayHistoryNote, displayHistoryTitle, futureHistoryTypeLabel, historyEffectiveDate, historyNoteSlug, historyTypeLabel } from '../../../lib/history-labels.ts';
+import { historySource } from '../../../lib/history-sources.ts';
 import { formatAffectedUnits } from '@ostrecht/shared/lib/norms/affected-units.ts';
 import { buildNormHeadModel, latestAmendment } from '../../../lib/norm-head.ts';
 import { loadAffectedUnitsForVersions } from '../../../lib/norm-view.ts';
@@ -31,6 +32,7 @@ const slug = Astro.params.slug ?? '';
 const store = await getNormStore(Astro.locals);
 const norm = await store.getNorm(slug, 'none');
 if (!norm) return Astro.rewrite('/404');
+const isCorrection = norm.meta.type === 'berichtigung';
 const currentVersion = getCurrentVersion(norm);
 const versions = [...norm.versions].sort((left, right) => left.validFrom.localeCompare(right.validFrom));
 const relatedSlugs = [
@@ -39,20 +41,24 @@ const relatedSlugs = [
   norm.meta.predecessorSlug,
   norm.meta.successorSlug,
 ].filter((value): value is string => Boolean(value));
-const [derived, labels, references, citations] = await Promise.all([
+const [derived, labels, sources] = await Promise.all([
   store.getDerived(slug),
   store.getNormLabels(relatedSlugs),
-  Promise.all(versions.map((version) => store.getPublicationReference(slug, version.versionId))),
-  Promise.all(versions.map((version) => store.getFullCitation(slug, version.versionId))),
+  store.getVersionSources(slug, relatedSlugs),
 ]);
 if (!derived) return Astro.rewrite('/404');
-const referenceOf = new Map(versions.map((version, index) => [version.versionId, references[index]]));
-const citationOf = new Map(versions.map((version, index) => [version.versionId, citations[index] ?? version.citation]));
-const currentReference = referenceOf.get(currentVersion.versionId);
-// Die Fundstelle der nächsten künftigen Fassung liegt hier bereits vor (Verkündungen aller
-// Fassungen); der Kopf nennt dieselbe Änderungsfundstelle wie Text- und Datenseite.
+const own = new Map(sources.get(slug)?.map((source) => [source.versionId, source]));
+const citationOf = new Map(versions.map((version) => [version.versionId, own.get(version.versionId)?.fullCitation ?? version.citation]));
+const amendment = latestAmendment(norm);
+const amendmentSource = amendment && historySource(norm, amendment, sources);
 const nextFutureVersion = versions.find((version) => classifyNormVersion(norm, version) === 'future' && version.validFrom > currentVersion.validFrom);
-const model = buildNormHeadModel(norm, currentVersion, { origin: derived.origin, publicationReference: currentReference, amendmentLabels: labels, nextFutureReference: nextFutureVersion ? referenceOf.get(nextFutureVersion.versionId) : undefined });
+const nextChange = nextFutureVersion && norm.history.entries.findLast((entry) =>
+  entry.type === 'amendment' && entry.affectingVersionId === nextFutureVersion.versionId);
+const model = buildNormHeadModel(norm, currentVersion, {
+  origin: derived.origin, amendmentLabels: labels, amendmentReference: amendmentSource?.reference,
+  nextFutureReference: nextChange ? historySource(norm, nextChange, sources).reference
+    : nextFutureVersion ? own.get(nextFutureVersion.versionId)?.reference : undefined,
+});
 const currentIdentity = getNormVersionIdentity(norm, currentVersion);
 const normTitle = toDisplayText(currentIdentity.title);
 const normSeoTitle = currentIdentity.abbr ? `${normTitle} (${toDisplayText(currentIdentity.abbr)})` : normTitle;
@@ -66,20 +72,17 @@ const baselineId = derived.origin.baselineVersionId;
 const futureCount = versions.filter((version) => kindOf(version) === 'future').length;
 const historicalCount = versions.filter((version) => kindOf(version) === 'historical').length;
 
-/**
- * Protokoll: Historieneinträge, jüngste zuerst; Verkündungsdatum aus der Fundstelle der
- * entstandenen Fassung. „Wirksam“ ist bei Stammfassung und Änderung der Geltungsbeginn der
- * entstandenen Fassung, bei Hinweisen das Eintragsdatum (historyEffectiveDate).
- */
+// Die Fassung bestimmt den Geltungszeitraum, der einzelne Vorgang seinen Veröffentlichungsbeleg.
 const protocol = norm.history.entries
   .map((entry) => {
     const version = entry.affectingVersionId ? getVersionById(norm, entry.affectingVersionId) : undefined;
-    const reference = version ? referenceOf.get(version.versionId) : undefined;
+    const { reference, label, correction } = historySource(norm, entry, sources);
+    const declaratory = correction || (isCorrection && entry.type === 'initial');
     const effectiveDate = historyEffectiveDate(entry, version);
     const isFuture = effectiveDate > EDITORIAL_REFERENCE_DATE;
     const title = displayHistoryTitle(entry.title) ?? relatedLabel(entry.relatedNorm) ?? describeChange(entry);
     const note = displayHistoryNote(entry.note, relatedLabel);
-    return { entry, version, reference, effectiveDate, isFuture, title, note, isBaseline: Boolean(version && version.versionId === baselineId) };
+    return { entry, version, reference, label, correction, declaratory, effectiveDate, isFuture, title, note, isBaseline: Boolean(entry.type === 'initial' && version && version.versionId === baselineId) };
   })
   .sort((left, right) => right.effectiveDate.localeCompare(left.effectiveDate) || right.entry.date.localeCompare(left.entry.date));
 
@@ -90,6 +93,7 @@ const dateResult = isoDate
   ? (() => {
       const match = versions.find((version) => version.validFrom <= isoDate && (!version.validTo || version.validTo >= isoDate));
       if (!match) return { text: `Für den ${formatShortDate(isoDate)} liegt keine Fassung vor.`, href: undefined };
+      if (isCorrection) return { text: `Am ${formatShortDate(isoDate)} war die Berichtigung veröffentlicht.`, href: getNormUrl(slug) };
       const kind = kindOf(match);
       const href = kind === 'current' ? getNormUrl(slug) : getNormVersionUrl(slug, match.versionId);
       const range = `${formatShortDate(match.validFrom)}${match.validTo ? ` – ${formatShortDate(match.validTo)}` : ''}`;
@@ -98,9 +102,8 @@ const dateResult = isoDate
     })()
   : undefined;
 
-const amendment = latestAmendment(norm);
 const amendmentVersion = amendment?.affectingVersionId ? getVersionById(norm, amendment.affectingVersionId) : undefined;
-const amendmentReference = amendmentVersion ? referenceOf.get(amendmentVersion.versionId) : undefined;
+const amendmentReference = amendmentSource?.reference;
 const staged = norm.history.entries.some((entry) => entry.type === 'commencement');
 const initialVersion = norm.history.initialVersionId ? getVersionById(norm, norm.history.initialVersionId) : undefined;
 Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
@@ -120,7 +123,7 @@ const changesVersion = (row: (typeof protocol)[number]): boolean => Boolean(row.
 const affectedCell = (index: number): { text: string; rowspan: number } | undefined => {
   const row = protocol[index];
   // Zeilen ohne Fassungswechsel tragen „—“ und teilen sich keine Zelle.
-  if (!changesVersion(row)) return { text: '—', rowspan: 1 };
+  if (row.declaratory || !changesVersion(row)) return { text: '—', rowspan: 1 };
   const versionId = row.version!.versionId;
   const previous = protocol[index - 1];
   if (previous && changesVersion(previous) && previous.version!.versionId === versionId) return undefined;
@@ -174,19 +177,19 @@ const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions
                 <tbody>
                   {protocol.map((row, index) => (
                     <tr class:list={[row.isFuture ? 'is-future' : undefined, row.isBaseline ? 'is-baseline' : undefined, row.version?.versionId === currentVersion.versionId ? 'is-selected' : undefined]}>
-                      <td><time datetime={row.effectiveDate}>{formatShortDate(row.effectiveDate)}</time></td>
+                      <td>{row.declaratory ? '—' : <time datetime={row.effectiveDate}>{formatShortDate(row.effectiveDate)}</time>}</td>
                       {hasPublicationDates ? <td class="r-meta">{row.reference ? <time datetime={row.reference.publicationDate}>{formatShortDate(row.reference.publicationDate)}</time> : '—'}</td> : null}
                       <td>
                         {row.entry.relatedNorm && labels.has(row.entry.relatedNorm) ? <a href={getNormUrl(row.entry.relatedNorm)}>{row.title}</a> : row.title}
                         <div class="r-meta r-inline-list">
-                          <span>{row.reference ? <a href={getPublicationUrl(row.reference.publicationSlug)}>{toDisplayText(row.reference.publicationTitle)}</a> : historyCitationLabel(row.entry)}</span>
-                          {row.version ? <a href={kindOf(row.version) === 'current' ? getNormUrl(slug) : getNormVersionUrl(slug, row.version.versionId)}>Entstandene Fassung {formatShortDate(row.version.validFrom)}</a> : null}
+                          <span>{row.reference ? <a href={getPublicationUrl(row.reference.publicationSlug)}>{row.label}</a> : row.label}</span>
+                          {row.version ? <a href={kindOf(row.version) === 'current' ? getNormUrl(slug) : getNormVersionUrl(slug, row.version.versionId)}>{row.correction ? 'Berichtigte Fassung' : row.declaratory ? 'Veröffentlicht am' : 'Entstandene Fassung'} {formatShortDate(row.version.validFrom)}</a> : null}
                           {row.note && displayHistoryTitle(row.entry.title) ? <span>{row.note.relatedSlug && row.note.relatedLabel ? <>Beleg: <a href={getNormUrl(row.note.relatedSlug)}>{row.note.relatedLabel}</a>, {row.note.provision}</> : row.note.text}</span> : null}
                         </div>
                       </td>
                       {(() => { const cell = affectedCell(index); return cell ? <td class="norm-protocol__affected r-meta" rowspan={cell.rowspan > 1 ? cell.rowspan : undefined} data-protocol-affected={row.version?.versionId}>{cell.text}</td> : null; })()}
                       <td class="r-nowrap">
-                        {row.isFuture ? <StatusMark versionKind="future" label={futureHistoryTypeLabel(row.entry)} size="sm" /> : row.isBaseline ? 'Ausgangsfassung' : historyTypeLabel(row.entry)}
+                        {row.declaratory ? 'Berichtigung' : row.isFuture ? <StatusMark versionKind="future" label={futureHistoryTypeLabel(row.entry)} size="sm" /> : row.isBaseline ? 'Ausgangsfassung' : historyTypeLabel(row.entry)}
                       </td>
                     </tr>
                   ))}
@@ -201,7 +204,7 @@ const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions
           <div class="r-table-wrap">
             <table class="r-table norm-version-list">
               <caption class="visually-hidden">Fassungen im Wortlaut mit Gültigkeit, Fassungsart, Änderungsstand und Vollzitat</caption>
-              <thead><tr><th scope="col">Gültig</th><th scope="col">Fassung</th><th scope="col">Änderungsstand · Vollzitat</th></tr></thead>
+              <thead><tr><th scope="col">{isCorrection ? 'Veröffentlicht' : 'Gültig'}</th><th scope="col">Fassung</th><th scope="col">Änderungsstand · Vollzitat</th></tr></thead>
               <tbody>
                 {[...versions].reverse().map((version) => {
                   const kind = kindOf(version);
@@ -209,7 +212,7 @@ const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions
                   return (
                     <tr class={version.versionId === currentVersion.versionId ? 'is-selected' : undefined}>
                       <td><a href={kind === 'current' ? getNormUrl(slug) : getNormVersionUrl(slug, version.versionId)}><time datetime={version.validFrom}>{formatShortDate(version.validFrom)}</time>{version.validTo ? <> – <time datetime={version.validTo}>{formatShortDate(version.validTo)}</time></> : kind === 'historical' ? ' (Ende nicht belegt)' : ''}</a></td>
-                      <td><span class="r-inline-list"><StatusMark versionKind={kind} label={versionKindLabel(kind)} size="sm" />{version.versionId === baselineId ? <span class="r-meta">Ausgangsfassung</span> : null}</span></td>
+                      <td><span class="r-inline-list"><StatusMark versionKind={kind} label={isCorrection ? 'Berichtigung' : versionKindLabel(kind)} size="sm" />{version.versionId === baselineId ? <span class="r-meta">Ausgangsfassung</span> : null}</span></td>
                       <td class="r-meta">
                         {displayChangeNote(version.changeNote) ? <div>{displayChangeNote(version.changeNote)}</div> : null}
                         {toDisplayText(identity.title) !== normTitle ? <div>Damaliger Titel: {toDisplayText(identity.title)}</div> : null}
@@ -243,7 +246,7 @@ const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions
       <aside class="norm-history__aside" aria-label="Fassung zu einem Datum und Änderungsvorschrift">
         <section id="fassung-zu-datum" aria-labelledby="norm-date-title">
           <h2 id="norm-date-title" class="r-label">Fassung zu einem Datum</h2>
-          <p class="r-meta">Welche Fassung dieser Vorschrift galt an einem bestimmten Tag? Öffnet nur diese Vorschrift in der damaligen Fassung – kein Zustand des Portals.</p>
+          <p class="r-meta">{isCorrection ? 'War die Berichtigung an diesem Tag bereits veröffentlicht?' : 'Welche Fassung dieser Vorschrift galt an einem bestimmten Tag? Öffnet nur diese Vorschrift in der damaligen Fassung – kein Zustand des Portals.'}</p>
           <form class="norm-compare__form" method="get" action={`${getNormUrl(slug)}history/`}>
             <label class="r-field"><span>Datum</span><input class="r-input" type="date" name="datum" value={isoDate} required /></label>
             <button class="r-btn r-btn--primary" type="submit">Fassung öffnen</button>
@@ -256,7 +259,7 @@ const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions
             <h2 id="norm-amendment-title" class="r-label">Änderungsvorschrift zum {formatShortDate(amendment.date)}</h2>
             <p class="r-serif norm-aside__cite-text">{relatedLabel(amendment.relatedNorm) ?? describeChange(amendment)}</p>
             <dl class="r-dl r-dl--compact">
-              {amendmentReference ? <><dt>Verkündet</dt><dd class="r-inline-list"><time datetime={amendmentReference.publicationDate}>{formatShortDate(amendmentReference.publicationDate)}</time><a href={getPublicationUrl(amendmentReference.publicationSlug)}>{toDisplayText(amendmentReference.publicationTitle)}</a></dd></> : historyCitationLabel(amendment) ? <><dt>Fundstelle</dt><dd>{historyCitationLabel(amendment)}</dd></> : null}
+              {amendmentReference ? <><dt>Verkündet</dt><dd class="r-inline-list"><time datetime={amendmentReference.publicationDate}>{formatShortDate(amendmentReference.publicationDate)}</time><a href={getPublicationUrl(amendmentReference.publicationSlug)}>{amendmentSource?.label}</a></dd></> : amendmentSource?.label ? <><dt>Fundstelle</dt><dd>{amendmentSource?.label}</dd></> : null}
               <dt>Wirksam</dt><dd><time datetime={historyEffectiveDate(amendment, amendmentVersion)}>{formatShortDate(historyEffectiveDate(amendment, amendmentVersion))}</time></dd>
               {amendmentVersion ? <><dt>Entstandene Fassung</dt><dd><a href={kindOf(amendmentVersion) === 'current' ? getNormUrl(slug) : getNormVersionUrl(slug, amendmentVersion.versionId)}>{formatShortDate(amendmentVersion.validFrom)}</a></dd></> : null}
               {amendment.relatedNorm && labels.has(amendment.relatedNorm) ? <><dt>Änderungsvorschrift</dt><dd><a href={getNormUrl(amendment.relatedNorm)}>Als Vorschrift öffnen</a></dd></> : null}
@@ -268,7 +271,7 @@ const compareDefaultFrom = versions.length >= 2 ? (versions[Math.max(0, versions
           <h2 id="norm-stamm-title" class="r-label">Stammdaten</h2>
           <dl class="r-dl r-dl--compact">
             <dt>Stammfassung</dt><dd>{initialVersion ? <a href={kindOf(initialVersion) === 'current' ? getNormUrl(slug) : getNormVersionUrl(slug, initialVersion.versionId)}>{formatShortDate(initialVersion.validFrom)}</a> : norm.history.initialVersionId && /^\d{4}-\d{2}-\d{2}$/u.test(norm.history.initialVersionId) ? formatShortDate(norm.history.initialVersionId) : 'nicht im Volltext vorhanden'}</dd>
-            <dt>Geltende Fassung</dt><dd>{formatShortDate(currentVersion.validFrom)}</dd>
+            <dt>{kindOf(currentVersion) === 'current' && norm.meta.status === 'in-force' ? 'Geltende Fassung' : 'Angezeigte Fassung'}</dt><dd>{formatShortDate(currentVersion.validFrom)}</dd>
             <dt>Fassungen</dt><dd>{versions.length}</dd>
             <dt>Einträge</dt><dd>{norm.history.entries.length}</dd>
             {norm.meta.predecessorSlug || norm.meta.predecessor ? <><dt>Vorgänger</dt><dd>{norm.meta.predecessorSlug ? <a href={getNormUrl(norm.meta.predecessorSlug)}>{toDisplayText(norm.meta.predecessor ?? relatedLabel(norm.meta.predecessorSlug) ?? norm.meta.predecessorSlug)}</a> : toDisplayText(norm.meta.predecessor ?? '')}</dd></> : null}

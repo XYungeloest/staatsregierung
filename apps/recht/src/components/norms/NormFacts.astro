@@ -45,7 +45,9 @@ const textLicenseScope = versionKind === 'ostdeutsch-original'
 const immutableVersion = immutableLink || temporalKind !== 'current';
 const title = getNormTitleBlock({ title: norm.meta.title, shortTitle: norm.meta.shortTitle, abbr: norm.meta.abbr });
 
-const legalStatusText = temporalKind === 'historical'
+const correction = norm.meta.type === 'berichtigung';
+const legalStatusText = correction ? 'Die Berichtigung lässt den Geltungsbeginn der berichtigten Vorschriften unverändert.'
+  : temporalKind === 'historical'
   ? `Historische Fassung, gültig ab ${formatDate(version.validFrom)}${version.validTo ? ` bis ${formatDate(version.validTo)}` : '; ein genaues Gültigkeitsende ist nicht belegt'}.`
   : temporalKind === 'future'
     ? `Verkündet; tritt am ${formatDate(version.validFrom)} in Kraft und gehört bis dahin nicht zum geltenden Rechtsstand.`
@@ -102,7 +104,7 @@ const sourceReference = version.sourceReferences?.[0] ?? norm.meta.sourceReferen
 const isAgreement = norm.meta.type === 'verwaltungsabkommen' || norm.meta.type === 'staatsvertrag';
 const documentDateLabel = isAgreement ? 'Abschlussdatum' : 'Normdatum';
 const showDocumentDate = Boolean(norm.meta.documentDate) && norm.meta.documentDate !== version.validFrom;
-const showPublicationDate = Boolean(norm.meta.publicationDate) && norm.meta.publicationDate !== norm.meta.documentDate;
+const showPublicationDate = Boolean(norm.meta.publicationDate) && (correction || norm.meta.publicationDate !== norm.meta.documentDate);
 const inForceSince = norm.meta.effectiveDate ?? (norm.history.initialVersionId ? norm.versions.find((entry) => entry.versionId === norm.history.initialVersionId)?.validFrom : undefined);
 
 /** Umfang: §§/Artikel, Gliederungsebenen und Anlagen des angezeigten Normkörpers. */
@@ -156,7 +158,7 @@ const scope = [
     </dd></> : null}
     {showDocumentDate ? <><dt>{documentDateLabel}</dt><dd><time datetime={norm.meta.documentDate}>{formatDate(norm.meta.documentDate!)}</time></dd></> : null}
     {showPublicationDate ? <><dt>Veröffentlicht</dt><dd><time datetime={norm.meta.publicationDate}>{formatDate(norm.meta.publicationDate!)}</time></dd></> : null}
-    {inForceSince ? <><dt>Inkrafttreten</dt><dd><time datetime={inForceSince}>{formatDate(inForceSince)}</time></dd></> : null}
+    {!correction && inForceSince ? <><dt>Inkrafttreten</dt><dd><time datetime={inForceSince}>{formatDate(inForceSince)}</time></dd></> : null}
     {norm.meta.dateNote ? <><dt>Datierungshinweis</dt><dd>{toDisplayText(norm.meta.dateNote)}</dd></> : null}
     <dt>Rechtsherkunft</dt>
     <dd>

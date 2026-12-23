@@ -43,9 +43,16 @@
   "oeffentliche-wirtschaft-und-strukturwandel": {
     "section": "handel",
     "question": "Was kann ich tun, wenn der letzte Laden schließt?",
-    "keywords": [
-      "Fresswürfel in meinem Bezirk",
-      "HO Gastronomie"
+    "additionalSections": [
+      {
+        "section": "fresswuerfel",
+        "question": "Was bedeutet der Auftrag für Fresswürfel in meinem Bezirk?",
+        "keywords": [
+          "Fresswürfel in meinem Bezirk",
+          "HO Gastronomie"
+        ],
+        "excerpt": "Der Auftrag der HO Gastronomie gilt für alle Bezirke. Die Zahl der Gaststätten je Bezirk ist offen. Standorte und Eröffnungstermine stehen damit noch nicht fest."
+      }
     ]
   },
   "oepnv-und-mobilitaet": {
@@ -67,11 +74,25 @@
   "staatsreform-und-verfassung": {
     "section": "oeffentlicher-dienst",
     "question": "Was ändert sich im öffentlichen Dienst?",
-    "keywords": [
-      "Beihilfe",
-      "Belastungsgrenze bei der Beihilfe",
-      "Besoldungsstufe",
-      "Stufenaufstieg"
+    "additionalSections": [
+      {
+        "section": "beihilfe",
+        "question": "Wie hoch ist die Belastungsgrenze bei der Beihilfe?",
+        "keywords": [
+          "Beihilfe",
+          "Belastungsgrenze bei der Beihilfe"
+        ],
+        "excerpt": "Ab 1. Januar 2027 gelten für aktive Beamt:innen 2 % der jährlichen Bruttodienstbezüge und für beihilfeberechtigte Versorgungsempfänger:innen 1,5 % der jährlichen Bruttoversorgungsbezüge."
+      },
+      {
+        "section": "besoldungsstufe",
+        "question": "Welche Besoldungsstufe gilt in der Besoldungsordnung A?",
+        "keywords": [
+          "Besoldungsstufe",
+          "Stufenaufstieg"
+        ],
+        "excerpt": "Maßgeblich ist die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Ab 1. Januar 2027 entfallen alle weiteren zeitabhängigen Stufenaufstiege."
+      }
     ]
   },
   "volksbefragung-2026": {

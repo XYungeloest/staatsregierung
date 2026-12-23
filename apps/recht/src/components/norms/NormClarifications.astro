@@ -1,0 +1,13 @@
+---
+import type { klarstellungen } from '../../lib/rechtshinweis.ts';
+
+interface Props {
+  notes: ReturnType<typeof klarstellungen>;
+}
+---
+{Astro.props.notes.map((note) => (
+  <aside class="r-note" aria-label="Redaktioneller Hinweis">
+    <strong>Redaktioneller Hinweis</strong>
+    <p>{note.text} <a href={note.url}>{note.beleg}</a></p>
+  </aside>
+))}

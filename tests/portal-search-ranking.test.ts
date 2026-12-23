@@ -242,3 +242,16 @@ test('Fundstellen unterscheiden Jahr und Nummer, Markierungen folgen der Origina
   }
   assert.deepEqual(findTermRanges('Staatssekretariat', toSearchTerms('Staatssekretär')), []);
 });
+
+test('Mehrere Fragen einer Seite behalten ihr eigenes Ziel, ihren Titel und ihren Auszug', () => {
+  const targets = [
+    { anchor: 'antrag', question: 'Wo stelle ich den Antrag?', keywords: ['Antrag'], excerpt: 'Im Ortsbüro' },
+    { anchor: 'kosten', question: 'Was kostet die Abholung?', keywords: ['Gebühr'], excerpt: 'Die Abholung ist kostenfrei.' },
+    { anchor: 'termin', question: 'Wann kann ich abholen?', keywords: ['Abholtag'], excerpt: 'Jeden Mittwoch' },
+  ];
+  for (const [q, target] of [['Antrag', targets[0]], ['Gebühr', targets[1]], ['Abholtag', targets[2]]] as const) {
+    const hits = rankEntries([{ ...portalLanding, targets }], [], q);
+    assert.deepEqual(hits.map(({ entry, question }) => [entry.url, question, entry.description]),
+      [[portalLanding.url + '#' + target.anchor, target.question, target.excerpt]]);
+  }
+});

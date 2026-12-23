@@ -131,7 +131,7 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
       </div>
       <div class="r-home-changes__grid">
         {columns.map((column) => (
-          <section class="r-home-changes__column" data-visual-section={column.key === 'current' ? 'law-latest-status' : column.key === 'future' ? 'law-future-changes' : 'law-repealed'}>
+          <section class="r-home-changes__column" data-visual-section={column.key === 'current' ? 'law-latest-status' : column.key === 'future' ? 'law-future-changes' : column.key === 'corrections' ? 'law-corrections' : 'law-repealed'}>
             <h3 class:list={['r-h3', 'r-home-changes__heading', `r-home-changes__heading--${column.tone}`]}>{column.heading}</h3>
             <ol class="r-home-changes__list" data-law-change-list={column.key} data-law-current-change-list={column.key === 'current' ? '' : undefined} data-law-future-change-list={column.key === 'future' ? '' : undefined}>
               {column.entries.map((change, index) => (
@@ -139,13 +139,14 @@ const seriesLabels = [...new Set(latestPublications.map((publication) => publica
                   data-law-change
                   id={index === CHANGE_SERVICE_LIMIT ? 'weitere-' + column.key : undefined}
                   tabindex={index === CHANGE_SERVICE_LIMIT ? -1 : undefined}
-                  data-effective-date={change.date}
+                  data-effective-date={column.key === 'corrections' ? undefined : change.date}
+                  data-publication-date={column.key === 'corrections' ? change.date : undefined}
                   data-change-type={change.changeType}
                 >
                   <time class:list={['r-num', column.key === 'future' ? 'r-future-text' : 'r-muted']} datetime={change.date}>{column.key === 'future' ? `ab ${formatShortDate(change.date)}` : formatShortDate(change.date)}</time>
                   <div>
                     <a class="r-home-changes__norm" href={getNormUrl(change.slug)}>{toDisplayText(change.normShortTitle)}</a>
-                    {' '}<span class="r-home-changes__event" data-law-change-label>{columnEventLabel(column.key, change)}</span>
+                    {column.key === 'corrections' ? ' – ' : ' '}<span class="r-home-changes__event" data-law-change-label>{columnEventLabel(column.key, change)}</span>
                     <div class="r-caption r-inline-list">{changeDetail(change).map((part) => <span>{part}</span>)}<a href={getNormHistoryUrl(change.slug)}>Änderungsverlauf</a></div>
                   </div>
                 </li>
