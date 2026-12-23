@@ -178,6 +178,13 @@ for (const target of selected(auditTargets)) {
       const zuKlein = await page.locator('a.norm-abs__addr:visible').evaluateAll((links) =>
         links.filter((link) => link.getBoundingClientRect().height < 24).map((link) => link.getAttribute('href')));
       expect(zuKlein, `${url}: Absatzlinks unter 24 px`).toEqual([]);
+      // Auch bei umbrochenen Fundstellen muss der volle Link anklickbar bleiben.
+      const overlap = await page.locator('.norm-page-header__line a:visible').evaluateAll((links) => {
+        const rects = links.map((link) => link.getBoundingClientRect());
+        return rects.some((a, i) => rects.slice(i + 1).some((b) =>
+          a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+      });
+      expect(overlap, `${url}: überlappende Links im Vorschriftenkopf`).toBe(false);
     }
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
