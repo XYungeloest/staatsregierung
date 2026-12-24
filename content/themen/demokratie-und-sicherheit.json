@@ -7,7 +7,7 @@
   "cluster": "staat-demokratie",
   "priority": 82,
   "featured": false,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-24",
   "knowledgeProjectRefs": [
     "project-grenzpolizei"
   ],
@@ -20,10 +20,12 @@
     "Seit dem 14. November 2026 gelten die Änderungen des Polizeivollzugsdienstgesetzes zur Terrorismusabwehr. Vom neuen KRITIS-Gesetz gilt zunächst die Ermächtigung, Arten und Schwellenwerte kritischer Anlagen durch Verordnung festzulegen.",
     "Seit dem 1. Dezember 2026 gelten die neue Polizeiorganisation und das Gesetz zur unabhängigen Polizei-Beschwerde- und Ermittlungsstelle bei der Volkskammer.",
     "Seit 17. Dezember 2026 legt die Ostdeutsche KRITIS-Verordnung anhand von Schwellenwerten fest, welche Anlagen als kritische Infrastruktur gelten. Seit demselben Tag können Ermittler:innen der unabhängigen Beschwerdestelle im Auftrag der Staatsanwaltschaft ermitteln; die Staatsanwaltschaften beauftragen sie bei schweren Vorfällen im Polizeidienst vorrangig.",
-    "Seit dem 21. Dezember 2026 regeln der Beschluss des Staatsrates und der Erlass der Staatsrätin für Liebe die Prüfung des Sammelgnadenerweises zu Weihnachten."
+    "Seit dem 21. Dezember 2026 regeln der Beschluss des Staatsrates und der Erlass der Staatsrätin für Liebe die Prüfung des Sammelgnadenerweises zu Weihnachten.",
+    "Seit dem 24. Dezember 2026 regelt die VwV Phänomenbereiche, wie die Behörden Jahresberichte und Kurzberichte gliedern. Sie gibt ihnen keine zusätzlichen Befugnisse zur Verarbeitung von Daten. Die Polizeiliche Kriminalstatistik bleibt unverändert."
   ],
   "umgesetzt": [
-    "Am 10. September 2026 durchsuchten Staatsschutz, Landespolizei und Staatsanwaltschaften 31 Objekte und vollstreckten 13 Haftbefehle. Am 28. Oktober 2026 wurden die Verbote der Vereinigungen „Chemnitz Revolte“ und „Deutsche Jugend Voran“ bekannt gemacht."
+    "Am 10. September 2026 durchsuchten Staatsschutz, Landespolizei und Staatsanwaltschaften 31 Objekte und vollstreckten 13 Haftbefehle. Am 28. Oktober 2026 wurden die Verbote der Vereinigungen „Chemnitz Revolte“ und „Deutsche Jugend Voran“ bekannt gemacht.",
+    "Der Staatsrat für Frieden und das Landesamt für Verfassungsschutz haben am 24. Dezember 2026 die Kurzausgabe des Verfassungsschutzberichts veröffentlicht."
   ],
   "naechsteSchritte": [
     "Die Regeln zum Staatsschutz, zur Zusammenarbeit der Behörden und zur Demokratieförderung treten am 1. Januar 2027 in Kraft."
@@ -109,6 +111,42 @@
     },
     {
       "type": "facts",
+      "id": "verfassungsschutzbericht",
+      "title": "Verfassungsschutzbericht 2026",
+      "intro": "Die Kurzausgabe vom 24. Dezember weist Gelbextremismus und Westextremismus erstmals getrennt aus. Die bisherige Rubrik „Islamismus“ entfällt.",
+      "items": [
+        {
+          "label": "Kurzausgabe zum Jahreswechsel",
+          "value": "Der Bericht behandelt die Maßnahmen gegen rechtsextreme Strukturen und erklärt an Beispielen, wie das Landesamt Vorgänge einordnet.",
+          "link": {
+            "label": "Verfassungsschutzbericht 2026 lesen",
+            "href": "/service/publikationen/verfassungsschutzbericht-2026/"
+          }
+        },
+        {
+          "label": "Flughafen Leipzig/Halle",
+          "value": "Das Motiv für den versuchten Anschlag ist offen. Eine Verbindung zu früheren Angriffen auf Gemeineigentum ist laut Bericht nicht belegt.",
+          "link": {
+            "label": "Zum Vorfall am Flughafen",
+            "href": "/service/publikationen/verfassungsschutzbericht-2026/#gelbextremismus"
+          }
+        },
+        {
+          "label": "Was zählt für die Einordnung?",
+          "value": "Maßgeblich sind Ziel, Mittel und das betroffene Schutzgut. Die Religionszugehörigkeit reicht dafür nicht aus. Ein religiöses Motiv darf nur erläutert werden, wenn es belegt und für das Verständnis erforderlich ist.",
+          "link": {
+            "label": "Beispiele aus dem Bericht",
+            "href": "/service/publikationen/verfassungsschutzbericht-2026/#berichterstattung"
+          }
+        },
+        {
+          "label": "Vergleich mit früheren Jahren",
+          "value": "Jeder Vorgang zählt in der Gesamtsumme nur einmal. Bereits veröffentlichte Zahlen bleiben bestehen. Der Wegfall einer Rubrik bedeutet für sich genommen keinen Rückgang der Gefahr."
+        }
+      ]
+    },
+    {
+      "type": "facts",
       "id": "staatsschutz-und-kontrolle",
       "title": "Staatsschutz und parlamentarische Kontrolle",
       "items": [
@@ -119,6 +157,10 @@
         {
           "label": "Zusammenarbeit der Behörden",
           "value": "Das Sicherheitsgesetz regelt die Koordinierung in Krisen und die Warnung der Bevölkerung. Der Informationsaustausch der Sicherheitsbehörden unterliegt eigenen Vorschriften zu Datenschutz, Protokollierung und Kontrolle. Diese Regeln gelten ebenfalls ab Januar 2027."
+        },
+        {
+          "label": "Berichte ab 2027",
+          "value": "Am 1. Januar 2027 geht das Landesamt für Verfassungsschutz im Landesamt für Staatsschutz auf. Es veröffentlicht jährlich einen Staatsschutzbericht. Dafür müssen hinreichend gewichtige tatsächliche Anhaltspunkte vorliegen."
         }
       ]
     },
@@ -540,6 +582,18 @@
       "normSlug": "einfuehrungsplan-ehrenkompanie-staatsmusikkorps",
       "group": "wachabloesung",
       "note": "Die Abschnitte I bis V regeln Stufen, Freigabe und kostenfreien Zugang."
+    },
+    {
+      "label": "Ostdeutsches Verfassungsschutzgesetz",
+      "normSlug": "ostdeutsches-verfassungsschutzgesetz",
+      "group": "verfassungsschutzbericht",
+      "note": "§ 15 regelt bis zum 31. Dezember 2026 die Unterrichtung der Öffentlichkeit."
+    },
+    {
+      "label": "VwV Phänomenbereiche",
+      "normSlug": "vwv-phaenomenbereiche",
+      "group": "verfassungsschutzbericht",
+      "note": "Die Vorschrift gilt seit 24. Dezember 2026. Ab 1. Januar 2027 gilt sie für die Berichterstattung nach § 19 des Staatsschutz- und Nachrichtendienstgesetzes."
     }
   ],
   "faq": [],
@@ -559,6 +613,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-92"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-98"
     }
   ]
 }

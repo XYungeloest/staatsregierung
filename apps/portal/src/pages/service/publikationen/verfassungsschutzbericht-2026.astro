@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
+import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
+import SectionNavigation from '../../../components/portal/SectionNavigation.astro';
+import { getHomeUrl, getPublicationsUrl, getServiceUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getNormAnchorUrl, getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { report, reportPdf } from '../../../lib/verfassungsschutzbericht.ts';
+
+const contents = report.sections.map(({ id, title }) => ({ label: title, href: '#' + id }));
+---
+
+<BaseLayout title={report.title} description={report.description}>
+  <Breadcrumbs items={[
+    { label: 'Startseite', href: getHomeUrl() },
+    { label: 'Service', href: getServiceUrl() },
+    { label: 'Publikationen und Downloads', href: getPublicationsUrl() },
+    { label: report.title },
+  ]} />
+  <article aria-label={report.title}>
+    <SectionHero variant="service" titleSize="long" eyebrow={report.country} title={report.title}
+      lead={report.subtitle} actions={[{ label: 'Original-PDF · 5 Seiten', href: reportPdf, primary: true }]}>
+      <time datetime={report.date}>{report.placeAndDate}</time>
+    </SectionHero>
+    <SectionNavigation label="Im Bericht" variant="service" items={contents} />
+    {report.sections.map(({ id, title, blocks, sources }) => (
+      <section class="section report-section" id={id} tabindex="-1" aria-labelledby={id + '-title'}>
+        <h2 id={id + '-title'}>{title}</h2>
+        {blocks.map((block) => typeof block === 'string' ? <p>{block}</p>
+          : 'heading' in block ? <h3>{block.heading}</h3>
+          : (
+            <table class="data-table">
+              <caption class="visually-hidden">{block.headers.join(' · ')}</caption>
+              <thead><tr>{block.headers.map((header) => <th scope="col">{header}</th>)}</tr></thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr>{row.map((cell, index) => <td data-label={block.headers[index]}>{cell}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        <p class="sources">{sources}</p>
+      </section>
+    ))}
+    <footer class="section report-section">
+      <h2>Herausgeber</h2>
+      <p>{report.publisher}</p>
+      <p><time datetime={report.date}>{report.placeAndDate}</time></p>
+    </footer>
+  </article>
+  <section class="section report-section" aria-labelledby="grundlagen">
+    <h2 id="grundlagen">Rechtsgrundlagen und weitere Informationen</h2>
+    <ul class="link-list">
+      <li><a href={getNormAnchorUrl('ostdeutsches-verfassungsschutzgesetz', 'paragraph-15')}>§ 15 Ostdeutsches Verfassungsschutzgesetz</a></li>
+      <li><a href={getNormUrl('vwv-phaenomenbereiche')}>VwV Phänomenbereiche</a> · <a href={getPublicationUrl('stanzo-2026-98')}>StAnzO. 2026 Nr. 98</a></li>
+      <li><a href={getNormAnchorUrl('staatsschutzamt-errichtungsgesetz', 'paragraph-12')}>Übergang zum Landesamt für Staatsschutz am 1. Januar 2027</a></li>
+      <li><a href={getNormAnchorUrl('staatsschutz-und-nachrichtendienstgesetz', 'paragraph-19')}>§ 19 Staatsschutz- und Nachrichtendienstgesetz ab 1. Januar 2027</a></li>
+      <li><a href={getTopicUrl('demokratie-und-sicherheit') + '#verfassungsschutzbericht'}>Berichterstattung und parlamentarische Kontrolle</a></li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .report-section { max-width: 76ch; margin-inline: auto; }
+  .report-section h3 { margin-top: 1.6em; }
+  .report-section p { margin-block: 0.8em; }
+  .sources { padding-top: 1em; border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .data-table { min-width: 0; margin-block: 1.25rem; }
+  @media (max-width: 42rem) {
+    .data-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .data-table tr { display: block; border-top: 1px solid var(--color-border); padding-block: 0.6rem; }
+    .data-table td { display: block; padding: 0.3rem var(--space-4); border: 0; }
+    .data-table td::before { content: attr(data-label); display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-primary); }
+  }
+</style>

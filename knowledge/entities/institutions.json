@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-24",
   "institutions": [
     {
       "id": "inst-bundeswahlleiter",
@@ -2653,8 +2653,8 @@
       "status": "confirmed-official",
       "validFrom": null,
       "validTo": null,
-      "asOf": "2026-11-13",
-      "summary": "Sicherheitsbehörde des Freistaates, die nach der Pressemitteilung vom 10. September 2026 gemeinsam mit der Landespolizei und den Staatsanwaltschaften Durchsuchungen gegen rechtsextreme Strukturen geleitet hat und sichergestellte Materialien auswertet. Für diesen Stand sind Rechtsgrundlage, Organisation und Zuordnung zu einem Geschäftsbereich im Wissenshub nicht belegt. Am 13. November 2026 ist das Staatsschutzamt-Errichtungsgesetz (OGVBl. 2026 Nr. 91) verkündet; es errichtet ab 1. Januar 2027 das Landesamt für Staatsschutz des Freistaates Ostdeutschland als obere Landesbehörde im Geschäftsbereich Frieden mit Sitz in Dresden, in dem das Landesamt für Verfassungsschutz aufgeht. Das Staatsschutz- und Nachrichtendienstgesetz (OGVBl. 2026 Nr. 92) bezeichnet dieses Landesamt als „Staatsschutz“.",
+      "asOf": "2026-12-24",
+      "summary": "Sicherheitsbehörde des Freistaates, die nach der Pressemitteilung vom 10. September 2026 gemeinsam mit der Landespolizei und den Staatsanwaltschaften Durchsuchungen gegen rechtsextreme Strukturen geleitet hat und sichergestellte Materialien auswertet. Für diesen Stand sind Rechtsgrundlage, Organisation und Zuordnung zu einem Geschäftsbereich im Wissenshub nicht belegt. Am 13. November 2026 ist das Staatsschutzamt-Errichtungsgesetz (OGVBl. 2026 Nr. 91) verkündet; es errichtet ab 1. Januar 2027 das Landesamt für Staatsschutz des Freistaates Ostdeutschland als obere Landesbehörde im Geschäftsbereich Frieden mit Sitz in Dresden, in dem das Landesamt für Verfassungsschutz aufgeht. Das Staatsschutz- und Nachrichtendienstgesetz (OGVBl. 2026 Nr. 92) bezeichnet dieses Landesamt als „Staatsschutz“. Die Kurzausgabe des Verfassungsschutzberichts vom 24. Dezember 2026 geben noch der Staatsrat für Frieden und das Landesamt für Verfassungsschutz heraus. Ab 1. Januar 2027 veröffentlicht das Landesamt für Staatsschutz jährlich den Staatsschutzbericht.",
       "sourceRefs": [
         {
           "sourceId": "source-pm-2026-09-10-13",
@@ -2670,13 +2670,24 @@
           "sourceId": "source-ogvbl-2026-92",
           "locator": "Artikel 1 § 1 Absatz 3, Artikel 3",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-verfassungsschutzbericht-2026-kurzausgabe",
+          "locator": "S. 5, Wechsel zum Landesamt für Staatsschutz und Herausgeber",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-98",
+          "locator": "VwV Phänomenbereiche, Abschnitt I Nr. 2",
+          "role": "primary"
         }
       ],
       "relatedIds": [
         "inst-staatsrat",
         "proceeding-durchsuchungen-rechtsextreme-2026-09",
         "state-sicherheitsreform-2026",
-        "event-ogvbl-2026-91-promulgated"
+        "event-ogvbl-2026-91-promulgated",
+        "state-berichterstattung-verfassungsschutz-2026"
       ],
       "tags": [
         "institution",

@@ -7,7 +7,7 @@
   "cluster": "wirtschaft-arbeit",
   "priority": 84,
   "featured": true,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-24",
   "knowledgeProjectRefs": [
     "project-50hertz-acquisition",
     "project-boden-volksacker",
@@ -56,6 +56,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-94"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-98"
     }
   ],
   "naechsteSchritte": [
@@ -180,6 +184,14 @@
           "label": "Gemeinvermögensschutz",
           "value": "Öffentliches Register gesetzlich vorgesehen",
           "note": "Das Gesetz verlangt eine Ersterhebung innerhalb von sechs Monaten. Privatisierungen erfordern ein besonderes Einzelfallgesetz, Veräußerungserlöse bleiben zweckgebunden."
+        },
+        {
+          "label": "Angriffe auf öffentliche Unternehmen",
+          "value": "Allein die öffentliche Trägerschaft eines angegriffenen Unternehmens genügt für die Zuordnung zum Gelbextremismus nicht. Ziel der Gewalt, Drohung oder Sabotage muss sein, die gemeinwirtschaftliche Eigentumsordnung zu beseitigen oder ihre Verwirklichung zu verhindern.",
+          "link": {
+            "label": "Beispiel eines Versorgers im Verfassungsschutzbericht",
+            "href": "/service/publikationen/verfassungsschutzbericht-2026/#gelbextremismus"
+          }
         }
       ]
     },
@@ -452,6 +464,12 @@
       "normSlug": "berichtigung-staatsanzeiger-2026",
       "group": "mobilitaet",
       "note": "Ziffer 9 berichtigt die Verweise auf das Interflug-Gesetz. Ziffer 10 regelt den gesonderten Hinweis auf Rechtsbehelfe zur Entschädigungshöhe."
+    },
+    {
+      "label": "VwV Phänomenbereiche",
+      "normSlug": "vwv-phaenomenbereiche",
+      "group": "gemeinvermoegen",
+      "note": "Abschnitt III Nummer 1 bestimmt, wann Angriffe auf Personen, Einrichtungen oder Unternehmen als gelbextremistisch gelten."
     }
   ],
   "faq": [],

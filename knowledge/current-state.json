@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "editorialDateSourceId": "source-editorial-config",
   "sections": [
     {
@@ -1604,7 +1604,8 @@
         "inst-grenzpolizei",
         "event-ogvbl-2026-111-promulgated",
         "event-ogvbl-2026-115-promulgated",
-        "event-ogvbl-2026-118-promulgated"
+        "event-ogvbl-2026-118-promulgated",
+        "state-berichterstattung-verfassungsschutz-2026"
       ],
       "tags": [
         "current-state",
@@ -1741,6 +1742,64 @@
           "normSlug": "berichtigung-staatsanzeiger-2026",
           "versionId": "2026-12-22"
         }
+      ]
+    },
+    {
+      "id": "state-berichterstattung-verfassungsschutz-2026",
+      "title": "Verfassungsschutzbericht und Phänomenbereiche",
+      "status": "confirmed-primary",
+      "asOf": "2026-12-24",
+      "validFrom": "2026-12-24",
+      "validTo": null,
+      "normSlug": "vwv-phaenomenbereiche",
+      "versionId": "2026-12-24",
+      "summary": "Seit 24. Dezember 2026 regelt die VwV Phänomenbereiche Jahresberichte und Kurzberichte. Der Staatsrat für Frieden und das Landesamt für Verfassungsschutz wenden sie in der Kurzausgabe 2026 nach § 15 des Ostdeutschen Verfassungsschutzgesetzes an. Zum 1. Januar 2027 geht das Landesamt im Landesamt für Staatsschutz auf. Die VwV gilt dann für dessen Berichterstattung nach § 19 OstSNDG.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-98",
+          "locator": "S. 2–4, VwV Phänomenbereiche, Abschnitte I–V",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-vwv-phaenomenbereiche",
+          "locator": "Abschnitte I bis V",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-verfassungsschutzbericht-2026-kurzausgabe",
+          "locator": "S. 2–5, Abschnitte 1 bis 4 und Herausgebervermerk",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-91",
+          "locator": "Artikel 1 § 12, Übergang des Landesamtes am 1. Januar 2027",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-92",
+          "locator": "Artikel 1 § 19, jährlicher Staatsschutzbericht ab 1. Januar 2027",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "event-stanzo-2026-98-promulgated",
+        "event-verfassungsschutzbericht-2026-kurzausgabe",
+        "state-sicherheitsreform-2026",
+        "proceeding-kritis-schutz-2026",
+        "inst-staatsschutz"
+      ],
+      "tags": [
+        "Verfassungsschutzbericht",
+        "Staatsschutzbericht",
+        "Gelbextremismus",
+        "Westextremismus",
+        "Islamismus"
+      ],
+      "notes": [
+        "Gelbextremismus setzt Gewalt, Drohung oder Sabotage gegen Personen, Einrichtungen oder Unternehmen mit dem Ziel voraus, die gemeinwirtschaftliche Eigentumsordnung zu beseitigen oder ihre Verwirklichung zu vereiteln. Öffentliche Trägerschaft oder Ablehnung einer Vergesellschaftung allein reichen nicht.",
+        "Für Westextremismus sind der aus behaupteter politischer Überlegenheit Westdeutschlands abgeleitete Herrschafts- oder Einflussanspruch und die Stoßrichtung gegen die gleichberechtigte demokratische Selbstbestimmung im Freistaat einzeln zu belegen. Reformkritik und friedliche Teilnahme allein genügen nicht. Äußerungen Dritter sind nur bei nachweislicher Übernahme zurechenbar.",
+        "Die eigenständige Rubrik „Islamismus“ entfällt. Maßgeblich sind Ziel, Mittel und Schutzgut. Religiöse Motive werden nur bei Beleg und Erforderlichkeit erläutert. Tatsachen und Bewertungen trennen, ungeklärte Motive offenlassen und auch fehlende Erkenntnisse zu den neuen Bereichen ausweisen.",
+        "Jeder Vorgang zählt nach dem prägenden Ziel nur einmal. Weitere Bezüge kenntlich machen und eingeschränkte Vergleichbarkeit erläutern. Keine rückwirkende Änderung von Zahlen, keine neuen Datenbefugnisse und keine Änderung der Polizeilichen Kriminalstatistik oder der Erfassung politisch motivierter Kriminalität."
       ]
     }
   ]

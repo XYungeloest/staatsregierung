@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-24",
   "editorialAsOf": "2026-12-24",
-  "count": 3316,
+  "count": 3323,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -3326,6 +3326,21 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-stanzo-2026-98-promulgated",
+      "title": "VwV Phänomenbereiche veröffentlicht und in Kraft",
+      "type": "timeline-event",
+      "effectiveDate": "2026-12-24",
+      "aliases": [],
+      "tags": [
+        "law",
+        "publication",
+        "VwV Phänomenbereiche"
+      ],
+      "validFrom": "2026-12-24",
+      "validTo": "2026-12-24",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-state-foundation",
       "title": "Entstehung des Freistaates Ostdeutschland",
       "type": "timeline-event",
@@ -3374,6 +3389,21 @@
       ],
       "validFrom": "2026-10-28",
       "validTo": "2026-10-28",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-verfassungsschutzbericht-2026-kurzausgabe",
+      "title": "Verfassungsschutzbericht 2026 – Kurzausgabe zum Jahreswechsel",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Verfassungsschutzbericht",
+        "Staatsreform",
+        "Leipzig/Halle",
+        "Vereinsverbote"
+      ],
+      "validFrom": "2026-12-24",
+      "validTo": "2026-12-24",
       "target": "knowledge/timeline.json"
     },
     {
@@ -41622,6 +41652,23 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
+      "id": "mandate-stanzo-2026-98-berichtsform",
+      "type": "implementation-mandate",
+      "title": "Gliederung, Tatsachengrundlage und Zählweise der Jahresberichte und Kurzberichte beachten.",
+      "aliases": [],
+      "tags": [
+        "vwv-phaenomenbereiche",
+        "Abschnitte I bis IV",
+        "information",
+        "bericht"
+      ],
+      "status": "formvorgabe",
+      "validFrom": "2026-12-24",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
       "id": "mandate-vergesellschaftungsrahmengesetz-10",
       "type": "implementation-mandate",
       "title": "Anzeige- und Zustimmungsvorbehalt der Vergesellschaftungsbehörde für bestimmte Rechtsgeschäfte bei der Überführung in andere Formen der Gemeinwirtschaft.",
@@ -51232,6 +51279,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-stanzo-2026-98",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 98",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-24",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-steelworks-valuation-2026-03-14",
       "title": "Unverbindliche Preisvorstellung Stahlwerk Eisenhüttenstadt",
       "type": "source",
@@ -51325,6 +51384,18 @@
         "Simulationsregel"
       ],
       "validFrom": "2026-12-18",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-verfassungsschutzbericht-2026-kurzausgabe",
+      "title": "Verfassungsschutzbericht 2026 – Kurzausgabe zum Jahreswechsel",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "security"
+      ],
+      "validFrom": "2026-12-24",
       "validTo": null,
       "target": "knowledge/sources.json"
     },
@@ -51445,6 +51516,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-vwv-phaenomenbereiche",
+      "title": "VwV Phänomenbereiche vom 24. Dezember 2026",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-24",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-wiki-regierungschefs-revision-20620",
       "title": "Liste der Regierungschefs, Revision 20620",
       "type": "source",
@@ -51482,6 +51565,22 @@
         "Besoldung"
       ],
       "validFrom": "2026-12-22",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-berichterstattung-verfassungsschutz-2026",
+      "title": "Verfassungsschutzbericht und Phänomenbereiche",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Verfassungsschutzbericht",
+        "Staatsschutzbericht",
+        "Gelbextremismus",
+        "Westextremismus",
+        "Islamismus"
+      ],
+      "validFrom": "2026-12-24",
       "validTo": null,
       "target": "knowledge/current-state.json"
     },

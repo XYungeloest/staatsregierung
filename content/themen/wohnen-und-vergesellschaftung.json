@@ -9,7 +9,7 @@
   "featured": true,
   "highlightFrom": "2026-08-08",
   "highlightUntil": "2026-09-01",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-24",
   "knowledgeProjectRefs": [
     "project-soziale-grundversorgung",
     "project-wohnen"
@@ -115,6 +115,14 @@
         {
           "label": "Verkauf öffentlichen Eigentums",
           "value": "Gibt die Gemeinde den beherrschenden Einfluss auf ein erfasstes Wohnungsunternehmen ab, verlangt die kommunale Privatisierungsbremse grundsätzlich eine Zweidrittelmehrheit im Gemeinderat oder einen erfolgreichen Bürgerentscheid. Für Veräußerungen von Gemeingut Wohnen, die unter Artikel 95a der Staatsverfassung fallen, ist ein besonderes Einzelfallgesetz erforderlich."
+        },
+        {
+          "label": "Widerspruch gegen Vergesellschaftung",
+          "value": "Wer sich für Privatisierung ausspricht, gegen eine Vergesellschaftung demonstriert oder sie vor Gericht anficht, übt demokratische Rechte aus. Das allein begründet keine Einstufung als gelbextremistisch.",
+          "link": {
+            "label": "Zum Schutz des Gemeineigentums im Verfassungsschutzbericht",
+            "href": "/service/publikationen/verfassungsschutzbericht-2026/#gelbextremismus"
+          }
         }
       ]
     },
@@ -256,11 +264,23 @@
       "label": "Boden- und Naturvermögensgesetz",
       "normSlug": "boden-und-naturvermoegensgesetz",
       "group": "wohnraumplanung"
+    },
+    {
+      "label": "VwV Phänomenbereiche",
+      "normSlug": "vwv-phaenomenbereiche",
+      "group": "eigentum-und-entschaedigung",
+      "note": "Abschnitt III Nummer 1 grenzt Angriffe auf die Eigentumsordnung von der Ablehnung einer Vergesellschaftung ab."
     }
   ],
   "faq": [],
   "federfuehrendesRessort": "wirtschaft-arbeitsmarkt-und-beschaeftigung",
   "mitzeichnungsressorts": [
     "kapitalakkumulation-des-fiskus"
+  ],
+  "reportedEvents": [
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-98"
+    }
   ]
 }

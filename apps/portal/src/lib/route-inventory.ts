@@ -1,4 +1,5 @@
 import { creditsUrl } from './photos.ts';
+import { report, reportUrl } from './verfassungsschutzbericht.ts';
 import { jobStatus, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import { campaign, campaignPath, campaignSummary } from './fresswuerfel/config.ts';
 import { siteConfig, type PortalSectionKey } from '@ostrecht/shared/config/site.ts';
@@ -293,6 +294,13 @@ function staticRoutes(): StaticRoute[] {
       section: 'service',
       description: 'Verkündungen, Presseformate und zentrale Downloadangebote.',
       searchText: 'Publikationen Downloads Verkündungen Presse RSS Kalender Broschüren',
+    },
+    {
+      path: reportUrl,
+      title: report.title,
+      section: 'service',
+      description: report.description,
+      lastmod: report.date,
     },
     {
       path: getEasyLanguageUrl(),

@@ -9,7 +9,7 @@
   "featured": true,
   "highlightFrom": "2026-09-08",
   "highlightUntil": "2026-12-31",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-24",
   "knowledgeProjectRefs": [
     "project-staatsreform"
   ],
@@ -52,6 +52,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-95"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2026-98"
     }
   ],
   "naechsteSchritte": [],
@@ -120,6 +124,25 @@
           "label": "Staatsform",
           "before": "Land der Bundesrepublik Deutschland, demokratischer Rechtsstaat",
           "after": "Sozialistischer Freistaat mit Volkseigentum, Gesellschafts- und Wirtschaftsplan und Wirtschaftsdemokratie"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "kritik-an-der-staatsreform",
+      "title": "Wie bewertet der Verfassungsschutz Protest gegen die Staatsreform?",
+      "items": [
+        {
+          "label": "Kritik und Versammlungsfreiheit",
+          "value": "Kritik an der Reform, die Forderung nach Aufhebung der Gesetze und die Teilnahme an einer friedlichen Versammlung reichen für sich genommen für eine Einstufung als westextremistisch nicht aus."
+        },
+        {
+          "label": "Maßstab im Bericht",
+          "value": "Das Landesamt muss zwei Punkte belegen. Die Bestrebung leitet aus einer behaupteten politischen Überlegenheit Westdeutschlands ein Recht auf Herrschaft oder Einflussnahme im Osten ab. Zugleich soll sie der Bevölkerung des Freistaates die gleichberechtigte demokratische Selbstbestimmung absprechen oder entziehen.",
+          "link": {
+            "label": "Zur Bewertung der Kampagne vom Juli 2026",
+            "href": "/service/publikationen/verfassungsschutzbericht-2026/#westextremismus"
+          }
         }
       ]
     },
@@ -292,6 +315,12 @@
       "normSlug": "klarstellung-beihilfe-besoldungsstufe",
       "group": "oeffentlicher-dienst",
       "note": "Gilt für die Anwendung der Hinweise ab 1. Januar 2027."
+    },
+    {
+      "label": "VwV Phänomenbereiche",
+      "normSlug": "vwv-phaenomenbereiche",
+      "group": "kritik-an-der-staatsreform",
+      "note": "Abschnitte III und IV regeln die Voraussetzungen der Einordnung und die Zurechnung einzelner Äußerungen."
     }
   ],
   "faq": [],

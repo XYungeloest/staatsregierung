@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { report, reportPdf, reportUrl } from '../../lib/verfassungsschutzbericht.ts';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import {
   getCareerUrl,
@@ -28,6 +29,16 @@ import {
     </p>
   </section>
 
+  <article class="panel" aria-labelledby="bericht">
+    <p class="eyebrow"><time datetime={report.date}>{report.placeAndDate}</time></p>
+    <h2 id="bericht">{report.title}</h2>
+    <p>{report.description}</p>
+    <div class="report-actions">
+      <a class="button-link" href={reportUrl}>Bericht lesen</a>
+      <a class="button-link button-link--secondary" href={reportPdf} type="application/pdf">Original-PDF · 5 Seiten</a>
+    </div>
+  </article>
+
   <section class="section">
     <div class="card-grid card-grid--three">
       <article class="panel">
@@ -48,3 +59,7 @@ import {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .report-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+</style>

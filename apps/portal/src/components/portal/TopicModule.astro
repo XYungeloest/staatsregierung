@@ -68,7 +68,9 @@ const timelineState = (date: string, endDate?: string) => {
         <div>
           <dt>{item.label}</dt>
           <dd class:list={[isMetricValue(item.value) ? 'topic-data-grid__metric' : 'topic-data-grid__text']}>
-            {item.value}{item.link && <> <a class="inline-link" href={resolvePortalPath(item.link.href)}>{item.link.label}</a></>}{item.note ? <p>{item.note}</p> : null}
+            {item.value}
+            {item.link && <p><a class="inline-link" href={resolvePortalPath(item.link.href)}>{item.link.label}</a></p>}
+            {item.note ? <p>{item.note}</p> : null}
           </dd>
         </div>
       ))}
