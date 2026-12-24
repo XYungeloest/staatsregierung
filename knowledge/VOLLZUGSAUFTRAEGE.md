@@ -1,12 +1,12 @@
 # Vollzugsaufträge
 
-Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
+Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
 1736 eigenständige Befunde, davon 838 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
 
-## Frist verstrichen, Vollzugsbeleg offen (33)
+## Frist verstrichen, Vollzugsbeleg offen (34)
 
 - **2026-02-27** · OstLBGe, § 18 Absatz 1 Satz 1 — Bildung des ersten Aufsichtsrats mit einer Amtszeit von höchstens fünf Jahren. (offen)
 - **2026-02-27** · OstLBGe, § 18 Absatz 1 Satz 2 Nummer 1 Satz 1 und 2 — Entsendung von fünf Aufsichtsratsmitgliedern durch das Land (Verband fünf, Stadt drei) in den ersten Aufsichtsrat. (offen)
@@ -41,10 +41,10 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-11-15** · OGVBl. 2026 Nr. 80, Artikel 2 § 2 Absätze 1–3 — Staatswirtschaftsrat konstituieren. (teilweise) Auslöser: Inkrafttreten am 2026-10-15.
 - **2026-11-24** · Leitlinie gemeinwirtschaftlicher Eisenbahnbetrieb, Nummer 8 Absatz 3 — Erster Bericht des Vorstands an den Verwaltungsrat über den Stand der Umsetzung der Leitlinie. (nicht-pruefbar)
 - **2026-12-12** · Einführungsgesetz Gemeinvermögensschutz, Artikel 2 Absatz 3 — Übermittlung der für die Ersterhebung erforderlichen Angaben an das zuständige Staatssekretariat. (nicht-pruefbar)
-
-## Fristgebundene Aufträge (123)
-
 - **2026-12-22** · Durchführung des Sammelgnadenerweises zu Weihnachten 2026, Nummer 1 Absatz 3 — Bis 16 Uhr entscheidungsreife Fälle vorlegen und offene Fälle samt fehlenden Unterlagen melden. Vollständige Vorlagen unverzüglich nachreichen. Unmittelbar bevorstehende Haftantritte vorrangig bearbeiten. (offen) Auslöser: Prüfung von Amts wegen ab Bekanntmachung.
+
+## Fristgebundene Aufträge (122)
+
 - **2026-12-24** · Durchführung des Sammelgnadenerweises zu Weihnachten 2026, Nummer 4 Absatz 3 — Entscheidungsreife Fälle abschließen. Später entscheidungsreife Fälle unverzüglich nachholen. (offen) Auslöser: Entscheidungsreife im Einzelfall.
 - **2026-12-31** · OGVBl. 2026 Nr. 86, Artikel 1 § 17 Absatz 1 — Kontaktbereichsbeamt:innen bestellen. (offen) Auslöser: Inkrafttreten am 2026-12-01.
 - **2027-01-01** · Gesetz über die Beteiligtentransparenzdokumentation und das Lobbyregister beim Ostdeutschen Landtag, Artikel 1 § 1 Absatz 3 und 4 in Verbindung mit § 9 Absatz 1 Satz 2 — Einrichtung des öffentlichen Verzeichnisses der Interessenvertretung (Lobbyregister) beim Landtag, maschinenlesbar und durchsuchbar im Internet veröffentlicht. (offen)
@@ -867,7 +867,7 @@ Rechtsstand 2026-12-22. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-01-14** · StAnzO. 2026 Nr. 83, Abschnitt III — Wahlvorschläge ab dem Tag nach der jeweiligen örtlichen Bekanntmachung bis 14. Januar 2027 um 18 Uhr beim Vorsitz des zuständigen Wahlausschusses einreichen. (termin) Auslöser: Tag nach der jeweiligen örtlichen Bekanntmachung. Maßgeblich ist der Eingang.
 - **2027-01-21** · LEW-Gesetz, § 9 Absatz 2 — Gesonderte Genehmigung der Satzung der Landesenergiewerke Ost. (extern-fristgerecht) Die Satzung der Landesenergiewerke Ost ist am 16. Dezember bekannt gemacht und gilt seit 17. Dezember 2026 (StAnzO. Nr. 68). Die gesonderte Genehmigung nach § 9 Absatz 2 gilt als rechtzeitig erteilt. Ein Urkundendatum folgt daraus nicht.
 - **2027-01-31** · Sammelgnadenerweis zu Weihnachten 2026, Nummer 6 — Ende der übertragenen Entscheidungsbefugnis mit Tagesablauf. (termin) Auslöser: Befristete Übertragung nach Nummer 1 Absatz 2. Der Beschluss bleibt bestehen. Bereits erteilte Gnadenerweise und die Befugnis zur Entscheidung über sonstige Gnadengesuche bleiben unberührt.
-- **2027-03-01** · Bezirksfinanzausgleichsverordnung, § 2 und § 4 — Übertragene Aufgaben mit Rechtsgrundlagen, Fallzahlen und notwendigem Nettoaufwand melden. (extern-fristgerecht · wirksam ab 2026-12-23) Auslöser: Bis 1. März jedes Ausgleichsjahres, 2027 frühestens einen Monat nach Inkrafttreten. Örtliche Zuarbeit nach der internen Verfahrensannahme. Keine Festsetzung und kein Zahlungsbeleg.
+- **2027-03-01** · Bezirksfinanzausgleichsverordnung, § 2 und § 4 — Übertragene Aufgaben mit Rechtsgrundlagen, Fallzahlen und notwendigem Nettoaufwand melden. (extern-fristgerecht) Auslöser: Bis 1. März jedes Ausgleichsjahres, 2027 frühestens einen Monat nach Inkrafttreten. Örtliche Zuarbeit nach der internen Verfahrensannahme. Keine Festsetzung und kein Zahlungsbeleg.
 - **2027-04-01** · StAnzO. 2026 Nr. 84, Nummer 1 — Erste regelmäßige Neubewertung für die Jahreswerte 2026. (termin · wirksam ab 2027-01-01) Auslöser: Erstbestimmung am 17. Dezember 2026. Sonderregeln für Inbetriebnahme und wesentliche Erweiterungen bleiben unberührt.
 - **2028-12-31** · Haushaltsdurchführungsgesetz 2027/2028, § 6 — Außerkrafttreten des Haushaltsdurchführungsgesetzes mit Ablauf des 31. Dezember 2028. (termin) Auslöser: Mit Jahresende.
 - **2028-12-31** · Rücklagenverwendungsgesetz, § 9 Absatz 3 — Ende der Freigabemöglichkeit nach § 5. (termin · wirksam ab 2027-01-01) Auslöser: Bis 31. Dezember 2028.

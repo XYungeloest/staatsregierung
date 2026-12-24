@@ -42,10 +42,10 @@ export function publicationParserOptions(fileName) {
     acceptedSequenceIssues: acceptedSequenceIssuesFor(fileName),
     includeDatedSignatures: DATED_SIGNATURE_SOURCES.has(fileName),
     // Gegen die PDF geprüfte Ausfertigungsblöcke zwischen Haupttext und Anlagen.
-    // Auch beim einfachen Deckblatt der Bezirksfinanzausgleichsverordnung folgen auf
-    // das Datum Name und Amtsbezeichnung in einem zentrierten Absatz (PDF S. 4).
+    // Auch bei OGVBl. Nr. 127 und StAnzO. Nr. 98 mit einfachem Deckblatt folgen auf
+    // das Datum Name und Amtsbezeichnung in einem zentrierten Absatz (jeweils PDF S. 4).
     separateSignature: FLAT_PRINTED_OUTLINE_SOURCES.has(fileName)
-      || /^(?:OGVBl\. 2026 Nr\. (?:10[89]|11[0-8]|127)|StAnzO\. 2026 Nr\. 8[3-7])\.html$/u.test(fileName),
+      || /^(?:OGVBl\. 2026 Nr\. (?:10[89]|11[0-8]|127)|StAnzO\. 2026 Nr\. (?:8[3-7]|98))\.html$/u.test(fileName),
     // Hier folgt die Zeichnung erst nach der letzten Anlage. Formularfelder bleiben in der Anlage.
     signatureAfterAnnex: /^StAnzO\. 2026 Nr\. (?:4[89]|5[0-7]|6[3-7])\.html$/u.test(fileName),
     letterHeadings: /^StAnzO\. 2026 Nr\. 8[47]\.html$/u.test(fileName),
