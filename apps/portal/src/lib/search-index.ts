@@ -1,4 +1,5 @@
 import questions from '../../../../content/portal/themenfragen.json' with { type: 'json' };
+import { report, reportUrl } from './verfassungsschutzbericht.ts';
 import { getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
 import { ladeSuchbegriffe, loadTitelForKapitel } from './haushalt/snapshot.ts';
 import { loadFreitextOverlay, publicBezeichnung, formatKapitelnummer, formatTitelnummer } from './haushalt/oeffentlich.ts';
@@ -175,10 +176,20 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     if (date) dateByPath.set(path, date);
   };
 
+  record(reportUrl, extractPortalSearchText([
+    report.subtitle, report.publisher, report.placeAndDate,
+    ...report.sections.flatMap(({ title, blocks, sources }) => [
+      title,
+      ...blocks.flatMap((block) => typeof block === 'string' ? block
+        : 'heading' in block ? block.heading : [...block.headers, ...block.rows.flat()]),
+      sources,
+    ]),
+  ]), { type: 'service', typeLabel: 'Bericht' });
   bodyByPath.set(getGovernmentUrl(), extractPortalSearchText([
     government.title, cabinetPage.politicalContext, councilRoles.overview, councilRoles.deputies,
   ]));
   const targets = new Map<string, SearchTarget[]>([
+    [reportUrl, report.sections.map(({ id, search }) => ({ anchor: id, ...search }))],
     [getGovernmentUrl(), [{
       anchor: 'wer', question: 'Wie unterscheiden sich Staatsrat, Staatssekretariat und Staatssekretär:innen?',
       keywords: ['Regierung und Fachbehörde', 'Amtsbezeichnung'],

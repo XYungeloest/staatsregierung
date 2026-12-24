@@ -4,7 +4,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
-1736 eigenständige Befunde, davon 838 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
+1737 eigenständige Befunde, davon 838 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
 
 ## Frist verstrichen, Vollzugsbeleg offen (34)
 
@@ -839,7 +839,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-08-31** · Ostdeutsches Sportneuordnungsgesetz, Artikel 12 Absatz 5 und 6 — Einmalige Verlängerung der vorläufigen Anerkennung bestehender Stützpunkte, Leistungszentren und vergleichbarer Einrichtungen durch Allgemeinverfügung um bis zu zwölf Monate. (offen)
 - **2026-09-01** · GWÜberGVO, § 6 Absatz 2 — Mögliche Verlängerung der befristeten Übergangsverordnung durch eine weitere Rechtsverordnung, bevor sie außer Kraft tritt. (offen)
 
-## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (52)
+## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (53)
 
 - **2026-09-21** · Energie- und Wärmevergesellschaftungspaket, Artikel 5 Absatz 1 — Konstituierende Sitzungen der beiden Verwaltungsräte einberufen. (extern-fristgerecht) Die Einberufung gilt als rechtzeitig erfolgt. Daraus ergeben sich keine Sitzungstermine, Besetzungen oder Bestellungen. Für die Landesenergiewerke Ost ist die Tätigkeit der Organe belegt.
 - **2026-10-29** · OGVBl. 2026 Nr. 80, Artikel 2 § 1 Abs. 1, PDF S. 32; Artikel 12 — Erstes Zusammentreten der Staatsplankommission. (extern-fristgerecht) Auslöser: Inkrafttreten am 15.10.2026. Die organisatorische Vorbereitung und Beratung gelten als fristgerecht. Kein Datum, keine Besetzung und kein Beschluss abgeleitet.
@@ -893,3 +893,4 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **Regulärer Dienst frühestens am 1. März 2027 und erst nach Inkrafttreten der Ehren- und Musikdienstverordnung** · Staatsprotokollordnung, Anlage § 24 Absatz 1 und § 25 — Beginn und Stufen des öffentlichen Dienstes nach Abstimmung im Staatsanzeiger bekannt geben. (erfuellt) Auslöser: Regulärer Dienst frühestens am 1. März 2027 und erst nach Inkrafttreten der Ehren- und Musikdienstverordnung. Beginn und Stufen sind mit dem Einführungsplan vom 22. Dezember 2026 bekannt gemacht. Freigaben und tatsächliche Dienstaufnahme bleiben gesondert nachzuweisen.
 - Sammelgnadenerweis zu Weihnachten 2026, Nummer 1 Absatz 2 — Durchführung im eigenen Geschäftsbereich regeln. (erfuellt) Auslöser: Übertragung nach Artikel 67 der Staatsverfassung. Die Regelung wurde als StAnzO. 2026 Nr. 91 nach dem Beschluss am selben Tag bekannt gemacht. Sie belegt keine Einzelentscheidung.
 - **Unter dem Vorbehalt der Verordnung und der Freigabe der jeweiligen Stufe** · Einführungsplan für die Wachablösung in Dresden, Abschnitte I bis V — Die Indienststellung in Dresden ist für den 18. März 2027, die erste Wachablösung für den 20. März jeweils um 12 Uhr vorgesehen. Die Ehrenposten sollen samstags von 11.30 bis 12.30 Uhr stehen. Bis einschließlich 26. Juni ist die einfache Form vorgesehen, ab 3. Juli am ersten Samstag jedes Monats der Große Wachaufzug mit Platzkonzert, sonst die einfache Form. Wachaufzüge und Platzkonzerte sind kostenlos und ohne Anmeldung zugänglich. (termin) Auslöser: Unter dem Vorbehalt der Verordnung und der Freigabe der jeweiligen Stufe. Erst nach Inkrafttreten der Ehren- und Musikdienstverordnung und Freigabe der jeweiligen Stufe kann der Dienst beginnen. Bei Verschiebung gilt die letzte freigegebene Form weiter. Ein Großer Zapfenstreich setzt frühestens ab 1. Oktober 2027 die Einführung der Dienstfassungen und einen Einzelbeschluss des Staatsrates voraus.
+- StAnzO. 2026 Nr. 98, Abschnitte I bis IV — Gliederung, Tatsachengrundlage und Zählweise der Jahresberichte und Kurzberichte beachten. (formvorgabe) Auslöser: Öffentliche Unterrichtung. Erste Anwendung in der Kurzausgabe vom 24. Dezember 2026. Die VwV löst keinen zusätzlichen Jahresbericht aus.

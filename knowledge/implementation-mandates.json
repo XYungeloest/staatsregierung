@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-24",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -41,7 +41,7 @@
    "vollzug": 619,
    "nicht-pruefbar": 517,
    "verfallen": 4,
-   "information": 52
+   "information": 53
   }
  },
  "mandates": [
@@ -37336,19 +37336,29 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Geltung ab 1. Januar 2027",
-   "asOf": "2026-11-19",
+   "asOf": "2026-12-24",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-92",
      "locator": "Artikel 1 § 19 Absatz 1",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-98",
+     "locator": "Abschnitt I Nr. 2 und Abschnitt IV Nr. 2–4",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfassungsschutzbericht-2026-kurzausgabe",
+     "locator": "S. 5, Wechsel zum Landesamt für Staatsschutz",
+     "role": "context"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-92"
    ],
-   "note": ""
+   "note": "Die Kurzausgabe vom 24. Dezember 2026 beruht auf § 15 des Ostdeutschen Verfassungsschutzgesetzes. Sie erfüllt keine künftige Jahrespflicht nach § 19 OstSNDG."
   },
   {
    "id": "mandate-ogvbl-97-verfassungstreuebericht",
@@ -42563,6 +42573,42 @@
     "source-stanzo-2026-92"
    ],
    "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-98-berichtsform",
+   "tier": "information",
+   "normSlug": "vwv-phaenomenbereiche",
+   "versionId": "2026-12-24",
+   "norm": "StAnzO. 2026 Nr. 98",
+   "provision": "Abschnitte I bis IV",
+   "instrument": "bericht",
+   "instrumentLabel": "Bericht",
+   "addressee": "Staatsrat für Frieden und Landesamt für Verfassungsschutz, ab 1. Januar 2027 Landesamt für Staatsschutz",
+   "subject": "Gliederung, Tatsachengrundlage und Zählweise der Jahresberichte und Kurzberichte beachten.",
+   "obligation": "muss",
+   "deadline": "",
+   "deadlineDate": "",
+   "validFrom": "2026-12-24",
+   "trigger": "Öffentliche Unterrichtung",
+   "asOf": "2026-12-24",
+   "status": "formvorgabe",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-98",
+     "locator": "S. 2–4, VwV Phänomenbereiche, Abschnitte I–V",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-verfassungsschutzbericht-2026-kurzausgabe",
+     "locator": "S. 2–5, Abschnitte 1 bis 4 und Herausgebervermerk",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "source-stanzo-2026-98",
+    "source-verfassungsschutzbericht-2026-kurzausgabe"
+   ],
+   "note": "Erste Anwendung in der Kurzausgabe vom 24. Dezember 2026. Die VwV löst keinen zusätzlichen Jahresbericht aus."
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -42654,6 +42700,7 @@
   "sammelgnadenerweis-weihnachten-2026/2026-12-21": "532f9a7e47a6f5005f741b7f687604ab8b2ccbb180308ee631e15d4d086c1877",
   "erlass-sammelgnadenerweis-weihnachten-2026/2026-12-21": "3488745e841efb8cd49ab89420ff62409736012df769ef55373ba880272e9d44",
   "erstes-gesetz-zur-grossen-staatsreform/2026-07-21": "5fd7f37e5d43ab63f532b25441b8dc3168e3dc2af671fb0897bee401d958bd86",
-  "einfuehrungsplan-ehrenkompanie-staatsmusikkorps/2026-12-22": "38702a7c774e910318b5a116f06bd19d30dbb7f58aa9e07fd670d4e84308ac55"
+  "einfuehrungsplan-ehrenkompanie-staatsmusikkorps/2026-12-22": "38702a7c774e910318b5a116f06bd19d30dbb7f58aa9e07fd670d4e84308ac55",
+  "vwv-phaenomenbereiche/2026-12-24": "3f16043faa4b9683e14c1a645e091c2eecf575ca99e04bb9f2c673f221c7b2f6"
  }
 }

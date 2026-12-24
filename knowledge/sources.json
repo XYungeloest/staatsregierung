@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "sources": [
     {
       "id": "source-stanzo-2026-02",
@@ -5596,6 +5596,47 @@
         "law"
       ],
       "notes": "Bekanntmachung des Staatssekretariats für Mobilität und regionale Entwicklung zur Änderung der Abrechnungsmuster des Ostdeutschen Verkehrsverbundes (S. 2, Neufassung der Nummer 4 Satz 2 und Anwendungshinweise). Gezeichnet von Dr. Karl Honecker für das Staatssekretariat für Mobilität und regionale Entwicklung im Einvernehmen mit dem Staatssekretariat der Finanzen."
+    },
+    {
+      "id": "source-stanzo-2026-98",
+      "type": "official-gazette",
+      "path": "content/verkuendungen/stanzo-2026-98.json",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 98",
+      "date": "2026-12-24",
+      "status": "primary",
+      "scope": [
+        "law"
+      ],
+      "notes": "Verwaltungsvorschrift des Staatsrates für Frieden über die Phänomenbereiche in der öffentlichen Berichterstattung, S. 2–4. Gezeichnet von Yannik Schmäle."
+    },
+    {
+      "id": "source-vwv-phaenomenbereiche",
+      "type": "structured-law",
+      "path": "content/normen/vwv-phaenomenbereiche/versions/2026-12-24.json",
+      "title": "VwV Phänomenbereiche vom 24. Dezember 2026",
+      "date": "2026-12-24",
+      "status": "primary",
+      "scope": [
+        "law"
+      ],
+      "notes": "Abschnitte I bis V der am 24. Dezember 2026 in Kraft getretenen Fassung."
+    },
+    {
+      "id": "source-verfassungsschutzbericht-2026-kurzausgabe",
+      "type": "official-document",
+      "path": "public/assets/publikationen/verfassungsschutzbericht-2026-kurzausgabe.pdf",
+      "sha256": "3384f34e85bc543f4a0804e9b0c83f9dd04b3877ffefc1967d0f53a4a5b8d23a",
+      "paths": {
+        "pdf": "public/assets/publikationen/verfassungsschutzbericht-2026-kurzausgabe.pdf",
+        "html": "context/amtliche-dokumente/2026-12-24/verfassungsschutzbericht-2026-kurzausgabe.html"
+      },
+      "title": "Verfassungsschutzbericht 2026 – Kurzausgabe zum Jahreswechsel",
+      "date": "2026-12-24",
+      "status": "primary",
+      "scope": [
+        "security"
+      ],
+      "notes": "Staatsrat für Frieden und Landesamt für Verfassungsschutz des Freistaates Ostdeutschland, Dresden. Fünf Seiten mit zwei Tabellen. Die PDF enthält das Wappen, der HTML-Export verweist dafür auf eine separate Bilddatei."
     }
   ]
 }

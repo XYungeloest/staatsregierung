@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "events": [
     {
       "id": "event-off-holdings-succession-2026",
@@ -7108,6 +7108,109 @@
         }
       ],
       "effectiveDate": "2027-01-01"
+    },
+    {
+      "id": "event-stanzo-2026-98-promulgated",
+      "title": "VwV Phänomenbereiche veröffentlicht und in Kraft",
+      "status": "confirmed-primary",
+      "date": "2026-12-24",
+      "asOf": "2026-12-24",
+      "summary": "Der Staatsrat für Frieden regelt die öffentliche Berichterstattung. Gelbextremismus und Westextremismus erhalten eigene Abschnitte. Die gesonderte Rubrik „Islamismus“ entfällt.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-98",
+          "locator": "S. 2–4, VwV Phänomenbereiche, Abschnitte I–V",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-berichterstattung-verfassungsschutz-2026",
+        "event-verfassungsschutzbericht-2026-kurzausgabe",
+        "inst-staatsschutz",
+        "person-yannik-schmaele"
+      ],
+      "tags": [
+        "law",
+        "publication",
+        "VwV Phänomenbereiche"
+      ],
+      "notes": [
+        "Abschnitt V bestimmt das Inkrafttreten mit Veröffentlichung. Der Zuständigkeitswechsel zum 1. Januar 2027 nach Abschnitt I Nr. 2 ändert daran nichts."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "vwv-phaenomenbereiche",
+          "versionId": "2026-12-24"
+        }
+      ],
+      "effectiveDate": "2026-12-24"
+    },
+    {
+      "id": "event-verfassungsschutzbericht-2026-kurzausgabe",
+      "title": "Verfassungsschutzbericht 2026 – Kurzausgabe zum Jahreswechsel",
+      "status": "confirmed-primary",
+      "date": "2026-12-24",
+      "asOf": "2026-12-24",
+      "summary": "Der Staatsrat für Frieden und das Landesamt für Verfassungsschutz veröffentlichen die Kurzausgabe. Sie nennt für den 10. September 31 durchsuchte Objekte und 13 vollstreckte Haftbefehle und für den 28. Oktober zwei bekannt gemachte Vereinsverbote. Die politische Einordnung des versuchten Anschlags am Flughafen Leipzig/Halle ist weiter offen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-verfassungsschutzbericht-2026-kurzausgabe",
+          "locator": "S. 2–5, Abschnitte 1 bis 4 und Herausgebervermerk",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-98",
+          "locator": "S. 2–4, VwV Phänomenbereiche, Abschnitte I–V",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-pm-2026-09-10-13",
+          "locator": "Maßnahmen vom 10. September 2026",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-44",
+          "locator": "Abschnitt I, ergebnisoffene Aufklärung",
+          "role": "context"
+        },
+        {
+          "sourceId": "source-stanzo-2026-46",
+          "locator": "Bekanntmachung des Vereinsverbots",
+          "role": "corroborating"
+        },
+        {
+          "sourceId": "source-stanzo-2026-47",
+          "locator": "Bekanntmachung des Vereinsverbots",
+          "role": "corroborating"
+        }
+      ],
+      "relatedIds": [
+        "state-berichterstattung-verfassungsschutz-2026",
+        "event-stanzo-2026-98-promulgated",
+        "inst-staatsschutz",
+        "proceeding-kritis-schutz-2026"
+      ],
+      "tags": [
+        "Verfassungsschutzbericht",
+        "Staatsreform",
+        "Leipzig/Halle",
+        "Vereinsverbote"
+      ],
+      "notes": [
+        "Die Durchsuchungen betrafen Deutsche Jugend Zuerst, Nationalrevolutionäre Jugend und Chemnitz Revolte. Verboten wurden Chemnitz Revolte und Deutsche Jugend Voran.",
+        "Zu den Versammlungen vom 20. Juli gegen Drs. 07/23 nennt der Bericht 35.000 Menschen in Berlin, 22.000 in Dresden und 9.000 in Leipzig. Die Bewertung als westextremistisch betrifft Aussagen zu einem politischen Vorrang des Westens im Umfeld der Versammlungen. Sie erfasst weder pauschal die Demonstrierenden noch die Forderung nach mehr Beratungszeit.",
+        "Die Kurzausgabe belegt die Anwendung der VwV im Dezember. Die jährliche Veröffentlichungspflicht nach § 19 Absatz 1 OstSNDG beginnt erst 2027."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "vwv-phaenomenbereiche",
+          "versionId": "2026-12-24"
+        },
+        {
+          "normSlug": "ostdeutsches-verfassungsschutzgesetz",
+          "versionId": "2023-11-01"
+        }
+      ]
     }
   ]
 }
