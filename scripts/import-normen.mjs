@@ -721,6 +721,24 @@ const NEW_PUBLICATION_CONFIG = {
       keywords: ['Ostticket', 'OVV', 'Grundumlage', 'Jahresnachweise'],
     },
   ],
+  'StAnzO.|2026|98': [
+    {
+      slug: 'vwv-phaenomenbereiche',
+      shortTitle: 'VwV Phänomenbereiche',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      pageCount: 4,
+      verifiedAt: '2026-12-24',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatsrat für Frieden',
+      subjects: ['Sicherheitsrecht und Polizeirecht'],
+      summary: 'Jahresberichte und Kurzberichte weisen Gelbextremismus und Westextremismus jeweils gesondert aus. Islamismus entfällt als eigene Kategorie. Die Vorschrift regelt die Zuordnung und Zählung von Vorgängen und schafft keine neuen Befugnisse zur Verarbeitung von Daten.',
+      dateNote: 'Die Vorschrift gilt mit der Veröffentlichung am 24. Dezember 2026. Bis zum 31. Dezember 2026 berichten der Staatsrat für Frieden und das Landesamt für Verfassungsschutz nach § 15 des Ostdeutschen Verfassungsschutzgesetzes, ab 1. Januar 2027 das Landesamt für Staatsschutz nach § 19 des Staatsschutz- und Nachrichtendienstgesetzes.',
+      relatedNorms: ['staatsverfassung-des-freistaates-ostdeutschland', 'organisationserlass-09-2026', 'ostdeutsches-verfassungsschutzgesetz', 'staatsschutz-und-nachrichtendienstgesetz'],
+      keywords: ['Gelbextremismus', 'Westextremismus', 'Islamismus', 'Verfassungsschutzbericht', 'Staatsschutzbericht'],
+    },
+  ],
   'OGVBl.|2026|108': [
     {
       slug: 'ho-versorgungsverordnung',
