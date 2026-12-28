@@ -721,6 +721,40 @@ const NEW_PUBLICATION_CONFIG = {
       keywords: ['Ostticket', 'OVV', 'Grundumlage', 'Jahresnachweise'],
     },
   ],
+  'StAnzO.|2026|99': [
+    {
+      slug: 'anordnung-sonderbeflaggung-kuba',
+      shortTitle: 'Sonderbeflaggung für Kuba',
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Staatliche Organisation'],
+      pageCount: 3,
+      verifiedAt: '2026-12-28',
+      effectiveOverride: '2026-12-28',
+      keywords: ['Flagge der Republik Kuba', 'Flaggentage', 'Bundesflagge', 'Dienstgebäude', 'Tagesanbruch'],
+      summary: 'Vom 29. Dezember 2026 bis einschließlich 29. Januar 2027 ist an den Dienstgebäuden des Staatsrates und des Büros des Staatspräsidenten zusätzlich die Flagge der Republik Kuba zu setzen. Sie steht vor der Bundesflagge. Die ständige Beflaggung bleibt bestehen. Trauerbeflaggung ist nicht angeordnet.',
+      relatedNorms: ['hoheitszeichenverordnung', 'besonderes-gesetz-zur-neuregelung-des-hoheitszeichenrechts', 'ostdeutsches-hoheitszeichengesetz', 'ostdeutsche-hoheitszeichenverordnung', 'bekanntmachung-beflaggung-2027'],
+    },
+  ],
+  'OGVBl.|2026|129': [
+    {
+      slug: 'interflug-vollziehungsverordnung',
+      shortTitle: 'Interflug-Vollziehungsverordnung',
+      shortTitleSource: 'official',
+      abbr: 'InterflugVollzVO',
+      type: 'verordnung',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat für Mobilität und regionale Entwicklung',
+      subjects: ['Verkehr'],
+      pageCount: 5,
+      verifiedAt: '2026-12-28',
+      keywords: ['Öffentlicher Spezialflug', 'Hilfsflüge', 'Katastrophenschutz', 'Schkeuditz', 'Flughafen Leipzig/Halle', 'Bereitschafts- und Stationierungskonzept'],
+      summary: 'Die Verordnung regelt Anforderung, Vorrang, Flugentscheidung, Koordinierung und Abrechnung öffentlicher Spezialflüge. Hauptbetriebsbasis ist der Flughafen Leipzig/Halle in Schkeuditz. Die Interflug entscheidet in eigener flugbetrieblicher Verantwortung über jeden Einsatz.',
+      dateNote: 'Der Staatsrat für Überfluss hat die Verordnung im Einvernehmen mit dem Staatsrat für Frieden auf Grund von § 22 Absatz 1 Nummer 1 bis 7 des Interflug-Gesetzes erlassen. Nach § 9 tritt sie am Tag nach der Verkündung vom 28. Dezember 2026 in Kraft.',
+      relatedNorms: ['interflug-gesetz', 'gesetz-zur-errichtung-der-interflug'],
+    },
+  ],
   'StAnzO.|2026|98': [
     {
       slug: 'vwv-phaenomenbereiche',
@@ -3729,6 +3763,11 @@ function relatedNormSlugs(meta) {
  * Regel geprüft.
  */
 const PUBLICATION_EXPIRY_CONFIG = {
+  'anordnung-sonderbeflaggung-kuba': {
+    expiryDate: '2027-01-29',
+    basis: 'nach Nummer 3 mit Bekanntgabe bis zum Ablauf des 29. Januar 2027',
+    dateNote: 'Nach Nummer 3 ist die Anordnung mit der Bekanntgabe am 28. Dezember 2026 wirksam und tritt mit Ablauf des 29. Januar 2027 außer Kraft. Nummer 1 bestimmt den 29. Dezember 2026 als Beginn der zusätzlichen Beflaggung. Zum Jahreswechsel löst die Ostdeutsche Hoheitszeichenverordnung die bisherige Verordnung ab. Die gesonderte Anordnung bleibt befristet bestehen.',
+  },
   'haushaltsdurchfuehrungsgesetz-2027-2028': {
     expiryDate: '2028-12-31',
     basis: 'nach § 6 mit Ablauf des 31. Dezember 2028',

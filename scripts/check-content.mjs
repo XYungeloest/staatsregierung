@@ -1,4 +1,4 @@
-import { parseThemenseite } from '../packages/shared/src/lib/portal/schema.ts';
+import { parsePressemitteilung, parseThemenseite } from '../packages/shared/src/lib/portal/schema.ts';
 import { reportedEventProblems } from './lib/topic-event-dates.mjs';
 import { access, readdir, readFile, stat } from 'node:fs/promises';
 import {
@@ -720,6 +720,17 @@ for (const { file, json } of records) {
     addProblem(file, 'Berufseinblick braucht eine gültige Behörde');
   }
   if (rel.startsWith('presse/mitteilungen/')) {
+    try {
+      const { originalPdf } = parsePressemitteilung(json, rel);
+      if (originalPdf) {
+        const path = join(publicRoot, originalPdf.href);
+        if ((await stat(path)).size !== originalPdf.bytes || await fileSha256(path) !== originalPdf.sha256) {
+          addProblem(file, 'Presse-PDF weicht in Größe oder SHA-256 vom Original ab');
+        }
+      }
+    } catch (error) {
+      addProblem(file, error.message);
+    }
     if (json.date > referenceDate) addProblem(file, 'Veröffentlichung liegt nach dem Stichtag');
     if (!credits[json.image] && !resultImages.has(json.image)) addProblem(file, 'Geprüfter Bildnachweis fehlt');
     if (!json.imageCaption?.trim()) addProblem(file, 'Bildunterschrift fehlt');

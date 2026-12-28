@@ -4,7 +4,7 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import GovernmentNavigation from '../../../components/portal/GovernmentNavigation.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import {
-  getGovernmentMembersUrl, getMinistryUrl,
+  getGovernmentMembersUrl, getMinistryUrl, getTopicUrl,
   getGovernmentUrl,
   getHomeUrl,
 } from '@ostrecht/shared/lib/portal/index.ts';
@@ -85,6 +85,8 @@ const currentOfficeTitles = [...new Set(member.currentOffices.map((office) => of
         {authorities.length > 0 && <nav class="link-list" aria-label="Zugeordnete Behörden">
           {authorities.map((m) => <a href={getMinistryUrl(m.slug)}>{m.name}</a>)}
         </nav>}
+        {onCouncil && authorities.some((m) => ['voelkerfreundschaft-und-nachbarschaftspolitik', 'mobilitaet-infrastruktur-und-landesentwicklung', 'soziale-und-gesundheitliche-fuersorge'].includes(m.slug)) &&
+          <p><a class="inline-link" href={getTopicUrl('solidaritaet-mit-kuba')}>Solidarität mit Kuba und die Vorbereitung humanitärer Hilfe</a></p>}
         {member.zitat ? <blockquote class="quote-card">„{member.zitat}“</blockquote> : null}
       </section>
 

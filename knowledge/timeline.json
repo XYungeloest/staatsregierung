@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-28",
   "events": [
     {
       "id": "event-off-holdings-succession-2026",
@@ -7209,6 +7209,105 @@
         {
           "normSlug": "ostdeutsches-verfassungsschutzgesetz",
           "versionId": "2023-11-01"
+        }
+      ]
+    },
+    {
+      "id": "event-kuba-sondersitzung-2026",
+      "title": "Sondersitzung des Staatsrates und offener Brief an Kuba",
+      "status": "confirmed-primary",
+      "date": "2026-12-28",
+      "asOf": "2026-12-28",
+      "summary": "In der Sondersitzung am 28. Dezember verurteilte der Staatsrat den militärischen Angriff der USA auf Kuba und beschloss die Vorbereitung humanitärer Hilfe. Er fordert von der Bundesregierung eine Verurteilung und den Einsatz für eine friedliche Beilegung bei den Vereinten Nationen. Ein Entschließungsantrag im Bundesrat ist angekündigt. Der Staatspräsident veröffentlichte einen offenen Brief in zwei Sprachen und einen freiwilligen Spendenaufruf für die medizinische Versorgung.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-pm-28122026-15",
+          "locator": "PM 15, S. 1–2",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-pm-28122026-16",
+          "locator": "PM 16, PDF S. 1–2 und 3–4",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-pm-28122026-17",
+          "locator": "PM 17, S. 1–2",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-solidaritaet-mit-kuba-2026",
+        "inst-staatsrat",
+        "inst-staatspraesident"
+      ],
+      "tags": [
+        "Kuba",
+        "Humanitäre Hilfe",
+        "Spenden"
+      ],
+      "notes": [],
+      "normRefs": []
+    },
+    {
+      "id": "event-stanzo-2026-99-bekanntgabe",
+      "title": "Bekanntgabe der Anordnung zur Sonderbeflaggung für Kuba",
+      "status": "confirmed-primary",
+      "date": "2026-12-28",
+      "asOf": "2026-12-28",
+      "summary": "Der Staatsrat für Frieden ordnete die zusätzliche Beflaggung der Dienstgebäude des Staatsrates und des Büros des Staatspräsidenten an. Wirksam mit Bekanntgabe am 28. Dezember, Setzen vom 29. Dezember 2026 bis einschließlich 29. Januar 2027 bei Tagesanbruch, frühestens um 7 Uhr, vor der Bundesflagge. Ständige Beflaggung unverändert, keine Trauerbeflaggung.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-99",
+          "locator": "S. 2–3, Eingangsformel, Nummern 1 bis 3 und Zeichnung",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-solidaritaet-mit-kuba-2026",
+        "inst-staatskanzlei"
+      ],
+      "tags": [
+        "Kuba",
+        "Hoheitszeichen"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "anordnung-sonderbeflaggung-kuba",
+          "versionId": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "event-ogvbl-2026-129-verkuendung",
+      "title": "Interflug-Vollziehungsverordnung verkündet",
+      "status": "confirmed-primary",
+      "date": "2026-12-28",
+      "asOf": "2026-12-28",
+      "summary": "Die am 28. Dezember verkündete Interflug-Vollziehungsverordnung gilt ab 29. Dezember 2026. Sie regelt den öffentlichen Spezialflug nach § 22 Absatz 1 Nummer 1 bis 7 InterflugG. Hauptbetriebsbasis ist der Flughafen Leipzig/Halle in Schkeuditz. Der Sitz bleibt in Schönefeld. Die Standortbestimmung erteilt keine Nutzungsgenehmigung und ordnet keinen Flug nach Kuba an.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2026-129",
+          "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-interflug",
+        "inst-interflug",
+        "inst-sek-mobilitaet-regionen"
+      ],
+      "tags": [
+        "Interflug",
+        "Katastrophenschutz",
+        "Spezialflug"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "interflug-vollziehungsverordnung",
+          "versionId": "2026-12-29"
         }
       ]
     }

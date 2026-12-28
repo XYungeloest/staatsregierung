@@ -13,6 +13,9 @@ import TopicLegalSources from '../../components/portal/TopicLegalSources.astro';
 import { campaign, campaignPath, campaignSummary } from '../../lib/fresswuerfel/config.ts';
 import TopicBriefing from '../../components/portal/TopicBriefing.astro';
 import TopicModule from '../../components/portal/TopicModule.astro';
+import Solidarity from '../../components/portal/Solidarity.astro';
+import { activeSolidarity, flagPeriod } from '../../lib/solidarity.ts';
+import { getLawUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import ThemaHaushalt from '../../components/haushalt/ThemaHaushalt.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { loadAllNormMetas } from '@ostrecht/shared/lib/norms/loader.ts';
@@ -20,7 +23,7 @@ import {
   getPublicationLabel,
   loadAllVerkuendungen,
 } from '@ostrecht/shared/lib/norms/publications.ts';
-import { getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { formatTopicStatus } from '@ostrecht/shared/lib/portal/presentation.ts';
 import { loadLegislativeProcedures } from '@ostrecht/shared/lib/portal/legislation.ts';
 import {
@@ -35,6 +38,7 @@ import {
 } from '@ostrecht/shared/lib/portal/index.ts';
 import {
   loadEvents,
+  loadHomeContent,
   loadMinistries,
   loadPressReleases,
   loadTopics,
@@ -105,7 +109,11 @@ const applications = {
 };
 const application = topic?.application ? applications[topic.application] : undefined;
 const Background = application ? 'details' : 'div';
-const heading = pageType === 'dossier' ? 'Reformdossier' : 'Politik & Vorhaben';
+const { solidarity } = await loadHomeContent();
+const focus = solidarity?.topicSlug === topic?.slug ? solidarity : undefined;
+const activeBand = activeSolidarity(focus, PORTAL_REFERENCE_DATE);
+const flagDates = focus && topic.keyDates.find((date) => date.endDate);
+const heading = focus ? 'Themendossier' : pageType === 'dossier' ? 'Reformdossier' : 'Politik & Vorhaben';
 const dossierLinks = [
   ...topic.modules.map((module) => ({ label: module.title, href: `#${module.id}` })),
   ...(legalReferences.length ? [{ label: 'Rechtsgrundlagen', href: '#rechtsgrundlagen' }] : []),
@@ -137,14 +145,22 @@ const dossierLinks = [
     />
 
     <div class={`topic-page topic-page--${pageType}`}>
+    {activeBand ? <Solidarity band={activeBand} variant="topic" lead={topic.teaser} /> :
     <SectionHero eyebrow={heading} title={topic.title} titleSize="long" lead={application ? topic.teaser : topic.hero ?? topic.teaser}
       status={formatTopicStatus(topic.status)} variant="topics" density={pageType === 'application' ? 'tool' : pageType}
       actions={application ? [{ ...application, primary: true }] : topic.slug === 'gute-arbeit'
-        ? [{ label: 'Hilfe für Selbständige bei Krankheit', href: '#auswirkungen', primary: true }] : []} />
+        ? [{ label: 'Hilfe für Selbständige bei Krankheit', href: '#auswirkungen', primary: true }] : []} />}
 
     {pageType === 'dossier' && <SectionNavigation collapsible label="In diesem Dossier" variant="topics" items={dossierLinks} />}
     {topic.modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
       hasLegalGroup={legalReferences.some((entry) => entry.group === module.id)}>
+      {focus && module.id === 'brief' && <p lang="es">El presidente del Estado ofrece ayuda a los hospitales de Cuba. <a class="inline-link" href={`${getPressReleaseUrl(focus.letterSlug)}#espanol`}>Leer la carta abierta en español</a></p>}
+      {module.id === 'beflaggung' && flagDates?.endDate && <p>{flagPeriod(PORTAL_REFERENCE_DATE, flagDates.date, flagDates.endDate)}</p>}
+      {focus && legalReferences.filter((entry) => entry.group === module.id).slice(0, 1)
+        .map(({ norm, publication }) => norm && publication?.pdf && <p>
+          <a class="inline-link" href={getNormUrl(norm.slug)}>{norm.shortTitle ?? norm.title} in OstRecht</a> ·
+          <a class="inline-link" href={getLawUrl(publication.pdf)}>Original-PDF · {getPublicationLabel(publication)}</a>
+        </p>)}
       {module.id === 'schulweg' && <p><a class="inline-link" href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Von der POS zur EOS – Abschlüsse, Noten und Anmeldung</a></p>}
       {module.id === 'kosten-im-schulalltag' && <p><a class="inline-link" href="#auswirkungen">Wer zahlt für die Klassenfahrt?</a></p>}
       {module.id === 'gemeingut-wohnen' && <p><a class="inline-link" href="#auswirkungen">So prüfen Sie die Nettokaltmiete</a> · <a class="inline-link" href="#mietpreisgrenzen">Grenzen bei Neuvermietung</a></p>}

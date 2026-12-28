@@ -7,15 +7,17 @@
   "cluster": "infrastruktur-wohnen",
   "priority": 85,
   "featured": true,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-28",
   "knowledgeProjectRefs": [
     "project-eisenbahn-verkehr",
     "project-ovv-ticket",
-    "project-boom-europe"
+    "project-boom-europe",
+    "project-interflug"
   ],
   "relatedTopicSlugs": [
     "oeffentliche-wirtschaft-und-strukturwandel",
-    "kommunen-regionen-und-berlin"
+    "kommunen-regionen-und-berlin",
+    "solidaritaet-mit-kuba"
   ],
   "beschlossen": [
     "Ab 1. Januar 2027 gleicht der Freistaat dem Ostdeutschen Verkehrsverbund die Kosten des Ost-Tickets und der ermäßigten und unentgeltlichen Tarife über monatliche Abschläge aus. Die Ostticket-Ausgleichsverordnung regelt auch, wie die Grundumlage auf Freistaat, Bezirke, Landkreise und kreisfreie Städte verteilt wird."
@@ -35,6 +37,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-97"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2026-129"
     }
   ],
   "naechsteSchritte": [
@@ -220,12 +226,23 @@
       "normSlug": "aenderung-abrechnungsmuster-verkehrsverbund",
       "group": "fahrgastrechte",
       "note": "Ab 1. Januar 2027 genügen die Abrechnungen, Verteilungsschlüssel, die Berechnung der Grundumlage und die Übersicht über Abschläge und offene Erstattungen Dritter. Gesonderte Jahresnachweise der Verkehrsunternehmen sind entbehrlich."
+    },
+    {
+      "label": "Interflug-Vollziehungsverordnung",
+      "normSlug": "interflug-vollziehungsverordnung",
+      "group": "luftverkehr"
     }
   ],
   "faq": [
     {
       "question": "Wie wird eine Betriebserlaubnis für ein DDR-Reimport-Kleinkraftrad beantragt?",
       "answer": "Seit dem 9. September 2026 kann der Antrag unmittelbar mit dem Gutachten nach § 21 StVZO gestellt werden; eine vorherige Zweitschrift oder Ablehnung des Kraftfahrt-Bundesamtes ist nicht erforderlich. Die Verwaltungsvorschrift erfasst Fahrzeuge, die spätestens am 28. Februar 1992 erstmals in Betrieb genommen wurden. Für den Bestandsschutz müssen die weiteren technischen und sicherheitsbezogenen Voraussetzungen erfüllt sein."
+    },
+    {
+      "question": "Was gilt für öffentliche Spezialflüge?",
+      "answer": "Für Hilfsflüge und den Katastrophenschutz regelt die Interflug-Vollziehungsverordnung ab 29. Dezember 2026 das Verfahren. Die Interflug entscheidet über die Durchführung.",
+      "href": "/themen/solidaritaet-mit-kuba/#hilfsfluege",
+      "hrefLabel": "Anforderung und Entscheidung über Hilfsflüge"
     }
   ],
   "federfuehrendesRessort": "mobilitaet-infrastruktur-und-landesentwicklung",

@@ -113,7 +113,7 @@ const tags = [...new Set(releases.flatMap((release) => release.tags))].sort((lef
       {displayedReleases.map((release) => (
         <div
           class="press-release-filter-card"
-          data-search={`${release.title} ${release.teaser} ${release.ressort} ${release.tags.join(' ')} ${release.body.join(' ')}`.toLocaleLowerCase('de-DE')}
+          data-search={`${release.title} ${release.teaser} ${release.ressort} ${release.tags.join(' ')} ${release.body.join(' ')} ${release.spanish?.title ?? ''} ${release.spanish?.body.join(' ') ?? ''}`.toLocaleLowerCase('de-DE')}
           data-ressort={release.ressort}
           data-year={release.date.slice(0, 4)}
           data-tags={release.tags.join('|')}

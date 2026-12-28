@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24",
-  "editorialAsOf": "2026-12-24",
-  "count": 3323,
+  "generatedAt": "2026-12-28",
+  "editorialAsOf": "2026-12-28",
+  "count": 3336,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -1547,6 +1547,20 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-kuba-sondersitzung-2026",
+      "title": "Sondersitzung des Staatsrates und offener Brief an Kuba",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba",
+        "Humanitäre Hilfe",
+        "Spenden"
+      ],
+      "validFrom": "2026-12-28",
+      "validTo": "2026-12-28",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-landesbodenfonds-errichtet-2026-09-12",
       "title": "Boden- und Naturvermögensgesetz in Kraft; Landesbodenfonds Ostdeutschland errichtet",
       "type": "timeline-event",
@@ -2069,6 +2083,20 @@
       ],
       "validFrom": "2026-12-21",
       "validTo": "2026-12-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-ogvbl-2026-129-verkuendung",
+      "title": "Interflug-Vollziehungsverordnung verkündet",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Interflug",
+        "Katastrophenschutz",
+        "Spezialflug"
+      ],
+      "validFrom": "2026-12-28",
+      "validTo": "2026-12-28",
       "target": "knowledge/timeline.json"
     },
     {
@@ -3338,6 +3366,19 @@
       ],
       "validFrom": "2026-12-24",
       "validTo": "2026-12-24",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-99-bekanntgabe",
+      "title": "Bekanntgabe der Anordnung zur Sonderbeflaggung für Kuba",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba",
+        "Hoheitszeichen"
+      ],
+      "validFrom": "2026-12-28",
+      "validTo": "2026-12-28",
       "target": "knowledge/timeline.json"
     },
     {
@@ -24659,9 +24700,43 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
+      "id": "mandate-interflug-bereitschaftskonzept",
+      "type": "implementation-mandate",
+      "title": "Bereitschafts- und Stationierungskonzept erstellen und dem für Mobilität zuständigen Staatssekretariat vorlegen.",
+      "aliases": [],
+      "tags": [
+        "interflug-vollziehungsverordnung",
+        "§ 6 Absatz 1 und 2",
+        "fristgebunden",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-29",
+      "validTo": null,
+      "deadlineDate": "2027-03-29",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-interflug-bereitschaftskonzept-pruefung",
+      "type": "implementation-mandate",
+      "title": "Konzept jährlich sowie nach erheblichen Lageänderungen überprüfen und dem für Mobilität zuständigen Staatssekretariat vorlegen.",
+      "aliases": [],
+      "tags": [
+        "interflug-vollziehungsverordnung",
+        "§ 6 Absatz 1 Satz 2",
+        "vollzug",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-29",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
       "id": "mandate-interflug-gesetz-1",
       "type": "implementation-mandate",
-      "title": "Vollziehungsverordnung mit näheren Bestimmungen zu Anforderungsberechtigten, Einsatzanforderungen, Priorisierung, zentraler Hauptbetriebsbasis, Bereitschafts- und Stationierungskonzepten, überregionaler Einsatzkoordinierung sowie Dokumentation und Abrechnung.",
+      "title": "Erlass der Vollziehungsverordnung über den öffentlichen Spezialflug nach Nummern 1 bis 7.",
       "aliases": [
         "mandate-gesetz-zur-errichtung-der-interflug-2",
         "gesetz-zur-errichtung-der-interflug Artikel 1 § 22 Absatz 1 Nummern 1 bis 8, Absatz 2 (§ 22 InterflugG)"
@@ -24669,11 +24744,11 @@
       "tags": [
         "interflug-gesetz",
         "§ 22 Absatz 1 Nummern 1 bis 7",
-        "rechtsetzung",
+        "information",
         "vollziehungsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-10-15",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -24831,8 +24906,8 @@
         "ermaechtigung",
         "vollziehungsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "befugnis",
+      "validFrom": "2026-10-15",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -24840,16 +24915,16 @@
     {
       "id": "mandate-interflug-gesetz-20",
       "type": "implementation-mandate",
-      "title": "Rechtsverordnung über Anforderungsberechtigte, Einsatzanforderungen, Priorisierung, zentrale Hauptbetriebsbasis, Bereitschafts- und Stationierungskonzepte, überregionale Koordinierung, Dokumentation und Abrechnung sowie weitere Spezialflugaufgaben.",
+      "title": "Erlass der Vollziehungsverordnung über den öffentlichen Spezialflug nach Nummern 1 bis 7.",
       "aliases": [],
       "tags": [
         "interflug-gesetz",
         "§ 22 Absatz 1",
-        "rechtsetzung",
+        "information",
         "vollziehungsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-10-15",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -24866,7 +24941,7 @@
         "errichtungsakt"
       ],
       "status": "offen",
-      "validFrom": null,
+      "validFrom": "2026-10-15",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -26158,6 +26233,40 @@
       ],
       "status": "offen",
       "validFrom": null,
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-kuba-beflaggung-durchfuehrung",
+      "type": "implementation-mandate",
+      "title": "Zusätzliche Beflaggung der bezeichneten Dienstgebäude vom 29. Dezember 2026 bis einschließlich 29. Januar 2027 veranlassen.",
+      "aliases": [],
+      "tags": [
+        "anordnung-sonderbeflaggung-kuba",
+        "Nummern 1, 2 und 3 Satz 2",
+        "fristgebunden",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-28",
+      "validTo": null,
+      "deadlineDate": "2027-01-29",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-kuba-beflaggung-mitteilung",
+      "type": "implementation-mandate",
+      "title": "Geschäftsbereiche des Staatsrates und Büro des Staatspräsidenten unverzüglich unterrichten.",
+      "aliases": [],
+      "tags": [
+        "anordnung-sonderbeflaggung-kuba",
+        "Nummer 3 Satz 1",
+        "vollzug",
+        "sonstiges"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-28",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -41540,7 +41649,7 @@
       "tags": [
         "erlass-sammelgnadenerweis-weihnachten-2026",
         "Nummer 4 Absatz 3",
-        "fristgebunden",
+        "ueberfaellig",
         "sonstiges"
       ],
       "status": "offen",
@@ -48821,6 +48930,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-ogvbl-2026-129",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 129",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-28",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-ogvbl-2026-46",
       "title": "Gesetz- und Verordnungsblatt für den Freistaat Ostdeutschland 2026 Nr. 46",
       "type": "source",
@@ -49842,6 +49963,42 @@
         "law-enforcement"
       ],
       "validFrom": "2026-09-10",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-pm-28122026-15",
+      "title": "Staatsrat verurteilt Angriff der USA auf Kuba und bereitet humanitäre Soforthilfe vor",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-28",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-pm-28122026-16",
+      "title": "Offener Brief des Staatspräsidenten an den Präsidenten der Republik Kuba, Miguel Díaz-Canel Bermúdez",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-28",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-pm-28122026-17",
+      "title": "Staatspräsident ruft zu Spenden für die medizinische Versorgung in Kuba auf",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-28",
       "validTo": null,
       "target": "knowledge/sources.json"
     },
@@ -51291,6 +51448,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-stanzo-2026-99",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 99",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-28",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-steelworks-valuation-2026-03-14",
       "title": "Unverbindliche Preisvorstellung Stahlwerk Eisenhüttenstadt",
       "type": "source",
@@ -51847,6 +52016,22 @@
         "state-protection"
       ],
       "validFrom": "2026-11-13",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-solidaritaet-mit-kuba-2026",
+      "title": "Humanitäre Hilfe für Kuba und zusätzliche Beflaggung",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Kuba",
+        "Havanna",
+        "KarEn",
+        "William Soler",
+        "Beflaggung"
+      ],
+      "validFrom": "2026-12-28",
       "validTo": null,
       "target": "knowledge/current-state.json"
     },
