@@ -623,6 +623,34 @@ for (const entry of visualPages) {
 const portalTest = isSelected('/') ? test : test.skip;
 const lawTest = isSelected(`${LAW_ORIGIN}/`) ? test : test.skip;
 
+portalTest('Komponenten-Basislinien: Solidaritätsband und Dossierkopf', async ({ page }, testInfo) => {
+  skipSchmalUnless({}, testInfo.project.name, testInfo);
+  await preparePage(page);
+  await page.goto('/');
+  const jump = page.locator('.solidarity-jump');
+  const band = page.locator('main .solidarity');
+  if (!await jump.count()) {
+    await expect(band).toHaveCount(0);
+    return;
+  }
+  await expect(jump).toHaveAttribute('href', `#${await band.getAttribute('id')}`);
+  await jump.click();
+  await expect(band).toBeInViewport();
+  await expectSectionScreenshot(band, 'solidaritaetsband.png');
+  const help = await band.locator('.solidarity__primary').getAttribute('href');
+  const spanish = await band.locator('a[lang="es"]').getAttribute('href');
+  await band.locator('h2 a').click();
+  const header = page.locator('main .solidarity--compact');
+  await expect(header).toBeVisible();
+  const anchor = await header.locator('.solidarity__primary').getAttribute('href');
+  expect(help).toBe(new URL(page.url()).pathname + anchor);
+  await expect(header.locator('a[lang="es"]')).toHaveAttribute('href', spanish!);
+  await expectSectionScreenshot(header, 'solidaritaetsdossier.png');
+  await header.locator('.solidarity__primary').click();
+  await expect(page.locator(anchor!)).toBeInViewport();
+  await verifyViewport(page);
+});
+
 /**
  * Messungen statt Bilder (Befunde E1, E3): Sie prüfen die Stufen des Normarbeitsbereichs und die
  * Höhe des mobilen Kopfs in Zahlen, laufen also auch dort, wo kein Pixelvergleich stattfindet.

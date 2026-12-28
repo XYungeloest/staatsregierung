@@ -7,7 +7,7 @@
   "cluster": "wirtschaft-arbeit",
   "priority": 84,
   "featured": true,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-28",
   "knowledgeProjectRefs": [
     "project-50hertz-acquisition",
     "project-boden-volksacker",
@@ -24,7 +24,8 @@
   "relatedTopicSlugs": [
     "energie-und-klima",
     "oepnv-und-mobilitaet",
-    "wohnen-und-vergesellschaftung"
+    "wohnen-und-vergesellschaftung",
+    "solidaritaet-mit-kuba"
   ],
   "beschlossen": [
     "Der 15-Punkte-Plan II sieht eine Beteiligungsholding und eine Industriestiftung vor. Wirtschaftsförderung soll an Standort, Tarifbindung und Mitbestimmung geknüpft werden.",
@@ -60,6 +61,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-98"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2026-129"
     }
   ],
   "naechsteSchritte": [
@@ -161,7 +166,11 @@
         {
           "label": "Interflug",
           "value": "Gründungsvorstand bestellt",
-          "note": "Die Interflug ist als Anstalt des öffentlichen Rechts errichtet. Der Gründungsvorstand hat mit Zustimmung des Verwaltungsrates Beschaffungsverträge für zehn Löschflugzeuge geschlossen. Auslieferung und Einsatzbereitschaft sind bisher nicht bestätigt."
+          "note": "Die Interflug ist als Anstalt des öffentlichen Rechts errichtet. Der Gründungsvorstand hat mit Zustimmung des Verwaltungsrates Beschaffungsverträge für zehn Löschflugzeuge geschlossen. Auslieferung und Einsatzbereitschaft sind bisher nicht bestätigt. Ab 29. Dezember ist Schkeuditz die Hauptbetriebsbasis für den öffentlichen Spezialflug. Der Sitz bleibt in Schönefeld.",
+          "link": {
+            "label": "Anforderung und Entscheidung über Hilfsflüge",
+            "href": "/themen/solidaritaet-mit-kuba/#hilfsfluege"
+          }
         },
         {
           "label": "Ostdeutsche Eisenbahn",
@@ -470,6 +479,11 @@
       "normSlug": "vwv-phaenomenbereiche",
       "group": "gemeinvermoegen",
       "note": "Abschnitt III Nummer 1 bestimmt, wann Angriffe auf Personen, Einrichtungen oder Unternehmen als gelbextremistisch gelten."
+    },
+    {
+      "label": "Interflug-Vollziehungsverordnung",
+      "normSlug": "interflug-vollziehungsverordnung",
+      "group": "mobilitaet"
     }
   ],
   "faq": [],

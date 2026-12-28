@@ -1,5 +1,6 @@
 ---
 import type { FaqItem } from '@ostrecht/shared/lib/portal/modules.ts';
+import { resolvePortalPath } from '@ostrecht/shared/lib/portal/routes.ts';
 
 interface Props {
   items: FaqItem[];
@@ -19,7 +20,7 @@ const { items, allowMultipleOpen = true } = Astro.props as Props;
         <p>{item.answer}</p>
         {item.href ? (
           <p class="faq-accordion__link-row">
-            <a class="inline-link" href={item.href}>{item.hrefLabel ?? 'Weiterführende Informationen'}</a>
+            <a class="inline-link" href={resolvePortalPath(item.href)}>{item.hrefLabel ?? 'Weiterführende Informationen'}</a>
           </p>
         ) : null}
       </div>

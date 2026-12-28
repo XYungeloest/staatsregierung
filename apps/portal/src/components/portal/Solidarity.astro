@@ -1,0 +1,84 @@
+---
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
+import { getPressReleaseUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import type { SolidarityBand } from '../../lib/solidarity.ts';
+
+interface Props {
+  band: SolidarityBand;
+  variant: 'home' | 'topic' | 'press';
+  lead?: string;
+}
+
+const { band, variant, lead } = Astro.props;
+const topic = getTopicUrl(band.topicSlug);
+const letter = getPressReleaseUrl(band.letterSlug);
+const home = variant === 'home';
+---
+
+{variant === 'press' ? (
+  <a class="solidarity-link" href={topic}>
+    <img src="/images/flagge-kuba.svg" width="48" height="24" alt="" />
+    <span>{band.title}</span><span aria-hidden="true">→</span>
+  </a>
+) : (
+  <section class:list={['solidarity', !home && 'solidarity--compact']} id={home ? band.topicSlug : undefined}
+    aria-labelledby="solidarity-title" tabindex={home ? -1 : undefined}>
+    <div class:list={['solidarity__inner', home && 'container']}>
+      <p class="solidarity__date">{home ? 'Staatsrat' : 'Internationale Zusammenarbeit'} · <time datetime={band.validFrom}>{siteConfig.date.formatLong(band.validFrom)}</time></p>
+      {home ? <h2 id="solidarity-title"><a href={topic}>{band.title}</a></h2> : <h1 id="solidarity-title">{band.title}</h1>}
+      <p class="solidarity__intro">{lead ?? band.intro}</p>
+      <div class="solidarity__actions">
+        <a class="solidarity__primary" href={home ? `${topic}#helfen` : '#helfen'}>Wie Sie helfen können</a>
+        <a href={`${letter}#deutsch`}>Offenen Brief lesen</a>
+        <a href={`${letter}#espanol`} lang="es">Carta abierta en español</a>
+      </div>
+      <img src="/images/flagge-kuba.svg" alt="" width="600" height="300" />
+    </div>
+  </section>
+)}
+
+<style>
+  .solidarity { background: var(--color-ink-deep); color: white; }
+  .solidarity__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-4) clamp(var(--space-5), 5vw, 5rem);
+    padding-block: clamp(var(--space-6), 4.5vw, 4.5rem);
+    overflow-wrap: anywhere;
+  }
+  .solidarity__inner > * { margin: 0; color: inherit; }
+  .solidarity__inner > img {
+    grid-area: 1 / 2 / 5 / 3;
+    width: 100%;
+    height: auto;
+    align-self: center;
+    outline: 1px solid rgb(255 255 255 / 28%);
+  }
+  .solidarity__inner .solidarity__date { font-weight: 600; color: #d3e6fb; letter-spacing: .035em; }
+  #solidarity-title { font-size: var(--text-title); line-height: var(--lh-display); text-wrap: balance; }
+  .solidarity a { color: inherit; text-underline-offset: .22em; }
+  #solidarity-title a { text-decoration: none; }
+  #solidarity-title a:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+  .solidarity__intro { max-width: 62ch; font-size: var(--text-base-plus); line-height: var(--lh-body); }
+  .solidarity__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-2); }
+  .solidarity__actions a, .solidarity-link { display: inline-flex; align-items: center; min-height: 2.875rem; font-weight: 600; text-decoration: underline; }
+  .solidarity__actions .solidarity__primary { padding: .7rem 1rem; color: var(--color-ink-deep); background: white; border-radius: var(--radius-sm); text-decoration: none; }
+  .solidarity__actions .solidarity__primary:hover { background: var(--color-info-blue); text-decoration: underline; }
+  .solidarity a:focus-visible { outline: 3px solid var(--color-gold-bright); outline-offset: 4px; }
+  .solidarity--compact { padding-inline: clamp(var(--space-4), 3vw, var(--space-7)); border-radius: var(--radius-md); }
+  .solidarity--compact .solidarity__inner { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); padding-block: var(--space-6); }
+  .solidarity--compact #solidarity-title { font-size: var(--text-title-long); }
+  .solidarity-link { gap: var(--space-3); text-underline-offset: .2em; }
+  .solidarity-link img { flex: none; }
+  @media (max-width: 56rem) {
+    .solidarity__inner, .solidarity--compact .solidarity__inner { grid-template-columns: minmax(0, 1fr) clamp(76px, 24vw, 10rem); gap: var(--space-3); }
+    .solidarity__inner > img { grid-area: 1 / 2; }
+    .solidarity__date { align-self: center; }
+    #solidarity-title, .solidarity__intro, .solidarity__actions { grid-column: 1 / -1; }
+  }
+  @media (max-width: 33rem) {
+    .solidarity__actions { flex-direction: column; align-items: stretch; }
+    .solidarity__actions a { justify-content: center; text-align: center; }
+  }
+  @media print { .solidarity { color: black; background: white; } .solidarity__date { color: inherit; } }
+</style>

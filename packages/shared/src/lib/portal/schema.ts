@@ -116,6 +116,8 @@ export interface ThemenRechtsgrundlage {
 export interface ThemenFaqEintrag {
   question: string;
   answer: string;
+  href?: string;
+  hrefLabel?: string;
 }
 
 export interface ThemenDatum {
@@ -218,6 +220,8 @@ export interface Themenseite {
 }
 
 export interface Pressemitteilung {
+  originalPdf?: { href: string; pages: number; bytes: number; sha256: string };
+  spanish?: { dateline: string; title: string; body: string[] };
   slug: string;
   title: string;
   date: string;
@@ -313,6 +317,14 @@ export type PortalEditorialIcon = 'law' | 'topics' | 'map' | 'budget' | 'governm
 export type PortalNoticeIcon = Exclude<PortalEditorialIcon, 'ministry'>;
 
 export interface HomeContent {
+  solidarity?: {
+    topicSlug: string;
+    letterSlug: string;
+    title: string;
+    intro: string;
+    validFrom: string;
+    validUntil: string;
+  };
   hero: {
     eyebrow: string;
     title: string;
@@ -770,6 +782,10 @@ function parseThemenFaq(value: unknown, path: string): ThemenFaqEintrag[] {
     return {
       question: expectString(record.question, `${path}[${index}].question`),
       answer: expectString(record.answer, `${path}[${index}].answer`),
+      ...(record.href != null || record.hrefLabel != null ? {
+        href: expectString(record.href, `${path}[${index}].href`),
+        hrefLabel: expectString(record.hrefLabel, `${path}[${index}].hrefLabel`),
+      } : {}),
     };
   });
 }
@@ -1008,10 +1024,38 @@ export function parseThemenseite(value: unknown, path: string): Themenseite {
   };
 }
 
+function parsePressPdf(value: unknown, path: string): Pressemitteilung['originalPdf'] {
+  const pdf = parseOptionalRecord(value, path);
+  if (!pdf) return undefined;
+  const href = expectString(pdf.href, `${path}.href`);
+  const sha256 = expectString(pdf.sha256, `${path}.sha256`);
+  if (!/^\/assets\/presse\/[a-zA-Z0-9_-]+\.pdf$/u.test(href) || !/^[a-f0-9]{64}$/u.test(sha256)) {
+    throw new PortalContentValidationError(`${path}: Pfad oder SHA-256 des Presseoriginals ungültig`);
+  }
+  return {
+    href,
+    sha256,
+    pages: expectIntegerInRange(pdf.pages, `${path}.pages`, 1, Number.MAX_SAFE_INTEGER),
+    bytes: expectIntegerInRange(pdf.bytes, `${path}.bytes`, 1, Number.MAX_SAFE_INTEGER),
+  };
+}
+
 export function parsePressemitteilung(value: unknown, path: string): Pressemitteilung {
   const entry = expectRecord(value, path);
+  const spanish = parseOptionalRecord(entry.spanish, `${path}.spanish`);
+  const body = expectStringArray(entry.body, `${path}.body`);
+  const translation = spanish && expectStringArray(spanish.body, `${path}.spanish.body`);
+  if (!body.length || translation?.length === 0) {
+    throw new PortalContentValidationError(`${path}: Jede Sprachfassung braucht einen Wortlaut`);
+  }
 
   return {
+    originalPdf: parsePressPdf(entry.originalPdf, `${path}.originalPdf`),
+    spanish: spanish && translation ? {
+      title: expectString(spanish.title, `${path}.spanish.title`),
+      dateline: expectString(spanish.dateline, `${path}.spanish.dateline`),
+      body: translation,
+    } : undefined,
     slug: expectSlug(entry.slug, createPath(path, 'slug')),
     title: expectString(entry.title, createPath(path, 'title')),
     date: expectDate(entry.date, createPath(path, 'date')),
@@ -1025,7 +1069,7 @@ export function parsePressemitteilung(value: unknown, path: string): Pressemitte
     links: entry.links ? parseLinks(entry.links, createPath(path, 'links')) : undefined,
     eventSlug: entry.eventSlug ? expectSlug(entry.eventSlug, createPath(path, 'eventSlug')) : undefined,
     tags: expectStringArray(entry.tags, createPath(path, 'tags')),
-    body: expectStringArray(entry.body, createPath(path, 'body')),
+    body,
     isFeatured: expectBoolean(entry.isFeatured, createPath(path, 'isFeatured')),
     reportingLocation: expectOptionalString(entry.reportingLocation, createPath(path, 'reportingLocation')),
     relatedTopicSlugs: expectOptionalSlugArray(
@@ -1221,7 +1265,20 @@ export function parseHomeContent(value: unknown, path = 'content/portal/home.jso
       throw new PortalContentValidationError(`${path}: ungültiger Ersatzbezug ${item.replaces}`);
     }
   }
+  const band = parseOptionalRecord(entry.solidarity, `${path}.solidarity`);
+  const solidarity = band && {
+    topicSlug: expectSlug(band.topicSlug, `${path}.solidarity.topicSlug`),
+    letterSlug: expectSlug(band.letterSlug, `${path}.solidarity.letterSlug`),
+    title: expectString(band.title, `${path}.solidarity.title`),
+    intro: expectString(band.intro, `${path}.solidarity.intro`),
+    validFrom: expectDate(band.validFrom, `${path}.solidarity.validFrom`),
+    validUntil: expectDate(band.validUntil, `${path}.solidarity.validUntil`),
+  };
+  if (solidarity && solidarity.validUntil < solidarity.validFrom) {
+    throw new PortalContentValidationError(`${path}.solidarity: Zeitraum ungültig`);
+  }
   return {
+    ...(solidarity && { solidarity }),
     hero: {
       eyebrow: expectString(hero.eyebrow, `${path}.hero.eyebrow`),
       title: expectString(hero.title, `${path}.hero.title`),

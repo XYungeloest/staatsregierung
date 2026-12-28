@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-28",
   "sources": [
     {
       "id": "source-stanzo-2026-02",
@@ -5637,6 +5637,69 @@
         "security"
       ],
       "notes": "Staatsrat für Frieden und Landesamt für Verfassungsschutz des Freistaates Ostdeutschland, Dresden. Fünf Seiten mit zwei Tabellen. Die PDF enthält das Wappen, der HTML-Export verweist dafür auf eine separate Bilddatei."
+    },
+    {
+      "id": "source-stanzo-2026-99",
+      "type": "official-gazette",
+      "path": "content/verkuendungen/stanzo-2026-99.json",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 99",
+      "date": "2026-12-28",
+      "status": "primary",
+      "scope": [
+        "law"
+      ],
+      "notes": "S. 2–3. Anordnung zur zusätzlichen Beflaggung, gezeichnet von Yannik Schmäle als Staatsrat für Frieden."
+    },
+    {
+      "id": "source-ogvbl-2026-129",
+      "type": "official-gazette",
+      "path": "content/verkuendungen/ogvbl-2026-129.json",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 129",
+      "date": "2026-12-28",
+      "status": "primary",
+      "scope": [
+        "law"
+      ],
+      "notes": "S. 2–5. Interflug-Vollziehungsverordnung, gezeichnet von Dr. Karl Honecker als Staatsrat für Überfluss im Einvernehmen mit dem Staatsrat für Frieden."
+    },
+    {
+      "id": "source-pm-28122026-15",
+      "type": "official-document",
+      "path": "public/assets/presse/PM-28122026-15.pdf",
+      "sha256": "4503e99e5e98f8704521464b28782396325848af85d5d8afd4b6d27bf5b191a8",
+      "title": "Staatsrat verurteilt Angriff der USA auf Kuba und bereitet humanitäre Soforthilfe vor",
+      "date": "2026-12-28",
+      "status": "primary",
+      "scope": [
+        "government"
+      ],
+      "notes": "Büro des Staatspräsidenten, PM 28.12.2026/15. S. 1–2. Lesefassung in content/presse/mitteilungen/kuba-humanitaere-soforthilfe.json."
+    },
+    {
+      "id": "source-pm-28122026-16",
+      "type": "official-document",
+      "path": "public/assets/presse/PM-28122026-16.pdf",
+      "sha256": "9ace843e163aa59a88b0b72aa9a0e531bfaa83b9f7cb2e2eb3f544a04096808a",
+      "title": "Offener Brief des Staatspräsidenten an den Präsidenten der Republik Kuba, Miguel Díaz-Canel Bermúdez",
+      "date": "2026-12-28",
+      "status": "primary",
+      "scope": [
+        "government"
+      ],
+      "notes": "Büro des Staatspräsidenten, PM 28.12.2026/16. Deutsch S. 1–2 und Spanisch S. 1–2 mit eigener Zählung. Lesefassung in content/presse/mitteilungen/offener-brief-an-kuba.json."
+    },
+    {
+      "id": "source-pm-28122026-17",
+      "type": "official-document",
+      "path": "public/assets/presse/PM-28122026-17.pdf",
+      "sha256": "71d4315ce91543c4c4066119ea4abdb65a561a25471da21b78be3afe4a12899b",
+      "title": "Staatspräsident ruft zu Spenden für die medizinische Versorgung in Kuba auf",
+      "date": "2026-12-28",
+      "status": "primary",
+      "scope": [
+        "government"
+      ],
+      "notes": "Büro des Staatspräsidenten, PM 28.12.2026/17. S. 1–2. Lesefassung in content/presse/mitteilungen/kuba-spendenaufruf.json."
     }
   ]
 }

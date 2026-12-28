@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-28",
   "institutions": [
     {
       "id": "inst-bundeswahlleiter",
@@ -2517,8 +2517,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-03",
       "validTo": null,
-      "asOf": "2026-11-13",
-      "summary": "Rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Schönefeld für öffentliche Spezialflugaufgaben (Wald- und Vegetationsbrandbekämpfung, Katastrophenschutz, Hilfs- und Beobachtungsflüge). Errichtet durch das Interflug-Gesetz vom 2. September 2026; seit 3. September 2026 führt ein vom Staatsrat bestellter Gründungsvorstand die Anstalt und hat die Anfangsflotte aus zehn Löschflugzeugen beschafft. Sie untersteht der Rechtsaufsicht des für Mobilität zuständigen Mitglieds des Staatsrates. Seit 12. September 2026 bestimmt § 10 Absatz 4 des Interflug-Gesetzes, dass Artikel 95a der Staatsverfassung und das Gemeinvermögensschutzgesetz unberührt bleiben und die Absätze 1 bis 3 auf Vermögensmaßnahmen, die nach § 19 des Gemeinvermögensschutzgesetzes eines besonderen Einzelfallgesetzes bedürfen, nur nach Maßgabe jenes Gesetzes anzuwenden sind.",
+      "asOf": "2026-12-28",
+      "summary": "Rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Schönefeld für öffentliche Spezialflugaufgaben (Wald- und Vegetationsbrandbekämpfung, Katastrophenschutz, Hilfs- und Beobachtungsflüge). Errichtet durch das Interflug-Gesetz vom 2. September 2026; seit 3. September 2026 führt ein vom Staatsrat bestellter Gründungsvorstand die Anstalt und hat die Anfangsflotte aus zehn Löschflugzeugen beschafft. Sie untersteht der Rechtsaufsicht des für Mobilität zuständigen Mitglieds des Staatsrates. Seit 12. September 2026 bestimmt § 10 Absatz 4 des Interflug-Gesetzes, dass Artikel 95a der Staatsverfassung und das Gemeinvermögensschutzgesetz unberührt bleiben und die Absätze 1 bis 3 auf Vermögensmaßnahmen, die nach § 19 des Gemeinvermögensschutzgesetzes eines besonderen Einzelfallgesetzes bedürfen, nur nach Maßgabe jenes Gesetzes anzuwenden sind. Die am 28. Dezember verkündete Interflug-Vollziehungsverordnung gilt ab 29. Dezember 2026. Sie regelt den öffentlichen Spezialflug nach § 22 Absatz 1 Nummer 1 bis 7 InterflugG. Hauptbetriebsbasis ist der Flughafen Leipzig/Halle in Schkeuditz. Der Sitz bleibt in Schönefeld. Die Standortbestimmung erteilt keine Nutzungsgenehmigung und ordnet keinen Flug nach Kuba an.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-74",
@@ -2544,6 +2544,11 @@
           "sourceId": "source-ogvbl-2026-80",
           "locator": "Artikel 6, Artikel 12",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-129",
+          "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -2551,7 +2556,8 @@
         "inst-staatsrat",
         "inst-sek-mobilitaet-regionen",
         "holding-interflug",
-        "project-gemeinvermoegensschutz"
+        "project-gemeinvermoegensschutz",
+        "event-ogvbl-2026-129-verkuendung"
       ],
       "tags": [
         "institution",

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-28",
   "projects": [
     {
       "id": "project-state-awards",
@@ -2377,8 +2377,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-03",
       "validTo": null,
-      "asOf": "2026-12-22",
-      "summary": "Das Interflug-Gesetz vom 2. September 2026 errichtet die Interflug als Anstalt des öffentlichen Rechts für Löschflug-, Katastrophenschutz- und Hilfsaufgaben. Seit 3. September 2026 ist das Gesetz in Kraft; der Staatsrat hat den Gründungsvorstand bestellt, der die Anfangsflotte aus zehn Löschflugzeugen (Beschaffungsprogramm bis zu 105,5 Millionen Euro) beschafft hat. Seit 12. September 2026 stellt § 10 Absatz 4 des Interflug-Gesetzes den Schutz des betriebsnotwendigen Vermögens unter den Vorbehalt des Artikels 95a der Staatsverfassung und des Gemeinvermögensschutzgesetzes.",
+      "asOf": "2026-12-28",
+      "summary": "Das Interflug-Gesetz vom 2. September 2026 errichtet die Interflug als Anstalt des öffentlichen Rechts für Löschflug-, Katastrophenschutz- und Hilfsaufgaben. Seit 3. September 2026 ist das Gesetz in Kraft; der Staatsrat hat den Gründungsvorstand bestellt, der die Anfangsflotte aus zehn Löschflugzeugen (Beschaffungsprogramm bis zu 105,5 Millionen Euro) beschafft hat. Seit 12. September 2026 stellt § 10 Absatz 4 des Interflug-Gesetzes den Schutz des betriebsnotwendigen Vermögens unter den Vorbehalt des Artikels 95a der Staatsverfassung und des Gemeinvermögensschutzgesetzes. Die am 28. Dezember verkündete Interflug-Vollziehungsverordnung gilt ab 29. Dezember 2026. Sie regelt den öffentlichen Spezialflug nach § 22 Absatz 1 Nummer 1 bis 7 InterflugG. Hauptbetriebsbasis ist der Flughafen Leipzig/Halle in Schkeuditz. Der Sitz bleibt in Schönefeld. Die Standortbestimmung erteilt keine Nutzungsgenehmigung und ordnet keinen Flug nach Kuba an.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-74",
@@ -2409,12 +2409,18 @@
           "sourceId": "source-stanzo-2026-93",
           "locator": "S. 2–3, Ziffern 1 bis 14",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2026-129",
+          "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+          "role": "primary"
         }
       ],
       "relatedIds": [
         "inst-interflug",
         "inst-sek-wirtschaft-arbeit",
-        "inst-staatsrat"
+        "inst-staatsrat",
+        "event-ogvbl-2026-129-verkuendung"
       ],
       "tags": [
         "project",
@@ -2430,12 +2436,13 @@
       "projectStage": "in-force",
       "responsibleInstitutionIds": [
         "inst-sek-wirtschaft-arbeit",
-        "inst-interflug"
+        "inst-interflug",
+        "inst-sek-mobilitaet-regionen"
       ],
       "normRefs": [
         {
           "normSlug": "interflug-gesetz",
-          "versionId": "2026-09-12"
+          "versionId": "2026-10-15"
         },
         {
           "normSlug": "gesetz-zur-errichtung-der-interflug",
@@ -2452,6 +2459,10 @@
         {
           "normSlug": "berichtigung-staatsanzeiger-2026",
           "versionId": "2026-12-22"
+        },
+        {
+          "normSlug": "interflug-vollziehungsverordnung",
+          "versionId": "2026-12-29"
         }
       ],
       "milestones": [
@@ -2462,11 +2473,16 @@
         {
           "date": "2026-09-03",
           "title": "Interflug-Gesetz in Kraft; Gründungsvorstand bestellt; Beschaffung der Anfangsflotte bekannt gemacht"
+        },
+        {
+          "date": "2026-12-28",
+          "title": "Interflug-Vollziehungsverordnung verkündet, Geltung ab 29. Dezember 2026"
         }
       ],
       "nextSteps": [
         "Personelle Zusammensetzung des Verwaltungsrates (Bestellung durch den Staatsrat nach § 23 Absatz 1 des Interflug-Gesetzes innerhalb eines Monats nach Inkrafttreten, also bis 3. Oktober 2026) und Amtsantritt des regulären Vorstandes nur mit datierter Quelle fortschreiben; die Zustimmung des Verwaltungsrates zur Anfangsflotte ist durch StAnzO. 2026 Nr. 40 belegt; die Amtszeit des Gründungsvorstandes endet nach § 23 Absatz 3 spätestens mit Ablauf des 3. März 2027",
-        "Lieferung und Betriebsaufnahme der Löschflugzeuge nur nach Vollzugsnachweis dokumentieren"
+        "Lieferung und Betriebsaufnahme der Löschflugzeuge nur nach Vollzugsnachweis dokumentieren",
+        "Bereitschafts- und Stationierungskonzept binnen drei Monaten nach Inkrafttreten vorlegen und jährlich sowie nach erheblichen Lageänderungen überprüfen."
       ],
       "dependencies": [],
       "openQuestionIds": []

@@ -1,12 +1,12 @@
 # Vollzugsaufträge
 
-Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
+Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
-1737 eigenständige Befunde, davon 838 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
+1741 eigenständige Befunde, davon 840 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
 
-## Frist verstrichen, Vollzugsbeleg offen (34)
+## Frist verstrichen, Vollzugsbeleg offen (35)
 
 - **2026-02-27** · OstLBGe, § 18 Absatz 1 Satz 1 — Bildung des ersten Aufsichtsrats mit einer Amtszeit von höchstens fünf Jahren. (offen)
 - **2026-02-27** · OstLBGe, § 18 Absatz 1 Satz 2 Nummer 1 Satz 1 und 2 — Entsendung von fünf Aufsichtsratsmitgliedern durch das Land (Verband fünf, Stadt drei) in den ersten Aufsichtsrat. (offen)
@@ -42,10 +42,10 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-11-24** · Leitlinie gemeinwirtschaftlicher Eisenbahnbetrieb, Nummer 8 Absatz 3 — Erster Bericht des Vorstands an den Verwaltungsrat über den Stand der Umsetzung der Leitlinie. (nicht-pruefbar)
 - **2026-12-12** · Einführungsgesetz Gemeinvermögensschutz, Artikel 2 Absatz 3 — Übermittlung der für die Ersterhebung erforderlichen Angaben an das zuständige Staatssekretariat. (nicht-pruefbar)
 - **2026-12-22** · Durchführung des Sammelgnadenerweises zu Weihnachten 2026, Nummer 1 Absatz 3 — Bis 16 Uhr entscheidungsreife Fälle vorlegen und offene Fälle samt fehlenden Unterlagen melden. Vollständige Vorlagen unverzüglich nachreichen. Unmittelbar bevorstehende Haftantritte vorrangig bearbeiten. (offen) Auslöser: Prüfung von Amts wegen ab Bekanntmachung.
-
-## Fristgebundene Aufträge (122)
-
 - **2026-12-24** · Durchführung des Sammelgnadenerweises zu Weihnachten 2026, Nummer 4 Absatz 3 — Entscheidungsreife Fälle abschließen. Später entscheidungsreife Fälle unverzüglich nachholen. (offen) Auslöser: Entscheidungsreife im Einzelfall.
+
+## Fristgebundene Aufträge (123)
+
 - **2026-12-31** · OGVBl. 2026 Nr. 86, Artikel 1 § 17 Absatz 1 — Kontaktbereichsbeamt:innen bestellen. (offen) Auslöser: Inkrafttreten am 2026-12-01.
 - **2027-01-01** · Gesetz über die Beteiligtentransparenzdokumentation und das Lobbyregister beim Ostdeutschen Landtag, Artikel 1 § 1 Absatz 3 und 4 in Verbindung mit § 9 Absatz 1 Satz 2 — Einrichtung des öffentlichen Verzeichnisses der Interessenvertretung (Lobbyregister) beim Landtag, maschinenlesbar und durchsuchbar im Internet veröffentlicht. (offen)
 - **2027-01-01** · Kreis- und Bezirksneuordnungsgesetz, Artikel 8 Nummer 2 (§ 35a Absatz 4 FAG) — Berücksichtigung der neuen Gebietsstruktur im Finanzausgleich ab dem Ausgleichsjahr 2027. (offen)
@@ -67,6 +67,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-01-21** · SERO-VO, § 8 Absatz 5 — Nähere Regelung zum Verwaltungsrat (Zusammensetzung, Entsendung und Berufung, Vorsitz, Arbeitsweise) in der Satzung. (offen)
 - **2027-01-21** · SERO-VO, § 9 Absatz 3 — Nähere Regelung zu Kommunalbeirat, Umwelt- und Verbraucherbeirat sowie Beschäftigtenbeirat in der Satzung. (offen)
 - **2027-01-25** · WoVergG, § 28 Absatz 1 Satz 1 bis 3 — Veröffentlichung des Entwurfs des Feststellungsbescheids für einen Monat auf der Internetseite und Auslegung zur Einsicht bei der Durchführungsbehörde. (offen)
+- **2027-01-29** · Sonderbeflaggung für Kuba, Nummern 1, 2 und 3 Satz 2 — Zusätzliche Beflaggung der bezeichneten Dienstgebäude vom 29. Dezember 2026 bis einschließlich 29. Januar 2027 veranlassen. (offen)
 - **2027-01-31** · Kreis- und Bezirksneuordnungsgesetz, Artikel 1 § 11 Absatz 3 und 4 — Ersatzregelung der Auseinandersetzung durch Bescheid, wenn kein genehmigungsfähiger, erschöpfender Vertrag zustande kommt, samt Ersuchen um Berichtigung der öffentlichen Bücher. (offen)
 - **2027-01-31** · OstKrBzNG, § 11 Absatz 1 und 2 in Verbindung mit § 12 — Auseinandersetzungsvertrag über die nicht gesetzlich oder durch Zuordnungsbescheid geregelten Folgen der Neuordnung. (offen)
 - **2027-01-31** · OstKrBzNG, § 11 Absatz 1 und 3 — Auseinandersetzung durch öffentlich-rechtlichen Vertrag binnen sechs Monaten nach Wirksamwerden der Neuordnung, sonst Regelung durch Bescheid des Innenressorts. (offen)
@@ -86,6 +87,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 73, Nummer 4 Absatz 2 — Anpassungsbedarf der Anlagerichtlinien nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen und das Ergebnis dokumentieren. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
 - **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 80, Abschnitt V Absatz 2 Satz 2 — Vereinbarkeit des Anlageauftrags mit den gesetzlichen Bindungen und den zulässigen Festlegungen des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
 - **2027-03-24** · Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr, Artikel 2 Absatz 4 i. V. m. Absatz 3 — Abschluss der Aufgabenübernahme der bestehenden ÖPNV-Strukturen durch den Ostdeutschen Verkehrsverbund. (offen)
+- **2027-03-29** · InterflugVollzVO, § 6 Absatz 1 und 2 — Bereitschafts- und Stationierungskonzept erstellen und dem für Mobilität zuständigen Staatssekretariat vorlegen. (offen · wirksam ab 2026-12-29)
 - **2027-03-31** · OGVBl. 2026 Nr. 99, Artikel 5 Abs. 2, PDF S. 4 — Alte Maßnahmen der Staatsschutzkommission zur Prüfung vorlegen und nötige neue Anordnung einholen oder Maßnahme beenden. (offen · wirksam ab 2027-01-01) Auslöser: Vor Inkrafttreten des Staatsschutz- und Nachrichtendienstgesetzes rechtmäßig begonnene Maßnahme, die nach neuem § 5 Abs. 4 einer Anordnung bedarf.
 - **2027-03-31** · OGVBl. 2026 Nr. 100, Artikel 8 Absatz 3 — Sämtliche bestehenden Beamtenfunktionen auf ihre Notwendigkeit nach § 3a prüfen und dem Staatsrat das Ergebnis vorlegen. (teilweise · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 - **2027-03-31** · StAnzO. 2026 Nr. 81, § 7 — Ersten Jahresbericht nach dem Polizeibeschwerdestellengesetz bis zum 31. März 2027 der Volkskammer vorlegen und veröffentlichen; zeitliche Grenzen der Statistik und der Meldepflicht gesondert ausweisen. (offen) Auslöser: Geltung ab 17. Dezember 2026; § 17 Absatz 1 PolBeschStG seit 1. Dezember 2026.
@@ -168,7 +170,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **Abschlag innerhalb von zwei Monaten nach dem Überführungsstichtag, Zahlung innerhalb von 30 Tagen nach Bekanntgabe des Bescheids** · OGVBl. 2026 Nr. 104, Artikel 5 §§ 10 bis 12 — Entschädigung festsetzen und auszahlen. Bei erfüllten Voraussetzungen auf Antrag einen Abschlag leisten. (offen) Auslöser: Überführung nach § 5.
 - **Fortschreibung alle drei Jahre** · OGVBl. 2026 Nr. 105, Artikel 1 § 2 und Artikel 2 Absatz 1 — Landesprogramm „Jugend begegnet Europa und der Welt“ aufstellen und fortschreiben. (offen · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 
-## Rechtsetzungsaufträge (169)
+## Rechtsetzungsaufträge (167)
 
 - AGyKoVO, § 15 Satz 1 — Bereitstellung amtlicher Zeugnismuster für den zweiten Bildungsweg (Halbjahres-, Abgangs- und Abiturzeugnisse an Abendgymnasien und Kollegs), deren Verwendung § 15 Satz 1 zwingend vorschreibt. (teilweise)
 - BetrSpG, § 4 Absatz 3 — Nähere Regelung der Arbeitszeitgutschrift für anerkannten Präventionssport durch Dienstvereinbarung oder Verwaltungsvorschrift. (offen)
@@ -248,8 +250,6 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - InterflugG, § 15 Absatz 1 und 2 — Erlass der Satzung der Interflug durch Verwaltungsratsbeschluss und ihre Genehmigung durch den Mobilitätsstaatsrat. (offen)
 - **spätestens drei Monate nach seiner konstituierenden Sitzung** · InterflugG, § 15 Absätze 1 und 2 in Verbindung mit § 23 Absatz 5 — Erlass der Satzung der Interflug durch Beschluss des Verwaltungsrates. (offen)
 - InterflugG, § 19 Absatz 2 Satz 2 — Festlegung der Wertgrenze für Kredite von erheblicher Bedeutung, deren Aufnahme zusätzlich der Zustimmung des für den Fiskus zuständigen Staatsrates bedarf. (offen)
-- InterflugG, § 22 Absatz 1 — Rechtsverordnung über Anforderungsberechtigte, Einsatzanforderungen, Priorisierung, zentrale Hauptbetriebsbasis, Bereitschafts- und Stationierungskonzepte, überregionale Koordinierung, Dokumentation und Abrechnung sowie weitere Spezialflugaufgaben. (offen)
-- InterflugG, § 22 Absatz 1 Nummern 1 bis 7 — Vollziehungsverordnung mit näheren Bestimmungen zu Anforderungsberechtigten, Einsatzanforderungen, Priorisierung, zentraler Hauptbetriebsbasis, Bereitschafts- und Stationierungskonzepten, überregionaler Einsatzkoordinierung sowie Dokumentation und Abrechnung. (offen)
 - **spätestens drei Monate nach seiner konstituierenden Sitzung** · InterflugG, § 23 Absatz 5 — Beschluss der Satzung spätestens drei Monate nach der konstituierenden Sitzung. (offen)
 - Kreis- und Bezirksneuordnungsgesetz, Artikel 11 Nummer 1 Buchstabe b und Nummer 2 Buchstabe b (§ 97 Absatz 4 und § 100 Absatz 2 PolVDG) — Einrichtung je einer Bezirkspolizeidirektion pro Bezirk und Rechtsverordnung über Sitze, Dienstbezirke und Gliederung. (offen)
 - Kreis- und Bezirksneuordnungsgesetz, Artikel 2 § 11 Absatz 4 Satz 2 (BzO) — Nähere Regelung der Rechtsstellung der Bezirksratsvorsitzenden als Beamt:innen auf Zeit im Beamtenrecht. (offen)
@@ -439,7 +439,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - HGLStG, § 2 Absatz 3 — Bestimmung weiterer luftfahrtindustrieller Vorhaben am Standort Leipzig/Halle als Vorhaben von besonderer Landesbedeutung durch Rechtsverordnung. (offen)
 - Helsinki-Übereinkommen über den Schutz der Meeresumwelt des Ostseegebiets, Artikel 26 Absatz 2 — Einvernehmliche Vorlage einer Streitigkeit an ein Schiedsgericht oder den Internationalen Gerichtshof. (offen)
 - **innerhalb dieser Frist; vor Ablauf der von der Kommission bestimmten Frist; zusätzliche Frist von sechs Monaten** · Helsinki-Übereinkommen über den Schutz der Meeresumwelt des Ostseegebiets, Artikel 32 Absatz 3 — Einspruch gegen Anlagenänderungen oder Mitteilung ausstehender verfassungsrechtlicher Erfordernisse mit Fristverlängerung um sechs Monate. (offen)
-- InterflugG, § 2 Absatz 2 in Verbindung mit § 22 Absatz 1 Nummer 8 — Bestimmung weiterer staatlicher Spezialflugaufgaben durch Rechtsverordnung, sofern sie den Aufgaben nach § 2 Absatz 1 vergleichbar sind. (offen)
+- InterflugG, § 2 Absatz 2 in Verbindung mit § 22 Absatz 1 Nummer 8 — Bestimmung weiterer staatlicher Spezialflugaufgaben durch Rechtsverordnung, sofern sie den Aufgaben nach § 2 Absatz 1 vergleichbar sind. (befugnis)
 - InterflugG, § 20 Absatz 1 und 2 — Allgemeine Vorgaben über Einsatzbereitschaft, landesweite Prioritäten und Koordinierung der öffentlichen Spezialflugaufgaben. (offen)
 - InterflugG, § 20 Absatz 2 — Allgemeine Vorgaben zur Einsatzbereitschaft, zu landesweiten Prioritäten und zur Koordinierung bei den öffentlichen Spezialflugaufgaben. (offen)
 - KGrPolG, § 12 Absatz 3 in Verbindung mit Absatz 2 — Vereinbarungen, die zur Aufgabenerfüllung der Kasernierten Grenzpolizei erforderlich sind, insbesondere über die Zusammenarbeit mit Polizei-, Zoll- und Sicherheitsbehörden des Bundes, anderer Länder und anderer Staaten. (teilweise)
@@ -562,7 +562,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - OGVBl. 2026 Nr. 105, Artikel 1 § 8 — Gemeinsames Jugendwerk mit Gebietskörperschaften Polens und Tschechiens vereinbaren. Bei Verpflichtungen für künftige Haushalte die Zustimmung der Volkskammer einholen. (offen · wirksam ab 2027-08-01) Auslöser: Geltung ab 1. August 2027.
 - Haushaltsdurchführungsgesetz 2027/2028, § 5 — Abrechnung durchlaufender Posten mit der Stadt Berlin vereinbaren. (befugnis) Auslöser: Ab Inkrafttreten.
 
-## Weitere Vollzugsaufträge (619)
+## Weitere Vollzugsaufträge (621)
 
 - **2027-06-30** · Verwaltungsabkommen zur Kasernierten Grenzpolizei, § 7 — Kündigung des Verwaltungsabkommens mit sechsmonatiger Frist zum Ende eines Kalenderjahres. (offen)
 - **2029-08-31** · NDR-Staatsvertrag, § 49 Absatz 1 — Kündigung des Staatsvertrags und Anschlusserklärung anderer Länder. (offen)
@@ -622,6 +622,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - HGLSVermG (8)
 - HzVO (1)
 - InterflugG (12)
+- InterflugVollzVO (1)
 - KGrPolG (9)
 - Kreis- und Bezirksneuordnungsgesetz (10)
 - Landesnetz Ost und Ostdeutschlandtakt (7)
@@ -662,6 +663,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - Sicherheitserlass KRITIS 09/2026 (3)
 - SOEOSA (5)
 - SoGrVG (19)
+- Sonderbeflaggung für Kuba (1)
 - SOPOS (4)
 - SorbSchulVO (1)
 - SportStFG (2)
@@ -839,7 +841,7 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-08-31** · Ostdeutsches Sportneuordnungsgesetz, Artikel 12 Absatz 5 und 6 — Einmalige Verlängerung der vorläufigen Anerkennung bestehender Stützpunkte, Leistungszentren und vergleichbarer Einrichtungen durch Allgemeinverfügung um bis zu zwölf Monate. (offen)
 - **2026-09-01** · GWÜberGVO, § 6 Absatz 2 — Mögliche Verlängerung der befristeten Übergangsverordnung durch eine weitere Rechtsverordnung, bevor sie außer Kraft tritt. (offen)
 
-## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (53)
+## Fristen, Verfahrensannahmen und erfüllte Teilaufträge (55)
 
 - **2026-09-21** · Energie- und Wärmevergesellschaftungspaket, Artikel 5 Absatz 1 — Konstituierende Sitzungen der beiden Verwaltungsräte einberufen. (extern-fristgerecht) Die Einberufung gilt als rechtzeitig erfolgt. Daraus ergeben sich keine Sitzungstermine, Besetzungen oder Bestellungen. Für die Landesenergiewerke Ost ist die Tätigkeit der Organe belegt.
 - **2026-10-29** · OGVBl. 2026 Nr. 80, Artikel 2 § 1 Abs. 1, PDF S. 32; Artikel 12 — Erstes Zusammentreten der Staatsplankommission. (extern-fristgerecht) Auslöser: Inkrafttreten am 15.10.2026. Die organisatorische Vorbereitung und Beratung gelten als fristgerecht. Kein Datum, keine Besetzung und kein Beschluss abgeleitet.
@@ -871,6 +873,8 @@ Rechtsstand 2026-12-24. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-04-01** · StAnzO. 2026 Nr. 84, Nummer 1 — Erste regelmäßige Neubewertung für die Jahreswerte 2026. (termin · wirksam ab 2027-01-01) Auslöser: Erstbestimmung am 17. Dezember 2026. Sonderregeln für Inbetriebnahme und wesentliche Erweiterungen bleiben unberührt.
 - **2028-12-31** · Haushaltsdurchführungsgesetz 2027/2028, § 6 — Außerkrafttreten des Haushaltsdurchführungsgesetzes mit Ablauf des 31. Dezember 2028. (termin) Auslöser: Mit Jahresende.
 - **2028-12-31** · Rücklagenverwendungsgesetz, § 9 Absatz 3 — Ende der Freigabemöglichkeit nach § 5. (termin · wirksam ab 2027-01-01) Auslöser: Bis 31. Dezember 2028.
+- InterflugG, § 22 Absatz 1 — Erlass der Vollziehungsverordnung über den öffentlichen Spezialflug nach Nummern 1 bis 7. (erfuellt) Der Staatsrat für Überfluss hat die Verordnung im Einvernehmen mit dem Staatsrat für Frieden erlassen. Verkündung am 28. Dezember, Inkrafttreten am 29. Dezember 2026. Nummer 8 bleibt eine gesonderte Befugnis.
+- InterflugG, § 22 Absatz 1 Nummern 1 bis 7 — Erlass der Vollziehungsverordnung über den öffentlichen Spezialflug nach Nummern 1 bis 7. (erfuellt) Der Staatsrat für Überfluss hat die Verordnung im Einvernehmen mit dem Staatsrat für Frieden erlassen. Verkündung am 28. Dezember, Inkrafttreten am 29. Dezember 2026. Nummer 8 bleibt eine gesonderte Befugnis.
 - Ostdeutsche Staatsverfassung, Artikel 12b Absatz 3 — Gesetz über den Schutz kritischer Infrastruktur, Resilienz und kasernierte Einheiten der Landespolizei. (erfuellt) OGVBl. 2026 Nr. 94 erfüllt den Gesetzgebungsauftrag. § 3 Absatz 2 gilt seit 14. November 2026, das übrige Gesetz ab 1. Januar 2027. Die Verordnung (OGVBl. Nr. 111) gilt seit 17. Dezember 2026. StAnzO. Nr. 84 dokumentiert die Erstbestimmung vom selben Tag. Registrierung, Risikoanalyse und Resilienzplan bleiben eigene Pflichten. Die Befugnis zu kasernierten Einheiten ist für die Grenzpolizei durch OGVBl. 2026 Nr. 50 konkretisiert. Andere Einheiten sind nicht vorgeschrieben.
 - Gesetz zum Abkommen zwischen dem Freistaat Ostdeutschland und der Republik Polen über die grenzüberschreitende Zusammenarbeit im Grenzraum, Artikel 2 Absatz 2 — Bekanntmachung des Tages, an dem das Abkommen mit der Republik Polen nach seinem Artikel 23 Absatz 1 in Kraft tritt, im Gesetz- und Verordnungsblatt. (erfuellt) Bekanntmachung am 21. Dezember 2026. Der Notifikationsaustausch am 24. März und das Inkrafttreten am 1. Mai bleiben unverändert.
 - Gesetz zum Abkommen zwischen dem Freistaat Ostdeutschland und der Tschechischen Republik über die grenzüberschreitende Zusammenarbeit im Grenzraum, Artikel 2 Absatz 2 — Bekanntmachung des Tages, an dem das Grenzraumabkommen mit der Tschechischen Republik nach seinem Artikel 20 Absatz 1 in Kraft tritt, im Gesetz- und Verordnungsblatt (erfuellt) Bekanntmachung am 21. Dezember 2026. Der Notifikationsaustausch am 24. März und das Inkrafttreten am 1. Mai bleiben unverändert.

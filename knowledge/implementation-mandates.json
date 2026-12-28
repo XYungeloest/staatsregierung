@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-28",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -31,17 +31,17 @@
   "information": "Fristen, externe Verfahrensschritte und belegte Erfüllung ohne offenen Auftrag."
  },
  "totals": {
-  "open": 838,
+  "open": 840,
   "duplicates": 395,
   "listedByTier": {
-   "ueberfaellig": 34,
-   "fristgebunden": 122,
-   "rechtsetzung": 169,
+   "ueberfaellig": 35,
+   "fristgebunden": 123,
+   "rechtsetzung": 167,
    "ermaechtigung": 219,
-   "vollzug": 619,
+   "vollzug": 621,
    "nicht-pruefbar": 517,
    "verfallen": 4,
-   "information": 53
+   "information": 55
   }
  },
  "mandates": [
@@ -3654,46 +3654,75 @@
   },
   {
    "id": "mandate-interflug-gesetz-20",
-   "tier": "rechtsetzung",
+   "tier": "information",
    "normSlug": "interflug-gesetz",
    "norm": "InterflugG",
    "provision": "§ 22 Absatz 1",
    "instrument": "vollziehungsverordnung",
    "instrumentLabel": "Vollziehungsverordnung",
    "addressee": "Für Mobilität zuständiger Staatsrat",
-   "subject": "Rechtsverordnung über Anforderungsberechtigte, Einsatzanforderungen, Priorisierung, zentrale Hauptbetriebsbasis, Bereitschafts- und Stationierungskonzepte, überregionale Koordinierung, Dokumentation und Abrechnung sowie weitere Spezialflugaufgaben.",
+   "subject": "Erlass der Vollziehungsverordnung über den öffentlichen Spezialflug nach Nummern 1 bis 7.",
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "erfuellt",
    "evidence": [
-    "content/normen/*/meta.json (grep interflug, spezialflug)",
-    "project-interflug (normRefs)"
+    "InterflugG § 22 Absatz 1",
+    "OGVBl. 2026 Nr. 129 S. 2–5, Eingangsformel und §§ 1 bis 9"
    ],
-   "note": "Der Erlass der Rechtsverordnung nach § 22 Absatz 1 ist bis zum Stichtag nicht belegt. Keine Frist. Offen.",
-   "quote": "Der für Mobilität zuständige Staatsrat erlässt im Einvernehmen mit dem für den Fiskus, dem für Inneres und Katastrophenschutz sowie dem für Forst- und Küstenwirtschaft zuständigen Staatsrat durch Rechtsverordnung nähere Bestimmungen über"
+   "note": "Der Staatsrat für Überfluss hat die Verordnung im Einvernehmen mit dem Staatsrat für Frieden erlassen. Verkündung am 28. Dezember, Inkrafttreten am 29. Dezember 2026. Nummer 8 bleibt eine gesonderte Befugnis.",
+   "quote": "Der für Mobilität zuständige Staatsrat erlässt im Einvernehmen mit dem für den Fiskus, dem für Inneres und Katastrophenschutz sowie dem für Forst- und Küstenwirtschaft zuständigen Staatsrat durch Rechtsverordnung nähere Bestimmungen über",
+   "asOf": "2026-12-28",
+   "versionId": "2026-10-15",
+   "validFrom": "2026-10-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-74",
+     "locator": "Art. 1 § 22 Abs. 1 InterflugG",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-129",
+     "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-interflug-gesetz-1",
-   "tier": "rechtsetzung",
+   "tier": "information",
    "normSlug": "interflug-gesetz",
    "norm": "InterflugG",
    "provision": "§ 22 Absatz 1 Nummern 1 bis 7",
    "instrument": "vollziehungsverordnung",
    "instrumentLabel": "Vollziehungsverordnung",
    "addressee": "Für Mobilität zuständiger Staatsrat im Einvernehmen mit dem für den Fiskus, dem für Inneres und Katastrophenschutz sowie dem für Forst- und Küstenwirtschaft zuständigen Staatsrat",
-   "subject": "Vollziehungsverordnung mit näheren Bestimmungen zu Anforderungsberechtigten, Einsatzanforderungen, Priorisierung, zentraler Hauptbetriebsbasis, Bereitschafts- und Stationierungskonzepten, überregionaler Einsatzkoordinierung sowie Dokumentation und Abrechnung.",
+   "subject": "Erlass der Vollziehungsverordnung über den öffentlichen Spezialflug nach Nummern 1 bis 7.",
    "obligation": "muss",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "erfuellt",
    "evidence": [
-    "interflug-gesetz (versions/2026-09-12.json, § 22)",
-    "content/normen/*/meta.json (grep interflug, spezialflug, löschflug, hauptbetriebsbasis)",
-    "Gesetze/*.html (grep Interflug)"
+    "InterflugG § 22 Absatz 1",
+    "OGVBl. 2026 Nr. 129 S. 2–5, Eingangsformel und §§ 1 bis 9"
    ],
-   "note": "Für die Vollziehungsverordnung nach § 22 Absatz 1 gibt es bis zum Stichtag weder Verkündung noch Normordner. Eine Frist gibt es nicht, der Auftrag ist daher offen.",
-   "quote": "Der für Mobilität zuständige Staatsrat erlässt im Einvernehmen mit dem für den Fiskus, dem für Inneres und Katastrophenschutz sowie dem für Forst- und Küstenwirtschaft zuständigen Staatsrat durch Rechtsverordnung nähere Bestimmungen über"
+   "note": "Der Staatsrat für Überfluss hat die Verordnung im Einvernehmen mit dem Staatsrat für Frieden erlassen. Verkündung am 28. Dezember, Inkrafttreten am 29. Dezember 2026. Nummer 8 bleibt eine gesonderte Befugnis.",
+   "quote": "Der für Mobilität zuständige Staatsrat erlässt im Einvernehmen mit dem für den Fiskus, dem für Inneres und Katastrophenschutz sowie dem für Forst- und Küstenwirtschaft zuständigen Staatsrat durch Rechtsverordnung nähere Bestimmungen über",
+   "asOf": "2026-12-28",
+   "versionId": "2026-10-15",
+   "validFrom": "2026-10-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-74",
+     "locator": "Art. 1 § 22 Abs. 1 InterflugG",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-129",
+     "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-interflug-gesetz-18",
@@ -7746,13 +7775,28 @@
    "obligation": "kann",
    "deadline": "",
    "deadlineDate": "",
-   "status": "offen",
+   "status": "befugnis",
    "evidence": [
-    "interflug-gesetz (§ 2 Absatz 2, § 22 Absatz 1 Nummer 8)",
-    "Gesetze/*.html (grep Interflug, Spezialflug)"
+    "InterflugG § 22 Absatz 1",
+    "OGVBl. 2026 Nr. 129 S. 2–5, Eingangsformel und §§ 1 bis 9"
    ],
-   "note": "Von der Ermächtigung wurde bis zum Stichtag kein Gebrauch gemacht. Weil sie im Ermessen steht, liegt kein Versäumnis vor. Status offen.",
-   "quote": "Durch Rechtsverordnung nach § 22 können weitere staatliche Spezialflugaufgaben bestimmt werden, wenn sie den Aufgaben nach Absatz 1 nach Art und Gefahrenbezug vergleichbar sind und unmittelbar der öffentlichen Sicherheit, dem Katastrophensc"
+   "note": "Die Verordnung erfasst nur Nummern 1 bis 7. Nummer 8 erlaubt weitere Spezialflugaufgaben, die hier nicht bestimmt werden.",
+   "quote": "Durch Rechtsverordnung nach § 22 können weitere staatliche Spezialflugaufgaben bestimmt werden, wenn sie den Aufgaben nach Absatz 1 nach Art und Gefahrenbezug vergleichbar sind und unmittelbar der öffentlichen Sicherheit, dem Katastrophensc",
+   "asOf": "2026-12-28",
+   "versionId": "2026-10-15",
+   "validFrom": "2026-10-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-74",
+     "locator": "Art. 1 § 22 Abs. 1 InterflugG",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-129",
+     "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-interflug-gesetz-38",
@@ -14736,10 +14780,26 @@
    "status": "offen",
    "evidence": [
     "inst-interflug (knowledge/entities/institutions.json)",
-    "bekanntmachung-beschaffung-anfangsflotte-interflug"
+    "bekanntmachung-beschaffung-anfangsflotte-interflug",
+    "OGVBl. 2026 Nr. 129 S. 4, § 5"
    ],
-   "note": "Der Standort ist durch Rechtsverordnung nach § 22 zu bestimmen, die nicht erlassen ist. Dass eine Hauptbetriebsbasis eingerichtet wurde, ist nicht belegt. Offen.",
-   "quote": "Die Interflug unterhält eine dauerhafte zentrale Hauptbetriebsbasis für den öffentlichen Spezialflug."
+   "note": "§ 5 InterflugVollzVO bestimmt ab 29. Dezember den Flughafen Leipzig/Halle in Schkeuditz. Die Sicherung der Nutzungsrechte, Genehmigungen und tatsächliche Einrichtung der Hauptbetriebsbasis sind gesondert nachzuweisen.",
+   "quote": "Die Interflug unterhält eine dauerhafte zentrale Hauptbetriebsbasis für den öffentlichen Spezialflug.",
+   "asOf": "2026-12-28",
+   "versionId": "2026-10-15",
+   "validFrom": "2026-10-15",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-74",
+     "locator": "Art. 1 § 5 InterflugG",
+     "role": "primary"
+    },
+    {
+     "sourceId": "source-ogvbl-2026-129",
+     "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+     "role": "primary"
+    }
+   ]
   },
   {
    "id": "mandate-interflug-gesetz-26",
@@ -33502,7 +33562,7 @@
   },
   {
    "id": "mandate-gesetz-zur-errichtung-der-interflug-2",
-   "tier": "rechtsetzung",
+   "tier": "information",
    "normSlug": "gesetz-zur-errichtung-der-interflug",
    "provision": "Artikel 1 § 22 Absatz 1 Nummern 1 bis 8, Absatz 2 (§ 22 InterflugG)",
    "duplicateOf": "mandate-interflug-gesetz-1"
@@ -42300,7 +42360,7 @@
   },
   {
    "id": "mandate-stanzo-2026-91-sollabschluss",
-   "tier": "fristgebunden",
+   "tier": "ueberfaellig",
    "normSlug": "erlass-sammelgnadenerweis-weihnachten-2026",
    "versionId": "2026-12-21",
    "norm": "Durchführung des Sammelgnadenerweises zu Weihnachten 2026",
@@ -42609,6 +42669,122 @@
     "source-verfassungsschutzbericht-2026-kurzausgabe"
    ],
    "note": "Erste Anwendung in der Kurzausgabe vom 24. Dezember 2026. Die VwV löst keinen zusätzlichen Jahresbericht aus."
+  },
+  {
+   "id": "mandate-interflug-bereitschaftskonzept",
+   "tier": "fristgebunden",
+   "normSlug": "interflug-vollziehungsverordnung",
+   "versionId": "2026-12-29",
+   "norm": "InterflugVollzVO",
+   "provision": "§ 6 Absatz 1 und 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Interflug",
+   "subject": "Bereitschafts- und Stationierungskonzept erstellen und dem für Mobilität zuständigen Staatssekretariat vorlegen.",
+   "obligation": "muss",
+   "deadline": "Binnen drei Monaten nach Inkrafttreten am 29. Dezember 2026",
+   "deadlineDate": "2027-03-29",
+   "validFrom": "2026-12-29",
+   "asOf": "2026-12-28",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-129",
+     "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "OGVBl. 2026 Nr. 129 S. 4"
+   ],
+   "note": "Rechnerischer Fristablauf am 29. März 2027. Die Erstellung ist vom Ausweis tatsächlich verfügbarer Kapazitäten zu trennen."
+  },
+  {
+   "id": "mandate-interflug-bereitschaftskonzept-pruefung",
+   "tier": "vollzug",
+   "normSlug": "interflug-vollziehungsverordnung",
+   "versionId": "2026-12-29",
+   "norm": "InterflugVollzVO",
+   "provision": "§ 6 Absatz 1 Satz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Interflug",
+   "subject": "Konzept jährlich sowie nach erheblichen Lageänderungen überprüfen und dem für Mobilität zuständigen Staatssekretariat vorlegen.",
+   "obligation": "muss",
+   "deadline": "Jährlich sowie nach erheblichen Lageänderungen",
+   "deadlineDate": "",
+   "validFrom": "2026-12-29",
+   "asOf": "2026-12-28",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-ogvbl-2026-129",
+     "locator": "S. 2–5, Eingangsformel und §§ 1 bis 9, insbesondere §§ 4 bis 7",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "OGVBl. 2026 Nr. 129 S. 4"
+   ],
+   "note": "Ein tatsächlicher Vollzug ist nicht belegt."
+  },
+  {
+   "id": "mandate-kuba-beflaggung-mitteilung",
+   "tier": "vollzug",
+   "normSlug": "anordnung-sonderbeflaggung-kuba",
+   "versionId": "2026-12-28",
+   "norm": "Sonderbeflaggung für Kuba",
+   "provision": "Nummer 3 Satz 1",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Staatssekretariat des Innern und für Staats- und Grenzsicherheit",
+   "subject": "Geschäftsbereiche des Staatsrates und Büro des Staatspräsidenten unverzüglich unterrichten.",
+   "obligation": "muss",
+   "deadline": "Unverzüglich",
+   "deadlineDate": "",
+   "validFrom": "2026-12-28",
+   "asOf": "2026-12-28",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-99",
+     "locator": "S. 2–3, Eingangsformel, Nummern 1 bis 3 und Zeichnung",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 99 S. 2–3"
+   ],
+   "note": "Ein tatsächlicher Vollzug ist nicht belegt."
+  },
+  {
+   "id": "mandate-kuba-beflaggung-durchfuehrung",
+   "tier": "fristgebunden",
+   "normSlug": "anordnung-sonderbeflaggung-kuba",
+   "versionId": "2026-12-28",
+   "norm": "Sonderbeflaggung für Kuba",
+   "provision": "Nummern 1, 2 und 3 Satz 2",
+   "instrument": "sonstiges",
+   "instrumentLabel": "Sonstiger Vollzugsakt",
+   "addressee": "Büro des Staatspräsidenten",
+   "subject": "Zusätzliche Beflaggung der bezeichneten Dienstgebäude vom 29. Dezember 2026 bis einschließlich 29. Januar 2027 veranlassen.",
+   "obligation": "muss",
+   "deadline": "Beflaggungszeitraum bis einschließlich 29. Januar 2027",
+   "deadlineDate": "2027-01-29",
+   "validFrom": "2026-12-28",
+   "asOf": "2026-12-28",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-99",
+     "locator": "S. 2–3, Eingangsformel, Nummern 1 bis 3 und Zeichnung",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 99 S. 2–3"
+   ],
+   "note": "Ein tatsächlicher Vollzug ist nicht belegt."
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -42701,6 +42877,9 @@
   "erlass-sammelgnadenerweis-weihnachten-2026/2026-12-21": "3488745e841efb8cd49ab89420ff62409736012df769ef55373ba880272e9d44",
   "erstes-gesetz-zur-grossen-staatsreform/2026-07-21": "5fd7f37e5d43ab63f532b25441b8dc3168e3dc2af671fb0897bee401d958bd86",
   "einfuehrungsplan-ehrenkompanie-staatsmusikkorps/2026-12-22": "38702a7c774e910318b5a116f06bd19d30dbb7f58aa9e07fd670d4e84308ac55",
-  "vwv-phaenomenbereiche/2026-12-24": "3f16043faa4b9683e14c1a645e091c2eecf575ca99e04bb9f2c673f221c7b2f6"
+  "vwv-phaenomenbereiche/2026-12-24": "3f16043faa4b9683e14c1a645e091c2eecf575ca99e04bb9f2c673f221c7b2f6",
+  "anordnung-sonderbeflaggung-kuba/2026-12-28": "38e416c8c2e453b721f00c53b23adeeec3c6fd790d522f7e230f78863805d18a",
+  "interflug-vollziehungsverordnung/2026-12-29": "7249fa1199e04633e413151574007a022e551c56b5d0455f88fa9877b241c29e",
+  "interflug-gesetz/2026-10-15": "be2b70832811cd883ef1cf5c9f4e460a22312db879784b300f3c0d549096e7f3"
  }
 }

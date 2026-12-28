@@ -6,6 +6,8 @@ import { getPressReleaseUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import HomePressList from '../components/portal/HomePressList.astro';
 import { creditsUrl, creditId, photoInfo } from '../lib/photos.ts';
 import { selectHomeNotices } from '../lib/home-notices.ts';
+import Solidarity from '../components/portal/Solidarity.astro';
+import { activeSolidarity } from '../lib/solidarity.ts';
 import ImportantNoticeBand from '../components/portal/ImportantNoticeBand.astro';
 import PortalAccessCard from '../components/portal/PortalAccessCard.astro';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
@@ -53,6 +55,7 @@ const [ministries, topics, { story, recent }, publications, jobs, currentGovernm
   loadHomeContent(),
 ]);
 const heroPhoto = photoInfo(homeContent.hero.image);
+const solidarity = activeSolidarity(homeContent.solidarity, PORTAL_REFERENCE_DATE);
 const latestPublication = publications.find((issue) => issue.date <= PORTAL_REFERENCE_DATE);
 const { current: currentJobs, expired } = splitJobOffersByDeadline(jobs);
 const latestJob = currentJobs[0];
@@ -127,6 +130,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
               <button type="submit"><PortalIcon name="search" /><span>Suchen</span></button>
             </div>
           </form>
+          {solidarity && <a class="solidarity-jump" href={`#${solidarity.topicSlug}`}>{solidarity.title} <span aria-hidden="true">↓</span></a>}
         </div>
       </div>
       <a class="home-hero__credit" href={`${creditsUrl()}#${creditId(homeContent.hero.image)}`}>Archivbild · {heroPhoto.author}, {heroPhoto.date.slice(0, 4)} · {heroPhoto.license}</a>
@@ -147,6 +151,8 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
     {importantItems.length > 0 && <section class="home-band home-important-section">
       <div class="container"><ImportantNoticeBand items={importantItems} /></div>
     </section>}
+
+    {solidarity && <Solidarity band={solidarity} variant="home" />}
 
     {(story || homeLeadTopic) && <section class="home-band home-priority-section" aria-labelledby="home-priority-title" data-visual-section="home-current-topics">
       <div class="container">
@@ -263,3 +269,16 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .home-hero .solidarity-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    font-weight: 600;
+  }
+</style>

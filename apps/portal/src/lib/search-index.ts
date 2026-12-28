@@ -309,9 +309,17 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     );
   }
   for (const release of pressReleases) {
+    if (release.spanish) {
+      targets.set(getPressReleaseUrl(release.slug), [{
+        anchor: 'espanol',
+        question: release.spanish.title,
+        keywords: ['Carta abierta', 'Español', 'Spanisch'],
+        excerpt: release.spanish.body[1] ?? release.spanish.body[0],
+      }]);
+    }
     record(
       getPressReleaseUrl(release.slug),
-      extractPortalSearchText([release.reportingLocation, release.teaser, release.ressort, release.tags, release.body]),
+      extractPortalSearchText([release.reportingLocation, release.teaser, release.ressort, release.tags, release.body, release.spanish?.title, release.spanish?.body]),
       { type: 'press', typeLabel: release.ressort.startsWith('Staatsministerium') || release.ressort === 'Staatskanzlei'
         ? 'Pressearchiv' : release.format ?? 'Pressemitteilung' },
       release.date,
