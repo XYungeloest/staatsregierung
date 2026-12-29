@@ -1,3 +1,7 @@
+import { normalizeSearchValue } from '@ostrecht/shared/lib/portal/search-text.ts';
+
+export { normalizeSearchValue };
+
 /** Portalsuche mit Wortgrenzen und Abschnittszielen. Der Rechtsindex bleibt separat ladbar. */
 export type SearchArea = 'portal' | 'law';
 
@@ -30,14 +34,6 @@ export interface ScoredEntry<T extends RankableEntry = RankableEntry> {
   question?: string;
   /** Wo der Treffer herkommt; steuert, ob ein Ausschnitt aus dem Volltext gezeigt wird. */
   matchedIn: 'title' | 'description' | 'text' | 'section';
-}
-
-export function normalizeSearchValue(value: string): string {
-  return value
-    .toLocaleLowerCase('de-DE')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/gu, '')
-    .replace(/ß/gu, 'ss');
 }
 
 /**

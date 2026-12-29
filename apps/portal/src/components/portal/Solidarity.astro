@@ -1,11 +1,12 @@
 ---
+import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { getPressReleaseUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import type { SolidarityBand } from '../../lib/solidarity.ts';
 
 interface Props {
   band: SolidarityBand;
-  variant: 'home' | 'topic' | 'press';
+  variant: 'home' | 'topic' | 'bar';
   lead?: string;
 }
 
@@ -13,19 +14,35 @@ const { band, variant, lead } = Astro.props;
 const topic = getTopicUrl(band.topicSlug);
 const letter = getPressReleaseUrl(band.letterSlug);
 const home = variant === 'home';
+const lastSpace = band.title.lastIndexOf(' ') + 1;
 ---
-
-{variant === 'press' ? (
-  <a class="solidarity-link" href={topic}>
-    <img src="/images/flagge-kuba.svg" width="48" height="24" alt="" />
-    <span>{band.title}</span><span aria-hidden="true">→</span>
-  </a>
+{variant === 'bar' ? (
+  <div class="solidarity-bar" data-nosnippet>
+    <div class="container solidarity-bar__inner">
+      <a class="solidarity-bar__topic" href={topic}>
+        <img src="/images/flagge-kuba.svg" width="48" height="24" alt="" />
+        <span>{band.title.slice(0, lastSpace)}<span class="with-arrow">{band.title.slice(lastSpace)}<PortalIcon name="arrow" /></span></span>
+      </a>
+      <a href={`${topic}#helfen`} aria-label="Wie Sie helfen können">
+        <span class="long-label">Wie Sie helfen können</span><span class="short-label">Helfen</span>
+      </a>
+      {Astro.url.pathname !== letter && <a class="solidarity-bar__letter" href={`${letter}#deutsch`}>Offener Brief</a>}
+    </div>
+  </div>
 ) : (
   <section class:list={['solidarity', !home && 'solidarity--compact']} id={home ? band.topicSlug : undefined}
     aria-labelledby="solidarity-title" tabindex={home ? -1 : undefined}>
     <div class:list={['solidarity__inner', home && 'container']}>
-      <p class="solidarity__date">{home ? 'Staatsrat' : 'Internationale Zusammenarbeit'} · <time datetime={band.validFrom}>{siteConfig.date.formatLong(band.validFrom)}</time></p>
-      {home ? <h2 id="solidarity-title"><a href={topic}>{band.title}</a></h2> : <h1 id="solidarity-title">{band.title}</h1>}
+      <p class="solidarity__date">
+        {home ? 'Staatsrat' : 'Internationale Zusammenarbeit'}<span aria-hidden="true"> · </span>
+        <time datetime={band.validFrom}>
+          <span class="date-long">{siteConfig.date.formatLong(band.validFrom)}</span>
+          <span class="date-short">{band.validFrom.split('-').reverse().join('.')}</span>
+        </time>
+      </p>
+      <h1 id="solidarity-title">{home ? (
+        <a href={topic}>{band.title.slice(0, lastSpace)}<span class="with-arrow">{band.title.slice(lastSpace)}<PortalIcon name="arrow" /></span></a>
+      ) : band.title}</h1>
       <p class="solidarity__intro">{lead ?? band.intro}</p>
       <div class="solidarity__actions">
         <a class="solidarity__primary" href={home ? `${topic}#helfen` : '#helfen'}>Wie Sie helfen können</a>
@@ -38,47 +55,80 @@ const home = variant === 'home';
 )}
 
 <style>
-  .solidarity { background: var(--color-ink-deep); color: white; }
+  .solidarity, .solidarity-bar { background: var(--color-ink-deep); color: white; }
   .solidarity__inner {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: var(--space-4) clamp(var(--space-5), 5vw, 5rem);
-    padding-block: clamp(var(--space-6), 4.5vw, 4.5rem);
+    gap: var(--space-3) clamp(var(--space-5), 5vw, 4.5rem);
+    padding-block: clamp(var(--space-5), 3vw, 3rem);
     overflow-wrap: anywhere;
   }
   .solidarity__inner > * { margin: 0; color: inherit; }
   .solidarity__inner > img {
     grid-area: 1 / 2 / 5 / 3;
     width: 100%;
+    max-width: 29rem;
     height: auto;
-    align-self: center;
+    place-self: center end;
     outline: 1px solid rgb(255 255 255 / 28%);
   }
-  .solidarity__inner .solidarity__date { font-weight: 600; color: #d3e6fb; letter-spacing: .035em; }
+  .solidarity__inner .solidarity__date { font-weight: 600; color: #d3e6fb; letter-spacing: .025em; }
+  .solidarity__date { container-type: inline-size; }
+  .solidarity__date time { display: inline-block; }
+  .date-short { display: none; }
+  @container (max-width: 10em) {
+    .solidarity__date .date-short { display: inline; }
+    .solidarity__date .date-long { display: none; }
+  }
   #solidarity-title { font-size: var(--text-title); line-height: var(--lh-display); text-wrap: balance; }
-  .solidarity a { color: inherit; text-underline-offset: .22em; }
-  #solidarity-title a { text-decoration: none; }
-  #solidarity-title a:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+  .solidarity a, .solidarity-bar a { color: inherit; text-underline-offset: .22em; }
+  .with-arrow { white-space: nowrap; }
+  .with-arrow :global(svg) { display: inline-block; vertical-align: -.1em; margin-inline-start: .2em; width: .96em; height: .96em; }
+  #solidarity-title a, .solidarity-bar__topic { text-decoration: none; }
+  #solidarity-title a:hover, .solidarity-bar a:hover { text-decoration: underline; text-decoration-thickness: .075em; }
+  .solidarity a:focus-visible, .solidarity-bar a:focus-visible { outline: 3px solid var(--color-gold-bright); outline-offset: 3px; }
   .solidarity__intro { max-width: 62ch; font-size: var(--text-base-plus); line-height: var(--lh-body); }
-  .solidarity__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-2); }
-  .solidarity__actions a, .solidarity-link { display: inline-flex; align-items: center; min-height: 2.875rem; font-weight: 600; text-decoration: underline; }
+  .solidarity__actions, .solidarity-bar__inner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem var(--space-5); }
+  .solidarity__actions { margin-top: var(--space-2); }
+  .solidarity__actions a, .solidarity-bar a { display: inline-flex; align-items: center; min-height: 2.875rem; font-weight: 600; }
+  .solidarity__actions a, .solidarity-bar a:not(.solidarity-bar__topic) { text-decoration: underline; }
   .solidarity__actions .solidarity__primary { padding: .7rem 1rem; color: var(--color-ink-deep); background: white; border-radius: var(--radius-sm); text-decoration: none; }
   .solidarity__actions .solidarity__primary:hover { background: var(--color-info-blue); text-decoration: underline; }
-  .solidarity a:focus-visible { outline: 3px solid var(--color-gold-bright); outline-offset: 4px; }
   .solidarity--compact { padding-inline: clamp(var(--space-4), 3vw, var(--space-7)); border-radius: var(--radius-md); }
-  .solidarity--compact .solidarity__inner { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); padding-block: var(--space-6); }
-  .solidarity--compact #solidarity-title { font-size: var(--text-title-long); }
-  .solidarity-link { gap: var(--space-3); text-underline-offset: .2em; }
-  .solidarity-link img { flex: none; }
+  @media (min-width: 56.01rem) {
+    .solidarity--compact .solidarity__inner { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); padding-block: var(--space-6); }
+    .solidarity--compact #solidarity-title { font-size: var(--text-title-long); }
+  }
+  .solidarity-bar__inner { padding-block: .375rem; }
+  .solidarity-bar a:focus-visible { outline-offset: 2px; }
+  .solidarity-bar__topic { margin-right: auto; gap: .75rem; }
+  .solidarity-bar__topic img { flex: none; }
+  .short-label { display: none; }
   @media (max-width: 56rem) {
-    .solidarity__inner, .solidarity--compact .solidarity__inner { grid-template-columns: minmax(0, 1fr) clamp(76px, 24vw, 10rem); gap: var(--space-3); }
+    .solidarity__inner { grid-template-columns: minmax(0, 1fr) clamp(72px, 24vw, 10rem); gap: var(--space-3); }
     .solidarity__inner > img { grid-area: 1 / 2; }
     .solidarity__date { align-self: center; }
+    .solidarity--compact .solidarity__date > span, .solidarity-bar a.solidarity-bar__letter { display: none; }
+    .solidarity--compact .solidarity__date time { display: block; }
     #solidarity-title, .solidarity__intro, .solidarity__actions { grid-column: 1 / -1; }
   }
-  @media (max-width: 33rem) {
-    .solidarity__actions { flex-direction: column; align-items: stretch; }
-    .solidarity__actions a { justify-content: center; text-align: center; }
+  @media (max-width: 35rem) {
+    .solidarity__inner { padding-block: 1.125rem; gap: .625rem; }
+    .solidarity__date, .solidarity-bar { font-size: var(--text-sm); }
+    .solidarity__intro { font-size: var(--text-base); line-height: 1.5; }
+    .solidarity__actions { margin-top: 0; justify-content: space-between; gap: .5rem .75rem; }
+    .solidarity__actions a { justify-content: center; font-size: var(--text-sm); }
+    .solidarity__primary { flex-basis: 100%; }
+    .long-label { display: none; }
+    .short-label { display: inline; }
+    .solidarity-bar__inner { column-gap: .75rem; }
+    .solidarity-bar__topic { gap: .5rem; }
+    .solidarity-bar__topic img { width: 36px; height: 18px; }
   }
-  @media print { .solidarity { color: black; background: white; } .solidarity__date { color: inherit; } }
+  @media print {
+    .solidarity-bar, .solidarity__actions, .solidarity img, .solidarity__date, .with-arrow :global(svg),
+    .solidarity:not(.solidarity--compact) { display: none; }
+    .solidarity { color: black; background: none; }
+    .solidarity__inner { display: block; padding: 0; }
+  }
 </style>

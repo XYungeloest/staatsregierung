@@ -5,6 +5,9 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { normalizeSiteTargets } from '../scripts/lib/site-targets.mjs';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { getSubjectSlug } from '@ostrecht/shared/lib/norms/routes.ts';
+import { loadHomeContent } from '@ostrecht/shared/lib/portal/loader.ts';
+import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import { getPressReleaseIndexUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { DEFAULT_PORTAL_PAGE_SIZE } from '@ostrecht/shared/lib/portal/pagination.ts';
 import { fixturePublication, fixtureRole, fixtureSearchWord, fixtureVersion, LAW_ORIGIN, multiVersionNorm } from './helpers/law-runtime.ts';
 
@@ -623,32 +626,60 @@ for (const entry of visualPages) {
 const portalTest = isSelected('/') ? test : test.skip;
 const lawTest = isSelected(`${LAW_ORIGIN}/`) ? test : test.skip;
 
-portalTest('Komponenten-Basislinien: Solidaritätsband und Dossierkopf', async ({ page }, testInfo) => {
+portalTest('Erster Bildschirm: Solidaritätsband, schmale Leiste und Dossier nach Stichtag', async ({ page }, testInfo) => {
   skipSchmalUnless({}, testInfo.project.name, testInfo);
+  const { solidarity } = await loadHomeContent();
+  const active = solidarity && solidarity.validFrom <= PORTAL_REFERENCE_DATE && PORTAL_REFERENCE_DATE <= solidarity.validUntil;
   await preparePage(page);
-  await page.goto('/');
-  const jump = page.locator('.solidarity-jump');
   const band = page.locator('main .solidarity');
-  if (!await jump.count()) {
+  const bar = page.locator('.solidarity-bar');
+  async function firstScreen() {
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await verifyViewport(page);
+  }
+  await page.goto('/');
+  await firstScreen();
+  await expect(page.locator('.solidarity-jump')).toHaveCount(0);
+  await expect(bar).toHaveCount(0);
+  if (!active) {
     await expect(band).toHaveCount(0);
+    await expect(page.locator('h1#home-hero-title')).toBeVisible();
+    await page.goto(getPressReleaseIndexUrl());
+    await firstScreen();
+    await expect(page.locator('.solidarity, .solidarity-bar')).toHaveCount(0);
     return;
   }
-  await expect(jump).toHaveAttribute('href', `#${await band.getAttribute('id')}`);
-  await jump.click();
-  await expect(band).toBeInViewport();
+  await expect(band).toHaveId(solidarity.topicSlug);
+  for (const selector of ['img', 'h1 a', '.solidarity__primary']) {
+    await expect(band.locator(selector)).toBeInViewport({ ratio: 1 });
+  }
+  await expect(band.locator('h1 a')).toHaveAttribute('href', getTopicUrl(solidarity.topicSlug));
   await expectSectionScreenshot(band, 'solidaritaetsband.png');
   const help = await band.locator('.solidarity__primary').getAttribute('href');
   const spanish = await band.locator('a[lang="es"]').getAttribute('href');
-  await band.locator('h2 a').click();
+  await band.locator('h1 a').click();
+  await firstScreen();
+  await expect(bar).toHaveCount(0);
   const header = page.locator('main .solidarity--compact');
-  await expect(header).toBeVisible();
+  await expect(header.locator('h1')).toBeInViewport({ ratio: 1 });
   const anchor = await header.locator('.solidarity__primary').getAttribute('href');
   expect(help).toBe(new URL(page.url()).pathname + anchor);
   await expect(header.locator('a[lang="es"]')).toHaveAttribute('href', spanish!);
+  await expect(page).toHaveScreenshot('dossier-einstieg.png');
   await expectSectionScreenshot(header, 'solidaritaetsdossier.png');
   await header.locator('.solidarity__primary').click();
   await expect(page.locator(anchor!)).toBeInViewport();
   await verifyViewport(page);
+
+  await page.goto(getPressReleaseIndexUrl());
+  await firstScreen();
+  await expect(band).toHaveCount(0);
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await expect(bar.locator('.solidarity-bar__topic')).toHaveAttribute('href', getTopicUrl(solidarity.topicSlug));
+  await expect(bar.getByRole('link', { name: 'Wie Sie helfen können' })).toHaveAttribute('href', help!);
+  await expect(page).toHaveScreenshot('pressearchiv-einstieg.png');
 });
 
 /**

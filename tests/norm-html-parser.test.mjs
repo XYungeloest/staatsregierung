@@ -286,6 +286,25 @@ function headingFixture(title, dateLine, content, options = {}) {
   return parsePublicationHtml('titeltest.html', html, options);
 }
 
+test('getrennte Paragrafentitel brauchen geprüften Wortlaut, Reihenfolge und gleichartige Auszeichnung', () => {
+  const parse = (content, options) => headingFixture('Verordnung über den Prüfbetrieb', 'Vom 20. Juli 2026', content, options);
+  const intro = '<h3>§ 1</h3>';
+  const rest = '<p>Das gilt.</p><h3>§ 2</h3><h3>Abschluss</h3><p>Die Stelle entscheidet.</p>';
+  const content = intro + '<h3>Beginn</h3>' + rest;
+  const options = { separateParagraphTitles: ['Beginn', 'Abschluss'] };
+  const units = (result) => result.body.filter((block) => block.type === 'paragraph');
+  assert.equal(units(parse(content))[0].children[0].text, 'Beginn');
+  const paragraphs = units(parse(content, options));
+  assert.deepEqual(paragraphs.map((block) => block.title), options.separateParagraphTitles);
+  assert.deepEqual(paragraphs[0].children, [{ type: 'paragraphText', text: 'Das gilt.' }]);
+  for (const other of ['<p>Beginn</p>', '<h3>Anderer Titel</h3>', '<p>Das gilt.</p>',
+    '<h3>„Beginn“</h3>', '<ol><li>Beginn</li></ol>', '<p>(1) Beginn</p>', '']) {
+    assert.throws(() => parse(intro + other + rest, options), /Paragrafenüberschrift.*§ 1/u);
+  }
+  assert.throws(() => parse(content.replace('§ 2', '§ 3'), options), /Paragrafenüberschrift.*§ 2/u);
+  assert.throws(() => parse(intro + '<h3>Beginn</h3><p>Ein Satz.</p>', options), /Paragrafenüberschrift.*§ 2/u);
+});
+
 test('die abschließende Datumszeile trennt Dokumentdatum, Termin im Langtitel und Kurzbezeichnung', () => {
   const title = 'Erlass über die Versammlung am 8. Mai 2027';
   const parsed = headingFixture(title, '(Versammlungserlass 2027)<br>Vom 20. Juli 2026', '<h3>1. Vorbereitung</h3><p>Es wird eingeladen.</p>');

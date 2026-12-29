@@ -44,6 +44,11 @@ summary:focus-visible {
   --focus-halo: var(--focus-ring);
 }
 
+/* Bei großer Schrift kann der Sprunglink mehr als eine Zeile einnehmen. */
+.skip-link:not(:focus) {
+  transform: translateY(-100%);
+}
+
 .skip-link {
   z-index: 100;
   border-radius: var(--radius-sm);

@@ -1850,8 +1850,9 @@ const SEPARATE_TITLE_TYPES = new Set(['part', 'chapter', 'section', 'subsection'
 // gesetzten Absatz, ist dieser Absatz ihre Überschrift und kein Normtext. Erkannt wird nur eine
 // kurze Zeile ohne Satzzeichen am Ende, ohne Absatznummer und mit der Auszeichnung der
 // Gliederungszeile (Überschriftenelement, Zentrierung, Fettdruck) oder innerhalb eines Zitats.
-function separateHeadingTitle(structure, next, inQuote) {
-  if (!SEPARATE_TITLE_TYPES.has(structure.marker.type) || next?.kind !== 'paragraph' || next.ordinalName) return null;
+function separateHeadingTitle(structure, next, inQuote, checkedParagraph = false) {
+  if (!checkedParagraph && !SEPARATE_TITLE_TYPES.has(structure.marker.type)) return null;
+  if (next?.kind !== 'paragraph' || next.ordinalName) return null;
   const text = String(next.text ?? '').trim();
   const core = text.replace(CLOSING_QUOTE_PATTERN, '').trim();
   if (!core || core.length > 160 || /[.;:,!?]$/u.test(core) || /^\(\d/u.test(core) || parseHtmlStructureMarker(core)) return null;
@@ -1862,7 +1863,8 @@ function separateHeadingTitle(structure, next, inQuote) {
   return inQuote ? text : core;
 }
 
-function parseTokens(tokens, fileName, { inQuote = false, parseAmendmentQuotes = true } = {}) {
+function parseTokens(tokens, fileName, { inQuote = false, parseAmendmentQuotes = true, separateParagraphTitles } = {}) {
+  let titleIndex = 0;
   const root = [];
   const stack = [{ rank: 0, children: root }];
   const listParents = new Map();
@@ -1944,7 +1946,15 @@ function parseTokens(tokens, fileName, { inQuote = false, parseAmendmentQuotes =
     const token = standaloneListMarkerToken(originalToken, groupedTokens[tokenIndex + 1]) ?? originalToken;
     if (token.kind === 'structure') {
       const block = { type: token.marker.type, label: token.marker.label, ...(token.marker.title ? { title: token.marker.title } : {}), children: [] };
-      const separateTitle = !block.title ? separateHeadingTitle(token, groupedTokens[tokenIndex + 1], inQuote) : null;
+      const checkedParagraph = Boolean(separateParagraphTitles && block.type === 'paragraph');
+      const separateTitle = !block.title ? separateHeadingTitle(token, groupedTokens[tokenIndex + 1], inQuote, checkedParagraph) : null;
+      if (checkedParagraph) {
+        const label = `§ ${titleIndex + 1}`;
+        const expected = separateParagraphTitles[titleIndex++];
+        if (!expected || label !== block.label || expected !== separateTitle) {
+          throw new NormHtmlParseError(fileName, `Abweichende Paragrafenüberschrift: erwartet ${label} mit eigener Titelzeile „${expected ?? '–'}“, gefunden ${block.label} „${separateTitle ?? '–'}“.`);
+        }
+      }
       if (separateTitle) {
         block.title = separateTitle;
         tokenIndex += 1;
@@ -2359,6 +2369,9 @@ function parseTokens(tokens, fileName, { inQuote = false, parseAmendmentQuotes =
         append(quote);
       }
     }
+  }
+  if (separateParagraphTitles && titleIndex !== separateParagraphTitles.length) {
+    throw new NormHtmlParseError(fileName, `Fehlende Paragrafenüberschrift ab § ${titleIndex + 1}.`);
   }
   return root;
 }
@@ -2972,6 +2985,7 @@ export function parsePublicationHtml(fileName, html, options = {}) {
   }
   const rawTokens = options.joinWrappedLines ? joinWrappedLines(tokens) : tokens;
   const parsedBody = parseTokens(rawTokens, fileName, {
+    separateParagraphTitles: options.separateParagraphTitles,
     parseAmendmentQuotes: sourceTypeFromHeading(mainIdentity.heading, mainIdentity.title) !== 'berichtigung',
   });
   const body = options.flatPrintedOutline ? nestFlatLetterParagraphs(parsedBody) : parsedBody;

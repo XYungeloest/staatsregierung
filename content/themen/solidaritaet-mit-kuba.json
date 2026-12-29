@@ -1,8 +1,9 @@
 {
+  "simulationContext": "donations",
   "slug": "solidaritaet-mit-kuba",
   "title": "Solidarität mit Kuba",
   "pageType": "dossier",
-  "teaser": "Der Freistaat bereitet humanitäre Hilfe für Kuba vor. Was Kliniken brauchen, welche Transporte geprüft werden und wie Sie selbst helfen können.",
+  "teaser": "Am 28. Dezember 2026 beschloss der Staatsrat, humanitäre Hilfe für Kuba vorzubereiten. Welche Lieferungen er anstrebt und wie Sie helfen können.",
   "status": "in-vorbereitung",
   "cluster": "nachbarschaft-europa",
   "priority": 81,
@@ -12,16 +13,13 @@
     "project-interflug"
   ],
   "beschlossen": [
-    "Der Staatsrat hat am 28. Dezember die Vorbereitung humanitärer Hilfe beschlossen. Eine Finanzierungsentscheidung steht noch aus."
-  ],
-  "geltendesRecht": [
-    "Die Anordnung zur zusätzlichen Beflaggung wurde mit der Bekanntgabe am 28. Dezember 2026 wirksam. Sie ist bis zum Ablauf des 29. Januar 2027 befristet."
+    "Am 28. Dezember 2026 beschloss der Staatsrat, humanitäre Hilfe vorzubereiten. Die Erklärung enthält keine Bewilligung."
   ],
   "umgesetzt": [
     "Der Staatspräsident hat die Leitung der Botschaft eingeladen, den offenen Brief veröffentlicht und zu freiwilligen Spenden aufgerufen."
   ],
   "naechsteSchritte": [
-    "Krankenhäuser und Hilfsorganisationen sollen den Bedarf klären. Der Staatsrat hat einen Entschließungsantrag im Bundesrat angekündigt."
+    "Nach der Erklärung vom 28. Dezember 2026 sollen Krankenhäuser und Hilfsorganisationen den Bedarf klären. Der Staatsrat kündigte einen Entschließungsantrag im Bundesrat an."
   ],
   "modules": [
     {
@@ -32,11 +30,11 @@
       "items": [
         {
           "label": "Forderungen an die Bundesregierung",
-          "value": "Sie soll den Angriff verurteilen und sich bei den Vereinten Nationen für eine friedliche Lösung einsetzen. Der Freistaat kündigt dazu eine Initiative im Bundesrat an. Er setzt sich auch für die Aufhebung des Embargos ein."
+          "value": "Die Bundesregierung soll den Angriff verurteilen und sich bei den Vereinten Nationen für eine friedliche Lösung einsetzen. Der Staatsrat kündigte am 28. Dezember 2026 eine Bundesratsinitiative an und sprach sich für die Aufhebung des Embargos aus."
         },
         {
           "label": "Einladung an die Botschaft",
-          "value": "Die Leitung der kubanischen Botschaft in Berlin ist nach Dresden eingeladen. Der Staatspräsident hat auch ein Videogespräch angeboten. Ein Termin steht noch nicht fest.",
+          "value": "Der Staatspräsident lud die Leitung der kubanischen Botschaft in Berlin nach Dresden ein und bot ein Videogespräch an. Die Erklärung vom 28. Dezember 2026 nennt keinen vereinbarten Termin.",
           "link": {
             "label": "Erklärung und Einladung im Wortlaut",
             "href": "/presse/pressemitteilungen/kuba-humanitaere-soforthilfe/"
@@ -52,15 +50,15 @@
       "items": [
         {
           "label": "Geplantes Programm",
-          "value": "Bis zu zehn Millionen Euro sind für die humanitäre Hilfe vorgesehen."
+          "value": "In seiner Erklärung vom 28. Dezember 2026 stellte der Staatsrat ein Programm von bis zu zehn Millionen Euro für die humanitäre Hilfe in Aussicht."
         },
         {
           "label": "Dringende Lieferungen",
-          "value": "Das Staatssekretariat der Finanzen prüft noch 2026, ob dafür bis zu 2,5 Millionen Euro bereitstehen. Bislang ist kein Geld bewilligt oder ausgezahlt."
+          "value": "Am 28. Dezember 2026 kündigte der Staatsrat an, die Verfügbarkeit von bis zu 2,5 Millionen Euro für dringende Lieferungen zu prüfen. Die Erklärung enthält keine Bewilligung."
         },
         {
           "label": "Transportwege",
-          "value": "Geprüft werden Luftfracht ab Leipzig/Halle Carl Ulbricht und Seefracht über Rostock. Weder Lieferungen noch Termine stehen fest."
+          "value": "Nach der Erklärung vom 28. Dezember sollten Luftfracht ab Leipzig/Halle Carl Ulbricht und Seefracht über Rostock geprüft werden. Sie enthält weder Lieferzusagen noch Termine."
         }
       ]
     },
@@ -128,7 +126,7 @@
         },
         {
           "label": "Uhrzeit und Reihenfolge",
-          "value": "Für diesen Zeitraum schreibt die Anordnung vor, die Flagge der Republik Kuba bei Tagesanbruch, frühestens um 7 Uhr, vor der Bundesflagge zu setzen. Die ständige Beflaggung bleibt bestehen. Trauerbeflaggung ist nicht angeordnet."
+          "value": "Für diesen Zeitraum ordnete der Staatsrat für Frieden an, die Flagge der Republik Kuba bei Tagesanbruch, frühestens um 7 Uhr, vor der Bundesflagge zu setzen. Die ständige Beflaggung bleibt bestehen. Trauerbeflaggung war nicht Gegenstand der Anordnung."
         }
       ]
     },
@@ -157,12 +155,14 @@
     {
       "label": "Anordnung zur zusätzlichen Beflaggung",
       "normSlug": "anordnung-sonderbeflaggung-kuba",
-      "group": "beflaggung"
+      "group": "beflaggung",
+      "whileInForce": "Die Anordnung zur zusätzlichen Beflaggung wurde mit der Bekanntgabe am 28. Dezember 2026 wirksam. Sie ist bis zum Ablauf des 29. Januar 2027 befristet."
     },
     {
       "label": "Interflug-Vollziehungsverordnung",
       "normSlug": "interflug-vollziehungsverordnung",
-      "group": "hilfsfluege"
+      "group": "hilfsfluege",
+      "whileInForce": "Seit dem 29. Dezember 2026 gilt die Interflug-Vollziehungsverordnung. Sie regelt die Anforderung öffentlicher Spezialflüge und ordnet keinen Flug nach Kuba an."
     },
     {
       "label": "Interflug-Gesetz",
@@ -174,8 +174,8 @@
     {
       "question": "Wo kann ich Geld spenden?",
       "answer": "KarEn e. V. stellt die aktuellen Spendenmöglichkeiten für die Kinderherzklinik vor. Jede Spende ist freiwillig.",
-      "href": "https://www.karen-berlin.de/index.php?c=klinik_elektro_2026_details",
-      "hrefLabel": "Zum Projekt bei KarEn e. V. (extern)"
+      "href": "#helfen",
+      "hrefLabel": "Hinweis zum Projekt und zu den Spendenmöglichkeiten"
     },
     {
       "question": "Kann ich Medikamente abgeben?",
@@ -184,20 +184,20 @@
       "hrefLabel": "Zum Spendenaufruf"
     },
     {
-      "question": "Wie viel ist schon bewilligt?",
-      "answer": "Die Vorbereitung ist beschlossen. Die Finanzprüfung läuft. Eine Bewilligung oder Auszahlung ist damit nicht verbunden.",
+      "question": "Was hat der Staatsrat zur Finanzierung erklärt?",
+      "answer": "Am 28. Dezember 2026 kündigte der Staatsrat eine Finanzprüfung für dringende Lieferungen an. Die Erklärung belegt weder eine Bewilligung noch eine Auszahlung.",
       "href": "#hilfe",
       "hrefLabel": "Programm und Finanzprüfung"
     },
     {
       "question": "Gilt die Anordnung auch für Schulen und Gemeinden?",
-      "answer": "Nein. Die Sonderbeflaggung betrifft nur die Dienstgebäude des Staatsrates und des Büros des Staatspräsidenten.",
+      "answer": "Nein. Die Anordnung vom 28. Dezember 2026 bezog sich nur auf die Dienstgebäude des Staatsrates und des Büros des Staatspräsidenten.",
       "href": "#beflaggung",
       "hrefLabel": "Zur Anordnung"
     },
     {
       "question": "Wann starten die Transporte?",
-      "answer": "Es gibt noch keinen bestätigten Termin. Welche Güter wohin gehen sollen, hängt vom Bedarf ab.",
+      "answer": "Die Erklärung vom 28. Dezember 2026 nennt keinen Transporttermin. Art und Ziel der Lieferungen sollen sich nach dem Bedarf richten.",
       "href": "#hilfsfluege",
       "hrefLabel": "Anforderung und Flugentscheidung"
     },
@@ -228,7 +228,8 @@
     {
       "date": "2026-12-29",
       "endDate": "2027-01-29",
-      "label": "Angeordnete zusätzliche Beflaggung"
+      "label": "Angeordnete zusätzliche Beflaggung",
+      "moduleId": "beflaggung"
     },
     {
       "date": "2026-12-29",

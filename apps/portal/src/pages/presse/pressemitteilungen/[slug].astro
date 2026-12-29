@@ -7,10 +7,9 @@ import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
 import { getPublicNormSummary } from '@ostrecht/shared/lib/norms/identity.ts';
 import { loadAllNormMetas } from '@ostrecht/shared/lib/norms/loader.ts';
-import { loadHomeContent, loadMinistries, loadPressReleases, loadTopics } from '@ostrecht/shared/lib/portal/content.ts';
-import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
-import Solidarity from '../../../components/portal/Solidarity.astro';
-import { activeSolidarity } from '../../../lib/solidarity.ts';
+import { loadMinistries, loadPressReleases, loadTopics } from '@ostrecht/shared/lib/portal/content.ts';
+import DonationNotice from '../../../components/portal/DonationNotice.astro';
+import { sharePreview } from '../../../lib/share-preview.ts';
 import { buildNewsArticleJsonLd } from '@ostrecht/shared/lib/seo/index.ts';
 import {
   getHomeUrl, getEventUrl, getMinistryUrl, resolvePortalPath,
@@ -32,9 +31,14 @@ export async function getStaticPaths() {
 }
 
 const { release } = Astro.props as { release: Pressemitteilung };
+const breadcrumbs = [
+    { label: 'Startseite', href: getHomeUrl() },
+    { label: 'Presse & Aktuelles', href: getPressUrl() },
+    { label: 'Pressemitteilungen', href: getPressReleaseIndexUrl() },
+    { label: release.breadcrumbLabel ?? release.title },
+  ];
 const image = preview(release.image, release.imageAlt);
 const { originalPdf, spanish } = release;
-const solidarity = activeSolidarity((await loadHomeContent()).solidarity, PORTAL_REFERENCE_DATE);
 const ministry = (await loadMinistries()).find((entry) => entry.name === release.ressort);
 const [allReleases, topics, norms] = await Promise.all([
   loadPressReleases(),
@@ -70,12 +74,8 @@ const relatedReleases =
 <BaseLayout
   title={release.title}
   description={release.teaser}
-  breadcrumbs={[
-    { label: 'Startseite', href: getHomeUrl() },
-    { label: 'Presse & Aktuelles', href: getPressUrl() },
-    { label: 'Pressemitteilungen', href: getPressReleaseIndexUrl() },
-    { label: release.title },
-  ]}
+  breadcrumbs={breadcrumbs}
+  share={sharePreview(release)}
   ogType="article" ogImage={image}
   structuredData={buildNewsArticleJsonLd(
     {
@@ -89,28 +89,21 @@ const relatedReleases =
     Astro.site,
   )}
 >
-  <Breadcrumbs
-    items={[
-      { label: 'Startseite', href: getHomeUrl() },
-      { label: 'Presse & Aktuelles', href: getPressUrl() },
-      { label: 'Pressemitteilungen', href: getPressReleaseIndexUrl() },
-      { label: release.title },
-    ]}
-  />
+  <Breadcrumbs items={breadcrumbs} />
 
   <section class="section page-header">
-    {solidarity && release.relatedTopicSlugs?.includes(solidarity.topicSlug) && <Solidarity band={solidarity} variant="press" />}
     <p class="eyebrow">{release.format ?? 'Pressemitteilung'}</p>
     <h1 class:list={{ 'page-header__long-word': /\p{L}{21,}/u.test(release.title) }}>{release.title}</h1>
-    <p class="lead">{release.teaser}</p>
-    <p class="detail-line"><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time> · {release.ressort}</p>
-    {originalPdf && <p><a class="inline-link" type="application/pdf" href={resolvePortalPath(originalPdf.href)}>
-      Original-PDF · {spanish ? 'Deutsch und Spanisch' : 'Deutsch'} · {originalPdf.pages} {originalPdf.pages === 1 ? 'Seite' : 'Seiten'} · {Math.ceil(originalPdf.bytes / 1000)} kB
-    </a></p>}
     {spanish && <nav aria-label="Sprachfassungen" class="languages">
       <a href="#deutsch">Deutsch</a>
       <a href="#espanol" lang="es">Español</a>
     </nav>}
+    <p class="lead">{release.teaser}</p>
+    <p class="detail-line"><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time> · {release.ressort}</p>
+    {release.simulationContext === 'donations' && <DonationNotice />}
+    {originalPdf && <p><a class="inline-link" type="application/pdf" href={resolvePortalPath(originalPdf.href)}>
+      Original-PDF · {spanish ? 'Deutsch und Spanisch' : 'Deutsch'} · {originalPdf.pages} {originalPdf.pages === 1 ? 'Seite' : 'Seiten'} · {Math.ceil(originalPdf.bytes / 1000)} kB
+    </a></p>}
   </section>
 
   <div class="content-grid">
@@ -122,7 +115,7 @@ const relatedReleases =
           const link = release.links?.find(({ label }) => paragraph.includes(label));
           if (!link) return <p>{paragraph}</p>;
           const start = paragraph.indexOf(link.label);
-          return <p>{paragraph.slice(0, start)}<a class="inline-link" href={resolvePortalPath(link.href)}>{link.label}</a>{paragraph.slice(start + link.label.length)}</p>;
+          return <p>{paragraph.slice(0, start)}<a class="inline-link" href={resolvePortalPath(link.href)} aria-label={link.href.startsWith('https://') ? `${link.label} (extern)` : undefined}>{link.label}</a>{paragraph.slice(start + link.label.length)}</p>;
         })}
       </div>
       {spanish && <section id="espanol" class="body-copy press-original" tabindex="-1" lang="es">
@@ -135,7 +128,7 @@ const relatedReleases =
     <aside class="section meta-panel">
       <div class="section-header section-header--compact"><h2>Weitere Informationen</h2></div>
       <nav class="link-list" aria-label="Zum Thema">
-        {release.links?.map((link) => <a href={resolvePortalPath(link.href)}>{link.label}</a>)}
+        {release.links?.map((link) => <a href={resolvePortalPath(link.href)}>{link.label}{link.href.startsWith('https://') && ' (extern)'}</a>)}
         {ministry && !release.links?.some((link) => resolvePortalPath(link.href) === getMinistryUrl(ministry.slug)) &&
           <a href={getMinistryUrl(ministry.slug)}>{ministry.name}</a>}
         {release.eventSlug && <a href={getEventUrl(release.eventSlug)}>Termin und Ort</a>}

@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseHomeContent, parsePressemitteilung } from '@ostrecht/shared/lib/portal/schema.ts';
-import { activeSolidarity, flagPeriod } from '../apps/portal/src/lib/solidarity.ts';
+import { topicDateHighlights, topicDateLabel } from '@ostrecht/shared/lib/portal/topics.ts';
+import { getHomeUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { normalizeSearchValue, pressCountLabel } from '@ostrecht/shared/lib/portal/search-text.ts';
+import { currentLawStatements } from '../apps/portal/src/lib/project-status.ts';
+import { sharePreview } from '../apps/portal/src/lib/share-preview.ts';
+import { activeSolidarity, flagDates, flagPeriod, solidarityForPage } from '../apps/portal/src/lib/solidarity.ts';
 
 const band = {
   topicSlug: 'schwerpunkt', letterSlug: 'brief', title: 'Thema', intro: 'Mehr dazu',
@@ -43,4 +48,55 @@ test('Zweisprachige Pressemitteilung behält beide Wortlaute und ein geprüftes 
     { sha256: 'abc' }, { bytes: 0 }, { pages: 0 }]) {
     assert.throws(() => parse({ originalPdf: { ...originalPdf, ...invalid } }), /originalPdf/);
   }
+});
+
+test('Je nach Route erscheint genau eine Aktion, nach dem letzten Tag keine', () => {
+  for (const [url, variant] of [[getHomeUrl(), 'home'], [getTopicUrl(band.topicSlug), 'topic'], [getTopicUrl('anderes'), 'bar']]) {
+    assert.equal(solidarityForPage(band, band.validFrom, url)?.variant, variant);
+    assert.equal(solidarityForPage(band, band.validUntil, url)?.variant, variant);
+    assert.equal(solidarityForPage(band, '2031-01-04', url), undefined);
+  }
+});
+
+test('Laufende Zeiträume, nächster Termin und Geltung sind unabhängig', () => {
+  const running = { date: '2031-01-02', endDate: '2031-01-03', label: 'Zeitraum', moduleId: 'beflaggung' };
+  const next = { date: '2031-01-05', label: 'Beratung' };
+  const topic = { keyDates: [{ ...running, moduleId: 'anderes', date: '2030-10-01', endDate: '2030-11-30' }, next, running], modules: [] };
+  assert.equal(flagDates(topic.keyDates), running);
+  assert.equal(topicDateLabel(running, '2031-01-01'), 'Nächster Termin');
+  const sources = [
+    { whileInForce: 'Befristet', norm: { effectiveDate: '2031-01-01', expiryDate: running.endDate } },
+    { whileInForce: 'Dauerhaft', norm: { effectiveDate: running.date } },
+    { whileInForce: 'Unbelegt' },
+  ];
+  assert.deepEqual(currentLawStatements(sources, '2031-01-01'), ['Befristet']);
+  for (const day of [running.date, running.endDate]) {
+    assert.deepEqual(topicDateHighlights(topic, day), [running, next]);
+    assert.equal(topicDateLabel(running, day), 'Laufender Zeitraum');
+    assert.equal(topicDateLabel(next, day), 'Nächster Termin');
+    assert.deepEqual(currentLawStatements(sources, day), ['Befristet', 'Dauerhaft']);
+  }
+  assert.deepEqual(topicDateHighlights(topic, '2031-01-04'), [next]);
+  assert.deepEqual(currentLawStatements(sources, '2031-01-04'), ['Dauerhaft']);
+});
+
+test('Kontext nur in der geteilten Vorschau und genau einmal im Titel', () => {
+  const original = { title: 'Einladung', teaser: 'Am Montag' };
+  assert.equal(sharePreview(original), undefined);
+  for (const simulationContext of ['politics', 'donations'] as const) {
+    const preview = sharePreview({ ...original, simulationContext })!;
+    assert.equal(preview.title, 'Politiksimulation · Einladung');
+    assert.match(preview.description, /^Politische Simulation .*fiktiven .*Am Montag$/u);
+    assert.deepEqual(sharePreview({ ...original, title: preview.title, simulationContext }), preview);
+    assert.equal(original.title, 'Einladung');
+  }
+});
+
+test('Archiv normalisiert Akzente auf beiden Seiten und zählt nur sichtbare Meldungen', () => {
+  const text = normalizeSearchValue('Invitación de Muñoz in Großstadt');
+  for (const query of ['Invitacion', 'Munoz', 'MUÑOZ'.normalize('NFD'), 'Grossstadt']) {
+    assert.ok(text.includes(normalizeSearchValue(query)));
+  }
+  assert.equal(text.includes(normalizeSearchValue('Porto')), false);
+  assert.deepEqual([0, 1, 3].map(pressCountLabel), ['0 Mitteilungen sichtbar', '1 Mitteilung sichtbar', '3 Mitteilungen sichtbar']);
 });

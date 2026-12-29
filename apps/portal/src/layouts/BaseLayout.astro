@@ -3,6 +3,10 @@ import '@ostrecht/shared/styles/global.css';
 import AnalyticsConsentBanner from '@ostrecht/shared/components/analytics/AnalyticsConsentBanner.astro';
 import { creditsUrl } from '../lib/photos.ts';
 import PageHead from '@ostrecht/shared/components/PageHead.astro';
+import { loadHomeContent } from '@ostrecht/shared/lib/portal/content.ts';
+import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import Solidarity from '../components/portal/Solidarity.astro';
+import { solidarityForPage } from '../lib/solidarity.ts';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 import AreaNavigation from '../components/portal/AreaNavigation.astro';
 import { portalAreas } from '../lib/area-navigation.ts';
@@ -22,6 +26,7 @@ import {
 interface Props {
   title: string;
   description?: string;
+  share?: { title: string; description: string };
   scripts?: ('portal-modules' | 'holdings-navigator')[];
   breadcrumbs?: SeoBreadcrumbItem[];
   structuredData?: StructuredData | StructuredData[];
@@ -33,6 +38,7 @@ interface Props {
 
 const {
   title,
+  share,
   description = siteConfig.seo.defaultDescription,
   scripts = [],
   breadcrumbs = [],
@@ -44,6 +50,7 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const solidarity = solidarityForPage((await loadHomeContent()).solidarity, PORTAL_REFERENCE_DATE, currentPath);
 const base = import.meta.env.BASE_URL;
 const smallFlagAssetUrl = `${base}${siteConfig.officialFlagSmallAssetPath.replace(/^\//, '')}`;
 const coatOfArmsAssetUrl = `${base}${siteConfig.officialCoatOfArmsAssetPath.replace(/^\//, '')}`;
@@ -112,7 +119,7 @@ const footerLegalLinks = [
 <!doctype html>
 <html lang="de">
   <head>
-    <PageHead {title} {description} {breadcrumbs} {structuredData} {noindex} {ogType} {ogImage} />
+    <PageHead {share} {title} {description} {breadcrumbs} {structuredData} {noindex} {ogType} {ogImage} />
   </head>
   <body class="portal-site">
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -221,10 +228,12 @@ const footerLegalLinks = [
           </header>
       </Fragment>
 
+      {solidarity?.variant === 'bar' && <Solidarity {...solidarity} />}
       <main
         id="main-content"
         class:list={['site-main', mainWidth === 'contained' ? 'container' : 'site-main--full']}
       >
+        {solidarity?.variant === 'home' && <Solidarity {...solidarity} />}
         <slot />
       </main>
 

@@ -4,7 +4,9 @@ import { getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
 import { ladeSuchbegriffe, loadTitelForKapitel } from './haushalt/snapshot.ts';
 import { loadFreitextOverlay, publicBezeichnung, formatKapitelnummer, formatTitelnummer } from './haushalt/oeffentlich.ts';
 import type { SearchTarget } from './search-ranking.ts';
-import { jobStatus, isPast } from '@ostrecht/shared/lib/portal/dates.ts';
+import { currentLawStatements } from './project-status.ts';
+import { loadNormMeta } from '@ostrecht/shared/lib/norms/loader.ts';
+import { jobStatus, isPast, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import { councilRoles, isOffice } from './government-directory.ts';
 import { loadAllNorms } from '@ostrecht/shared/lib/norms/content.ts';
 import { isInheritedAmendment } from '@ostrecht/shared/lib/norms/inventory.ts';
@@ -278,6 +280,9 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     );
   }
   for (const topic of topics) {
+    const datedStatements = await Promise.all(topic.rechtsgrundlagen
+      .filter((entry) => entry.whileInForce && entry.normSlug)
+      .map(async (entry) => ({ ...entry, norm: await loadNormMeta(entry.normSlug!) })));
     record(
       getTopicUrl(topic.slug),
       extractPortalSearchText([
@@ -286,6 +291,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
         ministries.find((m) => m.slug === topic.federfuehrendesRessort)?.name,
         topic.beschlossen,
         topic.geltendesRecht ?? [],
+        currentLawStatements(datedStatements, PORTAL_REFERENCE_DATE),
         topic.umgesetzt,
         topic.impacts?.flatMap((impact) => [impact.label ?? '', impact.text]) ?? [],
         topic.naechsteSchritte,

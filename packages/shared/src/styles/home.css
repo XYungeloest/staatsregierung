@@ -1250,3 +1250,19 @@
     .home-hero__inner { padding-bottom: 3.25rem; }
   }
 }
+
+/* Die Suche bleibt Teil des Einstiegs, auch wenn ein Schwerpunkt vor ihr steht. */
+.home-hero--search h2 {
+  margin: 0;
+  color: white;
+  font-size: var(--text-band);
+  line-height: var(--lh-display);
+}
+@media screen {
+  .home-hero--search .home-hero__inner { padding-block: 1.5rem 2.75rem; }
+  .home-hero--search .home-hero-search { margin-block-start: .875rem; }
+  @media (min-width: 64rem) {
+    .home-hero--search .home-hero__inner { padding-block: 1.75rem 2.5rem; }
+  }
+}
+@media print { .home-hero--search h2 { color: black; } }

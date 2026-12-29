@@ -239,3 +239,23 @@ test('unbekannte Blockarten brechen die Erzeugung nicht ab', () => {
   assert.ok(paragraphs.length >= 4, 'beide Blöcke liefern Textzeilen');
   assert.ok(paragraphs.some((paragraph) => paragraph.text === 'Amtsbezeichnung'), 'das Amt steht auf einer eigenen Zeile');
 });
+
+test('Paragraphentitel bleiben auch mehrzeilig beim kurzen Satz und die Zeichnung bleibt zusammen', () => {
+  for (const title of ['Beginn', 'Beginn und Übergang für die betroffenen Einrichtungen']) {
+    const blocks: NormBodyBlock[] = [
+      { type: 'paragraphText', text: 'Vorlauf', children: [] },
+      { type: 'paragraph', label: '§ 1', title, children: [
+        { type: 'paragraphText', text: 'Die Regel gilt ab Mai.', children: [] },
+      ] },
+      { type: 'signature', label: 'Ort', text: 'Name', title: 'Amt', children: [] },
+    ];
+    const lines = wrapParagraphs(flattenNormBody(blocks), 185);
+    const heading = lines.filter((line) => line.runs[0]?.font === 'F2');
+    assert.equal(heading.length, title === 'Beginn' ? 1 : 2);
+    // Auf der ersten Seite wäre nur Platz für den Titel, aber nicht mehr für den Satz.
+    const height = lines[0].height + heading.reduce((sum, line) => sum + line.height + line.spacingBefore, 0) + 10;
+    const pages = paginate(lines, height, 0).map(({ runs }) =>
+      runs.map(({ bytes }) => new TextDecoder('windows-1252').decode(bytes)).join(' ').replace(/\s+/gu, ' '));
+    assert.deepEqual(pages, ['Vorlauf', '§ 1 ' + title + ' Die Regel gilt ab Mai.', 'Ort Name Amt']);
+  }
+});

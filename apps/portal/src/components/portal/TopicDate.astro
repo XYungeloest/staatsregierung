@@ -1,0 +1,14 @@
+---
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
+import { topicDateLabel } from '@ostrecht/shared/lib/portal/topics.ts';
+import type { ThemenDatum } from '@ostrecht/shared/lib/portal/schema.ts';
+
+interface Props {
+  entry: ThemenDatum;
+  /** In kompakten Verweisen ohne eigene Überschrift den laufenden Zeitraum kennzeichnen. */
+  compactAsOf?: string;
+}
+
+const { entry, compactAsOf } = Astro.props;
+---
+{compactAsOf && entry.date <= compactAsOf && <>{topicDateLabel(entry, compactAsOf)} · </>}<time datetime={entry.date}>{siteConfig.date.formatLong(entry.date)}</time>{entry.endDate && entry.endDate !== entry.date && <> bis <time datetime={entry.endDate}>{siteConfig.date.formatLong(entry.endDate)}</time></>}

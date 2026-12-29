@@ -84,6 +84,8 @@ export {
   getActiveTopicHighlights,
   getFeaturedTopics,
   getNextTopicDate,
+  topicDateHighlights,
+  topicDateLabel,
   groupTopicsByCluster,
   isTopicHighlightActive,
   TOPIC_CLUSTER_LABELS,

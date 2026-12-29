@@ -16,6 +16,7 @@ import {
 interface Props {
   title: string;
   description?: string;
+  share?: { title: string; description: string };
   breadcrumbs?: SeoBreadcrumbItem[];
   structuredData?: StructuredData | StructuredData[];
   noindex?: boolean;
@@ -32,6 +33,7 @@ interface Props {
 
 const {
   title,
+  share,
   description = activeSiteConfig.seo.defaultDescription,
   breadcrumbs = [],
   structuredData,
@@ -71,12 +73,12 @@ const ogImageUrl = ogImage ? toAbsoluteUrl(ogImage.url, Astro.site) : undefined;
 <meta property="og:locale" content={activeSiteConfig.seo.locale} />
 <meta property="og:site_name" content={activeSiteConfig.seo.siteName} />
 <meta property="og:type" content={ogType} />
-<meta property="og:title" content={pageTitle} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={share?.title ?? pageTitle} />
+<meta property="og:description" content={share?.description ?? description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
-<meta name="twitter:title" content={pageTitle} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={share?.title ?? pageTitle} />
+<meta name="twitter:description" content={share?.description ?? description} />
 {ogImageUrl ? (
   <>
     <meta property="og:image" content={ogImageUrl} />

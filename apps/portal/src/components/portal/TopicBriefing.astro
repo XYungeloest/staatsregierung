@@ -1,11 +1,12 @@
 ---
+import TopicDate from './TopicDate.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
-import { getNextTopicDate, type Themenseite } from '@ostrecht/shared/lib/portal/index.ts';
+import { topicDateHighlights, topicDateLabel, type Themenseite } from '@ostrecht/shared/lib/portal/index.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 
 interface Props { topic: Themenseite; referenceDate: string; compact?: boolean }
 const { topic, referenceDate, compact = false } = Astro.props;
-const nextDate = getNextTopicDate(topic, referenceDate);
+const highlights = topicDateHighlights(topic, referenceDate);
 const groups = [
   { title: 'Beschlüsse und Aufträge', items: topic.beschlossen },
   { title: 'Was bereits gilt', items: topic.geltendesRecht ?? [] },
@@ -18,7 +19,7 @@ const groups = [
     <h2 id="topic-briefing-title">Stand des Vorhabens</h2>
     <p class="topic-briefing__updated">{siteConfig.vocabulary.portalContentAsOf} <time datetime={topic.updatedAt}>{siteConfig.date.formatLong(topic.updatedAt)}</time></p>
   </div>
-  {nextDate && <p class="topic-next-date"><strong>Nächster Termin</strong> <time datetime={nextDate.date}>{siteConfig.date.formatLong(nextDate.date)}</time>{nextDate.endDate && nextDate.endDate !== nextDate.date && <> bis <time datetime={nextDate.endDate}>{siteConfig.date.formatLong(nextDate.endDate)}</time></>} · {nextDate.label}</p>}
+  {highlights.map((nextDate) => <p class="topic-next-date"><strong>{topicDateLabel(nextDate, referenceDate)}</strong> <TopicDate entry={nextDate} /> · {nextDate.label}</p>)}
   {compact ? <>
     <p>{topic.umgesetzt[0] ?? topic.beschlossen[0] ?? topic.geltendesRecht?.[0]}</p>
     {topic.umgesetzt.length > 0 && topic.naechsteSchritte[0] && <p>{topic.naechsteSchritte[0]}</p>}
