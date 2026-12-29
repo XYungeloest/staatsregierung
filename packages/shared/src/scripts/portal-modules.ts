@@ -1,3 +1,5 @@
+import { normalizeSearchValue, pressCountLabel } from '../lib/portal/search-text.ts';
+
 function filterActionPlanModule(root: HTMLElement): void {
   const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-action-plan-item]'));
   const statusSelect = root.querySelector<HTMLSelectElement>('[data-action-plan-filter="status"]');
@@ -305,7 +307,7 @@ function initPressReleaseFilterModule(): void {
 
   const update = () => {
     const data = new FormData(form);
-    const query = String(data.get('query') ?? '').trim().toLocaleLowerCase('de-DE');
+    const query = normalizeSearchValue(String(data.get('query') ?? '').trim());
     const ressort = String(data.get('ressort') ?? '');
     const year = String(data.get('year') ?? '');
     const tag = String(data.get('tag') ?? '');
@@ -326,7 +328,7 @@ function initPressReleaseFilterModule(): void {
     }
 
     if (countNode) {
-      countNode.textContent = `${visibleCount} Mitteilungen sichtbar`;
+      countNode.textContent = pressCountLabel(visibleCount);
     }
 
     if (emptyNode) {

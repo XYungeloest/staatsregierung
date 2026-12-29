@@ -1,4 +1,5 @@
 ---
+import { normalizeSearchValue, pressCountLabel } from '@ostrecht/shared/lib/portal/search-text.ts';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import PressReleaseCard from '../../../components/portal/PressReleaseCard.astro';
@@ -105,7 +106,7 @@ const tags = [...new Set(releases.flatMap((release) => release.tags))].sort((lef
         </label>
       </div>
     </form>
-    <p class="search-feedback" id="press-release-filter-count">{displayedReleases.length} Mitteilungen sichtbar</p>
+    <p class="search-feedback" id="press-release-filter-count" role="status">{pressCountLabel(displayedReleases.length)}</p>
     <p class="search-feedback search-feedback--warning" id="press-release-filter-empty" hidden>
       Zu diesen Filtern wurden keine Pressemitteilungen gefunden.
     </p>
@@ -113,7 +114,7 @@ const tags = [...new Set(releases.flatMap((release) => release.tags))].sort((lef
       {displayedReleases.map((release) => (
         <div
           class="press-release-filter-card"
-          data-search={`${release.title} ${release.teaser} ${release.ressort} ${release.tags.join(' ')} ${release.body.join(' ')} ${release.spanish?.title ?? ''} ${release.spanish?.body.join(' ') ?? ''}`.toLocaleLowerCase('de-DE')}
+          data-search={normalizeSearchValue(`${release.title} ${release.teaser} ${release.ressort} ${release.tags.join(' ')} ${release.body.join(' ')} ${release.spanish?.title ?? ''} ${release.spanish?.body.join(' ') ?? ''}`)}
           data-ressort={release.ressort}
           data-year={release.date.slice(0, 4)}
           data-tags={release.tags.join('|')}

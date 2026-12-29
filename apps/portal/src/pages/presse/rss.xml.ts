@@ -1,3 +1,4 @@
+import { sharePreview } from '../../lib/share-preview.ts';
 import type { APIRoute } from 'astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { loadPressReleases } from '@ostrecht/shared/lib/portal/content.ts';
@@ -27,14 +28,15 @@ export const GET: APIRoute = async ({ site }) => {
     `<link>${escapeXml(absoluteUrl(getPressUrl(), baseUrl))}</link>`,
     `<description>${escapeXml('Aktuelle Pressemitteilungen des Staatsrates des Ostdeutschen Freistaates.')}</description>`,
     ...releases.slice(0, 30).map((release) => {
+      const share = sharePreview(release);
       const link = absoluteUrl(getPressReleaseUrl(release.slug), baseUrl);
       return [
         '<item>',
-        `<title>${escapeXml(release.title)}</title>`,
+        `<title>${escapeXml(share?.title ?? release.title)}</title>`,
         `<link>${escapeXml(link)}</link>`,
         `<guid>${escapeXml(link)}</guid>`,
         `<pubDate>${new Date(`${release.date}T12:00:00Z`).toUTCString()}</pubDate>`,
-        `<description>${escapeXml(release.teaser)}</description>`,
+        `<description>${escapeXml(share?.description ?? release.teaser)}</description>`,
         '</item>',
       ].join('');
     }),

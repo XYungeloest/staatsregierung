@@ -2,7 +2,7 @@
 import { getVisibleSnapshotPeriods } from '../../lib/haushalt/perioden.ts';
 import { loadDokumente } from '../../lib/haushalt/snapshot.ts';
 import { getBudgetDataUrl } from '@ostrecht/shared/lib/portal/routes.ts';
-import { publicLegalSources, type PublicLegalSource } from '../../lib/project-status.ts';
+import { currentLawStatements, publicLegalSources, type PublicLegalSource } from '../../lib/project-status.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/portal/FaqAccordion.astro';
@@ -13,8 +13,10 @@ import TopicLegalSources from '../../components/portal/TopicLegalSources.astro';
 import { campaign, campaignPath, campaignSummary } from '../../lib/fresswuerfel/config.ts';
 import TopicBriefing from '../../components/portal/TopicBriefing.astro';
 import TopicModule from '../../components/portal/TopicModule.astro';
+import DonationNotice from '../../components/portal/DonationNotice.astro';
+import { sharePreview } from '../../lib/share-preview.ts';
 import Solidarity from '../../components/portal/Solidarity.astro';
-import { activeSolidarity, flagPeriod } from '../../lib/solidarity.ts';
+import { solidarityForPage, flagDates, flagPeriod } from '../../lib/solidarity.ts';
 import { getLawUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import ThemaHaushalt from '../../components/haushalt/ThemaHaushalt.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
@@ -58,6 +60,12 @@ export async function getStaticPaths() {
 const { topic, legalReferences } = Astro.props as {
   topic: Themenseite;
   legalReferences: PublicLegalSource[];
+};
+const briefing = {
+  ...topic,
+  geltendesRecht: topic.rechtsgrundlagen.some((entry) => entry.whileInForce)
+    ? [...(topic.geltendesRecht ?? []), ...currentLawStatements(legalReferences, PORTAL_REFERENCE_DATE)]
+    : topic.geltendesRecht,
 };
 const topics = await loadTopics();
 const ministries = await loadMinistries();
@@ -111,13 +119,13 @@ const application = topic?.application ? applications[topic.application] : undef
 const Background = application ? 'details' : 'div';
 const { solidarity } = await loadHomeContent();
 const focus = solidarity?.topicSlug === topic?.slug ? solidarity : undefined;
-const activeBand = activeSolidarity(focus, PORTAL_REFERENCE_DATE);
-const flagDates = focus && topic.keyDates.find((date) => date.endDate);
+const solidarityPage = solidarityForPage(focus, PORTAL_REFERENCE_DATE, Astro.url.pathname);
+const period = flagDates(topic.keyDates);
 const heading = focus ? 'Themendossier' : pageType === 'dossier' ? 'Reformdossier' : 'Politik & Vorhaben';
 const dossierLinks = [
   ...topic.modules.map((module) => ({ label: module.title, href: `#${module.id}` })),
-  ...(legalReferences.length ? [{ label: 'Rechtsgrundlagen', href: '#rechtsgrundlagen' }] : []),
   { label: 'Stand des Vorhabens', href: '#ueberblick' },
+  ...(legalReferences.length ? [{ label: 'Rechtsgrundlagen', href: '#rechtsgrundlagen' }] : []),
   ...(topic.impacts?.length ? [{ label: 'Auswirkungen', href: '#auswirkungen' }] : []),
   ...(hasFurtherInformation ? [{ label: 'Verfahren und Veröffentlichungen', href: '#aktuelle-bezuege' }] : []),
   ...(topic.faq.length ? [{ label: 'Häufige Fragen', href: '#faq' }] : []),
@@ -128,6 +136,7 @@ const dossierLinks = [
 {topic ? (
   <BaseLayout
     title={topic.title}
+    share={sharePreview(topic)}
     description={topic.teaser}
     breadcrumbs={[
       { label: 'Startseite', href: getHomeUrl() },
@@ -145,7 +154,7 @@ const dossierLinks = [
     />
 
     <div class={`topic-page topic-page--${pageType}`}>
-    {activeBand ? <Solidarity band={activeBand} variant="topic" lead={topic.teaser} /> :
+    {solidarityPage?.variant === 'topic' ? <Solidarity {...solidarityPage} lead={topic.teaser} /> :
     <SectionHero eyebrow={heading} title={topic.title} titleSize="long" lead={application ? topic.teaser : topic.hero ?? topic.teaser}
       status={formatTopicStatus(topic.status)} variant="topics" density={pageType === 'application' ? 'tool' : pageType}
       actions={application ? [{ ...application, primary: true }] : topic.slug === 'gute-arbeit'
@@ -154,8 +163,9 @@ const dossierLinks = [
     {pageType === 'dossier' && <SectionNavigation collapsible label="In diesem Dossier" variant="topics" items={dossierLinks} />}
     {topic.modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
       hasLegalGroup={legalReferences.some((entry) => entry.group === module.id)}>
+      <Fragment slot="before-items">{topic.simulationContext === 'donations' && module.id === 'helfen' && <DonationNotice />}</Fragment>
       {focus && module.id === 'brief' && <p lang="es">El presidente del Estado ofrece ayuda a los hospitales de Cuba. <a class="inline-link" href={`${getPressReleaseUrl(focus.letterSlug)}#espanol`}>Leer la carta abierta en español</a></p>}
-      {module.id === 'beflaggung' && flagDates?.endDate && <p>{flagPeriod(PORTAL_REFERENCE_DATE, flagDates.date, flagDates.endDate)}</p>}
+      {period?.endDate && module.id === period.moduleId && <p>{flagPeriod(PORTAL_REFERENCE_DATE, period.date, period.endDate)}</p>}
       {focus && legalReferences.filter((entry) => entry.group === module.id).slice(0, 1)
         .map(({ norm, publication }) => norm && publication?.pdf && <p>
           <a class="inline-link" href={getNormUrl(norm.slug)}>{norm.shortTitle ?? norm.title} in OstRecht</a> ·
@@ -169,7 +179,7 @@ const dossierLinks = [
       {module.id === 'institutioneller-uebergang' && <p><a class="inline-link" href={getFreestatePageUrl('grosse-staatsreform')}>Die Reformschritte im Juli und September 2026</a></p>}
       {module.id === 'oeffentlicher-dienst' && <p><a class="inline-link" href={getCareerUrl()}>Stellen und Einblicke in die Arbeit</a></p>}
     </TopicModule>)}
-    <TopicBriefing {topic} referenceDate={PORTAL_REFERENCE_DATE} compact={Boolean(application)} />
+    <TopicBriefing topic={briefing} referenceDate={PORTAL_REFERENCE_DATE} compact={Boolean(application)} />
 
     {!application && <ThemaHaushalt topicSlug={topic.slug} />}
 

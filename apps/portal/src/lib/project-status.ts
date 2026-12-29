@@ -25,6 +25,15 @@ export function publicLegalSources(norms: NormMeta[], publications: Verkuendung[
 
 export type PublicLegalSource = ReturnType<ReturnType<typeof publicLegalSources>>;
 
+export function currentLawStatements(
+  references: ReadonlyArray<{ whileInForce?: string; norm?: Pick<NormMeta, 'effectiveDate' | 'expiryDate'> }>,
+  referenceDate: string,
+): string[] {
+  return references.flatMap(({ whileInForce, norm }) =>
+    whileInForce && norm?.effectiveDate && norm.effectiveDate <= referenceDate && (!norm.expiryDate || norm.expiryDate >= referenceDate)
+      ? [whileInForce] : []);
+}
+
 export function projectPublicStatus(items: ActionPlanItem[], topics: Themenseite[], procedures: LegislativeProcedure[],
   resolveSource: ReturnType<typeof publicLegalSources>) {
   // Redigierte hrefs sind kanonische Portalpfade, auch bei einem Build mit abweichender Basis.

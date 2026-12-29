@@ -26,6 +26,7 @@ const timelineState = (date: string, endDate?: string) => {
     <h2 id={`${module.id}-title`}>{module.title}</h2>
     {module.intro ? <p>{module.intro}</p> : null}
   </div>
+  <slot name="before-items" />
 
   {module.type === 'questions' ? (
     <ol class="topic-question-grid">

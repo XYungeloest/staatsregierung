@@ -101,6 +101,7 @@ export const THEMENCLUSTER = [
 export type Themencluster = (typeof THEMENCLUSTER)[number];
 
 export interface ThemenRechtsgrundlage {
+  whileInForce?: string;
   group?: string;
   label: string;
   normSlug?: string;
@@ -121,6 +122,7 @@ export interface ThemenFaqEintrag {
 }
 
 export interface ThemenDatum {
+  moduleId?: string;
   date: string;
   endDate?: string;
   label: string;
@@ -188,7 +190,15 @@ export type ThemenModul =
 export type TopicPageType = 'compact' | 'dossier' | 'application';
 export type TopicApplication = 'territory' | 'budget' | 'holdings';
 
+export type SimulationContext = 'politics' | 'donations';
+
+function parseSimulationContext(value: unknown, path: string): SimulationContext | undefined {
+  if (value === undefined || value === 'politics' || value === 'donations') return value;
+  throw new PortalContentValidationError(`${path}: unbekannter Simulationshinweis`);
+}
+
 export interface Themenseite {
+  simulationContext?: SimulationContext;
   pageType?: TopicPageType;
   application?: TopicApplication;
   legalGroups?: Array<{ id: string; title: string }>;
@@ -220,6 +230,8 @@ export interface Themenseite {
 }
 
 export interface Pressemitteilung {
+  simulationContext?: SimulationContext;
+  breadcrumbLabel?: string;
   originalPdf?: { href: string; pages: number; bytes: number; sha256: string };
   spanish?: { dateline: string; title: string; body: string[] };
   slug: string;
@@ -764,6 +776,7 @@ function parseThemenRechtsgrundlagen(
     return {
       label: expectString(record.label, `${path}[${index}].label`),
       group: record.group === undefined ? undefined : expectSlug(record.group, `${path}[${index}].group`),
+      whileInForce: expectOptionalString(record.whileInForce, `${path}[${index}].whileInForce`),
       normSlug: expectOptionalString(record.normSlug, `${path}[${index}].normSlug`),
       publicationSlug: expectOptionalString(record.publicationSlug, `${path}[${index}].publicationSlug`),
       note: expectOptionalString(record.note, `${path}[${index}].note`),
@@ -807,6 +820,7 @@ function parseThemenDaten(value: unknown, path: string): ThemenDatum[] {
     return {
       date,
       endDate,
+      moduleId: record.moduleId === undefined ? undefined : expectSlug(record.moduleId, `${itemPath}.moduleId`),
       label: expectString(record.label, `${itemPath}.label`),
       note: expectOptionalString(record.note, `${itemPath}.note`),
     };
@@ -989,10 +1003,25 @@ export function parseThemenseite(value: unknown, path: string): Themenseite {
     const label = expectOptionalString(item.label, `${itemPath}.label`);
     return { ...(label && { label }), text: expectString(item.text, `${itemPath}.text`), normSlug };
   });
+  const keyDates = parseThemenDaten(entry.keyDates, createPath(path, 'keyDates'));
+  const datedModules = new Set<string>();
+  for (const { moduleId, endDate } of keyDates) {
+    if (!moduleId) continue;
+    if (!endDate || datedModules.has(moduleId) || !modules.some(({ id }) => id === moduleId)) {
+      throw new PortalContentValidationError(`${path}.keyDates: Zeitraum für Modul ${moduleId} fehlt oder ist nicht eindeutig`);
+    }
+    datedModules.add(moduleId);
+  }
+  for (const reference of rechtsgrundlagen) {
+    if (reference.whileInForce && !reference.normSlug) {
+      throw new PortalContentValidationError(`${path}.rechtsgrundlagen: Geltungshinweis braucht eine Norm`);
+    }
+  }
   return {
     slug: expectSlug(entry.slug, createPath(path, 'slug')),
     title: expectString(entry.title, createPath(path, 'title')),
     teaser: expectString(entry.teaser, createPath(path, 'teaser')),
+    simulationContext: parseSimulationContext(entry.simulationContext, `${path}.simulationContext`),
     status: expectTopicStatus(entry.status, createPath(path, 'status')),
     hero: expectOptionalString(entry.hero, createPath(path, 'hero')),
     beschlossen: expectStringArray(entry.beschlossen, createPath(path, 'beschlossen')),
@@ -1017,7 +1046,7 @@ export function parseThemenseite(value: unknown, path: string): Themenseite {
     highlightFrom,
     highlightUntil,
     updatedAt: expectDate(entry.updatedAt, createPath(path, 'updatedAt')),
-    keyDates: parseThemenDaten(entry.keyDates, createPath(path, 'keyDates')),
+    keyDates,
     modules,
     relatedTopicSlugs: expectOptionalSlugArray(entry.relatedTopicSlugs, createPath(path, 'relatedTopicSlugs')),
     knowledgeProjectRefs: expectOptionalSlugArray(entry.knowledgeProjectRefs, createPath(path, 'knowledgeProjectRefs')) ?? [],
@@ -1050,6 +1079,8 @@ export function parsePressemitteilung(value: unknown, path: string): Pressemitte
   }
 
   return {
+    simulationContext: parseSimulationContext(entry.simulationContext, `${path}.simulationContext`),
+    breadcrumbLabel: expectOptionalString(entry.breadcrumbLabel, `${path}.breadcrumbLabel`),
     originalPdf: parsePressPdf(entry.originalPdf, `${path}.originalPdf`),
     spanish: spanish && translation ? {
       title: expectString(spanish.title, `${path}.spanish.title`),

@@ -49,6 +49,12 @@ export function publicationParserOptions(fileName) {
     // Hier folgt die Zeichnung erst nach der letzten Anlage. Formularfelder bleiben in der Anlage.
     signatureAfterAnnex: /^StAnzO\. 2026 Nr\. (?:4[89]|5[0-7]|6[3-7])\.html$/u.test(fileName),
     letterHeadings: /^StAnzO\. 2026 Nr\. 8[47]\.html$/u.test(fileName),
+    // Die zentrierten Titelzeilen stehen jeweils direkt nach der Nummer (PDF S. 2–5).
+    separateParagraphTitles: fileName === 'OGVBl. 2026 Nr. 129.html' ? [
+      'Anwendungsbereich', 'Anforderungsberechtigte Stellen', 'Inhalt und Übermittlung',
+      'Vorrang und Flugentscheidung', 'Hauptbetriebsbasis', 'Bereitschaft und Stationierung',
+      'Überregionale und internationale Hilfe', 'Dokumentation und Abrechnung', 'Inkrafttreten',
+    ] : undefined,
     joinWrappedLines: /^OGVBl\. 2026 Nr\. 10[5-7]\.html$/u.test(fileName),
     flatPrintedOutline: FLAT_PRINTED_OUTLINE_SOURCES.has(fileName),
   };

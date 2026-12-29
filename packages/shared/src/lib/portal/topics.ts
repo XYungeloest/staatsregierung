@@ -38,7 +38,7 @@ export function getFeaturedTopics(topics: Themenseite[], limit?: number): Themen
   return typeof limit === 'number' ? entries.slice(0, limit) : entries;
 }
 
-export function topicDates(topic: Themenseite): ThemenDatum[] {
+export function topicDates(topic: Pick<Themenseite, 'keyDates' | 'modules'>): ThemenDatum[] {
   const timelineDates = topic.modules.flatMap((module) => module.type === 'timeline'
     ? module.items.map((entry) => ({
         date: entry.date,
@@ -50,10 +50,22 @@ export function topicDates(topic: Themenseite): ThemenDatum[] {
   return [...topic.keyDates, ...timelineDates];
 }
 
-export function getNextTopicDate(topic: Themenseite, referenceDate: string): ThemenDatum | undefined {
-  return topicDates(topic)
+export function topicDateLabel(entry: ThemenDatum, referenceDate: string): string {
+  return entry.endDate && entry.date <= referenceDate && entry.endDate >= referenceDate
+    ? 'Laufender Zeitraum' : 'Nächster Termin';
+}
+
+/** Laufende Zeiträume und alle Termine des nächsten anstehenden Tages. */
+export function topicDateHighlights(topic: Pick<Themenseite, 'keyDates' | 'modules'>, referenceDate: string): ThemenDatum[] {
+  const relevant = topicDates(topic)
     .filter((entry) => entry.date > referenceDate || Boolean(entry.endDate && entry.endDate >= referenceDate))
-    .sort((left, right) => left.date.localeCompare(right.date))[0];
+    .sort((left, right) => left.date.localeCompare(right.date));
+  const next = relevant.find((entry) => entry.date > referenceDate);
+  return relevant.filter((entry) => entry.date <= referenceDate || entry.date === next?.date);
+}
+
+export function getNextTopicDate(topic: Themenseite, referenceDate: string): ThemenDatum | undefined {
+  return topicDateHighlights(topic, referenceDate)[0];
 }
 
 export function groupTopicsByCluster(topics: Themenseite[]): Array<{

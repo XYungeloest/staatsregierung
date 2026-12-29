@@ -1,4 +1,5 @@
 ---
+import TopicDate from '../components/portal/TopicDate.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeMinistryList from '../components/portal/HomeMinistryList.astro';
 import Photo from '../components/portal/Photo.astro';
@@ -6,7 +7,6 @@ import { getPressReleaseUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import HomePressList from '../components/portal/HomePressList.astro';
 import { creditsUrl, creditId, photoInfo } from '../lib/photos.ts';
 import { selectHomeNotices } from '../lib/home-notices.ts';
-import Solidarity from '../components/portal/Solidarity.astro';
 import { activeSolidarity } from '../lib/solidarity.ts';
 import ImportantNoticeBand from '../components/portal/ImportantNoticeBand.astro';
 import PortalAccessCard from '../components/portal/PortalAccessCard.astro';
@@ -24,6 +24,7 @@ import {
   getCareerUrl, getJobUrl,
   getLawHomeUrl,
   getNextTopicDate,
+  topicDateLabel,
   getPortalSearchUrl,
   getTopicsUrl,
   getTopicUrl,
@@ -101,7 +102,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
   mainWidth="full"
 >
   <div class="home-page">
-    <section class="home-hero" aria-labelledby="home-hero-title">
+    <section class:list={['home-hero', solidarity && 'home-hero--search']} aria-labelledby="home-hero-title">
       <ResponsivePicture
         className="home-hero__image"
         src={homeContent.hero.image}
@@ -115,8 +116,10 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
       <div class="container home-hero__inner">
         <div class="home-hero__content">
           <p class="eyebrow">{homeContent.hero.eyebrow}</p>
-          <h1 id="home-hero-title">{homeContent.hero.title}</h1>
-          <p class="home-hero__lead">{homeContent.hero.lead}</p>
+          {solidarity ? <h2 id="home-hero-title">{homeContent.hero.title}</h2> : <>
+            <h1 id="home-hero-title">{homeContent.hero.title}</h1>
+            <p class="home-hero__lead">{homeContent.hero.lead}</p>
+          </>}
           <form class="home-hero-search" action={getPortalSearchUrl()} method="get" role="search" aria-label="Portalsuche auf der Startseite">
             <label for="home-portal-search">{homeContent.hero.searchLabel}</label>
             <div class="home-hero-search__control">
@@ -130,7 +133,6 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
               <button type="submit"><PortalIcon name="search" /><span>Suchen</span></button>
             </div>
           </form>
-          {solidarity && <a class="solidarity-jump" href={`#${solidarity.topicSlug}`}>{solidarity.title} <span aria-hidden="true">↓</span></a>}
         </div>
       </div>
       <a class="home-hero__credit" href={`${creditsUrl()}#${creditId(homeContent.hero.image)}`}>Archivbild · {heroPhoto.author}, {heroPhoto.date.slice(0, 4)} · {heroPhoto.license}</a>
@@ -152,7 +154,6 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
       <div class="container"><ImportantNoticeBand items={importantItems} /></div>
     </section>}
 
-    {solidarity && <Solidarity band={solidarity} variant="home" />}
 
     {(story || homeLeadTopic) && <section class="home-band home-priority-section" aria-labelledby="home-priority-title" data-visual-section="home-current-topics">
       <div class="container">
@@ -183,7 +184,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
               <h3>{homeLeadTopic.title}</h3>
               <p>{homeLeadTopic.teaser}</p>
               <dl class="home-lead-feature__facts">
-                {homeLeadDate ? <div><dt>Nächster Termin</dt><dd><time datetime={homeLeadDate.date}>{siteConfig.date.formatLong(homeLeadDate.date)}</time><span>{homeLeadDate.label}</span></dd></div> : null}
+                {homeLeadDate ? <div><dt>{topicDateLabel(homeLeadDate, PORTAL_REFERENCE_DATE)}</dt><dd><TopicDate entry={homeLeadDate} /><span>{homeLeadDate.label}</span></dd></div> : null}
                 {homeLeadTopic.naechsteSchritte[0] && <div><dt>Nächster Schritt</dt><dd>{homeLeadTopic.naechsteSchritte[0]}</dd></div>}
               </dl>
               <a class="button-link" href={getTopicUrl(homeLeadTopic.slug)}>{homeLeadTopic.title} öffnen <PortalIcon name="arrow" /></a>
@@ -198,7 +199,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
                 <div><StatusBadge status={topic.status} /></div>
                 <h3><a href={getTopicUrl(topic.slug)}>{topic.title}</a></h3>
                 <p>{topic.teaser}</p>
-                {nextDate ? <p class="home-topic-list__date"><time datetime={nextDate.date}>{siteConfig.date.formatLong(nextDate.date)}</time> · {nextDate.label}</p> : null}
+                {nextDate ? <p class="home-topic-list__date"><TopicDate entry={nextDate} compactAsOf={PORTAL_REFERENCE_DATE} /> · {nextDate.label}</p> : null}
               </article>
               );
             })}
@@ -269,16 +270,3 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
     </section>
   </div>
 </BaseLayout>
-
-<style>
-  .home-hero .solidarity-jump {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 2.75rem;
-    color: white;
-    text-decoration: underline;
-    text-underline-offset: .22em;
-    font-weight: 600;
-  }
-</style>

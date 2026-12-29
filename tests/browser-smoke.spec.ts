@@ -771,6 +771,31 @@ siteTest(['portal'])('115 bleibt ein Informationsweg ohne behauptete Erreichbark
   await expect(serviceEntry).toContainText('Informationen und Kontaktwege');
 });
 
+siteTest(['portal'])('Pressearchiv filtert Akzente auf beiden Seiten und zählt nur die Archivliste', async ({ page }) => {
+  await page.goto('/presse/pressemitteilungen/');
+  const cards = page.locator('.press-release-filter-card');
+  const count = await cards.count();
+  expect(count).toBeGreaterThan(1);
+  // Ein eindeutiger Titel mit Akzent oder Umlaut aus der tatsächlich ausgelieferten Liste.
+  const titles = await cards.locator('a').allTextContents();
+  const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ß/gu, 'ss');
+  const name = titles.find((t) => t !== t.normalize('NFD') && titles.filter((other) => fold(other).includes(fold(t))).length === 1);
+  expect(name).toBeTruthy();
+  const input = page.locator('[data-role="press-release-filter"] input[type="search"]');
+  const status = page.locator('#press-release-filter-count');
+  for (const phrase of [name!.toUpperCase(), name!.normalize('NFD'), fold(name!)]) {
+    await input.fill(phrase);
+    await expect(cards.filter({ hasText: name! })).toBeVisible();
+    await expect(page.locator('.press-release-filter-card:visible')).toHaveCount(1);
+    await expect(status).toHaveText('1 Mitteilung sichtbar');
+  }
+  await input.fill('testinvitacion-ohne-treffer');
+  await expect(status).toHaveText('0 Mitteilungen sichtbar');
+  await expect(page.locator('#press-release-filter-empty')).toBeVisible();
+  await input.clear();
+  await expect(status).toHaveText(`${count} Mitteilungen sichtbar`);
+});
+
 siteTest(['portal', 'law'])('Kalender, Sitemaps und strukturierte Termindaten sind erreichbar', async ({ page, request }) => {
   if (selectedSiteTargets.includes('portal')) {
     const calendar = await request.get('/presse/termine/kalender.ics');
