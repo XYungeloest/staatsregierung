@@ -359,6 +359,23 @@ siteTest(['portal'])('Statistikeinwilligung ist gleichwertig, widerrufbar und ta
 test.describe('200-Prozent-Zoom', () => {
   test.use({ viewport: { width: 320, height: 360 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
 
+  siteTest(['law'])('200-Prozent-Zoom lässt lange Wörter in eingerückten Nummern umbrechen', async ({ page, request }) => {
+    const [norm] = await currentDocuments(request, '&type=gesetz');
+    await page.goto(lawUrl(norm.currentUrl));
+    const body = page.locator('.norm-body').first();
+    // Synthetisches Kompositum im Spaltenmaß des tatsächlich geladenen Normtexts.
+    const overflow = await body.evaluate(async (element) => {
+      await document.fonts.ready;
+      element.insertAdjacentHTML('beforeend', `<ol class="norm-amendment-list">
+        <li class="norm-amendment-item"><span class="norm-amendment-item__label">1.2</span>
+          <div class="norm-amendment-item__content"><span>Testverwaltungszuständigkeitsübertragungsverfahren</span></div>
+        </li></ol>`);
+      const item = element.lastElementChild!.querySelector('.norm-amendment-item__content')!;
+      return item.scrollWidth - item.clientWidth;
+    });
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
   siteTest(['portal'])('200-Prozent-Zoom und reduzierte Bewegung bewahren die Kernfunktionen', async ({ page }) => {
     await prepareFunctionalPage(page);
     await page.goto('/kreisreform/');

@@ -1,11 +1,11 @@
 # Konsolidierungs-Audit
 
 **Ausgangsstichtag:** 2023-11-01
-**Erzeugt:** 2026-12-22T20:31:42.572Z
+**Erzeugt:** 2026-12-30T19:29:33.781Z
 
-- Erkannte Änderungsvorschriften: 109
-- Erkannte Zielnormen: 160
-- Vollständig konsolidiert: 159
+- Erkannte Änderungsvorschriften: 110
+- Erkannte Zielnormen: 161
+- Vollständig konsolidiert: 160
 - Aktuell offene Zielnormen: 1
 
 ## Offener Handlungsbedarf

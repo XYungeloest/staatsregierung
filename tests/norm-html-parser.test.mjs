@@ -167,6 +167,41 @@ test('eine Ausgabe ohne Rechtsvorschrift bleibt Verkündungsblatt, ist aber kein
   assert.equal(notice.kind, 'publication');
   assert.equal(notice.normative, true);
 
+  const agreement = gazette(`<p>27. August 2026 Bekanntmachung zur Verwaltungsvereinbarung Seite 2</p>
+    <main><section><p>Bekanntmachung<br>zur Verwaltungsvereinbarung<br>Vom 27. August 2026</p>
+      <p>Der Wortlaut der Verwaltungsvereinbarung wird hiermit in der Anlage bekannt gemacht.</p></section>
+      <section><p>Anlage</p><p>Verwaltungsvereinbarung über Prüfungen</p><p>§ 1</p></section></main>`)
+    .replace('<p>Dresden, den 27. August 2026</p>', '');
+  assert.equal(classifyHtmlSource('mitteilung.html', agreement).normative, false);
+  assert.equal(classifyHtmlSource('mitteilung.html', agreement.replace('Wortlaut der', 'Vollzug der')).normative, true);
+
+  for (const [heading, title] of [['Gemeinsame Richtlinie', 'zur Förderung der Erprobung'],
+    ['Richtlinie', 'über die Gewährung von Stipendien'], ['Richtlinie', 'zur Förderung der Forschung']]) {
+    const html = gazette(`<p>27. August 2026 ${heading} ${title} Seite 2</p>
+      <p>${heading}<br>${title}<br>Vom 27. August 2026</p>
+      <h2>I.<br>Inkrafttreten</h2><p>Diese Richtlinie tritt am 1. September 2026 in Kraft.</p>`);
+    assert.equal(parsePublicationHtml('richtlinie.html', html).type, 'foerderrichtlinie');
+  }
+
+  const bold = gazette(`
+    <p>27. August 2026 Verwaltungsvorschrift zur Erprobung Seite 2</p>
+    <p>Verwaltungsvorschrift<br>zur Erprobung<br>Vom 27. August 2026</p>
+    <p><span style="font-weight:700">1. Inhalt</span></p><p>Der Versuch beginnt.</p>
+    <p><span style="font-weight:700">2. Abschluss</span></p><p>Diese Vorschrift tritt am 1. September 2026 in Kraft.</p>`);
+  assert.equal(parsePublicationHtml('gliederung.html', bold).body.length, 4);
+  const grouped = parsePublicationHtml('gliederung.html', bold, { groupPrintedHeadings: true });
+  assert.deepEqual(grouped.body.map((item) => item.children[0].text),
+    ['Der Versuch beginnt.', 'Diese Vorschrift tritt am 1. September 2026 in Kraft.']);
+
+  const numbered = parsePublicationHtml('gliederung.html', gazette(`
+    <p>27. August 2026 Richtlinie zur Förderung der Forschung Seite 2</p>
+    <p>Richtlinie<br>zur Förderung der Forschung<br>Vom 27. August 2026</p>
+    <p>1. Inhalt</p><p>1.1 Folgende Zwecke:</p><p>1. Erprobung,</p><p>2. Anwendung.</p>
+    <p>1.2 Grenzen der Förderung.</p><p>2. Abschluss</p><p>2.1 Die Vorschrift tritt am 1. September 2026 in Kraft.</p>`));
+  assert.deepEqual(numbered.body.map(({ label }) => label), ['1.', '2.']);
+  assert.deepEqual(numbered.body[0].children.map(({ label }) => label), ['1.1', '1.2']);
+  assert.deepEqual(numbered.body[0].children[0].children.map(({ label }) => label), ['1.', '2.']);
+
   // Geschäftsordnungen, allgemeine Weisungen und öffentliche Anlageaufträge sind
   // Verwaltungsvorschriften mit eigenem Inkrafttreten.
   for (const heading of ['Geschäftsordnung', 'Allgemeine Weisung', 'Öffentlicher Anlageauftrag']) {

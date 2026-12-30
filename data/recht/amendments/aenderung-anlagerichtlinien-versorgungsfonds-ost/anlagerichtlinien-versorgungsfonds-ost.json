@@ -1,0 +1,68 @@
+{
+  "amendmentAct": "aenderung-anlagerichtlinien-versorgungsfonds-ost",
+  "effectiveDate": "2027-01-01",
+  "versionId": "2027-01-01",
+  "amendmentCitation": "Verwaltungsvorschrift vom 31. Dezember 2026 (StAnzO. 2026 Nr. 102 S. 2)",
+  "resultCitation": "Erlass vom 16. Dezember 2026 (StAnzO. 2026 Nr. 73 S. 2), geändert durch Verwaltungsvorschrift vom 31. Dezember 2026 (StAnzO. 2026 Nr. 102 S. 2)",
+  "changeNote": "Getrennter Ausweis von Versorgungspauschalen und Erträgen in Nummer 1 Absatz 1. Erstattungen bis Ende 2035 in Nummer 3 Absatz 3 nur zulasten des Altvermögens.",
+  "commandCoverage": [
+    "Abschnitt I Nummer 1",
+    "Abschnitt I Nummer 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe – Verwaltungsvorschrift vom 31. Dezember 2026 (StAnzO. 2026 Nr. 102 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 102.html",
+      "sha256": "b5c75747b7852da4722e642d5e31fff87bdc3004e51d0c8f6ce1575feff2bc02",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-31",
+      "sourceRole": "amendment-evidence"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung – Verwaltungsvorschrift vom 31. Dezember 2026 (StAnzO. 2026 Nr. 102 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 102.pdf",
+      "sha256": "074cf6b361cc3f872853ad4e933396f00c3bd31d259b42cae325766abb6105af",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-31",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 102.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "section",
+        "label": "1.",
+        "title": "Einrichtung und Zuständigkeit"
+      },
+      "expectedOld": "Das Staatssekretariat der Finanzen richtet für den Versorgungsfonds Ost eine gesonderte Fondsbuchhaltung ein.",
+      "expectedMatches": 1,
+      "value": "Das Staatssekretariat der Finanzen richtet für den Versorgungsfonds Ost eine gesonderte Fondsbuchhaltung ein. Das Staatssekretariat der Finanzen weist die Versorgungspauschalen und ihre Erträge getrennt vom Altvermögen nach § 3 Absatz 2 des Gesetzes nach.",
+      "source": "Gesetze/StAnzO. 2026 Nr. 102.html",
+      "sourceProvision": "Abschnitt I Nummer 1",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "op": "designationReplacement",
+      "target": {
+        "type": "section",
+        "label": "3.",
+        "title": "Anlagerichtlinien"
+      },
+      "expectedOld": "Bis zum Ablauf des 31. Dezember 2035 sind Entnahmen zur Finanzierung laufender Versorgungsausgaben ausgeschlossen. Anschließend gilt § 6 des Gesetzes.",
+      "expectedMatches": 1,
+      "value": "Bis zum Ablauf des 31. Dezember 2035 sind Entnahmen nur als Erstattungen nach § 6 Absatz 6 bis 8 des Gesetzes und ausschließlich zulasten des Altvermögens zulässig. Im Übrigen gilt § 6 des Gesetzes.",
+      "source": "Gesetze/StAnzO. 2026 Nr. 102.html",
+      "sourceProvision": "Abschnitt I Nummer 2",
+      "effectiveDate": "2027-01-01"
+    }
+  ]
+}

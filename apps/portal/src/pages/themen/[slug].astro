@@ -177,9 +177,9 @@ const dossierLinks = [
       </Fragment>
       {focus && module.id === 'brief' && <p lang="es">El presidente del Estado ofrece ayuda a los hospitales de Cuba. <a class="inline-link" href={`${getPressReleaseUrl(focus.letterSlug)}#espanol`}>Leer la carta abierta en español</a></p>}
       {period?.endDate && module.id === period.moduleId && <p>{flagPeriod(PORTAL_REFERENCE_DATE, period.date, period.endDate)}</p>}
-      {focus && legalReferences.filter((entry) => entry.group === module.id).slice(0, 1)
-        .map(({ norm, publication }) => norm && publication?.pdf && <p>
-          <a class="inline-link" href={getNormUrl(norm.slug)}>{norm.shortTitle ?? norm.title} in OstRecht</a> ·
+      {focus && legalReferences.filter((entry) => entry.group === module.id && entry.publication?.pdf)
+        .map(({ norm, publication, label }) => publication?.pdf && <p>
+          <a class="inline-link" href={norm ? getNormUrl(norm.slug) : getPublicationUrl(publication.slug)}>{norm?.shortTitle ?? label} in OstRecht</a> ·
           <a class="inline-link" href={getLawUrl(publication.pdf)}>Original-PDF · {getPublicationLabel(publication)}</a>
         </p>)}
       {module.id === 'schulweg' && <p><a class="inline-link" href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Von der POS zur EOS – Abschlüsse, Noten und Anmeldung</a></p>}

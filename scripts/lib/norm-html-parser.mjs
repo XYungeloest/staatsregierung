@@ -460,7 +460,10 @@ function sourceTypeFromHeading(heading, title) {
   if (/Verordnung/iu.test(heading)) return 'verordnung';
   if (/Verwaltungsvorschrift|Beschluss|Erlass|Geschäftsordnung|Weisung|Anlageauftrag/iu.test(heading)) return 'verwaltungsvorschrift';
   if (/Verwaltungsabkommen/iu.test(heading)) return 'verwaltungsabkommen';
-  if (/Förderrichtlinie/iu.test(heading)) return 'foerderrichtlinie';
+  if (/Förderrichtlinie/iu.test(heading) ||
+    (/^(?:Gemeinsame\s+)?Richtlinie$/iu.test(heading) && /(?:^|\s)(?:zur Förderung|über die Gewährung von (?:Stipendien|Zuwendungen))\b/iu.test(title))) {
+    return 'foerderrichtlinie';
+  }
   if (/Allgemeinverfügung/iu.test(heading)) return 'allgemeinverfuegung';
   if (/Bekanntmachung/iu.test(heading)) return 'bekanntmachung';
   if (/Staatsvertrag|Abkommen|Übereinkommen|Vertrag/iu.test(heading)) return 'staatsvertrag';
@@ -816,7 +819,7 @@ function joinWrappedLines(tokens) {
 // Bezeichnung der Neufassung zwischen Gliederungswort und Verb.
 const FLAT_OUTLINE_QUOTE_TRIGGER_PATTERN = /(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Nummer|Nummern|Buchstabe|Buchstaben|Ziffer|Ziffern|Absatz|Absätze|Satz|Sätze|Anlage|§)\s+[\p{L}\d.]+\s+ersetzt\s*:\s*$/iu;
 
-function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, letterHeadings = false } = {}) {
+function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, letterHeadings = false, groupPrintedHeadings = false } = {}) {
   const counters = new Map();
   // Untergeordnete Listenebenen, die ein Punkt der übergeordneten Ebene beendet hat, und die Zahl
   // der je Ebene ungebrochen weitergezählten Punkte (Zählung des Google-Docs-Exports).
@@ -1166,6 +1169,7 @@ function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, le
         kind: 'listItem',
         listId: 'printed-outline',
         ...printedItem,
+        bold: groupPrintedHeadings && isBold(node, css),
         startsList: printedItem.level === 0,
         indent: visualIndent(node, css, printedItem.level * 36),
       });
@@ -1192,6 +1196,20 @@ function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, le
         indent: visualIndent(node, css),
         ...(ordinal ? { ordinalName: Number.parseInt(text, 10) } : {}),
       });
+    }
+  }
+  // „2.1 …: / 1. … / 2. … / 2.2 …“: nur bei nachweislicher Fortsetzung
+  // derselben Gliederung gehört die neue Zählung zur einleitenden Unternummer.
+  for (const [index, owner] of tokens.entries()) {
+    if (owner.listId !== 'printed-outline' || !owner.text?.endsWith(':')) continue;
+    const prefix = owner.label.match(/^(\d+\.)(\d+)$/u);
+    if (!prefix) continue;
+    let end = index + 1;
+    while (tokens[end]?.listId === 'printed-outline' && tokens[end].label === `${end - index}.`) end++;
+    if (tokens[end]?.label !== `${prefix[1]}${Number(prefix[2]) + 1}`) continue;
+    for (const item of tokens.slice(index + 1, end)) {
+      item.level = owner.level + 1;
+      item.startsList = false;
     }
   }
   const result = closingFormulaTokens(tokens);
@@ -1809,7 +1827,8 @@ function subparagraphOutlineHeadings(tokens) {
   const flush = () => {
     const subparagraphs = run.some((index) => tokens[index + 1]?.kind === 'paragraph' && /^\(1\)\s/u.test(tokens[index + 1].text ?? ''));
     const annexOutline = runInAnnex && run.length >= 2 && run.every(headingWithContent);
-    if (subparagraphs || annexOutline) {
+    const numberedHeadings = run.length >= 2 && run.every((index) => tokens[index].bold && headingWithContent(index));
+    if (subparagraphs || annexOutline || numberedHeadings) {
       for (const index of run) headings.add(tokens[index]);
     }
     run = [];
@@ -2744,7 +2763,19 @@ function publishesLegalInstrument(nodes, css) {
   const { publicationDate } = publicationIssueHeader(nodes);
   const tocIndex = nodes.findIndex((node) => /^Inhaltsverzeichnis$/iu.test(textOf(node)));
   if (!publicationDate || tocIndex < 0) return true;
-  return headingRanges(nodes, tocIndex, css, publicationDate).length > 0;
+  // Eine reine Wiedergabe einer bereits unterzeichneten Vereinbarung hat
+  // keine eigene Regelungsstruktur. Die Paragraphen gehören nur zur Anlage.
+  const ranges = headingRanges(nodes, tocIndex, css, publicationDate);
+  const main = nodes.at(-1);
+  if (ranges.length === 1 && ranges[0].start === nodes.length - 1 && main?.tagName === 'main') {
+    const sections = elementChildren(main);
+    const [notice, annex] = sections.map((section) => elementChildren(section).map(textOf).join(' '));
+    if (sections.length === 2 && sections.every((node) => node.tagName === 'section')
+      && /^Bekanntmachung\b.*\bzur Verwaltungsvereinbarung\b/iu.test(notice)
+      && /Wortlaut der Verwaltungsvereinbarung wird .+in der Anlage bekannt gemacht\./iu.test(notice)
+      && /^Anlage\s+Verwaltungsvereinbarung\b/iu.test(annex)) return false;
+  }
+  return ranges.length > 0;
 }
 
 export function classifyHtmlSource(fileName, html) {

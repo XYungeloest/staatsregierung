@@ -1,4 +1,5 @@
 ---
+import { getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import Haushaltsbeilage from '@ostrecht/shared/components/Haushaltsbeilage.astro';
 import { haushaltsplan } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import { lawSiteConfig } from '@ostrecht/shared/config/site.ts';
@@ -123,7 +124,7 @@ const issuePages = formatIssuePageRange(publication);
                   </td>
                   <td class="r-nowrap">{formatPublicationEntryType(entry.type)}</td>
                   <td class="r-right r-meta">
-                    {target ? <><a href={target.href}>{target.label}</a>{target.history ? <> · <a href={target.history}>Auswirkungen auf geltendes Recht</a></> : null}</> : <span class="r-muted">kein Normbezug</span>}
+                    {target ? <><a href={target.href}>{target.label}</a>{target.history ? <> · <a href={target.history}>Auswirkungen auf geltendes Recht</a></> : null}</> : entry.textSections ? <a href={`#${entry.textSections[0].id}`}>Zum Wortlaut</a> : <span class="r-muted">kein Normbezug</span>}
                   </td>
                 </tr>
               );
@@ -131,7 +132,19 @@ const issuePages = formatIssuePageRange(publication);
           </tbody>
         </table>
       </div>
-      <p class="r-caption r-issue__note">Verknüpfte Vorschriften führen zur geltenden oder zur durch diese Veröffentlichung entstandenen Fassung.</p>
+      {citedSlugs.length > 0 && <p class="r-caption r-issue__note">Verknüpfte Vorschriften führen zur geltenden oder zur durch diese Veröffentlichung entstandenen Fassung.</p>}
+      {publication.entries.map((entry) => entry.textSections && <article class="issue-text">
+        <nav aria-label="Wortlaut und Quellen">
+          {entry.textSections.filter((part) => part.page).map((part) =>
+            <a href={`#${part.id}`}>{part.heading.split(' ')[0]} ab Seite {part.page}</a>)}
+          {entry.topicSlug && <a href={getTopicUrl(entry.topicSlug)}>Zum Thema im Staatsportal</a>}
+        </nav>
+        {entry.textSections.map((part) => <section id={part.id} tabindex="-1">
+          <h3>{part.heading}</h3>
+          {part.page && publication.pdf && <p><a href={`${publication.pdf}#page=${part.page}`}>Original-PDF ab Seite {part.page}</a></p>}
+          {part.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </section>)}
+      </article>)}
       {publication.slug === haushaltsplan.publication && <Haushaltsbeilage />}
     </section>
 
@@ -165,3 +178,10 @@ const issuePages = formatIssuePageRange(publication);
     </aside>
   </div>
 </LawLayout>
+
+<style>
+  .issue-text { max-inline-size: 74ch; overflow-wrap: anywhere; }
+  .issue-text nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1.5rem; }
+  .issue-text section { margin-block: 1.75rem; scroll-margin-top: 6rem; }
+  .issue-text p { white-space: pre-line; line-height: 1.55; margin-block: .8rem; }
+</style>

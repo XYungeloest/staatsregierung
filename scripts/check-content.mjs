@@ -130,6 +130,7 @@ const allowedEnactingBodies = new Set([
   'Staatsrat für Wahrheit',
   'Staatsräte für Überfluss und Wahrheit',
   'Staatsrätin für Liebe und Staatsrat für Überfluss',
+  'Staatsrat für Frieden und Staatsrätin für Liebe',
   'Staatsrätin für Liebe und Staatsräte für Überfluss und Wahrheit',
   'Staatsrätin für Liebe und Staatsräte für Überfluss, Frieden und Wahrheit',
   'Ostdeutsche Aufbaubank – Förderbank –',

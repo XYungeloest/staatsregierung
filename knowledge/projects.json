@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "projects": [
     {
       "id": "project-state-awards",
@@ -2377,8 +2377,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-09-03",
       "validTo": null,
-      "asOf": "2026-12-28",
-      "summary": "Das Interflug-Gesetz vom 2. September 2026 errichtet die Interflug als Anstalt des öffentlichen Rechts für Löschflug-, Katastrophenschutz- und Hilfsaufgaben. Seit 3. September 2026 ist das Gesetz in Kraft; der Staatsrat hat den Gründungsvorstand bestellt, der die Anfangsflotte aus zehn Löschflugzeugen (Beschaffungsprogramm bis zu 105,5 Millionen Euro) beschafft hat. Seit 12. September 2026 stellt § 10 Absatz 4 des Interflug-Gesetzes den Schutz des betriebsnotwendigen Vermögens unter den Vorbehalt des Artikels 95a der Staatsverfassung und des Gemeinvermögensschutzgesetzes. Die am 28. Dezember verkündete Interflug-Vollziehungsverordnung gilt ab 29. Dezember 2026. Sie regelt den öffentlichen Spezialflug nach § 22 Absatz 1 Nummer 1 bis 7 InterflugG. Hauptbetriebsbasis ist der Flughafen Leipzig/Halle in Schkeuditz. Der Sitz bleibt in Schönefeld. Die Standortbestimmung erteilt keine Nutzungsgenehmigung und ordnet keinen Flug nach Kuba an.",
+      "asOf": "2026-12-31",
+      "summary": "Das Interflug-Gesetz vom 2. September 2026 errichtet die Interflug als Anstalt des öffentlichen Rechts für Löschflug-, Katastrophenschutz- und Hilfsaufgaben. Seit 3. September 2026 ist das Gesetz in Kraft; der Staatsrat hat den Gründungsvorstand bestellt, der die Anfangsflotte aus zehn Löschflugzeugen (Beschaffungsprogramm bis zu 105,5 Millionen Euro) beschafft hat. Seit 12. September 2026 stellt § 10 Absatz 4 des Interflug-Gesetzes den Schutz des betriebsnotwendigen Vermögens unter den Vorbehalt des Artikels 95a der Staatsverfassung und des Gemeinvermögensschutzgesetzes. Die am 28. Dezember verkündete Interflug-Vollziehungsverordnung gilt seit dem 29. Dezember 2026. Sie regelt den öffentlichen Spezialflug nach § 22 Absatz 1 Nummer 1 bis 7 InterflugG. Hauptbetriebsbasis ist der Flughafen Leipzig/Halle in Schkeuditz. Der Sitz bleibt in Schönefeld. Die Standortbestimmung erteilt keine Nutzungsgenehmigung und ordnet keinen Flug nach Kuba an.",
       "sourceRefs": [
         {
           "sourceId": "source-ogvbl-2026-74",
@@ -3210,7 +3210,7 @@
       "status": "confirmed-primary",
       "validFrom": "2026-10-14",
       "validTo": null,
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-31",
       "summary": "Sechs Stammgesetze sind am 14. Oktober 2026 verkündet worden und seit dem 15. Oktober 2026 in Kraft. Sie errichten die Ostdeutschen Rohstoffwerke, übertragen Zinnwald und die bezeichneten Kupfer- und Kali-Projektanteile, sehen bedingte Übergänge von Kupfer-Bergbauberechtigungen vor und regeln Generationen- und Versorgungsfonds. Eine Altersdividende wird erstmals für 2036 gewährt. Das Wahlausschreiben vom 17. Dezember 2026 setzt beide Wahlgänge zum Verwaltungsrat auf den 4. Januar 2027 in Dresden fest. Die Beschäftigten wählen vier Mitglieder, die betroffenen Gebietskörperschaften gemeinsam eines. Die Wahlversammlung ist einberufen. Wahlergebnisse liegen noch nicht vor.",
       "sourceRefs": [
         {
@@ -3257,12 +3257,30 @@
           "sourceId": "source-ogvbl-2026-126",
           "locator": "§ 5",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-100",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-101",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-102",
+          "locator": "S. 2–3",
+          "role": "primary"
         }
       ],
       "relatedIds": [
         "holding-generationenfonds-ost",
         "holding-versorgungsfonds-ost",
-        "inst-ostdeutsche-rohstoffwerke"
+        "inst-ostdeutsche-rohstoffwerke",
+        "event-stanzo-2026-100-veroeffentlichung",
+        "event-stanzo-2026-101-veroeffentlichung",
+        "event-stanzo-2026-102-veroeffentlichung"
       ],
       "tags": [
         "project",
@@ -3273,7 +3291,8 @@
         "Für die erste Bildung des Verwaltungsrats der Ostdeutschen Rohstoffwerke regelt die Rohstoffwerke-Erstwahlverordnung (OGVBl. 2026 Nr. 109) die Wahl von vier Beschäftigtenmitgliedern und einem Mitglied der betroffenen Gebietskörperschaften; die Wahlergebnisse sollen spätestens am 14. Januar 2027 festgestellt werden können. Wahl, Bestellungen der übrigen Mitglieder, Gründungsvorstand und Satzung sind nicht belegt.",
         "Die laufenden Zuführungen zum Versorgungsfonds Ost beginnen am 1. Januar 2027 (Artikel 12 Absatz 8); Bemessung und Verfahren regelt ab diesem Tag die Versorgungspauschalenverordnung (OGVBl. 2026 Nr. 112). Tatsächliche Zuführungen sind gesondert zu belegen.",
         "Einsicht vom 23. bis 27. Dezember 2026, Einsprüche bis 27. Dezember, Entscheidung bis 28. Dezember um 12 Uhr, Vorschläge bis 29. Dezember, Berichtigungen bis 30. Dezember und Bekanntgabe bis 31. Dezember. Am 31. Dezember und 2. Januar können Beschäftigte Briefwahlunterlagen abholen und Wahlbriefe abgeben, am 2. Januar auch persönlich vorzeitig abstimmen. Am 4. Januar 2027 Beschäftigtenwahl von 7 bis 18 Uhr und Versammlung ab 10 Uhr mit Abstimmung von 11 bis 12 Uhr.",
-        "Ab 1. Januar 2027 bleibt der Zukunfts- und Generationenfonds Ost nach Nr. 82 mit getrennter Rechnung erhalten. Keine Entnahmen nach § 4 Absatz 6 HG. Das Altgesetz von 2012 und seine Zuführungsverordnung treten außer Kraft. Die Anstalt wird aufgelöst. Die Vorsorgezuführungen werden auf die Pauschale für 2026 angerechnet."
+        "Ab 1. Januar 2027 bleibt der Zukunfts- und Generationenfonds Ost nach Nr. 82 mit getrennter Rechnung erhalten. Keine Entnahmen nach § 4 Absatz 6 HG. Das Altgesetz von 2012 und seine Zuführungsverordnung treten außer Kraft. Die Anstalt wird aufgelöst. Die Vorsorgezuführungen werden auf die Pauschale für 2026 angerechnet.",
+        "Die Änderung der Anlagerichtlinien vom 31. Dezember betrifft die Trennung der Versorgungspauschalen und die Voraussetzungen für Erstattungen. Sie ersetzt nicht die gesonderte Prüfung des Wirtschaftsplans. Weder ein Konto- oder Depotbestand noch eine Entnahme ist dadurch nachgewiesen."
       ],
       "projectStage": "in-force",
       "normRefs": [
@@ -3320,6 +3339,22 @@
         {
           "normSlug": "bekanntmachung-erstwahl-rohstoffwerke",
           "versionId": "2026-12-17"
+        },
+        {
+          "normSlug": "vwv-ruecklagenfreigabe",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "vwv-haushaltsvollzug-2027-2028",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "aenderung-anlagerichtlinien-versorgungsfonds-ost",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
+          "versionId": "2027-01-01"
         }
       ],
       "milestones": [
@@ -3346,6 +3381,14 @@
         {
           "date": "2026-12-17",
           "title": "Wahlausschreiben und Einladung zur Wahlversammlung veröffentlicht"
+        },
+        {
+          "date": "2026-12-31",
+          "title": "Änderung der Anlagerichtlinien Versorgungsfonds Ost veröffentlicht"
+        },
+        {
+          "date": "2027-01-01",
+          "title": "Getrennter Ausweis der Versorgungspauschalen und Erträge, Beschränkung der Erstattungen auf das Altvermögen"
         },
         {
           "date": "2027-01-04",

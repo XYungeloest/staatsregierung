@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "editorialDateSourceId": "source-editorial-config",
   "sections": [
     {
@@ -1814,8 +1814,8 @@
       "status": "confirmed-primary",
       "validFrom": "2026-12-28",
       "validTo": null,
-      "asOf": "2026-12-30",
-      "summary": "Dr. Karl Honecker und Marcus För unterzeichneten am 30. Dezember in Dresden eine Gemeinsame Erklärung und eine Verwaltungsvereinbarung. Der gemeinsame Planungsrahmen für humanitäre Hilfe beträgt höchstens 20 Millionen Euro, je Land bis zu zehn Millionen. Beide Länder entscheiden selbst über ihre Mittel. Die am 28. Dezember beschlossene Vorbereitung umfasst die Prüfung einer Dezemberhilfe von bis zu 2,5 Millionen Euro innerhalb des ostdeutschen Anteils. Eine Auszahlung oder Lieferung ist nicht belegt.",
+      "asOf": "2026-12-31",
+      "summary": "Dr. Karl Honecker und Marcus För unterzeichneten am 30. Dezember in Dresden eine Gemeinsame Erklärung und eine Verwaltungsvereinbarung. Der gemeinsame Planungsrahmen für humanitäre Hilfe beträgt höchstens 20 Millionen Euro, je Land bis zu zehn Millionen. Beide Länder entscheiden selbst über ihre Mittel. Die Vereinbarung gilt seit dem 31. Dezember. Die drei Richtlinien gelten erst ab Januar. Eine Mittelfreigabe, Auszahlung oder Lieferung ist nicht belegt.",
       "sourceRefs": [
         {
           "sourceId": "source-pm-28122026-15",
@@ -1851,6 +1851,26 @@
           "sourceId": "source-gemeinsame-erklaerung-kuba",
           "locator": "Gemeinsame Erklärung, S. 1",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-103",
+          "locator": "S. 2–8",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-104",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-105",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2026-106",
+          "locator": "S. 2–6",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1865,7 +1885,11 @@
         "inst-sek-mobilitaet-regionen",
         "inst-staatskanzlei",
         "project-interflug",
-        "event-kuba-unterzeichnung-2026"
+        "event-kuba-unterzeichnung-2026",
+        "event-stanzo-2026-103-veroeffentlichung",
+        "event-stanzo-2026-104-veroeffentlichung",
+        "event-stanzo-2026-105-veroeffentlichung",
+        "event-stanzo-2026-106-veroeffentlichung"
       ],
       "tags": [
         "Kuba",
@@ -1880,7 +1904,9 @@
         "Freiwilliger Spendenaufruf für das Solarprojekt der Kinderherzklinik William Soler über KarEn e. V. Der Freistaat nimmt keine Spenden entgegen. Keine Sachspenden an Behörden, Flughäfen und Häfen.",
         "Der Staatsrat für Frieden ordnete die zusätzliche Beflaggung der Dienstgebäude des Staatsrates und des Büros des Staatspräsidenten an. Wirksam mit Bekanntgabe am 28. Dezember, Setzen vom 29. Dezember 2026 bis einschließlich 29. Januar 2027 bei Tagesanbruch, frühestens um 7 Uhr, vor der Bundesflagge. Ständige Beflaggung unverändert, keine Trauerbeflaggung. Die Anordnung ist unabhängig vom allgemeinen Kalender 2027. Das Hissen ist nicht belegt.",
         "Wasser, Energie und Beförderung liegen vorrangig bei Ostdeutschland, Medizin bei Bayern-Württemberg. Ernährung und medizinische Zusammenarbeit stimmen die Länder gemeinsam ab. Keine Zusage von AWO International e. V. belegt.",
-        "Laut PM 18 stellte Bundeskanzler Richard Michael Swann Hilfe in Aussicht. Der Bundesaußenminister kündigte an, Leistungen ohne vorherige Genehmigung zu unterbinden. Bis zur PM war keine konkrete Lieferung untersagt."
+        "Laut PM 18 stellte Bundeskanzler Richard Michael Swann Hilfe in Aussicht. Der Bundesaußenminister kündigte an, Leistungen ohne vorherige Genehmigung zu unterbinden. Bis zur PM war keine konkrete Lieferung untersagt.",
+        "Die PM vom 28. Dezember spricht von einer Prüfung bis zu 2,5 Millionen Euro. Sie ist kein Bewirtschaftungsnachweis. Ausgaben und offene Verpflichtungen für denselben Zweck sind jeweils einmal anzurechnen. Partnerschaften und Stipendien gehören nicht zum gemeinsamen Planungsrahmen.",
+        "Die Kontaktstellen erhalten keine Vertretungs- oder Bewilligungsbefugnis. Je Vorhaben gemeinsame Kennung, Kostenträger und schriftliches Einvernehmen vor gemeinsamer Förderung. Vor Zusagen Bedarf, Zustimmung oder Ersuchen, Kosten und sichere Übergabe klären. Keine bestätigte erste Beratung."
       ],
       "normRefs": [
         {

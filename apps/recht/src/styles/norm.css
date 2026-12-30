@@ -525,6 +525,8 @@ a.norm-abs__addr:hover {
 
 .norm-amendment-item__content {
   min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .norm-amendment-item__children {

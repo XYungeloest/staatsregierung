@@ -1236,6 +1236,24 @@ export function buildSearchSnippet(
   return `${(boundary > limit / 2 ? cut.slice(0, boundary) : cut).trimEnd()}…`;
 }
 
+// Texte ohne Normfassung stehen als eigene Ausgabe neben der Normsuche.
+// Ein Wortlauttreffer darf weder die Suchanfrage noch den Fassungsumfang ändern.
+export function findDocumentaryHit(publications: SearchPublication[], query: string) {
+  const phrase = normalizeSearchText(query);
+  if (phrase.length < 3 || /^(?:die|der|das|den|dem|des|und|fur|mit|von|vom|zum|zur|aus|bei|auf|ist)$/u.test(phrase) ||
+    /(?:^|\s)-\S/u.test(query) || publicationReferences(query).length) return;
+  const forms = [phrase];
+  // Eigennamen stehen im amtlichen Titel häufig nur im Genitiv.
+  if (/^[a-z]{4,}$/u.test(phrase) && !phrase.endsWith('s')) forms.push(phrase + 's');
+  for (const publication of publications) {
+    const entry = publication.documents?.find(({ text }) => {
+      const normalized = ' ' + normalizeSearchText(text) + ' ';
+      return forms.some((form) => normalized.includes(' ' + form + ' '));
+    });
+    if (entry) return { ...publication, title: entry.title, url: `${publication.url}#${entry.id}` };
+  }
+}
+
 /**
  * Ausgabe, deren Bezeichnung die Anfrage wörtlich nennt („OGVBl. 2026 Nr. 73“). Sie steht als
  * Direkttreffer über der Trefferliste.

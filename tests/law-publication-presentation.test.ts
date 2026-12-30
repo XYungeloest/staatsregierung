@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { buildSearchPublications } from '@ostrecht/recht-search/search.ts';
+import { findDocumentaryHit, findPublicationDirectHit } from '@ostrecht/recht-search/search-query.ts';
 
 import {
   buildNormPublicationReferenceLookup,
@@ -58,6 +60,7 @@ test('eine nichtnormative Veröffentlichung bleibt Eintrag der Ausgabe, aber kei
     entries: [
       {
         id: 'testbericht',
+        textSections: [{ id: 'anlage', heading: 'Anlage', page: 3, paragraphs: ['Die Prüfgruppe tagt in Großdorf. Die Verwaltung Musterorts führt den Vorsitz.'] }],
         title: 'Bericht einer Teststelle über einen Prüfvorgang',
         type: 'sonstiges',
         citation: 'Bericht vom 2. März 2026 (TBl. 2026 Nr. 2 S. 2)',
@@ -75,6 +78,18 @@ test('eine nichtnormative Veröffentlichung bleibt Eintrag der Ausgabe, aber kei
   assert.equal(formatPublicationEntryType(entry.type), 'Sonstige Veröffentlichung');
   assert.equal(listPublicationEntries([publication]).length, 1);
   assert.equal(buildNormPublicationReferenceLookup([publication]).size, 0);
+  const documents = buildSearchPublications([publication]);
+  assert.ok(findDocumentaryHit(documents, 'Prüfgruppe tagt')?.url.endsWith('#anlage'));
+  assert.equal(findDocumentaryHit(documents, 'Musterort')?.title, entry.title);
+  assert.equal(findDocumentaryHit(documents, 'Grossdorf')?.title, entry.title);
+  for (const q of ['dorf', 'die', 'Prüfgruppe -Großdorf', 'TBl. 2026 Nr. 3']) {
+    assert.equal(findDocumentaryHit(documents, q), undefined);
+  }
+  assert.equal(findPublicationDirectHit(documents, 'Prüfgruppe tagt'), undefined);
+  for (const fields of [{ normSlug: 'testnorm' }, { textSections: [] },
+    { textSections: [{ ...entry.textSections![0], page: 0 }] }]) {
+    assert.throws(() => parseVerkuendung({ ...publication, entries: [{ ...entry, ...fields }] }, 'testblatt.json'));
+  }
 });
 
 test('eine Fassungskennung ohne Vorschrift wird zurückgewiesen', () => {

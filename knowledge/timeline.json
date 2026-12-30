@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "events": [
     {
       "id": "event-off-holdings-succession-2026",
@@ -7342,6 +7342,218 @@
       ],
       "notes": [
         "Die Erklärung hält die politischen Ziele fest. Die PM kündigt die Wirksamkeit der Vereinbarung für den Folgetag an."
+      ],
+      "normRefs": []
+    },
+    {
+      "id": "event-stanzo-2026-100-veroeffentlichung",
+      "title": "VwV Rücklagenfreigabe veröffentlicht",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2026-12-31",
+      "summary": "Regelt, wie die Ressorts den verbleibenden Rest einer Rücklage und eine zweckgleiche Verwendung nachweisen. Die Finanzverwaltung prüft die Anträge, führt das Freigabeverzeichnis und berichtet dem Haushalts- und Finanzausschuss.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-100",
+          "locator": "S. 2–3",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-rohstoffwirtschaft-generationenfonds",
+        "inst-sek-finanzen"
+      ],
+      "tags": [
+        "Haushalt"
+      ],
+      "notes": [
+        "Anwendbar ab 1. Januar 2027. Nummer 6 knüpft den Beginn an den Tag nach der Veröffentlichung und an das Rücklagen- und Fondsneuordnungsgesetz. Dieses und das für die Freigabe erforderliche Haushaltsgesetz wurden am 21. Dezember 2026 verkündet."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "vwv-ruecklagenfreigabe",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-stanzo-2026-101-veroeffentlichung",
+      "title": "VwV Haushaltsvollzug 2027/2028 veröffentlicht",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2026-12-31",
+      "summary": "Regelt den Einsatz der Personalverstärkung, die Freigabe gesperrter Ansätze und den Nachweis zweckgebundener Einnahmen. Für unvorhergesehene und unabweisbare Ausgaben legt sie das Verfahren der Zustimmung und Unterrichtung fest.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-101",
+          "locator": "S. 2–3",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-rohstoffwirtschaft-generationenfonds",
+        "inst-sek-finanzen"
+      ],
+      "tags": [
+        "Haushalt"
+      ],
+      "notes": [
+        "Anwendbar ab 1. Januar 2027. Nach Nummer 7 gilt die Vorschrift ab dem Tag nach ihrer Veröffentlichung. Das Haushaltsgesetz 2027/2028 wurde bereits am 21. Dezember 2026 verkündet."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "vwv-haushaltsvollzug-2027-2028",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-stanzo-2026-102-veroeffentlichung",
+      "title": "Änderung der Anlagerichtlinien Versorgungsfonds Ost veröffentlicht",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2026-12-31",
+      "summary": "Trennt den Nachweis der Versorgungspauschalen und ihrer Erträge vom Altvermögen. Bis Ende 2035 sind nur Erstattungen nach § 6 Absatz 6 bis 8 des Versorgungsfondsgesetzes Ost aus dem Altvermögen zulässig.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-102",
+          "locator": "S. 2–3",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-rohstoffwirtschaft-generationenfonds",
+        "inst-sek-finanzen"
+      ],
+      "tags": [
+        "Haushalt"
+      ],
+      "notes": [
+        "Anwendbar ab 1. Januar 2027. Abschnitt II bestimmt den Tag nach der Veröffentlichung. Das Rücklagen- und Fondsneuordnungsgesetz und das für Erstattungen erforderliche Haushaltsgesetz wurden am 21. Dezember 2026 verkündet."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "aenderung-anlagerichtlinien-versorgungsfonds-ost",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-stanzo-2026-103-veroeffentlichung",
+      "title": "FRL Humanitäre Hilfe Kuba veröffentlicht",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2026-12-31",
+      "summary": "Regelt Zuschüsse an gemeinnützige Träger für die Versorgung der Zivilbevölkerung in Kuba. Die Richtlinie unterscheidet laufende Hilfe und Investitionen und verlangt Nachweise bis zur Empfangsstelle.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-103",
+          "locator": "S. 2–8",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-solidaritaet-mit-kuba-2026",
+        "inst-sek-voelkerfreundschaft"
+      ],
+      "tags": [
+        "Kuba"
+      ],
+      "notes": [
+        "Nummer 9 lässt die Abwicklung bewilligter Vorhaben über den 31. Dezember 2027 hinaus zu. Die Antragsannahme beginnt erst mit Bekanntgabe der Mittelfreigabe im Staatsportal und endet am 30. September 2027."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "frl-humanitaere-hilfe-kuba",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-stanzo-2026-104-veroeffentlichung",
+      "title": "FRL Partnerschaften Kuba veröffentlicht",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2026-12-31",
+      "summary": "Bestimmt, welche gemeinsamen Projekte ostdeutscher und kubanischer Einrichtungen der Solidaritätsfonds unterstützen kann. Vor jedem Aufruf empfiehlt der Landesbeirat für Völkerfreundschaft die Förderschwerpunkte.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-104",
+          "locator": "S. 2–5",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-solidaritaet-mit-kuba-2026",
+        "inst-sek-voelkerfreundschaft"
+      ],
+      "tags": [
+        "Kuba"
+      ],
+      "notes": [
+        "Die Antragsfrist endet am 1. März des Förderjahres, frühestens sechs Wochen nach dem jährlichen Aufruf. Nummer 9 erhält die Regeln zur Abwicklung bewilligter Vorhaben über das Laufzeitende hinaus."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "frl-partnerschaften-kuba",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-stanzo-2026-105-veroeffentlichung",
+      "title": "Richtlinie Kuba-Stipendium veröffentlicht",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2026-12-31",
+      "summary": "Regelt dreimonatige Studien-, Forschungs- und Fortbildungsaufenthalte für Studierende, Forschende und medizinische Fachkräfte aus Kuba. Gasteinrichtungen entscheiden über die akademische Aufnahme.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-105",
+          "locator": "S. 2–5",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-solidaritaet-mit-kuba-2026",
+        "inst-sek-voelkerfreundschaft"
+      ],
+      "tags": [
+        "Kuba"
+      ],
+      "notes": [
+        "Der Aufruf setzt die Mittelfreigabe und bestätigte Plätze voraus. Die Frist endet am 30. April des Förderjahres, frühestens sechs Wochen nach dem Aufruf. Nummer 9 erhält die Abwicklung bewilligter Stipendien über den 31. Dezember 2028 hinaus."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "richtlinie-kuba-stipendium",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-stanzo-2026-106-veroeffentlichung",
+      "title": "Verwaltungsvereinbarung zur Koordinierung der Kuba-Hilfe veröffentlicht",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2026-12-31",
+      "summary": "Die Bekanntmachung gibt die am 30. Dezember in Dresden unterzeichnete Vereinbarung mit acht Paragraphen wieder. Der Beginn am Folgetag ergibt sich aus § 8 Absatz 1 unabhängig von der Veröffentlichung.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-106",
+          "locator": "S. 2–6",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-solidaritaet-mit-kuba-2026",
+        "inst-sek-voelkerfreundschaft"
+      ],
+      "tags": [
+        "Kuba"
+      ],
+      "notes": [
+        "Laufzeit vorbehaltlich Kündigung bis Ende 2027. § 8 Absatz 2 erhält Abwicklung, Nachweise, Prüfung, Rückabwicklung und Vertraulichkeit."
       ],
       "normRefs": []
     }
