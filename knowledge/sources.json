@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-30",
   "sources": [
     {
       "id": "source-stanzo-2026-02",
@@ -5700,6 +5700,32 @@
         "government"
       ],
       "notes": "Büro des Staatspräsidenten, PM 28.12.2026/17. S. 1–2. Lesefassung in content/presse/mitteilungen/kuba-spendenaufruf.json."
+    },
+    {
+      "id": "source-pm-30122026-18",
+      "type": "official-document",
+      "path": "public/assets/presse/PM-30122026-18.pdf",
+      "sha256": "183d74d97b54628f8ec7e6f660d702cc0bd884c92e043f2f7375afde8c7b32dc",
+      "title": "Ostdeutschland und Bayern-Württemberg vereinbaren gemeinsame Kuba-Hilfe",
+      "date": "2026-12-30",
+      "status": "primary",
+      "scope": [
+        "government"
+      ],
+      "notes": "PM 18, S. 1. Lesefassung in content/presse/mitteilungen/ostdeutschland-und-bayern-wuerttemberg-vereinbaren-kuba-hilfe.json."
+    },
+    {
+      "id": "source-gemeinsame-erklaerung-kuba",
+      "type": "official-document",
+      "path": "public/assets/presse/Gemeinsame_Erklaerung_Kuba.pdf",
+      "sha256": "de926b1d233eb40b6d79364de95ec1d7275e5be1f02b3ca5d86db4f421be06ff",
+      "title": "Gemeinsame Erklärung zur humanitären Hilfe für die Bevölkerung Kubas",
+      "date": "2026-12-30",
+      "status": "primary",
+      "scope": [
+        "government"
+      ],
+      "notes": "Gemeinsame Erklärung, S. 1. Lesefassung in content/presse/mitteilungen/gemeinsame-erklaerung-zur-kuba-hilfe.json."
     }
   ]
 }

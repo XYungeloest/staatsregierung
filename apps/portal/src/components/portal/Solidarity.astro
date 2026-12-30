@@ -8,25 +8,32 @@ interface Props {
   band: SolidarityBand;
   variant: 'home' | 'topic' | 'bar';
   lead?: string;
+  agreement?: SolidarityBand['agreement'];
 }
 
-const { band, variant, lead } = Astro.props;
+const { band, variant, lead, agreement } = Astro.props;
 const topic = getTopicUrl(band.topicSlug);
 const letter = getPressReleaseUrl(band.letterSlug);
 const home = variant === 'home';
-const lastSpace = band.title.lastIndexOf(' ') + 1;
+const declaration = agreement && getPressReleaseUrl(agreement.declarationSlug);
+const headline = variant === 'bar' && agreement ? agreement.headline : band.title;
+const lastSpace = headline.lastIndexOf(' ') + 1;
+const date = agreement?.signed ?? band.validFrom;
 ---
 {variant === 'bar' ? (
   <div class="solidarity-bar" data-nosnippet>
     <div class="container solidarity-bar__inner">
       <a class="solidarity-bar__topic" href={topic}>
         <img src="/images/flagge-kuba.svg" width="48" height="24" alt="" />
-        <span>{band.title.slice(0, lastSpace)}<span class="with-arrow">{band.title.slice(lastSpace)}<PortalIcon name="arrow" /></span></span>
+        <span>{headline.slice(0, lastSpace)}<span class="with-arrow">{headline.slice(lastSpace)}<PortalIcon name="arrow" /></span></span>
       </a>
-      <a href={`${topic}#helfen`} aria-label="Wie Sie helfen können">
+      {agreement && <span class="solidarity-bar__summary">{agreement.summary}</span>}
+      {declaration && declaration !== Astro.url.pathname &&
+        <a class="solidarity-bar__declaration" href={declaration}>Zur Erklärung</a>}
+      <a class:list={{ 'solidarity-bar__help': declaration && declaration !== Astro.url.pathname }} href={`${topic}#helfen`} aria-label="Wie Sie helfen können">
         <span class="long-label">Wie Sie helfen können</span><span class="short-label">Helfen</span>
       </a>
-      {Astro.url.pathname !== letter && <a class="solidarity-bar__letter" href={`${letter}#deutsch`}>Offener Brief</a>}
+      {!agreement && Astro.url.pathname !== letter && <a class="solidarity-bar__letter" href={`${letter}#deutsch`}>Offener Brief</a>}
     </div>
   </div>
 ) : (
@@ -35,19 +42,22 @@ const lastSpace = band.title.lastIndexOf(' ') + 1;
     <div class:list={['solidarity__inner', home && 'container']}>
       <p class="solidarity__date">
         {home ? 'Staatsrat' : 'Internationale Zusammenarbeit'}<span aria-hidden="true"> · </span>
-        <time datetime={band.validFrom}>
-          <span class="date-long">{siteConfig.date.formatLong(band.validFrom)}</span>
-          <span class="date-short">{band.validFrom.split('-').reverse().join('.')}</span>
+        <time datetime={date}>
+          <span class="date-long">{siteConfig.date.formatLong(date)}</span>
+          <span class="date-short">{date.split('-').reverse().join('.')}</span>
         </time>
       </p>
       <h1 id="solidarity-title">{home ? (
-        <a href={topic}>{band.title.slice(0, lastSpace)}<span class="with-arrow">{band.title.slice(lastSpace)}<PortalIcon name="arrow" /></span></a>
+        <a href={topic}>{headline.slice(0, lastSpace)}<span class="with-arrow">{headline.slice(lastSpace)}<PortalIcon name="arrow" /></span></a>
       ) : band.title}</h1>
-      <p class="solidarity__intro">{lead ?? band.intro}</p>
+      <p class="solidarity__intro">{home ? agreement?.intro ?? band.intro : agreement ? lead : band.intro}</p>
       <div class="solidarity__actions">
-        <a class="solidarity__primary" href={home ? `${topic}#helfen` : '#helfen'}>Wie Sie helfen können</a>
-        <a href={`${letter}#deutsch`}>Offenen Brief lesen</a>
-        <a href={`${letter}#espanol`} lang="es">Carta abierta en español</a>
+        {declaration && <a class="solidarity__primary" href={declaration}>Gemeinsame Erklärung lesen</a>}
+        <a class:list={{ solidarity__primary: !declaration }} href={home ? `${topic}#helfen` : '#helfen'}>Wie Sie helfen können</a>
+        {!declaration && <>
+          <a href={`${letter}#deutsch`}>Offenen Brief lesen</a>
+          <a href={`${letter}#espanol`} lang="es">Carta abierta en español</a>
+        </>}
       </div>
       <img src="/images/flagge-kuba.svg" alt="" width="600" height="300" />
     </div>
@@ -103,6 +113,16 @@ const lastSpace = band.title.lastIndexOf(' ') + 1;
   .solidarity-bar a:focus-visible { outline-offset: 2px; }
   .solidarity-bar__topic { margin-right: auto; gap: .75rem; }
   .solidarity-bar__topic img { flex: none; }
+  .solidarity-bar__summary { margin-right: auto; color: #d3e6fb; }
+  .solidarity-bar__topic:has(+ .solidarity-bar__summary) { margin-right: 0; }
+  .solidarity-bar a { overflow-wrap: anywhere; min-width: 0; }
+  @media (max-width: 78rem) {
+    .solidarity-bar__summary { display: none; }
+    .solidarity-bar__topic:has(+ .solidarity-bar__summary) { margin-right: auto; }
+  }
+  @media (max-width: 42rem) {
+    .solidarity-bar a.solidarity-bar__help { display: none; }
+  }
   .short-label { display: none; }
   @media (max-width: 56rem) {
     .solidarity__inner { grid-template-columns: minmax(0, 1fr) clamp(72px, 24vw, 10rem); gap: var(--space-3); }
@@ -124,6 +144,13 @@ const lastSpace = band.title.lastIndexOf(' ') + 1;
     .solidarity-bar__inner { column-gap: .75rem; }
     .solidarity-bar__topic { gap: .5rem; }
     .solidarity-bar__topic img { width: 36px; height: 18px; }
+  }
+  @media (max-width: 24rem) {
+    .solidarity-bar__inner { column-gap: .5rem; }
+    .solidarity-bar__topic img { width: 30px; height: 15px; }
+    .solidarity-bar__topic { gap: .35rem; }
+    .solidarity__inner { gap: .5rem; padding-block: .875rem; }
+    .solidarity__intro { line-height: 1.4; }
   }
   @media print {
     .solidarity-bar, .solidarity__actions, .solidarity img, .solidarity__date, .with-arrow :global(svg),

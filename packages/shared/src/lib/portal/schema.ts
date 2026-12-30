@@ -232,6 +232,8 @@ export interface Themenseite {
 export interface Pressemitteilung {
   simulationContext?: SimulationContext;
   breadcrumbLabel?: string;
+  documentHeader?: string;
+  bodyHeadings?: string[];
   originalPdf?: { href: string; pages: number; bytes: number; sha256: string };
   spanish?: { dateline: string; title: string; body: string[] };
   slug: string;
@@ -332,6 +334,15 @@ export interface HomeContent {
   solidarity?: {
     topicSlug: string;
     letterSlug: string;
+    agreement?: {
+      signed: string;
+      effective: string;
+      until: string;
+      declarationSlug: string;
+      headline: string;
+      summary: string;
+      intro: string;
+    };
     title: string;
     intro: string;
     validFrom: string;
@@ -1073,6 +1084,10 @@ export function parsePressemitteilung(value: unknown, path: string): Pressemitte
   const entry = expectRecord(value, path);
   const spanish = parseOptionalRecord(entry.spanish, `${path}.spanish`);
   const body = expectStringArray(entry.body, `${path}.body`);
+  const bodyHeadings = entry.bodyHeadings == null ? undefined : expectStringArray(entry.bodyHeadings, `${path}.bodyHeadings`);
+  if (bodyHeadings?.some((heading) => body.filter((line) => line === heading).length !== 1)) {
+    throw new PortalContentValidationError(`${path}.bodyHeadings: Überschrift muss im Wortlaut genau einmal vorkommen`);
+  }
   const translation = spanish && expectStringArray(spanish.body, `${path}.spanish.body`);
   if (!body.length || translation?.length === 0) {
     throw new PortalContentValidationError(`${path}: Jede Sprachfassung braucht einen Wortlaut`);
@@ -1081,6 +1096,8 @@ export function parsePressemitteilung(value: unknown, path: string): Pressemitte
   return {
     simulationContext: parseSimulationContext(entry.simulationContext, `${path}.simulationContext`),
     breadcrumbLabel: expectOptionalString(entry.breadcrumbLabel, `${path}.breadcrumbLabel`),
+    documentHeader: expectOptionalString(entry.documentHeader, `${path}.documentHeader`),
+    bodyHeadings,
     originalPdf: parsePressPdf(entry.originalPdf, `${path}.originalPdf`),
     spanish: spanish && translation ? {
       title: expectString(spanish.title, `${path}.spanish.title`),
@@ -1297,7 +1314,21 @@ export function parseHomeContent(value: unknown, path = 'content/portal/home.jso
     }
   }
   const band = parseOptionalRecord(entry.solidarity, `${path}.solidarity`);
+  const update = parseOptionalRecord(band?.agreement, `${path}.solidarity.agreement`);
+  const agreement = update && {
+    signed: expectDate(update.signed, `${path}.solidarity.agreement.signed`),
+    effective: expectDate(update.effective, `${path}.solidarity.agreement.effective`),
+    until: expectDate(update.until, `${path}.solidarity.agreement.until`),
+    declarationSlug: expectSlug(update.declarationSlug, `${path}.solidarity.agreement.declarationSlug`),
+    headline: expectString(update.headline, `${path}.solidarity.agreement.headline`),
+    summary: expectString(update.summary, `${path}.solidarity.agreement.summary`),
+    intro: expectString(update.intro, `${path}.solidarity.agreement.intro`),
+  };
+  if (agreement && (agreement.signed > agreement.effective || agreement.effective > agreement.until)) {
+    throw new PortalContentValidationError(`${path}.solidarity.agreement: Reihenfolge der Daten ungültig`);
+  }
   const solidarity = band && {
+    ...(agreement && { agreement }),
     topicSlug: expectSlug(band.topicSlug, `${path}.solidarity.topicSlug`),
     letterSlug: expectSlug(band.letterSlug, `${path}.solidarity.letterSlug`),
     title: expectString(band.title, `${path}.solidarity.title`),

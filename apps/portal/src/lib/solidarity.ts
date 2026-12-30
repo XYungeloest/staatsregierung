@@ -11,7 +11,14 @@ export function solidarityForPage(band: HomeContent['solidarity'], referenceDate
   const active = activeSolidarity(band, referenceDate);
   if (!active) return undefined;
   const variant = pathname === getHomeUrl() ? 'home' : pathname === getTopicUrl(active.topicSlug) ? 'topic' : 'bar';
-  return { band: active, variant } as const;
+  const agreement = active.agreement && referenceDate >= active.agreement.signed ? active.agreement : undefined;
+  return { band: active, variant, agreement } as const;
+}
+
+export function agreementStatus(agreement: NonNullable<SolidarityBand['agreement']>, date: string) {
+  if (date < agreement.signed) return undefined;
+  if (date < agreement.effective) return 'signed';
+  return date <= agreement.until ? 'effective' : 'ended';
 }
 
 export function flagDates(dates: ThemenDatum[]) {

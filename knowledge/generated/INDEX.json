@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28",
-  "editorialAsOf": "2026-12-28",
-  "count": 3336,
+  "generatedAt": "2026-12-30",
+  "editorialAsOf": "2026-12-30",
+  "count": 3339,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -1558,6 +1558,20 @@
       ],
       "validFrom": "2026-12-28",
       "validTo": "2026-12-28",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-kuba-unterzeichnung-2026",
+      "title": "Ostdeutschland und Bayern-Württemberg vereinbaren Kuba-Hilfe",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba",
+        "Bayern-Württemberg",
+        "Humanitäre Hilfe"
+      ],
+      "validFrom": "2026-12-30",
+      "validTo": "2026-12-30",
       "target": "knowledge/timeline.json"
     },
     {
@@ -47840,6 +47854,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-gemeinsame-erklaerung-kuba",
+      "title": "Gemeinsame Erklärung zur humanitären Hilfe für die Bevölkerung Kubas",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-30",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-geschichte",
       "title": "Geschichte und Erinnerungspolitik",
       "type": "source",
@@ -49999,6 +50025,18 @@
         "government"
       ],
       "validFrom": "2026-12-28",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-pm-30122026-18",
+      "title": "Ostdeutschland und Bayern-Württemberg vereinbaren gemeinsame Kuba-Hilfe",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-30",
       "validTo": null,
       "target": "knowledge/sources.json"
     },

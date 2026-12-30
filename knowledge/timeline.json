@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-30",
   "events": [
     {
       "id": "event-off-holdings-succession-2026",
@@ -7310,6 +7310,40 @@
           "versionId": "2026-12-29"
         }
       ]
+    },
+    {
+      "id": "event-kuba-unterzeichnung-2026",
+      "title": "Ostdeutschland und Bayern-Württemberg vereinbaren Kuba-Hilfe",
+      "status": "confirmed-primary",
+      "date": "2026-12-30",
+      "asOf": "2026-12-30",
+      "summary": "Dr. Karl Honecker und Marcus För unterzeichneten am 30. Dezember in Dresden eine Gemeinsame Erklärung und eine Verwaltungsvereinbarung. Der gemeinsame Planungsrahmen für humanitäre Hilfe beträgt höchstens 20 Millionen Euro, je Land bis zu zehn Millionen. Beide Länder entscheiden selbst über ihre Mittel.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-pm-30122026-18",
+          "locator": "PM 18, S. 1",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-gemeinsame-erklaerung-kuba",
+          "locator": "Gemeinsame Erklärung, S. 1",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-solidaritaet-mit-kuba-2026",
+        "inst-staatspraesident",
+        "inst-sek-voelkerfreundschaft"
+      ],
+      "tags": [
+        "Kuba",
+        "Bayern-Württemberg",
+        "Humanitäre Hilfe"
+      ],
+      "notes": [
+        "Die Erklärung hält die politischen Ziele fest. Die PM kündigt die Wirksamkeit der Vereinbarung für den Folgetag an."
+      ],
+      "normRefs": []
     }
   ]
 }

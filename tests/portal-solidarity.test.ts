@@ -6,7 +6,7 @@ import { getHomeUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { normalizeSearchValue, pressCountLabel } from '@ostrecht/shared/lib/portal/search-text.ts';
 import { currentLawStatements } from '../apps/portal/src/lib/project-status.ts';
 import { sharePreview } from '../apps/portal/src/lib/share-preview.ts';
-import { activeSolidarity, flagDates, flagPeriod, solidarityForPage } from '../apps/portal/src/lib/solidarity.ts';
+import { activeSolidarity, agreementStatus, flagDates, flagPeriod, solidarityForPage } from '../apps/portal/src/lib/solidarity.ts';
 
 const band = {
   topicSlug: 'schwerpunkt', letterSlug: 'brief', title: 'Thema', intro: 'Mehr dazu',
@@ -56,6 +56,23 @@ test('Je nach Route erscheint genau eine Aktion, nach dem letzten Tag keine', ()
     assert.equal(solidarityForPage(band, band.validUntil, url)?.variant, variant);
     assert.equal(solidarityForPage(band, '2031-01-04', url), undefined);
   }
+});
+
+test('Unterzeichnung, Wirksamkeit und Ende der Vereinbarung sind unabhängig vom Aktionsband', () => {
+  const agreement = { signed: '2031-01-01', effective: '2031-01-02', until: '2031-12-31',
+    declarationSlug: 'erklaerung', headline: 'Titel', summary: 'Kurz', intro: 'Lang' };
+  const page = (date: string) => solidarityForPage({ ...band, agreement }, date, '/');
+  assert.equal(page(band.validFrom)?.agreement, undefined);
+  assert.equal(agreementStatus(agreement, band.validFrom), undefined);
+  assert.equal(page(agreement.signed)?.agreement, agreement);
+  assert.equal(agreementStatus(agreement, agreement.signed), 'signed');
+  assert.equal(agreementStatus(agreement, agreement.effective), 'effective');
+  assert.equal(page(agreement.until), undefined);
+  assert.equal(agreementStatus(agreement, agreement.until), 'effective');
+  assert.equal(agreementStatus(agreement, '2032-01-01'), 'ended');
+  assert.throws(() => parseHomeContent({
+    hero: { eyebrow: 'A', title: 'B', lead: 'C', image: '/bild.jpg', imageAlt: 'Bild', searchLabel: 'Suche', searchPlaceholder: 'Suchen' },
+    portalAccesses: [], importantItems: [], solidarity: { ...band, agreement: { ...agreement, until: agreement.signed } } }), /Reihenfolge/);
 });
 
 test('Laufende Zeiträume, nächster Termin und Geltung sind unabhängig', () => {

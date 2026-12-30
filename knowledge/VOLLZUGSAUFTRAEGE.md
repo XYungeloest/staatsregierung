@@ -1,6 +1,6 @@
 # Vollzugsaufträge
 
-Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
+Rechtsstand 2026-12-30. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
@@ -87,7 +87,7 @@ Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 73, Nummer 4 Absatz 2 — Anpassungsbedarf der Anlagerichtlinien nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen und das Ergebnis dokumentieren. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
 - **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 80, Abschnitt V Absatz 2 Satz 2 — Vereinbarkeit des Anlageauftrags mit den gesetzlichen Bindungen und den zulässigen Festlegungen des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
 - **2027-03-24** · Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr, Artikel 2 Absatz 4 i. V. m. Absatz 3 — Abschluss der Aufgabenübernahme der bestehenden ÖPNV-Strukturen durch den Ostdeutschen Verkehrsverbund. (offen)
-- **2027-03-29** · InterflugVollzVO, § 6 Absatz 1 und 2 — Bereitschafts- und Stationierungskonzept erstellen und dem für Mobilität zuständigen Staatssekretariat vorlegen. (offen · wirksam ab 2026-12-29)
+- **2027-03-29** · InterflugVollzVO, § 6 Absatz 1 und 2 — Bereitschafts- und Stationierungskonzept erstellen und dem für Mobilität zuständigen Staatssekretariat vorlegen. (offen)
 - **2027-03-31** · OGVBl. 2026 Nr. 99, Artikel 5 Abs. 2, PDF S. 4 — Alte Maßnahmen der Staatsschutzkommission zur Prüfung vorlegen und nötige neue Anordnung einholen oder Maßnahme beenden. (offen · wirksam ab 2027-01-01) Auslöser: Vor Inkrafttreten des Staatsschutz- und Nachrichtendienstgesetzes rechtmäßig begonnene Maßnahme, die nach neuem § 5 Abs. 4 einer Anordnung bedarf.
 - **2027-03-31** · OGVBl. 2026 Nr. 100, Artikel 8 Absatz 3 — Sämtliche bestehenden Beamtenfunktionen auf ihre Notwendigkeit nach § 3a prüfen und dem Staatsrat das Ergebnis vorlegen. (teilweise · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 - **2027-03-31** · StAnzO. 2026 Nr. 81, § 7 — Ersten Jahresbericht nach dem Polizeibeschwerdestellengesetz bis zum 31. März 2027 der Volkskammer vorlegen und veröffentlichen; zeitliche Grenzen der Statistik und der Meldepflicht gesondert ausweisen. (offen) Auslöser: Geltung ab 17. Dezember 2026; § 17 Absatz 1 PolBeschStG seit 1. Dezember 2026.

@@ -2,7 +2,7 @@
 
 > Diese Datei ist ein generierter Überblick. Für rechtliche Detailfragen sind die verknüpften Primärquellen und Normfassungen maßgeblich.
 
-**Redaktioneller Stand:** 2026-12-28
+**Redaktioneller Stand:** 2026-12-30
 
 ## Quellenregeln
 
@@ -129,6 +129,7 @@ Alle Fristen, Bedingungen und Einzelnachweise: [Vollzugsaufträge](../VOLLZUGSAU
 
 ## Wichtigste historische Ereignisse
 
+- **2026-12-30: Ostdeutschland und Bayern-Württemberg vereinbaren Kuba-Hilfe.** Dr. Karl Honecker und Marcus För unterzeichneten am 30. Dezember in Dresden eine Gemeinsame Erklärung und eine Verwaltungsvereinbarung. Der gemeinsame Planungsrahmen für humanitäre Hilfe beträgt höchstens 20 Millionen Euro, je Land bis zu zehn Millionen. Beide Länder entscheiden selbst über ihre Mittel.
 - **2026-12-28: Sondersitzung des Staatsrates und offener Brief an Kuba.** In der Sondersitzung am 28. Dezember verurteilte der Staatsrat den militärischen Angriff der USA auf Kuba und beschloss die Vorbereitung humanitärer Hilfe. Er fordert von der Bundesregierung eine Verurteilung und den Einsatz für eine friedliche Beilegung bei den Vereinten Nationen. Ein Entschließungsantrag im Bundesrat ist angekündigt. Der Staatspräsident veröffentlichte einen offenen Brief in zwei Sprachen und einen freiwilligen Spendenaufruf für die medizinische Versorgung.
 - **2026-12-28: Interflug-Vollziehungsverordnung verkündet.** Die am 28. Dezember verkündete Interflug-Vollziehungsverordnung gilt ab 29. Dezember 2026. Sie regelt den öffentlichen Spezialflug nach § 22 Absatz 1 Nummer 1 bis 7 InterflugG. Hauptbetriebsbasis ist der Flughafen Leipzig/Halle in Schkeuditz. Der Sitz bleibt in Schönefeld. Die Standortbestimmung erteilt keine Nutzungsgenehmigung und ordnet keinen Flug nach Kuba an.
 - **2026-12-28: Bekanntgabe der Anordnung zur Sonderbeflaggung für Kuba.** Der Staatsrat für Frieden ordnete die zusätzliche Beflaggung der Dienstgebäude des Staatsrates und des Büros des Staatspräsidenten an. Wirksam mit Bekanntgabe am 28. Dezember, Setzen vom 29. Dezember 2026 bis einschließlich 29. Januar 2027 bei Tagesanbruch, frühestens um 7 Uhr, vor der Bundesflagge. Ständige Beflaggung unverändert, keine Trauerbeflaggung.
@@ -138,7 +139,6 @@ Alle Fristen, Bedingungen und Einzelnachweise: [Vollzugsaufträge](../VOLLZUGSAU
 - **2026-12-22: Berichtigung verschiedener Veröffentlichungen im Staatsanzeiger.** 14 Ziffern berichtigen die Ausgaben 4, 6, 10, 11, 12, 13, 14, 17, 21, 31, 39, 50, 61, 66, 70 und 72 des Staatsanzeigers 2026 ohne neue Geltungszeiträume.
 - **2026-12-21: Berichtigung von Schreibfehlern und Datumsangaben – Verkündung.** Berichtigt Schreibweisen, Jahreszahlen, die Nummer der SERO-Ausgabe und einzelne Änderungsbefehle in 23 Punkten. Die amtliche Berichtigung betrifft die ursprünglichen Fassungen und begründet keinen neuen Geltungszeitraum.
 - **2026-12-21: Berichtigung von Verweisungen und Fundstellen – Verkündung.** Stellt Verweisungen und Fundstellen unter anderem im Nahverkehrs-, Kommunal-, Hoheitszeichen- und Dienstrecht in neun Punkten richtig. Die amtliche Berichtigung betrifft die ursprünglichen Fassungen und begründet keinen neuen Geltungszeitraum.
-- **2026-12-17: Staatsrat bringt den Doppelhaushalt 2027/2028 und den ersten Gesellschafts- und Wirtschaftsplan ein.** Der Staatsrat hat am 17. Dezember 2026 das Haushaltsgesetz, das Haushaltsbegleitgesetz, die Neuordnung der Rücklagen und Fonds, das Gesellschafts- und Wirtschaftsplangesetz sowie das Dienstrechtliche Begleitgesetz als Drucksachen 08/49 bis 08/53 eingebracht. Drucksache 08/54 unterrichtet über den Finanzplan bis 2031 und die Finanzwirtschaft.
 
 ## Laufende Verfahren und Abhängigkeiten
 

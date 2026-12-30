@@ -16,7 +16,7 @@ import TopicModule from '../../components/portal/TopicModule.astro';
 import DonationNotice from '../../components/portal/DonationNotice.astro';
 import { sharePreview } from '../../lib/share-preview.ts';
 import Solidarity from '../../components/portal/Solidarity.astro';
-import { solidarityForPage, flagDates, flagPeriod } from '../../lib/solidarity.ts';
+import { agreementStatus, solidarityForPage, flagDates, flagPeriod } from '../../lib/solidarity.ts';
 import { getLawUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import ThemaHaushalt from '../../components/haushalt/ThemaHaushalt.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
@@ -119,6 +119,8 @@ const application = topic?.application ? applications[topic.application] : undef
 const Background = application ? 'details' : 'div';
 const { solidarity } = await loadHomeContent();
 const focus = solidarity?.topicSlug === topic?.slug ? solidarity : undefined;
+const agreement = focus?.agreement;
+const agreementPhase = agreement && agreementStatus(agreement, PORTAL_REFERENCE_DATE);
 const solidarityPage = solidarityForPage(focus, PORTAL_REFERENCE_DATE, Astro.url.pathname);
 const period = flagDates(topic.keyDates);
 const heading = focus ? 'Themendossier' : pageType === 'dossier' ? 'Reformdossier' : 'Politik & Vorhaben';
@@ -163,7 +165,16 @@ const dossierLinks = [
     {pageType === 'dossier' && <SectionNavigation collapsible label="In diesem Dossier" variant="topics" items={dossierLinks} />}
     {topic.modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
       hasLegalGroup={legalReferences.some((entry) => entry.group === module.id)}>
-      <Fragment slot="before-items">{topic.simulationContext === 'donations' && module.id === 'helfen' && <DonationNotice />}</Fragment>
+      <Fragment slot="before-items">
+        {topic.simulationContext === 'donations' && module.id === 'helfen' && <DonationNotice />}
+        {module.id === 'vereinbarung' && agreement && agreementPhase && <p>
+          {agreementPhase === 'signed' && `Die Verwaltungsvereinbarung tritt am ${siteConfig.date.formatLong(agreement.effective)} in Kraft.`}
+          {agreementPhase === 'effective' && `Die Verwaltungsvereinbarung gilt seit dem ${siteConfig.date.formatLong(agreement.effective)}.`}
+          {agreementPhase === 'ended' ? `Die vereinbarte Laufzeit endete am ${siteConfig.date.formatLong(agreement.until)}.` :
+            ` Die Laufzeit endet vorbehaltlich einer Kündigung am ${siteConfig.date.formatLong(agreement.until)}.`}
+          {' '}Die Regeln zur Abwicklung, zu Nachweisen, Prüfung, Rückabwicklung und Vertraulichkeit gelten darüber hinaus.
+        </p>}
+      </Fragment>
       {focus && module.id === 'brief' && <p lang="es">El presidente del Estado ofrece ayuda a los hospitales de Cuba. <a class="inline-link" href={`${getPressReleaseUrl(focus.letterSlug)}#espanol`}>Leer la carta abierta en español</a></p>}
       {period?.endDate && module.id === period.moduleId && <p>{flagPeriod(PORTAL_REFERENCE_DATE, period.date, period.endDate)}</p>}
       {focus && legalReferences.filter((entry) => entry.group === module.id).slice(0, 1)
