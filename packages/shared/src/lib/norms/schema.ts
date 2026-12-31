@@ -245,6 +245,8 @@ export interface NormBodyBlock {
   level?: number;
   listId?: string;
   numberingStyle?: string;
+  /** Hervorgehobener Beginn des Eintragstextes ohne dessen Nummer. */
+  strongPrefix?: string;
   scope?: TableHeaderScope;
   rowspan?: number;
   colspan?: number;
@@ -669,6 +671,10 @@ function parseBodyBlock(value: unknown, path: string): NormBodyBlock {
     object.children === undefined ? undefined : parseBodyBlocks(object.children, `${path}.children`);
   const level = expectOptionalInteger(object.level, `${path}.level`);
   const listId = expectOptionalString(object.listId, `${path}.listId`);
+  const strongPrefix = expectOptionalString(object.strongPrefix, `${path}.strongPrefix`);
+  if (strongPrefix !== undefined && (type !== 'item' || !text?.startsWith(strongPrefix + ' '))) {
+    throw new Error(`${path}.strongPrefix muss der wörtliche Beginn eines Listeneintrags sein.`);
+  }
   const numberingStyle = expectOptionalString(object.numberingStyle, `${path}.numberingStyle`);
   const scope = object.scope === undefined
     ? undefined
@@ -750,6 +756,7 @@ function parseBodyBlock(value: unknown, path: string): NormBodyBlock {
     level,
     listId,
     numberingStyle,
+    ...(strongPrefix ? { strongPrefix } : {}),
     scope,
     rowspan,
     colspan,

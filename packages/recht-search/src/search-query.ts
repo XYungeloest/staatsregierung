@@ -1242,13 +1242,16 @@ export function findDocumentaryHit(publications: SearchPublication[], query: str
   const phrase = normalizeSearchText(query);
   if (phrase.length < 3 || /^(?:die|der|das|den|dem|des|und|fur|mit|von|vom|zum|zur|aus|bei|auf|ist)$/u.test(phrase) ||
     /(?:^|\s)-\S/u.test(query) || publicationReferences(query).length) return;
+  const terms = phrase.split(' ');
   const forms = [phrase];
   // Eigennamen stehen im amtlichen Titel häufig nur im Genitiv.
   if (/^[a-z]{4,}$/u.test(phrase) && !phrase.endsWith('s')) forms.push(phrase + 's');
   for (const publication of publications) {
-    const entry = publication.documents?.find(({ text }) => {
-      const normalized = ' ' + normalizeSearchText(text) + ' ';
-      return forms.some((form) => normalized.includes(' ' + form + ' '));
+    const entry = publication.documents?.find(({ title, text }) => {
+      const normalized = ' ' + normalizeSearchText(title + ' ' + text) + ' ';
+      if (terms.length === 1) return forms.some((form) => normalized.includes(' ' + form + ' '));
+      // Wortabstand und Bindestriche sind frei, Wortgrenzen und Dokumentgrenzen nicht.
+      return terms.every((term) => normalized.includes(' ' + term + ' '));
     });
     if (entry) return { ...publication, title: entry.title, url: `${publication.url}#${entry.id}` };
   }

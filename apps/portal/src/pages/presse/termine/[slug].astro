@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
-import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { loadEvents, loadTopics, loadPressReleases } from '@ostrecht/shared/lib/portal/content.ts';
 import { loadNormMeta } from '@ostrecht/shared/lib/norms/loader.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
 import { loadLegislativeProcedures } from '@ostrecht/shared/lib/portal/legislation.ts';
-import { isPast, splitEventsByDate } from '@ostrecht/shared/lib/portal/dates.ts';
+import { formatEventDate, isPast, splitEventsByDate } from '@ostrecht/shared/lib/portal/dates.ts';
 import { buildEventJsonLd } from '@ostrecht/shared/lib/seo/index.ts';
 import {
   getEventIndexUrl, getPressReleaseUrl,
@@ -85,7 +84,7 @@ const relatedLegislation = event.relatedLegislationSlugs?.length
         <p class="eyebrow">Termin</p>
         <h1>{event.title}</h1>
         <p class="lead">{event.teaser}</p>
-        <p class="detail-line"><time datetime={event.date}>{siteConfig.date.formatLong(event.date)}</time> · {event.location}</p>
+        <p class="detail-line"><time datetime={event.date}>{formatEventDate(event.date)}</time> · {event.location}</p>
         {isArchivedEvent ? <p class="status-badge status-badge--amber">Vergangener Termin</p> : null}
       </section>
 
@@ -141,7 +140,7 @@ const relatedLegislation = event.relatedLegislationSlugs?.length
           <dl class="meta-list">
             <div>
               <dt>Datum</dt>
-              <dd><time datetime={event.date}>{siteConfig.date.formatLong(event.date)}</time></dd>
+              <dd><time datetime={event.date}>{formatEventDate(event.date)}</time></dd>
             </div>
             <div>
               <dt>Ort</dt>
@@ -166,7 +165,7 @@ const relatedLegislation = event.relatedLegislationSlugs?.length
                 {relatedEvents.map((entry) => (
                   <li class="record-list__item">
                     <strong><a class="inline-link" href={getEventUrl(entry.slug)}>{entry.title}</a></strong>
-                    <span><time datetime={entry.date}>{siteConfig.date.formatLong(entry.date)}</time></span>
+                    <span><time datetime={entry.date}>{formatEventDate(entry.date, 'short')}</time></span>
                   </li>
                 ))}
               </ul>

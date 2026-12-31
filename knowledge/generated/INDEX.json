@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31",
-  "editorialAsOf": "2026-12-31",
-  "count": 3360,
+  "generatedAt": "2027-01-01",
+  "editorialAsOf": "2027-01-01",
+  "count": 3372,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -2635,6 +2635,18 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-sprachgebrauch-2027",
+      "title": "Verbindliche Bezeichnungen in der Landesverwaltung",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Verwaltung"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-01",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-staatsreform-enacted",
       "title": "Vier Gesetze zur Großen Staatsreform werden verkündet",
       "type": "timeline-event",
@@ -2739,6 +2751,18 @@
       "aliases": [],
       "tags": [
         "Kuba"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-107",
+      "title": "Veröffentlichung der VwV Ostdeutscher Sprachgebrauch",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Verwaltung"
       ],
       "validFrom": "2026-12-31",
       "validTo": "2026-12-31",
@@ -29592,7 +29616,7 @@
       "tags": [
         "volkspolizeiorganisationsgesetz",
         "Artikel 1 § 17 Absatz 1",
-        "fristgebunden",
+        "ueberfaellig",
         "organbestellung"
       ],
       "status": "offen",
@@ -40530,6 +40554,108 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
+      "id": "mandate-stanzo-2026-107-aufsicht",
+      "type": "implementation-mandate",
+      "title": "Anwendung im Umfang fachlicher Weisungsrechte anordnen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ostdeutscher-sprachgebrauch",
+        "Ziffer I Nr. 4",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-107-beschaffung",
+      "type": "implementation-mandate",
+      "title": "Eigenschaften herstellerneutral beschreiben und die Vorgaben bei einschlägigen neuen Aufträgen verhältnismäßig einbeziehen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ostdeutscher-sprachgebrauch",
+        "Ziffer V Nr. 4 und 5",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-107-schilder",
+      "type": "implementation-mandate",
+      "title": "Vorhandene dauerhafte Schilder und Druckbestände anpassen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ostdeutscher-sprachgebrauch",
+        "Ziffer VII Nr. 3",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-06-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-107-texte",
+      "type": "implementation-mandate",
+      "title": "Neue und neu aufgelegte Texte sowie täglich wechselnde Angebote vor der Ausgabe prüfen und Abweichungen unverzüglich berichtigen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ostdeutscher-sprachgebrauch",
+        "Ziffern I, II, VI und VII Nr. 1 und 4",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-107-unternehmen",
+      "type": "implementation-mandate",
+      "title": "Beschlüsse im Rahmen der Beteiligungsrechte herbeiführen, mittelbar über die unmittelbar beteiligte Gesellschaft. Sonst Antrag stellen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ostdeutscher-sprachgebrauch",
+        "Ziffer V Nr. 1 bis 3",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-107-vorlagen",
+      "type": "implementation-mandate",
+      "title": "Digitale Vorlagen, Eingabemasken und Warenstammdaten umstellen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ostdeutscher-sprachgebrauch",
+        "Ziffer VII Nr. 2",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-01-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
       "id": "mandate-stanzo-2026-50-arbeitsbereich",
       "type": "implementation-mandate",
       "title": "Für die Verfahren nach den §§ 12 bis 16 SysGastVergG einen gesonderten Arbeitsbereich mit eigener Zeichnungsbefugnis, eigener Registratur und getrennten Zugriffsrechten einrichten und die personelle Trennung von der Beteiligungsverwaltung dokumentieren.",
@@ -47412,7 +47538,7 @@
       "target": "knowledge/sources.json"
     },
     {
-      "id": "source-constitution-current",
+      "id": "source-constitution-2026-09-12",
       "title": "Staatsverfassung, Fassung vom 12. September 2026",
       "type": "source",
       "aliases": [],
@@ -47421,6 +47547,19 @@
         "constitution"
       ],
       "validFrom": "2026-09-12",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-constitution-current",
+      "title": "Staatsverfassung, Fassung vom 1. Januar 2027",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law",
+        "constitution"
+      ],
+      "validFrom": "2027-01-01",
       "validTo": null,
       "target": "knowledge/sources.json"
     },
@@ -50244,6 +50383,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-pm-31122026-19",
+      "title": "Der Pfannkuchen bleibt ein Pfannkuchen",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-pm-50hertz-2025-12-02",
       "title": "Einigung bei 50Hertz erzielt – Ostdeutsches Netz in ostdeutsche Hand",
       "type": "source",
@@ -50614,6 +50765,18 @@
     {
       "id": "source-stanzo-2026-106",
       "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 106",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-107",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 107",
       "type": "source",
       "aliases": [],
       "tags": [
@@ -52087,8 +52250,8 @@
         "current-state",
         "constitution"
       ],
-      "validFrom": "2026-09-12",
-      "validTo": "2026-12-31",
+      "validFrom": "2027-01-01",
+      "validTo": null,
       "target": "knowledge/current-state.json"
     },
     {
@@ -52326,6 +52489,19 @@
         "election"
       ],
       "validFrom": "2026-09-06",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-ostdeutscher-sprachgebrauch",
+      "title": "Sprachgebrauch in der staatlichen Verwaltung",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "current-state",
+        "Verwaltung"
+      ],
+      "validFrom": "2027-01-01",
       "validTo": null,
       "target": "knowledge/current-state.json"
     },

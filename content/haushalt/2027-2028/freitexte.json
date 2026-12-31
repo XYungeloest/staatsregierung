@@ -209,7 +209,10 @@
     },
     "Ostdeutsches Beamtenversorgungsgesetz in der Fassung des Dienstrechtsneuordnungsgesetzes vom 14.12.2026 (OGVBl. 2026 Nr. 100), insbesondere § 107 (1,5 % je Dienstjahr, höchstens 60 %, auch laufende Versorgung)": {
       "anzeige": "Ostdeutsches Beamtenversorgungsgesetz (OstBeamtVG) in der Fassung des Gesetzes zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), insbesondere § 107 (1,5 % je Dienstjahr, höchstens 60 %, auch laufende Versorgung)",
-      "art": "verkuendet"
+      "art": "verkuendet",
+      "normSlug": "ostdeutsches-beamtenversorgungsgesetz",
+      "fassung": "2027-01-01",
+      "anker": "paragraph-107"
     },
     "P Herkunftsländerregel; Bundesrechtsumsetzung fehlt": {
       "anzeige": null
@@ -603,12 +606,32 @@
       "normSlug": "ostdeutsches-landesbankgesetz"
     },
     "§ 80 Abs. 10 bis 12 OstBG; Art. 9 Abs. 6 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); Ostdeutsche Beihilfeverordnung": {
-      "anzeige": "Ostdeutsches Beamtengesetz (OstBG), § 80 Abs. 10 bis 12; Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 9 Abs. 6; Ostdeutsche Beihilfeverordnung",
-      "art": "verkuendet"
+      "anzeige": "Ostdeutsches Beamtengesetz (OstBG), § 80 Abs. 10 bis 12; Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 9 Abs. 6",
+      "art": "verkuendet",
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01",
+      "anker": "paragraph-80-abs-10",
+      "weitere": [
+        {
+          "anzeige": "Ostdeutsche Beihilfeverordnung",
+          "art": "geltend",
+          "normSlug": "ostdeutsche-beihilfeverordnung"
+        }
+      ]
     },
     "§ 80 Abs. 12 OstBG; Art. 9 Abs. 6 Dienstrechtsneuordnungsgesetz vom 14.12.2026 (OGVBl. 2026 Nr. 100); Ostdeutsche Beihilfeverordnung": {
-      "anzeige": "Ostdeutsches Beamtengesetz (OstBG), § 80 Abs. 12; Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 9 Abs. 6; Ostdeutsche Beihilfeverordnung",
-      "art": "verkuendet"
+      "anzeige": "Ostdeutsches Beamtengesetz (OstBG), § 80 Abs. 12; Gesetz zur Neuordnung des öffentlichen Dienstrechts vom 14. Dezember 2026 (OGVBl. 2026 Nr. 100), Art. 9 Abs. 6",
+      "art": "verkuendet",
+      "normSlug": "landesbeamtengesetz",
+      "fassung": "2027-01-01",
+      "anker": "paragraph-80-abs-12",
+      "weitere": [
+        {
+          "anzeige": "Ostdeutsche Beihilfeverordnung",
+          "art": "geltend",
+          "normSlug": "ostdeutsche-beihilfeverordnung"
+        }
+      ]
     },
     "§ 9 RegG in der Fassung des Gesetzes vom 23. Juli 2026 (BGBl. 2026 I Nr. 55)": {
       "anzeige": "Regionalisierungsgesetz des Bundes, § 9 (Fundstelle BGBl. 2026 I Nr. 55)",

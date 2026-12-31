@@ -30,8 +30,8 @@ der Vorschriften über das große Staatswappen und das späteste Außerkrafttret
 2026 sind als Anwendungshinweise und Frist erfasst; die Originalquellen bleiben unverändert.
 
 Die Ostdeutsche Hoheitszeichenverordnung vom 16. Dezember 2026 (OGVBl. 2026 Nr. 114) stützt sich
-auf § 19 OHzG und tritt am 1. Januar 2027 in Kraft; die Hoheitszeichenverordnung tritt damit wie
-vorgesehen mit Ablauf des 31. Dezember 2026 außer Kraft. Die Sperre betrifft deshalb nur noch die
+auf § 19 OHzG und gilt seit dem 1. Januar 2027. Die Hoheitszeichenverordnung trat mit Ablauf
+des 31. Dezember 2026 außer Kraft. Die Sperre betrifft deshalb nur noch die
 Fortgeltungsfassung vom 2. September bis 31. Dezember 2026.
 
 ## Amtliche Wortlautbefunde ohne Berichtigung

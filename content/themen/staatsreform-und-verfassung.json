@@ -9,7 +9,7 @@
   "featured": true,
   "highlightFrom": "2026-09-08",
   "highlightUntil": "2026-12-31",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2027-01-01",
   "knowledgeProjectRefs": [
     "project-staatsreform"
   ],
@@ -19,7 +19,7 @@
   ],
   "beschlossen": [
     "Die vier Reformgesetze zu Staatswesen, Finanzen, Staatszielen sowie Bildung und Religion wurden am 20. Juli 2026 verkündet. Die Volkskammer beschloss nach der Volksbefragung am 11. September ein fünftes Reformgesetz.",
-    "Ab 1. Januar 2027 gilt ein neuer Diensteid. Wer aus Glaubens- oder Gewissensgründen keinen Eid leisten will, kann stattdessen ein Gelöbnis ohne religiöse Bezüge ablegen. Das Gesetz begrenzt neue Beamtenverhältnisse und ändert die Besoldung und Versorgung."
+    "Seit dem 1. Januar 2027 gilt ein neuer Diensteid. Wer aus Glaubens- oder Gewissensgründen keinen Eid leisten will, kann stattdessen ein Gelöbnis ohne religiöse Bezüge ablegen. Das Gesetz begrenzt neue Beamtenverhältnisse und ändert die Besoldung und Versorgung."
   ],
   "geltendesRecht": [
     "Die ersten vier Gesetze gelten seit dem 21. Juli 2026. Das fünfte wurde am 12. September verkündet und trat am selben Tag in Kraft. Seitdem regelt die Verfassung unter anderem das Recht auf Arbeit und soziale Sicherheit, das Volkseigentum und die Wirtschaftsplanung.",
@@ -92,8 +92,18 @@
       "label": "Neue Regeln für den öffentlichen Dienst"
     },
     {
+      "date": "2027-01-31",
+      "label": "Umstellungsfrist für digitale Vorlagen, Eingabemasken und Warenstammdaten",
+      "target": "sprachgebrauch"
+    },
+    {
       "date": "2027-03-31",
       "label": "Berichte der Dienstbehörden über die Beamtenfunktionen"
+    },
+    {
+      "date": "2027-06-30",
+      "label": "Umstellungsfrist für dauerhafte Schilder und Druckbestände",
+      "target": "sprachgebrauch"
     }
   ],
   "modules": [
@@ -153,7 +163,7 @@
       "items": [
         {
           "label": "Neue Stellen",
-          "value": "Ab 1. Januar 2027 müssen Dienstbehörden vor einer Verbeamtung begründen, warum gerade diese Aufgabe ein Beamtenverhältnis erfordert."
+          "value": "Seit dem 1. Januar 2027 müssen Dienstbehörden vor einer Verbeamtung begründen, warum gerade diese Aufgabe ein Beamtenverhältnis erfordert."
         },
         {
           "label": "Bereits besetzte Stellen",
@@ -165,7 +175,7 @@
       "type": "facts",
       "id": "beihilfe",
       "title": "Wie hoch ist die Belastungsgrenze bei der Beihilfe?",
-      "intro": "Ab 1. Januar 2027 richtet sich die jährliche Belastungsgrenze danach, welche Bezüge Sie erhalten.",
+      "intro": "Seit dem 1. Januar 2027 richtet sich die jährliche Belastungsgrenze danach, welche Bezüge Sie erhalten.",
       "items": [
         {
           "label": "Aktive Beamt:innen",
@@ -184,7 +194,47 @@
       "items": [
         {
           "label": "Besoldungsordnung A",
-          "value": "Es zählt die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Ab 1. Januar 2027 entfallen alle weiteren zeitabhängigen Stufenaufstiege. Das gilt auch, wenn Ihr nächster Aufstieg erst später vorgesehen war."
+          "value": "Es zählt die am 31. Dezember 2026 rechtmäßig erreichte Stufe. Seit dem 1. Januar 2027 entfallen alle weiteren zeitabhängigen Stufenaufstiege. Das gilt auch, wenn Ihr nächster Aufstieg erst später vorgesehen war."
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "sprachgebrauch",
+      "title": "Was heißt hier Pfannkuchen?",
+      "intro": "Seit dem 1. Januar 2027 müssen die Dienststellen der vier Geschäftsbereiche einheitliche Bezeichnungen verwenden. Das gilt zum Beispiel für Bescheide, Internetseiten und Speisepläne. Für Sie bleibt die Wortwahl frei.",
+      "items": [
+        {
+          "label": "Was gilt in der Kantine?",
+          "value": "Ein Pfannkuchen ist rundliches Hefegebäck ohne Loch, in heißem Fett schwimmend ausgebacken. Ein Eierkuchen wird aus flüssigem Teig flach in der Pfanne gebacken. Ein Jägerschnitzel ist eine panierte, gebratene Scheibe Jagdwurst. Ein Schnitzel aus gewachsenem Fleisch mit Pilzsoße heißt Schnitzel mit Pilzsoße. Regionale Namen sind dort zulässig, wo der einzelne Eintrag sie erlaubt. Für längliche, eingeschnittene Weizenbrötchen ist das in Berlin und Brandenburg „Schrippe“, in Sachsen und Thüringen örtlich „Semmel“. Landesweit steht die einheitliche Bezeichnung zuerst.",
+          "link": {
+            "label": "Ziffern II und III sowie das Verzeichnis mit 200 Einträgen",
+            "href": "/recht/norm/vwv-ostdeutscher-sprachgebrauch/#anlage"
+          }
+        },
+        {
+          "label": "Wie spät ist dreiviertel acht?",
+          "value": "Am Vormittag ist es 7.45 Uhr, am Abend 19.45 Uhr. Die Viertelstunden beziehen sich auf die nächste volle Stunde. Termine in Einladungen und Ladungen, Fristen, Öffnungszeiten, Dienstzeiten und Fahrzeiten stehen mit Stunden und Minuten in Ziffern im 24-Stunden-Format. Der Tag nach Freitag heißt Sonnabend, kurz „Sa.“.",
+          "link": {
+            "label": "Ziffer IV zu Wochentagen und Uhrzeiten",
+            "href": "/recht/norm/vwv-ostdeutscher-sprachgebrauch/#abschnitt-iv"
+          }
+        },
+        {
+          "label": "Für welche Einrichtungen gilt die Vorschrift?",
+          "value": "Ziffer I erfasst die Staatssekretariate, nachgeordnete Behörden und Dienststellen, Staatsbetriebe und weitere rechtlich unselbständige Einrichtungen. In staatlichen Schulen betrifft sie die Verwaltung, bei Gerichten nur die weisungsgebundene Justizverwaltung. Lehre und pädagogische Eigenverantwortung bleiben frei. Für kommunale Selbstverwaltung ist die Anwendung empfohlen. Die Aufsichtsbehörde ordnet sie an, soweit sie fachliche Weisungen erteilen darf. Rechtsaufsicht allein genügt nicht."
+        },
+        {
+          "label": "Wie ist es bei der HO und beim Fresswürfel?",
+          "value": "Nach Ziffer V müssen die zuständigen Stellen die nötigen Beschlüsse in den Gesellschaften herbeiführen, soweit die Beteiligungsrechte des Freistaates das erlauben. Ohne bestimmenden Einfluss stellen sie einen entsprechenden Antrag. Für die Handelsorganisation Ost GmbH veranlasst das zuständige Mitglied des Staatsrates die Beschlussfassung im Einvernehmen mit den Finanzen. Das umfasst auch die Rechte gegenüber der HO Gastronomie GmbH. Für Franchisenehmer:innen kommt es auf den Vertrag an. Die Vorschrift ersetzt keinen Gesellschaftsbeschluss und bindet private Betriebe nicht allgemein."
+        },
+        {
+          "label": "Wann wird umgestellt?",
+          "value": "Neue und neu aufgelegte Texte und täglich wechselnde Angebote müssen seit dem 1. Januar den Regeln entsprechen. Für bestehende digitale Vorlagen, Eingabemasken und Warenstammdaten ist der 31. Januar 2027 die Frist. Bis dahin sind die Bezeichnungen vor jeder Ausgabe von Hand zu berichtigen. Für dauerhafte Schilder und Druckbestände gilt der 30. Juni 2027. Bis dahin genügt ein gut lesbarer Berichtigungsaufkleber. Archive und abgeschlossene Akten bleiben unverändert.",
+          "link": {
+            "label": "Umstellungsfristen nach Ziffer VII",
+            "href": "/recht/norm/vwv-ostdeutscher-sprachgebrauch/#abschnitt-vii"
+          }
         }
       ]
     }
@@ -193,6 +243,10 @@
     {
       "id": "soziale-und-wirtschaftliche-grundlagen",
       "title": "Soziale Grundversorgung, Boden und Wirtschaftsplanung"
+    },
+    {
+      "id": "verwaltungssprache",
+      "title": "Sprachgebrauch in der Verwaltung"
     }
   ],
   "rechtsgrundlagen": [
@@ -250,13 +304,13 @@
     {
       "label": "Dienstrechtsneuordnungsgesetz",
       "normSlug": "dienstrechtsneuordnungsgesetz",
-      "note": "Artikel 1 ändert zum 1. Januar 2027 den Diensteid in Artikel 92 Absatz 2 der Verfassung.",
+      "note": "Artikel 1 regelt seit dem 1. Januar 2027 den Diensteid in Artikel 92 Absatz 2 der Verfassung.",
       "group": "oeffentlicher-dienst"
     },
     {
       "label": "Staatssekretärsgesetz",
       "normSlug": "staatssekretaersgesetz",
-      "note": "Regelt ab 1. Januar 2027 das Amtsverhältnis und die Vergütung der Staatssekretär:innen.",
+      "note": "Regelt seit dem 1. Januar 2027 das Amtsverhältnis und die Vergütung der Staatssekretär:innen.",
       "group": "oeffentlicher-dienst"
     },
     {
@@ -269,7 +323,7 @@
       "label": "Bezügehinweise 2027",
       "normSlug": "bezuegehinweise-2027",
       "group": "oeffentlicher-dienst",
-      "note": "Erläutert die neuen Grundgehälter, die Neuberechnung der Ruhegehälter ab 1. Januar 2027 und das Altersgeld beim Ausscheiden."
+      "note": "Erläutert die neuen Grundgehälter, die Neuberechnung der Ruhegehälter seit dem 1. Januar 2027 und das Altersgeld beim Ausscheiden."
     },
     {
       "label": "Gesellschafts- und Wirtschaftsplangesetz 2027–2031",
@@ -314,16 +368,29 @@
       "label": "Klarstellung zu Beihilfe und Besoldungsstufe",
       "normSlug": "klarstellung-beihilfe-besoldungsstufe",
       "group": "oeffentlicher-dienst",
-      "note": "Gilt für die Anwendung der Hinweise ab 1. Januar 2027."
+      "note": "Gilt für die Anwendung der Hinweise seit dem 1. Januar 2027."
     },
     {
       "label": "VwV Phänomenbereiche",
       "normSlug": "vwv-phaenomenbereiche",
       "group": "kritik-an-der-staatsreform",
       "note": "Abschnitte III und IV regeln die Voraussetzungen der Einordnung und die Zurechnung einzelner Äußerungen."
+    },
+    {
+      "label": "VwV Ostdeutscher Sprachgebrauch",
+      "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+      "group": "verwaltungssprache",
+      "note": "Ziffern I bis VII mit dem Verzeichnis der verbindlichen Bezeichnungen in der Anlage. Bekannt gemacht am 31. Dezember 2026, in Kraft seit 1. Januar 2027."
     }
   ],
-  "faq": [],
+  "faq": [
+    {
+      "question": "Muss ich am Schalter dieselben Wörter benutzen?",
+      "answer": "Nein. Eine Behörde darf Ihre Eingabe wegen einer anderen Bezeichnung weder zurückweisen noch Ihnen deswegen eine Leistung verweigern. Sie müssen Ihre Wortwahl nicht berichtigen. Ist unklar, was Sie meinen, fragt die Behörde nach den entscheidenden Eigenschaften.",
+      "href": "/recht/norm/vwv-ostdeutscher-sprachgebrauch/#abschnitt-vi",
+      "hrefLabel": "Ziffer VI zum Bürgerverkehr"
+    }
+  ],
   "federfuehrendesRessort": "staatskanzlei",
   "mitzeichnungsressorts": [
     "kapitalakkumulation-des-fiskus",

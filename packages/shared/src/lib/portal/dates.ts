@@ -1,3 +1,4 @@
+import { formatDate } from '@ostrecht/shared/lib/norms/display.ts';
 import type { Stellenangebot, Termin } from '@ostrecht/shared/lib/portal/schema.ts';
 import editorialConfig from '@ostrecht/shared/config/editorial.json' with { type: 'json' };
 
@@ -17,6 +18,14 @@ export function isPast(date: string, referenceDate = PORTAL_REFERENCE_DATE): boo
 
 export function isToday(date: string, referenceDate = PORTAL_REFERENCE_DATE): boolean {
   return date === referenceDate;
+}
+
+export function formatEventDate(value: string, weekday: 'long' | 'short' = 'long'): string {
+  const date = new Date(value + 'T00:00:00Z');
+  const label = date.getUTCDay() === 6
+    ? (weekday === 'long' ? 'Sonnabend' : 'Sa.')
+    : new Intl.DateTimeFormat('de-DE', { weekday, timeZone: 'UTC' }).format(date);
+  return label + ', ' + formatDate(value);
 }
 
 export function splitEventsByDate(

@@ -158,7 +158,11 @@ export function flattenNormBody(blocks: NormBodyBlock[] | undefined, indent = 0,
 
     const text = toDisplayText(block.text ?? '');
     const label = block.label ? toDisplayText(block.label) : undefined;
-    if (text || label) {
+    if (block.strongPrefix) {
+      // Der hervorgehobene Begriff gehört auch im Druck zur folgenden Erläuterung.
+      paragraphs.push({ text: toDisplayText(block.strongPrefix), label, font: 'F2', size: BODY_SIZE, indent, spacingBefore: 6, keepWithNext: true });
+      paragraphs.push({ text: toDisplayText(block.text?.slice(block.strongPrefix.length + 1)), font: bodyFont, size: BODY_SIZE, indent: indent + MIN_HANGING_INDENT, spacingBefore: 1, keepWithNext: false });
+    } else if (text || label) {
       paragraphs.push({ text, ...(label ? { label } : {}), font: bodyFont, size: BODY_SIZE, indent, spacingBefore: 6, keepWithNext: false });
     }
     paragraphs.push(...flattenNormBody(block.children, HANGING_CHILD_TYPES.has(type) ? indent + INDENT_STEP : indent, oblique));

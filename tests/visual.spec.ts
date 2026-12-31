@@ -711,6 +711,8 @@ portalTest('Fördervergleich und illustrierte Pressemitteilung unterhalb des Ein
     await page.goto(getTopicUrl(topic.slug));
     const section = page.locator('[data-topic-module="funding"]');
     await expectSectionScreenshot(section, 'foerdervergleich.png');
+    await section.locator('details > summary').first().click();
+    await expectSectionScreenshot(section, 'foerdervergleich-offen.png');
     await verifyViewport(page);
   }
   const release = (await loadPressReleases()).find((entry) => entry.imageCaption?.startsWith('Illustration '));

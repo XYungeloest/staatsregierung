@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 
+import { loadTopics } from '../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { normalizeSiteTargets } from '../scripts/lib/site-targets.mjs';
 import { currentDocuments, currentNormOfOrigin, currentStructuredNormOfOrigin, fixtureRole, fixtureSearchWord, lawUrl, multiVersionNorm, publicationIndex, withWorkerRecovery } from './helpers/law-runtime.ts';
 
@@ -106,6 +107,13 @@ const auditTargets: AuditTarget[] = [
   { name: 'Haushaltssuche mit Treffern', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'suche') },
   { name: 'Sondervermögen und Fonds', site: 'portal', resolve: staticPage('/haushalt/sondervermoegen/') },
   { name: 'Themenseite', site: 'portal', resolve: (request) => firstLink(request, '/themen/', /href="\/themen\/[a-z0-9-]+\/"/u) },
+  {
+    name: 'Themenseite mit Fördervergleich', site: 'portal', resolve: async () => {
+      const topic = (await loadTopics()).find((entry) => entry.modules.some((module) => module.type === 'funding'));
+      if (!topic) throw new Error('Kein Thema mit Förderverfahren gefunden.');
+      return '/themen/' + topic.slug + '/';
+    },
+  },
   { name: 'Kreisreform', site: 'portal', resolve: staticPage('/kreisreform/') },
   { name: 'Portalsuche', site: 'portal', resolve: staticPage('/suche/') },
   { name: 'Barrierefreiheitserklärung', site: 'portal', resolve: staticPage('/service/barrierefreiheit/') },
@@ -244,7 +252,7 @@ lawA11yTest('Der geöffnete Verlauf einer Einheit ist zugänglich', async ({ pag
 
 lawA11yTest('Der verdichtete Normkopf auf dem Smartphone ist zugänglich', async ({ page, request }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(lawUrl((await multiVersionNorm(request)).current.currentUrl));
+  await page.goto(lawUrl((await multiVersionNorm(request, { withUnits: true })).current.currentUrl));
   const consent = page.locator('[data-analytics-consent-reject]');
   if (await consent.isVisible()) await consent.click();
   await page.locator('.norm-document').evaluate((element) => { (element as HTMLElement).style.paddingBottom = '2000px'; });
@@ -260,7 +268,7 @@ lawA11yTest('Der verdichtete Normkopf auf dem Smartphone ist zugänglich', async
 lawA11yTest('Normtext gibt seine Einheiten als Überschriften aus, nicht in einem Aufklappzeichen', async ({ page, request }) => {
   for (const url of [
     lawUrl((await currentStructuredNormOfOrigin(request, 'ostdeutsch-original')).currentUrl),
-    lawUrl((await multiVersionNorm(request)).historical.url),
+    lawUrl((await multiVersionNorm(request, { withUnits: true })).historical.url),
   ]) {
     await withWorkerRecovery(request, () => page.goto(url));
     const text = page.locator('#normtext');

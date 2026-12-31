@@ -78,7 +78,15 @@ test('eine nichtnormative Veröffentlichung bleibt Eintrag der Ausgabe, aber kei
   assert.equal(formatPublicationEntryType(entry.type), 'Sonstige Veröffentlichung');
   assert.equal(listPublicationEntries([publication]).length, 1);
   assert.equal(buildNormPublicationReferenceLookup([publication]).size, 0);
-  const documents = buildSearchPublications([publication]);
+  const documents = buildSearchPublications([publication], [
+    { slug: 'test', rechtsgrundlagen: [{ publicationSlug: publication.slug, label: 'Prüfgruppe der Küsten-Hilfe' }] },
+  ]);
+  assert.equal(findDocumentaryHit(documents, 'Hilfe Prüfgruppe')?.title, entry.title);
+  assert.equal(findDocumentaryHit(documents, 'Küsten Hilfe')?.title, entry.title);
+  assert.equal(findDocumentaryHit(documents, 'Prüfvorgang Großdorf')?.title, entry.title);
+  const split = [{ ...documents[0], documents: [...documents[0].documents!, { id: 'b', title: 'Auskunft', text: 'Sonderfall' }] }];
+  assert.equal(findDocumentaryHit(split, 'Prüfgruppe Sonderfall'), undefined);
+  assert.equal(findDocumentaryHit(split, 'Prüfgruppe dorf'), undefined);
   assert.ok(findDocumentaryHit(documents, 'Prüfgruppe tagt')?.url.endsWith('#anlage'));
   assert.equal(findDocumentaryHit(documents, 'Musterort')?.title, entry.title);
   assert.equal(findDocumentaryHit(documents, 'Grossdorf')?.title, entry.title);

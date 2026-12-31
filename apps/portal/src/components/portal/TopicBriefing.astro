@@ -7,7 +7,8 @@ import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 
 interface Props { topic: Themenseite; referenceDate: string; compact?: boolean; funding?: FundingList }
 const { topic, referenceDate, funding, compact = false } = Astro.props;
-const highlights = topicDateHighlights(topic, referenceDate);
+const showTimeline = Boolean(funding?.length && Astro.slots.has('default'));
+const highlights = showTimeline ? [] : topicDateHighlights(topic, referenceDate);
 const groups = [
   { title: 'Beschlüsse und Aufträge', items: topic.beschlossen },
   { title: 'Was bereits gilt', items: topic.geltendesRecht ?? [] },
@@ -15,27 +16,41 @@ const groups = [
   { title: 'Nächste Schritte', items: topic.naechsteSchritte },
 ].filter((group) => group.items.length > 0);
 ---
-<section id="ueberblick" class="section topic-briefing" aria-labelledby="topic-briefing-title" data-visual-section="topic-briefing">
+<section id="ueberblick" tabindex="-1" class="section topic-briefing" aria-labelledby="topic-briefing-title" data-visual-section="topic-briefing">
   <div class="topic-briefing__heading">
     <h2 id="topic-briefing-title">Stand des Vorhabens</h2>
     <p class="topic-briefing__updated">{siteConfig.vocabulary.portalContentAsOf} <time datetime={topic.updatedAt}>{siteConfig.date.formatLong(topic.updatedAt)}</time></p>
   </div>
   {highlights.map((nextDate) => <p class="topic-next-date"><strong>{topicDateLabel(nextDate, referenceDate)}</strong> <TopicDate entry={nextDate} /> · {nextDate.label}</p>)}
-  {funding && funding.length > 0 && <div>
-    <h3><a class="inline-link" href="#foerderung">Förderfristen</a></h3>
-    <ul>{funding.map(({ label, status, state, deadline }) => (
-      <li><strong>{label}</strong> · {status}. {state !== 'expired' && state !== 'closed' && deadline}</li>
-    ))}</ul>
-  </div>}
-  <slot />
-  {compact ? <>
-    <p>{topic.umgesetzt[0] ?? topic.beschlossen[0] ?? topic.geltendesRecht?.[0]}</p>
-    {topic.umgesetzt.length > 0 && topic.naechsteSchritte[0] && <p>{topic.naechsteSchritte[0]}</p>}
-  </> : <div class="topic-status-groups">
-    {groups.map(({ title, items }) => <section><h3>{title}</h3><ul>{items.map((text) => <li>{text}</li>)}</ul></section>)}
-  </div>}
+  <div class:list={[showTimeline && 'briefing-columns']}>
+    <div>
+      {funding && funding.length > 0 && <div>
+        <h3><a class="inline-link" href="#foerderung">Förderfristen</a></h3>
+        <ul>{funding.map(({ label, anchor, status, state, deadline }) => (
+          <li><a href={'#' + anchor} class="inline-link">{label}</a> · {status}. {state !== 'expired' && state !== 'closed' && deadline}</li>
+        ))}</ul>
+      </div>}
+      {compact ? <>
+        <p>{topic.umgesetzt[0] ?? topic.beschlossen[0] ?? topic.geltendesRecht?.[0]}</p>
+        {topic.umgesetzt.length > 0 && topic.naechsteSchritte[0] && <p>{topic.naechsteSchritte[0]}</p>}
+      </> : <div class="topic-status-groups">
+        {groups.map(({ title, items }) => <section><h3>{title}</h3><ul>{items.map((text) => <li>{text}</li>)}</ul></section>)}
+      </div>}
+    </div>
+    <slot />
+  </div>
 </section>
 {Boolean(topic.impacts?.length) && <section class="section topic-impacts" id="auswirkungen" tabindex="-1" aria-labelledby="topic-impacts-title">
   <h2 id="topic-impacts-title">Was bedeutet das konkret?</h2>
   <ul>{topic.impacts?.map(({ label, text, normSlug }) => <li>{label && <h3>{label}</h3>}{text} <a href={getNormUrl(normSlug)}>{topic.rechtsgrundlagen.find((source) => source.normSlug === normSlug)?.label}</a></li>)}</ul>
 </section>}
+
+<style>
+  .briefing-columns { display: grid; gap: var(--space-5); overflow-wrap: anywhere; }
+  .briefing-columns .inline-link { text-decoration: underline; text-underline-offset: .2em; }
+  .briefing-columns .topic-status-groups > section { grid-template-columns: 1fr; gap: var(--space-2); }
+  @media screen and (min-width: 62rem) {
+    .briefing-columns { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
+  @media print { .briefing-columns { display: block; } }
+</style>

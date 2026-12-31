@@ -5,7 +5,7 @@ import { formatShortDate } from '../../lib/dates.ts';
 
 /**
  * Ebene der Inhaltsübersicht: Gliederungseinheiten (Teil, Kapitel, Abschnitt) als `details` mit
- * Summary aus Bezeichnung, Titel und Normspanne; §§, Artikel und Anlagen als Listeneinträge.
+ * Summary aus Bezeichnung, Titel und Normspanne. Anlagen mit eigener Gliederung lassen sich ebenfalls aufklappen.
  * Rekursiv für verschachtelte Gliederungen.
  */
 interface Props {
@@ -60,7 +60,7 @@ let firstGroupSeen = false;
 ---
 
 {items.map((entry) => {
-  if (isUnit(entry) || isAnnex(entry) || entry.children.length === 0) {
+  if (isUnit(entry) || entry.children.length === 0) {
     return (
       <li class:list={[isAnnex(entry) ? 'norm-outline__item--annex' : isUnit(entry) ? 'norm-outline__item--unit' : 'norm-outline__item--division']}>
         <a href={`#${entry.anchor}`} data-outline-link={entry.anchor}><span>{textOf(entry)}</span>{changeMark(entry) ? <span class="norm-outline__mark" title={changeMark(entry)!.text}><span aria-hidden="true">{changeMark(entry)!.short}</span><span class="visually-hidden">{changeMark(entry)!.text}</span></span> : null}</a>
@@ -70,6 +70,7 @@ let firstGroupSeen = false;
   const open = openFirst && !firstGroupSeen;
   firstGroupSeen = true;
   const range = rangeOf(entry);
+  const mark = changeMark(entry);
   return (
     <li class="norm-outline__item--division">
       <details class="norm-outline__group" data-outline-group open={open}>
@@ -78,7 +79,10 @@ let firstGroupSeen = false;
           {range ? <span class="norm-outline__group-range r-muted">{range}</span> : null}
         </summary>
         <div class="norm-outline__group-body">
-          <a class="norm-outline__group-link" href={`#${entry.anchor}`} data-outline-link={entry.anchor}>Zum Anfang der Gliederungseinheit</a>
+          <a class="norm-outline__group-link" href={`#${entry.anchor}`} data-outline-link={entry.anchor}>
+            {isAnnex(entry) ? 'Zum Anfang der Anlage' : 'Zum Anfang der Gliederungseinheit'}
+            {mark && <span class="norm-outline__mark" title={mark.text}><span aria-hidden="true">{mark.short}</span><span class="visually-hidden">{mark.text}</span></span>}
+          </a>
           <ol class="norm-outline__sublist r-num">
             <Astro.self items={entry.children} level={level + 1} changes={changes} />
           </ol>

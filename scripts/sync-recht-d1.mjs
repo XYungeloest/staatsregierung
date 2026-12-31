@@ -642,7 +642,7 @@ export function partialMetaQueries({ now, mode }) {
 }
 
 /** Laufzeitmetadaten; sie werden als letzte Anweisungen eines erfolgreichen Laufs geschrieben. */
-export function runtimeMetaQueries({ now, norms, publications, fingerprint, identity = fingerprint, mode, register = new Map() }) {
+export function runtimeMetaQueries({ now, norms, publications, topics, fingerprint, identity = fingerprint, mode, register = new Map() }) {
   const values = {
     last_sync_at: now,
     norm_count: String(norms.length),
@@ -651,7 +651,7 @@ export function runtimeMetaQueries({ now, norms, publications, fingerprint, iden
     sync_mode: mode,
     search_filters_json: JSON.stringify(buildFilterOptions(norms)),
     search_document_count: String(norms.reduce((sum, norm) => sum + norm.versions.length, 0)),
-    search_publications_json: JSON.stringify(buildSearchPublications(publications)),
+    search_publications_json: JSON.stringify(buildSearchPublications(publications, topics)),
     ...corpusOverviewMeta(norms, publications),
     ...identityMetaValues(identity),
   };
@@ -853,10 +853,10 @@ export async function applyEquivalenceProof({ proof, args, norms, publications, 
  * Metadata-only-Lauf baut den Plan ohne Ableitungskontext (buildSyncPlan prüft das fail-closed).
  * @returns {{ plan: ReturnType<typeof buildSyncPlan>, metadataOnly: boolean }}
  */
-export function planRun({ decision, scope, norms, publications, buildContext, now, identity, writeIdentity, proof = null, register = new Map() }) {
+export function planRun({ decision, scope, norms, publications, topics, buildContext, now, identity, writeIdentity, proof = null, register = new Map() }) {
   const metadataOnly = isMetadataOnlyRun({ decision, scope, proof });
   const context = metadataOnly ? null : buildContext();
-  const plan = buildSyncPlan({ scope, norms, publications, context, now, identity, writeIdentity, register });
+  const plan = buildSyncPlan({ scope, norms, publications, context, topics, now, identity, writeIdentity, register });
   return { plan, metadataOnly };
 }
 
@@ -1215,7 +1215,7 @@ export function normTargets(scope, slug) {
   return NORM_TARGETS.filter((target) => targets.has(target));
 }
 
-export function buildSyncPlan({ scope, norms, publications, context, now, fingerprint, identity = fingerprint, writeIdentity = true, register = new Map() }) {
+export function buildSyncPlan({ scope, norms, publications, context, topics = context?.topics, now, fingerprint, identity = fingerprint, writeIdentity = true, register = new Map() }) {
   const full = scope.mode === 'full';
   const selectedSlugs = new Set(scope.slugs);
   const selected = full ? norms : norms.filter((norm) => selectedSlugs.has(norm.meta.slug));
@@ -1261,7 +1261,7 @@ export function buildSyncPlan({ scope, norms, publications, context, now, finger
   const finalQueries = [
     ...scope.deletedPublications.flatMap((slug) => deletePublicationQueries(slug)),
     ...publicationSelection.flatMap((publication) => publicationQueries(publication, now)),
-    ...(full || writeIdentity ? runtimeMetaQueries({ now, norms, publications, identity, mode: scope.mode, register }) : partialMetaQueries({ now, mode: 'manual-partial' })),
+    ...(full || writeIdentity ? runtimeMetaQueries({ now, norms, publications, topics, identity, mode: scope.mode, register }) : partialMetaQueries({ now, mode: 'manual-partial' })),
   ];
   groups.push({ slug: '(verkuendungen+meta)', queries: finalQueries });
   const all = groups.flatMap((group) => group.queries);
@@ -1456,7 +1456,7 @@ async function main() {
   // Korpusweite Ableitungen nur, wenn der Plan sie schreibt: der nachgewiesen datenneutrale leere
   // Umfang (isMetadataOnlyRun) erzeugt den Metadata-only-Plan ohne Ableitungskontext.
   const { plan, metadataOnly } = planRun({
-    decision, scope, norms, publications, now, identity: fingerprint, writeIdentity, proof: appliedProof, register,
+    decision, scope, norms, publications, topics, now, identity: fingerprint, writeIdentity, proof: appliedProof, register,
     buildContext: () => buildDerivedContext({ norms, publications, topics, pressReleases, topicUrl: getTopicUrl, pressReleaseUrl: getPressReleaseUrl, asOf: EDITORIAL_REFERENCE_DATE }),
   });
   if (metadataOnly) {

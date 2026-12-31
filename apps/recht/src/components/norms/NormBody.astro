@@ -171,7 +171,7 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
               block.type === 'chapter' ||
               block.type === 'section' ||
               block.type === 'subsection' ? (
-                <section id={anchorId} class={`norm-division norm-division--${block.type}`} aria-labelledby={headingId}>
+                <section id={anchorId} class={`norm-division norm-division--${block.type}`} tabindex="-1" aria-labelledby={headingId}>
                   {legacyAnchorId !== anchorId ? <span id={legacyAnchorId} class="legacy-anchor" aria-hidden="true"></span> : null}
                   <HeadingTag id={headingId} class="norm-division__heading">
                     {block.label ? <span class="norm-label">{toDisplayText(block.label)}</span> : null}
@@ -197,7 +197,7 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
                     ) : null}
                   </section>
                 ) : (
-                  <section id={anchorId} class={`norm-unit norm-unit--${block.type}`} aria-labelledby={headingId} data-norm-unit data-unit-label={toDisplayText(block.label ?? '')}>
+                  <section id={anchorId} class={`norm-unit norm-unit--${block.type}`} tabindex="-1" aria-labelledby={headingId} data-norm-unit data-unit-label={toDisplayText(block.label ?? '')}>
                     {legacyAnchorId !== anchorId ? <span id={legacyAnchorId} class="legacy-anchor" aria-hidden="true"></span> : null}
                     <div class="norm-unit__head">
                       <HeadingTag id={headingId} class="norm-unit__heading">
@@ -234,7 +234,7 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
               ) : null}
 
               {block.type === 'annex' ? (
-                <section id={anchorId} class="norm-annex" aria-labelledby={headingId}>
+                <section id={anchorId} class="norm-annex" tabindex="-1" aria-labelledby={headingId}>
                   {legacyAnchorId !== anchorId ? <span id={legacyAnchorId} class="legacy-anchor" aria-hidden="true"></span> : null}
                   <div class="norm-unit__head">
                     <HeadingTag id={headingId} class="norm-unit__heading">
@@ -335,9 +335,13 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
       <ol class:list={['norm-amendment-list', quoted ? 'norm-amendment-list--quoted' : undefined]}>
         {run.items.map(({ block, index }) => (
           <li class:list={['norm-amendment-item', `norm-amendment-item--${block.type}`]}>
-            <span class="norm-amendment-item__label">{block.label ? toDisplayText(block.label) : ''}</span>
+            {block.strongPrefix && block.label
+              ? <strong class="norm-amendment-item__label">{toDisplayText(block.label)}</strong>
+              : <span class="norm-amendment-item__label">{block.label ? toDisplayText(block.label) : ''}</span>}
             <div class="norm-amendment-item__content">
-              <span set:html={renderLinkedDisplayText(block.text, references)} />
+              {block.strongPrefix ? (
+                <span><strong>{toDisplayText(block.strongPrefix)}</strong>{' '}<span set:html={renderLinkedDisplayText(block.text?.slice(block.strongPrefix.length + 1), references)} /></span>
+              ) : <span set:html={renderLinkedDisplayText(block.text, references)} />}
               {block.children && block.children.length > 0 ? (
                 <div class="norm-amendment-item__children">
                   <Astro.self blocks={block.children} path={[...path, index]} references={references} headingLevel={headingLevel} quoted={quoted} anchorMap={anchorMap} unit={unit} usedIds={usedIds} />

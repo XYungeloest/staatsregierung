@@ -46,7 +46,7 @@ export function fundingForTopic(topic: Pick<Themenseite, 'modules'>, references:
     const deadline = programme.procedure === 'release' ? 'Spätestens bis einschließlich ' + format(period.regular) + '.'
       : period.end ? 'Frist bis einschließlich ' + format(period.end) + '.'
       : 'Regulär bis ' + format(period.regular) + ', frühestens jedoch sechs Wochen nach Veröffentlichung des Aufrufs.';
-    return [{ programme, label: source.label, effectiveDate, expiryDate, publication, ...period, status, deadline }];
+    return [{ programme, anchor: `programm-${programme.normSlug}`, label: source.label, effectiveDate, expiryDate, publication, ...period, status, deadline }];
   });
 }
 
@@ -57,4 +57,17 @@ export function applicationSummary(entries: FundingList) {
   if (entries.every((entry) => entry.state === 'waiting')) return 'Noch keine Anträge möglich.';
   if (entries.every((entry) => entry.state === 'expired')) return 'Die Förderprogramme sind beendet. Bewilligte Fälle werden weiter abgewickelt.';
   return entries.map(({ label, status }) => label + ' – ' + status + '.').join(' ');
+}
+
+// Die Antragsauskunft ist auch der Auszug für die Seitensuche. Eine ausstehende
+// Bekanntgabe betrifft nur das noch wartende Programm und nur dessen Förderjahr.
+export function applicationAdvice(entries: FundingList) {
+  const advice = entries.map(({ programme, state, status, deadline, year }) => {
+    const label = programme.shortLabel;
+    if (state === 'expired') return label + ' – Richtlinie außer Kraft. Bewilligte Fälle werden weiter abgewickelt.';
+    if (state === 'closed') return label + ' – die Antragsfrist für ' + year + ' ist beendet.';
+    if (state === 'open') return label + ' – ' + status + '. ' + deadline;
+    return label + ' – ' + status + '.';
+  });
+  return entries.every(({ state }) => state === 'expired') ? applicationSummary(entries) : advice.join(' ');
 }

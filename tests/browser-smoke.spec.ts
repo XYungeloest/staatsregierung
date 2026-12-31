@@ -1,5 +1,7 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 
+import type { PortalSearchPayload } from '../apps/portal/src/lib/search-index.ts';
+import { loadAllVerkuendungen } from '../packages/shared/src/lib/norms/publications.ts';
 import { getNormTitleBlock } from '../packages/shared/src/lib/norms/display.ts';
 import { loadPressReleases, loadTopics } from '../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { formatTopicStatus } from '../packages/shared/src/lib/portal/presentation.ts';
@@ -1151,11 +1153,14 @@ siteTest(['law'])('Normgliederung besitzt eindeutige IDs und deckungsgleiche Inh
       return {
         duplicateIds: ids.filter((id, index) => ids.indexOf(id) !== index),
         unresolvedOutlineAnchors: outlineAnchors.filter((id) => !document.getElementById(id)),
+        missingAnnexSections: [...document.querySelectorAll('.norm-annex > .norm-division[id]')]
+          .filter((section) => !outlineAnchors.includes(section.id)).map((section) => section.id),
         missingLabels,
       };
     });
     expect(result.duplicateIds, path).toEqual([]);
     expect(result.unresolvedOutlineAnchors, path).toEqual([]);
+    expect(result.missingAnnexSections, path).toEqual([]);
     expect(result.missingLabels, path).toEqual([]);
   }
 });
@@ -1190,7 +1195,7 @@ siteTest(['law'])('Rechtsportal verwendet auf Übersichten und Suchindex dieselb
 });
 
 siteTest(['law'])('Normtext bietet stabile Anker, Fassungszeitleiste und zugängliche Textwerkzeuge', async ({ page, request }) => {
-  const norm = await multiVersionNorm(request);
+  const norm = await multiVersionNorm(request, { withUnits: true });
   await page.goto(lawUrl(norm.current.currentUrl));
 
   // Fassungen dieser Vorschrift stehen als Zeitleiste in der Seitenspalte; die angezeigte Fassung
@@ -2059,6 +2064,48 @@ siteTest(['portal'])('Serviceübersicht und Sitemap stammen aus einem Inventar',
   }
 });
 
+siteTest(['portal'])('Der Wechsel zur Rechtssuche erhält die Suchwörter des Ausgabentreffers', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  const documents = (await loadAllVerkuendungen()).filter((issue) =>
+    issue.entries.length === 1 && issue.entries[0].textSections?.length);
+  const references = (await loadTopics()).flatMap((topic) => topic.rechtsgrundlagen);
+  const target = references.find(({ publicationSlug }) => documents.some((issue) => issue.slug === publicationSlug));
+  expect(target).toBeDefined();
+  const words = target!.label.match(/\p{L}{4,}/gu)!;
+  const query = words.slice(0, 2).join(' ');
+  await page.goto('/suche/?q=' + encodeURIComponent(query));
+  const path = '/verkuendungen/' + target!.publicationSlug + '/';
+  await expect(page.locator('[aria-labelledby="search-group-law"] .search-hit h3 a[href$="' + path + '"]')).toHaveCount(1);
+
+  // Die Portal-Suite läuft auch ohne Worker. Nur die Navigation zur fremden Origin
+  // abfangen. Der zweite Test prüft die übergebene Anfrage gegen die lokale D1.
+  const destination = new URL('/suche/', siteUrls.law);
+  await page.route(destination.href + '**', (route) => route.fulfill({ status: 204 }));
+  const request = page.waitForRequest((req) => req.isNavigationRequest() && req.url().startsWith(destination.href));
+  await page.getByRole('link', { name: 'Alle Treffer in der Rechtssuche' }).click();
+  expect(new URL((await request).url()).searchParams.get('q')).toBe(query);
+});
+
+siteTest(['law'])('Amtliche Dokumente sind über die getrennten Wörter ihrer Themenbezeichnung erreichbar', async ({ page, request }) => {
+  const sources = (await loadTopics()).flatMap((topic) => topic.rechtsgrundlagen);
+  const { publications } = await publicationIndex(request);
+  for (const { publicationSlug, label } of sources) {
+    const issue = publications.find((item) => item.slug === publicationSlug);
+    if (issue?.entries.length !== 1 || !issue.entries[0].textSections?.length) continue;
+    const query = label.match(/\p{L}{4,}/gu)!.slice(0, 2).join(' ');
+    for (const scope of ['', '&versionScope=all']) {
+      await page.goto(lawUrl('/suche/?q=' + encodeURIComponent(query) + scope));
+      await searchSettled(page);
+      await expect(page.locator('[data-search-query]')).toHaveValue(query);
+      const direct = page.locator('.search-publication-direct-hit h3 a');
+      const path = '/verkuendungen/' + publicationSlug + '/#' + issue.entries[0].textSections[0].id;
+      await expect(direct).toHaveAttribute('href', path);
+      await direct.click();
+      expect(new URL(page.url()).hash).toBe('#' + issue.entries[0].textSections[0].id);
+    }
+  }
+});
+
 siteTest(['portal'])('Portalsuche gruppiert nach Bereichen und lädt den Rechtsbestand erst bei Bedarf', async ({ page }) => {
   const requested: string[] = [];
   page.on('request', (request) => {
@@ -2196,6 +2243,14 @@ siteTest(['law'])('Normbereiche, mobile Fassungsfolge und modale Inhaltsübersic
   await expect(page.getByRole('dialog', { name: 'Inhalt der Vorschrift' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
+
+  await page.locator('.norm-page-header [data-outline-open]').click();
+  const link = page.locator('dialog[open] [data-outline-link]:visible').first();
+  const target = await link.getAttribute('data-outline-link');
+  expect(target).toBeTruthy();
+  await link.press('Enter');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.locator('#' + target)).toBeFocused();
 });
 
 siteTest(['law'])('Zentrale Suche bietet Tastaturvorschläge und ein mobiles Filterblatt', { tag: '@kompatibilitaet' }, async ({ page, request }) => {
@@ -2232,7 +2287,7 @@ siteTest(['law'])('Kopierte Fassungs- und Vergleichslinks behalten ihr genaues Z
 
 siteTest(['law'])('Smartes Amtsband und Seitenanfang reagieren ruhig auf Scrollen und Bedienung', async ({ page, request }) => {
   await prepareFunctionalPage(page);
-  await page.goto(lawUrl((await multiVersionNorm(request)).current.currentUrl));
+  await page.goto(lawUrl((await multiVersionNorm(request, { withUnits: true })).current.currentUrl));
   // Verlässlicher Scrollraum unabhängig von der Länge des jeweils verwendeten Testkorpus.
   await page.locator('.norm-document').evaluate((element) => { (element as HTMLElement).style.minHeight = '6000px'; });
   const header = page.locator('.law-header');
@@ -2353,7 +2408,7 @@ for (const motion of ['no-preference', 'reduce'] as const) {
 siteTest(['law'])('Mitlaufendes Zitat folgt der gelesenen Normeinheit', async ({ page, request }) => {
   await prepareFunctionalPage(page);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(lawUrl((await multiVersionNorm(request)).current.currentUrl));
+  await page.goto(lawUrl((await multiVersionNorm(request, { withUnits: true })).current.currentUrl));
   // Zusätzlicher Raum hinter dem Text erlaubt auch beim kurzen Fixture eine freie Leseposition.
   await page.locator('.norm-document').evaluate((element) => { (element as HTMLElement).style.paddingBottom = '1000px'; });
   const units = page.locator('[data-norm-unit][id]');
@@ -2370,7 +2425,7 @@ siteTest(['law'])('Mitlaufendes Zitat folgt der gelesenen Normeinheit', async ({
 
 siteTest(['law'])('Tiefe Normanker bleiben unter dem gemessenen Amtsband erreichbar', async ({ page, request }) => {
   await prepareFunctionalPage(page);
-  const norm = await multiVersionNorm(request);
+  const norm = await multiVersionNorm(request, { withUnits: true });
   for (const width of [1440, 960, 698, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(lawUrl(norm.current.currentUrl));
@@ -2386,7 +2441,7 @@ siteTest(['law'])('Tiefe Normanker bleiben unter dem gemessenen Amtsband erreich
 });
 
 siteTest(['law'])('Qualitätspass Richtung E: Fassungen als Aufklappbereich, 2×2-Reiter und Kopf ohne schmale Statusspalte', async ({ page, request }) => {
-  const norm = await multiVersionNorm(request);
+  const norm = await multiVersionNorm(request, { withUnits: true });
   // Smartphone: die Fassungsliste ist ein geschlossener Aufklappbereich ohne waagerechtes Rollen.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(lawUrl(norm.current.currentUrl));
@@ -2666,7 +2721,7 @@ siteTest(['law'])('Restpunkte Richtung E: Änderungen stehen am Ort der Änderun
 siteTest(['law'])('Restpunkte Richtung E: der verdichtete Normkopf begleitet das Lesen auf dem Smartphone', async ({ page, request }) => {
   await prepareFunctionalPage(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(lawUrl((await multiVersionNorm(request)).current.currentUrl));
+  await page.goto(lawUrl((await multiVersionNorm(request, { withUnits: true })).current.currentUrl));
   const miniHead = page.locator('[data-norm-mini-head]');
   await expect(miniHead).toBeHidden();
   // Zusätzlicher Raum hinter dem Text erlaubt auch beim kurzen Fixture eine freie Leseposition.
@@ -2889,15 +2944,62 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
     await expect(section.getByRole('heading', { level: 2 })).toBeInViewport();
     const cards = section.getByRole('article');
     await expect(cards).toHaveCount(module.items.length);
+    const overview = page.locator('.overview');
+    const briefing = page.locator('#ueberblick');
+    await expect(briefing.locator('#chronologie')).toHaveCount(1);
+    await expect(briefing.locator('.topic-briefing__updated time')).toHaveAttribute('datetime', await overview.locator('time').getAttribute('datetime') ?? '');
+    const payload: PortalSearchPayload = await (await page.request.get(new URL('/search-index.json', page.url()).href)).json();
+    const indexed = payload.entries.find((entry) => entry.url === new URL(page.url()).pathname);
+    for (const anchor of [module.id, 'vereinbarung']) {
+      const excerpt = indexed?.targets?.find((target) => target.anchor === anchor)?.excerpt;
+      expect(excerpt).toBeTruthy();
+      await expect(page.locator('#faq')).toContainText(excerpt!);
+      expect(indexed?.text).toContain(excerpt);
+    }
+    const geometry = () => cards.evaluateAll((nodes) => nodes.map((node) => [
+      node.clientHeight, node.querySelector('.sources')!.getBoundingClientRect().top + scrollY,
+    ]));
+    const wide = await page.evaluate(() => matchMedia('(min-width: 70rem)').matches);
+    await page.evaluate(() => document.fonts.ready);
+    const checkColumns = async () => {
+      const left = await briefing.locator('.topic-status-groups').boundingBox();
+      const timeline = await briefing.locator('#chronologie').boundingBox();
+      if (await page.evaluate(() => matchMedia('(min-width: 62rem)').matches)) {
+        expect(timeline!.x).toBeGreaterThanOrEqual(left!.x + left!.width - 1);
+      } else {
+        expect(timeline!.y).toBeGreaterThanOrEqual(left!.y + left!.height - 1);
+      }
+    };
+    await checkColumns();
+
     for (const [i, programme] of module.items.entries()) {
       const card = cards.nth(i);
       await expect(card).toContainText(programme.eligibility);
       await expect(card.getByRole('link').filter({ hasText: 'Richtlinie in OstRecht' })).toHaveAttribute('href',
         new URL('/norm/' + programme.normSlug + '/', siteUrls.law).href);
       await expect(card.getByRole('link').filter({ hasText: 'Original-PDF' })).toHaveAttribute('href', /\/assets\/recht\/[^/]+\.pdf$/u);
-      const details = card.locator('details').first();
+      const heading = card.getByRole('heading', { level: 3 });
+      for (const parent of [overview, section]) {
+        const jump = parent.getByRole('link', { name: programme.shortLabel, exact: true });
+        await expect(jump).toHaveAttribute('href', '#programm-' + programme.normSlug);
+        await jump.press('Enter');
+        await expect(heading).toBeInViewport();
+        await expect(heading).toBeFocused();
+      }
+      const details = section.locator('.offer').nth(i).locator('details').first();
+      const before = await geometry();
       await details.locator('summary').press('Enter');
       await expect(details).toHaveJSProperty('open', true);
+      await expect(details.locator('p').first()).toHaveText(programme.details[0].paragraphs[0]);
+      await checkColumns();
+      if (wide) {
+        const after = await geometry();
+        for (const [j, [height, y]] of after.entries()) {
+          expect(Math.abs(height - before[j][0])).toBeLessThanOrEqual(1);
+          expect(Math.abs(y - before[j][1])).toBeLessThanOrEqual(1);
+          expect(Math.abs(y - after[0][1])).toBeLessThanOrEqual(1);
+        }
+      }
       await details.locator('summary').press('Space');
       await expect(details).toHaveJSProperty('open', false);
     }
