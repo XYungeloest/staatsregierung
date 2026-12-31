@@ -7,7 +7,7 @@ import { candidateFilterSql } from '../apps/recht/src/lib/runtime/store.ts';
 import { effectiveVersionScope, findPublicationDirectHit, buildFtsColumnMatch, buildFtsMatch, buildSearchQueryPlan, searchScopeColumns, type NormSearchState } from '@ostrecht/recht-search/search-query.ts';
 import type { SearchPublication } from '@ostrecht/recht-search/search.ts';
 
-import { citedPublications, parseLimit, parseOriginFilter, parseScope, parseSort, parseVersionScope } from '../apps/recht/src/pages/api/suche.json.ts';
+import { citedPublications, futureTitleQuery, parseLimit, parseOriginFilter, parseScope, parseSort, parseVersionScope } from '../apps/recht/src/pages/api/suche.json.ts';
 
 const publication = (overrides: Partial<SearchPublication>): SearchPublication => ({
   slug: 'ogvbl-2026-9099', url: '/verkuendungen/ogvbl-2026-9099/', title: 'Ostdeutsches Gesetz- und Verordnungsblatt 2026 Nr. 9099',
@@ -95,6 +95,22 @@ test('Freie Fundstellen sind verbindliche Bedingungen vor Zählung und Paginieru
   const empty = buildSearchQueryPlan(searchState({}));
   assert.equal(empty.hasPublicationReference, false);
   assert.doesNotMatch(candidateFilterSql({ match: null, limit: 1, offset: 0, plan: empty }).sql, /publication_source/u);
+});
+
+test('Künftige Titel werden nur mit genauer Wortfolge neben sachfremden Volltexttreffern gesucht', () => {
+  const state = searchState({ q: 'Beispiel-Förderung' });
+  const unrelated = { title: 'Förderung für Musterorte', shortTitle: 'Ortsmittel', abbr: 'OM' };
+  const hint = futureTitleQuery(state, [unrelated]);
+  assert.ok(hint);
+  assert.equal(hint.versionScope, 'future');
+  assert.equal(hint.scope, 'title');
+  assert.deepEqual(buildSearchQueryPlan(hint).phrases, [state.q]);
+  assert.equal(futureTitleQuery(state, [{ ...unrelated, title: 'VwV Beispiel-Förderung' }]), undefined);
+  for (const change of [{ scope: 'body' as const }, { versionScopeExplicit: true }, { geltungstag: '2090-01-01' },
+    { exclude: 'Kosten' }, { q: 'Beispiel -Ort' }, { q: 'Ort' }, { exact: 'Muster' }]) {
+    assert.equal(futureTitleQuery({ ...state, ...change }, []), undefined);
+  }
+  assert.equal(state.versionScope, 'current');
 });
 
 test('Vollständiges Jahreskürzel verhindert ältere Ausgaben mit demselben Präfix', () => {

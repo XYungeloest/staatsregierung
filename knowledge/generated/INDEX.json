@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28",
-  "editorialAsOf": "2026-12-28",
-  "count": 3336,
+  "generatedAt": "2026-12-31",
+  "editorialAsOf": "2026-12-31",
+  "count": 3360,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -1561,6 +1561,20 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-kuba-unterzeichnung-2026",
+      "title": "Ostdeutschland und Bayern-Württemberg vereinbaren Kuba-Hilfe",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba",
+        "Bayern-Württemberg",
+        "Humanitäre Hilfe"
+      ],
+      "validFrom": "2026-12-30",
+      "validTo": "2026-12-30",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-landesbodenfonds-errichtet-2026-09-12",
       "title": "Boden- und Naturvermögensgesetz in Kraft; Landesbodenfonds Ostdeutschland errichtet",
       "type": "timeline-event",
@@ -2644,6 +2658,90 @@
       ],
       "validFrom": "2026-09-07",
       "validTo": "2026-09-07",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-100-veroeffentlichung",
+      "title": "VwV Rücklagenfreigabe veröffentlicht",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Haushalt"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-101-veroeffentlichung",
+      "title": "VwV Haushaltsvollzug 2027/2028 veröffentlicht",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Haushalt"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-102-veroeffentlichung",
+      "title": "Änderung der Anlagerichtlinien Versorgungsfonds Ost veröffentlicht",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Haushalt"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-103-veroeffentlichung",
+      "title": "FRL Humanitäre Hilfe Kuba veröffentlicht",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-104-veroeffentlichung",
+      "title": "FRL Partnerschaften Kuba veröffentlicht",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-105-veroeffentlichung",
+      "title": "Richtlinie Kuba-Stipendium veröffentlicht",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-stanzo-2026-106-veroeffentlichung",
+      "title": "Verwaltungsvereinbarung zur Koordinierung der Kuba-Hilfe veröffentlicht",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kuba"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
       "target": "knowledge/timeline.json"
     },
     {
@@ -40313,6 +40411,125 @@
       "target": "knowledge/implementation-mandates.json"
     },
     {
+      "id": "mandate-stanzo-2026-100-verzeichnis",
+      "type": "implementation-mandate",
+      "title": "Feststellungen nach § 2 RüVG im Freigabeverzeichnis veröffentlichen und die Feststellungen nach Absatz 1 dem Haushalts- und Finanzausschuss vorlegen.",
+      "aliases": [],
+      "tags": [
+        "vwv-ruecklagenfreigabe",
+        "Nummer 4",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-06-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-101-mehrbedarf",
+      "type": "implementation-mandate",
+      "title": "Bei unvorhergesehenem und unabweisbarem Bedarf Vorabentscheidungen einholen, Anhörung und Nachgenehmigung veranlassen und den Ausschuss über alle Fälle unterrichten.",
+      "aliases": [],
+      "tags": [
+        "vwv-haushaltsvollzug-2027-2028",
+        "Nummer 6",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-102-vermoegen",
+      "type": "implementation-mandate",
+      "title": "Versorgungspauschalen und ihre Erträge getrennt vom Altvermögen nachweisen.",
+      "aliases": [],
+      "tags": [
+        "aenderung-anlagerichtlinien-versorgungsfonds-ost",
+        "Abschnitt I Nummer 1",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-103-antraege",
+      "type": "implementation-mandate",
+      "title": "Erst nach Bekanntgabe der Mittelfreigabe Anträge annehmen. Mindestens wöchentlicher Vergleich und Nachweise bis zur Empfangsstelle.",
+      "aliases": [],
+      "tags": [
+        "frl-humanitaere-hilfe-kuba",
+        "Nummern 1.3, 5, 6, 7 und 8",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-09-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-104-aufruf",
+      "type": "implementation-mandate",
+      "title": "Vor dem jährlichen Aufruf Empfehlungen des Landesbeirats einholen und Mittel prüfen. Beauftragte Person an der Vergabe beteiligen.",
+      "aliases": [],
+      "tags": [
+        "frl-partnerschaften-kuba",
+        "Nummern 1.3, 6 und 7",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-105-aufruf",
+      "type": "implementation-mandate",
+      "title": "Nach Mittelfreigabe und Platzbestätigung mit Gasteinrichtungen auf Deutsch und Spanisch aufrufen. Vor erster Rate Einreise, Aufenthalt, Versicherung und Aufnahme prüfen.",
+      "aliases": [],
+      "tags": [
+        "richtlinie-kuba-stipendium",
+        "Nummern 4, 5 und 7",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2026-106-beratung",
+      "type": "implementation-mandate",
+      "title": "Zur ersten Beratung einladen, Ergebnisse und offene Punkte festhalten. Je Vorhaben Kennung und Kostenträger bestätigen, gemeinsame Förderung und Genehmigungen vorab klären.",
+      "aliases": [],
+      "tags": [
+        "StAnzO. 2026 Nr. 106",
+        "Anlage § 2 Absatz 2, §§ 3 bis 6",
+        "vollzug",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
       "id": "mandate-stanzo-2026-50-arbeitsbereich",
       "type": "implementation-mandate",
       "title": "Für die Verfahren nach den §§ 12 bis 16 SysGastVergG einen gesonderten Arbeitsbereich mit eigener Zeichnungsbefugnis, eigener Registratur und getrennten Zugriffsrechten einrichten und die personelle Trennung von der Beteiligungsverwaltung dokumentieren.",
@@ -47840,6 +48057,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-gemeinsame-erklaerung-kuba",
+      "title": "Gemeinsame Erklärung zur humanitären Hilfe für die Bevölkerung Kubas",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-30",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-geschichte",
       "title": "Geschichte und Erinnerungspolitik",
       "type": "source",
@@ -50003,6 +50232,18 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-pm-30122026-18",
+      "title": "Ostdeutschland und Bayern-Württemberg vereinbaren gemeinsame Kuba-Hilfe",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "government"
+      ],
+      "validFrom": "2026-12-30",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-pm-50hertz-2025-12-02",
       "title": "Einigung bei 50Hertz erzielt – Ostdeutsches Netz in ostdeutsche Hand",
       "type": "source",
@@ -50295,6 +50536,90 @@
         "law"
       ],
       "validFrom": "2026-04-14",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-100",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 100",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-101",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 101",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-102",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 102",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-103",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 103",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-104",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 104",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-105",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 105",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2026-106",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 106",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2026-12-31",
       "validTo": null,
       "target": "knowledge/sources.json"
     },

@@ -8,6 +8,7 @@ import {
   publicationReferences,
   matchesNormSearchFilters,
   findPublicationDirectHit,
+  findDocumentaryHit,
   effectiveVersionScope,
   getActiveSearchSort,
   groupNormSearchResults,
@@ -228,6 +229,21 @@ function fuzzySlugs(suggestions: Array<{ slug: string; title: string; shortTitle
   }).slice(0, 60);
 }
 
+/**
+ * Ein eindeutiger künftiger Titel darf neben bloßen Volltexttreffern stehen.
+ * Die eigentliche Suche, ihr Fassungsfilter und ihre Trefferzahl bleiben unverändert.
+ */
+export function futureTitleQuery(state: NormSearchState, hits: Pick<SearchHit, 'title' | 'shortTitle' | 'abbr'>[]) {
+  const text = state.q.trim();
+  if (state.versionScopeExplicit || state.versionScope !== 'current' || state.scope !== 'all'
+    || state.exact || state.exclude || state.citation || state.geltungstag || state.validFrom || state.validTo
+    || !/^[\p{L}]{3,}(?:[-\s]\p{L}+)*$/u.test(text) || text.length < 8) return;
+  const phrase = normalizeSearchText(text);
+  if (hits.some((hit) => [hit.title, hit.shortTitle, hit.abbr].some((value) =>
+    value && (' ' + normalizeSearchText(value) + ' ').includes(' ' + phrase + ' ')))) return;
+  return { ...state, versionScope: 'future', scope: 'title', q: '', exact: text } satisfies NormSearchState;
+}
+
 export const GET: APIRoute = async ({ url, locals }) => {
   const store = await getNormStore(locals);
   const params = url.searchParams;
@@ -244,7 +260,13 @@ export const GET: APIRoute = async ({ url, locals }) => {
     ...requested, q: text, versionScope: effectiveVersionScope(requested, Boolean(directHit)),
   };
   const plan = buildSearchQueryPlan(state);
-  const issue = directHit ? await store.getPublication(directHit.slug) : null;
+  const filtered = state.exact || state.exclude || state.scope !== 'all' ||
+    (state.versionScopeExplicit && state.versionScope !== 'all') ||
+    state.types.length || state.origins.length || state.ministries.length || state.statuses.length ||
+    state.subjects.length || state.geltungstag || state.validFrom || state.validTo || state.citation ||
+    state.publicationSources.length || state.publicationYears.length || state.publicationIssue || state.publicationPage;
+  const issueHit = directHit ?? (filtered ? undefined : findDocumentaryHit(publications, requested.q));
+  const issue = issueHit ? await store.getPublication(issueHit.slug) : null;
   const match = buildFtsMatch(plan);
   // Ohne Suchtext braucht die Trefferstelle keinen Ausdruck; eine Anfrage nach einer
   // Strukturadresse („§ 2a“) liest die Einheiten trotzdem, damit der Ausschnitt sie zeigen kann.
@@ -325,9 +347,13 @@ export const GET: APIRoute = async ({ url, locals }) => {
 
   const hinweis = await rechtshinweis(store, { q: requested.q }, requested.geltungstag || EDITORIAL_REFERENCE_DATE);
   let futureHit;
-  if (!total && !offset && plan.datedAbbreviation && state.versionScope === 'current'
-      && !state.versionScopeExplicit && !state.geltungstag && !state.validFrom && !state.validTo) {
-    const future = await store.searchCandidates({ ...query, limit: 1, versionScope: 'future', state: { ...state, versionScope: 'future' } });
+  const titleQuery = !offset && !issueHit && !filtered && !hinweis ? futureTitleQuery(state, hits) : undefined;
+  if (titleQuery || (!total && !offset && plan.datedAbbreviation && state.versionScope === 'current'
+      && !state.versionScopeExplicit && !state.geltungstag && !state.validFrom && !state.validTo)) {
+    const futureState: NormSearchState = titleQuery ?? { ...state, versionScope: 'future' };
+    const futurePlan = titleQuery ? buildSearchQueryPlan(futureState) : plan;
+    const future = await store.searchCandidates({ ...query, limit: 1, versionScope: 'future', state: futureState,
+      plan: futurePlan, match: buildFtsMatch(futurePlan) });
     if (future.total === 1) {
       const docs = await store.getSearchDocuments(future.slugs, undefined);
       const entry = docs.map(({ document }) => document).find((d) => d.versionKind === 'future' && d.validFrom);
@@ -368,7 +394,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
     ...(facets ? { facets } : {}),
     ...(hinweis ? { hinweis } : {}),
     ...(futureHit ? { futureHit } : {}),
-    ...(directHit ? { publicationDirectHit: { slug: directHit.slug, url: directHit.url, designation: directHit.designation, title: directHit.title, pdf: issue?.pdf } } : {}),
+    ...(issueHit ? { publicationDirectHit: { slug: issueHit.slug, url: issueHit.url, designation: issueHit.designation, title: issueHit.title, pdf: issue?.pdf } } : {}),
     ...(plan.typeIntent ? { typeIntent: { type: plan.typeIntent.type, label: plan.typeIntent.label } } : {}),
   }), {
     headers: {

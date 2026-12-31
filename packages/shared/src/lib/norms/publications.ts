@@ -91,7 +91,21 @@ export interface PublicationSourceReference {
   derivedSource?: string;
 }
 
+export interface PublicationTextSection {
+  id: string;
+  heading: string;
+  page?: number;
+  paragraphs: string[];
+}
+
+export function publicationEntryText(entry: VerkuendungEntry): string {
+  return entry.textSections?.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs]).join(' ') ?? '';
+}
+
 export interface VerkuendungEntry {
+  /** Dokumentarischer Wortlaut ohne eigene Normfassung. */
+  textSections?: PublicationTextSection[];
+  topicSlug?: string;
   id: string;
   title: string;
   type: PublicationEntryType;
@@ -231,7 +245,31 @@ function parseVerkuendungEntry(value: unknown, path: string): VerkuendungEntry {
     fail(`${path}.versionId`, 'setzt normSlug voraus');
   }
 
+  let textSections: PublicationTextSection[] | undefined;
+  if (object.textSections !== undefined) {
+    if (normSlug || !Array.isArray(object.textSections) || !object.textSections.length) {
+      fail(`${path}.textSections`, 'nur für dokumentarische Einträge mit Wortlaut');
+    }
+    const ids = new Set<string>();
+    textSections = object.textSections.map((value, i) => {
+      const field = `${path}.textSections[${i}]`;
+      const section = expectObject(value, field);
+      const id = expectSlug(section.id, `${field}.id`);
+      if (ids.has(id)) fail(field, 'Abschnitt doppelt');
+      ids.add(id);
+      const page = section.page;
+      if (page !== undefined && (typeof page !== 'number' || !Number.isSafeInteger(page) || page < 1)) fail(field, 'ungültige PDF-Seite');
+      if (!Array.isArray(section.paragraphs) || !section.paragraphs.length) fail(field, 'Absätze fehlen');
+      return {
+        id, heading: expectString(section.heading, `${field}.heading`), page,
+        paragraphs: section.paragraphs.map((text, j) => expectString(text, `${field}.paragraphs[${j}]`)),
+      };
+    });
+  }
+
   return {
+    ...(textSections && { textSections }),
+    ...(object.topicSlug !== undefined && { topicSlug: expectSlug(object.topicSlug, `${path}.topicSlug`) }),
     id: expectSlug(object.id, `${path}.id`),
     title: expectString(object.title, `${path}.title`),
     type: expectEnumValue(object.type, `${path}.type`, PUBLICATION_ENTRY_TYPES),

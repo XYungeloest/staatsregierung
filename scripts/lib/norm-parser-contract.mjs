@@ -43,9 +43,11 @@ export function publicationParserOptions(fileName) {
     includeDatedSignatures: DATED_SIGNATURE_SOURCES.has(fileName),
     // Gegen die PDF geprüfte Ausfertigungsblöcke zwischen Haupttext und Anlagen.
     // Einfache Deckblätter mit Zeichnung nach der Datumszeile, zuletzt geprüft
-    // in OGVBl. 129 S. 5 und StAnzO. 99 S. 3 (Name und Amt in einem oder zwei Absätzen).
+    // in StAnzO. 100 bis 105 (auch gemeinsamer Erlass und Behördenzusatz).
     separateSignature: FLAT_PRINTED_OUTLINE_SOURCES.has(fileName)
-      || /^(?:OGVBl\. 2026 Nr\. (?:10[89]|11[0-8]|12[79])|StAnzO\. 2026 Nr\. (?:8[3-7]|9[89]))\.html$/u.test(fileName),
+      || /^(?:OGVBl\. 2026 Nr\. (?:10[89]|11[0-8]|12[79])|StAnzO\. 2026 Nr\. (?:8[3-7]|9[89]|10[0-5]))\.html$/u.test(fileName),
+    // Fett gedruckte Hauptnummern mit eigenem, unnummeriertem Absatz in der Vollzugs-VwV.
+    groupPrintedHeadings: fileName === 'StAnzO. 2026 Nr. 100.html',
     // Hier folgt die Zeichnung erst nach der letzten Anlage. Formularfelder bleiben in der Anlage.
     signatureAfterAnnex: /^StAnzO\. 2026 Nr\. (?:4[89]|5[0-7]|6[3-7])\.html$/u.test(fileName),
     letterHeadings: /^StAnzO\. 2026 Nr\. 8[47]\.html$/u.test(fileName),

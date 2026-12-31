@@ -625,6 +625,7 @@ function sortLabel(state: NormSearchState): string {
 /** Überschrift der Trefferliste: die Gesamtzahl steht fest, weil die Suche vollständig zählt. */
 function summaryText(state: NormSearchState): string {
   if (lastTotal === 0 && futureHit) return 'Keine Treffer im geltenden Recht. Eine künftige Fassung ist bereits verkündet.';
+  if (lastTotal === 0 && directHit) return 'Eine passende Ausgabe. Keine Treffer unter den Vorschriften.';
   if (lastTotal === 0) return 'Keine Treffer für die aktuelle Suchanfrage.';
   const selected = resultScope ?? state.versionScope;
   const scope = selected === 'current' ? 'geltende Fassungen' : selected === 'all' ? 'alle Fassungen' : versionKindLabel(selected, 'many');

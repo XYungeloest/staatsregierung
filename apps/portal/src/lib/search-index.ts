@@ -13,7 +13,7 @@ import { isInheritedAmendment } from '@ostrecht/shared/lib/norms/inventory.ts';
 import { getNormOriginInfo } from '@ostrecht/shared/lib/norms/origin.ts';
 import { getPublicNormSummary } from '@ostrecht/shared/lib/norms/identity.ts';
 import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
-import { loadAllVerkuendungen } from '@ostrecht/shared/lib/norms/publications.ts';
+import { loadAllVerkuendungen, publicationEntryText } from '@ostrecht/shared/lib/norms/publications.ts';
 import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { getApplicableVersion } from '@ostrecht/shared/lib/norms/versions.ts';
 import { siteConfig, siteUrls, type PortalSectionKey } from '@ostrecht/shared/config/site.ts';
@@ -490,7 +490,8 @@ export async function buildLawSearchEntries(): Promise<LawSearchEntry[]> {
       title: toDisplayText(publication.title),
       description: `${publication.publication} ${publication.year} Nr. ${publication.issue}`,
       url: getPublicationPath(publication.slug),
-      text: joinText([publication.publication, publication.place, publication.publisher]),
+      text: joinText([publication.publication, publication.place, publication.publisher,
+        publication.entries.map(publicationEntryText)]),
       date: publication.date,
     })),
   ];

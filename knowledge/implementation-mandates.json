@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-28",
+ "asOf": "2026-12-31",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -31,14 +31,14 @@
   "information": "Fristen, externe Verfahrensschritte und belegte Erfüllung ohne offenen Auftrag."
  },
  "totals": {
-  "open": 840,
+  "open": 847,
   "duplicates": 395,
   "listedByTier": {
    "ueberfaellig": 35,
-   "fristgebunden": 123,
+   "fristgebunden": 125,
    "rechtsetzung": 167,
    "ermaechtigung": 219,
-   "vollzug": 621,
+   "vollzug": 626,
    "nicht-pruefbar": 517,
    "verfallen": 4,
    "information": 55
@@ -39951,7 +39951,7 @@
    "deadlineDate": "2027-03-22",
    "validFrom": "2026-12-17",
    "trigger": "Inkrafttreten am 22. Dezember 2026",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-31",
    "status": "offen",
    "sourceRefs": [
     {
@@ -39963,13 +39963,18 @@
      "sourceId": "source-ogvbl-2026-126",
      "locator": "§ 5",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-102",
+     "locator": "S. 2–3",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-stanzo-2026-73",
     "source-ogvbl-2026-126"
    ],
-   "note": "Entspricht Artikel 12 Absatz 13 Satz 2 OGVBl. 2026 Nr. 82, für den das Register bisher keinen eigenen Auftrag führt. Belegbar wäre eine geänderte Fassung der Anlagerichtlinien; die gesetzliche Zweckbindung geht Planfestlegungen vor (§ 5 Absatz 7 VersFOG).",
+   "note": "Entspricht Artikel 12 Absatz 13 Satz 2 OGVBl. 2026 Nr. 82, für den das Register bisher keinen eigenen Auftrag führt. Belegbar wäre eine geänderte Fassung der Anlagerichtlinien; die gesetzliche Zweckbindung geht Planfestlegungen vor (§ 5 Absatz 7 VersFOG). Die Änderung in Nr. 102 setzt das Rücklagen- und Fondsneuordnungsgesetz um. Sie ist kein Nachweis der Prüfung des Wirtschaftsplans.",
    "startDate": "2026-12-22"
   },
   {
@@ -41293,19 +41298,24 @@
    "deadlineDate": "2027-03-31",
    "validFrom": "2027-01-01",
    "trigger": "Bis 31. März jedes Haushaltsjahres",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-31",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-123",
      "locator": "§ 13 Absatz 5",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-101",
+     "locator": "S. 2–3",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-123"
    ],
-   "note": ""
+   "note": "Vor erster Bindung und danach monatlich getrennte Nachweise für Kapitel 20 90 und 20 93. Die Sperrfolge nach § 13 Absatz 5 und 6 HG bleibt maßgeblich."
   },
   {
    "id": "mandate-ogvbl-2026-123-risiken",
@@ -41323,19 +41333,24 @@
    "deadlineDate": "2027-06-30",
    "validFrom": "2027-01-01",
    "trigger": "Bis 30. Juni jedes Haushaltsjahres",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-31",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-123",
      "locator": "§ 13 Absätze 5 und 6",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-101",
+     "locator": "S. 2–3",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-123"
    ],
-   "note": ""
+   "note": "Die Zustimmung des Ausschusses und die Höhe der gesicherten Einnahmen begrenzen die Freigabe. Ausfälle und Verzögerungen unverzüglich melden."
   },
   {
    "id": "mandate-ogvbl-2026-123-vollzug",
@@ -41353,19 +41368,24 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Vierteljährlich",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-31",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-123",
      "locator": "§ 14",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-101",
+     "locator": "S. 2–3",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-123"
    ],
-   "note": ""
+   "note": "Die Ressorts berichten nach Nummer 5 vierteljährlich. Personalverstärkung 20 72/461 02 von ergänzender Besoldung 461 01 trennen. Keine zusätzlichen Stellen."
   },
   {
    "id": "mandate-ogvbl-2026-123-stellen",
@@ -41659,19 +41679,24 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Vor der jeweiligen Freigabe",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-31",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-125",
      "locator": "§§ 2, 4 bis 6, Anlagen 1 und 2",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-100",
+     "locator": "S. 2–3",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-125"
    ],
-   "note": ""
+   "note": "Rest nach Bereinigung nach Anlage 1 und zweckgleiche Verwendung nach Anlage 2 trennen. Bei Rücklagen aus Überschüssen Einwilligung nach § 25 Absatz 4 OstHO getrennt oder ausdrücklich verbunden einholen. Strittige Beträge zurückhalten."
   },
   {
    "id": "mandate-ogvbl-2026-125-berichte",
@@ -41689,19 +41714,24 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Vor der ersten Freigabe, danach vierteljährlich",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-31",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-125",
      "locator": "§ 8 Absatz 1",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-100",
+     "locator": "S. 2–3",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-125"
    ],
-   "note": ""
+   "note": "Nummer 5 verlangt je Position Anfangsbestand, Auszahlungen, Restbindung, verfügbaren Betrag, Liquidität, Titel und Gegenbuchungen."
   },
   {
    "id": "mandate-ogvbl-2026-125-rechnung",
@@ -41779,19 +41809,24 @@
    "deadlineDate": "",
    "validFrom": "2027-01-01",
    "trigger": "Vor der ersten Erstattung, Gutachten danach jährlich",
-   "asOf": "2026-12-21",
+   "asOf": "2026-12-31",
    "status": "offen",
    "sourceRefs": [
     {
      "sourceId": "source-ogvbl-2026-125",
      "locator": "Artikel 2 Nummer 3, § 6 Absätze 7 und 8 VersFOG",
      "role": "primary"
+    },
+    {
+     "sourceId": "source-stanzo-2026-102",
+     "locator": "S. 2–3",
+     "role": "primary"
     }
    ],
    "evidence": [
     "source-ogvbl-2026-125"
    ],
-   "note": ""
+   "note": "Bis Ende 2035 sind nur Erstattungen zulasten des Altvermögens zulässig. Keine Entnahme durch die Änderung selbst."
   },
   {
    "id": "mandate-ogvbl-2026-125-schlussrechnung",
@@ -42785,6 +42820,209 @@
     "StAnzO. 2026 Nr. 99 S. 2–3"
    ],
    "note": "Ein tatsächlicher Vollzug ist nicht belegt."
+  },
+  {
+   "id": "mandate-stanzo-2026-100-verzeichnis",
+   "tier": "fristgebunden",
+   "normSlug": "vwv-ruecklagenfreigabe",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 100",
+   "provision": "Nummer 4",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Staatssekretariat der Finanzen",
+   "subject": "Feststellungen nach § 2 RüVG im Freigabeverzeichnis veröffentlichen und die Feststellungen nach Absatz 1 dem Haushalts- und Finanzausschuss vorlegen.",
+   "obligation": "muss",
+   "deadline": "Vorlage bis 30. Juni 2027",
+   "deadlineDate": "2027-06-30",
+   "validFrom": "2027-01-01",
+   "asOf": "2026-12-31",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-100",
+     "locator": "S. 2–3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 100 S. 2–3"
+   ],
+   "note": "Stichtag, verbleibende Unsicherheiten und Freigabestand je Position nachweisen."
+  },
+  {
+   "id": "mandate-stanzo-2026-101-mehrbedarf",
+   "tier": "vollzug",
+   "normSlug": "vwv-haushaltsvollzug-2027-2028",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 101",
+   "provision": "Nummer 6",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Staatssekretariat der Finanzen",
+   "subject": "Bei unvorhergesehenem und unabweisbarem Bedarf Vorabentscheidungen einholen, Anhörung und Nachgenehmigung veranlassen und den Ausschuss über alle Fälle unterrichten.",
+   "obligation": "muss",
+   "deadline": "Vor der Maßnahme, Genehmigung je nach Bedeutung unverzüglich oder halbjährlich, Unterrichtung vierteljährlich",
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2026-12-31",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-101",
+     "locator": "S. 2–3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 101 S. 2–3"
+   ],
+   "note": "Nur die Anhörung darf aus zwingenden Gründen nachgeholt werden. Zusammengehörende Maßnahmen zusammenrechnen."
+  },
+  {
+   "id": "mandate-stanzo-2026-102-vermoegen",
+   "tier": "vollzug",
+   "normSlug": "aenderung-anlagerichtlinien-versorgungsfonds-ost",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 102",
+   "provision": "Abschnitt I Nummer 1",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Staatssekretariat der Finanzen",
+   "subject": "Versorgungspauschalen und ihre Erträge getrennt vom Altvermögen nachweisen.",
+   "obligation": "muss",
+   "deadline": "Ab Januar 2027 laufend",
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2026-12-31",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-102",
+     "locator": "S. 2–3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 102 S. 2–3"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mandate-stanzo-2026-103-antraege",
+   "tier": "fristgebunden",
+   "normSlug": "frl-humanitaere-hilfe-kuba",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 103",
+   "provision": "Nummern 1.3, 5, 6, 7 und 8",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik",
+   "subject": "Erst nach Bekanntgabe der Mittelfreigabe Anträge annehmen. Mindestens wöchentlicher Vergleich und Nachweise bis zur Empfangsstelle.",
+   "obligation": "muss",
+   "deadline": "Antragsschluss nach Freigabe spätestens am 30. September 2027",
+   "deadlineDate": "2027-09-30",
+   "validFrom": "2027-01-01",
+   "asOf": "2026-12-31",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-103",
+     "locator": "S. 2–8",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 103 S. 2–8"
+   ],
+   "note": "Kein Beginn belegt. Besondere schriftliche Einwilligungen für Großvorhaben und Vollfinanzierung. Bei gemeinsamer Förderung mit einem Landesanteil über 50.000 Euro Rechnungshof unterrichten. Keine Patientendaten."
+  },
+  {
+   "id": "mandate-stanzo-2026-104-aufruf",
+   "tier": "vollzug",
+   "normSlug": "frl-partnerschaften-kuba",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 104",
+   "provision": "Nummern 1.3, 6 und 7",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik",
+   "subject": "Vor dem jährlichen Aufruf Empfehlungen des Landesbeirats einholen und Mittel prüfen. Beauftragte Person an der Vergabe beteiligen.",
+   "obligation": "muss",
+   "deadline": "Antragsende am 1. März, frühestens sechs Wochen nach Aufruf",
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2026-12-31",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-104",
+     "locator": "S. 2–5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 104 S. 2–5"
+   ],
+   "note": "Kein Aufruf belegt. Keine Weiterleitung oder zusätzliche Förderung desselben Vorhabens aus einem weiteren Landesprogramm."
+  },
+  {
+   "id": "mandate-stanzo-2026-105-aufruf",
+   "tier": "vollzug",
+   "normSlug": "richtlinie-kuba-stipendium",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 105",
+   "provision": "Nummern 4, 5 und 7",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Staatssekretariat für Volksbildung und Wissenschaft",
+   "subject": "Nach Mittelfreigabe und Platzbestätigung mit Gasteinrichtungen auf Deutsch und Spanisch aufrufen. Vor erster Rate Einreise, Aufenthalt, Versicherung und Aufnahme prüfen.",
+   "obligation": "muss",
+   "deadline": "Fristende am 30. April, frühestens sechs Wochen nach Aufruf",
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2026-12-31",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-105",
+     "locator": "S. 2–5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 105 S. 2–5"
+   ],
+   "note": "Kein Aufruf und keine Plätze bestätigt. Bis zu 100 Stipendien im Haushaltsjahr."
+  },
+  {
+   "id": "mandate-stanzo-2026-106-beratung",
+   "tier": "vollzug",
+   "normSlug": null,
+   "versionId": null,
+   "norm": "StAnzO. 2026 Nr. 106",
+   "provision": "Anlage § 2 Absatz 2, §§ 3 bis 6",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik",
+   "subject": "Zur ersten Beratung einladen, Ergebnisse und offene Punkte festhalten. Je Vorhaben Kennung und Kostenträger bestätigen, gemeinsame Förderung und Genehmigungen vorab klären.",
+   "obligation": "muss",
+   "deadline": "Erste Beratung binnen drei Arbeitstagen nach Inkrafttreten, bei dringendem Bedarf unverzüglich",
+   "deadlineDate": null,
+   "validFrom": "2026-12-31",
+   "asOf": "2026-12-31",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-106",
+     "locator": "S. 2–6",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 106 S. 2–6"
+   ],
+   "note": "Die Kontaktstellen koordinieren. Sie binden keine Haushaltsmittel und vertreten das andere Land nicht."
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -42880,6 +43118,12 @@
   "vwv-phaenomenbereiche/2026-12-24": "3f16043faa4b9683e14c1a645e091c2eecf575ca99e04bb9f2c673f221c7b2f6",
   "anordnung-sonderbeflaggung-kuba/2026-12-28": "38e416c8c2e453b721f00c53b23adeeec3c6fd790d522f7e230f78863805d18a",
   "interflug-vollziehungsverordnung/2026-12-29": "bc9160fa65bbfbf718bc6aab2b2eb20969b3fa0f765676881dc5f3f9a0baacdd",
-  "interflug-gesetz/2026-10-15": "be2b70832811cd883ef1cf5c9f4e460a22312db879784b300f3c0d549096e7f3"
+  "interflug-gesetz/2026-10-15": "be2b70832811cd883ef1cf5c9f4e460a22312db879784b300f3c0d549096e7f3",
+  "vwv-ruecklagenfreigabe/2027-01-01": "d9b198935fac5c109ed02aeda69615bbe15ccb361488235ae7c446e30e6e9410",
+  "vwv-haushaltsvollzug-2027-2028/2027-01-01": "f0158523a0a1bff4d49a4b14f5c81972e22a83fef888b47fda19d404259ea8ad",
+  "aenderung-anlagerichtlinien-versorgungsfonds-ost/2027-01-01": "573ab3018cb8394b7b49a9f2062926ead453a4b729db5ffee6db41ee29e938ce",
+  "frl-humanitaere-hilfe-kuba/2027-01-01": "cc644646c8419a7283a0e66ed4449fe7e2d67f570ab0ac3fa6abbe5e2f531e48",
+  "frl-partnerschaften-kuba/2027-01-01": "4694d5b0e9a188793fd352ab04bf5c239b16f71adbaeb1178614951105973ff7",
+  "richtlinie-kuba-stipendium/2027-01-01": "bffe7340b9dafc40585a4b3297e9791f10bd1f92696f619e780ece367e3e8e93"
  }
 }

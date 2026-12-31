@@ -12,6 +12,7 @@ import {
   getNormVersionUrl,
   getPublicationLabel,
   getPublicationSearchAliases,
+  publicationEntryText,
   getPublicationUrl,
   getPublicationsUrl,
   hasNumberedIssue,
@@ -73,13 +74,13 @@ const filteredPublications = sortedPublications.filter((publication) =>
   matchesIssue(publication)
   && (!state.type || publication.entries.some((entry) => entry.type === state.type))
   && (!state.normbezug || publication.entries.some((entry) => state.normbezug === 'mit' ? Boolean(entry.normSlug) : !entry.normSlug))
-  && (!query || [publication.title, ...getPublicationSearchAliases(publication), ...publication.entries.map((entry) => entry.title)].join(' ').toLocaleLowerCase('de-DE').includes(query)));
+  && (!query || [publication.title, ...getPublicationSearchAliases(publication), ...publication.entries.flatMap((entry) => [entry.title, publicationEntryText(entry)])].join(' ').toLocaleLowerCase('de-DE').includes(query)));
 
 const filteredEntries = listPublicationEntries(sortedPublications).filter(({ publication, entry }) =>
   matchesIssue(publication)
   && (!state.type || entry.type === state.type)
   && (!state.normbezug || (state.normbezug === 'mit' ? Boolean(entry.normSlug) : !entry.normSlug))
-  && (!query || `${entry.title} ${entry.citation}`.toLocaleLowerCase('de-DE').includes(query)));
+  && (!query || `${entry.title} ${entry.citation} ${publicationEntryText(entry)}`.toLocaleLowerCase('de-DE').includes(query)));
 
 const total = view === 'eintraege' ? filteredEntries.length : filteredPublications.length;
 const { page } = normalizePage(params.get('seite'));

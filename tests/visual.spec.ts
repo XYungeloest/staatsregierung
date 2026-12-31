@@ -7,7 +7,7 @@ import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { getSubjectSlug } from '@ostrecht/shared/lib/norms/routes.ts';
 import { loadHomeContent } from '@ostrecht/shared/lib/portal/loader.ts';
 import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
-import { getPressReleaseIndexUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getPressReleaseIndexUrl, getPressReleaseUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { DEFAULT_PORTAL_PAGE_SIZE } from '@ostrecht/shared/lib/portal/pagination.ts';
 import { fixturePublication, fixtureRole, fixtureSearchWord, fixtureVersion, LAW_ORIGIN, multiVersionNorm } from './helpers/law-runtime.ts';
 
@@ -657,20 +657,34 @@ portalTest('Erster Bildschirm: Solidaritätsband, schmale Leiste und Dossier nac
   }
   await expect(band.locator('h1 a')).toHaveAttribute('href', getTopicUrl(solidarity.topicSlug));
   await expectSectionScreenshot(band, 'solidaritaetsband.png');
-  const help = await band.locator('.solidarity__primary').getAttribute('href');
-  const spanish = await band.locator('a[lang="es"]').getAttribute('href');
+  const declaration = solidarity.agreement && solidarity.agreement.signed <= PORTAL_REFERENCE_DATE
+    ? getPressReleaseUrl(solidarity.agreement.declarationSlug) : undefined;
+  const help = getTopicUrl(solidarity.topicSlug) + '#helfen';
+  const spanish = getPressReleaseUrl(solidarity.letterSlug) + '#espanol';
+  await expect(band.locator('.solidarity__primary')).toHaveAttribute('href', declaration ?? help);
+  await expect(band.locator(`a[href="${help}"]`)).toBeVisible();
+  if (declaration) {
+    await band.locator('.solidarity__primary').click();
+    expect(new URL(page.url()).pathname).toBe(declaration);
+    await expect(bar.locator(`a[href="${declaration}"]`)).toHaveCount(0);
+    await page.goBack();
+  } else {
+    await expect(band.locator('a[lang="es"]')).toHaveAttribute('href', spanish);
+  }
   await band.locator('h1 a').click();
   await firstScreen();
   await expect(bar).toHaveCount(0);
   const header = page.locator('main .solidarity--compact');
   await expect(header.locator('h1')).toBeInViewport({ ratio: 1 });
-  const anchor = await header.locator('.solidarity__primary').getAttribute('href');
+  const anchor = '#helfen';
   expect(help).toBe(new URL(page.url()).pathname + anchor);
-  await expect(header.locator('a[lang="es"]')).toHaveAttribute('href', spanish!);
+  await expect(header.locator('.solidarity__primary')).toHaveAttribute('href', declaration ?? anchor);
+  await expect(page.locator('#brief').getByRole('link').filter({ hasText: /español/ })).toHaveAttribute('href', spanish);
+  if (!declaration) await expect(header.locator('a[lang="es"]')).toHaveAttribute('href', spanish);
   await expect(page).toHaveScreenshot('dossier-einstieg.png');
   await expectSectionScreenshot(header, 'solidaritaetsdossier.png');
-  await header.locator('.solidarity__primary').click();
-  await expect(page.locator(anchor!)).toBeInViewport();
+  await header.locator('a[href="#helfen"]').click();
+  await expect(page.locator(anchor)).toBeInViewport();
   await verifyViewport(page);
 
   await page.goto(getPressReleaseIndexUrl());
@@ -678,7 +692,8 @@ portalTest('Erster Bildschirm: Solidaritätsband, schmale Leiste und Dossier nac
   await expect(band).toHaveCount(0);
   await expect(bar).toBeInViewport({ ratio: 1 });
   await expect(bar.locator('.solidarity-bar__topic')).toHaveAttribute('href', getTopicUrl(solidarity.topicSlug));
-  await expect(bar.getByRole('link', { name: 'Wie Sie helfen können' })).toHaveAttribute('href', help!);
+  await expect(bar.locator('a[aria-label="Wie Sie helfen können"]')).toHaveAttribute('href', help);
+  if (declaration) await expect(bar.getByRole('link', { name: 'Zur Erklärung' })).toHaveAttribute('href', declaration);
   await expect(page).toHaveScreenshot('pressearchiv-einstieg.png');
 });
 

@@ -78,6 +78,7 @@ export {
   loadAllVerkuendungen,
   loadVerkuendung,
   parseVerkuendung,
+  publicationEntryText,
   type NormPublicationReference,
   type PublicationEntryType,
   type Verkuendung,

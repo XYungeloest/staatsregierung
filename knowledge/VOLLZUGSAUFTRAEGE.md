@@ -1,10 +1,10 @@
 # Vollzugsaufträge
 
-Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
+Rechtsstand 2026-12-31. Bestandsauswertung vom 12. September 2026 mit späteren Einzelprüfungen. Fassung und Prüfsumme binden neu geprüfte Aufträge an den Normtext. Externe Verfahrensschritte werden nach der internen 80-Prozent-Regel getrennt von belegten Einzelakten geführt.
 
 „Offen“ bezeichnet den fehlenden Beleg. Bei „nicht-pruefbar“ liegt der Nachweis außerhalb des ausgewerteten Bestands. Zeitlich bedingte Pflichten behalten ihre Auslöser. Quellen und Fundstellen stehen im [Vollzugsregister](implementation-mandates.json).
 
-1741 eigenständige Befunde, davon 840 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
+1748 eigenständige Befunde, davon 847 offene Aufträge. 395 Querverweise. Alle Uhrzeiten gelten für Europe/Berlin.
 
 ## Frist verstrichen, Vollzugsbeleg offen (35)
 
@@ -44,7 +44,7 @@ Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-12-22** · Durchführung des Sammelgnadenerweises zu Weihnachten 2026, Nummer 1 Absatz 3 — Bis 16 Uhr entscheidungsreife Fälle vorlegen und offene Fälle samt fehlenden Unterlagen melden. Vollständige Vorlagen unverzüglich nachreichen. Unmittelbar bevorstehende Haftantritte vorrangig bearbeiten. (offen) Auslöser: Prüfung von Amts wegen ab Bekanntmachung.
 - **2026-12-24** · Durchführung des Sammelgnadenerweises zu Weihnachten 2026, Nummer 4 Absatz 3 — Entscheidungsreife Fälle abschließen. Später entscheidungsreife Fälle unverzüglich nachholen. (offen) Auslöser: Entscheidungsreife im Einzelfall.
 
-## Fristgebundene Aufträge (123)
+## Fristgebundene Aufträge (125)
 
 - **2026-12-31** · OGVBl. 2026 Nr. 86, Artikel 1 § 17 Absatz 1 — Kontaktbereichsbeamt:innen bestellen. (offen) Auslöser: Inkrafttreten am 2026-12-01.
 - **2027-01-01** · Gesetz über die Beteiligtentransparenzdokumentation und das Lobbyregister beim Ostdeutschen Landtag, Artikel 1 § 1 Absatz 3 und 4 in Verbindung mit § 9 Absatz 1 Satz 2 — Einrichtung des öffentlichen Verzeichnisses der Interessenvertretung (Lobbyregister) beim Landtag, maschinenlesbar und durchsuchbar im Internet veröffentlicht. (offen)
@@ -87,7 +87,7 @@ Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 73, Nummer 4 Absatz 2 — Anpassungsbedarf der Anlagerichtlinien nach Inkrafttreten des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen und das Ergebnis dokumentieren. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
 - **2026-12-22 bis 2027-03-22** · StAnzO. 2026 Nr. 80, Abschnitt V Absatz 2 Satz 2 — Vereinbarkeit des Anlageauftrags mit den gesetzlichen Bindungen und den zulässigen Festlegungen des Gesellschafts- und Wirtschaftsplans 2027 bis 2031 prüfen. (offen) Auslöser: Inkrafttreten am 22. Dezember 2026.
 - **2027-03-24** · Erstes Gesetz zur Änderung des Gesetzes über den öffentlichen Personennahverkehr, Artikel 2 Absatz 4 i. V. m. Absatz 3 — Abschluss der Aufgabenübernahme der bestehenden ÖPNV-Strukturen durch den Ostdeutschen Verkehrsverbund. (offen)
-- **2027-03-29** · InterflugVollzVO, § 6 Absatz 1 und 2 — Bereitschafts- und Stationierungskonzept erstellen und dem für Mobilität zuständigen Staatssekretariat vorlegen. (offen · wirksam ab 2026-12-29)
+- **2027-03-29** · InterflugVollzVO, § 6 Absatz 1 und 2 — Bereitschafts- und Stationierungskonzept erstellen und dem für Mobilität zuständigen Staatssekretariat vorlegen. (offen)
 - **2027-03-31** · OGVBl. 2026 Nr. 99, Artikel 5 Abs. 2, PDF S. 4 — Alte Maßnahmen der Staatsschutzkommission zur Prüfung vorlegen und nötige neue Anordnung einholen oder Maßnahme beenden. (offen · wirksam ab 2027-01-01) Auslöser: Vor Inkrafttreten des Staatsschutz- und Nachrichtendienstgesetzes rechtmäßig begonnene Maßnahme, die nach neuem § 5 Abs. 4 einer Anordnung bedarf.
 - **2027-03-31** · OGVBl. 2026 Nr. 100, Artikel 8 Absatz 3 — Sämtliche bestehenden Beamtenfunktionen auf ihre Notwendigkeit nach § 3a prüfen und dem Staatsrat das Ergebnis vorlegen. (teilweise · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 - **2027-03-31** · StAnzO. 2026 Nr. 81, § 7 — Ersten Jahresbericht nach dem Polizeibeschwerdestellengesetz bis zum 31. März 2027 der Volkskammer vorlegen und veröffentlichen; zeitliche Grenzen der Statistik und der Meldepflicht gesondert ausweisen. (offen) Auslöser: Geltung ab 17. Dezember 2026; § 17 Absatz 1 PolBeschStG seit 1. Dezember 2026.
@@ -109,6 +109,7 @@ Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-06-30** · OGVBl. 2026 Nr. 112, § 4 Absatz 3 — Berechnungsgrundlagen und Angemessenheit der Abschläge anhand eines unabhängigen versicherungsmathematischen Gutachtens überprüfen; bei Anpassungsbedarf die Änderung der Verordnung unverzüglich vorbereiten. (offen · wirksam ab 2027-01-01) Auslöser: Geltung ab 1. Januar 2027.
 - **2027-06-30** · Haushaltsgesetz 2027/2028, § 13 Absätze 5 und 6 — Bescheide, Abrechnungen und Risiken dem Haushalts- und Finanzausschuss vorlegen und Sperren beachten. (offen · wirksam ab 2027-01-01) Auslöser: Bis 30. Juni jedes Haushaltsjahres.
 - **2027-06-30** · Gesellschafts- und Wirtschaftsplangesetz 2027–2031, § 4 Absatz 1 und Anlage 2 — Ausgangswerte feststellen und veröffentlichen. (offen) Auslöser: Bis 30. Juni 2027.
+- **2027-06-30** · StAnzO. 2026 Nr. 100, Nummer 4 — Feststellungen nach § 2 RüVG im Freigabeverzeichnis veröffentlichen und die Feststellungen nach Absatz 1 dem Haushalts- und Finanzausschuss vorlegen. (offen · wirksam ab 2027-01-01)
 - **2027-07-01** · OGVBl. 2026 Nr. 83, Artikel 1 § 10 Absatz 3 und § 6 Absatz 1 — Je örtlichem Träger mindestens eine Familienservicestelle unterhalten. (offen) Auslöser: Inkrafttreten am 2026-10-15.
 - **2027-07-31** · SOEOSA, § 44 Absatz 3 Satz 1 — Veröffentlichung einer konsolidierten Stundentafel, Belegübersicht und Formularfassung für die Kohorten ab der Einführungsphase 2027/2028. (teilweise)
 - **2027-07-31** · SOEOSA, § 44 Absatz 3 Satz 1 — Veröffentlichung einer konsolidierten Stundentafel, Belegübersicht und Formularfassung für die Kohorten ab der Einführungsphase 2027/2028 (36 Einbringungen in Block I, drei Wochenstunden in Physik, Chemie und Biologie). (teilweise)
@@ -122,6 +123,7 @@ Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren 
 - **2027-09-30** · OstBetdokLobregG, § 5 Absatz 7 — Jährlicher schriftlicher Gesamtbericht (Jahresbericht) an den Landtag über die Umsetzung des Gesetzes und den Stand der Registrierungen, veröffentlicht als Drucksache mit Stellungnahme des unabhängigen Gremiums. (offen)
 - **2027-09-30** · OGVBl. 2026 Nr. 89, Artikel 1 § 3 Abs. 1, PDF S. 3 — Digitalisierungsplan der Volkspolizei mit Zielen, Zeitplan, Zuständigkeiten, Finanzbedarf, Risiken und Datenschutz-Folgenabschätzungen aufstellen. (offen · wirksam ab 2027-01-01) Auslöser: Inkrafttreten am 01.01.2027.
 - **2027-09-30** · StAnzO. 2026 Nr. 51, Abschnitt V Satz 2 und 3 — Für jeden am Ende der vorläufigen Bewirtschaftung noch vorläufig verwalteten Bestand eine Anschlussregelung vorlegen, damit Bewirtschaftung oder Übertragung nach dem 31. Dezember 2027 gesichert sind. (offen) Auslöser: Befristung des Erlasses bis 31. Dezember 2027.
+- **2027-09-30** · StAnzO. 2026 Nr. 103, Nummern 1.3, 5, 6, 7 und 8 — Erst nach Bekanntgabe der Mittelfreigabe Anträge annehmen. Mindestens wöchentlicher Vergleich und Nachweise bis zur Empfangsstelle. (offen · wirksam ab 2027-01-01)
 - **2027-10-15** · OGVBl. 2026 Nr. 80, Artikel 2 § 5 Absatz 1 — Satzungen und interne Planungs- und Berichtsverfahren erforderlichenfalls anpassen. (offen) Auslöser: Inkrafttreten am 2026-10-15.
 - **2027-11-01** · Abkommen zwischen dem Freistaat Ostdeutschland und der Tschechischen Republik über die grenzüberschreitende Zusammenarbeit im Grenzraum, Anhang 1 Nummer 1 (Stufe 2) — Umsetzung von Ticketing-Stufe 2: gemeinsames digitales, offline prüfbares Ticket. (offen)
 - **2027-12-31** · OGVBl. 2026 Nr. 80, Artikel 2 § 4 Abs. 1–3, PDF S. 34; Artikel 1 § 6 Abs. 1 — Ersten Perspektivplan Ost 2040 beschließen. (offen) Auslöser: Erstmalige Planung nach dem WPGG.
@@ -562,7 +564,7 @@ Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren 
 - OGVBl. 2026 Nr. 105, Artikel 1 § 8 — Gemeinsames Jugendwerk mit Gebietskörperschaften Polens und Tschechiens vereinbaren. Bei Verpflichtungen für künftige Haushalte die Zustimmung der Volkskammer einholen. (offen · wirksam ab 2027-08-01) Auslöser: Geltung ab 1. August 2027.
 - Haushaltsdurchführungsgesetz 2027/2028, § 5 — Abrechnung durchlaufender Posten mit der Stadt Berlin vereinbaren. (befugnis) Auslöser: Ab Inkrafttreten.
 
-## Weitere Vollzugsaufträge (621)
+## Weitere Vollzugsaufträge (626)
 
 - **2027-06-30** · Verwaltungsabkommen zur Kasernierten Grenzpolizei, § 7 — Kündigung des Verwaltungsabkommens mit sechsmonatiger Frist zum Ende eines Kalenderjahres. (offen)
 - **2029-08-31** · NDR-Staatsvertrag, § 49 Absatz 1 — Kündigung des Staatsvertrags und Anschlusserklärung anderer Länder. (offen)
@@ -669,6 +671,11 @@ Rechtsstand 2026-12-28. Bestandsauswertung vom 12. September 2026 mit späteren 
 - SportStFG (2)
 - Staatsprotokollordnung (1)
 - Staatsvertrag zur Änderung des Staatsvertrages über den Norddeutschen Rundfunk und zur Überleitung der in Mecklenburg-Vorpommern belegenen NDR-Strukturen auf den Ostdeutschen Fernsehfunk (3)
+- StAnzO. 2026 Nr. 101 (1)
+- StAnzO. 2026 Nr. 102 (1)
+- StAnzO. 2026 Nr. 104 (1)
+- StAnzO. 2026 Nr. 105 (1)
+- StAnzO. 2026 Nr. 106 (1)
 - StAnzO. 2026 Nr. 56 (1)
 - StAnzO. 2026 Nr. 58 (1)
 - StAnzO. 2026 Nr. 62 (1)

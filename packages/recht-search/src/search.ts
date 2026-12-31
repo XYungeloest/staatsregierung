@@ -14,6 +14,7 @@ import {
 import {
   buildNormPublicationReferenceLookup,
   getPublicationLabel,
+  publicationEntryText,
   type NormPublicationReference,
   type Verkuendung,
 } from '@ostrecht/shared/lib/norms/publications.ts';
@@ -142,6 +143,8 @@ export interface SearchSuggestionPayload {
 
 /** Verkündungsdaten für den einzelnen Direkttreffer oberhalb der Normtreffer. */
 export interface SearchPublication {
+  /** Nur aus dokumentarischen Ausgaben, kein zusätzlicher Normtreffer. */
+  documents?: { id: string; title: string; text: string }[];
   slug: string;
   url: string;
   title: string;
@@ -421,6 +424,8 @@ export function buildSearchPublications(publications: Verkuendung[]): SearchPubl
   return publications.map((publication) => {
     // Eine Bezeichnung für alle Ausgaben: nummerierte Hefte tragen die Nummer, Einzelverkündungen ihr Datum.
     const designation = getPublicationLabel(publication);
+    const documents = publication.entries.flatMap((entry) => entry.textSections
+      ? [{ id: entry.textSections[0].id, title: entry.title, text: publicationEntryText(entry) }] : []);
     const aliases = [
       publication.originalIssueDesignation,
       publication.alternativeIssueDesignation,
@@ -428,6 +433,7 @@ export function buildSearchPublications(publications: Verkuendung[]): SearchPubl
     ].filter((value): value is string => Boolean(value && value !== designation));
     return {
       slug: publication.slug,
+      ...(documents.length && { documents }),
       url: getPublicationUrl(publication.slug),
       title: toDisplayText(publication.title),
       designation,

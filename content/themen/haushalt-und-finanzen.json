@@ -8,7 +8,7 @@
   "cluster": "staat-demokratie",
   "priority": 93,
   "featured": true,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-31",
   "knowledgeProjectRefs": [
     "project-haushalt-2025-2026",
     "project-rohstoffwirtschaft-generationenfonds",
@@ -17,7 +17,8 @@
   "beschlossen": [
     "Der Haushalt 2027/2028 wurde am 17. Dezember eingebracht und am 21. Dezember unverändert beschlossen und verkündet. Bis Ende Dezember gilt der Haushalt 2025/2026.",
     "Der Doppelhaushalt 2025/2026 legt die Ansätze und Planstellen für beide Haushaltsjahre fest.",
-    "Ab 1. Januar 2027 zahlt der Freistaat für Beamt:innen und Richter:innen monatliche Versorgungspauschalen in den Versorgungsfonds Ost. Die Landesbank an der Elbe legt das Vermögen dieses Fonds und des Zukunfts- und Generationenfonds Ost nach den am 16. Dezember 2026 bekannt gemachten Anlagevorgaben an."
+    "Ab 1. Januar 2027 sind monatliche Versorgungspauschalen für Beamt:innen und Richter:innen vorgesehen. Die Landesbank an der Elbe legt das Vermögen des Versorgungsfonds und des Zukunfts- und Generationenfonds getrennt an.",
+    "Ab 1. Januar 2027 regeln zwei Verwaltungsvorschriften den Haushaltsvollzug und die Rücklagenfreigabe. Eine Änderung der Anlagerichtlinien trennt die Versorgungspauschalen und ihre Erträge vom Altvermögen."
   ],
   "geltendesRecht": [
     "Seit dem 22. Dezember 2026 gelten das Haushaltsbegleitgesetz und das Gesellschafts- und Wirtschaftsplangesetz. Die Beträge in den Anlagen 3 und 4 zum Wirtschaftsplan dienen der Information. Ausgaben brauchen eine eigene haushaltsrechtliche Ermächtigung.",
@@ -121,7 +122,7 @@
     {
       "label": "Anlagerichtlinien Versorgungsfonds Ost",
       "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
-      "note": "Bestimmt, wie das Geld des Versorgungsfonds angelegt wird: höchstens 60 Prozent in Aktien und anderen Unternehmensbeteiligungen, keine Entnahmen für laufende Pensionen bis Ende 2035. Gilt ab 17. Dezember 2026."
+      "note": "Seit dem 17. Dezember 2026 gelten die Anlagerichtlinien. Ab Januar 2027 kommen bis Ende 2035 ausschließlich Erstattungen aus dem Altvermögen nach § 6 Absatz 6 bis 8 des Versorgungsfondsgesetzes Ost in Betracht."
     },
     {
       "label": "Anlageauftrag für den Generationenfonds Ost",
@@ -163,6 +164,18 @@
     {
       "label": "Dienstrechtliches Begleitgesetz 2027/2028",
       "normSlug": "dienstrechtliches-begleitgesetz-2027-2028"
+    },
+    {
+      "label": "VwV Rücklagenfreigabe",
+      "normSlug": "vwv-ruecklagenfreigabe"
+    },
+    {
+      "label": "VwV Haushaltsvollzug 2027/2028",
+      "normSlug": "vwv-haushaltsvollzug-2027-2028"
+    },
+    {
+      "label": "Änderung der Anlagerichtlinien Versorgungsfonds Ost",
+      "normSlug": "aenderung-anlagerichtlinien-versorgungsfonds-ost"
     }
   ],
   "faq": [
@@ -177,6 +190,12 @@
     {
       "question": "Wer legt das Geld für die Altersvorsorge an?",
       "answer": "Die Landesbank an der Elbe verwaltet das Vermögen des Versorgungsfonds Ost und des Zukunfts- und Generationenfonds Ost nach getrennten Anlagevorgaben."
+    },
+    {
+      "question": "Kann eine Rücklage schon mit dem neuen Haushalt ausgegeben werden?",
+      "answer": "Nein. Das Ressort weist den verbleibenden Rest der einzelnen Position nach. Offene Forderungen, Verpflichtungen und Rechte Dritter sind zu klären. Der Verwendungsplan nennt nur Obergrenzen. Vor der Auszahlung müssen die notwendigen Zustimmungen vorliegen.",
+      "href": "/haushalt/2027-2028/ruecklagen/",
+      "hrefLabel": "Rücklagen und Fonds"
     }
   ],
   "federfuehrendesRessort": "kapitalakkumulation-des-fiskus",

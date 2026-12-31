@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2026-101",
+  "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 101",
+  "year": 2026,
+  "issue": "101",
+  "date": "2026-12-31",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2026-101.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 101.html",
+      "sha256": "7f347665e01f9d5c7c84146bff2b3543be600f774fd857d6e29a0a4f8222e205",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-31",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2026 Nr. 101.pdf",
+      "sha256": "0816d3539ddea31fbac180481562c880d61fe61daa98b3ee39923f9b845dab16",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2026-12-31",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2026 Nr. 101.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-haushaltsvollzug-2027-2028",
+      "title": "Verwaltungsvorschrift des Staatssekretariats der Finanzen zum Vollzug des Haushalts 2027/2028 (VwV Haushaltsvollzug 2027/2028)",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 31. Dezember 2026 (StAnzO. 2026 Nr. 101 S. 2)",
+      "pages": "2–3",
+      "documentDate": "2026-12-31",
+      "normSlug": "vwv-haushaltsvollzug-2027-2028",
+      "versionId": "2027-01-01"
+    }
+  ]
+}

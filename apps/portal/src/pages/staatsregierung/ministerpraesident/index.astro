@@ -72,6 +72,7 @@ const department = groups.find((group) => group.leader.slug === currentGovernmen
       <p>Die Volkskammer wählt den Staatsrat. Dieser bestimmt den Staatspräsidenten aus seiner Mitte. Der amtierende Staatsrat hat sich am {siteConfig.date.formatLong(currentGovernment.formedOn)} gebildet.</p>
       <p>Bei Stimmengleichheit entscheidet die Stimme des Staatspräsidenten. Sein Stellvertreter ist <a href={getGovernmentMemberUrl(currentGovernment.deputyPersonSlug)}>{currentGovernment.deputyHead}</a>.</p>
       {office && <p>Das <a href={getMinistryUrl(office.slug)}>{office.name}</a> bereitet die Sitzungen vor. Es untersteht ihm unmittelbar. Staatsrat und Büro arbeiten in der Archivstraße 1 in Dresden.</p>}
+      <p>Am 30. Dezember 2026 unterzeichneten Dr. Karl Honecker und Marcus För in Dresden die <a class="inline-link" href={getPressReleaseUrl('gemeinsame-erklaerung-zur-kuba-hilfe')}>Gemeinsame Erklärung zur Kuba-Hilfe</a> und eine Verwaltungsvereinbarung zur Koordinierung der Hilfe.</p>
       <p>Am 28. Dezember 2026 hat Dr. Karl Honecker einen <a class="inline-link" href={getPressReleaseUrl('offener-brief-an-kuba')}>offenen Brief an den Präsidenten Kubas</a> veröffentlicht und die Leitung der Botschaft <a class="inline-link" href={`${getTopicUrl('solidaritaet-mit-kuba')}#staatsrat`}>zum Gespräch nach Dresden eingeladen</a>.</p>
     </section>
     <aside class="section meta-panel">
