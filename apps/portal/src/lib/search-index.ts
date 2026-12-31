@@ -1,3 +1,4 @@
+import { pressIdentifiers } from '@ostrecht/shared/lib/portal/search-text.ts';
 import questions from '../../../../content/portal/themenfragen.json' with { type: 'json' };
 import { report, reportUrl } from './verfassungsschutzbericht.ts';
 import { getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
@@ -26,6 +27,7 @@ import {
   loadFreestatePages,
   loadGovernmentMembers,
   loadJobOffers,
+  loadHomeContent,
   loadMinistries,
   loadPages,
   loadPressReleases,
@@ -279,6 +281,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
       { type: 'ministry', typeLabel: isOffice(ministry) ? 'Büro des Staatspräsidenten' : 'Staatssekretariat' },
     );
   }
+  const { solidarity } = await loadHomeContent();
   for (const topic of topics) {
     const datedStatements = await Promise.all(topic.rechtsgrundlagen
       .filter((entry) => entry.whileInForce && entry.normSlug)
@@ -291,7 +294,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
         ministries.find((m) => m.slug === topic.federfuehrendesRessort)?.name,
         topic.beschlossen,
         topic.geltendesRecht ?? [],
-        currentLawStatements(datedStatements, PORTAL_REFERENCE_DATE),
+        currentLawStatements(datedStatements, PORTAL_REFERENCE_DATE, solidarity?.topicSlug === topic.slug ? solidarity.agreement : undefined),
         topic.umgesetzt,
         topic.impacts?.flatMap((impact) => [impact.label ?? '', impact.text]) ?? [],
         topic.naechsteSchritte,
@@ -302,7 +305,10 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
         topic.modules.flatMap((entry) => [
           entry.title,
           entry.intro ?? '',
-          ...entry.items.flatMap((item) =>
+          ...entry.type === 'funding' ? entry.items.flatMap((item) => [
+            item.example, item.eligibility, item.amount, item.authority, item.condition,
+            ...item.details.flatMap((detail) => [detail.label, ...detail.paragraphs]),
+          ]) : entry.items.flatMap((item) =>
             Object.entries(item)
               // Datumswerte tragen keinen Suchwert, Bezeichnungen und Texte schon.
               .filter(([key, value]) => typeof value === 'string' && !key.toLowerCase().includes('date'))
@@ -315,6 +321,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     );
   }
   for (const release of pressReleases) {
+    aliasesByPath.set(getPressReleaseUrl(release.slug), pressIdentifiers(release.originalPdf?.href));
     if (release.spanish) {
       targets.set(getPressReleaseUrl(release.slug), [{
         anchor: 'espanol',
@@ -456,7 +463,17 @@ export async function buildPortalSearchPayload(): Promise<PortalSearchPayload> {
  * Rechtssuche, die ihn aus der Laufzeitdatenbank liest.
  */
 export async function buildLawSearchEntries(): Promise<LawSearchEntry[]> {
-  const [norms, publications] = await Promise.all([loadAllNorms(), loadAllVerkuendungen()]);
+  const [norms, publications, topics] = await Promise.all([loadAllNorms(), loadAllVerkuendungen(), loadTopics()]);
+  // Redaktionelle Kurztitel ergänzen die belegte Ausgabe, auch bei Anlagen ohne Norm.
+  const issueNames = new Map<string, Set<string>>();
+  for (const { rechtsgrundlagen } of topics) {
+    for (const { publicationSlug, label } of rechtsgrundlagen) {
+      if (!publicationSlug) continue;
+      const names = issueNames.get(publicationSlug) ?? new Set<string>();
+      names.add(label);
+      issueNames.set(publicationSlug, names);
+    }
+  }
 
   const entries: LawSearchEntry[] = [
     // Dieselbe Grundmenge wie Verzeichnisse, A–Z und Standardsuche des Rechtsportals: ohne die
@@ -488,6 +505,7 @@ export async function buildLawSearchEntries(): Promise<LawSearchEntry[]> {
     ...publications.map((publication) => ({
       typeLabel: 'Verkündung',
       title: toDisplayText(publication.title),
+      aliases: issueNames.has(publication.slug) ? [...issueNames.get(publication.slug)!] : undefined,
       description: `${publication.publication} ${publication.year} Nr. ${publication.issue}`,
       url: getPublicationPath(publication.slug),
       text: joinText([publication.publication, publication.place, publication.publisher,

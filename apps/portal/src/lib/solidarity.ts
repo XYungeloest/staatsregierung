@@ -12,7 +12,7 @@ export function solidarityForPage(band: HomeContent['solidarity'], referenceDate
   if (!active) return undefined;
   const variant = pathname === getHomeUrl() ? 'home' : pathname === getTopicUrl(active.topicSlug) ? 'topic' : 'bar';
   const agreement = active.agreement && referenceDate >= active.agreement.signed ? active.agreement : undefined;
-  return { band: active, variant, agreement } as const;
+  return { band: active, variant, agreement, referenceDate } as const;
 }
 
 export function agreementStatus(agreement: NonNullable<SolidarityBand['agreement']>, date: string) {

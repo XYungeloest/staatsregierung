@@ -1,0 +1,75 @@
+---
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
+import { getLawUrl, resolvePortalPath } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getPublicationLabel } from '@ostrecht/shared/lib/norms/publications.ts';
+import type { FundingList } from '../../lib/funding.ts';
+
+interface Props { entries: FundingList; date: string }
+const { entries, date } = Astro.props;
+const format = siteConfig.date.formatLong;
+---
+<div class="funding">
+  {entries.map(({ programme, label, publication, effectiveDate, expiryDate, state, status, deadline, notice }) => (
+    <article aria-labelledby={'programm-' + programme.normSlug}>
+      <h3 id={'programm-' + programme.normSlug}>{label}</h3>
+      <p>{programme.example}</p>
+      <section><h4>Wer kommt infrage?</h4><p>{programme.eligibility}</p></section>
+      <section><h4>Wie hoch ist die Förderung?</h4><p>{programme.amount}</p></section>
+      <section>
+        <h4>Wann kann ich einen Antrag stellen?</h4>
+        <p><strong>{status}</strong><br />Stand <time datetime={date}>{format(date)}</time></p>
+        {state === 'expired' || state === 'closed'
+          ? <p>Keine neuen Anträge für diesen Zeitraum. Bewilligte Fälle werden weiter abgewickelt.</p>
+          : <p>{programme.condition} {deadline}</p>}
+        {notice && <p><a class="inline-link" href={resolvePortalPath(notice.href)}>
+          {programme.procedure === 'release' ? 'Bekanntgabe' : 'Aufruf'} vom {format(notice.published)}
+        </a></p>}
+        <p>Zuständig ist das {programme.authority}.</p>
+      </section>
+      <div class="sources">
+        <p>Laufzeit vom {format(effectiveDate)} bis einschließlich {format(expiryDate)}</p>
+        <a class="inline-link" href={getNormUrl(programme.normSlug)}>Richtlinie in OstRecht · Nr. {publication.issue}</a>
+        <a class="inline-link" href={getLawUrl(publication.pdf!)} type="application/pdf">Original-PDF · {getPublicationLabel(publication)}</a>
+      </div>
+      <div>
+        {programme.details.map(({ label, paragraphs }) => <details>
+          <summary>{label}</summary>
+          {paragraphs.map((text) => <p>{text}</p>)}
+        </details>)}
+      </div>
+    </article>
+  ))}
+</div>
+<details class="settlement">
+  <summary>Wie geht es nach Ablauf der Richtlinien weiter?</summary>
+  <p>Für die Abwicklung bewilligter Vorhaben und Stipendien gilt die jeweilige Richtlinie weiter. Beachten Sie die Fristen für den Verwendungsnachweis in Nummer 8 und in Ihrem Bescheid.</p>
+</details>
+<style>
+  .funding { display: grid; gap: var(--space-4); margin-block: var(--space-5); overflow-wrap: anywhere; hyphens: auto; }
+  article { display: grid; align-content: start; gap: var(--space-4); min-width: 0; padding: clamp(1rem, 1.65vw, 1.5rem); background: var(--color-surface); border: 1px solid var(--color-border); border-top: 4px solid var(--color-primary); border-radius: var(--radius-md); }
+  h3, h4, p { margin: 0; }
+  h3 { font-size: var(--text-lg); }
+  h4 { font-size: var(--text-base-plus); }
+  p { max-width: 72ch; }
+  p + p, h4 + p, summary + p { margin-top: var(--space-2); }
+  time { display: inline-block; hyphens: none; }
+  section, .sources, details { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+  .sources p { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .sources a { display: flex; align-items: center; min-height: 2.75rem; }
+  summary { cursor: pointer; font-weight: 600; color: var(--color-primary); min-height: 2.75rem; }
+  details + details { margin-top: var(--space-3); }
+  .settlement { background: var(--color-surface-muted); padding: var(--space-3) var(--space-4); border-top: 0; }
+  .settlement summary { min-height: 1.6rem; }
+  @media screen and (min-width: 70rem) {
+    .funding { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    article { grid-row: span 7; grid-template-rows: subgrid; }
+  }
+  @media print {
+    .funding, article, .sources a { display: block; }
+    article { break-inside: auto; border: 0; padding: 0; }
+    h3, h4, summary { break-after: avoid; }
+    details::details-content { content-visibility: visible; display: block; }
+    section, details, .sources { margin-block: .6rem; padding: 0; border: 0; }
+  }
+</style>

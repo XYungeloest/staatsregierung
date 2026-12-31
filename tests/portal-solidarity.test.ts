@@ -4,7 +4,10 @@ import { parseHomeContent, parsePressemitteilung } from '@ostrecht/shared/lib/po
 import { topicDateHighlights, topicDateLabel } from '@ostrecht/shared/lib/portal/topics.ts';
 import { getHomeUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { normalizeSearchValue, pressCountLabel } from '@ostrecht/shared/lib/portal/search-text.ts';
-import { currentLawStatements } from '../apps/portal/src/lib/project-status.ts';
+import { applicationPeriod } from '../apps/portal/src/lib/funding.ts';
+import { validPressCredit } from '@ostrecht/shared/lib/portal/photo-credits.ts';
+import type { Verkuendung } from '@ostrecht/shared/lib/norms/publications.ts';
+import { currentLawStatements, topicPublications } from '../apps/portal/src/lib/project-status.ts';
 import { sharePreview } from '../apps/portal/src/lib/share-preview.ts';
 import { activeSolidarity, agreementStatus, flagDates, flagPeriod, solidarityForPage } from '../apps/portal/src/lib/solidarity.ts';
 
@@ -116,4 +119,70 @@ test('Archiv normalisiert Akzente auf beiden Seiten und zählt nur sichtbare Mel
   }
   assert.equal(text.includes(normalizeSearchValue('Porto')), false);
   assert.deepEqual([0, 1, 3].map(pressCountLabel), ['0 Mitteilungen sichtbar', '1 Mitteilung sichtbar', '3 Mitteilungen sichtbar']);
+});
+
+test('Ein Ausgabetag bleibt vollständig, numerisch und von älteren sowie künftigen Belegen getrennt', () => {
+  const date = '2031-02-01';
+  const issue = (number: string, day = date, sheet = 'A') => ({
+    label: 'Titel ' + number,
+    publication: { slug: sheet + '-' + number, issue: number, year: 2031, publication: sheet, date: day } as Verkuendung,
+  });
+  const result = topicPublications([issue('11'), issue('9'), issue('10'), issue('9'), issue('9', date, 'B'),
+    issue('12', '2031-02-02'), issue('8', '2031-01-31'), { label: 'Ohne Beleg' }], date);
+  assert.deepEqual(result.current.map((item) => item.publication.slug), ['A-9', 'A-10', 'A-11', 'B-9']);
+  assert.deepEqual(result.older.map((item) => item.publication.slug), ['A-8']);
+  assert.deepEqual(topicPublications([], date), { current: [], older: [] });
+});
+
+test('Vereinbarung und Rechtsgrundlagen gelten unabhängig von Aufruf und Aktionszeitraum', () => {
+  const agreement = { effective: '2031-01-02', until: '2031-12-31' };
+  const references = [{ norm: { effectiveDate: '2031-02-01', expiryDate: '2032-12-31' }, whileInForce: 'Regelung' }];
+  const current = (date: string) => currentLawStatements(references, date, agreement);
+  assert.deepEqual(current('2031-01-01'), []);
+  assert.equal(current(agreement.effective).length, 1);
+  assert.equal(activeSolidarity(band, '2031-02-01'), undefined);
+  assert.equal(current('2031-02-01').length, 2);
+  assert.equal(current(agreement.until).length, 2);
+  assert.deepEqual(current('2032-01-01'), ['Regelung']);
+  assert.deepEqual(current('2033-01-01'), []);
+});
+
+test('Nur ein belegter Jahresaufruf öffnet sein Verfahren, auch bei später Sechswochenfrist', () => {
+  const interval = { effectiveDate: '2031-01-01', expiryDate: '2032-12-31' };
+  const programme = { procedure: 'annual-call', deadline: '03-01', notices: [
+    { year: 2031, published: '2031-02-10', href: '/aufruf/' },
+  ] } as const;
+  const period = (date: string, notices = [...programme.notices]) => applicationPeriod({ ...programme, notices }, interval, date);
+  assert.equal(period('2031-02-09').end, undefined);
+  assert.equal(period('2031-02-10').state, 'open');
+  assert.equal(period('2031-02-10', []).state, 'waiting');
+  assert.equal(period('2031-03-01').end, '2031-03-24');
+  assert.equal(period('2031-03-24').state, 'open');
+  assert.equal(period('2031-03-25').state, 'closed');
+  assert.equal(period('2032-01-01').state, 'waiting');
+  assert.equal(period('2032-12-31').end, undefined);
+  assert.equal(period('2033-01-01').state, 'expired');
+  assert.equal(applicationPeriod({ ...programme, deadline: '04-30', notices: [...programme.notices] }, interval, '2031-03-01').end, '2031-04-30');
+  const release = (date: string, published?: string) => applicationPeriod({
+    procedure: 'release', deadline: '09-30',
+    notices: published ? [{ year: 2031, published, href: '/freigabe/' }] : [],
+  }, interval, date);
+  assert.equal(release('2031-09-30').state, 'waiting');
+  assert.equal(release('2031-09-30', '2031-09-30').state, 'open');
+  assert.equal(release('2031-10-01', '2031-09-30').state, 'closed');
+  assert.equal(release('2031-10-01').state, 'closed');
+});
+
+test('Bildnachweise trennen bereitgestellte Illustrationen und lizenzierte Fremdfotos', () => {
+  const src = '/images/presse/beispiel.jpg';
+  const illustration = { kind: 'illustration', source: src, alt: 'Motiv', origin: 'Redaktion', usage: 'Meldung', processing: 'JPEG', width: 900, height: 600 };
+  const photo = { author: 'Muster', alt: 'Motiv', date: '2030', source: 'https://example.org/bild', license: 'Lizenz', licenseUrl: 'https://example.org/lizenz', width: 900, height: 600 };
+  for (const entry of [photo, illustration]) {
+    assert.ok(validPressCredit(src, entry));
+    for (const key of Object.keys(entry)) assert.equal(validPressCredit(src, { ...entry, [key]: '' }), false, key);
+  }
+  for (const invalid of [{ ...photo, source: src }, { ...illustration, source: photo.source }, { ...illustration, license: photo.license },
+    { ...illustration, author: 'Unbekannt' }, { ...illustration, date: photo.date }, { ...illustration, width: -2 }]) {
+    assert.equal(validPressCredit(src, invalid), false);
+  }
 });

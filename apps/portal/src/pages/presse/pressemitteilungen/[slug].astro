@@ -19,7 +19,9 @@ import {
   getTopicUrl,
   type Pressemitteilung,
 } from '@ostrecht/shared/lib/portal/index.ts';
-import { getNormUrl } from '@ostrecht/shared/lib/norms/index.ts';
+import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+import { getPublicationLabel, loadVerkuendung } from '@ostrecht/shared/lib/norms/publications.ts';
+import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/index.ts';
 
 export async function getStaticPaths() {
   const releases = await loadPressReleases();
@@ -46,6 +48,10 @@ const [allReleases, topics, norms] = await Promise.all([
   loadAllNormMetas(),
 ]);
 const releaseLookup = new Map(allReleases.map((entry) => [entry.slug, entry]));
+const agreementTopic = topics.find((topic) =>
+  release.links?.some(({ href }) => resolvePortalPath(href) === getTopicUrl(topic.slug) + '#vereinbarung'));
+const issueSlug = agreementTopic?.rechtsgrundlagen.find(({ group }) => group === 'vereinbarung')?.publicationSlug;
+const issue = issueSlug && await loadVerkuendung(issueSlug);
 const topicLookup = new Map(topics.map((topic) => [topic.slug, topic]));
 const normLookup = new Map(norms.map((meta) => [
   meta.slug,
@@ -133,6 +139,8 @@ const relatedReleases =
       <div class="section-header section-header--compact"><h2>Weitere Informationen</h2></div>
       <nav class="link-list" aria-label="Zum Thema">
         {release.links?.map((link) => <a href={resolvePortalPath(link.href)}>{link.label}{link.href.startsWith('https://') && ' (extern)'}</a>)}
+        {issue && issue.date <= PORTAL_REFERENCE_DATE && issue.entries.some((entry) => entry.textSections?.some((part) => part.id === 'anlage')) &&
+          <a href={getPublicationUrl(issue.slug) + '#anlage'}>Bekanntmachung mit Anlage vom {siteConfig.date.formatLong(issue.date)} · {getPublicationLabel(issue)}</a>}
         {ministry && !release.links?.some((link) => resolvePortalPath(link.href) === getMinistryUrl(ministry.slug)) &&
           <a href={getMinistryUrl(ministry.slug)}>{ministry.name}</a>}
         {release.eventSlug && <a href={getEventUrl(release.eventSlug)}>Termin und Ort</a>}

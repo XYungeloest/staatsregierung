@@ -123,6 +123,7 @@ export interface ThemenFaqEintrag {
 
 export interface ThemenDatum {
   moduleId?: string;
+  target?: string;
   date: string;
   endDate?: string;
   label: string;
@@ -181,7 +182,29 @@ export interface ThemenVergleichsModul {
   }>;
 }
 
+export interface FundingProgramme {
+  normSlug: string;
+  example: string;
+  eligibility: string;
+  amount: string;
+  authority: string;
+  condition: string;
+  procedure: 'release' | 'annual-call';
+  deadline: string;
+  notices: Array<{ year: number; published: string; href: string }>;
+  details: Array<{ label: string; paragraphs: string[] }>;
+}
+
+export interface FundingModule {
+  type: 'funding';
+  id: string;
+  title: string;
+  intro: string;
+  items: FundingProgramme[];
+}
+
 export type ThemenModul =
+  | FundingModule
   | ThemenFragenModul
   | ThemenTimelineModul
   | ThemenFaktenModul
@@ -831,6 +854,7 @@ function parseThemenDaten(value: unknown, path: string): ThemenDatum[] {
     return {
       date,
       endDate,
+      target: record.target === undefined ? undefined : expectSlug(record.target, itemPath + '.target'),
       moduleId: record.moduleId === undefined ? undefined : expectSlug(record.moduleId, `${itemPath}.moduleId`),
       label: expectString(record.label, `${itemPath}.label`),
       note: expectOptionalString(record.note, `${itemPath}.note`),
@@ -895,6 +919,44 @@ function parseThemenModule(value: unknown, path: string): ThemenModul[] {
           };
         }),
       } satisfies ThemenTimelineModul;
+    }
+
+    if (type === 'funding') {
+      const slugs = new Set<string>();
+      const items = record.items.map((raw, index): FundingProgramme => {
+        const path = itemPath + '.items[' + index + ']';
+        const item = expectRecord(raw, path);
+        const field = (key: string) => expectString(item[key], path + '.' + key);
+        const normSlug = expectSlug(item.normSlug, path + '.normSlug');
+        const procedure = field('procedure');
+        const deadline = field('deadline');
+        if (slugs.has(normSlug) || !Array.isArray(item.notices) || !Array.isArray(item.details)
+          || (procedure !== 'release' && procedure !== 'annual-call')) {
+          throw new PortalContentValidationError(path + ': Programm, Verfahren und Belege prüfen');
+        }
+        slugs.add(normSlug);
+        expectDate('2001-' + deadline, path + '.deadline');
+        const years = new Set<number>();
+        const notices = item.notices.map((raw) => {
+          const notice = expectRecord(raw, path);
+          const year = expectIntegerInRange(notice.year, path + '.year', 2000, 9999);
+          const published = expectDate(notice.published, path + '.published');
+          const href = expectString(notice.href, path + '.href');
+          if (years.has(year) || !/^\/[a-z0-9][a-z0-9/-]*\/$/u.test(href) || Number(published.slice(0, 4)) > year) {
+            throw new PortalContentValidationError(path + ': eindeutiger Jahresbeleg im Staatsportal erforderlich');
+          }
+          years.add(year);
+          return { year, published, href };
+        });
+        const details = item.details.map((raw) => {
+          const detail = expectRecord(raw, path);
+          if (!Array.isArray(detail.paragraphs) || !detail.paragraphs.length) throw new PortalContentValidationError(path + ': Erläuterung fehlt');
+          return { label: expectString(detail.label, path), paragraphs: detail.paragraphs.map((text) => expectString(text, path)) };
+        });
+        return { normSlug, procedure, deadline, notices, details, example: field('example'), eligibility: field('eligibility'),
+          amount: field('amount'), authority: field('authority'), condition: field('condition') };
+      });
+      return { type, id, title, intro: expectString(intro, itemPath + '.intro'), items } satisfies FundingModule;
     }
 
     if (type === 'facts') {
@@ -1016,7 +1078,10 @@ export function parseThemenseite(value: unknown, path: string): Themenseite {
   });
   const keyDates = parseThemenDaten(entry.keyDates, createPath(path, 'keyDates'));
   const datedModules = new Set<string>();
-  for (const { moduleId, endDate } of keyDates) {
+  for (const { moduleId, endDate, target } of keyDates) {
+    if (target && (moduleId || !modules.some(({ id }) => id === target))) {
+      throw new PortalContentValidationError(path + '.keyDates: ungültiges Sprungziel ' + target);
+    }
     if (!moduleId) continue;
     if (!endDate || datedModules.has(moduleId) || !modules.some(({ id }) => id === moduleId)) {
       throw new PortalContentValidationError(`${path}.keyDates: Zeitraum für Modul ${moduleId} fehlt oder ist nicht eindeutig`);

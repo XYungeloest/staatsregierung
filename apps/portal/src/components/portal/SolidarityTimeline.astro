@@ -1,0 +1,42 @@
+---
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
+import type { ThemenDatum } from '@ostrecht/shared/lib/portal/schema.ts';
+
+interface Props { dates: ThemenDatum[]; referenceDate: string; published?: string }
+const { dates, referenceDate, published } = Astro.props;
+const groups = new Map<string, ThemenDatum[]>();
+for (const item of dates) {
+  groups.set(item.date, [...(groups.get(item.date) ?? []), item]);
+}
+---
+<section id="chronologie" tabindex="-1" aria-labelledby="chronologie-title">
+  <h3 id="chronologie-title">Vom Beschluss zur Förderung</h3>
+  <ol>
+    {[...groups].sort(([a], [b]) => a.localeCompare(b)).map(([date, items]) => (
+      <li>
+        <div>
+          <time datetime={date}>{siteConfig.date.formatLong(date)}</time>
+          {date > referenceDate && <strong> · Bevorstehend</strong>}
+        </div>
+        <div>
+          {items.map((item) => <p>
+            <a class="inline-link" href={'#' + (item.moduleId ?? item.target)}>{item.label}</a>
+            {item.endDate && ' bis einschließlich ' + siteConfig.date.formatLong(item.endDate)}
+          </p>)}
+          {date === published && <p><a class="inline-link" href="#aktuelle-bezuege">Bekanntmachung mit Anlage und Veröffentlichung der drei Richtlinien im Staatsanzeiger</a></p>}
+          {items.some((item) => item.target === 'foerderung') &&
+            <p>Weitere Schritte hängen je nach Programm von Mittelfreigabe, bestätigten Plätzen und Aufrufen ab.</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  section { margin-top: var(--space-5); }
+  ol { padding: 0; list-style: none; }
+  li { border-top: 1px solid var(--color-border); display: grid; gap: .25rem 1rem; padding-block: var(--space-3); }
+  time { font-weight: 600; }
+  p { margin: 0; }
+  p + p { margin-top: .35rem; }
+  @media (min-width: 48rem) { li { grid-template-columns: minmax(12rem, 1fr) 3fr; } }
+</style>

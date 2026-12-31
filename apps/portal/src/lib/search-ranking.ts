@@ -1,4 +1,4 @@
-import { normalizeSearchValue } from '@ostrecht/shared/lib/portal/search-text.ts';
+import { normalizeSearchValue, pressIdentifierQuery } from '@ostrecht/shared/lib/portal/search-text.ts';
 
 export { normalizeSearchValue };
 
@@ -251,6 +251,11 @@ export function scoreEntry(entry: RankableEntry, area: SearchArea, terms: string
 }
 
 function scoreCandidate(entry: RankableEntry, area: SearchArea, keys: string[], query: string): ScoredEntry | null {
+  // Sekundärzitate im Text identifizieren weder die eigene Ausgabe noch die PM.
+  const identifier = query.startsWith('pm') && pressIdentifierQuery(query);
+  if (identifier && !entry.aliases?.some((alias) => nameKey(alias) === identifier)) return null;
+  if (area === 'law' && entry.typeLabel === 'Verkündung' && /^[a-z]+\.? \d{4} nr\.? \d+[a-z]?$/u.test(query)
+    && query.replaceAll('.', '') !== nameKey(entry.description).replaceAll('.', '')) return null;
   let index = indexed.get(entry);
   if (!index) {
     index = prepare(entry);

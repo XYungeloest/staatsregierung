@@ -1,4 +1,4 @@
-import { normalizeSearchValue, pressCountLabel } from '../lib/portal/search-text.ts';
+import { normalizeSearchValue, pressCountLabel, pressIdentifierQuery } from '../lib/portal/search-text.ts';
 
 function filterActionPlanModule(root: HTMLElement): void {
   const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-action-plan-item]'));
@@ -309,6 +309,7 @@ function initPressReleaseFilterModule(): void {
     const data = new FormData(form);
     const query = normalizeSearchValue(String(data.get('query') ?? '').trim());
     const ressort = String(data.get('ressort') ?? '');
+    const identifier = pressIdentifierQuery(query);
     const year = String(data.get('year') ?? '');
     const tag = String(data.get('tag') ?? '');
     let visibleCount = 0;
@@ -316,7 +317,7 @@ function initPressReleaseFilterModule(): void {
     for (const card of cards) {
       const tags = String(card.dataset.tags ?? '').split('|');
       const visible =
-        (!query || String(card.dataset.search ?? '').includes(query)) &&
+        (identifier ? card.dataset.identifiers?.split('|').includes(identifier) : !query || String(card.dataset.search ?? '').includes(query)) &&
         (!ressort || card.dataset.ressort === ressort) &&
         (!year || card.dataset.year === year) &&
         (!tag || tags.includes(tag));

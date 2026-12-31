@@ -2,7 +2,12 @@
 import { getVisibleSnapshotPeriods } from '../../lib/haushalt/perioden.ts';
 import { loadDokumente } from '../../lib/haushalt/snapshot.ts';
 import { getBudgetDataUrl } from '@ostrecht/shared/lib/portal/routes.ts';
-import { currentLawStatements, publicLegalSources, type PublicLegalSource } from '../../lib/project-status.ts';
+import TopicPublications from '../../components/portal/TopicPublications.astro';
+import FundingProgrammes from '../../components/portal/FundingProgrammes.astro';
+import SolidarityOverview from '../../components/portal/SolidarityOverview.astro';
+import SolidarityTimeline from '../../components/portal/SolidarityTimeline.astro';
+import { fundingForTopic } from '../../lib/funding.ts';
+import { topicPublications, currentLawStatements, publicLegalSources, type PublicLegalSource } from '../../lib/project-status.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/portal/FaqAccordion.astro';
@@ -57,14 +62,38 @@ export async function getStaticPaths() {
   }));
 }
 
-const { topic, legalReferences } = Astro.props as {
+const { topic, legalReferences: sources } = Astro.props as {
   topic: Themenseite;
   legalReferences: PublicLegalSource[];
 };
+const { solidarity } = await loadHomeContent();
+const focus = solidarity?.topicSlug === topic?.slug ? solidarity : undefined;
+const agreement = focus?.agreement;
+const agreementPhase = agreement && agreementStatus(agreement, PORTAL_REFERENCE_DATE);
+const solidarityPage = solidarityForPage(focus, PORTAL_REFERENCE_DATE, Astro.url.pathname);
+const period = flagDates(topic.keyDates);
+const funding = fundingForTopic(topic, sources, PORTAL_REFERENCE_DATE);
+const legalReferences = sources.filter(({ publication }) => !publication || publication.date <= PORTAL_REFERENCE_DATE);
+const published = legalReferences.find((entry) => entry.group === 'vereinbarung')?.publication?.date;
+const modules = topic.modules.filter((module) => {
+  if (module.type === 'funding') return funding.length > 0;
+  if (focus && module.id === 'vereinbarung') return Boolean(agreementPhase);
+  return true;
+});
+const faq = topic.faq.filter(({ href }) => !focus || !href?.startsWith('#') || modules.some(({ id }) => '#' + id === href));
 const briefing = {
   ...topic,
+  ...(focus && {
+    updatedAt: topic.updatedAt > PORTAL_REFERENCE_DATE ? PORTAL_REFERENCE_DATE : topic.updatedAt,
+    keyDates: topic.keyDates.filter((entry) => modules.some(({ id }) => id === (entry.moduleId ?? entry.target))),
+    naechsteSchritte: [...topic.naechsteSchritte,
+      ...(funding.length && funding.some(({ state }) => state === 'waiting')
+        ? ['Achten Sie für das jeweilige Förderjahr auf die Bekanntgabe der Mittelfreigabe oder den Aufruf des zuständigen Staatssekretariats.'] : []),
+      ...(funding.length ? ['Für die Abwicklung bewilligter Fälle müssen die Träger oder Geförderten die Verwendung der Mittel nachweisen.'] : []),
+    ],
+  }),
   geltendesRecht: topic.rechtsgrundlagen.some((entry) => entry.whileInForce)
-    ? [...(topic.geltendesRecht ?? []), ...currentLawStatements(legalReferences, PORTAL_REFERENCE_DATE)]
+    ? [...(topic.geltendesRecht ?? []), ...currentLawStatements(legalReferences, PORTAL_REFERENCE_DATE, agreement)]
     : topic.geltendesRecht,
 };
 const topics = await loadTopics();
@@ -90,14 +119,11 @@ const relatedProcedures = topic
   ? legislativeProcedures.filter((procedure) => procedure.relatedTopics.includes(topic.slug))
   : [];
 const relatedPress = topic
-  ? pressReleases.filter((release) => release.relatedTopicSlugs?.includes(topic.slug))
+  ? pressReleases.filter((release) => release.date <= PORTAL_REFERENCE_DATE && release.relatedTopicSlugs?.includes(topic.slug))
   : [];
 const { upcoming, past } = splitEventsByDate(events.filter((event) => event.relatedTopicSlugs?.includes(topic.slug)));
 const relatedEvents = [...upcoming, ...past].slice(0, 3);
-const relatedPublications = [...new Map(
-  legalReferences
-    .flatMap((entry) => entry.publication ? [[entry.publication.slug, entry.publication] as const] : []),
-).values()].slice(0, 3);
+const { current: relatedPublications, older } = topicPublications(legalReferences, PORTAL_REFERENCE_DATE);
 const relatedTopics = topic
   ? (topic.relatedTopicSlugs?.length
       ? topic.relatedTopicSlugs.flatMap((slug) => {
@@ -117,25 +143,20 @@ const applications = {
 };
 const application = topic?.application ? applications[topic.application] : undefined;
 const Background = application ? 'details' : 'div';
-const { solidarity } = await loadHomeContent();
-const focus = solidarity?.topicSlug === topic?.slug ? solidarity : undefined;
-const agreement = focus?.agreement;
-const agreementPhase = agreement && agreementStatus(agreement, PORTAL_REFERENCE_DATE);
-const solidarityPage = solidarityForPage(focus, PORTAL_REFERENCE_DATE, Astro.url.pathname);
-const period = flagDates(topic.keyDates);
 const heading = focus ? 'Themendossier' : pageType === 'dossier' ? 'Reformdossier' : 'Politik & Vorhaben';
 const dossierLinks = [
-  ...topic.modules.map((module) => ({ label: module.title, href: `#${module.id}` })),
+  ...modules.map((module) => ({ label: module.title, href: `#${module.id}` })),
+  ...(funding.length ? [{ label: 'Chronologie', href: '#chronologie' }] : []),
   { label: 'Stand des Vorhabens', href: '#ueberblick' },
   ...(legalReferences.length ? [{ label: 'Rechtsgrundlagen', href: '#rechtsgrundlagen' }] : []),
   ...(topic.impacts?.length ? [{ label: 'Auswirkungen', href: '#auswirkungen' }] : []),
   ...(hasFurtherInformation ? [{ label: 'Verfahren und Veröffentlichungen', href: '#aktuelle-bezuege' }] : []),
-  ...(topic.faq.length ? [{ label: 'Häufige Fragen', href: '#faq' }] : []),
+  ...(faq.length ? [{ label: 'Häufige Fragen', href: '#faq' }] : []),
   { label: 'Zuständigkeit', href: '#zustaendigkeit' },
 ];
 ---
 
-{topic ? (
+{topic && (!focus || topic.keyDates.some(({ date }) => date <= PORTAL_REFERENCE_DATE)) ? (
   <BaseLayout
     title={topic.title}
     share={sharePreview(topic)}
@@ -156,15 +177,16 @@ const dossierLinks = [
     />
 
     <div class={`topic-page topic-page--${pageType}`}>
-    {solidarityPage?.variant === 'topic' ? <Solidarity {...solidarityPage} lead={topic.teaser} /> :
+    {solidarityPage?.variant === 'topic' ? <Solidarity {...solidarityPage} /> :
     <SectionHero eyebrow={heading} title={topic.title} titleSize="long" lead={application ? topic.teaser : topic.hero ?? topic.teaser}
       status={formatTopicStatus(topic.status)} variant="topics" density={pageType === 'application' ? 'tool' : pageType}
       actions={application ? [{ ...application, primary: true }] : topic.slug === 'gute-arbeit'
         ? [{ label: 'Hilfe für Selbständige bei Krankheit', href: '#auswirkungen', primary: true }] : []} />}
 
+    {agreement && agreementPhase && <SolidarityOverview {agreement} entries={funding} date={PORTAL_REFERENCE_DATE} />}
     {pageType === 'dossier' && <SectionNavigation collapsible label="In diesem Dossier" variant="topics" items={dossierLinks} />}
-    {topic.modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
-      hasLegalGroup={legalReferences.some((entry) => entry.group === module.id)}>
+    {modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
+      hasLegalGroup={module.type !== 'funding' && legalReferences.some((entry) => entry.group === module.id)}>
       <Fragment slot="before-items">
         {topic.simulationContext === 'donations' && module.id === 'helfen' && <DonationNotice />}
         {module.id === 'vereinbarung' && agreement && agreementPhase && <p>
@@ -172,12 +194,13 @@ const dossierLinks = [
           {agreementPhase === 'effective' && `Die Verwaltungsvereinbarung gilt seit dem ${siteConfig.date.formatLong(agreement.effective)}.`}
           {agreementPhase === 'ended' ? `Die vereinbarte Laufzeit endete am ${siteConfig.date.formatLong(agreement.until)}.` :
             ` Die Laufzeit endet vorbehaltlich einer Kündigung am ${siteConfig.date.formatLong(agreement.until)}.`}
-          {' '}Die Regeln zur Abwicklung, zu Nachweisen, Prüfung, Rückabwicklung und Vertraulichkeit gelten darüber hinaus.
+          {' '}Nach § 8 Absatz 2 gelten die Regeln zur Abwicklung begonnener Maßnahmen, zu Nachweisen, Prüfung, Rückabwicklung und Vertraulichkeit darüber hinaus.
         </p>}
       </Fragment>
       {focus && module.id === 'brief' && <p lang="es">El presidente del Estado ofrece ayuda a los hospitales de Cuba. <a class="inline-link" href={`${getPressReleaseUrl(focus.letterSlug)}#espanol`}>Leer la carta abierta en español</a></p>}
       {period?.endDate && module.id === period.moduleId && <p>{flagPeriod(PORTAL_REFERENCE_DATE, period.date, period.endDate)}</p>}
-      {focus && legalReferences.filter((entry) => entry.group === module.id && entry.publication?.pdf)
+      {module.type === 'funding' && <FundingProgrammes entries={funding} date={PORTAL_REFERENCE_DATE} />}
+      {focus && module.type !== 'funding' && legalReferences.filter((entry) => entry.group === module.id && entry.publication?.pdf)
         .map(({ norm, publication, label }) => publication?.pdf && <p>
           <a class="inline-link" href={norm ? getNormUrl(norm.slug) : getPublicationUrl(publication.slug)}>{norm?.shortTitle ?? label} in OstRecht</a> ·
           <a class="inline-link" href={getLawUrl(publication.pdf)}>Original-PDF · {getPublicationLabel(publication)}</a>
@@ -190,17 +213,19 @@ const dossierLinks = [
       {module.id === 'institutioneller-uebergang' && <p><a class="inline-link" href={getFreestatePageUrl('grosse-staatsreform')}>Die Reformschritte im Juli und September 2026</a></p>}
       {module.id === 'oeffentlicher-dienst' && <p><a class="inline-link" href={getCareerUrl()}>Stellen und Einblicke in die Arbeit</a></p>}
     </TopicModule>)}
-    <TopicBriefing topic={briefing} referenceDate={PORTAL_REFERENCE_DATE} compact={Boolean(application)} />
+    <TopicBriefing topic={briefing} referenceDate={PORTAL_REFERENCE_DATE} compact={Boolean(application)} funding={funding}>
+      {focus && funding.length > 0 && <SolidarityTimeline dates={topic.keyDates} {published} referenceDate={PORTAL_REFERENCE_DATE} />}
+    </TopicBriefing>
 
     {!application && <ThemaHaushalt topicSlug={topic.slug} />}
 
-    <TopicLegalSources {topic} references={legalReferences} />
+    <TopicLegalSources {topic} references={legalReferences} referenceDate={PORTAL_REFERENCE_DATE} />
 
     <Background class:list={[application && 'section topic-application-background']}>
     {application && <summary>Hintergründe, Quellen und Zuständigkeit</summary>}
     {application && <ThemaHaushalt topicSlug={topic.slug} />}
     {hasFurtherInformation ? (
-      <section id="aktuelle-bezuege" class="section section-muted topic-relations" aria-labelledby="aktuelle-bezuege-title">
+      <section id="aktuelle-bezuege" tabindex="-1" class="section section-muted topic-relations" aria-labelledby="aktuelle-bezuege-title">
         <div class="section-header">
           <p class="eyebrow">Zusammenhänge</p>
           <h2 id="aktuelle-bezuege-title">Verfahren, Termine und Veröffentlichungen</h2>
@@ -236,11 +261,11 @@ const dossierLinks = [
           {relatedPublications.length > 0 ? (
             <section aria-labelledby="verkuendungen-title">
               <h3 id="verkuendungen-title"><PortalIcon name="law" /> Verkündungen</h3>
-              <ul>
-                {relatedPublications.map((publication) => (
-                  <li><time datetime={publication.date}>{siteConfig.date.formatLong(publication.date)}</time><a href={getPublicationUrl(publication.slug)}>{getPublicationLabel(publication)}</a></li>
-                ))}
-              </ul>
+              <TopicPublications entries={relatedPublications} />
+              {older.length > 0 && <details>
+                <summary>Weitere Verkündungen ({older.length})</summary>
+                <TopicPublications entries={older} />
+              </details>}
             </section>
           ) : null}
           {relatedProcedures.length > 0 ? (
@@ -259,12 +284,12 @@ const dossierLinks = [
       </section>
     ) : null}
 
-    {topic.faq.length > 0 ? <section id="faq" class="section" aria-labelledby="faq-title">
+    {faq.length > 0 ? <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="section-header">
         <p class="eyebrow">Fragen und Antworten</p>
         <h2 id="faq-title">Häufige Fragen</h2>
       </div>
-      <FaqAccordion items={topic.faq} />
+      <FaqAccordion items={faq} />
     </section> : <span id="faq" aria-hidden="true"></span>}
 
     <section id="zustaendigkeit" class="section section-muted topic-responsibility" aria-labelledby="zustaendigkeit-title">

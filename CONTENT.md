@@ -497,9 +497,18 @@ Format:
 ```
 
 `federfuehrendesRessort` und `mitzeichnungsressorts` verweisen auf Slugs in `content/ressorts/`. `rechtsgrundlagen[].normSlug` verweist auf einen Norm-Slug unter `content/normen/`. Ist die Grundlage keine Norm, sondern eine sonstige amtliche Veröffentlichung – etwa ein Bericht eines Verfassungsorgans –, nennt `rechtsgrundlagen[].publicationSlug` stattdessen die Ausgabe unter `content/verkuendungen/`; bei einer Norm wird die Ausgabe weiterhin aus dem Verkündungsdatensatz abgeleitet.
-`keyDates` speichert belegte fachliche Termine. `modules` erlaubt die Typen `questions`,
-`timeline`, `facts` und `comparison`; sie werden nur verwendet, wenn die jeweilige Darstellung
-einen inhaltlichen Mehrwert hat. Projekt- und Gegenwartsstände des Wissenshubs werden in
+`keyDates` speichert belegte fachliche Termine. Ein Einzeltermin kann über `target` zum
+zugehörigen Modul führen. Für einen Zeitraum mit `endDate` gilt die eindeutige `moduleId`.
+`modules` erlaubt die Typen `questions`, `timeline`, `facts`, `comparison` und `funding`.
+
+Ein Fördermodul verknüpft jedes Programm über `normSlug` mit einer Rechtsgrundlage derselben Gruppe.
+Beginn und Ende folgen aus der Norm. `deadline` enthält Monat und Tag (MM-TT). Für `release`
+gilt die feste Obergrenze, für `annual-call` der spätere Termin aus regulärer Frist und sechs
+Wochen nach dem Aufruf. In `notices` je Programm und Förderjahr nur eine tatsächlich
+veröffentlichte Mittelfreigabe bzw. einen verbindlichen Jahresaufruf mit `year`, `published`
+und dem belegenden Portalpfad `href` eintragen. Ohne Beleg bleibt das Verfahren geschlossen.
+
+Projekt- und Gegenwartsstände des Wissenshubs werden in
 `content/portal/topic-coverage.json` redaktionell öffentlichen Themen oder anderen Portalwegen
 zugeordnet. Neue Wissenshub-IDs müssen dort eingeordnet werden; eine Ausnahme ohne eigene
 Oberfläche benötigt eine Begründung. Dasselbe Register enthält unter `discoverability` die
@@ -1581,6 +1590,11 @@ kann an einer Behörde, einer Stelle und einer Meldung über denselben Pfad ersc
 Andere Bearbeitungen eigens dokumentieren. Lizenz und Motiv vor jedem neuen Einsatz prüfen.
 Ortsbesuche ohne eigenes Foto als Archiv- oder Symbolbild einordnen. Das freigegebene
 Wettbewerbsergebnis behält seine eigene Quelle und Datei.
+
+Bereitgestellte Illustrationen benötigen stattdessen den Typ `kind: "illustration"`, den
+lokalen Bildpfad als `source`, `origin` (Herkunft), `usage` (Verwendung), `processing`
+(Formatumwandlung), `width`, `height` und `alt`. Die Bildunterschrift bezeichnet das Motiv
+als Illustration. Für Ortsberichte bleibt ein nachgewiesenes Foto erforderlich.
 
 Das JPEG dient auch als Vorschau und Rückfallformat. Die WebP-Breiten stehen in
 `packages/shared/src/config/press-images.json`. Ausgangsbreite mindestens wie die größte

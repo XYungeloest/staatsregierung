@@ -1,7 +1,7 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 
 import { getNormTitleBlock } from '../packages/shared/src/lib/norms/display.ts';
-import { loadTopics } from '../packages/shared/src/lib/portal/norm-portal-content.ts';
+import { loadPressReleases, loadTopics } from '../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { formatTopicStatus } from '../packages/shared/src/lib/portal/presentation.ts';
 import { legacyRoutes } from '../apps/portal/src/config/legacy-routes.mjs';
 import { lawPaths, siteUrls } from '../packages/shared/src/config/site-routing.ts';
@@ -805,6 +805,18 @@ siteTest(['portal'])('Pressearchiv filtert Akzente auf beiden Seiten und zählt 
     await expect(cards.filter({ hasText: name! })).toBeVisible();
     await expect(page.locator('.press-release-filter-card:visible')).toHaveCount(1);
     await expect(status).toHaveText('1 Mitteilung sichtbar');
+  }
+  const numbered = (await loadPressReleases()).find(({ originalPdf }) => originalPdf?.href.match(/\/PM-\d{8}-\d+\.pdf$/u));
+  if (numbered) {
+    const id = numbered.originalPdf!.href.split('/').pop()!.replace('.pdf', '');
+    for (const phrase of [id, 'PM ' + id.split('-').pop()]) {
+      await input.fill(phrase);
+      const match = cards.filter({ hasText: numbered.title });
+      await expect(match).toBeVisible();
+      await expect(match.locator('a').first()).toHaveAttribute('href', '/presse/pressemitteilungen/' + numbered.slug + '/');
+      const visible = await page.locator('.press-release-filter-card:visible').count();
+      if (phrase === id) expect(visible).toBe(1);
+    }
   }
   await input.fill('testinvitacion-ohne-treffer');
   await expect(status).toHaveText('0 Mitteilungen sichtbar');
@@ -2863,6 +2875,44 @@ siteTest(['portal'])('Themenverzeichnis, Dossiers und aktuelle Vorhaben sind vol
     const card = page.locator(`#thema-${topic.slug}`);
     await expect(card.getByRole('heading').getByRole('link')).toHaveAttribute('href', `/themen/${topic.slug}/`);
     await expect(card.getByText(`Stand des Vorhabens · ${formatTopicStatus(topic.status)}`, { exact: true })).toBeVisible();
+  }
+});
+
+siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Richtlinien und Originalen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  for (const topic of await loadTopics()) {
+    const module = topic.modules.find((entry) => entry.type === 'funding');
+    if (!module) continue;
+    await page.goto('/themen/' + topic.slug + '/');
+    const section = page.locator('#' + module.id);
+    await page.locator('main a[href="#' + module.id + '"]:visible').first().click();
+    await expect(section.getByRole('heading', { level: 2 })).toBeInViewport();
+    const cards = section.getByRole('article');
+    await expect(cards).toHaveCount(module.items.length);
+    for (const [i, programme] of module.items.entries()) {
+      const card = cards.nth(i);
+      await expect(card).toContainText(programme.eligibility);
+      await expect(card.getByRole('link').filter({ hasText: 'Richtlinie in OstRecht' })).toHaveAttribute('href',
+        new URL('/norm/' + programme.normSlug + '/', siteUrls.law).href);
+      await expect(card.getByRole('link').filter({ hasText: 'Original-PDF' })).toHaveAttribute('href', /\/assets\/recht\/[^/]+\.pdf$/u);
+      const details = card.locator('details').first();
+      await details.locator('summary').press('Enter');
+      await expect(details).toHaveJSProperty('open', true);
+      await details.locator('summary').press('Space');
+      await expect(details).toHaveJSProperty('open', false);
+    }
+    const issues = page.locator('[aria-labelledby="verkuendungen-title"]');
+    const older = issues.locator('details');
+    if (await older.count()) {
+      await older.locator('summary').press('Enter');
+      await expect(older.getByRole('link').first()).toBeVisible();
+    }
+    const hrefs = await issues.locator('a').evaluateAll((links) => links.map((link) => link.href));
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    for (const href of hrefs) {
+      expect(new URL(href).origin).toBe(new URL(siteUrls.law).origin);
+      expect(new URL(href).pathname).toMatch(/^\/verkuendungen\/[^/]+\/$/u);
+    }
   }
 });
 

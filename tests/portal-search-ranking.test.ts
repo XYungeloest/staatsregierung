@@ -1,3 +1,4 @@
+import { pressIdentifiers } from '@ostrecht/shared/lib/portal/search-text.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -254,4 +255,27 @@ test('Mehrere Fragen einer Seite behalten ihr eigenes Ziel, ihren Titel und ihre
     assert.deepEqual(hits.map(({ entry, question }) => [entry.url, question, entry.description]),
       [[portalLanding.url + '#' + target.anchor, target.question, target.excerpt]]);
   }
+});
+
+test('PM-Kennung und Kurzform stammen ausschließlich aus der nummerierten Originaldatei', () => {
+  const aliases = pressIdentifiers('/assets/presse/PM-15112030-42.pdf');
+  assert.deepEqual(aliases, ['PM-15112030-42', 'PM 42']);
+  for (const path of [undefined, '/assets/presse/Erklaerung.pdf', '/assets/presse/PM-2030-42.pdf', '/assets/presse/anderes-PM-15112030-42.pdf']) {
+    assert.deepEqual(pressIdentifiers(path), []);
+  }
+  const press = { ...portalDetail, aliases };
+  const other = { ...portalLanding, text: 'PM 42 und PM-15112030-42' };
+  for (const query of aliases) {
+    assert.deepEqual(rankEntries([other, press], [], query).map((hit) => hit.entry.id), [press.id]);
+  }
+  assert.equal(rankEntries([press], [], 'PM 4').length, 0);
+});
+
+test('Kurzer Ländername im amtlichen Kurztitel und fremde Zitate in einer Anlage', () => {
+  const issue = { ...portalDetail, typeLabel: 'Verkündung', title: 'Bekanntmachung',
+    description: 'BlattA. 2031 Nr. 12', aliases: ['Vereinbarung zur Lima-Hilfe'], text: 'Hilfe für Limas Kliniken nach BlattB. 2031 Nr. 12 und BlattA. 2031 Nr. 13' };
+  for (const query of ['Lima', 'Lima Hilfe', 'Vereinbarung Lima', 'BlattA. 2031 Nr. 12']) {
+    assert.equal(rankEntries([], [issue], query).length, 1);
+  }
+  for (const query of ['BlattB. 2031 Nr. 12', 'BlattA. 2031 Nr. 13']) assert.equal(rankEntries([], [issue], query).length, 0);
 });

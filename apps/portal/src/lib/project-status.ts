@@ -25,13 +25,40 @@ export function publicLegalSources(norms: NormMeta[], publications: Verkuendung[
 
 export type PublicLegalSource = ReturnType<ReturnType<typeof publicLegalSources>>;
 
+// Ein Ausgabetag bleibt zusammen. Ältere Quellen bleiben über die vollständige Liste erreichbar.
+export function topicPublications(references: Pick<PublicLegalSource, 'publication' | 'label'>[], date: string) {
+  const issues = new Map<string, { publication: Verkuendung; label: string }>();
+  for (const { publication, label } of references) {
+    if (publication && publication.date <= date && !issues.has(publication.slug)) {
+      issues.set(publication.slug, { publication, label });
+    }
+  }
+  const sorted = [...issues.values()].sort(({ publication: a }, { publication: b }) =>
+    b.date.localeCompare(a.date) || a.publication.localeCompare(b.publication, 'de') || a.year - b.year
+    || a.issue.localeCompare(b.issue, 'de', { numeric: true }));
+  const current = sorted.filter(({ publication }) => publication.date === sorted[0].publication.date);
+  return { current, older: sorted.slice(current.length) };
+}
+
+// Zeitgebundene Erläuterung und Status im Quellenverzeichnis verwenden dasselbe Intervall.
+export function legalStatusOn(norm: Pick<NormMeta, 'effectiveDate' | 'expiryDate'>, date: string) {
+  if (!norm.effectiveDate) return undefined;
+  if (date < norm.effectiveDate) return 'future-effective';
+  return norm.expiryDate && date > norm.expiryDate ? 'repealed' : 'in-force';
+}
+
 export function currentLawStatements(
   references: ReadonlyArray<{ whileInForce?: string; norm?: Pick<NormMeta, 'effectiveDate' | 'expiryDate'> }>,
   referenceDate: string,
+  agreement?: { effective: string; until: string },
 ): string[] {
-  return references.flatMap(({ whileInForce, norm }) =>
-    whileInForce && norm?.effectiveDate && norm.effectiveDate <= referenceDate && (!norm.expiryDate || norm.expiryDate >= referenceDate)
+  const statements = references.flatMap(({ whileInForce, norm }) =>
+    whileInForce && norm && legalStatusOn(norm, referenceDate) === 'in-force'
       ? [whileInForce] : []);
+  if (agreement && agreement.effective <= referenceDate && referenceDate <= agreement.until) {
+    statements.unshift('Die Verwaltungsvereinbarung verpflichtet beide Länder, ihre humanitäre Hilfe abzustimmen. Jedes Land entscheidet selbst über seine Mittel.');
+  }
+  return statements;
 }
 
 export function projectPublicStatus(items: ActionPlanItem[], topics: Themenseite[], procedures: LegislativeProcedure[],

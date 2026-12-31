@@ -5,7 +5,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { normalizeSiteTargets } from '../scripts/lib/site-targets.mjs';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { getSubjectSlug } from '@ostrecht/shared/lib/norms/routes.ts';
-import { loadHomeContent } from '@ostrecht/shared/lib/portal/loader.ts';
+import { loadHomeContent, loadPressReleases, loadTopics } from '@ostrecht/shared/lib/portal/loader.ts';
 import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import { getPressReleaseIndexUrl, getPressReleaseUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { DEFAULT_PORTAL_PAGE_SIZE } from '@ostrecht/shared/lib/portal/pagination.ts';
@@ -693,8 +693,32 @@ portalTest('Erster Bildschirm: Solidaritätsband, schmale Leiste und Dossier nac
   await expect(bar).toBeInViewport({ ratio: 1 });
   await expect(bar.locator('.solidarity-bar__topic')).toHaveAttribute('href', getTopicUrl(solidarity.topicSlug));
   await expect(bar.locator('a[aria-label="Wie Sie helfen können"]')).toHaveAttribute('href', help);
-  if (declaration) await expect(bar.getByRole('link', { name: 'Zur Erklärung' })).toHaveAttribute('href', declaration);
+  await expect(bar.locator('a[href="' + help + '"]')).toBeVisible();
+  if (declaration) {
+    const link = bar.locator('.solidarity-bar__declaration');
+    await expect(link).toHaveAttribute('href', declaration);
+    if (await page.evaluate(() => matchMedia('(max-width: 42rem)').matches)) await expect(link).toBeHidden();
+    else await expect(link).toBeVisible();
+  }
   await expect(page).toHaveScreenshot('pressearchiv-einstieg.png');
+});
+
+portalTest('Fördervergleich und illustrierte Pressemitteilung unterhalb des Einstiegs', async ({ page }, testInfo) => {
+  skipSchmalUnless({}, testInfo.project.name, testInfo);
+  await preparePage(page);
+  const topic = (await loadTopics()).find((topic) => topic.modules.some((entry) => entry.type === 'funding'));
+  if (topic) {
+    await page.goto(getTopicUrl(topic.slug));
+    const section = page.locator('[data-topic-module="funding"]');
+    await expectSectionScreenshot(section, 'foerdervergleich.png');
+    await verifyViewport(page);
+  }
+  const release = (await loadPressReleases()).find((entry) => entry.imageCaption?.startsWith('Illustration '));
+  if (release) {
+    await page.goto(getPressReleaseUrl(release.slug));
+    await expectSectionScreenshot(page.locator('main figure#bildnachweis'), 'presse-illustration.png');
+    await verifyViewport(page);
+  }
 });
 
 /**

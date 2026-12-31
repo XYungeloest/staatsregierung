@@ -1,0 +1,18 @@
+---
+import topic from '../../../../../content/themen/solidaritaet-mit-kuba.json';
+import { getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getPublicationLabel, type Verkuendung } from '@ostrecht/shared/lib/norms/publications.ts';
+
+interface Props { slug: string; publication?: Verkuendung }
+const { slug, publication } = Astro.props;
+const reference = topic.rechtsgrundlagen.find((source) => source.group === 'foerderung' && source.normSlug === slug);
+---
+{reference && <nav class="funding-links" aria-label="Förderung und Quellen">
+  <a href={getTopicUrl(topic.slug) + '#' + reference.group}>Förderbedingungen und Antragsstand</a>
+  {publication && <a href={getPublicationUrl(publication.slug)}>{getPublicationLabel(publication)} · Zur Ausgabe</a>}
+</nav>}
+<style>
+  .funding-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; border-block: 1px solid currentColor; margin-block: 1rem; }
+  a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: underline; overflow-wrap: anywhere; }
+</style>
