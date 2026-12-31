@@ -5,12 +5,16 @@ import { formatNormStatus, toDisplayText } from '@ostrecht/shared/lib/norms/pres
 import { getPublicNormSummary } from '@ostrecht/shared/lib/norms/identity.ts';
 import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { getPublicationLabel } from '@ostrecht/shared/lib/norms/publications.ts';
-import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import type { Themenseite } from '@ostrecht/shared/lib/portal/schema.ts';
-import type { PublicLegalSource } from '../../lib/project-status.ts';
+import { legalStatusOn, type PublicLegalSource } from '../../lib/project-status.ts';
 
-interface Props { topic: Themenseite; references: PublicLegalSource[] }
-const { topic, references } = Astro.props;
+interface Props { topic: Themenseite; references: PublicLegalSource[]; referenceDate: string }
+const { topic, references, referenceDate } = Astro.props;
+const status = (entry: PublicLegalSource) => {
+  if (!entry.norm) return 'Quellenhinweis';
+  const dated = entry.whileInForce ? legalStatusOn(entry.norm, referenceDate) : undefined;
+  return formatNormStatus(dated ?? entry.norm.status);
+};
 const groups = [...topic.modules, ...(topic.legalGroups ?? [])]
   .map(({ id, title }) => ({ id, title, entries: references.filter((entry) => entry.group === id) }))
   .filter((group) => group.entries.length > 0);
@@ -34,7 +38,7 @@ const additionalLegalReferences = references.slice(limit);
             {entries.map((entry) => <li>
               <div>
                 {entry.norm ? <a href={getNormUrl(entry.norm.slug)}>{entry.label}</a> : <strong>{entry.label}</strong>}
-                {entry.norm && <span class="topic-law-state">{formatNormStatus(entry.norm.status)}</span>}
+                {entry.norm && <span class="topic-law-state">{status(entry)}</span>}
               </div>
               {entry.note && <p>{entry.note}</p>}
               {entry.publication && <a class="topic-law-issue" href={getPublicationUrl(entry.publication.slug)}>{getPublicationLabel(entry.publication)}</a>}
@@ -45,13 +49,13 @@ const additionalLegalReferences = references.slice(limit);
       <div class="topic-legal-grid">
         {visibleLegalReferences.map((entry) => (
           <article class="topic-legal-card">
-            <p class="topic-legal-card__type">{entry.norm ? formatNormStatus(entry.norm.status) : 'Quellenhinweis'}</p>
+            <p class="topic-legal-card__type">{status(entry)}</p>
             <h3>
               {entry.norm ? <a href={getNormUrl(entry.norm.slug)}>{entry.label}</a> : entry.label}
             </h3>
             {entry.note ? <p>{entry.note}</p> : entry.norm && getPublicNormSummary(entry.norm) ? <p>{toDisplayText(getPublicNormSummary(entry.norm) ?? '')}</p> : null}
             {entry.norm?.effectiveDate ? (
-              <p class="topic-legal-card__date">{entry.norm.effectiveDate > PORTAL_REFERENCE_DATE ? 'Wirksam ab' : 'Geltungsbeginn'} <time datetime={entry.norm.effectiveDate}>{siteConfig.date.formatLong(entry.norm.effectiveDate)}</time></p>
+              <p class="topic-legal-card__date">{entry.norm.effectiveDate > referenceDate ? 'Wirksam ab' : 'Geltungsbeginn'} <time datetime={entry.norm.effectiveDate}>{siteConfig.date.formatLong(entry.norm.effectiveDate)}</time></p>
             ) : null}
             {entry.publication ? <a class="topic-legal-card__publication" href={getPublicationUrl(entry.publication.slug)}>{getPublicationLabel(entry.publication)}</a> : null}
           </article>
@@ -64,7 +68,7 @@ const additionalLegalReferences = references.slice(limit);
             {additionalLegalReferences.map((entry) => (
               <li>
                 {entry.norm ? <a href={getNormUrl(entry.norm.slug)}>{entry.label}</a> : <span>{entry.label}</span>}
-                {entry.norm && <small>{formatNormStatus(entry.norm.status)}</small>}
+                {entry.norm && <small>{status(entry)}</small>}
                 {entry.note ? <small>{entry.note}</small> : null}
                 {entry.publication && <small><a href={getPublicationUrl(entry.publication.slug)}>{getPublicationLabel(entry.publication)}</a></small>}
               </li>

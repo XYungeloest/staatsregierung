@@ -3,6 +3,7 @@ import { haushaltsplan, planUrl } from '@ostrecht/shared/lib/haushaltsplan.ts';
 import LawLayout from '../../../../layouts/LawLayout.astro';
 import NormBody from '../../../../components/norms/NormBody.astro';
 import NormClarifications from '../../../../components/norms/NormClarifications.astro';
+import NormFundingLink from '../../../../components/norms/NormFundingLink.astro';
 import NormHead from '../../../../components/norms/NormHead.astro';
 import NormOutline from '../../../../components/norms/NormOutline.astro';
 import NormOutlineSheet from '../../../../components/norms/NormOutlineSheet.astro';
@@ -61,6 +62,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600'
   ]}
 >
   <NormHead immutableLink norm={norm} version={version} model={model} officialPdf={publication?.pdf} fullCitation={fullCitation} />
+  <NormFundingLink slug={norm.meta.slug} {publication} />
   <div class="norm-tabs-row"><NormSectionTabs slug={norm.meta.slug} versionId={version.versionId} active="text" /></div>
   <NormMiniHead norm={norm} version={version} />
   <NormOutlineSheet items={outline} summary={summary} changes={changes} />

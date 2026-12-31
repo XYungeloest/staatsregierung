@@ -1,3 +1,4 @@
+import { validPressCredit } from '../packages/shared/src/lib/portal/photo-credits.ts';
 import { parsePressemitteilung, parseThemenseite } from '../packages/shared/src/lib/portal/schema.ts';
 import { reportedEventProblems } from './lib/topic-event-dates.mjs';
 import { access, readdir, readFile, stat } from 'node:fs/promises';
@@ -622,10 +623,7 @@ const editorialPress = new Set(occasions?.mitteilungen);
 const creditsFile = join(contentRoot, 'portal/fotos.json');
 const credits = await readJson(creditsFile);
 for (const [image, credit] of Object.entries(credits)) {
-  if (!/^\/images\/presse\/[a-z0-9-]+\.jpe?g$/u.test(image)
-      || !await exists(join(publicRoot, image)) || !credit.alt || !credit.author || !credit.date
-      || !credit.license || !credit.source?.startsWith('https://')
-      || !credit.licenseUrl?.startsWith('https://')) {
+  if (!validPressCredit(image, credit) || !await exists(join(publicRoot, image))) {
     addProblem(creditsFile, `Unvollständiger Bildnachweis für ${image}`);
   }
 }
@@ -735,7 +733,7 @@ for (const { file, json } of records) {
     if (json.date > referenceDate) addProblem(file, 'Veröffentlichung liegt nach dem Stichtag');
     if (!credits[json.image] && !resultImages.has(json.image)) addProblem(file, 'Geprüfter Bildnachweis fehlt');
     if (!json.imageCaption?.trim()) addProblem(file, 'Bildunterschrift fehlt');
-    if (json.reportingLocation != null && (typeof json.reportingLocation !== 'string' || !json.reportingLocation.trim() || !json.imageAlt?.trim() || !credits[json.image])) {
+    if (json.reportingLocation != null && (typeof json.reportingLocation !== 'string' || !json.reportingLocation.trim() || !json.imageAlt?.trim() || !credits[json.image] || credits[json.image]?.kind === 'illustration')) {
       addProblem(file, 'Ortsberichte brauchen einen Ort, Alternativtext und ein nachgewiesenes Foto');
     }
     if (json.eventSlug && !events.has(json.eventSlug)) addProblem(file, 'Unbekannter Termin');

@@ -1,5 +1,5 @@
 ---
-import { normalizeSearchValue, pressCountLabel } from '@ostrecht/shared/lib/portal/search-text.ts';
+import { normalizeSearchValue, pressCountLabel, pressIdentifiers } from '@ostrecht/shared/lib/portal/search-text.ts';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import PressReleaseCard from '../../../components/portal/PressReleaseCard.astro';
@@ -114,6 +114,7 @@ const tags = [...new Set(releases.flatMap((release) => release.tags))].sort((lef
       {displayedReleases.map((release) => (
         <div
           class="press-release-filter-card"
+          data-identifiers={pressIdentifiers(release.originalPdf?.href).map(normalizeSearchValue).join('|')}
           data-search={normalizeSearchValue(`${release.title} ${release.teaser} ${release.ressort} ${release.tags.join(' ')} ${release.body.join(' ')} ${release.spanish?.title ?? ''} ${release.spanish?.body.join(' ') ?? ''}`)}
           data-ressort={release.ressort}
           data-year={release.date.slice(0, 4)}

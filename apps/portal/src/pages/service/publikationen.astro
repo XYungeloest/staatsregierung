@@ -1,4 +1,9 @@
 ---
+import TopicPublications from '../../components/portal/TopicPublications.astro';
+import { publicLegalSources, topicPublications } from '../../lib/project-status.ts';
+import { loadAllVerkuendungen } from '@ostrecht/shared/lib/norms/publications.ts';
+import { loadTopics, loadPressReleases, loadHomeContent } from '@ostrecht/shared/lib/portal/content.ts';
+import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { report, reportPdf, reportUrl } from '../../lib/verfassungsschutzbericht.ts';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
@@ -10,7 +15,16 @@ import {
   getPressReleaseUrl,
   getTopicUrl,
   getServiceUrl,
+  resolvePortalPath,
 } from '@ostrecht/shared/lib/portal/index.ts';
+const [{ solidarity }, topics, releases, issues] = await Promise.all([
+  loadHomeContent(), loadTopics(), loadPressReleases(), loadAllVerkuendungen(),
+]);
+const topic = topics.find((entry) => entry.slug === solidarity?.topicSlug);
+const references = topic?.rechtsgrundlagen.filter(({ group }) => group === 'foerderung' || group === 'vereinbarung') ?? [];
+const { current, older } = topicPublications(references.map(publicLegalSources([], issues)), PORTAL_REFERENCE_DATE);
+const announcements = releases.filter((release) => release.date <= PORTAL_REFERENCE_DATE &&
+  release.links?.some((link) => topic && resolvePortalPath(link.href) === getTopicUrl(topic.slug) + '#vereinbarung'));
 ---
 
 <BaseLayout title="Publikationen und Downloads" description="Publikationen, Downloads und abonnierbare Inhalte des Portals.">
@@ -31,17 +45,18 @@ import {
     </p>
   </section>
 
-  <article class="panel" aria-labelledby="kuba">
-    <p class="eyebrow"><time datetime="2026-12-30">30. Dezember 2026</time></p>
-    <h2 id="kuba">Solidarität mit Kuba</h2>
-    <p>Die Gemeinsame Erklärung und die Mitteilung vom 30. Dezember ergänzen die Erklärung des Staatsrates, den offenen Brief und den Spendenaufruf vom 28. Dezember.</p>
+  {solidarity && topic && PORTAL_REFERENCE_DATE >= solidarity.validFrom && <article class="panel" aria-labelledby="kuba">
+    <h2 id="kuba" tabindex="-1">{topic.title}</h2>
+    {current.length > 0 && <TopicPublications entries={[...current, ...older]} />}
     <div class="report-actions">
-      <a class="button-link" href={getTopicUrl('solidaritaet-mit-kuba')}>Zum Dossier</a>
-      <a class="button-link button-link--secondary" href={getPressReleaseUrl('gemeinsame-erklaerung-zur-kuba-hilfe')}>Gemeinsame Erklärung</a>
-      <a class="button-link button-link--secondary" href={`${getPressReleaseUrl('offener-brief-an-kuba')}#deutsch`}>Offener Brief</a>
-      <a class="button-link button-link--secondary" lang="es" href={`${getPressReleaseUrl('offener-brief-an-kuba')}#espanol`}>Carta abierta</a>
+      <a class="button-link" href={getTopicUrl(topic.slug)}>Zum Dossier</a>
+      {current.length > 0 && <a class="button-link button-link--secondary" href={getTopicUrl(topic.slug) + '#foerderung'}>Förderung und Fristen</a>}
+      {announcements.map((release) => <a class="button-link button-link--secondary" href={getPressReleaseUrl(release.slug)}>{release.format} vom {release.date.split('-').reverse().join('.')}</a>)}
+      <a class="button-link button-link--secondary" href={getPressReleaseUrl(solidarity.letterSlug) + '#deutsch'}>Offener Brief</a>
+      <a class="button-link button-link--secondary" lang="es" href={getPressReleaseUrl(solidarity.letterSlug) + '#espanol'}>Carta abierta</a>
+      <a class="button-link button-link--secondary" href={getTopicUrl(topic.slug) + '#helfen'}>Spendenhinweise</a>
     </div>
-  </article>
+  </article>}
 
   <article class="panel" aria-labelledby="bericht">
     <p class="eyebrow"><time datetime={report.date}>{report.placeAndDate}</time></p>

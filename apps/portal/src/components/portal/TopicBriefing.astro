@@ -1,11 +1,12 @@
 ---
+import type { FundingList } from '../../lib/funding.ts';
 import TopicDate from './TopicDate.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { topicDateHighlights, topicDateLabel, type Themenseite } from '@ostrecht/shared/lib/portal/index.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 
-interface Props { topic: Themenseite; referenceDate: string; compact?: boolean }
-const { topic, referenceDate, compact = false } = Astro.props;
+interface Props { topic: Themenseite; referenceDate: string; compact?: boolean; funding?: FundingList }
+const { topic, referenceDate, funding, compact = false } = Astro.props;
 const highlights = topicDateHighlights(topic, referenceDate);
 const groups = [
   { title: 'Beschlüsse und Aufträge', items: topic.beschlossen },
@@ -20,6 +21,13 @@ const groups = [
     <p class="topic-briefing__updated">{siteConfig.vocabulary.portalContentAsOf} <time datetime={topic.updatedAt}>{siteConfig.date.formatLong(topic.updatedAt)}</time></p>
   </div>
   {highlights.map((nextDate) => <p class="topic-next-date"><strong>{topicDateLabel(nextDate, referenceDate)}</strong> <TopicDate entry={nextDate} /> · {nextDate.label}</p>)}
+  {funding && funding.length > 0 && <div>
+    <h3><a class="inline-link" href="#foerderung">Förderfristen</a></h3>
+    <ul>{funding.map(({ label, status, state, deadline }) => (
+      <li><strong>{label}</strong> · {status}. {state !== 'expired' && state !== 'closed' && deadline}</li>
+    ))}</ul>
+  </div>}
+  <slot />
   {compact ? <>
     <p>{topic.umgesetzt[0] ?? topic.beschlossen[0] ?? topic.geltendesRecht?.[0]}</p>
     {topic.umgesetzt.length > 0 && topic.naechsteSchritte[0] && <p>{topic.naechsteSchritte[0]}</p>}

@@ -1,0 +1,17 @@
+---
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
+import { getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { getPublicationLabel } from '@ostrecht/shared/lib/norms/publications.ts';
+import type { topicPublications } from '../../lib/project-status.ts';
+
+interface Props { entries: ReturnType<typeof topicPublications>['current'] }
+const { entries } = Astro.props;
+---
+<ul>
+  {entries.map(({ publication, label }) => (
+    <li>
+      <time datetime={publication.date}>{siteConfig.date.formatLong(publication.date)}</time>{' '}
+      <a class="inline-link" href={getPublicationUrl(publication.slug)}>{getPublicationLabel(publication)} · {label}</a>
+    </li>
+  ))}
+</ul>

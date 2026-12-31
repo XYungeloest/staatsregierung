@@ -1,0 +1,40 @@
+---
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
+import { agreementStatus, type SolidarityBand } from '../../lib/solidarity.ts';
+import { applicationSummary, type FundingList } from '../../lib/funding.ts';
+
+interface Props { agreement: NonNullable<SolidarityBand['agreement']>; entries: FundingList; date: string }
+const { agreement, entries, date } = Astro.props;
+const phase = agreementStatus(agreement, date);
+const format = siteConfig.date.formatLong;
+---
+<dl class="overview">
+  <div>
+    <dt>Humanitäre Hilfe</dt>
+    <dd>Ostdeutschland und Bayern-Württemberg {phase === 'ended' ? 'planten' : 'planen'} je bis zu 10 Millionen Euro, zusammen höchstens 20 Millionen Euro unter Haushaltsvorbehalt.</dd>
+  </div>
+  <div>
+    <dt>Vereinbarung</dt>
+    <dd>Unterzeichnet am {format(agreement.signed)} in Dresden.
+      {phase === 'signed' && ' Inkrafttreten am ' + format(agreement.effective) + '.'}
+      {phase === 'effective' && ' In Kraft seit ' + format(agreement.effective) + '.'}
+      {phase === 'ended' && ' Laufzeit beendet am ' + format(agreement.until) + '. Die Abwicklung bleibt geregelt.'}
+    </dd>
+  </div>
+  <div>
+    <dt>Anträge · Stand <time datetime={date}>{format(date)}</time></dt>
+    <dd>{applicationSummary(entries)}
+      {entries.length > 0 && <a class="inline-link" href="#foerderung">Förderung und Fristen</a>}
+    </dd>
+  </div>
+</dl>
+<style>
+  .overview { display: grid; gap: var(--space-3); padding-block: var(--space-4); margin: 0; border-bottom: 1px solid var(--color-border); }
+  dt { color: var(--color-heading); font-weight: 700; }
+  dd { margin: .25rem 0 0; }
+  a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+  @media (min-width: 56rem) {
+    .overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .overview > div + div { border-left: 1px solid var(--color-border); padding-left: var(--space-4); }
+  }
+</style>
