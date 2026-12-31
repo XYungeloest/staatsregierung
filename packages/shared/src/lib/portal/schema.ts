@@ -184,6 +184,7 @@ export interface ThemenVergleichsModul {
 
 export interface FundingProgramme {
   normSlug: string;
+  shortLabel: string;
   example: string;
   eligibility: string;
   amount: string;
@@ -354,6 +355,7 @@ export type PortalEditorialIcon = 'law' | 'topics' | 'map' | 'budget' | 'governm
 export type PortalNoticeIcon = Exclude<PortalEditorialIcon, 'ministry'>;
 
 export interface HomeContent {
+  greeting?: { validFrom: string; validUntil: string; title: string; text: string };
   solidarity?: {
     topicSlug: string;
     letterSlug: string;
@@ -953,7 +955,7 @@ function parseThemenModule(value: unknown, path: string): ThemenModul[] {
           if (!Array.isArray(detail.paragraphs) || !detail.paragraphs.length) throw new PortalContentValidationError(path + ': Erläuterung fehlt');
           return { label: expectString(detail.label, path), paragraphs: detail.paragraphs.map((text) => expectString(text, path)) };
         });
-        return { normSlug, procedure, deadline, notices, details, example: field('example'), eligibility: field('eligibility'),
+        return { normSlug, shortLabel: field('shortLabel'), procedure, deadline, notices, details, example: field('example'), eligibility: field('eligibility'),
           amount: field('amount'), authority: field('authority'), condition: field('condition') };
       });
       return { type, id, title, intro: expectString(intro, itemPath + '.intro'), items } satisfies FundingModule;
@@ -1378,6 +1380,16 @@ export function parseHomeContent(value: unknown, path = 'content/portal/home.jso
       throw new PortalContentValidationError(`${path}: ungültiger Ersatzbezug ${item.replaces}`);
     }
   }
+  const message = parseOptionalRecord(entry.greeting, `${path}.greeting`);
+  const greeting = message && {
+    validFrom: expectDate(message.validFrom, `${path}.greeting.validFrom`),
+    validUntil: expectDate(message.validUntil, `${path}.greeting.validUntil`),
+    title: expectString(message.title, `${path}.greeting.title`),
+    text: expectString(message.text, `${path}.greeting.text`),
+  };
+  if (greeting && greeting.validUntil < greeting.validFrom) {
+    throw new PortalContentValidationError(`${path}.greeting: Zeitraum ungültig`);
+  }
   const band = parseOptionalRecord(entry.solidarity, `${path}.solidarity`);
   const update = parseOptionalRecord(band?.agreement, `${path}.solidarity.agreement`);
   const agreement = update && {
@@ -1405,6 +1417,7 @@ export function parseHomeContent(value: unknown, path = 'content/portal/home.jso
     throw new PortalContentValidationError(`${path}.solidarity: Zeitraum ungültig`);
   }
   return {
+    ...(greeting && { greeting }),
     ...(solidarity && { solidarity }),
     hero: {
       eyebrow: expectString(hero.eyebrow, `${path}.hero.eyebrow`),

@@ -3,9 +3,10 @@
  * den Bestand aus `content/` und liegen bewusst getrennt von `search.ts`, damit
  * das Worker-Bundle von OstRecht keine `node:fs`-Abhängigkeit erhält.
  */
+import { loadTopics } from '@ostrecht/shared/lib/portal/norm-portal-content.ts';
 import { loadAllNorms } from '@ostrecht/shared/lib/norms/loader.ts';
 import { buildNormRecordLookup } from '@ostrecht/shared/lib/norms/citation.ts';
-import { buildNormPublicationReferenceLookup, loadAllVerkuendungen, type Verkuendung } from '@ostrecht/shared/lib/norms/publications.ts';
+import { buildNormPublicationReferenceLookup, loadAllVerkuendungen, type PublicationTopic, type Verkuendung } from '@ostrecht/shared/lib/norms/publications.ts';
 import type { NormRecord } from '@ostrecht/shared/lib/norms/schema.ts';
 
 import {
@@ -27,12 +28,12 @@ export async function buildSearchSuggestionPayload(): Promise<SearchSuggestionPa
 }
 
 export async function buildSearchIndexPayload(): Promise<SearchIndexPayload> {
-  const [records, publications] = await Promise.all([loadAllNorms(), loadAllVerkuendungen()]);
-  return buildSearchIndexPayloadFrom({ records, publications });
+  const [records, publications, topics] = await Promise.all([loadAllNorms(), loadAllVerkuendungen(), loadTopics()]);
+  return buildSearchIndexPayloadFrom({ records, publications, topics });
 }
 
 /** Suchindex für einen übergebenen (z. B. gesampelten) Bestand. */
-export function buildSearchIndexPayloadFrom({ records, publications }: { records: NormRecord[]; publications: Verkuendung[] }): SearchIndexPayload {
+export function buildSearchIndexPayloadFrom({ records, publications, topics }: { records: NormRecord[]; publications: Verkuendung[]; topics?: PublicationTopic[] }): SearchIndexPayload {
   const recordsBySlug = buildNormRecordLookup(records);
   const publicationReferences = buildNormPublicationReferenceLookup(publications, records);
   const documents = records
@@ -72,7 +73,7 @@ export function buildSearchIndexPayloadFrom({ records, publications }: { records
       : undefined,
     filters,
     documents,
-    publications: buildSearchPublications(publications),
+    publications: buildSearchPublications(publications, topics),
   };
 }
 

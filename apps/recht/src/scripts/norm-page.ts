@@ -96,7 +96,12 @@ for (const link of outlineLinks) {
   link.addEventListener('click', () => {
     setActive(link.dataset.outlineLink ?? '');
     const sheet = link.closest<HTMLDetailsElement>('[data-outline-sheet]');
-    if (sheet) sheet.open = false;
+    if (sheet) {
+      // Der Zielabschnitt muss schon beim Ankersprung wieder fokussierbar sein.
+      // Das toggle-Ereignis des Menüblatts kommt erst danach.
+      link.closest<HTMLDialogElement>('dialog[open]')?.close();
+      sheet.open = false;
+    }
   });
 }
 

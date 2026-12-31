@@ -9,7 +9,7 @@ import { validPressCredit } from '@ostrecht/shared/lib/portal/photo-credits.ts';
 import type { Verkuendung } from '@ostrecht/shared/lib/norms/publications.ts';
 import { currentLawStatements, topicPublications } from '../apps/portal/src/lib/project-status.ts';
 import { sharePreview } from '../apps/portal/src/lib/share-preview.ts';
-import { activeSolidarity, agreementStatus, flagDates, flagPeriod, solidarityForPage } from '../apps/portal/src/lib/solidarity.ts';
+import { activeSolidarity, agreementStatus, flagDates, flagPeriod, solidarityForPage, topicView } from '../apps/portal/src/lib/solidarity.ts';
 
 const band = {
   topicSlug: 'schwerpunkt', letterSlug: 'brief', title: 'Thema', intro: 'Mehr dazu',
@@ -171,6 +171,38 @@ test('Nur ein belegter Jahresaufruf öffnet sein Verfahren, auch bei später Sec
   assert.equal(release('2031-09-30', '2031-09-30').state, 'open');
   assert.equal(release('2031-10-01', '2031-09-30').state, 'closed');
   assert.equal(release('2031-10-01').state, 'closed');
+});
+
+test('Briefing und FAQ übernehmen nur belegte Programme und den Stand des jeweiligen Verfahrens', () => {
+  const agreement = { signed: '2030-12-30', effective: '2030-12-31', until: '2031-12-31' };
+  const items = [
+    { normSlug: 'hilfe', shortLabel: 'Soforthilfe', procedure: 'release', deadline: '06-30', notices: [] },
+    { normSlug: 'austausch', shortLabel: 'Austausch', procedure: 'annual-call', deadline: '04-15',
+      notices: [{ year: 2031, published: '2031-04-04', href: '/aufruf/' }] },
+  ];
+  const topic = {
+    slug: band.topicSlug, updatedAt: '2030-12-30', keyDates: [{ date: band.validFrom, target: 'vereinbarung' }],
+    modules: [{ id: 'vereinbarung' }, { type: 'funding', id: 'angebote', items }],
+    faq: [{ href: '#vereinbarung', answer: 'Höchstbetrag' }, { href: '#angebote', answer: 'Förderbedingungen' }],
+    rechtsgrundlagen: [], naechsteSchritte: [],
+  } as unknown as Parameters<typeof topicView>[0];
+  const sources = items.map(({ normSlug }, i) => ({
+    group: 'angebote', normSlug, label: normSlug, publication: { pdf: '/test.pdf', date: '2030-12-31', entries: [{ normSlug }] },
+    norm: { slug: normSlug, effectiveDate: '2031-01-01', expiryDate: i ? '2032-12-31' : '2031-12-31' },
+  })) as Parameters<typeof topicView>[1];
+  const view = (day: string) => topicView(topic, sources, day, { ...band, agreement } as Parameters<typeof topicView>[3]);
+  assert.equal(view('2030-12-29').visible, false);
+  assert.deepEqual(view(agreement.signed).faq.map((item) => item.answer), ['Höchstbetrag']);
+  assert.match(view('2031-04-03').faq[1].answer, /Noch kein Aufruf für 2031/);
+  const open = view('2031-04-04');
+  assert.match(open.faq[1].answer, /Mittelfreigabe.*Austausch.*Anträge möglich.*16. Mai 2031/);
+  assert.equal(open.briefing.updatedAt, '2031-04-04');
+  assert.match(view('2031-07-01').faq[1].answer, /Antragsfrist.*beendet/);
+  const later = view('2032-01-01');
+  assert.match(later.briefing.faq[0].answer, /Abwicklung/);
+  assert.match(later.faq[1].answer, /außer Kraft.*Noch kein Aufruf für 2032/);
+  assert.doesNotMatch(later.faq[1].answer, /Mittelfreigabe/);
+  assert.match(view('2033-01-01').faq[1].answer, /Förderprogramme sind beendet/);
 });
 
 test('Bildnachweise trennen bereitgestellte Illustrationen und lizenzierte Fremdfotos', () => {

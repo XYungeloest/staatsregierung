@@ -38,6 +38,16 @@ function hierarchyFixture(content, css = '') {
   return parsePublicationHtml('hierarchie-fixture.html', html).body.find((block) => block.label === 'I.');
 }
 
+test('nur ausdrücklich hervorgehobene Begriffe samt gedruckter Nummer bilden den Eintragsanfang', () => {
+  const section = hierarchyFixture(`
+    <p><strong>1.&nbsp;Mehrere Wörter.</strong> Auch hier. <strong>Weitere.</strong></p>
+    <p>2. Erster Satz. <strong>Später.</strong></p>
+    <p><strong>3. Alles hervorgehoben.</strong></p>
+    <p>4. Ohne Hervorhebung.</p>`);
+  assert.deepEqual(section.children.map((item) => item.strongPrefix), ['Mehrere Wörter.', undefined, undefined, undefined]);
+  assert.equal(section.children[0].text, 'Mehrere Wörter. Auch hier. Weitere.');
+});
+
 test('eine Ausgabe mit zugelassenem Quellbefund braucht einen Quellhinweis; Hinweise verdoppeln sich nicht', () => {
   const accepted = { 'A.html': { issues: ['x'] }, 'B.html': { issues: ['y'] }, 'C.html': { issues: ['z'] } };
   const note = { label: 'Nummerierung in der Originalquelle', text: 'Die Zählung bleibt unverändert.' };

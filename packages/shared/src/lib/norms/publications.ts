@@ -98,6 +98,18 @@ export interface PublicationTextSection {
   paragraphs: string[];
 }
 
+/** Nur die Bezeichnungen der tatsächlich verknüpften Ausgabe, bei einem
+ * bestimmten Dokument nur aus dessen Themendossier. Kein amtlicher Titel. */
+export interface PublicationTopic {
+  slug: string;
+  rechtsgrundlagen?: Array<{ publicationSlug?: string; label?: string }>;
+}
+
+export function publicationSearchNames(topics: PublicationTopic[], slug: string, topicSlug?: string): string[] {
+  return [...new Set(topics.flatMap((topic) => topicSlug && topicSlug !== topic.slug ? []
+    : (topic.rechtsgrundlagen ?? []).flatMap((ref) => ref.publicationSlug === slug && ref.label ? [ref.label] : [])))];
+}
+
 export function publicationEntryText(entry: VerkuendungEntry): string {
   return entry.textSections?.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs]).join(' ') ?? '';
 }

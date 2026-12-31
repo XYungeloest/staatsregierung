@@ -5,8 +5,9 @@ import { getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
 import { ladeSuchbegriffe, loadTitelForKapitel } from './haushalt/snapshot.ts';
 import { loadFreitextOverlay, publicBezeichnung, formatKapitelnummer, formatTitelnummer } from './haushalt/oeffentlich.ts';
 import type { SearchTarget } from './search-ranking.ts';
-import { currentLawStatements } from './project-status.ts';
-import { loadNormMeta } from '@ostrecht/shared/lib/norms/loader.ts';
+import { topicView } from './solidarity.ts';
+import { publicLegalSources } from './project-status.ts';
+import { loadAllNormMetas } from '@ostrecht/shared/lib/norms/loader.ts';
 import { jobStatus, isPast, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 import { councilRoles, isOffice } from './government-directory.ts';
 import { loadAllNorms } from '@ostrecht/shared/lib/norms/content.ts';
@@ -14,7 +15,7 @@ import { isInheritedAmendment } from '@ostrecht/shared/lib/norms/inventory.ts';
 import { getNormOriginInfo } from '@ostrecht/shared/lib/norms/origin.ts';
 import { getPublicNormSummary } from '@ostrecht/shared/lib/norms/identity.ts';
 import { toDisplayText } from '@ostrecht/shared/lib/norms/presentation.ts';
-import { loadAllVerkuendungen, publicationEntryText } from '@ostrecht/shared/lib/norms/publications.ts';
+import { loadAllVerkuendungen, publicationEntryText, publicationSearchNames } from '@ostrecht/shared/lib/norms/publications.ts';
 import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { getApplicableVersion } from '@ostrecht/shared/lib/norms/versions.ts';
 import { siteConfig, siteUrls, type PortalSectionKey } from '@ostrecht/shared/config/site.ts';
@@ -130,7 +131,7 @@ function extractPortalSearchText(values: Array<string | string[] | null | undefi
 
 const sectionLabels = new Map(siteConfig.sections.map((section) => [section.key, section.label]));
 
-export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
+export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_DATE): Promise<PortalSearchEntry[]> {
   const [
     government,
     cabinetPage,
@@ -154,7 +155,7 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
     loadGovernmentMembers(),
     loadMinistries(),
     loadTopics(),
-    loadPressReleases(),
+    loadPressReleases(referenceDate),
     loadSpeeches(),
     loadEvents(),
     loadBudgetPages(),
@@ -232,23 +233,6 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
       }
     }
   }
-  for (const [slug, primary] of Object.entries(questions)) {
-    const topic = topics.find((t) => t.slug === slug);
-    const entries = 'additionalSections' in primary ? [primary, ...primary.additionalSections] : [primary];
-    targets.set(getTopicUrl(slug), entries.map((item) => {
-      const section = topic?.modules.find((m) => m.id === item.section);
-      if (!topic || !(section || (item.section === 'auswirkungen' && topic.impacts?.length))) {
-        throw new Error(`Fehlender Fachabschnitt: ${slug}#${item.section}`);
-      }
-      return {
-        anchor: item.section,
-        question: item.question,
-        keywords: 'keywords' in item ? item.keywords : [],
-        excerpt: 'excerpt' in item ? item.excerpt : section?.intro ?? section?.title ?? item.question,
-      };
-    }));
-  }
-
   // Frühere Bezeichnungen weisen auf die fachliche Nachfolge. Slugs sind nur Adressen.
   const aliasesByPath = new Map<string, string[]>([
     [getGovernmentUrl(), ['Regierung', 'Staatsrat', 'Staatsregierung', 'Kabinett']],
@@ -281,11 +265,31 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
       { type: 'ministry', typeLabel: isOffice(ministry) ? 'Büro des Staatspräsidenten' : 'Staatssekretariat' },
     );
   }
-  const { solidarity } = await loadHomeContent();
-  for (const topic of topics) {
-    const datedStatements = await Promise.all(topic.rechtsgrundlagen
-      .filter((entry) => entry.whileInForce && entry.normSlug)
-      .map(async (entry) => ({ ...entry, norm: await loadNormMeta(entry.normSlug!) })));
+  const [{ solidarity }, metas, publications] = await Promise.all([loadHomeContent(), loadAllNormMetas(), loadAllVerkuendungen()]);
+  const resolveSource = publicLegalSources(metas, publications);
+  const views = topics.map((topic) => topicView(topic, topic.rechtsgrundlagen.map(resolveSource), referenceDate, solidarity));
+  for (const [slug, primary] of Object.entries(questions)) {
+    const topic = views.find((v) => v.briefing.slug === slug)?.briefing;
+    const original = topics.find((t) => t.slug === slug);
+    const entries = 'additionalSections' in primary ? [primary, ...primary.additionalSections] : [primary];
+    targets.set(getTopicUrl(slug), entries.flatMap((item) => {
+      const section = topic?.modules.find((m) => m.id === item.section);
+      if (!section && original?.modules.some((m) => m.id === item.section)) return [];
+      if (!topic || !(section || (item.section === 'auswirkungen' && topic.impacts?.length))) {
+        throw new Error(`Fehlender Fachabschnitt: ${slug}#${item.section}`);
+      }
+      return {
+        anchor: item.section,
+        question: item.question,
+        keywords: 'keywords' in item ? item.keywords : [],
+        excerpt: 'excerpt' in item ? item.excerpt : (original?.slug === solidarity?.topicSlug
+          ? topic.faq.find((q) => q.href === '#' + item.section)?.answer : undefined)
+          ?? section?.intro ?? section?.title ?? item.question,
+      };
+    }));
+  }
+
+  for (const { briefing: topic, funding } of views) {
     record(
       getTopicUrl(topic.slug),
       extractPortalSearchText([
@@ -294,7 +298,6 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
         ministries.find((m) => m.slug === topic.federfuehrendesRessort)?.name,
         topic.beschlossen,
         topic.geltendesRecht ?? [],
-        currentLawStatements(datedStatements, PORTAL_REFERENCE_DATE, solidarity?.topicSlug === topic.slug ? solidarity.agreement : undefined),
         topic.umgesetzt,
         topic.impacts?.flatMap((impact) => [impact.label ?? '', impact.text]) ?? [],
         topic.naechsteSchritte,
@@ -306,7 +309,8 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
           entry.title,
           entry.intro ?? '',
           ...entry.type === 'funding' ? entry.items.flatMap((item) => [
-            item.example, item.eligibility, item.amount, item.authority, item.condition,
+            item.example, item.eligibility, item.amount, item.authority,
+            funding.some((entry) => entry.programme === item && entry.state === 'waiting') ? item.condition : '',
             ...item.details.flatMap((detail) => [detail.label, ...detail.paragraphs]),
           ]) : entry.items.flatMap((item) =>
             Object.entries(item)
@@ -398,8 +402,9 @@ export async function buildPortalSearchEntries(): Promise<PortalSearchEntry[]> {
   );
   dateByPath.set(getHoldingsUrl(), holdingsOverview.asOf);
 
+  const hidden = new Set(views.filter((view) => !view.visible).map(({ briefing }) => getTopicUrl(briefing.slug)));
   const entries = inventory
-    .filter((route) => route.search)
+    .filter((route) => route.search && !hidden.has(route.path))
     .map((route): PortalSearchEntry => {
       const kind = typeByPath.get(route.path) ?? {
         type: route.section,
@@ -464,17 +469,6 @@ export async function buildPortalSearchPayload(): Promise<PortalSearchPayload> {
  */
 export async function buildLawSearchEntries(): Promise<LawSearchEntry[]> {
   const [norms, publications, topics] = await Promise.all([loadAllNorms(), loadAllVerkuendungen(), loadTopics()]);
-  // Redaktionelle Kurztitel ergänzen die belegte Ausgabe, auch bei Anlagen ohne Norm.
-  const issueNames = new Map<string, Set<string>>();
-  for (const { rechtsgrundlagen } of topics) {
-    for (const { publicationSlug, label } of rechtsgrundlagen) {
-      if (!publicationSlug) continue;
-      const names = issueNames.get(publicationSlug) ?? new Set<string>();
-      names.add(label);
-      issueNames.set(publicationSlug, names);
-    }
-  }
-
   const entries: LawSearchEntry[] = [
     // Dieselbe Grundmenge wie Verzeichnisse, A–Z und Standardsuche des Rechtsportals: ohne die
     // aus dem sächsischen Rechtsstand übernommenen Änderungsvorschriften. Sie sind historische
@@ -505,7 +499,7 @@ export async function buildLawSearchEntries(): Promise<LawSearchEntry[]> {
     ...publications.map((publication) => ({
       typeLabel: 'Verkündung',
       title: toDisplayText(publication.title),
-      aliases: issueNames.has(publication.slug) ? [...issueNames.get(publication.slug)!] : undefined,
+      aliases: publicationSearchNames(topics, publication.slug),
       description: `${publication.publication} ${publication.year} Nr. ${publication.issue}`,
       url: getPublicationPath(publication.slug),
       text: joinText([publication.publication, publication.place, publication.publisher,

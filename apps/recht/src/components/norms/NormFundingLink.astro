@@ -9,7 +9,7 @@ const { slug, publication } = Astro.props;
 const reference = topic.rechtsgrundlagen.find((source) => source.group === 'foerderung' && source.normSlug === slug);
 ---
 {reference && <nav class="funding-links" aria-label="Förderung und Quellen">
-  <a href={getTopicUrl(topic.slug) + '#' + reference.group}>Förderbedingungen und Antragsstand</a>
+  <a href={getTopicUrl(topic.slug) + '#programm-' + slug}>Förderbedingungen und Antragsstand</a>
   {publication && <a href={getPublicationUrl(publication.slug)}>{getPublicationLabel(publication)} · Zur Ausgabe</a>}
 </nav>}
 <style>

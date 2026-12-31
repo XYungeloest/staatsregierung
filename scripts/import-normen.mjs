@@ -851,6 +851,23 @@ const NEW_PUBLICATION_CONFIG = {
       relatedNorms: ['saechsische-haushaltsordnung', 'frl-partnerschaften-kuba', 'frl-humanitaere-hilfe-kuba'],
     },
   ],
+  'StAnzO.|2026|107': [
+    {
+      slug: 'vwv-ostdeutscher-sprachgebrauch',
+      shortTitle: 'VwV Ostdeutscher Sprachgebrauch',
+      shortTitleSource: 'official',
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrätin für Liebe und Staatsräte für Überfluss, Frieden und Wahrheit',
+      responsibleMinistry: 'Staatsrat des Freistaates Ostdeutschland',
+      subjects: ['Allgemeine Verwaltung'],
+      pageCount: 19,
+      verifiedAt: '2026-12-31',
+      dateNote: 'Ziffer VII Nummer 5 bestimmt das Inkrafttreten am Tag nach der Veröffentlichung vom 31. Dezember 2026. Die Umstellungsfristen für Vorlagen, Schilder und Druckbestände lassen die Geltung unberührt.',
+      summary: 'Regelt den Sprachgebrauch der Verwaltung in vier Geschäftsbereichen, unter anderem auf Speiseplänen und bei Terminangaben. Die Anlage legt 200 Bezeichnungen und regionale Ausnahmen fest. Bürger:innen bleiben in ihrer Wortwahl frei.',
+      keywords: ['Verzeichnis der verbindlichen Bezeichnungen', 'Pfannkuchen', 'Eierkuchen', 'Jägerschnitzel', 'Schnitzel mit Pilzsoße', 'Sonnabend', 'dreiviertel acht', 'SERO-Annahmestelle', 'Kantine', 'Uhrzeiten'],
+      relatedNorms: ['staatsverfassung-des-freistaates-ostdeutschland', 'sachsisches-verwaltungsorganisationsgesetz', 'handelsorganisationsgesetz'],
+    },
+  ],
   'OGVBl.|2026|129': [
     {
       slug: 'interflug-vollziehungsverordnung',
@@ -3877,6 +3894,11 @@ function relatedNormSlugs(meta) {
  * Regel geprüft.
  */
 const PUBLICATION_EXPIRY_CONFIG = {
+  'volksbefragungsverordnung-2026': {
+    expiryDate: '2026-12-31',
+    basis: 'nach § 11 mit Ablauf des 31. Dezember 2026',
+    dateNote: 'Die Verordnung trat am Tag der Verkündung, dem 9. August 2026, in Kraft und mit Ablauf des 31. Dezember 2026 außer Kraft (§ 11).',
+  },
   'anordnung-sonderbeflaggung-kuba': {
     expiryDate: '2027-01-29',
     basis: 'nach Nummer 3 mit Bekanntgabe bis zum Ablauf des 29. Januar 2027',
@@ -3906,7 +3928,7 @@ const PUBLICATION_EXPIRY_CONFIG = {
     expiryDate: '2026-12-31',
     basis: 'nach Artikel 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts vom 2. September 2026 (OGVBl. 2026 Nr. 70) längstens bis zum Ablauf des 31. Dezember 2026; eine neue Durchführungsverordnung kann sie zuvor ablösen',
     citation: 'Besonderes Gesetz vom 2. September 2026 (OGVBl. 2026 Nr. 70), Artikel 2 Absatz 2',
-    dateNote: 'Seit 2. September 2026 gilt diese Verordnung nur nach den Maßgaben des Artikels 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts: Verweise auf das kleine Staatswappen bezeichnen das Staatswappen nach § 3 OHzG; Vorschriften über das große Staatswappen finden keine Anwendung mehr. Verweise auf das bisherige Gesetz und bisherige Behördenbezeichnungen richten sich nach den entsprechenden neuen Vorschriften und Zuständigkeiten. Die Verordnung tritt mit einer neuen Durchführungsverordnung, spätestens mit Ablauf des 31. Dezember 2026 außer Kraft. Der gespeicherte Wortlaut ist die ursprüngliche Fassung; eine vollständig konsolidierte Fassung liegt nicht vor. Die Verweisung auf § 19 OHzG ist durch OGVBl. 2026 Nr. 120 Ziffer 3 berichtigt. Die Zuordnung der übrigen Verweise ist nicht abschließend geklärt.',
+    dateNote: 'Vom 2. September bis 31. Dezember 2026 galt diese Verordnung nur nach den Maßgaben des Artikels 2 Absatz 2 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts: Verweise auf das kleine Staatswappen bezeichnen das Staatswappen nach § 3 OHzG; Vorschriften über das große Staatswappen finden keine Anwendung mehr. Verweise auf das bisherige Gesetz und bisherige Behördenbezeichnungen richten sich nach den entsprechenden neuen Vorschriften und Zuständigkeiten. Die Verordnung trat mit Ablauf des 31. Dezember 2026 außer Kraft. Seit dem 1. Januar 2027 gilt die Ostdeutsche Hoheitszeichenverordnung (OGVBl. 2026 Nr. 114). Der gespeicherte Wortlaut ist die ursprüngliche Fassung; eine vollständig konsolidierte Fassung liegt nicht vor. Die Verweisung auf § 19 OHzG ist durch OGVBl. 2026 Nr. 120 Ziffer 3 berichtigt. Die Zuordnung der übrigen Verweise ist nicht abschließend geklärt.',
   },
   'allgemeinverfugung-zur-beschrankung-des-gemeingebrauchs-von-hp0whs': {
     expiryDate: '2026-01-01',
@@ -4267,7 +4289,6 @@ function buildRecords(parsed) {
       ...(config.dateNote ? { dateNote: config.dateNote } : {}),
       ...(config.editorialResolutions ? { editorialResolutions: config.editorialResolutions } : {}),
       ...(isOgvbl2026Issue(parsed, '59') ? {
-        expiryDate: '2026-12-31',
         primarySubject: 'Verfassungsrecht',
         relatedNorms: [
           'staatsverfassung-des-freistaates-ostdeutschland',
@@ -4283,7 +4304,6 @@ function buildRecords(parsed) {
           'nicht bindend',
           'Olympische und Paralympische Spiele',
         ],
-        dateNote: 'Die Verordnung wurde am 9. August 2026 verkündet, tritt nach § 11 am selben Tag in Kraft und mit Ablauf des 31. Dezember 2026 außer Kraft.',
       } : {}),
       ...(index === 0 && enactedNorms.length === 1 ? { enactedNorm: enactedNorms[0] } : {}),
       ...(index === 0 && enactedNorms.length > 1 ? { enactedNorms } : {}),
@@ -4296,7 +4316,7 @@ function buildRecords(parsed) {
     const version = {
       versionId,
       validFrom,
-      validTo: isOgvbl2026Issue(parsed, '59') ? '2026-12-31' : config.expiryDate ?? null,
+      validTo: config.expiryDate ?? null,
       isCurrent: true,
       citation,
       changeNote: index === 0 ? 'Verkündete Fassung.' : 'Eingeführte Stammfassung.',

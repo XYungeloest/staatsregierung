@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "discoverability": {
     "minimumActiveHighlights": 1,
     "editorialLead": {
-      "topicSlug": "staatsreform-und-verfassung",
-      "from": "2026-09-11",
-      "until": "2026-12-31"
+      "topicSlug": "haushalt-und-finanzen",
+      "from": "2027-01-01",
+      "until": "2027-01-31"
     }
   },
   "currentStateCoverage": [
@@ -181,6 +181,15 @@
         "/freistaat/landesfarben-und-hoheitszeichen/",
         "/presse/pressemitteilungen/ostdeutschland-und-bayern-wuerttemberg-vereinbaren-kuba-hilfe/",
         "/presse/pressemitteilungen/gemeinsame-erklaerung-zur-kuba-hilfe/"
+      ]
+    },
+    {
+      "id": "state-ostdeutscher-sprachgebrauch",
+      "topicSlugs": [
+        "staatsreform-und-verfassung"
+      ],
+      "publicPaths": [
+        "/presse/pressemitteilungen/der-pfannkuchen-bleibt-ein-pfannkuchen/"
       ]
     }
   ],

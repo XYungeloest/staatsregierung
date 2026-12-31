@@ -259,3 +259,14 @@ test('Paragraphentitel bleiben auch mehrzeilig beim kurzen Satz und die Zeichnun
     assert.deepEqual(pages, ['Vorlauf', '§ 1 ' + title + ' Die Regel gilt ab Mai.', 'Ort Name Amt']);
   }
 });
+
+test('ein hervorgehobener Begriff bleibt im Fassungs-PDF mit seiner Erläuterung zusammen', () => {
+  const [term, explanation] = flattenNormBody([
+    { type: 'item', label: '1.', text: 'Mehrere Wörter. Erklärung.', strongPrefix: 'Mehrere Wörter.' },
+  ]);
+  assert.equal(term.text, 'Mehrere Wörter.');
+  assert.equal(term.font, 'F2');
+  assert.equal(term.keepWithNext, true);
+  assert.equal(explanation.text, 'Erklärung.');
+  assert.equal(explanation.font, 'F1');
+});

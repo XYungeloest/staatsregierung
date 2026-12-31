@@ -1,0 +1,30 @@
+---
+import type { FundingList } from '../../lib/funding.ts';
+
+interface Props { entries: FundingList }
+const { entries } = Astro.props;
+---
+<ul class="programme-links">
+  {entries.map(({ programme, anchor }) => (
+    <li><a href={'#' + anchor}>{programme.shortLabel}</a></li>
+  ))}
+</ul>
+<style>
+  .programme-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    padding-block: .4rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  @media print { .programme-links { display: none; } }
+</style>

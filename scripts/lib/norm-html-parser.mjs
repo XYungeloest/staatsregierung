@@ -1165,10 +1165,16 @@ function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, le
           printedItem.printedLetterKind = double ? 2 : 1;
         }
       }
+      // Bei Verzeichnissen kann die Quelle die Nummer samt verbindlicher
+      // Bezeichnung hervorheben. Nur den wörtlichen Anfang als Text übernehmen.
+      const first = elementChildren(node)[0];
+      const lead = first?.tagName === 'strong' ? textOf(first) : '';
+      const prefix = lead.startsWith(printedItem.label + ' ') ? lead.slice(printedItem.label.length + 1) : '';
       tokens.push({
         kind: 'listItem',
         listId: 'printed-outline',
         ...printedItem,
+        strongPrefix: prefix && text.startsWith(lead + ' ') && printedItem.text.startsWith(prefix + ' ') ? prefix : undefined,
         bold: groupPrintedHeadings && isBold(node, css),
         startsList: printedItem.level === 0,
         indent: visualIndent(node, css, printedItem.level * 36),
@@ -2337,6 +2343,7 @@ function parseTokens(tokens, fileName, { inQuote = false, parseAmendmentQuotes =
         type,
         label,
         text: token.text,
+        ...(token.strongPrefix && type === 'item' ? { strongPrefix: token.strongPrefix } : {}),
         level: semanticLevel,
         listId: semanticListId,
         numberingStyle: token.numberingStyle,

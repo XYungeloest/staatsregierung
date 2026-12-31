@@ -53,7 +53,7 @@ export interface NormDerivedData {
 export interface PortalTopicLike {
   slug: string;
   title: string;
-  rechtsgrundlagen?: Array<{ normSlug?: string }>;
+  rechtsgrundlagen?: Array<{ normSlug?: string; publicationSlug?: string; label?: string }>;
 }
 
 export interface PortalPressReleaseLike {
@@ -73,6 +73,7 @@ export interface DerivedContext {
   recommendations: ReturnType<typeof buildRelatedNormRecommendationIndex>;
   textReferences: ReturnType<typeof buildNormTextReferenceIndex>;
   publicationReferences: Map<string, NormPublicationReference>;
+  topics: PortalTopicLike[];
   topicsByNorm: Map<string, NormPortalLinks['topics']>;
   pressByNorm: Map<string, NormPortalLinks['pressReleases']>;
 }
@@ -152,6 +153,7 @@ export function buildDerivedContext({
     recommendations: buildRelatedNormRecommendationIndex(norms, { asOf }),
     textReferences: buildNormTextReferenceIndex(norms, asOf),
     publicationReferences: buildNormPublicationReferenceLookup(publications, norms),
+    topics,
     topicsByNorm,
     pressByNorm,
   };

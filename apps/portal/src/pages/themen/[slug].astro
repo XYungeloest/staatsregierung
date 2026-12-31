@@ -6,8 +6,7 @@ import TopicPublications from '../../components/portal/TopicPublications.astro';
 import FundingProgrammes from '../../components/portal/FundingProgrammes.astro';
 import SolidarityOverview from '../../components/portal/SolidarityOverview.astro';
 import SolidarityTimeline from '../../components/portal/SolidarityTimeline.astro';
-import { fundingForTopic } from '../../lib/funding.ts';
-import { topicPublications, currentLawStatements, publicLegalSources, type PublicLegalSource } from '../../lib/project-status.ts';
+import { topicPublications, publicLegalSources, type PublicLegalSource } from '../../lib/project-status.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/portal/FaqAccordion.astro';
@@ -21,7 +20,7 @@ import TopicModule from '../../components/portal/TopicModule.astro';
 import DonationNotice from '../../components/portal/DonationNotice.astro';
 import { sharePreview } from '../../lib/share-preview.ts';
 import Solidarity from '../../components/portal/Solidarity.astro';
-import { agreementStatus, solidarityForPage, flagDates, flagPeriod } from '../../lib/solidarity.ts';
+import { topicView, solidarityForPage, flagDates, flagPeriod } from '../../lib/solidarity.ts';
 import { getLawUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import ThemaHaushalt from '../../components/haushalt/ThemaHaushalt.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
@@ -67,35 +66,11 @@ const { topic, legalReferences: sources } = Astro.props as {
   legalReferences: PublicLegalSource[];
 };
 const { solidarity } = await loadHomeContent();
-const focus = solidarity?.topicSlug === topic?.slug ? solidarity : undefined;
-const agreement = focus?.agreement;
-const agreementPhase = agreement && agreementStatus(agreement, PORTAL_REFERENCE_DATE);
+const { visible, focus, agreement, agreementPhase, funding, legalReferences, modules, faq, briefing } =
+  topicView(topic, sources, PORTAL_REFERENCE_DATE, solidarity);
 const solidarityPage = solidarityForPage(focus, PORTAL_REFERENCE_DATE, Astro.url.pathname);
 const period = flagDates(topic.keyDates);
-const funding = fundingForTopic(topic, sources, PORTAL_REFERENCE_DATE);
-const legalReferences = sources.filter(({ publication }) => !publication || publication.date <= PORTAL_REFERENCE_DATE);
 const published = legalReferences.find((entry) => entry.group === 'vereinbarung')?.publication?.date;
-const modules = topic.modules.filter((module) => {
-  if (module.type === 'funding') return funding.length > 0;
-  if (focus && module.id === 'vereinbarung') return Boolean(agreementPhase);
-  return true;
-});
-const faq = topic.faq.filter(({ href }) => !focus || !href?.startsWith('#') || modules.some(({ id }) => '#' + id === href));
-const briefing = {
-  ...topic,
-  ...(focus && {
-    updatedAt: topic.updatedAt > PORTAL_REFERENCE_DATE ? PORTAL_REFERENCE_DATE : topic.updatedAt,
-    keyDates: topic.keyDates.filter((entry) => modules.some(({ id }) => id === (entry.moduleId ?? entry.target))),
-    naechsteSchritte: [...topic.naechsteSchritte,
-      ...(funding.length && funding.some(({ state }) => state === 'waiting')
-        ? ['Achten Sie für das jeweilige Förderjahr auf die Bekanntgabe der Mittelfreigabe oder den Aufruf des zuständigen Staatssekretariats.'] : []),
-      ...(funding.length ? ['Für die Abwicklung bewilligter Fälle müssen die Träger oder Geförderten die Verwendung der Mittel nachweisen.'] : []),
-    ],
-  }),
-  geltendesRecht: topic.rechtsgrundlagen.some((entry) => entry.whileInForce)
-    ? [...(topic.geltendesRecht ?? []), ...currentLawStatements(legalReferences, PORTAL_REFERENCE_DATE, agreement)]
-    : topic.geltendesRecht,
-};
 const topics = await loadTopics();
 const ministries = await loadMinistries();
 const ministryLookup = new Map(ministries.map((ministry) => [ministry.slug, ministry]));
@@ -146,8 +121,8 @@ const Background = application ? 'details' : 'div';
 const heading = focus ? 'Themendossier' : pageType === 'dossier' ? 'Reformdossier' : 'Politik & Vorhaben';
 const dossierLinks = [
   ...modules.map((module) => ({ label: module.title, href: `#${module.id}` })),
-  ...(funding.length ? [{ label: 'Chronologie', href: '#chronologie' }] : []),
   { label: 'Stand des Vorhabens', href: '#ueberblick' },
+  ...(funding.length ? [{ label: 'Chronologie', href: '#chronologie' }] : []),
   ...(legalReferences.length ? [{ label: 'Rechtsgrundlagen', href: '#rechtsgrundlagen' }] : []),
   ...(topic.impacts?.length ? [{ label: 'Auswirkungen', href: '#auswirkungen' }] : []),
   ...(hasFurtherInformation ? [{ label: 'Verfahren und Veröffentlichungen', href: '#aktuelle-bezuege' }] : []),
@@ -156,7 +131,7 @@ const dossierLinks = [
 ];
 ---
 
-{topic && (!focus || topic.keyDates.some(({ date }) => date <= PORTAL_REFERENCE_DATE)) ? (
+{topic && visible ? (
   <BaseLayout
     title={topic.title}
     share={sharePreview(topic)}
@@ -183,7 +158,7 @@ const dossierLinks = [
       actions={application ? [{ ...application, primary: true }] : topic.slug === 'gute-arbeit'
         ? [{ label: 'Hilfe für Selbständige bei Krankheit', href: '#auswirkungen', primary: true }] : []} />}
 
-    {agreement && agreementPhase && <SolidarityOverview {agreement} entries={funding} date={PORTAL_REFERENCE_DATE} />}
+    {agreement && agreementPhase && <SolidarityOverview phase={agreementPhase} {agreement} entries={funding} date={PORTAL_REFERENCE_DATE} />}
     {pageType === 'dossier' && <SectionNavigation collapsible label="In diesem Dossier" variant="topics" items={dossierLinks} />}
     {modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
       hasLegalGroup={module.type !== 'funding' && legalReferences.some((entry) => entry.group === module.id)}>
@@ -214,7 +189,7 @@ const dossierLinks = [
       {module.id === 'oeffentlicher-dienst' && <p><a class="inline-link" href={getCareerUrl()}>Stellen und Einblicke in die Arbeit</a></p>}
     </TopicModule>)}
     <TopicBriefing topic={briefing} referenceDate={PORTAL_REFERENCE_DATE} compact={Boolean(application)} funding={funding}>
-      {focus && funding.length > 0 && <SolidarityTimeline dates={topic.keyDates} {published} referenceDate={PORTAL_REFERENCE_DATE} />}
+      {focus && funding.length > 0 && <SolidarityTimeline dates={briefing.keyDates} {published} referenceDate={PORTAL_REFERENCE_DATE} />}
     </TopicBriefing>
 
     {!application && <ThemaHaushalt topicSlug={topic.slug} />}

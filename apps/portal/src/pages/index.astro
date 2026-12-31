@@ -55,6 +55,7 @@ const [ministries, topics, { story, recent }, publications, jobs, currentGovernm
   loadCurrentGovernment(),
   loadHomeContent(),
 ]);
+const { greeting } = homeContent;
 const heroPhoto = photoInfo(homeContent.hero.image);
 const solidarity = activeSolidarity(homeContent.solidarity, PORTAL_REFERENCE_DATE);
 const latestPublication = publications.find((issue) => issue.date <= PORTAL_REFERENCE_DATE);
@@ -137,6 +138,12 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
       </div>
       <a class="home-hero__credit" href={`${creditsUrl()}#${creditId(homeContent.hero.image)}`}>Archivbild · {heroPhoto.author}, {heroPhoto.date.slice(0, 4)} · {heroPhoto.license}</a>
     </section>
+
+    {greeting && greeting.validFrom <= PORTAL_REFERENCE_DATE && PORTAL_REFERENCE_DATE <= greeting.validUntil && (
+      <div class="container">
+        <p class="home-greeting"><strong>{greeting.title}</strong> {greeting.text}</p>
+      </div>
+    )}
 
     <section class="home-band home-access-section" aria-labelledby="home-access-title">
       <div class="container">
@@ -270,3 +277,8 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .home-greeting { margin: var(--space-4-plus) 0; border-inline-start: .25rem solid var(--color-secondary); padding-inline-start: var(--space-4); }
+  .home-greeting strong { display: block; font-size: var(--text-md); }
+</style>

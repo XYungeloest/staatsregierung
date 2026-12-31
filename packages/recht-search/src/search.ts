@@ -15,6 +15,8 @@ import {
   buildNormPublicationReferenceLookup,
   getPublicationLabel,
   publicationEntryText,
+  publicationSearchNames,
+  type PublicationTopic,
   type NormPublicationReference,
   type Verkuendung,
 } from '@ostrecht/shared/lib/norms/publications.ts';
@@ -420,12 +422,20 @@ export function buildSearchSuggestions(records: NormRecord[], asOf = EDITORIAL_R
   }).sort((left, right) => left.title.localeCompare(right.title, 'de'));
 }
 
-export function buildSearchPublications(publications: Verkuendung[]): SearchPublication[] {
+export function buildSearchPublications(publications: Verkuendung[], topics: PublicationTopic[] = []): SearchPublication[] {
   return publications.map((publication) => {
     // Eine Bezeichnung für alle Ausgaben: nummerierte Hefte tragen die Nummer, Einzelverkündungen ihr Datum.
     const designation = getPublicationLabel(publication);
     const documents = publication.entries.flatMap((entry) => entry.textSections
-      ? [{ id: entry.textSections[0].id, title: entry.title, text: publicationEntryText(entry) }] : []);
+      ? [{
+        id: entry.textSections[0].id,
+        title: entry.title,
+        text: [
+          publicationEntryText(entry),
+          // Einen Kurztitel der Ausgabe nie willkürlich auf mehrere Texte verteilen.
+          ...publication.entries.length === 1 ? publicationSearchNames(topics, publication.slug, entry.topicSlug) : [],
+        ].join(' '),
+      }] : []);
     const aliases = [
       publication.originalIssueDesignation,
       publication.alternativeIssueDesignation,

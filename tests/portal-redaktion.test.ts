@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { featuredUntil, selectPress } from '../packages/shared/src/lib/portal/press.ts';
-import { PORTAL_REFERENCE_DATE } from '../packages/shared/src/lib/portal/dates.ts';
+import { formatEventDate, PORTAL_REFERENCE_DATE } from '../packages/shared/src/lib/portal/dates.ts';
 import { previewDate } from '../scripts/redaktion-check.ts';
 import { uniqueAgencyLinks } from '../apps/portal/src/lib/government-directory.ts';
 import { getLawUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+
+test('Terminangaben verwenden Wochentag und Kurzform am Sonnabend unabhängig von der Zeitzone', () => {
+  assert.equal(formatEventDate('2030-01-05'), 'Sonnabend, 5. Januar 2030');
+  assert.equal(formatEventDate('2030-01-05', 'short'), 'Sa., 5. Januar 2030');
+  assert.equal(formatEventDate('2030-01-06'), 'Sonntag, 6. Januar 2030');
+});
 
 const report = {
   slug: 'werkstatt', date: '2031-12-16', reportingLocation: 'Musterort', isFeatured: true,

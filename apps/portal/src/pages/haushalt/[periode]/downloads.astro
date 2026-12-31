@@ -77,13 +77,13 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
   {id === haushaltsplan.periode && periode.status === 'verkuendet' && <>
     <section class="section hh-rl-abschnitt" aria-labelledby="grundlagen">
       <h2 id="grundlagen">Verkündungen vom 21. Dezember 2026</h2>
-      <p>Die Volkskammer hat die fünf Gesetzentwürfe unverändert beschlossen. Das Haushaltsgesetz gilt ab 1. Januar 2027. Für die Begleitgesetze gelten eigene Fristen.</p>
+      <p>Die Volkskammer hat die fünf Gesetzentwürfe unverändert beschlossen. Das Haushaltsgesetz gilt seit dem 1. Januar 2027. Für die Begleitgesetze gelten eigene Fristen.</p>
       <ul>
         {haushaltsrecht.map(({ nr, slug, titel }) => (
           <li id={slug}><a class="inline-link" href={getNormUrl(slug)}>{titel} (OGVBl. Nr. {nr})</a></li>
         ))}
       </ul>
-      <p>Die Verordnung zum Bezirksfinanzausgleich regelt ab 23. Dezember die Verteilung und Zahlung. Die vier Anlagen zum Wirtschaftsplan sind in Nr. 126 enthalten.</p>
+      <p>Die Verordnung zum Bezirksfinanzausgleich regelt seit dem 23. Dezember 2026 die Verteilung und Zahlung. Die vier Anlagen zum Wirtschaftsplan sind in Nr. 126 enthalten.</p>
     </section>
     <p>Einzelne Verweise in den Originalen nennen noch die damaligen Entwürfe. Die Verweise in der Titelsuche und der CSV-Tabelle folgen den verkündeten Gesetzen.</p>
     <Haushaltsbeilage />

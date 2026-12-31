@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "sources": [
     {
       "id": "source-stanzo-2026-02",
@@ -1641,11 +1641,24 @@
       "notes": ""
     },
     {
-      "id": "source-constitution-current",
+      "id": "source-constitution-2026-09-12",
       "type": "law",
       "path": "content/normen/staatsverfassung-des-freistaates-ostdeutschland/versions/2026-09-12.json",
       "title": "Staatsverfassung, Fassung vom 12. September 2026",
       "date": "2026-09-12",
+      "status": "primary",
+      "scope": [
+        "law",
+        "constitution"
+      ],
+      "notes": "Fassung vom 12. September bis 31. Dezember 2026."
+    },
+    {
+      "id": "source-constitution-current",
+      "type": "law",
+      "path": "content/normen/staatsverfassung-des-freistaates-ostdeutschland/versions/2027-01-01.json",
+      "title": "Staatsverfassung, Fassung vom 1. Januar 2027",
+      "date": "2027-01-01",
       "status": "primary",
       "scope": [
         "law",
@@ -5810,6 +5823,31 @@
         "law"
       ],
       "notes": "S. 2–6. Dr. Karl Honecker als Staatspräsident, Anlage ab S. 3 mit Zeichnung beider Länder vom 30. Dezember 2026."
+    },
+    {
+      "id": "source-stanzo-2026-107",
+      "type": "official-gazette",
+      "path": "content/verkuendungen/stanzo-2026-107.json",
+      "title": "Staatsanzeiger Ostdeutschland 2026 Nr. 107",
+      "date": "2026-12-31",
+      "status": "primary",
+      "scope": [
+        "law"
+      ],
+      "notes": "Gemeinsame VwV Ostdeutscher Sprachgebrauch, S. 2–19 mit Anlage und Zeichnung aller vier Ressortleitungen."
+    },
+    {
+      "id": "source-pm-31122026-19",
+      "type": "official-document",
+      "path": "public/assets/presse/PM-31122026-19.pdf",
+      "sha256": "24362137a1460c3d300ea4c8ed82080bf0e5675b0bc229de69d05ed426ae3684",
+      "title": "Der Pfannkuchen bleibt ein Pfannkuchen",
+      "date": "2026-12-31",
+      "status": "primary",
+      "scope": [
+        "government"
+      ],
+      "notes": "PM 19, S. 1. Lesefassung in content/presse/mitteilungen/der-pfannkuchen-bleibt-ein-pfannkuchen.json."
     }
   ]
 }

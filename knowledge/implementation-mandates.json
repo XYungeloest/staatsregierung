@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "purpose": "Arbeitsregister für belegte Vollzugsaufträge aus geltendem und verkündetem künftigem Recht. Bundesrecht trägt eine eigene BGBl.-Quellenkennung.",
  "humanOverview": "knowledge/VOLLZUGSAUFTRAEGE.md",
  "rules": [
@@ -31,14 +31,14 @@
   "information": "Fristen, externe Verfahrensschritte und belegte Erfüllung ohne offenen Auftrag."
  },
  "totals": {
-  "open": 847,
+  "open": 853,
   "duplicates": 395,
   "listedByTier": {
-   "ueberfaellig": 35,
-   "fristgebunden": 125,
+   "ueberfaellig": 36,
+   "fristgebunden": 126,
    "rechtsetzung": 167,
    "ermaechtigung": 219,
-   "vollzug": 626,
+   "vollzug": 630,
    "nicht-pruefbar": 517,
    "verfallen": 4,
    "information": 55
@@ -4589,10 +4589,10 @@
     "bekanntmachung-kritis-erstbestimmung/versions/2026-12-17.json",
     "kasernierte-grenzpolizei-gesetz/versions/2026-12-01.json"
    ],
-   "note": "OGVBl. 2026 Nr. 94 erfüllt den Gesetzgebungsauftrag. § 3 Absatz 2 gilt seit 14. November 2026, das übrige Gesetz ab 1. Januar 2027. Die Verordnung (OGVBl. Nr. 111) gilt seit 17. Dezember 2026. StAnzO. Nr. 84 dokumentiert die Erstbestimmung vom selben Tag. Registrierung, Risikoanalyse und Resilienzplan bleiben eigene Pflichten. Die Befugnis zu kasernierten Einheiten ist für die Grenzpolizei durch OGVBl. 2026 Nr. 50 konkretisiert. Andere Einheiten sind nicht vorgeschrieben.",
+   "note": "OGVBl. 2026 Nr. 94 erfüllt den Gesetzgebungsauftrag. § 3 Absatz 2 gilt seit 14. November 2026, das übrige Gesetz seit dem 1. Januar 2027. Die Verordnung (OGVBl. Nr. 111) gilt seit 17. Dezember 2026. StAnzO. Nr. 84 dokumentiert die Erstbestimmung vom selben Tag. Registrierung, Risikoanalyse und Resilienzplan bleiben eigene Pflichten. Die Befugnis zu kasernierten Einheiten ist für die Grenzpolizei durch OGVBl. 2026 Nr. 50 konkretisiert. Andere Einheiten sind nicht vorgeschrieben.",
    "quote": "Das Nähere bestimmt ein Gesetz.",
-   "asOf": "2026-12-17",
-   "versionId": "2026-09-12",
+   "asOf": "2027-01-01",
+   "versionId": "2027-01-01",
    "validFrom": "2026-09-12",
    "sourceRefs": [
     {
@@ -36340,7 +36340,7 @@
    "id": "mandate-ogvbl-83-teilhabepass-betriebsbereitschaft",
    "tier": "fristgebunden",
    "normSlug": "ostdeutsches-teilhabegesetz",
-   "versionId": "2026-10-15",
+   "versionId": "2027-01-01",
    "norm": "OGVBl. 2026 Nr. 83",
    "provision": "Artikel 1 § 10 Abs. 1, PDF S. 10; § 3 Abs. 1, PDF S. 4",
    "instrument": "sonstiges",
@@ -36352,7 +36352,7 @@
    "deadlineDate": "2027-01-01",
    "validFrom": "2026-10-15",
    "trigger": "Vorbereitungsvorschriften seit 15.10.2026; vorgesehener Leistungsbeginn 01.01.2027",
-   "asOf": "2026-12-22",
+   "asOf": "2027-01-01",
    "status": "teilweise",
    "sourceRefs": [
     {
@@ -37132,7 +37132,7 @@
    "id": "mandate-ogvbl-83-familienservice",
    "tier": "fristgebunden",
    "normSlug": "ostdeutsches-teilhabegesetz",
-   "versionId": "2026-10-15",
+   "versionId": "2027-01-01",
    "norm": "OGVBl. 2026 Nr. 83",
    "provision": "Artikel 1 § 10 Absatz 3 und § 6 Absatz 1",
    "instrument": "errichtungsakt",
@@ -37144,7 +37144,7 @@
    "deadlineDate": "2027-07-01",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-12-22",
+   "asOf": "2027-01-01",
    "status": "offen",
    "sourceRefs": [
     {
@@ -37168,7 +37168,7 @@
    "id": "mandate-ogvbl-83-jugendhilfeplanung",
    "tier": "fristgebunden",
    "normSlug": "ostdeutsches-teilhabegesetz",
-   "versionId": "2026-10-15",
+   "versionId": "2027-01-01",
    "norm": "OGVBl. 2026 Nr. 83",
    "provision": "Artikel 1 § 10 Absatz 4",
    "instrument": "plan",
@@ -37180,7 +37180,7 @@
    "deadlineDate": "2027-06-30",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-11-19",
+   "asOf": "2027-01-01",
    "status": "offen",
    "sourceRefs": [
     {
@@ -37198,7 +37198,7 @@
    "id": "mandate-ogvbl-83-jugendorte",
    "tier": "fristgebunden",
    "normSlug": "ostdeutsches-teilhabegesetz",
-   "versionId": "2026-10-15",
+   "versionId": "2027-01-01",
    "norm": "OGVBl. 2026 Nr. 83",
    "provision": "Artikel 1 § 10 Absatz 4",
    "instrument": "errichtungsakt",
@@ -37210,7 +37210,7 @@
    "deadlineDate": "2028-01-01",
    "validFrom": "2026-10-15",
    "trigger": "Inkrafttreten am 2026-10-15",
-   "asOf": "2026-12-22",
+   "asOf": "2027-01-01",
    "status": "offen",
    "sourceRefs": [
     {
@@ -37232,7 +37232,7 @@
   },
   {
    "id": "mandate-ogvbl-86-kontaktbereich",
-   "tier": "fristgebunden",
+   "tier": "ueberfaellig",
    "normSlug": "volkspolizeiorganisationsgesetz",
    "versionId": "2026-12-15",
    "norm": "OGVBl. 2026 Nr. 86",
@@ -37246,7 +37246,7 @@
    "deadlineDate": "2026-12-31",
    "validFrom": "2026-12-01",
    "trigger": "Inkrafttreten am 2026-12-01",
-   "asOf": "2026-12-16",
+   "asOf": "2027-01-01",
    "status": "offen",
    "sourceRefs": [
     {
@@ -37258,7 +37258,7 @@
    "evidence": [
     "source-ogvbl-2026-86"
    ],
-   "note": ""
+   "note": "Die Bestellungsfrist ist abgelaufen. Einzelne Bestellungen lassen sich aus dem vorliegenden Rechtsbestand nicht feststellen."
   },
   {
    "id": "mandate-ogvbl-86-organisationsverordnung",
@@ -39909,7 +39909,7 @@
    "id": "mandate-stanzo-2026-73-konto-depot",
    "tier": "nicht-pruefbar",
    "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
-   "versionId": "2026-12-17",
+   "versionId": "2027-01-01",
    "norm": "StAnzO. 2026 Nr. 73",
    "provision": "Nummer 1 Absatz 1",
    "instrument": "errichtungsakt",
@@ -39921,7 +39921,7 @@
    "deadlineDate": "2026-12-30",
    "validFrom": "2026-12-17",
    "trigger": "Geltung ab 17. Dezember 2026",
-   "asOf": "2026-12-16",
+   "asOf": "2027-01-01",
    "status": "nicht-pruefbar",
    "sourceRefs": [
     {
@@ -39933,13 +39933,13 @@
    "evidence": [
     "source-stanzo-2026-73"
    ],
-   "note": "Interne Einrichtungsschritte; ein mittelbarer Beleg wäre erst der Vermögensbericht nach § 8 VersFOG."
+   "note": "Die ab 1. Januar 2027 geltende Fassung verlangt den getrennten Nachweis der Versorgungspauschalen und ihrer Erträge gegenüber dem Altvermögen. Die Einrichtung ist gesondert zu prüfen, etwa anhand des Vermögensberichts nach § 8 VersFOG."
   },
   {
    "id": "mandate-stanzo-2026-73-pruefung-wirtschaftsplan",
    "tier": "fristgebunden",
    "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
-   "versionId": "2026-12-17",
+   "versionId": "2027-01-01",
    "norm": "StAnzO. 2026 Nr. 73",
    "provision": "Nummer 4 Absatz 2",
    "instrument": "verwaltungsvorschrift",
@@ -39951,7 +39951,7 @@
    "deadlineDate": "2027-03-22",
    "validFrom": "2026-12-17",
    "trigger": "Inkrafttreten am 22. Dezember 2026",
-   "asOf": "2026-12-31",
+   "asOf": "2027-01-01",
    "status": "offen",
    "sourceRefs": [
     {
@@ -39981,7 +39981,7 @@
    "id": "mandate-stanzo-2026-73-berichte",
    "tier": "nicht-pruefbar",
    "normSlug": "anlagerichtlinien-versorgungsfonds-ost",
-   "versionId": "2026-12-17",
+   "versionId": "2027-01-01",
    "norm": "StAnzO. 2026 Nr. 73",
    "provision": "Nummer 4 Absatz 1",
    "instrument": "bericht",
@@ -39993,7 +39993,7 @@
    "deadlineDate": "",
    "validFrom": "2026-12-17",
    "trigger": "Führung von Konto und Depot",
-   "asOf": "2026-12-16",
+   "asOf": "2027-01-01",
    "status": "nicht-pruefbar",
    "sourceRefs": [
     {
@@ -43023,6 +43023,180 @@
     "StAnzO. 2026 Nr. 106 S. 2–6"
    ],
    "note": "Die Kontaktstellen koordinieren. Sie binden keine Haushaltsmittel und vertreten das andere Land nicht."
+  },
+  {
+   "id": "mandate-stanzo-2026-107-texte",
+   "tier": "vollzug",
+   "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 107",
+   "provision": "Ziffern I, II, VI und VII Nr. 1 und 4",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Freigabestellen der vier Geschäftsbereiche",
+   "subject": "Neue und neu aufgelegte Texte sowie täglich wechselnde Angebote vor der Ausgabe prüfen und Abweichungen unverzüglich berichtigen.",
+   "obligation": "muss",
+   "deadline": null,
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2027-01-01",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-107",
+     "locator": "Ziffern I, II, VI und VII Nr. 1 und 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 107 S. 2–19"
+   ],
+   "note": "Gilt auch für vorbereitete Speisepläne. Wortwahl der Bürger:innen bleibt frei. Abweichende Bezeichnungen allein rechtfertigen keine Vernichtung von Lebensmitteln."
+  },
+  {
+   "id": "mandate-stanzo-2026-107-aufsicht",
+   "tier": "vollzug",
+   "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 107",
+   "provision": "Ziffer I Nr. 4",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Zuständige Aufsichtsbehörden",
+   "subject": "Anwendung im Umfang fachlicher Weisungsrechte anordnen.",
+   "obligation": "muss",
+   "deadline": null,
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2027-01-01",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-107",
+     "locator": "Ziffer I Nr. 4",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 107 S. 2–19"
+   ],
+   "note": "Rechtsaufsicht genügt nicht. Bei Selbstverwaltung gilt eine Empfehlung."
+  },
+  {
+   "id": "mandate-stanzo-2026-107-unternehmen",
+   "tier": "vollzug",
+   "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 107",
+   "provision": "Ziffer V Nr. 1 bis 3",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Beteiligungsführung und zuständiges Mitglied des Staatsrates",
+   "subject": "Beschlüsse im Rahmen der Beteiligungsrechte herbeiführen, mittelbar über die unmittelbar beteiligte Gesellschaft. Sonst Antrag stellen.",
+   "obligation": "muss",
+   "deadline": null,
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2027-01-01",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-107",
+     "locator": "Ziffer V Nr. 1 bis 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 107 S. 2–19"
+   ],
+   "note": "Bei HO im Einvernehmen mit Finanzen auch die Rechte gegenüber HO Gastronomie erfassen. Bei Franchise gelten die vertraglichen Befugnisse. Keine Organbeschlüsse belegt."
+  },
+  {
+   "id": "mandate-stanzo-2026-107-beschaffung",
+   "tier": "vollzug",
+   "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 107",
+   "provision": "Ziffer V Nr. 4 und 5",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Beschaffungsstellen",
+   "subject": "Eigenschaften herstellerneutral beschreiben und die Vorgaben bei einschlägigen neuen Aufträgen verhältnismäßig einbeziehen.",
+   "obligation": "muss",
+   "deadline": null,
+   "deadlineDate": null,
+   "validFrom": "2027-01-01",
+   "asOf": "2027-01-01",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-107",
+     "locator": "Ziffer V Nr. 4 und 5",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 107 S. 2–19"
+   ],
+   "note": "Keine Änderung bestehender Verträge und kein Ausschluss allein wegen der Wortwahl."
+  },
+  {
+   "id": "mandate-stanzo-2026-107-vorlagen",
+   "tier": "fristgebunden",
+   "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 107",
+   "provision": "Ziffer VII Nr. 2",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Verantwortliche Stellen der vier Geschäftsbereiche",
+   "subject": "Digitale Vorlagen, Eingabemasken und Warenstammdaten umstellen.",
+   "obligation": "muss",
+   "deadline": "Bis 31. Januar 2027",
+   "deadlineDate": "2027-01-31",
+   "validFrom": "2027-01-01",
+   "asOf": "2027-01-01",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-107",
+     "locator": "Ziffer VII Nr. 2",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 107 S. 2–19"
+   ],
+   "note": "Bis dahin richtige Bezeichnung vor jeder Ausgabe von Hand einsetzen."
+  },
+  {
+   "id": "mandate-stanzo-2026-107-schilder",
+   "tier": "fristgebunden",
+   "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+   "versionId": "2027-01-01",
+   "norm": "StAnzO. 2026 Nr. 107",
+   "provision": "Ziffer VII Nr. 3",
+   "instrument": "vollzug",
+   "instrumentLabel": "Vollzug",
+   "addressee": "Verantwortliche Stellen der vier Geschäftsbereiche",
+   "subject": "Vorhandene dauerhafte Schilder und Druckbestände anpassen.",
+   "obligation": "muss",
+   "deadline": "Bis 30. Juni 2027",
+   "deadlineDate": "2027-06-30",
+   "validFrom": "2027-01-01",
+   "asOf": "2027-01-01",
+   "status": "offen",
+   "sourceRefs": [
+    {
+     "sourceId": "source-stanzo-2026-107",
+     "locator": "Ziffer VII Nr. 3",
+     "role": "primary"
+    }
+   ],
+   "evidence": [
+    "StAnzO. 2026 Nr. 107 S. 2–19"
+   ],
+   "note": "Bis dahin genügt ein lesbarer Berichtigungsaufkleber. Archivbestände und abgeschlossene Akten bleiben unverändert."
   }
  ],
  "baselineAsOf": "2026-09-12",
@@ -43031,7 +43205,6 @@
   "errichtung-handelsorganisation-ost/2026-10-15": "1604a42921e2a43ed47cf5963957206013362245fe561fbb9f7a560e63bdb907",
   "rohstoffwirtschafts-neuordnungsgesetz/2026-10-15": "42c737889e666d0150a2a00f007e5b92814c8f195815789bea9a1440642f5fe2",
   "ostdeutsches-rohstoffwerkegesetz/2026-10-15": "2df0a63ef113df616dbc74da7179723c1c3ff7bcd40219906ade200fc9c928c8",
-  "ostdeutsches-teilhabegesetz/2026-10-15": "44b4d828af08f1706f3a414b57761cb87f53b1b255b5930162a57d12ed1071bc",
   "polizeiausbildungsreformgesetz/2027-01-01": "5a1b3dc836f8e8635eba891604ef9d9733d5efa56ae378947fafe14b1fb8cdc9",
   "polizeidigitalisierungsgesetz/2027-01-01": "6f857190271928000959c8c2281a7e280a63d3e6b01208b5eabb53076a66cf5b",
   "staatsschutzamt-errichtungsgesetz/2027-01-01": "47bb9be1f113172100d2ffd59e098dca5e812fa09a8a12ae136b0a44c2ad5ffb",
@@ -43079,7 +43252,6 @@
   "foerderaufruf-gewerbehoefe-2027/2027-02-01": "027615162333c1660a6965a832f151c6b24137ededdd935c24c965fa10ffa579",
   "satzung-landesenergiewerke-ost/2026-12-17": "bbce82df8f9ac952aa16b7d2a41ee34eb7cc605b370a657cc9dfa80347c50716",
   "leitlinie-windenergieausbau-landesenergiewerke/2026-12-17": "69c44ccf69d822afcb082d5126f8d37f739f9983042a85e7f27ac1d8cb5b0896",
-  "anlagerichtlinien-versorgungsfonds-ost/2026-12-17": "83aa87ff38fd350212132d3bf79542334ec3291a8d1aa4b435e3647f9ef7a481",
   "bekanntmachung-kostenfreiheit-kita-und-schule/2026-12-16": "f633c920f84de1e809cf30b418c9734a8b54dfdbdb2d327984138d1c8f52e10c",
   "vwv-ausstattung-volkspolizei/2026-12-17": "4be31351d4044c86cc46d8c4e883ea3e746bfc3e22f983325e715c110e574f5d",
   "vwv-einsatzstatistik/2026-12-17": "25c77eac994eaedcfc15536c2e401a7ddc9ca930e1359b1f0ecc77cabfc9e179",
@@ -43092,7 +43264,6 @@
   "wahlerlass-2027/2026-12-17": "602772300774bedb48313a3e7f6ee210873e414e502820e89043e1b6792c1672",
   "landesenergiewerke-gesetz/2026-12-15": "b2b887352fa70b6c5779c2fd7ade9ee526ab7d7c6023926882dd678912c25eac",
   "ostdeutsche-bezirksordnung/2026-10-01": "6e5d07fa9c668e06c8122571b345ed65bc91113471f926955302a8e8dd97187f",
-  "staatsverfassung-des-freistaates-ostdeutschland/2026-09-12": "8d998d94750380cc021e2b8afc31d4bc7877aaac8f06fb17cd0b0a11c8074ffc",
   "ostdeutsches-kreis-und-bezirksneuordnungsgesetz/2026-07-21": "f99d3bb9b0a61d7200b425cf5c820a36cd81139de8a75dd82fc0cde1184b6b94",
   "energie-und-waermevergesellschaftungs-paketgesetz/2026-07-21": "86383709c03674654a52f48e455f4921cbcf923e3b60c3e9817ae167e76c8c90",
   "gesetz-zur-einfuhrung-besonderer-regelungen-fur-die-bundesha-1fmrybb/2026-03-23": "71c8fe84b27d3e0a3c314cb7aa7bb0a9cdbd03dc12d1462eab6398f8f6bb5cd3",
@@ -43124,6 +43295,10 @@
   "aenderung-anlagerichtlinien-versorgungsfonds-ost/2027-01-01": "573ab3018cb8394b7b49a9f2062926ead453a4b729db5ffee6db41ee29e938ce",
   "frl-humanitaere-hilfe-kuba/2027-01-01": "cc644646c8419a7283a0e66ed4449fe7e2d67f570ab0ac3fa6abbe5e2f531e48",
   "frl-partnerschaften-kuba/2027-01-01": "4694d5b0e9a188793fd352ab04bf5c239b16f71adbaeb1178614951105973ff7",
-  "richtlinie-kuba-stipendium/2027-01-01": "bffe7340b9dafc40585a4b3297e9791f10bd1f92696f619e780ece367e3e8e93"
+  "richtlinie-kuba-stipendium/2027-01-01": "bffe7340b9dafc40585a4b3297e9791f10bd1f92696f619e780ece367e3e8e93",
+  "ostdeutsches-teilhabegesetz/2027-01-01": "0d3d5a720c8553b626bbf064040a91b0e20d9906f1dd60f8010fe50f28ea51c0",
+  "anlagerichtlinien-versorgungsfonds-ost/2027-01-01": "ec5962699e924ddeee2cae8950b75e6289b6077a18d24d384229eea86134147e",
+  "staatsverfassung-des-freistaates-ostdeutschland/2027-01-01": "63e8a490a060865d5761efffba9db36d8fd2fb104e5ec2f91d8d9dc90f523351",
+  "vwv-ostdeutscher-sprachgebrauch/2027-01-01": "eb8148a9b314f16e2aa3f8a8fe634dc72324512f80d8a77a312affa4239e6bb9"
  }
 }

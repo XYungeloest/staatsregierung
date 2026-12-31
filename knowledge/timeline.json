@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "events": [
     {
       "id": "event-off-holdings-succession-2026",
@@ -2100,7 +2100,7 @@
       "summary": "Staatsregierung und Landtag werden nach den Übergangsvorschriften als Staatsrat und Volkskammer fortgeführt; Dr. Karl Honecker wird erster Staatspräsident.",
       "sourceRefs": [
         {
-          "sourceId": "source-constitution-current",
+          "sourceId": "source-constitution-2026-09-12",
           "locator": "Artikel 121a",
           "role": "primary"
         },
@@ -7556,6 +7556,64 @@
         "Laufzeit vorbehaltlich Kündigung bis Ende 2027. § 8 Absatz 2 erhält Abwicklung, Nachweise, Prüfung, Rückabwicklung und Vertraulichkeit."
       ],
       "normRefs": []
+    },
+    {
+      "id": "event-stanzo-2026-107",
+      "title": "Veröffentlichung der VwV Ostdeutscher Sprachgebrauch",
+      "status": "confirmed-primary",
+      "date": "2026-12-31",
+      "asOf": "2027-01-01",
+      "summary": "Die vier Mitglieder des Staatsrates erlassen für ihre Geschäftsbereiche die gemeinsame Verwaltungsvorschrift. PM 19 erläutert die Bezeichnungen an Beispielen aus der Kantine.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-107",
+          "locator": "S. 2–19",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-pm-31122026-19",
+          "locator": "S. 1",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-ostdeutscher-sprachgebrauch",
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Verwaltung"
+      ],
+      "notes": [],
+      "normRefs": []
+    },
+    {
+      "id": "event-sprachgebrauch-2027",
+      "title": "Verbindliche Bezeichnungen in der Landesverwaltung",
+      "status": "confirmed-primary",
+      "date": "2027-01-01",
+      "asOf": "2027-01-01",
+      "summary": "Die Vorschrift gilt ab dem Tag nach ihrer Veröffentlichung. Für die Umstellung des Bestands gelten gesonderte Fristen.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2026-107",
+          "locator": "Ziffer VII",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "state-ostdeutscher-sprachgebrauch",
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Verwaltung"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "vwv-ostdeutscher-sprachgebrauch",
+          "versionId": "2027-01-01"
+        }
+      ]
     }
   ]
 }

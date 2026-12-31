@@ -118,7 +118,7 @@ export async function suggestions(request: APIRequestContext): Promise<Suggestio
   });
 }
 
-export async function publicationIndex(request: APIRequestContext): Promise<{ latestPublication: { slug: string; date: string; publication: string; year: number; issue: string; label: string } | null; publications: Array<{ slug: string; date: string; label: string; aliases: string[]; issue: string; publication: string; entries: Array<{ normSlug?: string }> }> }> {
+export async function publicationIndex(request: APIRequestContext): Promise<{ latestPublication: { slug: string; date: string; publication: string; year: number; issue: string; label: string } | null; publications: Array<{ slug: string; date: string; label: string; aliases: string[]; issue: string; publication: string; entries: Array<{ normSlug?: string; textSections?: { id: string }[] }> }> }> {
   return withWorkerRecovery(request, async () => {
     const response = await request.get(lawUrl('/verkuendungen/index.json'));
     expect(response.ok()).toBe(true);
@@ -133,8 +133,12 @@ export async function currentDocuments(request: APIRequestContext, query = ''): 
 }
 
 /** Norm mit mindestens zwei gespeicherten Fassungen, darunter eine geltende und eine historische. */
-export async function multiVersionNorm(request: APIRequestContext, { oldestHistorical = false }: { oldestHistorical?: boolean } = {}): Promise<{ slug: string; current: ApiDocument; historical: ApiDocument }> {
-  const payload = await searchApi(request, '?versionScope=all&includeAmendments=1');
+export async function multiVersionNorm(request: APIRequestContext, {
+  oldestHistorical = false, withUnits = false,
+}: { oldestHistorical?: boolean; withUnits?: boolean } = {}): Promise<{ slug: string; current: ApiDocument; historical: ApiDocument }> {
+  // Auch eine Richtlinie mit reiner Listengliederung kann die jüngste Folgefassung
+  // sein. Für Werkzeuge an Paragraphen und Artikeln gezielt ein Gesetz auswählen.
+  const payload = await searchApi(request, '?versionScope=all&includeAmendments=1' + (withUnits ? '&type=gesetz' : ''));
   for (const hit of payload.hits) {
     // Die weiteren passenden Fassungen einer Vorschrift stehen am Treffer selbst.
     const versions = [{ versionId: hit.versionId, versionKind: hit.versionKind, validFrom: hit.validFrom, validTo: hit.validTo, url: hit.url }, ...hit.otherVersions];

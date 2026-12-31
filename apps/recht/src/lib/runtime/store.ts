@@ -1601,7 +1601,8 @@ export function createFileNormStore(sources: FileStoreSources): NormStore {
       return { filters: buildFilterOptions(norms), documentCount: norms.reduce((sum, record) => sum + record.versions.length, 0) };
     },
     async listSearchPublications() {
-      return buildSearchPublications((await context()).publications);
+      const { publications, topics } = await context();
+      return buildSearchPublications(publications, topics);
     },
     async getNorm(slug, bodies = 'current') {
       const record = await find(slug);
