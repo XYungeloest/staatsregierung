@@ -2,6 +2,9 @@ import { expect, test, type APIRequestContext, type Locator, type Page } from '@
 
 import type { PortalSearchPayload } from '../apps/portal/src/lib/search-index.ts';
 import { loadAllVerkuendungen } from '../packages/shared/src/lib/norms/publications.ts';
+import { loadNormMeta } from '../packages/shared/src/lib/norms/loader.ts';
+import { toDisplayText } from '../packages/shared/src/lib/norms/presentation.ts';
+import { buildFixtureNorms } from './helpers/fixture-corpus.ts';
 import { getNormTitleBlock } from '../packages/shared/src/lib/norms/display.ts';
 import { loadPressReleases, loadTopics } from '../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { formatTopicStatus } from '../packages/shared/src/lib/portal/presentation.ts';
@@ -319,6 +322,60 @@ siteTest(['portal'])('externe Statistik und Kartenkacheln starten erst nach Frei
   await expect(page.locator('[data-kreisreform-map]')).toBeVisible();
   await expect.poll(() => requests.some((url) => url.includes('tile.openstreetmap.org'))).toBe(true);
   await expect(page.locator('[data-layer-toggle="neueKreise"]')).toBeEnabled();
+});
+
+for (const fallback of [false, true]) {
+  siteTest(['portal'])(`Einstieg bei 320 Pixeln mit ${fallback ? 'Ersatzschrift' : 'Webschrift'} lässt die ganze Suche frei`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 660 });
+    if (fallback) await page.route(/\.woff2?(?:\?|$)/u, (route) => route.abort());
+    await page.goto('/');
+    // Erst messen. Auch focus() oder click() würden die Seite zur Suche scrollen.
+    const controls = await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return ['#home-portal-search', '.home-hero-search__control button'].map((selector) => {
+        const element = document.querySelector(selector)!;
+        const { top, bottom, left, right } = element.getBoundingClientRect();
+        const free = [left + 6, right - 6].every((x) =>
+          [top + 6, bottom - 6].every((y) => element.contains(document.elementFromPoint(x, y))));
+        return { selector, top, bottom, left, right, free, scrollY, height: visualViewport?.height ?? innerHeight };
+      });
+    });
+    for (const rect of controls) {
+      expect(rect, rect.selector).toMatchObject({ scrollY: 0, free: true });
+      expect(Math.min(rect.top, rect.left)).toBeGreaterThanOrEqual(0);
+      expect(rect.bottom).toBeLessThanOrEqual(rect.height);
+      expect(rect.right).toBeLessThanOrEqual(320);
+    }
+    const input = page.locator('#home-portal-search');
+    await input.click();
+    await expect(input).toBeFocused();
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await expect(page.locator('.home-hero__credit')).toBeVisible();
+    await input.click();
+    await expect(page.locator('.home-hero-search__control button')).toBeEnabled();
+    expect(await page.evaluate(() => {
+      const field = document.querySelector('.home-hero-search__control')!.getBoundingClientRect();
+      const credit = document.querySelector('.home-hero__credit')!.getBoundingClientRect();
+      return field.bottom <= credit.top && document.documentElement.scrollWidth <= innerWidth;
+    })).toBe(true);
+  });
+}
+
+siteTest(['law'])('Die Vorschriftendaten geben den Datierungshinweis der jeweiligen Norm wieder', async ({ page, request }) => {
+  const { publications } = await publicationIndex(request);
+  const slugs = new Set(publications.flatMap((issue) => issue.entries.map((entry) => entry.normSlug)));
+  const fixture = process.env.OSTRECHT_D1_FIXTURE ? buildFixtureNorms() : undefined;
+  let checked = 0;
+  for (const slug of slugs) {
+    if (!slug) continue;
+    const meta = fixture ? fixture.find((norm) => norm.meta.slug === slug)?.meta : await loadNormMeta(slug);
+    if (!meta?.dateNote) continue;
+    await page.goto(lawUrl(`/norm/${slug}/daten/`));
+    await expect(page.locator('#vorschriftendaten dt:text-is("Datierungshinweis") + dd')).toHaveText(toDisplayText(meta.dateNote));
+    if (++checked === 3) break;
+  }
+  expect(checked).toBeGreaterThan(0);
 });
 
 siteTest(['portal'])('Schmale Köpfe lassen Landesnamen und Suche auch vor der Datenschutzwahl frei', async ({ page }) => {

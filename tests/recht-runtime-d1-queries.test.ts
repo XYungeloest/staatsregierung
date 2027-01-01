@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import test from 'node:test';
 
+import { buildFtsMatch, type SearchQueryPlan } from '@ostrecht/recht-search/search-query.ts';
 import { createD1NormStore } from '../apps/recht/src/lib/runtime/store.ts';
 import type { D1Database, D1PreparedStatement, D1Result } from '../apps/recht/src/lib/runtime/d1-types.ts';
 
@@ -17,9 +18,10 @@ interface LoggedQuery {
   params: unknown[];
 }
 
-function recordingDatabase(rows: Record<string, unknown[]> = {}): { db: D1Database; log: LoggedQuery[] } {
+function recordingDatabase(rows: Record<string, unknown[]> = {}, sqlite?: DatabaseSync): { db: D1Database; log: LoggedQuery[] } {
   const log: LoggedQuery[] = [];
-  const resultsFor = (sql: string): unknown[] => {
+  const resultsFor = (sql: string, params: unknown[]): unknown[] => {
+    if (sqlite) return sqlite.prepare(sql).all(...params as SQLInputValue[]);
     for (const [needle, value] of Object.entries(rows)) if (sql.includes(needle)) return value;
     return [];
   };
@@ -33,11 +35,11 @@ function recordingDatabase(rows: Record<string, unknown[]> = {}): { db: D1Databa
         },
         async first<T>() {
           log.push({ sql, params: [...params] });
-          return (resultsFor(sql)[0] as T) ?? null;
+          return (resultsFor(sql, params)[0] as T) ?? null;
         },
         async all<T>(): Promise<D1Result<T>> {
           log.push({ sql, params: [...params] });
-          return { results: resultsFor(sql) as T[], success: true };
+          return { results: resultsFor(sql, params) as T[], success: true };
         },
         async run() {
           log.push({ sql, params: [...params] });
@@ -146,6 +148,63 @@ test('Grundmenge der Suche: übernommene Änderungsvorschriften bleiben draußen
   assert.match(page.sql, /OR n\.slug IN \(\?\)\)/u);
   assert.ok(page.params.includes('OstTestG'));
   assert.match(page.sql, /AND n\.slug NOT IN \(\?\)/u, 'die vorangestellten Direkttreffer zählen nicht doppelt');
+});
+
+test('Volltextauswahl teilt die Normschnittmenge mit Zählung und Facetten, auch über getrennte Absätze', async () => {
+  const sql = new DatabaseSync(':memory:');
+  try {
+    sql.exec(`
+      CREATE TABLE law_norms(id TEXT PRIMARY KEY, slug TEXT, sort_title TEXT, sort_word TEXT, type TEXT,
+        origin_kind TEXT, status TEXT, responsible_ministry TEXT, is_amendment INTEGER, last_change_date TEXT,
+        current_valid_from TEXT, publication_date TEXT, abbr TEXT, title TEXT, short_title TEXT);
+      CREATE TABLE law_versions(norm_id TEXT, publication_source TEXT, publication_year TEXT, temporal_kind TEXT);
+      CREATE TABLE law_norm_subjects(norm_id TEXT, subject TEXT);
+      CREATE VIRTUAL TABLE law_search USING fts5(norm_id UNINDEXED, version_id UNINDEXED, provision_path UNINDEXED,
+        anchor UNINDEXED, block_type UNINDEXED, references_json UNINDEXED, slug UNINDEXED,
+        title, short_title, abbr, label, heading, body);
+      CREATE VIEW law_search_units AS SELECT rowid AS id, norm_id, block_type FROM law_search;
+    `);
+    const add = (id: string, type: string, ...texts: string[]) => {
+      sql.prepare('INSERT INTO law_norms(id, slug, sort_title, type, is_amendment) VALUES (?, ?, ?, ?, 0)').run(id, id, id, type);
+      sql.prepare("INSERT INTO law_versions(norm_id, temporal_kind) VALUES (?, 'current')").run(id);
+      for (const [i, body] of texts.entries()) {
+        sql.prepare('INSERT INTO law_search(norm_id, slug, block_type, body) VALUES (?, ?, ?, ?)').run(id, id, i ? 'text' : 'metadata', body);
+      }
+    };
+    add('geteilt', 'gesetz', 'Wälder mit Wegen', 'und Brücken');
+    add('zusammen', 'verordnung', 'Wälder mit Wegen und Brücken');
+    add('unvollständig', 'gesetz', 'Wälder Wege Brücken');
+    const { db, log } = recordingDatabase({}, sql);
+    const store = createD1NormStore(db);
+    const queryFor = (scope: 'all' | 'metadata', phrases: string[] = []) => {
+      const plan: SearchQueryPlan = {
+        tokenGroups: ['walder', 'mit', 'wegen', 'und', 'brucken'].map((term) => ({ variants: [term], prefix: true })),
+        phrases, excludeTokens: [], references: [], identityValues: [], scope,
+        sort: 'relevance', freeText: true, hasPublicationReference: false,
+      };
+      return { plan, match: buildFtsMatch(plan), limit: 1, offset: 0, includeAmendments: true };
+    };
+    const q = queryFor('all');
+    assert.deepEqual(await store.searchCandidates(q), { slugs: ['zusammen'], total: 2 });
+    assert.deepEqual(await store.searchCandidates({ ...q, offset: 1 }), { slugs: ['geteilt'], total: 2 });
+    const filtered = { ...q, types: ['gesetz'] };
+    assert.deepEqual(await store.searchCandidates(filtered), { slugs: ['geteilt'], total: 1 });
+    assert.deepEqual((await store.countSearchFacets(filtered)).type, { gesetz: 1, verordnung: 1 });
+    assert.equal(log.filter(({ sql }) => sql.includes(' INTERSECT ')).length, 1);
+    assert.deepEqual(await store.searchCandidates(queryFor('metadata')), { slugs: ['zusammen'], total: 1 });
+    assert.deepEqual(await store.searchCandidates(queryFor('all', ['Wegen und'])), { slugs: ['zusammen'], total: 1 });
+    assert.deepEqual(await store.searchCandidates(queryFor('all', ['und Wegen'])), { slugs: [], total: 0 });
+    for (let i = 0; i < 300; i++) add('weiter-' + i, 'gesetz', 'Wälder mit Wegen und Brücken');
+    const broad = queryFor('all');
+    const last = await store.searchCandidates({ ...broad, offset: 301 });
+    assert.equal(last.total, 302);
+    assert.equal(last.slugs.length, 1);
+    assert.deepEqual((await store.countSearchFacets(broad)).type, { gesetz: 301, verordnung: 1 });
+    sql.exec('DROP TABLE law_search');
+    await assert.rejects(store.searchCandidates(queryFor('all')), /no such table/u);
+  } finally {
+    sql.close();
+  }
 });
 
 test('Suchplan wird zu SQL: Begriffe dokumentweit mit UND, Ausschluss als NOT IN, Bezüge über json_extract', async () => {

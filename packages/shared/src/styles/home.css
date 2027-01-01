@@ -1261,9 +1261,22 @@
 @media screen {
   .home-hero--search .home-hero__inner { padding-block: 1.5rem 2.75rem; }
   .home-hero--search .home-hero-search { margin-block-start: .875rem; }
-  @container (max-width: 21rem) {
+  @container (max-width: 22rem) {
     .home-hero--search .home-hero__inner { padding-top: .75rem; }
     .home-hero--search .home-hero-search { margin-block-start: .5rem; }
+  }
+  @container (width < 20rem) {
+    /* Bei großer Schrift kann der Bildnachweis mehrere Zeilen beanspruchen. */
+    .home-hero .home-hero__inner { padding-bottom: .75rem; }
+    .home-hero__credit {
+      position: relative;
+      inset: auto;
+      display: block;
+      width: fit-content;
+      max-width: calc(100% - 1rem);
+      margin: 0 .5rem .5rem auto;
+      overflow-wrap: anywhere;
+    }
   }
   @media (min-width: 64rem) {
     .home-hero--search .home-hero__inner { padding-block: 1.75rem 2.5rem; }

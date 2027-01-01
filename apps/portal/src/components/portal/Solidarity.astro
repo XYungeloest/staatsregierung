@@ -50,9 +50,15 @@ const lastSpace = headline.lastIndexOf(' ') + 1;
         <a href={topic}>{headline.slice(0, lastSpace)}<span class="with-arrow">{headline.slice(lastSpace)}<PortalIcon name="arrow" /></span></a>
       ) : band.title}</h1>
       {(home || !agreement) && <p class="solidarity__intro">{agreement?.intro ?? band.intro}</p>}
-      <div class="solidarity__actions">
-        {declaration && <a class="solidarity__primary" href={declaration}>Gemeinsame Erklärung lesen</a>}
-        <a class:list={{ solidarity__primary: !declaration }} href={home ? `${topic}#helfen` : '#helfen'}>Wie Sie helfen können</a>
+      <div class:list={['solidarity__actions', home && declaration && 'solidarity__actions--pair']}>
+        {declaration && <a class="solidarity__primary" href={declaration}>
+          <span class="action-full">Gemeinsame Erklärung lesen</span>
+          {home && <span class="action-short">Erklärung lesen</span>}
+        </a>}
+        <a class:list={{ solidarity__primary: !declaration }} href={home ? `${topic}#helfen` : '#helfen'}>
+          <span class="action-full">Wie Sie helfen können</span>
+          {home && declaration && <span class="action-short">So helfen Sie</span>}
+        </a>
         {!declaration && <>
           <a href={`${letter}#deutsch`}>Offenen Brief lesen</a>
           <a href={`${letter}#espanol`} lang="es">Carta abierta en español</a>
@@ -152,8 +158,20 @@ const lastSpace = headline.lastIndexOf(' ') + 1;
     .solidarity__inner { gap: .5rem; padding-block: .875rem; }
     .solidarity__intro { line-height: 1.4; }
   }
-  @container (max-width: 21rem) {
+  .action-short { display: none; }
+  @container (max-width: 22rem) {
     .solidarity:not(.solidarity--compact) .solidarity__inner { gap: .375rem; padding-block: .625rem; }
+    .solidarity__actions--pair { gap: .5rem; }
+    .solidarity__actions--pair a {
+      flex: 1 1 7em;
+      padding: .25rem;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .solidarity__actions--pair .solidarity__primary { flex: 1.3 1 9.1em; }
+    .solidarity__actions--pair .action-full { display: none; }
+    .solidarity__actions--pair .action-short { display: inline; }
   }
   @media print {
     .solidarity-bar, .solidarity__actions, .solidarity img, .solidarity__date, .with-arrow :global(svg),

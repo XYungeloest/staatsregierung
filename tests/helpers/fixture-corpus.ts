@@ -168,6 +168,7 @@ export function buildFixtureNorms(): NormRecord[] {
       meta: {
         title: 'Ostdeutsches Zukunftsgesetz', shortTitle: 'Zukunftsgesetz', abbr: 'OstZukG', type: 'gesetz', status: 'future-effective',
         subjects: ['Gewerbe- und Berufsrecht'], keywords: ['OstZukG'], initialCitation: 'Gesetz vom 2. September 2026 (OGVBl. 2026 Nr. 70 S. 5)',
+        dateNote: 'Die Antragsfrist beginnt erst im Jahr nach dem Inkrafttreten.',
         summary: 'Tritt erst nach dem Stichtag in Kraft und regelt künftige Förderungen.', enactingBody: 'Landtag des Freistaates Ostdeutschland', documentDate: '2026-09-02', publicationDate: '2026-09-02', effectiveDate: '2099-01-01',
         sourceReferences: [htmlSource('OGVBl. 2026 Nr. 70.html')],
       },
