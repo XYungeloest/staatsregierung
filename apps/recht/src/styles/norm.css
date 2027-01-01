@@ -104,6 +104,8 @@
 }
 
 .norm-page-header__feedback {
+  min-height: 1.6em;
+  text-align: right;
   margin-top: var(--space-1);
 }
 
@@ -452,8 +454,41 @@
 }
 
 .norm-unit__feedback {
+  display: inline-block;
+  width: 8em;
+  min-height: 2.4em;
+  line-height: 1.2;
+  text-align: right;
   color: var(--text-secondary);
 }
+.norm-unit__tools { max-width: 100%; align-items: center; }
+@media (max-width: 47.99rem) {
+  .norm-unit__feedback { order: 1; text-align: left; }
+}
+.norm-facts dd > .r-feedback { display: block; min-height: 1.6em; }
+.norm-tools-help { display: none; }
+@media screen and (any-pointer: coarse) {
+  .norm-tools-help { display: block; font-size: var(--fs-caption); }
+  .norm-tools-help summary { color: var(--text-link); cursor: pointer; padding-block: .65rem; }
+  .norm-unit__tools :is(a, button) { display: inline-grid; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+}
+.unit-hint {
+  position: fixed;
+  z-index: 80;
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding-block: .35rem;
+  font: normal var(--fs-caption)/1.4 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.unit-hint > span {
+  display: block;
+  padding: .45rem .7rem;
+  background: var(--surface-band);
+  color: white;
+  border-radius: .2rem;
+  border: 1px solid transparent;
+}
+@media print { .unit-hint { display: none; } }
 
 .legacy-anchor {
   display: block;
@@ -1152,12 +1187,7 @@ a.norm-timeline__date:hover {
     grid-column: 1 / -1;
   }
 
-  /* Die Rückmeldung zum Kopieren bleibt als Live-Region im Baum, nimmt leer aber keinen Platz. */
-  .norm-page-header__feedback:empty {
-    height: 0;
-    margin: 0;
-    overflow: hidden;
-  }
+
 }
 
 /* Änderungen am Ort der Änderung (E36): Textzeichen in der Kopfzeile der Einheit, verlinkt auf den

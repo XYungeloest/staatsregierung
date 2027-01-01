@@ -38,6 +38,22 @@ function feedbackFor(button: HTMLElement): HTMLElement | null {
   return group?.querySelector<HTMLElement>('[data-copy-feedback]') ?? button.parentElement?.querySelector<HTMLElement>('[data-copy-feedback]') ?? null;
 }
 
+// Die letzte bewusste Aktion gewinnt, auch wenn die Zwischenablage später antwortet.
+let lastFeedback: HTMLElement | null = null;
+let copyAttempt = 0;
+let clearMessage: number | undefined;
+function dismissCopy() {
+  window.clearTimeout(clearMessage);
+  if (lastFeedback) {
+    lastFeedback.textContent = '';
+    delete lastFeedback.dataset.copyState;
+    lastFeedback = null;
+  }
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') dismissCopy();
+});
+
 async function copy(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
@@ -56,6 +72,8 @@ document.addEventListener('click', async (event) => {
     event.preventDefault();
     if (button.dataset.copyUrl) window.history.replaceState(null, '', `#${button.dataset.copyUrl}`);
   }
+  dismissCopy();
+  const attempt = ++copyAttempt;
   const feedback = feedbackFor(button);
   let text = '';
   let done = '';
@@ -66,7 +84,7 @@ document.addEventListener('click', async (event) => {
     url.hash = button.dataset.copyUrl ?? '';
     text = url.toString();
     done = button.dataset.copyDone ?? 'Link wurde kopiert.';
-    failed = 'Der Link kann aus der Adresszeile kopiert werden.';
+    failed = button instanceof HTMLAnchorElement ? 'Aus Adresszeile kopieren.' : 'Der Link kann aus der Adresszeile kopiert werden.';
   } else {
     const sourceId = button.dataset.copyText;
     const source = sourceId ? document.getElementById(sourceId) : null;
@@ -75,7 +93,11 @@ document.addEventListener('click', async (event) => {
     failed = 'Kann aus der Seite kopiert werden.';
   }
   const ok = text ? await copy(text) : false;
-  if (feedback) feedback.textContent = ok ? done : failed;
+  if (attempt !== copyAttempt || !feedback || !feedback.isConnected) return;
+  lastFeedback = feedback;
+  feedback.dataset.copyState = ok ? 'success' : 'error';
+  feedback.textContent = ok ? done : failed;
+  clearMessage = window.setTimeout(dismissCopy, ok ? 3500 : 10000);
 });
 
 import './sheets.ts';

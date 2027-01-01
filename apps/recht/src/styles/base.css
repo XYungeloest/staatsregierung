@@ -697,6 +697,25 @@ input[type='search'].r-input {
   min-height: 1.2em;
 }
 
+.r-feedback[data-copy-state="success"] {
+  color: var(--text-link);
+  font-weight: 600;
+}
+.r-feedback[data-copy-state="success"]::before {
+  content: '';
+  display: inline-block;
+  margin-right: .55em;
+  width: .45em;
+  height: .85em;
+  border: solid currentColor;
+  border-width: 0 .15em .15em 0;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r-feedback[data-copy-state="success"]::before { animation: confirm-copy 155ms ease-out; }
+  @keyframes confirm-copy { from { opacity: 0; transform: translateY(2px) rotate(45deg); } }
+}
+
 /* Rahmenkasten (sparsam: Seitenspaltenblöcke) */
 .r-box {
   border: var(--line) solid var(--border-default);

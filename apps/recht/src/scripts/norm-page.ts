@@ -3,6 +3,8 @@
  * aktuellen Stelle in der Seitenspalte, mobile Übersicht, Einzeldruck eines Paragraphen.
  * Kopieren von Links und Zitaten übernimmt shell.ts ([data-copy-url], [data-copy-text]).
  */
+import './unit-hints.ts';
+
 const outlineLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-outline-link]'));
 const cite = document.querySelector<HTMLElement>('[data-norm-cite]');
 const citeText = cite?.querySelector<HTMLElement>('[data-cite-text]');

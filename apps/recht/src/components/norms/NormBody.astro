@@ -147,7 +147,7 @@ function subparagraphId(label: string | undefined, index: number): string | unde
 }
 
 function unitTitle(block: NormBodyBlock): string {
-  return toDisplayText([block.label, block.title].filter(Boolean).join(' '));
+  return toDisplayText(block.label || block.title || 'dieser Stelle');
 }
 
 const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefined => {
@@ -215,8 +215,8 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
                       {historyDetails(anchorId) ? <details class="norm-unit__history" data-unit-history={anchorId}><summary>Verlauf</summary><div class="norm-unit__history-body"><a href={historyDetails(anchorId)}>Änderungsprotokoll der Vorschrift</a></div></details> : null}
                       <span class="norm-unit__tools" data-copy-group>
                         <span class="r-feedback norm-unit__feedback" aria-live="polite" data-copy-feedback></span>
-                        <a href={`#${anchorId}`} data-copy-url={anchorId} data-copy-done={`Link zu ${unitTitle(block) || 'dieser Stelle'} wurde kopiert.`} title={`Link zu ${unitTitle(block)} kopieren`}>Link</a>
-                        <button type="button" data-print-unit={anchorId} title={`Nur ${unitTitle(block)} drucken`}>Drucken</button>
+                        <a href={`#${anchorId}`} data-copy-url={anchorId} data-copy-done="Kopiert" data-tool-hint={`Link zu ${unitTitle(block)} kopieren`}>Link</a>
+                        <button type="button" data-print-unit={anchorId} data-tool-hint={`Nur ${unitTitle(block)} drucken`}>Drucken</button>
                       </span>
                     </div>
                     <div id={`${anchorId}-inhalt`} class="norm-unit__body">
@@ -250,7 +250,7 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
                     {historyDetails(anchorId) ? <details class="norm-unit__history" data-unit-history={anchorId}><summary>Verlauf</summary><div class="norm-unit__history-body"><a href={historyDetails(anchorId)}>Änderungsprotokoll der Vorschrift</a></div></details> : null}
                     <span class="norm-unit__tools" data-copy-group>
                       <span class="r-feedback norm-unit__feedback" aria-live="polite" data-copy-feedback></span>
-                      <a href={`#${anchorId}`} data-copy-url={anchorId} data-copy-done={`Link zu ${unitTitle(block) || 'dieser Anlage'} wurde kopiert.`} title={`Link zu ${unitTitle(block)} kopieren`}>Link</a>
+                      <a href={`#${anchorId}`} data-copy-url={anchorId} data-copy-done="Kopiert" data-tool-hint={`Link zu ${unitTitle(block)} kopieren`}>Link</a>
                     </span>
                   </div>
                   {block.children && block.children.length > 0 ? (
