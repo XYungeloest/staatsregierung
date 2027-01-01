@@ -1,34 +1,6 @@
-export {};
-
+import { territories } from '../lib/kreisreform/territories.ts';
+import type { NeuerKreisProperties, NeuerBezirkProperties } from '../lib/kreisreform/types.ts';
 import { formatCount } from '../lib/kreisreform/format.ts';
-
-interface LayerInfo {
-  url: string;
-  available: boolean;
-}
-
-interface KreisreformManifest {
-  layers: Record<string, LayerInfo>;
-}
-
-interface NeuerKreisProperties {
-  id: string;
-  name: string;
-  typ: string;
-  bezirkNeu: string;
-  einwohner?: number;
-  flaecheKm2?: number;
-  gemeinden?: number;
-}
-
-interface NeuerBezirkProperties {
-  id: string;
-  name: string;
-  sitz: string;
-  einwohner?: number;
-  flaecheKm2?: number;
-  kreise?: string[];
-}
 
 interface GemeindeSearchEntry {
   id: string;
@@ -40,10 +12,6 @@ interface GemeindeSearchEntry {
   bundeslandAlt?: string;
   einwohner?: number;
   flaecheKm2?: number;
-}
-
-interface FeatureCollection<T> {
-  features: Array<{ properties: T }>;
 }
 
 type SearchEntry =
@@ -160,18 +128,14 @@ function initSearch(root: HTMLElement): void {
     if (indexPromise) return indexPromise;
 
     indexPromise = (async () => {
-      const manifest = await fetchJson<KreisreformManifest>(dataUrl(baseUrl, '/data/kreisreform/manifest.json'));
-      const kreiseUrl = manifest.layers.neueKreise?.url;
-      const bezirkeUrl = manifest.layers.neueBezirke?.url;
-      const gemeindenUrl = manifest.layers.gemeindenSuche?.url;
+      const gemeindenUrl = root.dataset.municipalities;
 
-      if (!kreiseUrl || !bezirkeUrl || !gemeindenUrl) {
+      if (!gemeindenUrl) {
         throw new Error('Die Suchdaten sind nicht vollständig verfügbar.');
       }
 
-      const [kreise, bezirke, gemeinden] = await Promise.all([
-        fetchJson<FeatureCollection<NeuerKreisProperties>>(dataUrl(baseUrl, kreiseUrl)),
-        fetchJson<FeatureCollection<NeuerBezirkProperties>>(dataUrl(baseUrl, bezirkeUrl)),
+      const [{ kreise, bezirke }, gemeinden] = await Promise.all([
+        territories(baseUrl),
         fetchJson<GemeindeSearchEntry[]>(dataUrl(baseUrl, gemeindenUrl)),
       ]);
 
@@ -182,13 +146,13 @@ function initSearch(root: HTMLElement): void {
           context: `${properties.typ}, neuer Kreis ${properties.kreisNeu}`,
           properties,
         })),
-        ...kreise.features.map(({ properties }) => ({
+        ...kreise.map((properties) => ({
           kind: 'kreis' as const,
           label: properties.name,
           context: `${properties.typ}, Bezirk ${properties.bezirkNeu}`,
           properties,
         })),
-        ...bezirke.features.map(({ properties }) => ({
+        ...bezirke.map((properties) => ({
           kind: 'bezirk' as const,
           label: properties.name,
           context: `Neuer Bezirk, Sitz ${properties.sitz}`,

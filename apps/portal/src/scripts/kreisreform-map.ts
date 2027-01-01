@@ -147,12 +147,10 @@ async function initMap(container: HTMLElement): Promise<void> {
     setLayerVisibility('neueKreise', true, state);
     setLayerVisibility('neueBezirke', true, state);
     fitToVisibleLayers(state);
+    wireDistricts(container, state);
     setStatus(statusElement, 'Karte bereit. Wählen Sie ein Gebiet aus oder nutzen Sie die Gebietssuche.');
 
-    window.setTimeout(() => {
-      map.invalidateSize();
-      fitToVisibleLayers(state);
-    }, 120);
+    requestAnimationFrame(() => map.invalidateSize({ pan: false }));
   } catch {
     setStatus(
       statusElement,
@@ -219,7 +217,10 @@ async function ensureLayer(key: LayerKey, state: MapState): Promise<Leaflet.GeoJ
       leafletLayer.on({
         mouseover: () => highlightLayer(key, leafletLayer, state),
         mouseout: () => resetLayerHighlight(key, leafletLayer, state),
-        click: () => selectFeature(key, typedFeature, leafletLayer, state),
+        click: () => {
+          selectFeature(key, typedFeature, leafletLayer, state);
+          setStatus(state.statusElement, `Ausgewählt: ${typedFeature.properties.name ?? 'Gebiet'}`);
+        },
       });
     },
   });
@@ -297,7 +298,11 @@ function wireReset(button: HTMLButtonElement | null, state: MapState): void {
       input?.closest<HTMLElement>('.kreisreform-layer-toggle')?.classList.toggle('is-active', shouldShow);
       setLayerVisibility(definition.key, shouldShow, state);
     }
+    state.map.closePopup();
+    state.layers.forEach(layer => layer.resetStyle());
     state.selectedLayer = undefined;
+    const picker = document.querySelector<HTMLSelectElement>('[data-map-district]');
+    if (picker) picker.value = '';
     renderEmptyDetail(state.detailPanel);
     fitToVisibleLayers(state);
     setStatus(state.statusElement, 'Neue Ordnung wiederhergestellt.');
@@ -368,11 +373,12 @@ function highlightLayer(key: LayerKey, layer: Leaflet.Layer, state: MapState): v
 }
 
 function resetLayerHighlight(key: LayerKey, layer: Leaflet.Layer, state: MapState): void {
+  state.map.getContainer().style.cursor = '';
+  if (layer === state.selectedLayer) return;
   const group = state.layers.get(key);
   if (group && 'resetStyle' in group && typeof group.resetStyle === 'function') {
     group.resetStyle(layer);
   }
-  state.map.getContainer().style.cursor = '';
 }
 
 function selectFeature(
@@ -382,12 +388,102 @@ function selectFeature(
   state: MapState,
   note?: string,
 ): void {
+  if (state.selectedLayer) {
+    for (const group of state.layers.values()) {
+      if (group.hasLayer(state.selectedLayer)) group.resetStyle(state.selectedLayer);
+    }
+  }
   state.selectedLayer = layer;
   const properties = (feature.properties ?? {}) as KreisreformProperties;
   renderDetail(key, properties, state.detailPanel, note);
+  const picker = document.querySelector<HTMLSelectElement>('[data-map-district]');
+  if (picker) picker.value = (key === 'neueBezirke' ? properties.name : properties.bezirkNeu) ?? '';
+  if (key === 'neueBezirke' || key === 'neueKreise') {
+    addTerritoryLinks(state, key, properties);
+    highlightLayer(key, layer, state);
+  }
 
   if ('bindPopup' in layer && typeof layer.bindPopup === 'function') {
     layer.bindPopup(`<strong>${escapeHtml(properties.name ?? 'Gebiet')}</strong>`).openPopup();
+  }
+}
+
+type Area = Leaflet.Polygon & { feature: Feature<Geometry, KreisreformProperties> };
+
+// Die Zuordnung ist nur bei genau einer belegten Fläche eindeutig.
+function areaFor(state: MapState, district: string, county?: string) {
+  const group = state.layers.get(county ? 'neueKreise' : 'neueBezirke');
+  const matches = group?.getLayers().filter((layer): layer is Area => {
+    if (!(layer instanceof state.L.Polygon) || !layer.feature || !layer.getBounds().isValid()) return false;
+    const p = layer.feature.properties;
+    return county ? p.bezirkNeu === district && county === `${p.typ} ${p.name}` : p.name === district;
+  });
+  return matches?.length === 1 ? matches[0] : undefined;
+}
+
+function openArea(state: MapState, area: Area, key: 'neueBezirke' | 'neueKreise') {
+  const toggle = document.querySelector<HTMLInputElement>(`[data-layer-toggle="${key}"]`);
+  if (toggle && !toggle.checked) {
+    toggle.checked = true;
+    toggle.closest('.kreisreform-layer-toggle')?.classList.add('is-active');
+    setLayerVisibility(key, true, state);
+  }
+  state.map.fitBounds(area.getBounds(), { padding: [18, 18], animate: false });
+  selectFeature(key, area.feature, area, state);
+}
+
+// Nur die Navigation aus einem ersetzten Detail heraus braucht ein neues Fokusziel.
+function focusDetail(state: MapState) {
+  const heading = state.detailPanel.querySelector('h3')!;
+  heading.tabIndex = -1;
+  heading.focus();
+}
+
+function wireDistricts(container: HTMLElement, state: MapState) {
+  const picker = container.querySelector<HTMLSelectElement>('[data-map-district]')!;
+  picker.disabled = false;
+  for (const option of picker.options) option.disabled = !option.value || !areaFor(state, option.value);
+  picker.addEventListener('change', () => {
+    const area = areaFor(state, picker.value);
+    if (area) openArea(state, area, 'neueBezirke');
+  });
+}
+
+function addTerritoryLinks(state: MapState, key: LayerKey, properties: KreisreformProperties) {
+  const panel = state.detailPanel;
+  if (key === 'neueKreise') {
+    const district = properties.bezirkNeu;
+    const area = district && areaFor(state, district);
+    const canvas = state.map.getContainer();
+    const jump = document.createElement('a');
+    jump.href = '#' + canvas.id;
+    jump.className = 'map-return';
+    jump.textContent = 'Zur Kartenansicht';
+    panel.querySelector('h3')!.after(jump);
+    if (!area) return;
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = `Zurück zum Bezirk ${district}`;
+    back.onclick = () => {
+      openArea(state, area, 'neueBezirke');
+      const list = panel.querySelector('details');
+      if (list) list.open = true;
+      focusDetail(state);
+    };
+    panel.querySelector('h3')!.after(back);
+    return;
+  }
+  for (const item of panel.querySelectorAll('details li')) {
+    const area = properties.name && areaFor(state, properties.name, item.textContent ?? '');
+    if (!area) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = item.textContent;
+    button.onclick = () => {
+      openArea(state, area, 'neueKreise');
+      focusDetail(state);
+    };
+    item.replaceChildren(button);
   }
 }
 
@@ -437,8 +533,10 @@ function renderDetail(key: LayerKey, properties: KreisreformProperties, panel: H
         <div><dt>Einwohner</dt><dd>${formatInteger(properties.einwohner)}</dd></div>
         <div><dt>Fläche</dt><dd>${formatArea(properties.flaecheKm2)}</dd></div>
       </dl>
-      <h4>Zugeordnete Kreise</h4>
-      ${kreise}
+      <details>
+        <summary>${formatCount(properties.kreise?.length, 'Kreis', 'Kreise')} im Bezirk</summary>
+        ${kreise}
+      </details>
     `;
     return;
   }

@@ -1,9 +1,8 @@
 ---
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
+import Topography from '../../components/portal/Topography.astro';
 import SectionNavigation from '../../components/portal/SectionNavigation.astro';
 import DataPagination from '../../components/portal/DataPagination.astro';
 import { DEFAULT_PORTAL_PAGE_SIZE } from '@ostrecht/shared/lib/portal/pagination.ts';
@@ -28,14 +27,8 @@ import type {
   NeuerKreisProperties,
 } from '../../lib/kreisreform/types.ts';
 import { getNormUrl } from '@ostrecht/shared/lib/norms/routes.ts';
-import { resolveRepositoryRoot } from '@ostrecht/shared/lib/repository-root.ts';
+import { readMapData } from '../../lib/kreisreform/read-map.ts';
 import 'leaflet/dist/leaflet.css';
-
-const dataRoot = path.join(resolveRepositoryRoot(), 'public', 'data', 'kreisreform');
-
-function readMapData<T>(fileName: string): T {
-  return JSON.parse(readFileSync(path.join(dataRoot, fileName), 'utf8')) as T;
-}
 
 const manifest = readMapData<KreisreformManifest>('manifest.json');
 const kreiseCollection = readMapData<GeoJsonFeatureCollection<NeuerKreisProperties>>('neue-kreise.geojson');
@@ -52,7 +45,7 @@ const neueBezirke = [...bezirkeCollection.features]
 const base = import.meta.env.BASE_URL;
 /**
  * Die Kreistabelle rendert nur die erste Seite. Alle 101 Zeilen auf einmal machten die Seite bei
- * 375 px 24.041 px lang; die übrigen Seiten kommen aus derselben Datei, die auch die Karte liest.
+ * 375 px 24.041 px lang; die übrigen Seiten verwenden die Eigenschaften der Gebiete ohne Kartengeometrie.
  */
 const firstKreisPage = neueKreise.slice(0, DEFAULT_PORTAL_PAGE_SIZE);
 const oldLayersAvailable =
@@ -102,6 +95,7 @@ const kreisreformFaq = [
       { label: 'In Kraft seit', value: formatLongDate(manifest.stats.wirksamAb) },
     ]}
   >
+    <Topography slot="terrain" />
     <div
       id="bezirk-suche"
       tabindex="-1"
@@ -109,6 +103,7 @@ const kreisreformFaq = [
       role="search"
       aria-labelledby="gebietssuche"
       data-kreisreform-search
+      data-municipalities={manifest.layers.gemeindenSuche.url}
       data-base-url={base}
     >
       <h2 id="gebietssuche">Gebiet suchen</h2>
@@ -221,6 +216,7 @@ const kreisreformFaq = [
           </div>
 
           <div
+            id="kartenansicht"
             class="kreisreform-map-canvas"
             data-map-canvas
             tabindex="0"
@@ -244,10 +240,18 @@ const kreisreformFaq = [
           </div>
         </div>
 
-        <aside class="kreisreform-detail-panel" data-detail-panel aria-live="polite">
+        <aside class="kreisreform-detail-panel">
+          <label class="district-picker">Bezirk auf der Karte
+            <select data-map-district disabled>
+              <option value="">Bezirk wählen</option>
+              {neueBezirke.map(({ name }) => <option>{name}</option>)}
+            </select>
+          </label>
+          <div data-detail-panel>
           <p class="eyebrow">Auswahl</p>
           <h3>Gebiet auswählen</h3>
           <p>Wählen Sie ein Gebiet in der Karte oder einen Treffer aus der Suche aus.</p>
+          </div>
         </aside>
         </div>
       </div>
@@ -727,9 +731,29 @@ const kreisreformFaq = [
       align-self: start;
       padding: 1rem;
       position: sticky;
-      top: 1rem;
+      top: 5rem;
     }
-
+    .district-picker { display: grid; font-weight: 650; gap: .4rem; margin-bottom: 1rem; }
+    .district-picker select { min-width: 0; width: 100%; min-height: 2.75rem; font: inherit; }
+    .kreisreform-detail-panel :global(.map-return) { display: none; }
+    .kreisreform-detail-panel :global(:is(button, summary, .map-return)) {
+      cursor: pointer;
+      font: inherit;
+      color: var(--color-primary);
+      min-height: 2.75rem;
+      padding: .5rem;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      width: 100%;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .kreisreform-detail-panel :global(:is(button, summary, .map-return):hover) { background: var(--color-info-blue); }
+    .kreisreform-detail-panel :global(details) { margin-top: 1rem; background: var(--color-surface-muted); }
+    .kreisreform-detail-panel :global(summary) { font-weight: 700; }
+    .kreisreform-detail-panel :global(details ul) { list-style: none; padding: 0; margin: 0; gap: 0; }
+    .kreisreform-detail-panel :global(details li) { border-top: 1px solid var(--color-border); }
     .kreisreform-detail-panel h3 {
       margin-top: 0.35rem;
       font-size: 1.35rem;
@@ -777,6 +801,13 @@ const kreisreformFaq = [
 
       .kreisreform-map-canvas {
         min-height: 28rem;
+        scroll-margin-top: 5rem;
+      }
+
+      .kreisreform-detail-panel :global(.map-return) {
+        display: flex;
+        margin-bottom: var(--space-2);
+        align-items: center;
       }
     }
 

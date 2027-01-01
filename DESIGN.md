@@ -28,7 +28,7 @@ Typografierollen, Schaltflächen, Felder, Tabellen, Statusmarken, Buchstabenleis
 Seitenspalte, Vorschriftendaten, Rechtsbeziehungen), `versions.css` (Fassungen, Zeitachse,
 Protokoll, Vergleich), `publications.css`, `directory.css` (Verzeichnisse, A–Z, Sachgebiete,
 Hilfe) und `print.css`. Responsive und druckspezifische Regeln bleiben bei ihrem fachlichen Block;
-ihre Reihenfolge darf nicht ohne visuelle Regressionstests verändert werden.
+prüfe Änderungen ihrer Reihenfolge lokal an den gerenderten Ansichten.
 
 Je Selektor gibt es außerhalb von Media Queries eine Definition. Zulässig ist eine Gruppenregel mit
 unmittelbar folgender Verfeinerung desselben Selektors; zwei konkurrierende Stände sind es nicht.
@@ -255,10 +255,12 @@ Das Staatsportal hat vier Breakpoints, alle als `max-width` in rem: **80 rem**, 
 0,01 rem darunter (`79.99rem`, `59.99rem`, `47.99rem`, `39.99rem`, `29.99rem`), damit 1280, 960,
 768, 640 und 480 px schon zur größeren Stufe zählen. Dieselben Grenzen prüfen die Skripte
 (`sheets.ts`, `search-page.ts`, `norm-page.ts`), damit Gestaltung und Verhalten nicht an
-verschiedenen Punkten umschalten. Einzige begründete Ausnahme ist das Amtsband: es wird bei genau
-1280 px zweizeilig, weil Wortmarke, Suchfeld und fünf Bereiche sonst überlaufen.
+verschiedenen Punkten umschalten. Das Amtsband darf bei genau 80 rem umbrechen.
+Bei ihm und beim Änderungsdienst auf der OstRecht-Startseite zählt die verfügbare Breite
+im Verhältnis zur eingestellten Schriftgröße. Das erhält auch bei vergrößerter Schrift den Zugang
+zu Suche, Bereichen und Verweisen im Änderungsdienst.
 
-- bis 80 rem (kleiner Desktop): das Amtsband von OstRecht wechselt zu zwei Zeilen. Im Staatsportal stehen
+- Bis 80 rem kann das Amtsband von OstRecht auf zwei Zeilen wechseln. Im Staatsportal stehen
   Wortmarke und Suche auf allen Desktopbreiten über der Bereichsnavigation. Der
   Seitenrand des Staatsportals geht von `--space-6` auf `--space-5`. Das Band der Startseite geht
   auf zwei Spalten, die Funktionskarte nimmt die volle Breite. Der Normarbeitsbereich geht von
@@ -874,6 +876,69 @@ beginnt mit der Anfrage, Bezeichnung enthält sie, Kurzbeschreibung, Volltext �
 Portalseiten einen Bereichsbonus, der eine exakt eingegebene Abkürzung nicht verdrängt. Ein
 Volltexttreffer zeigt einen Ausschnitt um die Fundstelle mit hervorgehobenem Begriff.
 
+## Orientierung und Rückmeldung
+
+### Staatsportal
+
+- **Abschnittsmarke.** Der seitliche Strich gehört nur zur Themenwahl im Mieterschutz und
+  zum Inhaltsverzeichnis langer Dossiers. Bei der Auswahl bestimmt der Optionswert seine
+  Lage, im Dossier der aktuelle Abschnitt (`aria-current="location"`). Die Markierung
+  gleitet in 165 ms. Text und Fokus wandern beim Lesen nicht mit. Die Seitenmarkierung
+  `aria-current="page"` bleibt davon unabhängig. Das mobile Verzeichnis schließt bei
+  der Zielwahl und zeigt beim Wiederöffnen die zuletzt gelesene Stelle. Die Reihenfolge
+  folgt dem Artikel. Untereinander stehende Abschnitte wechseln an der Leselinie,
+  nebeneinander stehende respektieren die gewählte Spalte. Beim Scrollen entsteht
+  kein Verlaufseintrag.
+- **Ortsauskunft.** Auf großen Bildschirmen stehen Themenwahl und Ergebnis nebeneinander.
+  Auf schmalen Geräten folgen zwei native Auswahlfelder und die Auskunft aufeinander.
+  Die URL hält Ort und Thema zusammen. Ein direkt adressierter Ort oder Abschnitt bleibt
+  sichtbar. Das Häkchen bestätigt die Auswahl, die fachlichen Voraussetzungen stehen im Text.
+  Aufeinanderfolgende Regelungen erhalten je eine Zeile mit hervorgehobener
+  Zeitgrenze, Laufzeit und Fundstelle. Im Druck und ohne JavaScript bleibt das
+  vollständige Verzeichnis erhalten.
+- **Höhenlinien.** Der Slot `terrain` im Bereichskopf ist für den Mieterschutz und die
+  Kreisreform vorgesehen. Die Linien rechts sind statisch und rein dekorativ. Bei wenig Platz,
+  im Druck und bei erzwungenen Farben entfallen sie. Karten, Bilder, Gesetzestexte und
+  Tabellen behalten einen freien Hintergrund.
+- **Förderwege.** Der Antragsstand geht der nummerierten Lesefolge voraus. Jede Nummer
+  führt zu einer eigenen Überschrift im Programm. Beim Anspringen erhalten Programm-
+  und Schrittüberschriften denselben Abstand zum oberen Fensterrand. Alle Abschnitte
+  bleiben direkt lesbar.
+  Gelesene Schritte ändern weder den Stand noch die Darstellung der übrigen Schritte.
+- **Gebietskarte.** Die Textsuche und die Tabelle verwenden nur die Gebietsdaten ohne
+  Flächen. Erst das Öffnen lädt die Karte. Eine Bezirksauswahl zeigt die Zahl der zugehörigen
+  Kreise. Nur eine eindeutig zugeordnete Fläche erhält einen Weg in die Kartenansicht.
+  Beim Durchlaufen der Bezirke bleibt der Fokus im Auswahlfeld. Der Rückweg zum
+  Bezirk öffnet die Kreisliste. Im gestapelten Layout führt „Zur Kartenansicht“
+  aus dem Kreisdetail direkt zur fokussierten Karte und erhält den Ausschnitt.
+- **Zugangskarten.** Nur die häufigen Anliegen der Startseite und die zentralen Zugänge
+  der Serviceübersicht erhalten einen örtlich helleren Rand am feinen Zeiger. Die Karte
+  selbst bleibt stehen. Bei Tastaturbedienung ist der Fokusrahmen fest, auf Touchgeräten
+  gibt es einen Druckzustand. Allgemeine Karten erhalten keinen Lichteffekt.
+- **Einzelpläne.** Die Eigenschaft `countUp` gilt ausschließlich für die Anzahl der
+  Einzelpläne im Kopf der Haushaltsübersicht. Eine dekorative Ebene zählt bei der ersten
+  Sichtbarkeit einmal für 420 ms. Der kopierbare und vorgelesene Wert steht von Anfang
+  an fest. Beträge, Prozente, Trefferzahlen, Termine und Fristen bleiben statisch.
+
+### OstRecht
+
+- **Kopieren.** Die jüngste Aktion erhält genau eine Meldung an ihrem Auslöser.
+  Erst eine erfolgreiche Antwort der Zwischenablage löst Häkchen und Bestätigung aus.
+  Das Zeichen erscheint in 155 ms. Bei fehlendem Zugriff steht derselbe Wert
+  schreibgeschützt zum manuellen Kopieren bereit, bis Escape oder ein neuer
+  Kopiervorgang das Feld schließt. Die Adresse bleibt unverändert. Der reservierte
+  Platz hält die Navigation stabil. Bei wenig Textbreite stehen Status und Fassung
+  untereinander, Schaltflächen dürfen mehrzeilig werden.
+- **Werkzeughinweise.** Link und Einzeldruck nennen die betroffene Stelle beim
+  ersten Überfahren nach 320 ms, beim Wechsel innerhalb von 450 ms und bei
+  Tastaturfokus sofort. Der gemeinsame Hinweis ist überfahrbar und mit Escape schließbar.
+  Auf Touchgeräten erklärt ein eigener Aufklappbereich beide Werkzeuge. Die Aktion
+  selbst bleibt mit einem Antippen erreichbar.
+
+Bei reduzierter Bewegung stehen Abschnittsmarke und Kopierbestätigung sofort an ihrem
+Ziel. Kartenlicht und Zählung entfallen. Inhalt, Fokus, Bedienwege und Endwerte bleiben
+gleichermaßen verfügbar. Gedruckt werden die Fachinformationen ohne die Bedienhilfen.
+
 ## Barrierefreiheit
 
 - genau eine H1 pro Seite, semantische Landmarken, nachvollziehbare Überschriftenfolge
@@ -900,7 +965,7 @@ Die [lokale Prüfschleife](docs/DEPLOYMENT_RUNBOOK.md) beschreibt Auswahl und Be
 
 ## Was vermieden wird
 
-- Marketing-Heroes, Farbverläufe und Dekorzeichen ohne Informationswert
+- Marketing-Heroes, flächige Farbverläufe und Dekorzeichen ohne Informationswert
 - Systemschriften als Gestaltungsmittel; Schrift kommt lokal als woff2
 - Einzelwerte neben den Skalen für Größen, Abstände, Radien, Zeilenhöhen oder Farben
 - zwei Definitionen derselben Eigenschaft für einen Selektor

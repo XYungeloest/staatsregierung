@@ -251,13 +251,12 @@
   text-align: left;
   text-decoration: none;
   box-shadow: var(--shadow-card);
-  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .portal-access-card:hover {
   border-color: var(--color-primary);
   box-shadow: 0 8px 18px rgba(10, 37, 71, 0.12);
-  transform: translateY(-2px);
 }
 
 .portal-access-card__icon {

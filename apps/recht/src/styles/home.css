@@ -83,6 +83,7 @@
 }
 
 .r-home-changes {
+  container: aenderungsdienst / inline-size;
   padding-top: var(--space-5);
   padding-bottom: var(--space-7);
 }
@@ -205,6 +206,13 @@
   margin-top: var(--space-3);
 }
 
+@container aenderungsdienst (max-width: 59.99rem) {
+  .r-home-changes__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
 @media (max-width: 79.99rem) {
   .r-home-entry__grid {
     grid-template-columns: minmax(0, 1fr) 22rem;
@@ -217,11 +225,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
     padding-top: var(--space-6);
-  }
-
-  .r-home-changes__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
   }
 
   /* Zuerst entfällt die Dokumentart; Datum, Gegenstand und Fundstelle tragen die Übersicht. */

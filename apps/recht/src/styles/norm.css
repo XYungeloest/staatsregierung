@@ -48,6 +48,7 @@
   border-bottom: var(--line) solid var(--border-default);
   max-width: var(--page-max);
   margin: 0 auto;
+  container: norm-head / inline-size;
 }
 
 .norm-page-header__title {
@@ -103,7 +104,20 @@
   display: none;
 }
 
+:is(.norm-page-header__tools, .norm-aside__actions) .r-btn {
+  white-space: normal;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding-block: var(--space-1);
+}
+
 .norm-page-header__feedback {
+  min-height: 2.4em;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   margin-top: var(--space-1);
 }
 
@@ -132,7 +146,7 @@
 /* Arbeitsbereich: Übersicht · Text · Seitenspalte */
 .norm-workspace {
   display: grid;
-  grid-template-columns: var(--col-outline) minmax(0, 1fr) var(--col-aside);
+  grid-template-columns: min(24%, var(--col-outline)) minmax(0, 1fr) min(24%, var(--col-aside));
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--page-gutter);
@@ -324,6 +338,7 @@
 /* Das Lesemaß gilt für den Textkörper rechts der Adressspalte: Adressspalte und Lücke kommen zum
    Maß hinzu, damit ein Absatz bei 1440 px rund 70 Zeichen je Zeile trägt (Raster 260/690/250). */
 .norm-body {
+  container: norm-text / inline-size;
   font-family: var(--font-serif);
   font-size: var(--fs-body);
   line-height: var(--lh-legal);
@@ -423,9 +438,13 @@
 }
 
 .norm-unit__tools {
+  /* Die erste Textzeile der Rückmeldung darf die Werkzeuge nicht neu ausrichten. */
+  align-self: flex-start;
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  align-items: baseline;
+  align-items: center;
+  max-width: 100%;
   margin-left: auto;
   font-family: var(--font-sans);
   font-size: var(--fs-caption);
@@ -452,8 +471,41 @@
 }
 
 .norm-unit__feedback {
+  display: inline-block;
+  width: 8em;
+  min-height: 2.4em;
+  line-height: 1.2;
+  max-width: 100%;
   color: var(--text-secondary);
 }
+.norm-facts dd > .r-feedback, .norm-aside .r-feedback, .norm-facts__link-tools .r-feedback {
+  display: flex;
+  align-items: center;
+  flex-basis: 100%;
+  min-height: 2.4em;
+}
+.norm-tools-help { display: none; }
+@media screen and (any-pointer: coarse) {
+  .norm-tools-help { display: block; font-size: var(--fs-caption); }
+  .norm-tools-help summary { color: var(--text-link); cursor: pointer; padding-block: var(--space-3); }
+  .norm-unit__tools :is(a, button) { display: inline-grid; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+}
+.unit-hint {
+  position: fixed;
+  z-index: 80;
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding-block: var(--space-2);
+  font: normal var(--fs-caption)/1.4 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.unit-hint > span {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-selected);
+  color: var(--text-strong);
+  border: var(--line) solid var(--border-strong);
+}
+@media print { .unit-hint { display: none; } }
 
 .legacy-anchor {
   display: block;
@@ -663,6 +715,7 @@ a.norm-abs__addr:hover {
 
 /* Seitenspalte */
 .norm-aside {
+  overflow-wrap: anywhere;
   border-left: var(--line) solid var(--border-default);
   font-size: var(--fs-meta);
   display: flex;
@@ -1152,11 +1205,24 @@ a.norm-timeline__date:hover {
     grid-column: 1 / -1;
   }
 
-  /* Die Rückmeldung zum Kopieren bleibt als Live-Region im Baum, nimmt leer aber keinen Platz. */
-  .norm-page-header__feedback:empty {
-    height: 0;
-    margin: 0;
-    overflow: hidden;
+  .norm-page-header__feedback { margin: 0; }
+}
+
+/* Die verfügbare Textbreite hängt auch von der gewählten Schriftgröße ab. */
+@container norm-head (max-width: 25rem) {
+  .norm-page-header__status {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .norm-page-header__status .r-status { white-space: normal; max-width: 100%; }
+  .norm-page-header__feedback { justify-content: flex-start; }
+}
+
+@container norm-text (max-width: 20rem) {
+  .norm-amendment-list .norm-amendment-item {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
   }
 }
 

@@ -94,3 +94,41 @@ siteTest(['law'])('Norm und Suche bleiben am schmalen und mittleren Bildschirm e
     }
   }
 });
+
+siteTest(['law'])('Amtsband hält die Navigation bei vergrößerter Schrift erreichbar', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(lawUrl('/'));
+  await page.evaluate(() => document.fonts.ready);
+  const mark = await page.locator('.law-wordmark').boundingBox();
+  const nav = await page.locator('.law-main-nav').boundingBox();
+  expect(nav!.y).toBeLessThan(mark!.y + mark!.height);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await expect(page.locator('.law-mobile-nav summary')).toBeVisible();
+  await expectPageFits(page);
+});
+
+siteTest(['law'])('Schmaler Normkopf hält bei doppelter Schrift auch den manuellen Kopierweg frei', async ({ page, request }) => {
+  const norm = await currentNormOfOrigin(request, 'inherited-amended');
+  await prepareFunctionalPage(page);
+  await page.setViewportSize({ width: 320, height: 660 });
+  await page.goto(lawUrl(norm.currentUrl + 'daten/'));
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('Zugriff verweigert'); } } });
+  });
+  await expectPageFits(page);
+  const position = () => page.locator('.norm-tabs').evaluate(nav => nav.getBoundingClientRect().top + scrollY);
+  const before = await position();
+  const url = page.url();
+  const control = page.locator('.norm-page-header [data-copy-url]');
+  await control.press('Enter');
+  const input = page.locator('.norm-page-header [data-copy-feedback] input');
+  await expect(input).toHaveValue(lawUrl(norm.currentUrl));
+  expect(page.url()).toBe(url);
+  await expectPageFits(page);
+  expect(await position()).toBe(before);
+  await page.keyboard.press('Escape');
+  await expect(input).toHaveCount(0);
+  expect(await position()).toBe(before);
+});

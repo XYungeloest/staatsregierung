@@ -390,7 +390,7 @@ const heroFacts = [
     const zusatz = entry.statusTone === 'geltend' ? '' : ` (${entry.statusLabel})`;
     return { label: `Ausgaben ${jahr.jahr}${zusatz}`, value: formatEuroCompact(jahr.ausgaben) };
   }),
-  { label: 'Einzelpläne', value: String(kopf.einzelplaene) },
+  { label: 'Einzelpläne', value: String(kopf.einzelplaene), countUp: true },
 ];
 
 const navItems = getHaushaltNavItems('ueberblick');
@@ -798,6 +798,7 @@ const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
   }
 
   .hh-einstieg-perioden > li {
+    min-width: 0;
     max-width: none;
   }
 
@@ -979,6 +980,12 @@ const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
     margin: 0;
   }
 
+  .hh-einstieg-schwerpunkt, .hh-einstieg-ansicht { container: diagramm / inline-size; }
+  @container diagramm (max-width: 17rem) {
+    :global(.hh-diagramm), :global(.hh-balken__zeile) { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+    :global(.hh-gruppen__zeile) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    :global(.hh-balken__wert) { grid-column: 1 / -1; }
+  }
   .hh-einstieg-schwerpunkte {
     display: grid;
     gap: var(--space-6);
@@ -1001,7 +1008,9 @@ const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
 
   @media (max-width: 47.99rem) {
     .hh-einstieg-periode {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      overflow-wrap: anywhere;
+      padding-inline: min(5vw, var(--space-4-plus));
     }
 
     .hh-jahreswahl {

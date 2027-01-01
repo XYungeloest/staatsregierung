@@ -1,0 +1,45 @@
+.dossier-layout .section-navigation--contents ul {
+  display: grid;
+  width: auto;
+  gap: 0;
+  margin: 0 .85rem .75rem;
+  padding: 0;
+}
+.dossier-layout .section-navigation--contents a {
+  display: flex;
+  padding: .5rem .85rem;
+  font-size: .95rem;
+  line-height: 1.32;
+  color: var(--color-text);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.dossier-layout .section-navigation--contents a[aria-current="location"] {
+  font-weight: 700;
+  background: var(--color-info-blue);
+  color: var(--color-primary-hover);
+}
+@media screen and (min-width: 70rem) {
+  .dossier-layout {
+    display: grid;
+    grid-template-columns: minmax(13rem, 19%) minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.7vw, 2.5rem);
+    align-items: start;
+  }
+  .dossier-layout > .section-navigation--contents {
+    position: sticky;
+    top: .75rem;
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+    margin-top: 1.25rem;
+    scrollbar-width: thin;
+    border-radius: var(--radius-md);
+  }
+  .dossier-layout > div { min-width: 0; overflow-wrap: anywhere; container-type: inline-size; }
+  @container (max-width: 44rem) {
+    .dossier-layout :is(.topic-module__header, .topic-data-grid, .topic-question-grid, .topic-legal-grid, .topic-relations-grid) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .dossier-layout .section-muted { margin-inline: 0; grid-template-columns: minmax(0, 1fr); }
+}

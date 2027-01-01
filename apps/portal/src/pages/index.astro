@@ -9,6 +9,7 @@ import { creditsUrl, creditId, photoInfo } from '../lib/photos.ts';
 import { selectHomeNotices } from '../lib/home-notices.ts';
 import { activeSolidarity } from '../lib/solidarity.ts';
 import ImportantNoticeBand from '../components/portal/ImportantNoticeBand.astro';
+import CardLight from '../components/portal/CardLight.astro';
 import PortalAccessCard from '../components/portal/PortalAccessCard.astro';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 import ResponsivePicture from '@ostrecht/shared/components/portal/ResponsivePicture.astro';
@@ -145,6 +146,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
       </div>
     )}
 
+    <CardLight />
     <section class="home-band home-access-section" aria-labelledby="home-access-title">
       <div class="container">
         <header class="home-section-heading home-section-heading--compact">

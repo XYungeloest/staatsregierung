@@ -131,7 +131,7 @@ const scope = [
 ].filter(Boolean).join(' · ');
 ---
 
-<section class:list={['norm-facts', `norm-facts--${temporalKind}`]} id="vorschriftendaten" aria-labelledby="norm-facts-title" data-visual-section="norm-facts" data-copy-group>
+<section class:list={['norm-facts', `norm-facts--${temporalKind}`]} id="vorschriftendaten" aria-labelledby="norm-facts-title" data-visual-section="norm-facts">
   <h2 id="norm-facts-title" class="r-label r-label--rule">Vorschriftendaten</h2>
   <dl class="r-dl norm-facts__list">
     <dt>Langtitel</dt><dd>{toDisplayText(norm.meta.title)}</dd>
@@ -141,9 +141,10 @@ const scope = [
     <dt>{VALIDITY_FIELD_LABEL}</dt><dd>{validityLabel(status)}{outOfForceSinceDate ? ` seit ${formatDate(outOfForceSinceDate)}` : ''}</dd>
     <dt>{LEGAL_STATUS_FIELD_LABEL}</dt><dd>{legalStatusText}</dd>
     <dt>Vollzitat</dt>
-    <dd>
+    <dd data-copy-group>
       <span data-full-citation id="norm-facts-full-citation">{toDisplayText(fullCitation)}</span>
       <button class="r-link-btn norm-facts__copy" type="button" data-copy-text="norm-facts-full-citation" data-copy-done="Vollzitat wurde kopiert." data-copy-full-citation>Vollzitat kopieren</button>
+      <span class="r-feedback" aria-live="polite" data-copy-feedback></span>
     </dd>
     {publicationReference || citation.citation || citation.initialCitation ? <><dt>Fundstelle</dt>
     <dd>
@@ -186,7 +187,7 @@ const scope = [
     <dt>Umfang</dt><dd>{scope}</dd>
   </dl>
 
-  <div class="norm-facts__link-tools r-meta">
+  <div class="norm-facts__link-tools r-meta" data-copy-group>
     <button class="r-link-btn" type="button" data-copy-url data-copy-href={immutableVersion ? getNormVersionUrl(norm.meta.slug, version.versionId) : getNormUrl(norm.meta.slug)} data-copy-done={immutableVersion ? 'Link zu dieser Fassung wurde kopiert.' : 'Link zur Vorschrift wurde kopiert.'} data-copy-norm-link>
       {immutableVersion ? 'Link zu dieser Fassung kopieren' : 'Link zur Vorschrift kopieren'}
     </button>

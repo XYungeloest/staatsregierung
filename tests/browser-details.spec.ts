@@ -167,6 +167,11 @@ for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 
 
 siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und Gemeindesuche ohne Kartenstart', { tag: '@suche' }, async ({ page }) => {
   await prepareFunctionalPage(page);
+  const requests: string[] = [];
+  await page.route(/\/kreisreform\/(?:manifest\.json|[^/]+\.geojson)$/u, route => {
+    requests.push(route.request().url());
+    return route.fulfill({ status: 503 });
+  });
   await page.goto('/kreisreform/');
   await expect(page.locator('.section-hero')).toBeVisible();
   await expect(page.locator('[data-map-load]')).toBeVisible();
@@ -181,6 +186,17 @@ siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und 
   await page.locator('[data-kreisreform-search-result]').click();
   await expect(page.locator('[data-kreisreform-search-detail]')).toBeVisible();
   await expect(page.locator('[data-kreisreform-map]')).toBeHidden();
+
+  const first = await page.locator('[data-map-district] option').nth(1).innerText();
+  await input.fill(first);
+  const result = page.locator('[data-kreisreform-search-result]').first();
+  await expect(result).toBeVisible();
+  expect(requests).toEqual([]);
+  await page.locator('[data-map-load]').click();
+  await expect(page.locator('[data-map-status]')).toContainText('nicht geladen');
+  expect(requests.length).toBeGreaterThan(0);
+  await result.click();
+  await expect(page.locator('[data-kreisreform-search-detail]')).toContainText(first);
 });
 
 siteTest(['portal'])('externe Statistik und Kartenkacheln starten erst nach Freigabe', async ({ page }) => {
@@ -2541,6 +2557,29 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
     };
     await checkColumns();
 
+    // Die erste sichtbare Kante kann mitten im sanften Bildlauf liegen.
+    // Den nächsten Fokus erst setzen, wenn der Browser den Sprung beendet hat.
+    const inView = async (locator: Locator) => {
+      await expect(locator).toBeInViewport();
+      await locator.evaluate(async element => {
+        let top = element.getBoundingClientRect().top;
+        for (let stable = 0; stable < 3;) {
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const next = element.getBoundingClientRect().top;
+          stable = next === top ? stable + 1 : 0;
+          top = next;
+        }
+      });
+      await expect(locator).toBeInViewport({ ratio: 1 });
+    };
+    const follow = async (link: Locator, target: Locator) => {
+      await link.focus();
+      await inView(link);
+      await page.keyboard.press('Enter');
+      await expect(target).toBeFocused();
+      await inView(target);
+    };
+
     for (const [i, programme] of module.items.entries()) {
       const card = cards.nth(i);
       await expect(card).toContainText(programme.eligibility);
@@ -2551,11 +2590,18 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
       for (const parent of [overview, section]) {
         const jump = parent.getByRole('link', { name: programme.shortLabel, exact: true });
         await expect(jump).toHaveAttribute('href', '#programm-' + programme.normSlug);
-        await jump.press('Enter');
-        await expect(heading).toBeInViewport();
-        await expect(heading).toBeFocused();
+        await follow(jump, heading);
+      }
+      const steps = card.locator('.steps a');
+      await expect(steps).toHaveCount(3);
+      await expect(card.locator('.programme-status')).toBeVisible();
+      for (const step of await steps.all()) {
+        const id = await step.getAttribute('href');
+        await follow(step, card.locator(id!));
       }
       const details = section.locator('.offer').nth(i).locator('details').first();
+      await details.locator('summary').focus();
+      await inView(details.locator('summary'));
       const before = await geometry();
       await details.locator('summary').press('Enter');
       await expect(details).toHaveJSProperty('open', true);
@@ -2584,6 +2630,18 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
       expect(new URL(href).origin).toBe(new URL(siteUrls.law).origin);
       expect(new URL(href).pathname).toMatch(/^\/verkuendungen\/[^/]+\/$/u);
     }
+
+    // In einer Spalte ist die Chronologie ein eigener Leseabschnitt im Überblick.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await briefing.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    const contents = page.getByRole('navigation', { name: 'In diesem Dossier' });
+    const active = contents.locator('a[aria-current="location"]');
+    await expect(active).toHaveAttribute('href', '#ueberblick');
+    await briefing.locator('#chronologie').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(active).toHaveAttribute('href', '#chronologie');
+    await contents.locator('summary').press('Enter');
+    await expect(contents.locator('a[href="#chronologie"]')).toBeVisible();
+    await expect(active).toHaveAttribute('href', '#chronologie');
   }
 });
 
@@ -2637,13 +2695,16 @@ siteTest(['portal'])('Kreistabelle behält ihre erste Seite, bis Filter und Blä
   await prepareFunctionalPage(page);
   let releaseData!: () => void;
   const pending = new Promise<void>((resolve) => { releaseData = resolve; });
-  await page.route('**/data/kreisreform/neue-kreise.geojson', async (route) => {
+  let intercepted = false;
+  await page.route('**/data/kreisreform/gebiete.json', async (route) => {
+    intercepted = true;
     await pending;
     await route.continue();
   });
   const next = page.locator('[data-pagination="kreise"] [data-page-action="next"]');
   try {
     await page.goto('/kreisreform/', { waitUntil: 'domcontentloaded' });
+    await expect.poll(() => intercepted).toBe(true);
     await expect(next).toBeDisabled();
     const rows = page.locator('[data-kreisreform-table-body] tr');
     const first = await rows.first().innerText();
@@ -2781,4 +2842,179 @@ siteTest(['law'])('Absenden während der laufenden Eingabesuche stellt dieselbe 
   await searchSettled(page);
   expect(calls).toBe(1);
   await expect(page.locator('.search-hit').first()).toBeVisible();
+});
+
+siteTest(['portal'])('Mieterschutz hält Ortsziel, Thema und Verlauf über den Breitenwechsel zusammen', { tag: '@kompatibilitaet' }, async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/service/mieterschutz/');
+  const panel = page.locator('#auswahl');
+  const town = panel.locator('#ort');
+  const instrument = panel.locator('#instrument');
+  await expect(town).toHaveValue('');
+  await expect(instrument).toHaveValue('');
+  const [id] = await town.selectOption({ index: 1 });
+  const row = page.locator('.orte li:visible');
+  await expect(row).toHaveId(id);
+  const periods = panel.locator('[data-period]:visible');
+  await instrument.selectOption('stopp');
+  await expect(periods.locator('dt')).toHaveCount(2);
+  await instrument.selectOption('beginn');
+  await expect(periods.locator('dt')).toHaveCount(2);
+  await expect(periods.locator('dd')).toHaveCount(2);
+  const href = await row.locator('[data-for="beginn"]').getAttribute('href');
+  await expect(panel.locator('[data-local]')).toHaveAttribute('href', href!);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(instrument).toBeHidden();
+  await expect(panel.locator('[value="beginn"][type="radio"]')).toBeChecked();
+  await panel.locator('[data-instrument="eigentum"]').click();
+  await expect(periods).toHaveAttribute('data-period', 'eigentum');
+  await expect(periods.locator('dt')).toHaveCount(0);
+  await expect(row).toHaveCount(0);
+  await expect(panel.locator('[data-local]')).toBeHidden();
+  await page.goBack();
+  await expect(row).toHaveId(id);
+  await page.reload();
+  await expect(panel.locator('[data-local]')).toHaveAttribute('href', href!);
+  await page.goto('/service/mieterschutz/?thema=bauland#' + id);
+  await expect(page.locator('#' + id)).toBeInViewport();
+  await panel.locator('button').click();
+  await expect(page.locator('.orte li:visible')).toHaveCount(await town.locator('option').count() - 1);
+  await expect(page.locator('#regeln article:visible')).toHaveCount(await instrument.locator('option').count() - 1);
+});
+
+siteTest(['portal'])('Karteninformation führt vom Bezirk zum Kreis, zurück und zur Grundansicht', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/kreisreform/');
+  await page.locator('[data-map-load]').click();
+  const select = page.locator('[data-map-district]');
+  await expect(select).toBeEnabled();
+  const panel = page.locator('[data-detail-panel]');
+  const [firstDistrict, district] = await select.locator('option:enabled').allTextContents();
+  await select.focus();
+  for (const [key, name] of [['ArrowDown', firstDistrict], ['ArrowDown', district], ['ArrowUp', firstDistrict], ['ArrowDown', district]]) {
+    // macOS öffnet mit den Pfeiltasten das native Menü. Die Buchstabensuche
+    // wechselt direkt im geschlossenen Feld, Tab beendet das Suchpräfix.
+    if (process.platform === 'darwin') {
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.type(name);
+    } else {
+      await page.keyboard.press(key);
+    }
+    await expect(select).toBeFocused();
+    await expect(select).toHaveValue(name);
+    await expect(panel.locator('h3')).toHaveText(name);
+  }
+  await panel.locator('summary').press('Enter');
+  const entries = panel.locator('li');
+  await expect(panel.locator('summary')).toContainText(String(await entries.count()));
+  const first = entries.getByRole('button').first();
+  const county = await first.innerText();
+  await page.locator('[data-layer-toggle="neueKreise"]').uncheck();
+  await first.press('Enter');
+  await expect(page.locator('[data-layer-toggle="neueKreise"]')).toBeChecked();
+  await expect(panel.locator('h3')).toBeFocused();
+  expect(county).toContain(await panel.locator('h3').innerText());
+  const jump = panel.getByRole('link', { name: 'Zur Kartenansicht' });
+  await expect(jump).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await jump.press('Enter');
+  const canvas = page.locator('[data-map-canvas]');
+  await expect(canvas).toBeFocused();
+  await expect(canvas).toBeInViewport();
+  await expect(select).toHaveValue(district);
+  expect(county).toContain(await panel.locator('h3').innerText());
+  await panel.getByRole('button', { name: /Zurück zum Bezirk/u }).press('Enter');
+  await expect(panel.locator('h3')).toBeFocused();
+  await expect(panel.locator('h3')).toHaveText(district);
+  await expect(first).toBeVisible();
+  await page.locator('[data-map-reset]').click();
+  await expect(select).toHaveValue('');
+  await expect(panel.locator('details')).toHaveCount(0);
+});
+
+siteTest(['portal'])('Nur die Strukturkennzahl zählt und der kopierbare Wert bleibt stehen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/haushalt/');
+  const fact = page.locator('[data-count-up]');
+  await expect(fact).toHaveCount(1);
+  await expect(fact).toHaveText(/^\d+$/u);
+  const number = await fact.textContent();
+  await expect(fact.locator('[data-digit]')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  await fact.scrollIntoViewIfNeeded();
+  await expect(fact.locator('[data-digit]')).toHaveCount(0);
+  await expect(fact).toHaveText(number!);
+  await expect(fact.locator('[aria-live]')).toHaveCount(0);
+});
+
+siteTest(['portal'])('Servicekarten begrenzen das Licht auf gewählte Einstiege und lassen Texte stehen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  for (const path of ['/', '/service/']) {
+    await page.goto(path);
+    const card = page.locator('[data-card-light]').first();
+    const label = card.locator('a, .portal-access-card__title').first();
+    await card.scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
+    const before = await label.boundingBox();
+    await card.hover();
+    await expect.poll(() => label.boundingBox()).toEqual(before);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect.poll(() => card.evaluate(e => e.style.getPropertyValue('--light'))).toBe('');
+    await expect(page.locator('.portal-card[data-card-light]')).toHaveCount(0);
+  }
+});
+
+siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den letzten Kopierversuch', { tag: '@kompatibilitaet' }, async ({ page, request, browserName }) => {
+  const norm = await multiVersionNorm(request, { withUnits: true });
+  await prepareFunctionalPage(page);
+  await page.goto(lawUrl(norm.current.currentUrl));
+  const tools = page.locator('.norm-unit__tools:has([data-print-unit])').first();
+  const link = tools.locator('[data-copy-url]');
+  const message = tools.locator('[data-copy-feedback]');
+  await link.scrollIntoViewIfNeeded();
+  await link.focus();
+  // Unter macOS bezieht WebKit mit Wahltaste auch Schaltflächen in die Tabfolge ein.
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
+  const tip = page.getByRole('tooltip');
+  await expect(tip).toContainText('drucken');
+  await expect(tools.locator('[data-print-unit]')).toHaveAttribute('aria-describedby', (await tip.getAttribute('id'))!);
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+  await page.evaluate(() => {
+    let calls = 0;
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: () => ++calls === 1 ? new Promise<void>((_, reject) =>
+        window.addEventListener('late-denial', () => reject(new Error()), { once: true })) : Promise.resolve(),
+    } });
+  });
+  await link.focus();
+  const bounds = await link.boundingBox();
+  const url = page.url();
+  const target = new URL((await link.getAttribute('href'))!, url).href;
+  await link.press('Enter');
+  await expect(message).toBeEmpty();
+  await link.press('Enter');
+  await expect(message).toHaveAttribute('data-copy-state', 'success');
+  await page.evaluate(() => window.dispatchEvent(new Event('late-denial')));
+  await expect(message).toHaveText(/kopiert/iu);
+  await expect(link).toBeFocused();
+  expect(await link.boundingBox()).toEqual(bounds);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await link.press('Enter');
+  await expect(message).toHaveAttribute('data-copy-state', 'error');
+  const manual = message.getByRole('textbox');
+  await expect(manual).toHaveValue(target);
+  await expect(manual).not.toBeEditable();
+  expect(await link.boundingBox()).toEqual(bounds);
+  await expect(link).toBeFocused();
+  await manual.focus();
+  expect(await manual.evaluate((field: HTMLInputElement) => field.value.slice(field.selectionStart!, field.selectionEnd!))).toBe(target);
+  await page.keyboard.press('Escape');
+  await expect(manual).toHaveCount(0);
+  await expect(link).toBeFocused();
+  expect(page.url()).toBe(url);
 });
