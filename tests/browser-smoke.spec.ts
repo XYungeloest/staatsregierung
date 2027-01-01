@@ -3540,6 +3540,8 @@ siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den le
         window.addEventListener('late-denial', () => reject(new Error()), { once: true })) : Promise.resolve(),
     } });
   });
+  await link.focus();
+  const bounds = await link.boundingBox();
   await link.press('Enter');
   await expect(message).toBeEmpty();
   await link.press('Enter');
@@ -3547,8 +3549,8 @@ siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den le
   await page.evaluate(() => window.dispatchEvent(new Event('late-denial')));
   await expect(message).toHaveText(/kopiert/iu);
   await expect(link).toBeFocused();
+  expect(await link.boundingBox()).toEqual(bounds);
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
-  const bounds = await link.boundingBox();
   await link.press('Enter');
   await expect(message).toHaveAttribute('data-copy-state', 'error');
   await expect(message).toContainText('Adresszeile');

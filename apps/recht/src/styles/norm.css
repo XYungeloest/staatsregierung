@@ -425,6 +425,8 @@
 }
 
 .norm-unit__tools {
+  /* Die erste Textzeile der Rückmeldung darf die Werkzeuge nicht neu ausrichten. */
+  align-self: flex-start;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
