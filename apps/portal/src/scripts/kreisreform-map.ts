@@ -217,7 +217,10 @@ async function ensureLayer(key: LayerKey, state: MapState): Promise<Leaflet.GeoJ
       leafletLayer.on({
         mouseover: () => highlightLayer(key, leafletLayer, state),
         mouseout: () => resetLayerHighlight(key, leafletLayer, state),
-        click: () => selectFeature(key, typedFeature, leafletLayer, state),
+        click: () => {
+          selectFeature(key, typedFeature, leafletLayer, state);
+          setStatus(state.statusElement, `Ausgewählt: ${typedFeature.properties.name ?? 'Gebiet'}`);
+        },
       });
     },
   });
@@ -427,6 +430,10 @@ function openArea(state: MapState, area: Area, key: 'neueBezirke' | 'neueKreise'
   }
   state.map.fitBounds(area.getBounds(), { padding: [18, 18], animate: false });
   selectFeature(key, area.feature, area, state);
+}
+
+// Nur die Navigation aus einem ersetzten Detail heraus braucht ein neues Fokusziel.
+function focusDetail(state: MapState) {
   const heading = state.detailPanel.querySelector('h3')!;
   heading.tabIndex = -1;
   heading.focus();
@@ -447,6 +454,12 @@ function addTerritoryLinks(state: MapState, key: LayerKey, properties: Kreisrefo
   if (key === 'neueKreise') {
     const district = properties.bezirkNeu;
     const area = district && areaFor(state, district);
+    const canvas = state.map.getContainer();
+    const jump = document.createElement('a');
+    jump.href = '#' + canvas.id;
+    jump.className = 'map-return';
+    jump.textContent = 'Zur Kartenansicht';
+    panel.querySelector('h3')!.after(jump);
     if (!area) return;
     const back = document.createElement('button');
     back.type = 'button';
@@ -455,6 +468,7 @@ function addTerritoryLinks(state: MapState, key: LayerKey, properties: Kreisrefo
       openArea(state, area, 'neueBezirke');
       const list = panel.querySelector('details');
       if (list) list.open = true;
+      focusDetail(state);
     };
     panel.querySelector('h3')!.after(back);
     return;
@@ -465,7 +479,10 @@ function addTerritoryLinks(state: MapState, key: LayerKey, properties: Kreisrefo
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = item.textContent;
-    button.onclick = () => openArea(state, area, 'neueKreise');
+    button.onclick = () => {
+      openArea(state, area, 'neueKreise');
+      focusDetail(state);
+    };
     item.replaceChildren(button);
   }
 }

@@ -28,7 +28,7 @@ Typografierollen, Schaltflächen, Felder, Tabellen, Statusmarken, Buchstabenleis
 Seitenspalte, Vorschriftendaten, Rechtsbeziehungen), `versions.css` (Fassungen, Zeitachse,
 Protokoll, Vergleich), `publications.css`, `directory.css` (Verzeichnisse, A–Z, Sachgebiete,
 Hilfe) und `print.css`. Responsive und druckspezifische Regeln bleiben bei ihrem fachlichen Block;
-ihre Reihenfolge darf nicht ohne visuelle Regressionstests verändert werden.
+prüfe Änderungen ihrer Reihenfolge lokal an den gerenderten Ansichten.
 
 Je Selektor gibt es außerhalb von Media Queries eine Definition. Zulässig ist eine Gruppenregel mit
 unmittelbar folgender Verfeinerung desselben Selektors; zwei konkurrierende Stände sind es nicht.
@@ -885,12 +885,17 @@ Volltexttreffer zeigt einen Ausschnitt um die Fundstelle mit hervorgehobenem Beg
   Lage, im Dossier der aktuelle Abschnitt (`aria-current="location"`). Die Markierung
   gleitet in 165 ms. Text und Fokus wandern beim Lesen nicht mit. Die Seitenmarkierung
   `aria-current="page"` bleibt davon unabhängig. Das mobile Verzeichnis schließt bei
-  der Zielwahl. Beim Scrollen entsteht kein Verlaufseintrag.
+  der Zielwahl und zeigt beim Wiederöffnen die zuletzt gelesene Stelle. Die Reihenfolge
+  folgt dem Artikel. Untereinander stehende Abschnitte wechseln an der Leselinie,
+  nebeneinander stehende respektieren die gewählte Spalte. Beim Scrollen entsteht
+  kein Verlaufseintrag.
 - **Ortsauskunft.** Auf großen Bildschirmen stehen Themenwahl und Ergebnis nebeneinander.
   Auf schmalen Geräten folgen zwei native Auswahlfelder und die Auskunft aufeinander.
   Die URL hält Ort und Thema zusammen. Ein direkt adressierter Ort oder Abschnitt bleibt
   sichtbar. Das Häkchen bestätigt die Auswahl, die fachlichen Voraussetzungen stehen im Text.
-  Im Druck und ohne JavaScript bleibt das vollständige Verzeichnis erhalten.
+  Aufeinanderfolgende Regelungen erhalten je eine Zeile mit hervorgehobener
+  Zeitgrenze, Laufzeit und Fundstelle. Im Druck und ohne JavaScript bleibt das
+  vollständige Verzeichnis erhalten.
 - **Höhenlinien.** Der Slot `terrain` im Bereichskopf ist für den Mieterschutz und die
   Kreisreform vorgesehen. Die Linien rechts sind statisch und rein dekorativ. Bei wenig Platz,
   im Druck und bei erzwungenen Farben entfallen sie. Karten, Bilder, Gesetzestexte und
@@ -901,7 +906,9 @@ Volltexttreffer zeigt einen Ausschnitt um die Fundstelle mit hervorgehobenem Beg
 - **Gebietskarte.** Die Textsuche und die Tabelle verwenden nur die Gebietsdaten ohne
   Flächen. Erst das Öffnen lädt die Karte. Eine Bezirksauswahl zeigt die Zahl der zugehörigen
   Kreise. Nur eine eindeutig zugeordnete Fläche erhält einen Weg in die Kartenansicht.
-  Zurück zum Bezirk führt zur geöffneten Liste.
+  Beim Durchlaufen der Bezirke bleibt der Fokus im Auswahlfeld. Der Rückweg zum
+  Bezirk öffnet die Kreisliste. Im gestapelten Layout führt „Zur Kartenansicht“
+  aus dem Kreisdetail direkt zur fokussierten Karte und erhält den Ausschnitt.
 - **Zugangskarten.** Nur die häufigen Anliegen der Startseite und die zentralen Zugänge
   der Serviceübersicht erhalten einen örtlich helleren Rand am feinen Zeiger. Die Karte
   selbst bleibt stehen. Bei Tastaturbedienung ist der Fokusrahmen fest, auf Touchgeräten
@@ -915,8 +922,11 @@ Volltexttreffer zeigt einen Ausschnitt um die Fundstelle mit hervorgehobenem Beg
 
 - **Kopieren.** Die jüngste Aktion erhält genau eine Meldung an ihrem Auslöser.
   Erst eine erfolgreiche Antwort der Zwischenablage löst Häkchen und Bestätigung aus.
-  Das Zeichen erscheint in 155 ms. Der Fehlerfall zeigt den manuellen Kopierweg.
-  Die Meldung lässt den Fokus und die fachlichen Statusfarben unverändert.
+  Das Zeichen erscheint in 155 ms. Bei fehlendem Zugriff steht derselbe Wert
+  schreibgeschützt zum manuellen Kopieren bereit, bis Escape oder ein neuer
+  Kopiervorgang das Feld schließt. Die Adresse bleibt unverändert. Der reservierte
+  Platz hält die Navigation stabil. Bei wenig Textbreite stehen Status und Fassung
+  untereinander, Schaltflächen dürfen mehrzeilig werden.
 - **Werkzeughinweise.** Link und Einzeldruck nennen die betroffene Stelle beim
   ersten Überfahren nach 320 ms, beim Wechsel innerhalb von 450 ms und bei
   Tastaturfokus sofort. Der gemeinsame Hinweis ist überfahrbar und mit Escape schließbar.

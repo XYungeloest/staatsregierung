@@ -2557,6 +2557,16 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
     };
     await checkColumns();
 
+    // Beim Tastaturweg muss zuerst der Link im Blick sein. Ein gleichzeitiger
+    // Fokus- und Ankersprung kann sonst den zweiten Bildlauf unterbrechen.
+    const follow = async (link: Locator, target: Locator) => {
+      await link.focus();
+      await expect(link).toBeInViewport();
+      await page.keyboard.press('Enter');
+      await expect(target).toBeFocused();
+      await expect(target).toBeInViewport();
+    };
+
     for (const [i, programme] of module.items.entries()) {
       const card = cards.nth(i);
       await expect(card).toContainText(programme.eligibility);
@@ -2567,18 +2577,14 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
       for (const parent of [overview, section]) {
         const jump = parent.getByRole('link', { name: programme.shortLabel, exact: true });
         await expect(jump).toHaveAttribute('href', '#programm-' + programme.normSlug);
-        await jump.press('Enter');
-        await expect(heading).toBeInViewport();
-        await expect(heading).toBeFocused();
+        await follow(jump, heading);
       }
       const steps = card.locator('.steps a');
       await expect(steps).toHaveCount(3);
       await expect(card.locator('.programme-status')).toBeVisible();
       for (const step of await steps.all()) {
         const id = await step.getAttribute('href');
-        await step.press('Enter');
-        await expect(card.locator(id!)).toBeFocused();
-        await expect(card.locator(id!)).toBeInViewport();
+        await follow(step, card.locator(id!));
       }
       const details = section.locator('.offer').nth(i).locator('details').first();
       const before = await geometry();
@@ -2609,6 +2615,18 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
       expect(new URL(href).origin).toBe(new URL(siteUrls.law).origin);
       expect(new URL(href).pathname).toMatch(/^\/verkuendungen\/[^/]+\/$/u);
     }
+
+    // In einer Spalte ist die Chronologie ein eigener Leseabschnitt im Überblick.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await briefing.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    const contents = page.getByRole('navigation', { name: 'In diesem Dossier' });
+    const active = contents.locator('a[aria-current="location"]');
+    await expect(active).toHaveAttribute('href', '#ueberblick');
+    await briefing.locator('#chronologie').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(active).toHaveAttribute('href', '#chronologie');
+    await contents.locator('summary').press('Enter');
+    await expect(contents.locator('a[href="#chronologie"]')).toBeVisible();
+    await expect(active).toHaveAttribute('href', '#chronologie');
   }
 });
 
@@ -2823,13 +2841,20 @@ siteTest(['portal'])('Mieterschutz hält Ortsziel, Thema und Verlauf über den B
   const [id] = await town.selectOption({ index: 1 });
   const row = page.locator('.orte li:visible');
   await expect(row).toHaveId(id);
+  const periods = panel.locator('[data-period]:visible');
+  await instrument.selectOption('stopp');
+  await expect(periods.locator('dt')).toHaveCount(2);
   await instrument.selectOption('beginn');
+  await expect(periods.locator('dt')).toHaveCount(2);
+  await expect(periods.locator('dd')).toHaveCount(2);
   const href = await row.locator('[data-for="beginn"]').getAttribute('href');
   await expect(panel.locator('[data-local]')).toHaveAttribute('href', href!);
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(instrument).toBeHidden();
   await expect(panel.locator('[value="beginn"][type="radio"]')).toBeChecked();
   await panel.locator('[data-instrument="eigentum"]').click();
+  await expect(periods).toHaveAttribute('data-period', 'eigentum');
+  await expect(periods.locator('dt')).toHaveCount(0);
   await expect(row).toHaveCount(0);
   await expect(panel.locator('[data-local]')).toBeHidden();
   await page.goBack();
@@ -2849,9 +2874,23 @@ siteTest(['portal'])('Karteninformation führt vom Bezirk zum Kreis, zurück und
   await page.locator('[data-map-load]').click();
   const select = page.locator('[data-map-district]');
   await expect(select).toBeEnabled();
-  const [district] = await select.selectOption({ index: 1 });
   const panel = page.locator('[data-detail-panel]');
-  await expect(panel.locator('h3')).toHaveText(district);
+  const [firstDistrict, district] = await select.locator('option:enabled').allTextContents();
+  await select.focus();
+  for (const [key, name] of [['ArrowDown', firstDistrict], ['ArrowDown', district], ['ArrowUp', firstDistrict], ['ArrowDown', district]]) {
+    // macOS öffnet mit den Pfeiltasten das native Menü. Die Buchstabensuche
+    // wechselt direkt im geschlossenen Feld, Tab beendet das Suchpräfix.
+    if (process.platform === 'darwin') {
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.type(name);
+    } else {
+      await page.keyboard.press(key);
+    }
+    await expect(select).toBeFocused();
+    await expect(select).toHaveValue(name);
+    await expect(panel.locator('h3')).toHaveText(name);
+  }
   await panel.locator('summary').press('Enter');
   const entries = panel.locator('li');
   await expect(panel.locator('summary')).toContainText(String(await entries.count()));
@@ -2862,7 +2901,17 @@ siteTest(['portal'])('Karteninformation führt vom Bezirk zum Kreis, zurück und
   await expect(page.locator('[data-layer-toggle="neueKreise"]')).toBeChecked();
   await expect(panel.locator('h3')).toBeFocused();
   expect(county).toContain(await panel.locator('h3').innerText());
+  const jump = panel.getByRole('link', { name: 'Zur Kartenansicht' });
+  await expect(jump).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await jump.press('Enter');
+  const canvas = page.locator('[data-map-canvas]');
+  await expect(canvas).toBeFocused();
+  await expect(canvas).toBeInViewport();
+  await expect(select).toHaveValue(district);
+  expect(county).toContain(await panel.locator('h3').innerText());
   await panel.getByRole('button', { name: /Zurück zum Bezirk/u }).press('Enter');
+  await expect(panel.locator('h3')).toBeFocused();
   await expect(panel.locator('h3')).toHaveText(district);
   await expect(first).toBeVisible();
   await page.locator('[data-map-reset]').click();
@@ -2929,6 +2978,8 @@ siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den le
   });
   await link.focus();
   const bounds = await link.boundingBox();
+  const url = page.url();
+  const target = new URL((await link.getAttribute('href'))!, url).href;
   await link.press('Enter');
   await expect(message).toBeEmpty();
   await link.press('Enter');
@@ -2940,7 +2991,15 @@ siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den le
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
   await link.press('Enter');
   await expect(message).toHaveAttribute('data-copy-state', 'error');
-  await expect(message).toContainText('Adresszeile');
+  const manual = message.getByRole('textbox');
+  await expect(manual).toHaveValue(target);
+  await expect(manual).not.toBeEditable();
   expect(await link.boundingBox()).toEqual(bounds);
   await expect(link).toBeFocused();
+  await manual.focus();
+  expect(await manual.evaluate((field: HTMLInputElement) => field.value.slice(field.selectionStart!, field.selectionEnd!))).toBe(target);
+  await page.keyboard.press('Escape');
+  await expect(manual).toHaveCount(0);
+  await expect(link).toBeFocused();
+  expect(page.url()).toBe(url);
 });

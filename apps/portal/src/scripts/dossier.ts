@@ -30,19 +30,24 @@ export function followSections(contents: HTMLDetailsElement) {
 
   function read() {
     const line = Math.min(innerHeight * .25, 180);
-    let active = first;
-    const target = document.querySelector(':target');
+    let active: typeof first | undefined;
+    let closest = -Infinity;
     for (const item of items) {
       const box = item.section.getBoundingClientRect();
-      if (box.top > line) continue;
-      // 'Stand' und 'Chronologie' können nebeneinander liegen.
-      if (item.section.contains(target) && box.bottom > line && item.link.hash === location.hash) {
-        active = item;
-        break;
+      if (!box.height || box.top > line || box.top < closest) continue;
+      // Eine Unterüberschrift übernimmt erst an der Leselinie und nur für ihren Abschnitt.
+      if (active && active.section.contains(item.section)) {
+        if (box.bottom <= line) continue;
+        // Stehen beide Inhalte nebeneinander, zählt die bewusst gewählte Spalte.
+        const sibling = item.section.previousElementSibling;
+        if (active.link.hash === location.hash && sibling && sibling.getBoundingClientRect().right <= box.left) continue;
       }
-      if (!active.section.contains(item.section)) active = item;
+      active = item;
+      closest = box.top;
     }
-    activate(active.link);
+    // Beim Wiederöffnen liegt das Verzeichnis vor dem gesamten Artikel.
+    // Ohne Abschnitt an der Leselinie bleibt die zuletzt gelesene Stelle markiert.
+    activate(active?.link ?? current ?? first.link);
   }
   let frame = 0;
   function schedule() {

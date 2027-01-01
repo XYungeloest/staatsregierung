@@ -178,6 +178,15 @@ siteTest(['portal'])('Reformdossier bietet auf dem Smartphone ein aufklappbares 
   await expect(section).toHaveAttribute('aria-current', 'location');
   await page.setViewportSize({ width: 1280, height: 920 });
   await expect(section).toBeVisible();
+  await expect(section).toHaveAttribute('aria-current', 'location');
+
+  const url = page.url();
+  const active = contents.locator('a[aria-current="location"]');
+  for (const id of ['auswirkungen', 'rechtsgrundlagen', 'auswirkungen']) {
+    await page.locator('#' + id).evaluate(target => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await expect(active).toHaveAttribute('href', '#' + id);
+    expect(page.url()).toBe(url);
+  }
 });
 
 siteTest(['law'])('OstRecht-Suche hält URL, Filterchips und Browserverlauf synchron', { tag: '@release' }, async ({ page, request }) => {

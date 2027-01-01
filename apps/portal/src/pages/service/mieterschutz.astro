@@ -14,10 +14,16 @@ const edition = (number: number) => getPublicationUrl('ogvbl-2027-' + number);
 const topics = [['', 'Alle Instrumente'], ...instruments];
 // Die Kurzangabe verweist auf die vollständigen Regeln darunter. Die Ortsziele stammen aus der Liste.
 const periods = {
-  beginn: '1. Januar 2026 bis 28. Februar 2027 · OGVBl. 2025 Nr. 11. Vom 1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 7.',
+  beginn: [
+    { heading: 'Bis 28. Februar 2027', detail: 'Seit 1. Januar 2026 · OGVBl. 2025 Nr. 11' },
+    { heading: 'Ab 1. März 2027', detail: 'Bis 29. Februar 2032 · OGVBl. 2027 Nr. 7' },
+  ],
   index: '1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 8. Maßgeblich ist der Zugang der Änderungserklärung.',
   kappung: '1. Januar 2026 bis 31. Dezember 2030 · OGVBl. 2025 Nr. 12. Prüfen Sie zuerst den Mietenstopp.',
-  stopp: '23. Januar 2026 bis 28. Februar 2027 · OGVBl. 2026 Nr. 2. Vom 1. März 2027 bis 31. Dezember 2030 · OGVBl. 2027 Nr. 9 für bei Inkrafttreten bestehende Mietverhältnisse.',
+  stopp: [
+    { heading: 'Bis 28. Februar 2027', detail: 'Seit 23. Januar 2026 · OGVBl. 2026 Nr. 2' },
+    { heading: 'Ab 1. März 2027', detail: 'Bis 31. Dezember 2030 für bei Inkrafttreten bestehende Mietverhältnisse · OGVBl. 2027 Nr. 9' },
+  ],
   kuendigung: '1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 8. Bei Veräußerung oder Belastung nach dem 28. Februar 2027 kann die individuelle Sperrfrist darüber hinausreichen.',
   erhaltung: '1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 10. Lassen Sie Gebiet und Geltung der örtlichen sozialen Erhaltungssatzung bei der Gemeinde prüfen.',
   bauland: 'Eine Ausweisung zur Baulandmobilisierung mit Zeitraum ist hier nicht belegt. Fragen Sie die örtliche Bauverwaltung.',
@@ -52,7 +58,13 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
       <div class="finding">
         <p role="status">Alle Gemeinden · Alle Instrumente</p>
         <p data-intro>Wählen Sie ein Thema und eine Gemeinde. Für Regelungen nach dem Baugesetzbuch ist das Grundstück gesondert zu prüfen.</p>
-        {instruments.map(([id]) => <p data-period={id} hidden>{periods[id]}</p>)}
+        {instruments.map(([id]) => {
+          const period = periods[id];
+          return Array.isArray(period)
+            ? <dl data-period={id} hidden>{period.map(({ heading, detail }) =>
+                <div><dt>{heading}</dt><dd>{detail}</dd></div>)}</dl>
+            : <p data-period={id} hidden>{period}</p>;
+        })}
         <p data-term hidden></p>
         <a data-local href="#ortsverzeichnis">Zum Ortsverzeichnis</a>
         <a data-rules href="#regeln">Regeln und Zeiträume</a>
@@ -147,7 +159,10 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
   select, button { font: inherit; font-size: 1rem; font-weight: 550; min-width: 0; min-height: 2.85rem; width: 100%; padding: .5rem; border: 1px solid currentColor; border-radius: .25rem; background: white; color: var(--color-heading); }
   button { justify-self: start; cursor: pointer; border: 0; text-decoration: underline; text-underline-offset: .22em; padding-inline: 0; width: auto; color: var(--color-primary); }
   .finding { background: var(--color-surface-muted); padding: 1rem; border-left: 3px solid var(--color-secondary); margin-top: .5rem; overflow-wrap: anywhere; }
-  .finding p { margin: 0 0 .65rem; }
+  .finding :is(p, dl) { margin: 0 0 .65rem; }
+  .finding dt { font-weight: 600; }
+  .finding dd { margin: 0; }
+  .finding dl > div + div { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
   .finding a:not([hidden]) { display: block; padding-block: .4rem; font-weight: 600; }
   [role=status] { font-size: var(--text-base-plus); font-weight: 700; line-height: 1.35; }
   [role=status][data-confirmed]::before { content: ''; display: inline-block; width: .42em; height: .75em; border: solid var(--color-secondary); border-width: 0 .14em .14em 0; transform: rotate(45deg); margin: 0 .6em 0 .2em; }

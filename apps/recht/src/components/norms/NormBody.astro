@@ -214,9 +214,9 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
                       {changeMarkText(anchorId) ? <a class="norm-unit__change" href={`${changes!.compareHref}#vergleich-${anchorId}`}>{changeMarkText(anchorId)}</a> : null}
                       {historyDetails(anchorId) ? <details class="norm-unit__history" data-unit-history={anchorId}><summary>Verlauf</summary><div class="norm-unit__history-body"><a href={historyDetails(anchorId)}>Änderungsprotokoll der Vorschrift</a></div></details> : null}
                       <span class="norm-unit__tools" data-copy-group>
-                        <span class="r-feedback norm-unit__feedback" aria-live="polite" data-copy-feedback></span>
                         <a href={`#${anchorId}`} data-copy-url={anchorId} data-copy-done="Kopiert" data-tool-hint={`Link zu ${unitTitle(block)} kopieren`}>Link</a>
                         <button type="button" data-print-unit={anchorId} data-tool-hint={`Nur ${unitTitle(block)} drucken`}>Drucken</button>
+                        <span class="r-feedback norm-unit__feedback" aria-live="polite" data-copy-feedback></span>
                       </span>
                     </div>
                     <div id={`${anchorId}-inhalt`} class="norm-unit__body">
@@ -249,8 +249,8 @@ const signaturePlace = (items: Array<{ block: NormBodyBlock }>): string | undefi
                     {changeMarkText(anchorId) ? <a class="norm-unit__change" href={`${changes!.compareHref}#vergleich-${anchorId}`}>{changeMarkText(anchorId)}</a> : null}
                     {historyDetails(anchorId) ? <details class="norm-unit__history" data-unit-history={anchorId}><summary>Verlauf</summary><div class="norm-unit__history-body"><a href={historyDetails(anchorId)}>Änderungsprotokoll der Vorschrift</a></div></details> : null}
                     <span class="norm-unit__tools" data-copy-group>
-                      <span class="r-feedback norm-unit__feedback" aria-live="polite" data-copy-feedback></span>
                       <a href={`#${anchorId}`} data-copy-url={anchorId} data-copy-done="Kopiert" data-tool-hint={`Link zu ${unitTitle(block)} kopieren`}>Link</a>
+                      <span class="r-feedback norm-unit__feedback" aria-live="polite" data-copy-feedback></span>
                     </span>
                   </div>
                   {block.children && block.children.length > 0 ? (

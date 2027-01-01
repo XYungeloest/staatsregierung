@@ -48,6 +48,7 @@
   border-bottom: var(--line) solid var(--border-default);
   max-width: var(--page-max);
   margin: 0 auto;
+  container: norm-head / inline-size;
 }
 
 .norm-page-header__title {
@@ -103,9 +104,20 @@
   display: none;
 }
 
+:is(.norm-page-header__tools, .norm-aside__actions) .r-btn {
+  white-space: normal;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding-block: var(--space-1);
+}
+
 .norm-page-header__feedback {
+  min-height: 2.4em;
   line-height: 1.2;
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   margin-top: var(--space-1);
 }
 
@@ -326,6 +338,7 @@
 /* Das Lesemaß gilt für den Textkörper rechts der Adressspalte: Adressspalte und Lücke kommen zum
    Maß hinzu, damit ein Absatz bei 1440 px rund 70 Zeichen je Zeile trägt (Raster 260/690/250). */
 .norm-body {
+  container: norm-text / inline-size;
   font-family: var(--font-serif);
   font-size: var(--fs-body);
   line-height: var(--lh-legal);
@@ -462,13 +475,15 @@
   width: 8em;
   min-height: 2.4em;
   line-height: 1.2;
-  text-align: right;
+  max-width: 100%;
   color: var(--text-secondary);
 }
-@media (max-width: 47.99rem) {
-  .norm-unit__feedback { order: 1; text-align: left; }
+.norm-facts dd > .r-feedback, .norm-aside .r-feedback, .norm-facts__link-tools .r-feedback {
+  display: flex;
+  align-items: center;
+  flex-basis: 100%;
+  min-height: 2.4em;
 }
-.norm-facts dd > .r-feedback { display: block; min-height: 1.6em; }
 .norm-tools-help { display: none; }
 @media screen and (any-pointer: coarse) {
   .norm-tools-help { display: block; font-size: var(--fs-caption); }
@@ -1191,6 +1206,24 @@ a.norm-timeline__date:hover {
   }
 
   .norm-page-header__feedback { margin: 0; }
+}
+
+/* Die verfügbare Textbreite hängt auch von der gewählten Schriftgröße ab. */
+@container norm-head (max-width: 25rem) {
+  .norm-page-header__status {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .norm-page-header__status .r-status { white-space: normal; max-width: 100%; }
+  .norm-page-header__feedback { justify-content: flex-start; }
+}
+
+@container norm-text (max-width: 20rem) {
+  .norm-amendment-list .norm-amendment-item {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
 }
 
 /* Änderungen am Ort der Änderung (E36): Textzeichen in der Kopfzeile der Einheit, verlinkt auf den

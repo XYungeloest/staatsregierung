@@ -33,7 +33,6 @@ const kicker = normKicker(norm);
 const primarySubject = norm.meta.primarySubject ?? norm.meta.subjects[0];
 const immutable = immutableLink || model.temporalKind !== 'current';
 const linkLabel = immutable ? 'Fassungslink' : 'Link';
-const linkDone = immutable ? 'Link zu dieser Fassung wurde kopiert.' : 'Link zur Vorschrift wurde kopiert.';
 const bandLabels = { historical: 'HISTORISCHE FASSUNG', future: 'KÜNFTIGE FASSUNG', 'unknown-effective': 'INKRAFTTRETEN NICHT BELEGT' } as const;
 ---
 
@@ -68,8 +67,8 @@ const bandLabels = { historical: 'HISTORISCHE FASSUNG', future: 'KÜNFTIGE FASSU
     </div>
     <nav class="norm-page-header__tools" aria-label="Werkzeuge zur Vorschrift">
       <a class="r-btn norm-page-header__outline-link" href={outlineHref} data-outline-open>Inhalt</a>
-      <button class="r-btn" type="button" data-copy-text="norm-full-citation" data-copy-done="Vollzitat wurde kopiert.">Vollzitat</button>
-      <button class="r-btn" type="button" data-copy-url data-copy-href={immutable ? getNormVersionUrl(norm.meta.slug, version.versionId) : getNormUrl(norm.meta.slug)} data-copy-done={linkDone}>{linkLabel}</button>
+      <button class="r-btn" type="button" data-copy-text="norm-full-citation" data-copy-done="Vollzitat kopiert.">Vollzitat</button>
+      <button class="r-btn" type="button" data-copy-url data-copy-href={immutable ? getNormVersionUrl(norm.meta.slug, version.versionId) : getNormUrl(norm.meta.slug)} data-copy-done="Link kopiert.">{linkLabel}</button>
       <button class="r-btn" type="button" data-print-page>Drucken</button>
       {officialPdf ? <a class="r-btn" href={officialPdf}>Amtliches PDF</a> : <a class="r-btn" href={getNormVersionPdfPath(norm.meta.slug, version.versionId)} type="application/pdf">Als PDF</a>}
     </nav>

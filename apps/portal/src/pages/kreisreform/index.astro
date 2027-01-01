@@ -216,6 +216,7 @@ const kreisreformFaq = [
           </div>
 
           <div
+            id="kartenansicht"
             class="kreisreform-map-canvas"
             data-map-canvas
             tabindex="0"
@@ -246,7 +247,7 @@ const kreisreformFaq = [
               {neueBezirke.map(({ name }) => <option>{name}</option>)}
             </select>
           </label>
-          <div data-detail-panel aria-live="polite">
+          <div data-detail-panel>
           <p class="eyebrow">Auswahl</p>
           <h3>Gebiet auswählen</h3>
           <p>Wählen Sie ein Gebiet in der Karte oder einen Treffer aus der Suche aus.</p>
@@ -734,7 +735,8 @@ const kreisreformFaq = [
     }
     .district-picker { display: grid; font-weight: 650; gap: .4rem; margin-bottom: 1rem; }
     .district-picker select { min-width: 0; width: 100%; min-height: 2.75rem; font: inherit; }
-    .kreisreform-detail-panel :global(:is(button, summary)) {
+    .kreisreform-detail-panel :global(.map-return) { display: none; }
+    .kreisreform-detail-panel :global(:is(button, summary, .map-return)) {
       cursor: pointer;
       font: inherit;
       color: var(--color-primary);
@@ -747,7 +749,7 @@ const kreisreformFaq = [
       text-decoration: underline;
       text-underline-offset: .2em;
     }
-    .kreisreform-detail-panel :global(:is(button, summary):hover) { background: var(--color-info-blue); }
+    .kreisreform-detail-panel :global(:is(button, summary, .map-return):hover) { background: var(--color-info-blue); }
     .kreisreform-detail-panel :global(details) { margin-top: 1rem; background: var(--color-surface-muted); }
     .kreisreform-detail-panel :global(summary) { font-weight: 700; }
     .kreisreform-detail-panel :global(details ul) { list-style: none; padding: 0; margin: 0; gap: 0; }
@@ -799,6 +801,13 @@ const kreisreformFaq = [
 
       .kreisreform-map-canvas {
         min-height: 28rem;
+        scroll-margin-top: 5rem;
+      }
+
+      .kreisreform-detail-panel :global(.map-return) {
+        display: flex;
+        margin-bottom: var(--space-2);
+        align-items: center;
       }
     }
 
