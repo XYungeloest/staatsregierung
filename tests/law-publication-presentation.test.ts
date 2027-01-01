@@ -89,6 +89,8 @@ test('eine nichtnormative Veröffentlichung bleibt Eintrag der Ausgabe, aber kei
   assert.equal(findDocumentaryHit(split, 'Prüfgruppe dorf'), undefined);
   assert.ok(findDocumentaryHit(documents, 'Prüfgruppe tagt')?.url.endsWith('#anlage'));
   assert.equal(findDocumentaryHit(documents, 'Musterort')?.title, entry.title);
+  const local = { ...documents[0], documents: [{ id: 'ort-2', title: 'Erläuterung · 2. Musterort', text: 'Beispiel' }] };
+  assert.ok(findDocumentaryHit([...documents, local], 'Musterort')?.url.endsWith('#ort-2'));
   assert.equal(findDocumentaryHit(documents, 'Grossdorf')?.title, entry.title);
   for (const q of ['dorf', 'die', 'Prüfgruppe -Großdorf', 'TBl. 2026 Nr. 3']) {
     assert.equal(findDocumentaryHit(documents, q), undefined);

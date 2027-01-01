@@ -252,6 +252,25 @@ test('Beschluss mit eigener Inkrafttretensregel und Erlass behalten die gedruckt
     assert.deepEqual(sections[0].children[0].children.map((block) => block.label), ['1.', '2.', '3.']);
     assert.equal(parsed.body.at(-1).text, 'Alex Beispiel');
   }
+  const source = gazette('Erlass', 'Dieser Erlass tritt mit seiner Bekanntmachung in Kraft.')
+    .replace('<h1>', '<h1 id="vorschrift">')
+    .replace('style="text-align:center"', 'class="zeichnung" data-pdf-seite="2" style="text-align:center"');
+  const appendix = `<section class="begruendung" data-zugehoerig="vorschrift">
+      <h2 class="h" id="begruendung" data-pdf-seite="3">Begründung</h2>
+      <p class="d" data-pdf-seite="3">Zum Prüferlass</p>
+      <h3 class="a" id="gruende" data-pdf-seite="3">Einzelheiten</h3>
+      <p class="p" id="zweck" data-pdf-seite="3">Mehr Transparenz.</p>
+      <p class="f" data-pdf-seite="3">Dresden, den 10. Mai 2026</p>
+    </section>`;
+  const withReasons = source.replace('</body>', appendix + '</body>');
+  const parsed = parsePublicationHtml(file, withReasons);
+  assert.deepEqual(parsed.body, parsePublicationHtml(file, source).body);
+  assert.equal(parsed.reasons[3].text, 'Mehr Transparenz.');
+  for (const bad of [appendix + appendix, appendix + '<p>Nachtrag</p>', appendix.replace('zugehoerig="vorschrift"', 'zugehoerig="anders"'),
+    appendix.replace('id="zweck"', 'id="gruende"'), appendix.replace('seite="3"', 'seite="5"'), appendix.replace('class="a"', 'class="z"')]) {
+    assert.throws(() => parsePublicationHtml(file, source.replace('</body>', bad + '</body>')), /Begründung/u);
+  }
+  assert.throws(() => parsePublicationHtml(file, withReasons.replace('class="zeichnung"', '')), /Begründung/u);
   assert.equal(inferEffectiveDate('Dieser Erlass tritt mit seiner Bekanntmachung, frühestens jedoch mit dem Beschluss, in Kraft.', '2026-05-10'), null);
 });
 
@@ -688,6 +707,16 @@ test('in einer zitierten Neufassung gilt dieselbe Einrückungsregel wie außerha
   const [one, two] = listItems(paragraph.children);
   assert.deepEqual([one.label, two.label], ['(1)', '(2)']);
   assert.deepEqual(listLabels(one.children), ['1.', '2.']);
+});
+
+test('Gedruckte Gliederung eines Ersatzzitats behält das öffnende Anführungszeichen', () => {
+  const { section } = nestingFixture(`
+    <ol class="lst-kix_cmd-0 start" start="1"><li style="margin-left:36pt">§ 3 wird wie folgt gefasst:</li></ol>
+    <p class="gliederung">„§ 3<br>Ausnahmen</p>
+    <p>Der Antrag ist zu prüfen.“</p>`, CMD);
+  const quote = quoteOf(listItems(section.children)[0]);
+  assert.equal(quote.children[0].label, '„§ 3');
+  assert.match(JSON.stringify(quote), /prüfen\.“/u);
 });
 
 test('ein Absatz ohne Doppelpunkt behält die gespeicherte Geschwisterkonvention seiner Nummern', () => {

@@ -496,7 +496,7 @@ function trimSnippet(value: string): string {
  * Trefferstelle: Adresse (§ 12 Abs. 3) links, Ausschnitt in der Serife rechts. Ohne Textstelle
  * nennt die Adresse die Art des Treffers (etwa „Treffer im Titel“).
  */
-function placesMarkup(hit: SearchHit): string {
+function placesMarkup(hit: SearchHit, query: string): string {
   if (!hit.snippet && !hit.unitAnchor) return '';
   const prefixLabel = [hit.unitLabel, hit.unitTitle].filter(Boolean).join(' ') || hit.matchLabel;
   // Ein Titel kann den ersten Textausschnitt als Leseprobe mitbringen.
@@ -504,7 +504,10 @@ function placesMarkup(hit: SearchHit): string {
   const prefix = unitMatch && hit.unitAnchor
     ? `<a class="search-hit__place" href="${escapeHtml(`${hit.url}#${hit.unitAnchor}`)}">${escapeHtml(prefixLabel)}</a>`
     : `<span class="search-hit__place r-muted">${escapeHtml(unitMatch ? prefixLabel : hit.matchLabel)}</span>`;
-  return `<ul class="search-hit__places"><li data-search-match-kind="${escapeHtml(hit.matchKind)}">${prefix}<span class="search-hit__context">${hit.snippet ? escapeHtml(trimSnippet(hit.snippet)) : ''}</span></li></ul>`;
+  const terms = new Set((query.match(/[\p{L}\p{N}]+/gu) ?? []).map((word) => word.toLocaleLowerCase('de')));
+  const snippet = trimSnippet(hit.snippet ?? '').split(/([\p{L}\p{N}]+)/gu)
+    .map((word) => terms.has(word.toLocaleLowerCase('de')) ? '<mark>' + escapeHtml(word) + '</mark>' : escapeHtml(word)).join('');
+  return `<ul class="search-hit__places"><li data-search-match-kind="${escapeHtml(hit.matchKind)}">${prefix}<span class="search-hit__context">${snippet}</span></li></ul>`;
 }
 
 /**
@@ -531,12 +534,12 @@ function renderHit(hit: SearchHit, state: NormSearchState): string {
   return `
     <article class="search-hit">
       <div class="search-hit__title">
-        <h3><a href="${escapeHtml(hit.url)}">${escapeHtml(block.heading)}</a></h3>
+        <h3><a href="${escapeHtml(hit.unitAnchor?.includes('-eintrag-') ? hit.url + '#' + hit.unitAnchor : hit.url)}">${escapeHtml(block.heading)}</a></h3>
         ${ident ? `<span class="search-hit__ident">${escapeHtml(ident)}</span>` : ''}
         ${block.longTitle ? `<span class="search-hit__long r-meta">${escapeHtml(block.longTitle)}</span>` : ''}
       </div>
       <div class="search-hit__meta">${meta}</div>
-      ${placesMarkup(hit)}
+      ${placesMarkup(hit, state.q)}
       <div class="search-hit__links r-inline-list"><a href="${escapeHtml(`${hit.currentUrl}history/`)}">${escapeHtml(NORM_HISTORY_LABEL)}</a>${hit.ministry ? `<span class="r-muted">${escapeHtml(hit.ministry)}</span>` : ''}</div>
     </article>
   `;

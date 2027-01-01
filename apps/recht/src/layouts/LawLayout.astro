@@ -181,6 +181,7 @@ const footerServiceLinks = [
         <slot />
       </main>
 
+      {analyticsEnabled ? <AnalyticsConsentBanner /> : null}
       <footer class="law-footer">
         <div class="r-container law-footer__inner">
           <div class="law-footer__brand">
@@ -209,7 +210,6 @@ const footerServiceLinks = [
       </footer>
     </div>
     <button type="button" class="r-btn law-back-to-top" data-back-to-top aria-label="Zum Seitenanfang" hidden><span aria-hidden="true">↑</span></button>
-    {analyticsEnabled ? <AnalyticsConsentBanner /> : null}
     {analyticsEnabled ? <script>import '@ostrecht/shared/scripts/analytics-consent.ts';</script> : null}
     <script>import '../scripts/norm-autocomplete.ts';</script>
     <script>import '../scripts/shell.ts';</script>

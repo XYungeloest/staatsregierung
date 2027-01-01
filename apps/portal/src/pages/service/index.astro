@@ -1,4 +1,5 @@
 ---
+import { housingUrl, housingTitle, housingSummary } from '../../lib/mieterschutz.ts';
 import { creditsUrl } from '../../lib/photos.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
@@ -73,6 +74,8 @@ const authorityNumber = siteConfig.contact.authorityNumber;
     </div>
     <div class="service-entry-grid">
       <ServiceCard title="Behörde finden" body="Staatssekretariate und Büro des Staatspräsidenten mit Kontakt." href={getCabinetUrl()} icon="ministry" />
+      <ServiceCard title={housingTitle} body={housingSummary} href={housingUrl} icon="topics" />
+      <ServiceCard title="Kulturpass" body="Guthaben für 18-Jährige und Nachweise ohne Smartphone." href="/themen/kulturpass/" icon="topics" />
       <ServiceCard title="Wer entscheidet?" body="Mitglieder des Staatsrates und ihre Geschäftsbereiche." href={`${getGovernmentUrl()}#wer`} icon="government" />
       <ServiceCard title="Karriere" body="Einblicke in die Arbeit, Stellenangebote und Bewerbungsfristen." href={getCareerUrl()} icon="government" />
       <ServiceCard title="Publikationen" body="Verkündungen, Presseformate und zentrale Veröffentlichungen." href={getPublicationsUrl()} icon="press" />

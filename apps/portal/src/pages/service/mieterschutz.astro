@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
+import { getHomeUrl, getServiceUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { housingUrl, housingTitle, housingSummary, municipalities, instruments } from '../../lib/mieterschutz.ts';
+import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
+
+const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Service', href: getServiceUrl() }, { label: housingTitle, href: housingUrl }];
+const edition = (number: number) => getPublicationUrl('ogvbl-2027-' + number);
+const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
+---
+<BaseLayout title={housingTitle} description={housingSummary} breadcrumbs={breadcrumbs}>
+  <Breadcrumbs items={breadcrumbs.map((item, index) => index === 2 ? { label: item.label } : item)} />
+  <section class="section page-header">
+    <p class="eyebrow">Wohnen und Miete</p>
+    <h1>{housingTitle}</h1>
+    <p class="lead">{PORTAL_REFERENCE_DATE < '2027-03-01' ? 'Bis einschließlich 28. Februar 2027 gelten die bisherigen Mietgebiete. Die neuen Gebietsregeln beginnen erst am 1. März.' : 'Die Gebietsregeln zum 1. März 2027 haben unterschiedliche Laufzeiten.'} Prüfen Sie den Ort der Wohnung und den Zeitpunkt, auf den es bei Ihrem Vertrag ankommt.</p>
+    <p>Die Ortsliste gilt für die fünf Regelungen des Bürgerlichen Gesetzbuchs (BGB). Für Grundstücke nach dem Baugesetzbuch (BauGB) ist eine eigene Prüfung nötig. Ein fehlender Ortsnachweis schließt andere Schutzrechte nicht aus.</p>
+    <nav aria-label="Mieterschutz"><a href="#orte">Gemeinden und Begründungen</a> · <a href="#regeln">Regeln und Zeiträume</a> · <a href="#hilfe">Wohin mit einem Hinweis?</a> · <a href="#planung">Kommunale Förderung</a></nav>
+  </section>
+  <section class="section" id="orte" aria-labelledby="ortsverzeichnis">
+    <h2 id="ortsverzeichnis">Gemeinden und Begründungen</h2>
+    <p>Die neuen Verordnungen beziehen sich auf die Gemeindegrenzen am 1. März 2027. Die früheren Texte verwenden teils kürzere Ortsnamen. Bei Grenzänderungen kommt es auf die Zuordnung im jeweiligen Zeitraum an.</p>
+    <div hidden id="auswahl">
+      <label>Gemeinde<select id="ort"><option value="">Alle Gemeinden</option>{[...municipalities].sort((a,b) => a.name.localeCompare(b.name, 'de')).map(({ name,id }) => <option value={id}>{name}</option>)}</select></label>
+      <label>Instrument<select id="instrument"><option value="">Alle Instrumente</option>{instruments.map(([id,title]) => <option value={id}>{title}</option>)}</select></label>
+      <button type="button">Alle anzeigen</button>
+      <p role="status"></p>
+    </div>
+    <p>Die Links führen zu den örtlichen Gründen, Maßnahmen und Fristen. Die Sperrfrist betrifft ausschließlich erfasste Fälle nach § 577a BGB. Bei einer Auswahl nach dem BauGB gilt der gesonderte Gebietshinweis unter <a href="#regeln">Regeln und Zeiträume</a>.</p>
+    <ul class="orte">
+      {municipalities.map(({ id,name,years }) => <li id={id} tabindex="-1">
+        <h3>{name}</h3>
+        <span data-for="kuendigung">Sperrfrist von {years} Jahren</span>
+        <a data-for="beginn" href={edition(7) + '#' + id}>Mietbeginn in {name}</a>
+        <a data-for="index kuendigung" href={edition(8) + '#' + id}>Index und Kündigung in {name}</a>
+        <a data-for="stopp" href={edition(9) + '#' + id}>Mietenstopp in {name}</a>
+        <span data-for="kappung">Kappungsgrenze nach <a href={getNormUrl('ostdeutsche-kappungsgrenzen-verordnung') + '#paragraph-1'}>§ 1</a></span>
+      </li>)}
+    </ul>
+    <p>Die Ortswerte sind Modellannahmen vom 21. Dezember 2026. Verglichen werden der Mietanstieg mit dem Bundeswert, der Anteil der Haushalte mit mehr als 30 Prozent Belastung durch die Bruttokaltmiete und die Lücke nach erwartetem Neubau. Die Schätzungen unterliegen Unsicherheiten. Die örtlichen Ziele umfassen auch die Sicherung bestehender Wohnungen. <a href={edition(9) + '#gemeindeanlage'}>Methode und Datenstand</a></p>
+  </section>
+  <section class="section" id="regeln" aria-labelledby="geltung">
+    <h2 id="geltung">Regeln und Zeiträume</h2>
+    <article id="beginn"><h3>{instruments[0][1]}</h3>
+      <p>Bei einem neuen Vertrag zählen Vergleichsmiete und gesetzliche Ausnahmen. Prüfen Sie insbesondere Vormiete, Modernisierung und Möblierung. Das Land legt keinen eigenen Prozentsatz fest.</p>
+      <p>Für die aufgeführten Orte vom 1. Januar 2026 bis 28. Februar 2027 gilt <a href={getPublicationUrl('ogvbl-2025-11')}>OGVBl. 2025 Nr. 11</a> mit <a href={getNormUrl(previous+'mietpreisbegrenzung-bei-mietbeginn')+'#paragraph-2'}>Begründung in § 2</a>. Vom 1. März 2027 bis 29. Februar 2032 gilt <a href={edition(7)}>OGVBl. 2027 Nr. 7</a> mit <a href={edition(7)+'#begruendung'}>Begründung</a>.</p>
+      <p><a href={getNormUrl('ostdeutsche-mietpreisbegrenzungsverordnung')}>Frühere Fassung bis 31. Dezember 2025 für Dresden und Leipzig</a></p>
+    </article>
+    <article id="index"><h3>{instruments[1][1]}</h3>
+      <p>Geht die Änderungserklärung nach dem 28. Februar 2027 zu, bleibt in diesen Gebieten der Teil des jährlichen Indexanstiegs über zwei Prozent außer Betracht. Ein anwendbarer Mietenstopp geht vor. Die neue Bestimmung gilt vom 1. März 2027 bis 29. Februar 2032. Eine frühere Gebietsausweisung für diese Indexregel ist hier nicht belegt.</p>
+      <p><a href={edition(8)}>OGVBl. 2027 Nr. 8 §§ 1 und 3</a> · <a href={edition(8)+'#begruendung'}>Begründung</a></p>
+    </article>
+    <article id="kappung"><h3>{instruments[2][1]}</h3>
+      <p>Für die aufgeführten Gemeinden gilt vom 1. Januar 2026 bis 31. Dezember 2030 die besondere Kappungsgrenze für Erhöhungen bis zur ortsüblichen Vergleichsmiete. Sie bleibt im März 2027 bestehen. Prüfen Sie zuerst den Mietenstopp. Die Grenze allein erlaubt keine Erhöhung.</p>
+      <p><a href={getPublicationUrl('ogvbl-2025-12')}>OGVBl. 2025 Nr. 12</a> · <a href={getNormUrl('ostdeutsche-kappungsgrenzen-verordnung')}>Gebiete nach § 1</a></p>
+    </article>
+    <article id="stopp"><h3>{instruments[3][1]}</h3>
+      <p>Für die genannten Orte gilt vom 23. Januar 2026 bis 28. Februar 2027 <a href={getPublicationUrl('ogvbl-2026-02')}>OGVBl. 2026 Nr. 2</a> mit <a href={getNormUrl(previous+'mieterhohungsbegrenzung')+'#paragraph-2'}>Begründung in § 2</a>. Für bereits zuvor fällige Erhöhungen bleibt das damalige Recht maßgeblich.</p>
+      <p>Besteht das Mietverhältnis beim Inkrafttreten am 1. März 2027, sind Erhöhungen bis einschließlich 31. Dezember 2030 grundsätzlich untersagt. Das umfasst auch in diesem Zeitraum erstmals geschuldete Staffeln und Indexerhöhungen. Bei einem Vertragsbeginn am Stichtag zählt das Bestehen bei Inkrafttreten. Erst danach begründete Mietverhältnisse erfasst dieses Verbot nicht. Es senkt keine Miete und erlaubt kein automatisches Nachholen.</p>
+      <p>Ausnahmen betreffen nachgewiesene Modernisierung nach § 559 BGB nach Abzug der Erhaltungskosten sowie zwingend nötige Anpassungen wegen gestiegener Betriebskosten oder öffentlicher Abgaben. Keine Kosten dürfen doppelt zählen. Ein eigener Anspruch auf Erhöhung entsteht dadurch nicht.</p>
+      <p><a href={edition(9)}>OGVBl. 2027 Nr. 9 §§ 2 und 3</a> · <a href={edition(9)+'#begruendung'}>Begründung</a></p>
+    </article>
+    <article id="kuendigung"><h3>{instruments[4][1]}</h3>
+      <p>Bei Veräußerung oder Belastung nach dem 28. Februar 2027 prüfen Sie, ob § 577a Absatz 1 oder 1a BGB Ihren Fall erfasst. Die Bestimmung gilt vom 1. März 2027 bis 29. Februar 2032. Die individuelle Frist beträgt je nach Ort zehn oder fünfzehn Jahre und kann darüber hinausreichen. Absatz 2a bleibt unberührt. Für frühere Vorgänge ist die neue Frist ausgeschlossen.</p>
+      <p><a href={edition(8)}>OGVBl. 2027 Nr. 8 §§ 2 und 3</a> · <a href={edition(8)+'#begruendung'}>Begründung</a></p>
+    </article>
+    <article id="erhaltung"><h3>{instruments[5][1]}</h3>
+      <p>Vom 1. März 2027 bis 29. Februar 2032 braucht die Begründung von Wohnungs- oder Teileigentum in ganz oder teilweise zum Wohnen bestimmten Gebäuden eine Genehmigung, solange das Grundstück im Gebiet einer wirksamen örtlichen sozialen Erhaltungssatzung liegt. Lassen Sie Satzung, Karte und Zeitraum bei der Gemeinde prüfen. Die Ortsliste belegt keine kommunale Satzung.</p>
+      <p><a href={edition(10)}>OGVBl. 2027 Nr. 10</a> · <a href={edition(10)+'#begruendung'}>Begründung</a></p>
+    </article>
+    <article id="bauland"><h3>{instruments[6][1]}</h3><p>Für die besonderen Instrumente zur Baulandmobilisierung ist hier keine Gebietsausweisung mit Zeitraum und Fundstelle belegt. Aus der Mietgebietsliste lässt sich darüber keine Aussage ableiten. Fragen Sie die örtliche Bauverwaltung.</p></article>
+    <article id="eigentum"><h3>{instruments[7][1]}</h3><p>Eine gesonderte Gebietsausweisung mit Zeitraum und Fundstelle ist hier nicht belegt. Die Bauverwaltung prüft den Vorrang des § 250 einschließlich der Ausnahme nach Absatz 7 Satz 2. Die 63 Orte unterliegen keinem gemeinsamen Umwandlungsverbot aus der Mietliste. <a href={edition(10)}>§ 2 Absatz 2, OGVBl. 2027 Nr. 10</a></p></article>
+  </section>
+  <section class="section" id="hilfe">
+    <h2>Wohin mit einem Hinweis?</h2>
+    <p>Wenden Sie sich bei Verdacht auf eine Ordnungswidrigkeit formlos an die zuständige Behörde. Die <a href={getNormUrl('vwv-mieterschutz')}>VwV Mieterschutz ab 2. Januar 2027</a> bietet in Anlage 1 eine freiwillige Hilfe. Anlage 2 ist der Prüfbogen der Behörde. Die Behördennummer 115 hilft Ihnen, die passende Stelle zu finden.</p>
+    <p>Verfolgen Sie zivilrechtliche Ansprüche und Fristen gesondert. Ein Bußgeldverfahren entscheidet nicht über Rückzahlungen. Zeigen Sie Wohnungsmängel der vermietenden Seite an. Bei Verdacht auf Zweckentfremdung wenden Sie sich an die Gemeinde. <a href={getPublicationUrl('stanzo-2027-11')}>StAnzO. 2027 Nr. 11</a></p>
+  </section>
+  <section class="section" id="planung">
+    <h2>Wohnraumversorgung und kommunale Förderung</h2>
+    <p>Ab 1. März 2027 vergleicht das Land für alle Gemeinden den Wohnraumbedarf mit dem tatsächlich verfügbaren Angebot. Für die Planung zählt die Bruttowarmmiete. Anzeichen einer Unterdeckung werden unverzüglich geprüft. Erst die gesonderte Feststellung ist Anlass für ein kommunales Konzept oder dessen Fortschreibung. Droht Wohnungslosigkeit, wenden Sie sich früh an Ihre Gemeinde. Fehlende Unterlagen dürfen eine kurzfristige Notaufnahme nicht verhindern. Ein Planungswert allein begründet keinen individuellen Anspruch auf eine Wohnung oder Leistung.</p>
+    <p><a href={edition(11)}>OGVBl. 2027 Nr. 11</a> · <a href={edition(11)+'#begruendung'}>Begründung und Kostenschätzung</a></p>
+    <p>Für 2027 und 2028 können die aufgeführten Gemeinden den Bedarf an zusätzlichen mietpreis- und belegungsgebundenen Wohnungen für ein konkretes Vorhaben nachweisen. Für andere Gemeinden und ab 2029 auch für diese Orte zählt eine förmlich festgestellte bestehende oder drohende Unterdeckung oder der Nachweis nach Ziffer II Nummer 2 Buchstabe c. Dafür müssen weniger als vier Prozent der Wohnungen leer stehen und mindestens drei der vier Merkmale zu Haushaltsentwicklung, zusätzlichem Wohnraum, Angebotsmieten und Einkommensbelastung vorliegen.</p>
+    <p>Ab 2. Januar 2027 läuft ein Monat für die Veröffentlichung der Förderliste. Danach bleibt ein weiterer Monat für Nachweise. Binnen zwei Wochen nach Ablauf der Nachweisfrist ist zu entscheiden. Parallel haben erstmals zugelassene Gemeinden und solche mit Ergänzungsbedarf drei Monate ab Inkrafttreten für Anträge oder Ergänzungen. Die Ortsliste belegt weder die Veröffentlichung der Förderliste noch eine Bewilligung.</p>
+    <p>Maßgeblich sind die verbleibenden Mittel. Bestehende Bewilligungen und Bindungen sowie fristgerechte Anträge bleiben erhalten. Reine Modernisierung oder der isolierte Erwerb von Bindungen werden dadurch nicht förderfähig. <a href={getPublicationUrl('stanzo-2027-10')}>StAnzO. 2027 Nr. 10</a> · <a href={getNormUrl('frl-gebundener-mietwohnraum')}>Förderrichtlinie</a></p>
+    <a href={getTopicUrl('wohnen-und-vergesellschaftung')}>Wohnen und Vergesellschaftung</a>
+  </section>
+</BaseLayout>
+<script>
+  const panel = document.getElementById('auswahl')!;
+  const place = panel.querySelector<HTMLSelectElement>('#ort')!;
+  const instrument = panel.querySelector<HTMLSelectElement>('#instrument')!;
+  const reset = panel.querySelector('button')!;
+  const rows = document.querySelectorAll<HTMLElement>('.orte li');
+  const sections = document.querySelectorAll<HTMLElement>('#regeln article');
+  function filter() {
+    const key = instrument.value;
+    const planning = ['erhaltung','bauland','eigentum'].includes(key);
+    rows.forEach(row => {
+      row.hidden = planning || (!!place.value && place.value !== row.id);
+      row.querySelectorAll<HTMLElement>('[data-for]').forEach(item => {
+        item.hidden = !!key && !item.dataset.for?.split(' ').includes(key);
+      });
+    });
+    sections.forEach(section => { section.hidden = !!key && key !== section.id; });
+    panel.querySelector('[role=status]')!.textContent = planning
+      ? 'Grundstück und örtliche Ausweisung gesondert prüfen. Siehe Regeln und Zeiträume.'
+      : (place.value ? place.selectedOptions[0].textContent : rows.length + ' Gemeinden') + ' · ' + instrument.selectedOptions[0].textContent;
+  }
+  panel.addEventListener('change', filter);
+  reset.addEventListener('click', () => { place.value = instrument.value = ''; filter(); });
+  window.addEventListener('pageshow', filter);
+  panel.hidden = false;
+  filter();
+</script>
+<style>
+  #auswahl:not([hidden]) { display:flex; flex-wrap:wrap; gap:1rem; align-items:end; margin-block:1.5rem; }
+  label { display:grid; gap:.3rem; max-width:100%; min-width:0; font-weight:600; }
+  select,button { font:inherit; max-width:100%; min-width:0; padding:.65rem; border:1px solid currentColor; border-radius:.35rem; background:white; color:#123e66; }
+  button { cursor:pointer; }
+  [role=status] { flex-basis:100%; margin:0; }
+  .orte { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem; }
+  .orte li { padding:1rem; border-left:.25rem solid #21826c; background:#f3f7fa; }
+  .orte :is(a,span):not([hidden]) { display:block; padding-block:.3rem; }
+  article { margin-block:1.75rem; }
+  .section p { max-width:78ch; }
+  @media print { #auswahl:not([hidden]) { display:none; } .orte { display:block; columns:2; } .orte li, article { break-inside:avoid; } .orte [hidden], article[hidden] { display:block !important; } }
+</style>

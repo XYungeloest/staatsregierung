@@ -1,0 +1,774 @@
+{
+  "amendmentAct": "aenderung-frl-gebundener-mietwohnraum",
+  "effectiveDate": "2027-01-02",
+  "versionId": "2027-01-02",
+  "amendmentCitation": "Richtlinie vom 1. Januar 2027 (StAnzO. 2027 Nr. 10 S. 2)",
+  "resultCitation": "FRL gebundener Mietwohnraum, geändert durch Ziffer I der Richtlinie vom 1. Januar 2027 (StAnzO. 2027 Nr. 10 S. 2)",
+  "changeNote": "Gebietskulisse, Zuständigkeit für Wohnungswirtschaft, Auswahl und Berichte geändert. Ziffer VIIa regelt das Förderjahr 2027.",
+  "commandCoverage": [
+    "Ziffer I Nummer 1",
+    "Ziffer I Nummer 2",
+    "Ziffer I Nummer 3",
+    "Ziffer I Nummer 4 Buchstabe a",
+    "Ziffer I Nummer 4 Buchstabe b",
+    "Ziffer I Nummer 4 Buchstabe c",
+    "Ziffer I Nummer 4 Buchstabe d",
+    "Ziffer I Nummer 5"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Richtlinie vom 1. Januar 2027 (StAnzO. 2027 Nr. 10 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 10.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "II."
+      },
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Gebietskulisse",
+        "level": 0,
+        "listId": "printed-outline",
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "In den Förderjahren 2027 und 2028 sind folgende Gemeinden zur Antragstellung zugelassen, sofern ein Bedarf an der Schaffung zusätzlicher mietpreis- und belegungsgebundener Wohnungen für das beantragte Vorhaben nachgewiesen wird:",
+            "level": 1,
+            "listId": "printed-outline",
+            "numberingStyle": "lower-latin",
+            "children": [
+              {
+                "type": "item",
+                "label": "aa)",
+                "text": "Berlin, Dresden, Leipzig, Potsdam, Rostock, Jena, Erfurt und Greifswald,",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "ab)",
+                "text": "Brandenburg an der Havel, Cottbus, Frankfurt (Oder), Schwerin, Dessau-Roßlau, Gera, Suhl, Weimar, Magdeburg, Halle (Saale), Chemnitz und Eisenach,",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "ac)",
+                "text": "Ahrensfelde, Bernau bei Berlin, Biesenthal, Panketal, Bestensee, Eichwalde, Königs Wusterhausen, Schönefeld, Schulzendorf, Wildau, Zeuthen, Brieselang, Falkensee, Schönwalde-Glien, Altlandsberg, Fredersdorf-Vogelsdorf, Rehfelde, Strausberg, Birkenwerder, Glienicke/Nordbahn, Leegebruch, Mühlenbecker Land, Oranienburg, Erkner, Grünheide (Mark), Woltersdorf (bei Erkner), Kleinmachnow, Nuthetal, Stahnsdorf, Teltow, Werder (Havel), Blankenfelde-Mahlow, Großbeeren, Ludwigsfelde und Zossen,",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "ad)",
+                "text": "Binz, Graal-Müritz, Heringsdorf (Usedom), Kühlungsborn, Rerik, Sellin, Zingst und Zinnowitz.",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Weitere Gemeinden werden für das jeweilige Förderjahr zugelassen, wenn für sie eine bestehende oder drohende Unterdeckung mit Wohnraum nach § 5 des Sozialen Grundversorgungsgesetzes festgestellt ist oder die Voraussetzungen des Buchstabens c erfüllt sind. Ab dem Förderjahr 2029 gilt Satz 1 auch für die in Buchstabe a bezeichneten Gemeinden. Vor Inkrafttreten dieser Regelung ausgesprochene Zulassungen bleiben für ihre Dauer wirksam.",
+            "level": 1,
+            "listId": "printed-outline",
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "c)",
+            "text": "Die Voraussetzungen dieses Buchstabens liegen vor, wenn der Anteil des leer stehenden Wohnraums am Wohnungsbestand der Gemeinde weniger als 4 Prozent beträgt und mindestens drei der folgenden Merkmale erfüllt sind:",
+            "level": 1,
+            "listId": "printed-outline",
+            "numberingStyle": "lower-latin",
+            "children": [
+              {
+                "type": "item",
+                "label": "aa)",
+                "text": "Die Zahl der Haushalte in der Gemeinde ist innerhalb der letzten drei abgeschlossenen Kalenderjahre gestiegen.",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "bb)",
+                "text": "Die Zahl der innerhalb desselben Zeitraums zusätzlich verfügbaren Wohnungen ist geringer als der Zuwachs an Haushalten.",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "cc)",
+                "text": "Der Median der örtlichen Nettokaltangebotsmieten je Quadratmeter liegt um mindestens 5 Prozent über dem entsprechenden Median im gesamten Freistaat.",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "dd)",
+                "text": "Das Verhältnis der monatlichen Nettokaltangebotsmiete einer Wohnung von 60 Quadratmetern zum durchschnittlichen monatlichen Nettohaushaltseinkommen übersteigt den entsprechend ermittelten Wert des Freistaates. Für die Miete ist jeweils der Median je Quadratmeter nach Doppelbuchstabe cc anzusetzen.",
+                "level": 2,
+                "listId": "printed-outline",
+                "numberingStyle": "lower-latin",
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": "item",
+            "label": "d)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat prüft die Gebietskulisse jährlich. Es veröffentlicht bis zum 30. Juni für das folgende Förderjahr die zugelassenen Gemeinden, das Berechnungsverfahren sowie die zugrunde gelegten Werte, Bezugszeiträume und Datenquellen in maschinenlesbarer und allgemein zugänglicher Form. Für die Merkmale nach Buchstabe c Doppelbuchstabe cc und dd sowie den Leerstand ist jeweils das letzte abgeschlossene Kalenderjahr mit vergleichbaren Angaben zugrunde zu legen. Rückschlüsse auf einzelne Haushalte sind auszuschließen.",
+            "level": 1,
+            "listId": "printed-outline",
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "e)",
+            "text": "Die Gemeinden können bis zum 31. August aktuellere oder örtlich genauer abgegrenzte Nachweise vorlegen. Das Staatssekretariat entscheidet darüber bis zum 30. September und veröffentlicht die ergänzte Liste. Bei fehlenden Vergleichswerten ist eine Gleichsetzung mit Null unzulässig.",
+            "level": 1,
+            "listId": "printed-outline",
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "f)",
+            "text": "Aus der Aufnahme in die Gebietskulisse folgt kein Anspruch auf eine Zuweisung. Der Umfang einer bereits gewährten Förderung und die Dauer bestehender Bindungen werden durch eine Änderung der Gebietskulisse nicht berührt.",
+            "level": 1,
+            "listId": "printed-outline",
+            "numberingStyle": "lower-latin",
+            "children": []
+          }
+        ]
+      },
+      "expectedHash": "8d88eda238904e8bf3238123e34352ae5046c00cb8da1fc8ebc3f81c9a6640b1",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 1",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "IV."
+      },
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Belegungsrechte",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "Grundsätzliches",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": [
+              {
+                "type": "item",
+                "label": "aa)",
+                "text": "Die Förderung nach dieser Richtlinie wird nur gewährt, wenn",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": [
+                  {
+                    "type": "item",
+                    "label": "(1)",
+                    "text": "an den geförderten Wohnungen (unmittelbare Belegung) oder",
+                    "level": 3,
+                    "numberingStyle": "decimal",
+                    "children": []
+                  },
+                  {
+                    "type": "item",
+                    "label": "(2)",
+                    "text": "an anderen gleichwertigen Wohnungen (mittelbare Belegung)",
+                    "level": 3,
+                    "numberingStyle": "decimal",
+                    "children": []
+                  },
+                  {
+                    "type": "paragraphText",
+                    "text": "für die Dauer von mindestens 15 Jahren und maximal 20 Jahren – im Fall der Förderung von Baumaßnahmen vom Tag der Bezugsfertigkeit der der geförderten Wohnung an gerechnet und im Fall des Ersterwerbs vom Tag der Eintragung der Dienstbarkeit im Sinne von Ziffer VI Nummer 4 an gerechnet – Belegungsrechte gemäß § 26 des Wohnraumförderungsgesetzes für Haushalte mit einem Wohnberechtigungsschein der Gemeinde, in deren Zuständigkeitsgebiet die geförderte Wohnung gelegen ist, begründet werden. Die Art der Belegungsrechte (allgemeines Belegungsrecht, Benennungsrecht, Besetzungsrecht) legt die Gemeinde in ihrer Konzeption nach Ziffer VII Nummer 2 Buchstabe b fest."
+                  }
+                ]
+              },
+              {
+                "type": "item",
+                "label": "bb)",
+                "text": "Der Weitergabevertrag zwischen der Gemeinde und dem Eigentümer der geförderten Wohnung (Ziffer III Nummer 1) beinhaltet die Elemente eines Kooperationsvertrages gemäß § 14 des Wohnraumförderungsgesetzes.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "cc)",
+                "text": "Der Eigentümer der geförderten Wohnung ist in dem Weitergabevertrag zu verpflichten, während der Dauer der Belegungsrechte die geförderten Wohnungen nur solchen Personen zu Wohnzwecken und zum zulässigen Mietpreis (Nummer 3) zu überlassen, die ihm beim Abschluss des Mietvertrages einen gültigen Wohnberechtigungsschein der Gemeinde, in deren Zuständigkeitsgebiet die geförderte Wohnung gelegen ist, aushändigen.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "dd)",
+                "text": "Der Eigentümer der geförderten Wohnung hat der Gemeinde beim Erstbezug und bei jedem Mieterwechsel vor Abschluss des Mietvertrages den Namen des zukünftigen Mieters der geförderten Wohnung mitzuteilen sowie eine Kopie des Wohnberechtigungsscheines des zukünftigen Mieters und eine Kopie des abzuschließenden Mietvertrages vorzulegen. Die Gemeinde hat beim Erstbezug und bei jedem Mieterwechsel zu prüfen, ob der Mieter Inhaber eines Wohnberechtigungsscheines ist. Der Mietvertrag darf nur nach Zustimmung der Gemeinde abgeschlossen werden.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "ee)",
+                "text": "Ist der Mieter nicht Inhaber eines Wohnberechtigungsscheines der Gemeinde, so soll die Gemeinde vor dem Rücktritt vom öffentlich-rechtlichen Weitergabevertrag mit der Folge der Rückzahlung der Zuwendung über die SAB an den Freistaat Sachsen von den Regelungen des § 27 Absatz 6 des Wohnraumförderungsgesetzes Gebrauch machen und verlangen, das Mietverhältnis zu kündigen und die Wohnung einem Wohnungssuchenden mit gültigem Wohnberechtigungsschein der zuständigen Gemeinde zu überlassen.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "ff)",
+                "text": "Die Gemeinde hat an den mit Fördermitteln errichteten Wohnungen ein Belegungsrecht nach § 26 des Wohnraumförderungsgesetzes. Die Gemeinde führt ein Verzeichnis der mit Belegungsrechten gebundenen Wohnungen und der in diesen Wohnungen wohnenden Mieter.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "gg)",
+                "text": "Abweichend von Doppelbuchstabe cc kann die Gemeinde mit Zustimmung des für Wohnungswirtschaft zuständigen Staatssekretariats die geförderte Wohnung für den Fall, dass die Wohnung nicht bestimmungsgemäß belegt werden kann und eine bestimmungsgemäße Belegung auch nicht zu erwarten ist, von den Mietpreis- und Belegungsbindungen freistellen.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Mittelbare Belegungsrechte",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": [
+              {
+                "type": "item",
+                "label": "aa)",
+                "text": "Die Gemeinde kann die mittelbare Belegungsbindung der geförderten Wohnungen nach § 31 des Wohnraumförderungsgesetzes zulassen. Im Rahmen der mittelbaren Belegungsbindung ist sicherzustellen, dass die Bindungen der geförderten Wohnungen gemäß § 31 des Wohnraumförderungsgesetzes unter Berücksichtigung des Förderzwecks auf gleichwertige Ersatzwohnungen übertragen werden. Gegenstand einer vertraglichen Übertragungsvereinbarung zwischen der Gemeinde und dem Eigentümer der geförderten Wohnung sollen dabei Anzahl, Dauer, Art und Höhe der Belegungs- und Mietpreisbindungen sowie Größe und Ausstattung des Ersatzwohnraums sein. Die Gleichwertigkeit der Ersatzwohnungen kann auch über die Bereitstellung von Wohnungspools, Flächenbilanzen oder eine erhöhte Anzahl von Ersatzwohnungen geregelt werden. Grundsätzlich muss der für die geförderte Wohnung ausgezahlte Förderbetrag der Mietvergünstigung der Ersatzwohnung entsprechen und die Ersatzwohnung muss im Zuständigkeitsgebiet der Gemeinde liegen.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              },
+              {
+                "type": "item",
+                "label": "bb)",
+                "text": "Voraussetzung für eine mittelbare Belegungsbindung ist, dass die Ersatzwohnung zum Zeitpunkt des Übergangs des Belegungsrechts nicht bewohnt und nicht vermietet ist. Der Nachweis über eine mittelbare Belegungsbindung kann im Zeitraum nach Stellung des Fördermittelantrags bis zur Fertigstellung des Bauvorhabens erbracht werden. Ein Wechsel der Ersatzwohnung während der Dauer der Belegungsbindung ist mit Zustimmung der Gemeinde zulässig, wenn die angebotene Ersatzwohnung gleichwertig ist.",
+                "level": 2,
+                "numberingStyle": "lower-latin",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "expectedHash": "43a0f89a3fb6047eed60809932fcb0754ce193bb067dbab61e1ac562f8da9f7d",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 2",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "7.",
+        "parentLabel": "VI."
+      },
+      "value": {
+        "type": "item",
+        "label": "7.",
+        "text": "Sonstiges",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "paragraphText",
+            "text": "Die Regelungen über Rückforderung und Verzinsung sind anzuwenden. Der Eigentümer der geförderten Wohnung und die Gemeinde haben dem für Wohnungswirtschaft zuständigen Staatssekretariat, der SAB und dem Sächsischen Rechnungshof in allen Stufen des Verfahrens bis zum Ablauf des Verwendungszeitraumes ein Prüfungsrecht einzuräumen. Der Letztempfänger hat die in § 44a der Sächsischen Haushaltsordnung genannten Anforderungen einzuhalten."
+          }
+        ]
+      },
+      "expectedHash": "b57b031791a67aa3e2e7842f9f14f59f18442ac3074e4848ce0ae15a2b15f9eb",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 3",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "VII."
+      },
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Antragsverfahren der Gemeinde (Erstempfänger)",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat legt die Höhe der im aktuellen Haushaltsjahr zur Verfügung stehenden Fördermittel fest und teilt dies der SAB schriftlich mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Die Gemeinde stellt bis zum 31. Oktober des jeweiligen Vorjahres einen Antrag auf Zuweisung von Fördermitteln zur Schaffung von mietpreis- und belegungsgebundenem Wohnraum bei der SAB und fügt ihm eine Konzeption bei. In dieser Konzeption stellt die Gemeinde insbesondere den Bedarf an mietpreis- und belegungsgebundenen Mietwohnungen, die wohnungswirtschaftliche Konzeption zur Bewältigung des Bedarfs sowie die Erfüllung der Voraussetzungen gemäß Ziffer IV Nummer 1 dar.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "c)",
+            "text": "Die SAB prüft die in der Konzeption der Gemeinde dargelegten Voraussetzungen gemäß Ziffer II Nummer 2 (Gebietskulisse).",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "d)",
+            "text": "Die SAB unterbreitet dem Staatsministerium für Regionalentwicklung basierend auf den eingereichten Anträgen einen Entscheidungsvorschlag für die regionale Aufteilung der Gesamtförderung auf die antragstellenden Gemeinden.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "e)",
+            "text": "Das Staatsministerium für Regionalentwicklung entscheidet unverzüglich im Rahmen der verfügbaren Haushaltsmittel und teilt die Entscheidung der SAB mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "f)",
+            "text": "Die SAB erlässt gegenüber der Gemeinde einen Zuwendungsbescheid, der das ihr zugewiesene Mittelkontingent und die Modalitäten für die Weitergabe, Verwendung und Prüfung der Zuwendung durch die Gemeinde enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "g)",
+            "text": "Die Gemeinde legt der SAB jährlich zum Ende des Jahres einen Sachstandsbericht vor. Im Sachstandsbericht werden die beantragten und genehmigten Maßnahmen dokumentiert.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          }
+        ]
+      },
+      "expectedHash": "dca98196e63e94ef4ee893c8e013b3f86f8c979734433b964a99fca80ab70640",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 4 Buchstabe a",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "VII."
+      },
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Antragsverfahren der Gemeinde (Erstempfänger)",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat legt die Höhe der im aktuellen Haushaltsjahr zur Verfügung stehenden Fördermittel fest und teilt dies der SAB schriftlich mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Die Gemeinde stellt bis zum 31. Oktober des jeweiligen Vorjahres einen Antrag auf Zuweisung von Fördermitteln zur Schaffung von mietpreis- und belegungsgebundenem Wohnraum bei der SAB und fügt ihm eine Konzeption bei. In dieser Konzeption stellt die Gemeinde insbesondere den Bedarf an mietpreis- und belegungsgebundenen Mietwohnungen, die wohnungswirtschaftliche Konzeption zur Bewältigung des Bedarfs sowie die Erfüllung der Voraussetzungen gemäß Ziffer IV Nummer 1 dar.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "c)",
+            "text": "Die SAB prüft die in der Konzeption der Gemeinde dargelegten Voraussetzungen gemäß Ziffer II Nummer 2 (Gebietskulisse).",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "d)",
+            "text": "Die SAB unterbreitet dem Staatsministerium für Regionalentwicklung basierend auf den eingereichten Anträgen einen Entscheidungsvorschlag für die regionale Aufteilung der Gesamtförderung auf die antragstellenden Gemeinden.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "e)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat entscheidet unverzüglich im Rahmen der verfügbaren Haushaltsmittel und teilt die Entscheidung der SAB mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "f)",
+            "text": "Die SAB erlässt gegenüber der Gemeinde einen Zuwendungsbescheid, der das ihr zugewiesene Mittelkontingent und die Modalitäten für die Weitergabe, Verwendung und Prüfung der Zuwendung durch die Gemeinde enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "g)",
+            "text": "Die Gemeinde legt der SAB jährlich zum Ende des Jahres einen Sachstandsbericht vor. Im Sachstandsbericht werden die beantragten und genehmigten Maßnahmen dokumentiert.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          }
+        ]
+      },
+      "expectedHash": "3cbfde09ed49c300eda1a702b03384163512ae384ef380b39df0961a8f708a26",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 4 Buchstabe a",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "VII."
+      },
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Antragsverfahren der Gemeinde (Erstempfänger)",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat legt die Höhe der im aktuellen Haushaltsjahr zur Verfügung stehenden Fördermittel fest und teilt dies der SAB schriftlich mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Die Gemeinde stellt bis zum 31. Oktober des jeweiligen Vorjahres einen Antrag auf Zuweisung von Fördermitteln zur Schaffung von mietpreis- und belegungsgebundenem Wohnraum bei der SAB und fügt ihm eine Konzeption bei. In dieser Konzeption stellt die Gemeinde insbesondere den Bedarf an mietpreis- und belegungsgebundenen Mietwohnungen, die wohnungswirtschaftliche Konzeption zur Bewältigung des Bedarfs sowie die Erfüllung der Voraussetzungen gemäß Ziffer IV Nummer 1 dar. Die Konzeption weist den nach Haushaltsgrößen und maßgeblichen Einkommensgrenzen gegliederten Bedarf sowie Beginn und Dauer der vorgesehenen Bindungen aus. Der Abgleich mit den verfügbaren Beständen und Vorhaben der kommunalen Wohnungsunternehmen und der Anstalt öffentlichen Rechts Gemeingut Wohnen ist darzustellen. Ein vorhandenes Wohnraumversorgungskonzept kann verwendet werden, soweit es die erforderlichen Angaben enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "c)",
+            "text": "Die SAB prüft die in der Konzeption der Gemeinde dargelegten Voraussetzungen gemäß Ziffer II Nummer 2 (Gebietskulisse).",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "d)",
+            "text": "Die SAB unterbreitet dem Staatsministerium für Regionalentwicklung basierend auf den eingereichten Anträgen einen Entscheidungsvorschlag für die regionale Aufteilung der Gesamtförderung auf die antragstellenden Gemeinden.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "e)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat entscheidet unverzüglich im Rahmen der verfügbaren Haushaltsmittel und teilt die Entscheidung der SAB mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "f)",
+            "text": "Die SAB erlässt gegenüber der Gemeinde einen Zuwendungsbescheid, der das ihr zugewiesene Mittelkontingent und die Modalitäten für die Weitergabe, Verwendung und Prüfung der Zuwendung durch die Gemeinde enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "g)",
+            "text": "Die Gemeinde legt der SAB jährlich zum Ende des Jahres einen Sachstandsbericht vor. Im Sachstandsbericht werden die beantragten und genehmigten Maßnahmen dokumentiert.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          }
+        ]
+      },
+      "expectedHash": "1a1b7ef48529384671e40d0c5797c3329ee5d3f13b24a04bce6a772b4c962402",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 4 Buchstabe b",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "VII."
+      },
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Antragsverfahren der Gemeinde (Erstempfänger)",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat legt die Höhe der im aktuellen Haushaltsjahr zur Verfügung stehenden Fördermittel fest und teilt dies der SAB schriftlich mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Die Gemeinde stellt bis zum 31. Oktober des jeweiligen Vorjahres einen Antrag auf Zuweisung von Fördermitteln zur Schaffung von mietpreis- und belegungsgebundenem Wohnraum bei der SAB und fügt ihm eine Konzeption bei. In dieser Konzeption stellt die Gemeinde insbesondere den Bedarf an mietpreis- und belegungsgebundenen Mietwohnungen, die wohnungswirtschaftliche Konzeption zur Bewältigung des Bedarfs sowie die Erfüllung der Voraussetzungen gemäß Ziffer IV Nummer 1 dar. Die Konzeption weist den nach Haushaltsgrößen und maßgeblichen Einkommensgrenzen gegliederten Bedarf sowie Beginn und Dauer der vorgesehenen Bindungen aus. Der Abgleich mit den verfügbaren Beständen und Vorhaben der kommunalen Wohnungsunternehmen und der Anstalt öffentlichen Rechts Gemeingut Wohnen ist darzustellen. Ein vorhandenes Wohnraumversorgungskonzept kann verwendet werden, soweit es die erforderlichen Angaben enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "c)",
+            "text": "Die SAB prüft die in der Konzeption der Gemeinde dargelegten Voraussetzungen gemäß Ziffer II Nummer 2 (Gebietskulisse).",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "d)",
+            "text": "Die SAB unterbreitet dem für Wohnungswirtschaft zuständigen Staatssekretariat basierend auf den eingereichten Anträgen einen Entscheidungsvorschlag für die regionale Aufteilung der Gesamtförderung auf die antragstellenden Gemeinden. Übersteigt die Summe der förderfähigen Anträge die verfügbaren Mittel, sind vorrangig das Ausmaß des ungedeckten Bedarfs, der Anteil zeitnah wegfallender Bindungen und die Zahl der mit den verfügbaren Mitteln zu erreichenden Bindungsjahre zu berücksichtigen. Bei gleicher Dringlichkeit geht das früher bezugsfertige Vorhaben vor. Die Auswahl ist zu begründen und zu dokumentieren.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "e)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat entscheidet unverzüglich im Rahmen der verfügbaren Haushaltsmittel und teilt die Entscheidung der SAB mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "f)",
+            "text": "Die SAB erlässt gegenüber der Gemeinde einen Zuwendungsbescheid, der das ihr zugewiesene Mittelkontingent und die Modalitäten für die Weitergabe, Verwendung und Prüfung der Zuwendung durch die Gemeinde enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "g)",
+            "text": "Die Gemeinde legt der SAB jährlich zum Ende des Jahres einen Sachstandsbericht vor. Im Sachstandsbericht werden die beantragten und genehmigten Maßnahmen dokumentiert.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          }
+        ]
+      },
+      "expectedHash": "b047819dea651efcf12648b376546752549fa84f0532887c7b8cbb49876944c2",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 4 Buchstabe c",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "2.",
+        "parentLabel": "VII."
+      },
+      "value": {
+        "type": "item",
+        "label": "2.",
+        "text": "Antragsverfahren der Gemeinde (Erstempfänger)",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": [
+          {
+            "type": "item",
+            "label": "a)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat legt die Höhe der im aktuellen Haushaltsjahr zur Verfügung stehenden Fördermittel fest und teilt dies der SAB schriftlich mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "b)",
+            "text": "Die Gemeinde stellt bis zum 31. Oktober des jeweiligen Vorjahres einen Antrag auf Zuweisung von Fördermitteln zur Schaffung von mietpreis- und belegungsgebundenem Wohnraum bei der SAB und fügt ihm eine Konzeption bei. In dieser Konzeption stellt die Gemeinde insbesondere den Bedarf an mietpreis- und belegungsgebundenen Mietwohnungen, die wohnungswirtschaftliche Konzeption zur Bewältigung des Bedarfs sowie die Erfüllung der Voraussetzungen gemäß Ziffer IV Nummer 1 dar. Die Konzeption weist den nach Haushaltsgrößen und maßgeblichen Einkommensgrenzen gegliederten Bedarf sowie Beginn und Dauer der vorgesehenen Bindungen aus. Der Abgleich mit den verfügbaren Beständen und Vorhaben der kommunalen Wohnungsunternehmen und der Anstalt öffentlichen Rechts Gemeingut Wohnen ist darzustellen. Ein vorhandenes Wohnraumversorgungskonzept kann verwendet werden, soweit es die erforderlichen Angaben enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "c)",
+            "text": "Die SAB prüft die in der Konzeption der Gemeinde dargelegten Voraussetzungen gemäß Ziffer II Nummer 2 (Gebietskulisse).",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "d)",
+            "text": "Die SAB unterbreitet dem für Wohnungswirtschaft zuständigen Staatssekretariat basierend auf den eingereichten Anträgen einen Entscheidungsvorschlag für die regionale Aufteilung der Gesamtförderung auf die antragstellenden Gemeinden. Übersteigt die Summe der förderfähigen Anträge die verfügbaren Mittel, sind vorrangig das Ausmaß des ungedeckten Bedarfs, der Anteil zeitnah wegfallender Bindungen und die Zahl der mit den verfügbaren Mitteln zu erreichenden Bindungsjahre zu berücksichtigen. Bei gleicher Dringlichkeit geht das früher bezugsfertige Vorhaben vor. Die Auswahl ist zu begründen und zu dokumentieren.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "e)",
+            "text": "Das für Wohnungswirtschaft zuständige Staatssekretariat entscheidet unverzüglich im Rahmen der verfügbaren Haushaltsmittel und teilt die Entscheidung der SAB mit.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "f)",
+            "text": "Die SAB erlässt gegenüber der Gemeinde einen Zuwendungsbescheid, der das ihr zugewiesene Mittelkontingent und die Modalitäten für die Weitergabe, Verwendung und Prüfung der Zuwendung durch die Gemeinde enthält.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "g)",
+            "text": "Die Gemeinde legt der SAB jährlich zum Ende des Jahres einen Sachstandsbericht vor. Im Sachstandsbericht werden die beantragten und genehmigten Maßnahmen dokumentiert. Für jede Maßnahme werden Zahl und Art der neu geschaffenen Wohnungen, Bindungsbeginn, Bindungsende, Belegungsrechte und eingesetzte Mittel getrennt ausgewiesen. Maßnahmen der reinen Bestandsmodernisierung sind gesondert kenntlich zu machen. Durch die Berichtspflicht wird der Gegenstand der Förderung nach Ziffer II Nummer 1 nicht erweitert. Eine Doppelförderung derselben Ausgaben ist ausgeschlossen.",
+            "level": 1,
+            "numberingStyle": "lower-latin",
+            "children": []
+          }
+        ]
+      },
+      "expectedHash": "821f205263d5397eae00e57801241482d474360d6087c415ff6acce2a48cbb90",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 4 Buchstabe d",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "insertProvisionBefore",
+      "target": {
+        "type": "section",
+        "label": "VIII."
+      },
+      "value": {
+        "type": "section",
+        "label": "VIIa.",
+        "title": "Übergangsregelung für das Förderjahr 2027",
+        "children": [
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "Die Liste nach Ziffer II Nummer 2 Buchstabe d ist für das Förderjahr 2027 innerhalb eines Monats nach Inkrafttreten dieser Ziffer zu veröffentlichen. Nachweise nach Ziffer II Nummer 2 Buchstabe e können innerhalb eines weiteren Monats vorgelegt werden. Über sie ist innerhalb von zwei Wochen nach Ablauf der Nachweisfrist zu entscheiden.",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "Abweichend von Ziffer VII Nummer 2 Buchstabe b können Gemeinden, die erstmals zugelassen werden, und Gemeinden mit ergänzendem Bedarf für das Förderjahr 2027 innerhalb von drei Monaten nach Inkrafttreten dieser Ziffer Anträge stellen oder bereits gestellte Anträge ergänzen. Fristgerecht gestellte Anträge bleiben wirksam.",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "Die ergänzende Auswahl erfolgt aus den für das Förderjahr 2027 noch verfügbaren Mitteln. Bereits bewilligte Zuwendungen und vereinbarte Bindungen bleiben unberührt. Bloße Modernisierungen und Ankäufe von Bindungen ohne förderfähige Schaffung von Wohnraum werden durch diese Regelung nicht förderfähig.",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          }
+        ]
+      },
+      "expectedHash": "02cea1c7536bba091144a9a027ed7892d11918790997763085925c9911a5dd2d",
+      "expectedMatches": 1,
+      "source": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sourceProvision": "Ziffer I Nummer 5",
+      "effectiveDate": "2027-01-02"
+    }
+  ]
+}

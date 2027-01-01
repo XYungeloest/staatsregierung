@@ -1261,6 +1261,10 @@
 @media screen {
   .home-hero--search .home-hero__inner { padding-block: 1.5rem 2.75rem; }
   .home-hero--search .home-hero-search { margin-block-start: .875rem; }
+  @container (max-width: 21rem) {
+    .home-hero--search .home-hero__inner { padding-top: .75rem; }
+    .home-hero--search .home-hero-search { margin-block-start: .5rem; }
+  }
   @media (min-width: 64rem) {
     .home-hero--search .home-hero__inner { padding-block: 1.75rem 2.5rem; }
   }

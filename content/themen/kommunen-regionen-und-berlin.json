@@ -141,6 +141,26 @@
       "label": "Bezirksfinanzausgleichsverordnung",
       "normSlug": "bezirksfinanzausgleichsverordnung",
       "note": "Verkündet am 21. Dezember 2026, in Kraft ab 23. Dezember 2026."
+    },
+    {
+      "label": "Ostdeutsche Erhaltungsgebietsverordnung",
+      "normSlug": "ostdeutsche-erhaltungsgebietsverordnung",
+      "note": "In Kraft ab 1. März 2027. Befristet bis einschließlich 29. Februar 2032."
+    },
+    {
+      "label": "Ostdeutsche Wohnraumversorgungsverordnung",
+      "normSlug": "ostdeutsche-wohnraumversorgungsverordnung",
+      "note": "In Kraft ab 1. März 2027."
+    },
+    {
+      "label": "Änderung der Förderung gebundenen Wohnraums",
+      "normSlug": "aenderung-frl-gebundener-mietwohnraum",
+      "note": "Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die Gebietsliste gilt für die Förderjahre 2027 und 2028. Ab 2029 zählt der gesonderte Bedarfsnachweis."
+    },
+    {
+      "label": "VwV Mieterschutz",
+      "normSlug": "vwv-mieterschutz",
+      "note": "Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die Beurteilung einer Miete richtet sich nach dem für den jeweiligen Vorgang geltenden Recht."
     }
   ],
   "faq": [
@@ -151,11 +171,41 @@
     {
       "question": "Erhalten alle Bezirke gleich viel Geld?",
       "answer": "Ein Fünftel der Bezirksschlüsselmasse verteilt sich zu gleichen Teilen auf alle Bezirke. Beim Rest zählen vor allem die Einwohnerzahl, aber auch Fläche und besondere Belastungen wie Küstenlänge oder Hauptstadtaufgaben. Für übertragene Aufgaben zählt der notwendige Aufwand nach Abzug von Erstattungen. Das Finanzressort gibt den Bezirken zwei Wochen Zeit zur Stellungnahme und setzt die Jahresbeträge durch Bescheid fest. Die Zahlungen erfolgen in zwölf Monatsraten zur Monatsmitte. Der erste Bescheid und eine Auszahlung stehen damit noch nicht fest."
+    },
+    {
+      "question": "Wie prüfe ich die Mietregeln für meine Gemeinde?",
+      "answer": "Für Mietbeginn und Erhöhungen zählt die Gebietsbestimmung zum jeweiligen Zeitpunkt. Ab März 2027 ist für eine Umwandlung im sozialen Erhaltungsgebiet die örtliche Satzung gesondert zu prüfen.",
+      "href": "/service/mieterschutz/",
+      "hrefLabel": "Mieterschutz vor Ort"
+    },
+    {
+      "question": "Wie können Gemeinden zusätzlichen gebundenen Wohnraum fördern?",
+      "answer": "Prüfen Sie ab 2. Januar 2027 den Bedarf für das konkrete Vorhaben und die Übergangsfristen. Die ersten Fristen für Liste und Anträge laufen parallel.",
+      "href": "/service/mieterschutz/#planung",
+      "hrefLabel": "Zugang und Nachweise"
     }
   ],
   "federfuehrendesRessort": "inneres-bau-und-kommunale-angelegenheiten",
   "mitzeichnungsressorts": [
     "kapitalakkumulation-des-fiskus",
     "mobilitaet-infrastruktur-und-landesentwicklung"
+  ],
+  "reportedEvents": [
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-10"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-11"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2027-10"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2027-11"
+    }
   ]
 }

@@ -1,0 +1,102 @@
+{
+  "amendmentAct": "aenderung-bezuegezustaendigkeit-2027",
+  "effectiveDate": "2027-01-02",
+  "versionId": "2027-01-02",
+  "amendmentCitation": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 5 S. 2)",
+  "resultCitation": "Ostdeutsche Bezügezuständigkeitsverordnung, geändert durch Artikel 1 der Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 5 S. 2)",
+  "changeNote": "Zuständigkeiten für ergänzende Besoldung, Stufenfeststellung, Beihilfe und die Abwicklung von Jubiläumszuwendungen präzisiert. Artikel 2 sichert den Eingangstag laufender Verfahren.",
+  "commandCoverage": [
+    "Artikel 1 Nummer 1",
+    "Artikel 1 Nummer 2",
+    "Artikel 1 Nummer 3",
+    "Artikel 1 Nummer 4"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 5 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 5.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 1"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "text": "Soweit in Absatz 3 nichts anderes bestimmt ist, ist das Landesamt für Steuern und Finanzen dafür zuständig, Ansprüche auf Geldleistungen nach dem Sächsischen Besoldungsgesetz dem Grunde und der Höhe nach festzustellen, insbesondere die Gewährung des Familienzuschlags und von vermögenswirksamen Leistungen. Zur Feststellung nach Satz 1 gehört die Festsetzung der ergänzenden Besoldung nach § 42a Absatz 3 des Ostdeutschen Besoldungsgesetzes.",
+        "children": []
+      },
+      "expectedHash": "71d7b80559503d3ca4a8670b85da45d06fa2b8b4677cfaabf7bc7546da3bde7a",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 5.html",
+      "sourceProvision": "Artikel 1 Nummer 1",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "item",
+        "label": "3.",
+        "parentLabel": "§ 1"
+      },
+      "value": {
+        "type": "paragraphText",
+        "text": "Die Feststellung der am 31. Dezember 2026 rechtmäßig erreichten Stufe nach § 94a Absatz 2 des Ostdeutschen Besoldungsgesetzes obliegt der für die bisherige Stufenzuordnung zuständigen Stelle."
+      },
+      "expectedHash": "937a157f95b9a3638e86385e2a4a7590b7038af9740489d3e7707b3d795e8292",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 5.html",
+      "sourceProvision": "Artikel 1 Nummer 2",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "1.",
+        "parentLabel": "§ 5"
+      },
+      "value": {
+        "type": "item",
+        "label": "1.",
+        "text": "Gewährung der individuellen und der pauschalen Beihilfe nach § 80 des Ostdeutschen Beamtengesetzes einschließlich der Entscheidung über Beginn und Fortwirkung der Wahl, die Rückkehr zur individuellen Beihilfe und die Feststellung der Belastungsgrenze,",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "expectedHash": "5f581559020bad0c93d7ce099e694dad0d731422ee1c9620b469d4447a85a40f",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 5.html",
+      "sourceProvision": "Artikel 1 Nummer 3",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "3.",
+        "parentLabel": "§ 5"
+      },
+      "value": {
+        "type": "item",
+        "label": "3.",
+        "text": "Abwicklung der bis zum 31. Dezember 2026 gewährten Jubiläumszuwendungen und der bis zu diesem Tag entstandenen Ansprüche einschließlich der Feststellung des hierfür maßgeblichen Jubiläumsdienstalters,",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "expectedHash": "d6ae9e6fe21aca7a56a7f9c7dc869a2c8bce16dd580277b5ea1554b9b787ccec",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 5.html",
+      "sourceProvision": "Artikel 1 Nummer 4",
+      "effectiveDate": "2027-01-02"
+    }
+  ]
+}

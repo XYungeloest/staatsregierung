@@ -154,10 +154,10 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
     buildPortalRouteInventory(),
     loadGovernmentMembers(),
     loadMinistries(),
-    loadTopics(),
+    loadTopics(referenceDate),
     loadPressReleases(referenceDate),
     loadSpeeches(),
-    loadEvents(),
+    loadEvents(referenceDate),
     loadBudgetPages(),
     loadFreestatePages(),
     loadPages(),
@@ -354,7 +354,7 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
     record(
       getEventUrl(event.slug),
       extractPortalSearchText([event.teaser, event.location, event.body, event.relatedLegislationSlugs]),
-      { type: 'event', typeLabel: isPast(event.date) ? 'Terminarchiv' : 'Termin' },
+      { type: 'event', typeLabel: isPast(event.date, referenceDate) ? 'Terminarchiv' : 'Termin' },
       event.date,
     );
   }

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T19:29:33.781Z",
+  "generatedAt": "2027-01-01T04:03:20.973Z",
   "baselineSnapshotDate": "2023-11-01",
   "counts": {
-    "recognizedAmendmentActs": 110,
-    "recognizedTargetNorms": 161,
-    "completeTargetNorms": 160,
+    "recognizedAmendmentActs": 116,
+    "recognizedTargetNorms": 168,
+    "completeTargetNorms": 167,
     "blockedSourceConflicts": 1,
     "missingPrimarySources": 0
   },
@@ -18,6 +18,11 @@
     {
       "amendmentAct": "aenderung-foerderrichtlinie-innostartbonus",
       "candidate": "Förderrichtlinie",
+      "evidence": "Gliederungsüberschrift"
+    },
+    {
+      "amendmentAct": "anpassung-vorbereitungsdienst-polizeiausbildung",
+      "candidate": "Verordnung zur Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses",
       "evidence": "Gliederungsüberschrift"
     },
     {
@@ -565,6 +570,42 @@
       "correctionActs": [],
       "effectiveDates": [
         "2027-02-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "frl-gebundener-mietwohnraum",
+      "title": "Förderrichtlinie des Sächsischen Staatsministeriums für Regionalentwicklung zur Förderung der Schaffung von mietpreis- und belegungsgebundenem Mietwohnraum",
+      "aliases": [
+        "Förderrichtlinie des Ostdeutschen Staatsministeriums für Regionalentwicklung zur Förderung der Schaffung von mietpreis- und belegungsgebundenem Mietwohnraum",
+        "Förderrichtlinie des Sächsischen Staatsministeriums für Regionalentwicklung zur Förderung der Schaffung von mietpreis- und belegungsgebundenem Mietwohnraum",
+        "FRL gebundener Mietwohnraum"
+      ],
+      "revosaxLawId": "19143",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/19143.2",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2023-02-03",
+      "sourceValidTo": "2023-12-31",
+      "sourceSha256": "e89e883f33610c299c750fddfa5c8c354b261c8039547ac4af747c07d70dccae",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "frl-gebundener-mietwohnraum",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-frl-gebundener-mietwohnraum",
+          "title": "Richtlinie des Staatsrates für Überfluss zur Änderung der FRL gebundener Mietwohnraum",
+          "effectiveDate": "2027-01-02",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-02"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-02"
       ],
       "status": "complete",
       "problems": [],
@@ -4289,6 +4330,7 @@
       "title": "Sächsische Ausbildungs- und Prüfungsordnung für die Fachrichtung Polizei",
       "aliases": [
         "Ausbildungs- und Prüfungsordnung für die Polizei",
+        "Ostdeutsche Ausbildungs- und Prüfungsordnung für die Fachrichtung Polizei vom 6. August 2024 (SächsGVBl. S. 771), die durch Artikel 1 der Verordnung",
         "Sächsische Ausbildungs- und Prüfungsordnung für die Fachrichtung Polizei",
         "Sächsische Ausbildungs- und Prüfungsordnung für die Fachrichtung Polizei vom 6. August 2024 (SächsGVBl. S. 771), die durch die Verordnung",
         "Verordnung über Vorbereitungsdienste und Prüfungen für den Erwerb der Laufbahnbefähigungen für die Laufbahnen der Fachrichtung Polizei"
@@ -4311,11 +4353,20 @@
           "detectedType": "aenderungsvorschrift",
           "typeCorrectionNeeded": false,
           "targetEffectiveDate": "2026-01-30"
+        },
+        {
+          "slug": "anpassung-vorbereitungsdienst-polizeiausbildung",
+          "title": "Verordnung der Staatsräte für Frieden, für Überfluss und für Wahrheit und der Staatsrätin für Liebe zur Anpassung des Vorbereitungsdienstes und der Polizeiausbildung",
+          "effectiveDate": "2027-01-02",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-02"
         }
       ],
       "correctionActs": [],
       "effectiveDates": [
-        "2026-01-30"
+        "2026-01-30",
+        "2027-01-02"
       ],
       "status": "complete",
       "problems": [],
@@ -6648,6 +6699,80 @@
       "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
     },
     {
+      "canonicalSlug": "ostdeutsche-bezuegezustaendigkeitsverordnung",
+      "title": "Verordnung der Sächsischen Staatsregierung, der Sächsischen Staatskanzlei, des Sächsischen Staatsministeriums des Innern, des Sächsischen Staatsministeriums der Finanzen, des Sächsischen Staatsministeriums der Justiz und für Demokratie, Europa und Gleichstellung, des Sächsischen Staatsministeriums für Kultus, des Sächsischen Staatsministeriums für Wissenschaft, Kultur und Tourismus, des Sächsischen Staatsministeriums für Wirtschaft, Arbeit und Verkehr, des Sächsischen Staatsministeriums für Soziales und Gesellschaftlichen Zusammenhalt, des Sächsischen Staatsministeriums für Energie, Klimaschutz, Umwelt und Landwirtschaft sowie des Sächsischen Staatsministeriums für Regionalentwicklung über Zuständigkeiten für Bezüge und andere Geldleistungen an Bedienstete und Versorgungsempfänger",
+      "aliases": [
+        "Ostdeutsche Bezügezuständigkeitsverordnung",
+        "Sächsische Bezügezuständigkeitsverordnung",
+        "Verordnung der Ostdeutschen Staatsregierung, der Ostdeutschen Staatskanzlei, des Ostdeutschen Staatsministeriums des Innern, des Ostdeutschen Staatsministeriums der Finanzen, des Ostdeutschen Staatsministeriums der Justiz und für Demokratie, Europa und Gleichstellung, des Ostdeutschen Staatsministeriums für Kultus, des Ostdeutschen Staatsministeriums für Wissenschaft, Kultur und Tourismus, des Ostdeutschen Staatsministeriums für Wirtschaft, Arbeit und Verkehr, des Ostdeutschen Staatsministeriums für Soziales und Gesellschaftlichen Zusammenhalt, des Ostdeutschen Staatsministeriums für Energie, Klimaschutz, Umwelt und Landwirtschaft sowie des Ostdeutschen Staatsministeriums für Regionalentwicklung über Zuständigkeiten für Bezüge und andere Geldleistungen an Bedienstete und Versorgungsempfänger",
+        "Verordnung der Sächsischen Staatsregierung, der Sächsischen Staatskanzlei, des Sächsischen Staatsministeriums des Innern, des Sächsischen Staatsministeriums der Finanzen, des Sächsischen Staatsministeriums der Justiz und für Demokratie, Europa und Gleichstellung, des Sächsischen Staatsministeriums für Kultus, des Sächsischen Staatsministeriums für Wissenschaft, Kultur und Tourismus, des Sächsischen Staatsministeriums für Wirtschaft, Arbeit und Verkehr, des Sächsischen Staatsministeriums für Soziales und Gesellschaftlichen Zusammenhalt, des Sächsischen Staatsministeriums für Energie, Klimaschutz, Umwelt und Landwirtschaft sowie des Sächsischen Staatsministeriums für Regionalentwicklung über Zuständigkeiten für Bezüge und andere Geldleistungen an Bedienstete und Versorgungsempfänger"
+      ],
+      "revosaxLawId": "19085",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/19085.1",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2021-07-01",
+      "sourceValidTo": "2023-12-31",
+      "sourceSha256": "470dc8e0cac96dcfe3f9dc4108c1af8439c16e1ac7c479ed3308db16a4de235f",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "ostdeutsche-bezuegezustaendigkeitsverordnung",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-bezuegezustaendigkeit-2027",
+          "title": "Verordnung des Staatsrates zur Änderung der Ostdeutschen Bezügezuständigkeitsverordnung",
+          "effectiveDate": "2027-01-02",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-02"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-02"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "ostdeutsche-beihilfeverordnung",
+      "title": "Verordnung des Sächsischen Staatsministeriums der Finanzen über die Gewährung von Beihilfe in Krankheits-, Pflege-, Geburts- und sonstigen Fällen",
+      "aliases": [
+        "Ostdeutschen Beihilfeverordnung",
+        "Sächsische Beihilfeverordnung",
+        "Verordnung des Ostdeutschen Staatsministeriums der Finanzen über die Gewährung von Beihilfe in Krankheits-, Pflege-, Geburts- und sonstigen Fällen",
+        "Verordnung des Sächsischen Staatsministeriums der Finanzen über die Gewährung von Beihilfe in Krankheits-, Pflege-, Geburts- und sonstigen Fällen"
+      ],
+      "revosaxLawId": "14156",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/14156.8",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2023-07-01",
+      "sourceValidTo": "2023-12-31",
+      "sourceSha256": "eb0bf54089d6b9e7ed070201b2da94aa49b6c386a03d4879cdd88439f78b9166",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "ostdeutsche-beihilfeverordnung",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "aenderung-beihilfeverordnung-2027",
+          "title": "Verordnung des Staatsrates für Überfluss zur Änderung der Ostdeutschen Beihilfeverordnung",
+          "effectiveDate": "2027-01-02",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-02"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-02"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
       "canonicalSlug": "vo-bezeichnung-hochschulgrade-fh-polizei",
       "title": "Verordnung des Sächsischen Staatsministeriums des Innern über die Bezeichnung der Hochschulgrade an der Hochschule der Sächsischen Polizei (FH)",
       "aliases": [
@@ -6677,6 +6802,42 @@
       "correctionActs": [],
       "effectiveDates": [
         "2026-12-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "verordnung-des-ostdeutschen-staatsministeriums-des-innern-zur-ausgestaltung-des-oeffentlich",
+      "title": "Verordnung des Sächsischen Staatsministeriums des Innern zur Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses",
+      "aliases": [
+        "SächsÖrAusbVVO",
+        "Verordnung des Ostdeutschen Staatsministeriums des Innern zur Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses (OstÖrAusbVVO)",
+        "Verordnung des Sächsischen Staatsministeriums des Innern zur Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses"
+      ],
+      "revosaxLawId": "3234",
+      "baselineUrl": "https://www.revosax.sachsen.de/vorschrift/3234.10",
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": "2019-01-01",
+      "sourceValidTo": "2023-12-31",
+      "sourceSha256": "0356461ba7d0564d7688f211e6cb34f628c485850f31aff0d51caa57a60201dd",
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "verordnung-des-ostdeutschen-staatsministeriums-des-innern-zur-ausgestaltung-des-oeffentlich",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "anpassung-vorbereitungsdienst-polizeiausbildung",
+          "title": "Verordnung der Staatsräte für Frieden, für Überfluss und für Wahrheit und der Staatsrätin für Liebe zur Anpassung des Vorbereitungsdienstes und der Polizeiausbildung",
+          "effectiveDate": "2027-01-02",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false,
+          "targetEffectiveDate": "2027-01-02"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-01-02"
       ],
       "status": "complete",
       "problems": [],
@@ -6719,6 +6880,107 @@
       ],
       "effectiveDates": [
         "2026-10-15"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "fachlaufbahn-vorbereitungsdienstverordnung",
+      "title": "Verordnung über die Durchführung des Vorbereitungsdienstes in den Fachlaufbahnen",
+      "aliases": [
+        "Verordnung über die Durchführung des Vorbereitungsdienstes in den Fachlaufbahnen"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "fachlaufbahn-vorbereitungsdienstverordnung",
+      "enactingActs": [
+        {
+          "slug": "anpassung-vorbereitungsdienst-polizeiausbildung",
+          "title": "Verordnung der Staatsräte für Frieden, für Überfluss und für Wahrheit und der Staatsrätin für Liebe zur Anpassung des Vorbereitungsdienstes und der Polizeiausbildung",
+          "effectiveDate": "2027-01-02",
+          "detectedType": "aenderungsvorschrift",
+          "typeCorrectionNeeded": false
+        }
+      ],
+      "amendmentActs": [],
+      "correctionActs": [],
+      "effectiveDates": [],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "verordnung-zur-bestimmung-der-gebiete-mit-mieterhohungsbegrenzung",
+      "title": "Verordnung zur Bestimmung der Gebiete mit Mieterhöhungsbegrenzung",
+      "aliases": [
+        "Mieterhöhungsbegrenzungsverordnung",
+        "Verordnung zur Bestimmung der Gebiete mit Mieterhöhungsbegrenzung"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "verordnung-zur-bestimmung-der-gebiete-mit-mieterhohungsbegrenzung",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "ostdeutsche-mietenstoppverordnung",
+          "title": "Verordnung des Staatsrates über das Verbot von Mieterhöhungen in bestehenden Wohnraummietverhältnissen",
+          "effectiveDate": "2027-03-01",
+          "detectedType": "verordnung",
+          "typeCorrectionNeeded": true,
+          "targetEffectiveDate": "2027-03-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-03-01"
+      ],
+      "status": "complete",
+      "problems": [],
+      "nextAction": "Bei neuen Änderungsvorschriften erneut auditieren."
+    },
+    {
+      "canonicalSlug": "verordnung-zur-bestimmung-der-gebiete-mit-mietpreisbegrenzung-bei-mietbeginn",
+      "title": "Verordnung zur Bestimmung der Gebiete mit Mietpreisbegrenzung bei Mietbeginn",
+      "aliases": [
+        "Mietpreisbegrenzungsverordnung",
+        "Verordnung zur Bestimmung der Gebiete mit Mietpreisbegrenzung bei Mietbeginn"
+      ],
+      "revosaxLawId": null,
+      "baselineUrl": null,
+      "baselineSnapshotDate": "2023-11-01",
+      "sourceValidFrom": null,
+      "sourceValidTo": null,
+      "sourceSha256": null,
+      "historicalNonConsolidatable": false,
+      "editorialResolutions": [],
+      "existingStemNormSlug": "verordnung-zur-bestimmung-der-gebiete-mit-mietpreisbegrenzung-bei-mietbeginn",
+      "enactingActs": [],
+      "amendmentActs": [
+        {
+          "slug": "ostdeutsche-mietpreisbegrenzungsverordnung-2027",
+          "title": "Verordnung des Staatsrates zur Bestimmung der Gebiete mit Mietpreisbegrenzung bei Mietbeginn",
+          "effectiveDate": "2027-03-01",
+          "detectedType": "verordnung",
+          "typeCorrectionNeeded": true,
+          "targetEffectiveDate": "2027-03-01"
+        }
+      ],
+      "correctionActs": [],
+      "effectiveDates": [
+        "2027-03-01"
       ],
       "status": "complete",
       "problems": [],

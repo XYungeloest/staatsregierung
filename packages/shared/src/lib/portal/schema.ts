@@ -1,3 +1,5 @@
+import editorial from '../../config/editorial.json' with { type: 'json' };
+
 export class PortalContentValidationError extends Error {
   constructor(message: string) {
     super(message);
@@ -1004,7 +1006,22 @@ function parseThemenModule(value: unknown, path: string): ThemenModul[] {
   });
 }
 
-export function parseThemenseite(value: unknown, path: string): Themenseite {
+/** Zeitgebundene Absätze werden vor der Ausgabe und vor der Indexierung ausgewählt. */
+function datedParagraphs(value: unknown, path: string, asOf: string): string[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) throw new PortalContentValidationError(`${path}: Liste erwartet`);
+  return value.flatMap((item, index) => {
+    const key = `${path}[${index}]`;
+    const entry = expectRecord(item, key);
+    const from = expectDate(entry.from, `${key}.from`);
+    const until = expectOptionalDate(entry.until, `${key}.until`);
+    if (until && until < from) throw new PortalContentValidationError(`${key}: Ende vor Beginn`);
+    const text = expectString(entry.text, `${key}.text`);
+    return from <= asOf && (!until || asOf <= until) ? [text] : [];
+  });
+}
+
+export function parseThemenseite(value: unknown, path: string, asOf = editorial.referenceDate): Themenseite {
   const entry = expectRecord(value, path);
   const highlightFrom = expectOptionalDate(entry.highlightFrom, createPath(path, 'highlightFrom'));
   const highlightUntil = expectOptionalDate(entry.highlightUntil, createPath(path, 'highlightUntil'));
@@ -1104,10 +1121,10 @@ export function parseThemenseite(value: unknown, path: string): Themenseite {
     hero: expectOptionalString(entry.hero, createPath(path, 'hero')),
     beschlossen: expectStringArray(entry.beschlossen, createPath(path, 'beschlossen')),
     umgesetzt: expectStringArray(entry.umgesetzt, createPath(path, 'umgesetzt')),
-    naechsteSchritte: expectStringArray(
-      entry.naechsteSchritte,
-      createPath(path, 'naechsteSchritte'),
-    ),
+    naechsteSchritte: [
+      ...datedParagraphs(entry.datedSteps, `${path}.datedSteps`, asOf),
+      ...expectStringArray(entry.naechsteSchritte, createPath(path, 'naechsteSchritte')),
+    ],
     pageType, application: application as TopicApplication | undefined, impacts, rechtsgrundlagen, legalGroups, reportedEvents,
     geltendesRecht: entry.geltendesRecht === undefined ? undefined : expectStringArray(entry.geltendesRecht, createPath(path, 'geltendesRecht')),
     faq: parseThemenFaq(entry.faq, createPath(path, 'faq')),
@@ -1218,7 +1235,7 @@ export function parseRede(value: unknown, path: string): Rede {
   };
 }
 
-export function parseTermin(value: unknown, path: string): Termin {
+export function parseTermin(value: unknown, path: string, asOf = editorial.referenceDate): Termin {
   const entry = expectRecord(value, path);
 
   return {
@@ -1229,7 +1246,10 @@ export function parseTermin(value: unknown, path: string): Termin {
     end: expectOptionalDateTime(entry.end, createPath(path, 'end')),
     location: expectString(entry.location, createPath(path, 'location')),
     teaser: expectString(entry.teaser, createPath(path, 'teaser')),
-    body: expectStringArray(entry.body, createPath(path, 'body')),
+    body: [
+      ...datedParagraphs(entry.datedInformation, `${path}.datedInformation`, asOf),
+      ...expectStringArray(entry.body, createPath(path, 'body')),
+    ],
     relatedLegislationSlugs: expectOptionalSlugArray(
       entry.relatedLegislationSlugs,
       createPath(path, 'relatedLegislationSlugs'),

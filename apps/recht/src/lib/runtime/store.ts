@@ -30,6 +30,7 @@ import {
   buildFilterOptions,
   buildSearchPublications,
   getNormAliases,
+  suggestionCompounds,
   isAmendmentRecord,
   type SearchFilterOptions,
   type SearchIndexDocument,
@@ -740,6 +741,7 @@ export function suggestionFromSummary(summary: NormSummary): SearchSuggestion {
     shortTitle: toDisplayText(summary.shortTitle),
     abbr: toDisplayText(summary.abbr ?? ''),
     aliases: summary.aliases,
+    ...suggestionCompounds(summary.keywords),
     typeLabel: formatNormType(summary.type),
   };
 }
@@ -1138,7 +1140,7 @@ export function createD1NormStore(db: D1Database): NormStore {
       });
     },
     async listSearchSuggestions() {
-      const rows = await db.prepare('SELECT slug, title, short_title, abbr, aliases_json, type FROM law_norms ORDER BY title, slug').all<{ slug: string; title: string; short_title: string; abbr: string | null; aliases_json: string; type: NormType }>();
+      const rows = await db.prepare('SELECT slug, title, short_title, abbr, aliases_json, keywords_json, type FROM law_norms ORDER BY title, slug').all<{ slug: string; title: string; short_title: string; abbr: string | null; aliases_json: string; keywords_json: string; type: NormType }>();
       return rows.results.map((row) => ({
         slug: row.slug,
         url: getNormUrl(row.slug),
@@ -1146,6 +1148,7 @@ export function createD1NormStore(db: D1Database): NormStore {
         shortTitle: toDisplayText(row.short_title),
         abbr: toDisplayText(row.abbr ?? ''),
         aliases: parseJsonArray(row.aliases_json),
+        ...suggestionCompounds(parseJsonArray(row.keywords_json)),
         typeLabel: formatNormType(row.type),
       })).sort((left, right) => left.title.localeCompare(right.title, 'de'));
     },

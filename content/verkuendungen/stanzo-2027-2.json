@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-2",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 2",
+  "year": 2027,
+  "issue": "2",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-2.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 2.html",
+      "sha256": "1d58497210c10e8d758914717f565d7aae80a7022b527093a685d9c25535db61",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 2.pdf",
+      "sha256": "60d0d25480a8ecf6a3c73d2f1571172aadea36247545f3e7a5946495f6ffa4a1",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 2.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "landesbeirat-und-partnerschaften-voelkerfreundschaft",
+      "title": "Bekanntmachung des Staatsrates für Frieden über den Landesbeirat für Völkerfreundschaft und die Förderung internationaler Partnerschaften",
+      "type": "bekanntmachung",
+      "citation": "Bekanntmachung vom 1. Januar 2027 (StAnzO. 2027 Nr. 2 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "landesbeirat-und-partnerschaften-voelkerfreundschaft",
+      "versionId": "2027-01-01"
+    }
+  ]
+}

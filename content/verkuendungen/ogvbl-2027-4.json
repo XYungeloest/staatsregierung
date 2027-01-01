@@ -1,0 +1,49 @@
+{
+  "slug": "ogvbl-2027-4",
+  "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 4",
+  "year": 2027,
+  "issue": "4",
+  "date": "2027-01-01",
+  "publication": "OGVBl.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/ogvbl-2027-4.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 4.html",
+      "sha256": "689e263eb882619de60fdd8b6875988042775a0001eca1225e840d36991d517e",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 4.pdf",
+      "sha256": "f9dbbd0f6f7270465c1b3084f86ef3241ae589d7144b7b8550d5a3ed52ff02f8",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2027 Nr. 4.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "aenderung-beihilfeverordnung-2027",
+      "title": "Verordnung des Staatsrates für Überfluss zur Änderung der Ostdeutschen Beihilfeverordnung",
+      "type": "verordnung",
+      "citation": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 4 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "aenderung-beihilfeverordnung-2027",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

@@ -200,6 +200,432 @@ const ISSUE_SUBJECTS = {
 
 const SCHOOL_LAW_SUBJECTS = ['Bildungswesen'];
 const NEW_PUBLICATION_CONFIG = {
+  'OGVBl.|2027|1': [
+    {
+      slug: 'ostdeutsche-kulturpassverordnung',
+      shortTitle: 'Ostdeutsche Kulturpassverordnung',
+      abbr: 'OstKulturPassV',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatssekretariat für Kultur, Medien und kulturelle Emanzipation',
+      responsibleMinistry: 'Staatssekretariat für Kultur, Medien und kulturelle Emanzipation',
+      subjects: ['Kultur', 'Jugendhilfe'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Mit der Verkündung am 1. Januar 2027 in Kraft. Das Guthaben verfällt mit Ablauf des Kalenderjahres nach der Freischaltung.',
+      summary: 'Das Kulturressort ermittelt den berechtigten Jahrgang von Amts wegen. Die Verordnung regelt Hauptwohnung, Freischaltung, Nachweise, Anerkennung von Kulturangeboten und Abrechnung aus dem einmaligen Guthaben von 100 Euro.',
+      keywords: ['Kulturmodul', 'Kulturguthaben', 'analoger Nachweis'],
+      relatedNorms: ['ostdeutsches-kulturpassgesetz', 'organisationserlass-09-2026', 'bekanntmachung-teilhabepass-ost'],
+    },
+  ],
+  'OGVBl.|2027|2': [
+    {
+      slug: 'ostdeutsche-fachlaufbahnverordnung',
+      shortTitle: 'Ostdeutsche Fachlaufbahnverordnung',
+      abbr: 'OstFachLV',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatsrat des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft.',
+      summary: 'Bestimmt die Zuordnung zu den Fachlaufbahnen, den Nachweis der Befähigung sowie die Anrechnung von Zeiten. Probezeit und Erprobung bleiben getrennt. Ergänzend gilt das bisherige Laufbahnrecht.',
+      keywords: ['Probezeit', 'Erprobung', 'Befähigungsnachweis'],
+      relatedNorms: ['landesbeamtengesetz', 'ostdeutsche-laufbahnverordnung', 'dienstrechtliches-begleitgesetz-2027-2028', 'vwv-personalverfahren', 'fachlaufbahn-vorbereitungsdienstverordnung'],
+    },
+  ],
+  'OGVBl.|2027|3': [
+    {
+      slug: 'anpassung-vorbereitungsdienst-polizeiausbildung',
+      shortTitle: 'Anpassung von Vorbereitungsdienst und Polizeiausbildung',
+      type: 'aenderungsvorschrift',
+      enactingBody: 'Staatsräte für Frieden, Überfluss und Wahrheit und Staatsrätin für Liebe',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Bildungswesen', 'Sicherheitsrecht und Polizeirecht'],
+      pageCount: 8,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Für vor 2027 begonnene Ausbildungen und vor 2028 übertragene Führungsaufgaben gelten Übergangsregeln.',
+      summary: 'Vier Mitglieder des Staatsrates regeln gemeinsam den Vorbereitungsdienst. Der Staatsrat für Frieden passt im Einvernehmen mit dem Staatsrat für Überfluss die Ausbildung im öffentlich-rechtlichen Verhältnis und die Polizeiausbildung an.',
+      keywords: ['Polizeistudium', 'Führungsqualifizierung', 'Anwärtergrundbetrag'],
+      relatedNorms: ['landesbeamtengesetz', 'ostdeutsches-besoldungsgesetz', 'organisationserlass-09-2026', 'ostdeutsche-laufbahnverordnung', 'ostdeutsches-polizeifachhochschulgesetz', 'ostdeutsche-fachlaufbahnverordnung', 'vwv-personalverfahren'],
+      affectedNorms: ['verordnung-des-ostdeutschen-staatsministeriums-des-innern-zur-ausgestaltung-des-oeffentlich', 'ausbildungs-und-pruefungsordnung-polizei'],
+    },
+    {
+      slug: 'fachlaufbahn-vorbereitungsdienstverordnung',
+      shortTitle: 'Fachlaufbahn-Vorbereitungsdienstverordnung',
+      abbr: 'FachVorbDV',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatsräte für Frieden, Überfluss und Wahrheit und Staatsrätin für Liebe',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen', 'Bildungswesen'],
+      pageCount: 8,
+      verifiedAt: '2027-01-01',
+      startPage: '3',
+      pages: '3–4',
+      effectiveOverride: '2027-01-02',
+      dateNote: 'Artikel 1 gilt ab 2. Januar 2027. § 4 schützt bereits begonnene Ausbildungen.',
+      summary: 'Regelt Zulassung, Rechtsstellung, praktische Ausbildung und Prüfungen in den Fachrichtungen. Die Zuordnung zu einer Fachlaufbahn ändert keine laufende Rechtsstellung.',
+      keywords: ['Ausbildungsbehörde', 'Abschlusszeugnis'],
+      relatedNorms: ['landesbeamtengesetz', 'ostdeutsche-fachlaufbahnverordnung', 'verordnung-des-ostdeutschen-staatsministeriums-des-innern-zur-ausgestaltung-des-oeffentlich', 'ausbildungs-und-pruefungsordnung-polizei'],
+    },
+  ],
+  'OGVBl.|2027|4': [
+    {
+      slug: 'aenderung-beihilfeverordnung-2027',
+      shortTitle: 'Änderung der Beihilfeverordnung 2027',
+      type: 'aenderungsvorschrift',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Bereits eingegangene Erklärungen behalten ihr Eingangsdatum.',
+      summary: 'Ergänzt im Einvernehmen mit dem Staatsrat für Frieden die §§ 61a bis 61e. Geregelt sind die Wahl der pauschalen Beihilfe, die Beitragsprüfung und die Abgrenzung zur individuellen Erstattung.',
+      keywords: ['Wahlerklärung', 'Belastungsgrenze', 'Beitragszuschuss'],
+      relatedNorms: ['landesbeamtengesetz', 'beihilfehinweise-2027', 'vwv-beihilfe-2027'],
+      affectedNorms: ['ostdeutsche-beihilfeverordnung'],
+    },
+  ],
+  'OGVBl.|2027|5': [
+    {
+      slug: 'aenderung-bezuegezustaendigkeit-2027',
+      shortTitle: 'Neuordnung der Bezügezuständigkeiten',
+      type: 'aenderungsvorschrift',
+      enactingBody: 'Staatsrat des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 3,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Artikel 2 betrifft auch bis Ende 2026 entstandene Ansprüche.',
+      summary: 'Ordnet die Zuständigkeit für Zahlungen neu und sichert bei der Weiterleitung laufender Verfahren den Eingangstag. Die Abwicklung früherer Jubiläumsansprüche bleibt möglich.',
+      keywords: ['Bezügestelle', 'Jubiläumszuwendung', 'Weiterleitung'],
+      relatedNorms: ['landesbeamtengesetz', 'dienstrechtliches-begleitgesetz-2027-2028', 'vwv-besoldung-o', 'vwv-versorgungsneuordnung'],
+      affectedNorms: ['ostdeutsche-bezuegezustaendigkeitsverordnung'],
+    },
+  ],
+  'OGVBl.|2027|6': [
+    {
+      slug: 'ehren-und-musikdienstverordnung',
+      shortTitle: 'Ehren- und Musikdienstverordnung',
+      abbr: 'EMDVO',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Sicherheitsrecht und Polizeirecht', 'Staatliche Organisation'],
+      pageCount: 4,
+      verifiedAt: '2027-01-01',
+      dateNote: 'In Kraft ab 1. März 2027. Die Monatsfrist nach § 16 Absatz 1 Satz 2 VPOG ist gewahrt. Der Einführungsplan sieht die feierliche Indienststellung für den 18. März vor.',
+      summary: 'Bestimmt Gliederung, Aufgaben und Führung des Ehren- und Musikdienstes der Volkspolizei. Das Staatsprotokoll und die Freigabe der einzelnen Auftritte bleiben gesondert zu beachten.',
+      keywords: ['Ehrenkompanie', 'Staatsmusikkorps', 'Wachablösung'],
+      relatedNorms: ['volkspolizeiorganisationsgesetz', 'staatsprotokollordnung', 'vwv-ehren-und-musikdienst', 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps'],
+    },
+  ],
+  'OGVBl.|2027|7': [
+    {
+      slug: 'ostdeutsche-mietpreisbegrenzungsverordnung-2027',
+      shortTitle: 'Ostdeutsche Mietpreisbegrenzungsverordnung',
+      abbr: 'OstMPBVO',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatsrat des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Wohnungsbau, Wohnungswesen'],
+      pageCount: 28,
+      verifiedAt: '2027-01-01',
+      expiryBasis: 'nach § 2 Absatz 2 bis zum Ablauf des 29. Februar 2032',
+      expiryDate: '2032-02-29',
+      reasonBlocks: 486,
+      pages: '2–3',
+      dateNote: 'In Kraft ab 1. März 2027. Befristet bis einschließlich 29. Februar 2032. Löst die Verordnung vom 30. Dezember 2025 ab.',
+      summary: 'Bestimmt 63 Gemeinden mit angespanntem Wohnungsmarkt für die Begrenzung der Miete bei Vertragsbeginn. Höhe und Ausnahmen folgen aus dem Bürgerlichen Gesetzbuch.',
+      keywords: ['Mietpreisbremse', 'Wiedervermietung', 'Vergleichsmiete'],
+      relatedNorms: ['verordnung-zur-bestimmung-der-gebiete-mit-mietpreisbegrenzung-bei-mietbeginn', 'ostdeutsche-indexmieten-und-kuendigungsschutzverordnung', 'ostdeutsche-mietenstoppverordnung', 'vwv-mieterschutz'],
+    },
+  ],
+  'OGVBl.|2027|8': [
+    {
+      slug: 'ostdeutsche-indexmieten-und-kuendigungsschutzverordnung',
+      shortTitle: 'Ostdeutsche Indexmieten- und Kündigungsschutzverordnung',
+      abbr: 'OstIKSchVO',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatsrat des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Wohnungsbau, Wohnungswesen'],
+      pageCount: 28,
+      verifiedAt: '2027-01-01',
+      expiryBasis: 'nach § 4 Satz 2 bis zum Ablauf des 29. Februar 2032',
+      expiryDate: '2032-02-29',
+      reasonBlocks: 487,
+      pages: '2–3',
+      dateNote: 'In Kraft ab 1. März 2027. Befristet bis einschließlich 29. Februar 2032. Maßgeblich sind Zugang oder Veräußerung nach § 3. Laufende Schutzfristen sind gesondert zu prüfen.',
+      summary: 'Bestimmt 63 Gebiete für Indexmieten und verlängert dort die Kündigungsbeschränkung nach einer Umwandlung je nach Gemeinde auf zehn oder fünfzehn Jahre.',
+      keywords: ['Eigenbedarf', 'Umwandlung in Eigentum', 'Mietanpassung'],
+      relatedNorms: ['ostdeutsche-mietpreisbegrenzungsverordnung-2027', 'ostdeutsche-mietenstoppverordnung', 'ostdeutsche-erhaltungsgebietsverordnung', 'vwv-mieterschutz'],
+    },
+  ],
+  'OGVBl.|2027|9': [
+    {
+      slug: 'ostdeutsche-mietenstoppverordnung',
+      shortTitle: 'Ostdeutsche Mietenstoppverordnung',
+      abbr: 'OstMStVO',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatsrat des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Wohnungsbau, Wohnungswesen'],
+      pageCount: 28,
+      verifiedAt: '2027-01-01',
+      expiryBasis: 'nach § 4 Absatz 2 bis zum Ablauf des 31. Dezember 2030',
+      expiryDate: '2030-12-31',
+      reasonBlocks: 487,
+      pages: '2–3',
+      dateNote: 'In Kraft ab 1. März 2027. Ersetzt die bisherige Gebietsverordnung und gilt bis einschließlich 31. Dezember 2030.',
+      summary: 'Untersagt in 63 Gemeinden Erhöhungen für die bei Inkrafttreten bestehenden Wohnraummietverhältnisse. Ausnahmen betreffen belegte Modernisierungen und notwendige Anpassungen an gestiegene Betriebskosten oder öffentliche Abgaben.',
+      keywords: ['Bestandsmiete', 'Staffelmiete', 'Modernisierungskosten'],
+      relatedNorms: ['verordnung-zur-bestimmung-der-gebiete-mit-mieterhohungsbegrenzung', 'ostdeutsche-kappungsgrenzen-verordnung', 'ostdeutsche-mietpreisbegrenzungsverordnung-2027', 'ostdeutsche-indexmieten-und-kuendigungsschutzverordnung', 'vwv-mieterschutz'],
+    },
+  ],
+  'OGVBl.|2027|10': [
+    {
+      slug: 'ostdeutsche-erhaltungsgebietsverordnung',
+      shortTitle: 'Ostdeutsche Erhaltungsgebietsverordnung',
+      abbr: 'OstErhGebVO',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatsrat des Freistaates Ostdeutschland',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Wohnungsbau, Wohnungswesen', 'Kommunalrecht'],
+      pageCount: 3,
+      verifiedAt: '2027-01-01',
+      expiryBasis: 'nach § 3 Satz 2 bis zum Ablauf des 29. Februar 2032',
+      expiryDate: '2032-02-29',
+      reasonBlocks: 6,
+      pages: '2',
+      dateNote: 'In Kraft ab 1. März 2027. Befristet bis einschließlich 29. Februar 2032.',
+      summary: 'Verlangt in sozialen Erhaltungsgebieten für die Begründung von Wohnungs- oder Teileigentum eine Genehmigung. Entscheidend sind das Grundstück und die Geltung der örtlichen Satzung.',
+      keywords: ['Milieuschutz', 'Umwandlungsgenehmigung', 'Erhaltungssatzung'],
+      relatedNorms: ['ostdeutsche-indexmieten-und-kuendigungsschutzverordnung', 'vwv-mieterschutz'],
+    },
+  ],
+  'OGVBl.|2027|11': [
+    {
+      slug: 'ostdeutsche-wohnraumversorgungsverordnung',
+      shortTitle: 'Ostdeutsche Wohnraumversorgungsverordnung',
+      abbr: 'OstWoVersVO',
+      shortTitleSource: 'official',
+      type: 'verordnung',
+      enactingBody: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Wohnungsbau, Wohnungswesen', 'Kommunalrecht'],
+      pageCount: 7,
+      verifiedAt: '2027-01-01',
+      reasonBlocks: 8,
+      pages: '2–6',
+      dateNote: 'In Kraft ab 1. März 2027.',
+      summary: 'Regelt die landesweite Bedarfsplanung, die Versorgungsbilanz und die Anforderungen an kommunale Konzepte und Unterkünfte. Der Planungsmaßstab für die Warmmiete begründet keinen individuellen Zahlungsanspruch.',
+      keywords: ['Wohnungslosigkeit', 'Bedarfsplanung', 'Unterkunft'],
+      relatedNorms: ['soziale-grundversorgungsgesetz', 'finanzausgleichsgesetz', 'staatsverfassung-des-freistaates-ostdeutschland', 'vwv-mieterschutz'],
+    },
+  ],
+  'StAnzO.|2027|1': [
+    {
+      slug: 'landesprogramm-jugend-begegnet-europa',
+      shortTitle: 'Jugend begegnet Europa und der Welt',
+      type: 'bekanntmachung',
+      enactingBody: 'Staatssekretariat für Gesundheits- und Sozialwesen',
+      responsibleMinistry: 'Staatssekretariat für Gesundheits- und Sozialwesen',
+      subjects: ['Jugendhilfe', 'Bildungswesen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Landesprogramm ab 1. Januar 2027 für 2027 bis 2029. Nummer 5 und die Nummern 2 und 3 der Anlage sind erst ab 1. August 2027 anzuwenden.',
+      summary: 'Das Gesundheits- und Sozialressort legt im Einvernehmen mit dem Bildungsressort den Zugang zum internationalen Jugendaustausch fest. Die Anlage nennt die Angaben für Beratung, Förderung und Kostenerstattung.',
+      keywords: ['Jugendaustausch', 'Austauschfonds', 'Freistellung'],
+      relatedNorms: ['jugendaustauschgesetz', 'landesbeirat-und-partnerschaften-voelkerfreundschaft'],
+    },
+  ],
+  'StAnzO.|2027|2': [
+    {
+      slug: 'landesbeirat-und-partnerschaften-voelkerfreundschaft',
+      shortTitle: 'Landesbeirat und internationale Partnerschaften',
+      type: 'bekanntmachung',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat für Völkerfreundschaft und Nachbarschaftspolitik',
+      subjects: ['Staatsverträge, Abkommen, Durchführung völkerrechtlicher und zwischenstaatlicher Vereinbarungen, Auslandsbeziehungen', 'Kommunalrecht'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Bekanntgabe am 1. Januar 2027. Vorschläge bis 1. Februar, Förderanträge möglichst bis 1. März und vor Beginn. Nur die Richtlinie in der Anlage endet mit Ablauf des 31. Dezember 2028.',
+      summary: 'Fordert Vorschläge für den Landesbeirat mit 13 Mitgliedern an und regelt in der Anlage Pauschalen für Partnerschaften sowie Zuschüsse für zivile Projekte.',
+      keywords: ['Kommunale Partnerschaften', 'Projektzuschüsse', 'Beiratsvorschläge'],
+      relatedNorms: ['voelkerfreundschaftsgesetz', 'saechsische-haushaltsordnung', 'landesprogramm-jugend-begegnet-europa'],
+    },
+  ],
+  'StAnzO.|2027|3': [
+    {
+      slug: 'ausstiegsberatung-und-beirat-wehrhafte-demokratie',
+      shortTitle: 'Ausstiegsberatung und Beirat Wehrhafte Demokratie',
+      type: 'bekanntmachung',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Sicherheitsrecht und Polizeirecht', 'Staatliche Organisation'],
+      pageCount: 3,
+      verifiedAt: '2027-01-01',
+      effectiveOverride: '2027-01-01',
+      dateNote: 'Kontakt ab 1. Januar 2027. Vorschläge bis 1. Februar. Über das erste Programm entscheidet der Staatsrat nach Beteiligung des Beirats bis 30. Juni 2027.',
+      summary: 'Eröffnet die freiwillige Beratung zum Ausstieg aus extremistischen Bestrebungen und beschreibt den vertraulichen Erstkontakt. Daneben wird um Vorschläge für den Beirat gebeten.',
+      keywords: ['Extremismusprävention', 'Rückruf', 'Wehrhafte Demokratie'],
+      relatedNorms: ['demokratiefoerderungsgesetz'],
+    },
+  ],
+  'StAnzO.|2027|4': [
+    {
+      slug: 'vwv-beamtenfunktionen',
+      shortTitle: 'VwV Beamtenfunktionen',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Ergebnisse sind bis 31. März 2027 vorzulegen.',
+      summary: 'Verlangt für die einzelnen Dienstposten eine dokumentierte Prüfung der Aufgaben. Von der Funktionsprüfung zu unterscheiden sind die anschließende Stellenbesetzung und die persönliche Eignung.',
+      keywords: ['Funktionsvorbehalt', 'Stellenbesetzung'],
+      relatedNorms: ['landesbeamtengesetz', 'dienstrechtsneuordnungsgesetz', 'staatsverfassung-des-freistaates-ostdeutschland', 'vwv-personalverfahren'],
+    },
+  ],
+  'StAnzO.|2027|5': [
+    {
+      slug: 'vwv-personalverfahren',
+      shortTitle: 'VwV Personalverfahren',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft.',
+      summary: 'Leitet die Personalstellen bei der Feststellung der Befähigung, der Probezeit und der Prüfung der Dienstfähigkeit an. Übergangsfälle und Nachweise sind einzeln zu beurteilen.',
+      keywords: ['Probezeit', 'Dienstfähigkeit', 'Laufbahnwechsel'],
+      relatedNorms: ['landesbeamtengesetz', 'ostdeutsche-fachlaufbahnverordnung', 'anpassung-vorbereitungsdienst-polizeiausbildung', 'fachlaufbahn-vorbereitungsdienstverordnung', 'vwv-beamtenfunktionen'],
+    },
+  ],
+  'StAnzO.|2027|6': [
+    {
+      slug: 'vwv-besoldung-o',
+      shortTitle: 'VwV Besoldung O',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die gesetzlichen Bezugszeiträume ab Jahresbeginn bleiben maßgeblich.',
+      summary: 'Legt die Prüfung der Ämterbewertung und die Überleitung in die Besoldungsordnung O fest. Bei Zulagen und Zuschlägen sind Fortzahlung und ausgeschlossene Neubewilligungen zu unterscheiden.',
+      keywords: ['Ämterbewertung', 'Besitzstand', 'Sonderzuschläge'],
+      relatedNorms: ['ostdeutsches-besoldungsgesetz', 'dienstrechtsneuordnungsgesetz', 'dienstrechtliches-begleitgesetz-2027-2028', 'staatsverfassung-des-freistaates-ostdeutschland', 'ergaenzungsbesoldungsgesetz', 'aenderung-bezuegezustaendigkeit-2027'],
+    },
+  ],
+  'StAnzO.|2027|7': [
+    {
+      slug: 'vwv-beihilfe-2027',
+      shortTitle: 'VwV Beihilfe 2027',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Frühere Erklärungen sind mit ihrem ursprünglichen Eingang zu übernehmen.',
+      summary: 'Erläutert die Wahl und Berechnung der pauschalen Beihilfe, den Wechsel zur neuen Berechnung und die Belastungsgrenzen der individuellen Beihilfe anhand von Beispielen.',
+      keywords: ['Beitragsnachweis', 'Belastungsgrenze', 'Wahlerklärung'],
+      relatedNorms: ['landesbeamtengesetz', 'ostdeutsche-beihilfeverordnung', 'aenderung-beihilfeverordnung-2027', 'beihilfehinweise-2027', 'klarstellung-beihilfe-besoldungsstufe'],
+    },
+  ],
+  'StAnzO.|2027|8': [
+    {
+      slug: 'vwv-versorgungsneuordnung',
+      shortTitle: 'VwV Versorgungsneuordnung',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat der Finanzen',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die Neufestsetzung für Januar richtet sich nach dem Gesetz vom 14. Dezember 2026.',
+      summary: 'Beschreibt die Neufestsetzung der Versorgung von Amts wegen, die Ermittlung maßgeblicher Zeiten und die Prüfung von Altersgeld. Die Bezügestelle berücksichtigt die gesetzlich bestimmten Bezugszeiträume.',
+      keywords: ['Ruhegehalt', 'Hinterbliebenenversorgung', 'Altersgeldberechnung'],
+      relatedNorms: ['ostdeutsches-beamtenversorgungsgesetz', 'dienstrechtsneuordnungsgesetz', 'aenderung-bezuegezustaendigkeit-2027', 'bezuegehinweise-2027'],
+    },
+  ],
+  'StAnzO.|2027|9': [
+    {
+      slug: 'vwv-gnadensachen-dienstrecht',
+      shortTitle: 'VwV Gnadensachen im Dienstrecht',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Frieden',
+      responsibleMinistry: 'Staatssekretariat des Innern und für Staats- und Grenzsicherheit',
+      subjects: ['Recht der im öffentlichen Dienst stehenden Personen'],
+      pageCount: 3,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft.',
+      summary: 'Bestimmt die Prüfung und Vorlage von Gnadensachen bei Verlust der Beamtenrechte. Die Bearbeitung durch die Dienststelle ist von der Entscheidung über den Einzelfall zu trennen.',
+      keywords: ['Verlust der Beamtenrechte', 'Gnadenprüfung'],
+      relatedNorms: ['landesbeamtengesetz', 'staatsverfassung-des-freistaates-ostdeutschland'],
+    },
+  ],
+  'StAnzO.|2027|10': [
+    {
+      slug: 'aenderung-frl-gebundener-mietwohnraum',
+      shortTitle: 'Änderung der Förderung gebundenen Wohnraums',
+      type: 'aenderungsvorschrift',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Wohnungsbau, Wohnungswesen'],
+      pageCount: 5,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die Gebietsliste gilt für die Förderjahre 2027 und 2028. Ab 2029 zählt der gesonderte Bedarfsnachweis.',
+      summary: 'Öffnet die Förderung gebundenen Wohnraums für weitere Gemeinden mit zusätzlichem Bedarf und ordnet die Zuständigkeiten neu. Für die Bedarfsanmeldung 2027 gelten besondere Nachweisfristen.',
+      keywords: ['Belegungsbindung', 'Fördergebiet', 'Wohnraumbedarf'],
+      relatedNorms: ['saechsische-haushaltsordnung', 'staatsverfassung-des-freistaates-ostdeutschland', 'ostdeutsche-wohnraumversorgungsverordnung', 'vwv-mieterschutz'],
+      affectedNorms: ['frl-gebundener-mietwohnraum'],
+    },
+  ],
+  'StAnzO.|2027|11': [
+    {
+      slug: 'vwv-mieterschutz',
+      shortTitle: 'VwV Mieterschutz',
+      shortTitleSource: 'official',
+      separateShortTitle: true,
+      type: 'verwaltungsvorschrift',
+      enactingBody: 'Staatsrat für Überfluss',
+      responsibleMinistry: 'Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft',
+      subjects: ['Wohnungsbau, Wohnungswesen', 'Strafrecht, Ordnungswidrigkeiten'],
+      pageCount: 7,
+      verifiedAt: '2027-01-01',
+      dateNote: 'Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die Beurteilung einer Miete richtet sich nach dem für den jeweiligen Vorgang geltenden Recht.',
+      summary: 'Trennt die Prüfung zivilrechtlicher Fragen, möglicher Ordnungswidrigkeiten, Wohnungsmängel und Zweckentfremdung. Die erste Anlage hilft bei freiwilligen Hinweisen, die zweite dient der prüfenden Stelle.',
+      keywords: ['Mietpreisüberhöhung', 'Mietspiegelpflicht', 'Freiwilliger Hinweis'],
+      relatedNorms: ['staatsverfassung-des-freistaates-ostdeutschland', 'verordnung-zur-bestimmung-der-gebiete-mit-mietpreisbegrenzung-bei-mietbeginn', 'verordnung-zur-bestimmung-der-gebiete-mit-mieterhohungsbegrenzung', 'ostdeutsche-kappungsgrenzen-verordnung', 'ostdeutsche-mietpreisbegrenzungsverordnung-2027', 'ostdeutsche-indexmieten-und-kuendigungsschutzverordnung', 'ostdeutsche-mietenstoppverordnung', 'ostdeutsche-erhaltungsgebietsverordnung', 'ostdeutsche-wohnraumversorgungsverordnung', 'aenderung-frl-gebundener-mietwohnraum'],
+    },
+  ],
   'OGVBl.|2026|119': [
     {
       slug: 'berichtigung-schreibfehler-datumsangaben-2026',
@@ -533,14 +959,14 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Staatliche Organisation', 'Sicherheitsrecht und Polizeirecht'],
       summary: 'Die als Anlage bekannt gemachte Ordnung regelt Staatsehren, zeremonielle Anlässe, Ehrenformationen und die Zuständigkeit für das staatliche Protokoll.',
       effectiveOverride: '2026-12-22',
-      relatedNorms: ['vwv-ehren-und-musikdienst', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz', 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps'],
-      dateNote: '§§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+      relatedNorms: ['vwv-ehren-und-musikdienst', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz', 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps', 'ehren-und-musikdienstverordnung'],
+      dateNote: '§§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen gilt die Regelung ab 1. März 2027, wenn die Ehren- und Musikdienstverordnung nach § 6 in Kraft tritt (OGVBl. 2027 Nr. 6 S. 4). Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
       shortTitleSource: 'official',
       separateShortTitle: true,
       keywords: ['StPrO'],
       sourceNotes: [{
         label: 'Vorbereitung und regulärer Dienst',
-        text: '§§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+        text: '§§ 3 bis 6 und 24 gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen gilt die Regelung ab 1. März 2027, wenn die Ehren- und Musikdienstverordnung nach § 6 in Kraft tritt (OGVBl. 2027 Nr. 6 S. 4). Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
       }],
     },
   ],
@@ -557,14 +983,14 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Sicherheitsrecht und Polizeirecht', 'Staatliche Organisation'],
       summary: 'Regelt Dienstplanung, Personal, Ausbildung, Durchführung und Ausstattung. Sechs Anlagen konkretisieren den Ehren- und Musikdienst der Bereitschaftspolizei.',
       effectiveOverride: '2026-12-22',
-      relatedNorms: ['staatsprotokollordnung', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz', 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps'],
-      dateNote: 'Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+      relatedNorms: ['staatsprotokollordnung', 'volkspolizeiorganisationsgesetz', 'aenderung-volkspolizeiorganisationsgesetz', 'einfuehrungsplan-ehrenkompanie-staatsmusikkorps', 'ehren-und-musikdienstverordnung'],
+      dateNote: 'Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen gilt die Regelung ab 1. März 2027, wenn die Ehren- und Musikdienstverordnung nach § 6 in Kraft tritt (OGVBl. 2027 Nr. 6 S. 4). Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
       shortTitleSource: 'official',
       separateShortTitle: true,
       keywords: ['Staatsmusikkorps'],
       sourceNotes: [{
         label: 'Vorbereitung und regulärer Dienst',
-        text: 'Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen frühestens ab 1. März 2027 und erst mit Inkrafttreten der Ehren- und Musikdienstverordnung. Deren Inkrafttreten steht noch nicht fest. Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
+        text: 'Abschnitte I bis III und V, Abschnitt IV Nummer 1 und die Bestimmungen der Anlagen über Ausbildung, Ausstattung und Proben gelten ab 22. Dezember 2026 nur zur Vorbereitung. Im Übrigen gilt die Regelung ab 1. März 2027, wenn die Ehren- und Musikdienstverordnung nach § 6 in Kraft tritt (OGVBl. 2027 Nr. 6 S. 4). Ein vorzeitiger regulärer Dienst ist damit nicht zugelassen.',
       }],
     },
   ],
@@ -612,8 +1038,8 @@ const NEW_PUBLICATION_CONFIG = {
       subjects: ['Staatliche Organisation', 'Sicherheitsrecht und Polizeirecht'],
       summary: 'Der Plan sieht die Indienststellung am 18. März 2027 und die erste Wachablösung am 20. März jeweils um 12 Uhr vor. Ab 3. Juli ist am ersten Samstag jedes Monats ein Großer Wachaufzug mit Platzkonzert vorgesehen. Der Zutritt ist kostenlos und ohne Anmeldung möglich.',
       effectiveOverride: '2026-12-22',
-      dateNote: 'Der Plan ist seit 22. Dezember 2026 bekannt. Alle Termine setzen das Inkrafttreten der Ehren- und Musikdienstverordnung und die jeweilige Stufenfreigabe voraus. Bis dahin bleibt die zuletzt freigegebene Form bestehen.',
-      relatedNorms: ['staatsprotokollordnung', 'vwv-ehren-und-musikdienst'],
+      dateNote: 'Der Plan ist seit 22. Dezember 2026 bekannt. Die Ehren- und Musikdienstverordnung tritt am 1. März 2027 in Kraft (OGVBl. 2027 Nr. 6 S. 4). Die jeweilige Stufenfreigabe ist zusätzlich erforderlich. Bis dahin bleibt die zuletzt freigegebene Form bestehen.',
+      relatedNorms: ['staatsprotokollordnung', 'vwv-ehren-und-musikdienst', 'ehren-und-musikdienstverordnung'],
       keywords: ['Ehrenposten', 'Platzkonzert', 'Großer Zapfenstreich', 'Staatsehren'],
     },
   ],
@@ -3969,11 +4395,6 @@ const PUBLICATION_EXPIRY_CONFIG = {
     basis: 'nach § 6 Absatz 2, soweit sie nicht verlängert wird, bis zum Außerkrafttreten am ersten Tag des sechsten Monats nach Inkrafttreten (Inkrafttreten nach § 6 Absatz 1 am 25. März 2026, Außerkrafttreten am 1. September 2026); eine Verlängerung ist nicht verkündet',
     dateNote: 'Am 24. März 2026 verkündet; nach § 6 Absatz 1 am Tag nach der Verkündung, also am 25. März 2026, in Kraft getreten. Nach § 6 Absatz 2 tritt die Verordnung, soweit sie nicht verlängert wird, am ersten Tag des sechsten Monats nach Inkrafttreten außer Kraft, also am 1. September 2026. Eine Verlängerung ist nicht verkündet.',
   },
-  'verordnung-zur-bestimmung-der-gebiete-mit-mieterhohungsbegrenzung': {
-    expiryDate: '2030-12-31',
-    basis: 'nach § 3 bis zum Ablauf des 31. Dezember 2030',
-    dateNote: 'Am 22. Januar 2026 verkündet; nach § 3 am Tag nach der Verkündung, also am 23. Januar 2026, in Kraft getreten. Die Verordnung tritt mit Ablauf des 31. Dezember 2030 außer Kraft.',
-  },
   'ostdeutsche-kappungsgrenzen-verordnung': {
     expiryDate: '2030-12-31',
     basis: 'nach § 2 bis zum Ablauf des 31. Dezember 2030',
@@ -3981,7 +4402,7 @@ const PUBLICATION_EXPIRY_CONFIG = {
   },
 };
 
-function applyPublicationExpiry(record) {
+function applyPublicationExpiry(record, source) {
   if (record.meta.slug === 'gesetz-zur-einfuhrung-eines-hoheitszeichengesetzes') {
     // Einführungsgesetz mit erledigten Änderungsbefehlen; das durch Artikel 4 eingeführte
     // Hoheitszeichengesetz ist seit 2. September 2026 aufgehoben. Der Mantel bleibt ein
@@ -3991,7 +4412,9 @@ function applyPublicationExpiry(record) {
       dateNote: 'Das durch Artikel 4 eingeführte Gesetz über die Hoheitszeichen wurde mit Wirkung vom 2. September 2026 durch Artikel 2 Absatz 1 des Besonderen Gesetzes zur Neuregelung des Hoheitszeichenrechts (OGVBl. 2026 Nr. 70) aufgehoben. Die übrigen Bestandteile dieses Einführungsgesetzes werden dadurch nicht insgesamt aufgehoben. Der gespeicherte Text dokumentiert den ursprünglichen Verkündungsakt.',
     } };
   }
-  const config = PUBLICATION_EXPIRY_CONFIG[record.meta.slug];
+  const config = source?.expiryBasis
+    ? { expiryDate: source.expiryDate, basis: source.expiryBasis, dateNote: source.dateNote }
+    : PUBLICATION_EXPIRY_CONFIG[record.meta.slug];
   if (!config) return record;
   const { expiryDate, historyDate } = resolveSunsetDates(config, `${record.meta.slug}: befristete Verkündung`);
   // Aufgehoben erst, wenn der Stichtag nach dem letzten Geltungstag liegt.
@@ -4199,6 +4622,10 @@ function buildRecords(parsed) {
   if (configs.length !== parsedNorms.length) {
     throw new Error(`${parsed.fileName}: ${parsedNorms.length} Normen erkannt, aber ${configs.length} stabile Slug-Zuordnungen hinterlegt.`);
   }
+  if ((configs[0].reasonBlocks ?? 0) !== (parsed.reasons?.length ?? 0)
+    || (parsed.reasons && parsed.reasons.at(-1).page !== configs[0].pageCount)) {
+    throw new Error(parsed.fileName + ': Umfang der amtlichen Begründung stimmt nicht mit der Quelle überein.');
+  }
   const outerSlug = configs[0].slug;
   const enactedNorms = configs
     .slice(1)
@@ -4368,7 +4795,7 @@ function buildRecords(parsed) {
       history.entries.push({ date: config.fullEffectiveDate, type: 'commencement', title: 'Die übrigen Vorschriften treten in Kraft.',
         citation, affectingVersionId: config.fullEffectiveDate, relatedNorm: outerSlug });
     }
-    return applyPublicationExpiry({ meta, history, versions, source: parsed.fileName, issue: parsed.issue, startPage });
+    return applyPublicationExpiry({ meta, history, versions, source: parsed.fileName, issue: parsed.issue, startPage }, config);
   });
 }
 
@@ -4673,6 +5100,7 @@ function publicationFrom(parsed, records) {
     sourceReferences,
     entries: [...records.map((record, index) => ({
       id: record.meta.slug,
+      ...(index === 0 && parsed.reasons ? { reasons: parsed.reasons } : {}),
       title: record.meta.title,
       type: publicationEntryTypeForNormType(record.meta.type, {
         publication: parsed.publication,
@@ -5276,7 +5704,9 @@ availablePdfFileNames = directoryEntries
   .filter((entry) => entry.isFile() && entry.name.toLocaleLowerCase('de').endsWith('.pdf'))
   .map((entry) => entry.name)
   .sort((left, right) => left.localeCompare(right, 'de'));
-const htmlFiles = allHtmlFiles.filter((name) => selectedFiles.size === 0 || selectedFiles.has(name));
+const htmlFiles = selectedFiles.size
+  ? [...selectedFiles].filter((name) => allHtmlFiles.includes(name))
+  : allHtmlFiles;
 const markdownFiles = allMarkdownFiles.filter((name) => selectedFiles.size === 0 || selectedFiles.has(name));
 
 if (selectedFiles.size > 0) {

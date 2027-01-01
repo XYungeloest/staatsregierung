@@ -1,11 +1,11 @@
 # Konsolidierungs-Audit
 
 **Ausgangsstichtag:** 2023-11-01
-**Erzeugt:** 2026-12-30T19:29:33.781Z
+**Erzeugt:** 2027-01-01T04:03:20.973Z
 
-- Erkannte Änderungsvorschriften: 110
-- Erkannte Zielnormen: 161
-- Vollständig konsolidiert: 160
+- Erkannte Änderungsvorschriften: 116
+- Erkannte Zielnormen: 168
+- Vollständig konsolidiert: 167
 - Aktuell offene Zielnormen: 1
 
 ## Offener Handlungsbedarf
@@ -31,6 +31,7 @@ Abgeschlossene Zielnormen werden in diesem Bericht nicht fortgeschrieben. Solang
 
 - `aenderung-foerderrichtlinie-darlehen-fuer-den-mittelstand`: „Förderrichtlinie“ (Gliederungsüberschrift)
 - `aenderung-foerderrichtlinie-innostartbonus`: „Förderrichtlinie“ (Gliederungsüberschrift)
+- `anpassung-vorbereitungsdienst-polizeiausbildung`: „Verordnung zur Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses“ (Gliederungsüberschrift)
 - `boden-und-naturvermoegensgesetz`: „Nutzung“ (Gliederungsüberschrift)
 - `einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz`: „Ostdeutschen Daseinsvorsorgegesetzes“ (Gliederungsüberschrift)
 - `einfuehrung-wirtschaftsplanungs-und-gemeinwirtschaftsgesetz`: „Gesetzes zur Einführung eines Besonderen Gesetzes über Boden, den Landesbodenfonds und das öffentliche Naturvermögen“ (Gliederungsüberschrift)

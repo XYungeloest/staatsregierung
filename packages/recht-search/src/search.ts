@@ -135,7 +135,13 @@ export interface SearchSuggestion {
   shortTitle: string;
   abbr: string;
   aliases: string[];
+  compounds?: string[];
   typeLabel: string;
+}
+
+export function suggestionCompounds(keywords: string[]) {
+  const compounds = keywords.filter((keyword) => /[\s‐‑–-]/u.test(keyword));
+  return compounds.length ? { compounds } : {};
 }
 
 export interface SearchSuggestionPayload {
@@ -194,7 +200,9 @@ function getHitUnitReferences(block: NormBodyBlock): SearchHitUnit['references']
   return undefined;
 }
 
-export function collectBodyContent(blocks: NormBodyBlock[]): CollectedBodyContent {
+/** Dieselbe Reihenfolge im Volltext und im Leser. Keine zusätzlichen Spalten
+ * oder Einträge im Suchindex für einzelne Listenpunkte. */
+export function collectBodyContent(blocks: NormBodyBlock[], destinations?: WeakMap<NormBodyBlock, string>): CollectedBodyContent {
   const supplementalTextParts: string[] = [];
   const hitUnits: SearchHitUnit[] = [];
   const anchors = buildNormAnchorMap(blocks);
@@ -249,8 +257,10 @@ export function collectBodyContent(blocks: NormBodyBlock[]): CollectedBodyConten
       if (block.text) {
         const text = toDisplayText(block.text).trim();
         if (text) {
-          if (nextUnit) nextUnit.textParts.push(text);
-          else supplementalTextParts.push(text);
+          if (nextUnit) {
+            destinations?.set(block, nextUnit.anchor + '-eintrag-' + (nextUnit.textParts.length + 1));
+            nextUnit.textParts.push(text);
+          } else supplementalTextParts.push(text);
         }
       }
 
@@ -328,6 +338,12 @@ export function getNormAliases(record: NormRecord, currentIdentity: ReturnType<t
   }
 
   return [...aliases].sort(compareStrings);
+}
+
+export function textDestinations(blocks: NormBodyBlock[]): WeakMap<NormBodyBlock, string> {
+  const destinations = new WeakMap<NormBodyBlock, string>();
+  collectBodyContent(blocks, destinations);
+  return destinations;
 }
 
 export function buildSearchDocument(
@@ -417,6 +433,7 @@ export function buildSearchSuggestions(records: NormRecord[], asOf = EDITORIAL_R
       shortTitle: toDisplayText(identity.shortTitle),
       abbr: toDisplayText(identity.abbr),
       aliases: getNormAliases(record, identity),
+      ...suggestionCompounds(record.meta.keywords ?? []),
       typeLabel: formatNormType(record.meta.type),
     }];
   }).sort((left, right) => left.title.localeCompare(right.title, 'de'));
@@ -436,6 +453,17 @@ export function buildSearchPublications(publications: Verkuendung[], topics: Pub
           ...publication.entries.length === 1 ? publicationSearchNames(topics, publication.slug, entry.topicSlug) : [],
         ].join(' '),
       }] : []);
+    // Begründung als Material derselben Ausgabe. Ein Ort und die zugehörigen
+    // Modellwerte bilden ein gemeinsames Ziel, nie eine eigene Normfassung.
+    for (const entry of publication.entries) {
+      let current: typeof documents[number] | undefined;
+      for (const line of entry.reasons ?? []) {
+        if (line.id && line.role !== 'p') {
+          current = { id: line.id, title: 'Begründung · ' + line.text, text: '' };
+          documents.push(current);
+        } else if (current) current.text += ' ' + line.text;
+      }
+    }
     const aliases = [
       publication.originalIssueDesignation,
       publication.alternativeIssueDesignation,

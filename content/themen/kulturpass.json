@@ -2,7 +2,7 @@
   "slug": "kulturpass",
   "title": "Kulturpass und kulturelle Teilhabe",
   "pageType": "compact",
-  "teaser": "Einmalig 100 Euro für Kultur im Jahr des 18. Geburtstags. Seit 2027 prüft die zuständige Behörde den Anspruch ohne Antrag.",
+  "teaser": "Wer 2027 seinen 18. Geburtstag feiert, kann einmalig 100 Euro für Kultur erhalten. Das Kulturressort prüft den Anspruch von Amts wegen.",
   "status": "in-kraft",
   "cluster": "bildung-gesellschaft",
   "priority": 66,
@@ -16,6 +16,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-96"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-1"
     }
   ],
   "knowledgeProjectRefs": [
@@ -26,7 +30,7 @@
     "kultur-erinnerung-und-medien"
   ],
   "beschlossen": [
-    "Seit dem 1. Januar 2027 stellt die durch Rechtsverordnung bestimmte Behörde den Anspruch von Amts wegen fest und schaltet das Kulturmodul des Teilhabepasses frei. Auf Wunsch stellt sie einen eigenständigen Nachweis aus."
+    "Seit dem 1. Januar 2027 prüft das Staatssekretariat für Kultur, Medien und kulturelle Emanzipation den Anspruch von Amts wegen und schaltet das Kulturmodul im Teilhabepass Ost frei."
   ],
   "geltendesRecht": [
     "Wer in diesem Kalenderjahr 18 wird und bei der Freischaltung die Hauptwohnung im Freistaat hat, hat einmalig Anspruch auf ein persönliches Guthaben von 100 Euro."
@@ -35,8 +39,12 @@
   "naechsteSchritte": [],
   "impacts": [
     {
-      "text": "Sie brauchen keinen Antrag zu stellen. Sie können das Guthaben bis Ende des Folgejahres für Bücher, Kino- oder Konzertkarten bei zugelassenen Kulturpartnern einlösen. Wer 2026 seinen 18. Geburtstag hatte, kann das damalige Guthaben noch bis zum 31. Dezember 2027 nutzen. Eine Barauszahlung ist ausgeschlossen.",
+      "text": "Sie brauchen keinen Antrag zu stellen. Sie können das Guthaben bis Ende des Folgejahres für Bücher, Kino- oder Konzertkarten bei zugelassenen Kulturpartner:innen einlösen. Wer 2026 seinen 18. Geburtstag hatte, kann das damalige Guthaben noch bis zum 31. Dezember 2027 nutzen. Eine Barauszahlung ist ausgeschlossen.",
       "normSlug": "ostdeutsches-kulturpassgesetz"
+    },
+    {
+      "text": "Fehlt eine Angabe, erfahren Sie vom Staatssekretariat, was Sie formlos nachreichen können. Meist genügt ein Identitätsnachweis, bei Bedarf auch eine Meldebescheinigung. Nicht benötigte Daten können Sie schwärzen. Auf Wunsch erhalten Sie kostenlos einen eigenen Nachweis ohne Smartphone. Beide Nachweise greifen auf dasselbe Guthaben zu.",
+      "normSlug": "ostdeutsche-kulturpassverordnung"
     }
   ],
   "rechtsgrundlagen": [
@@ -68,10 +76,22 @@
     {
       "label": "Prüfung des Kulturpassanspruchs",
       "normSlug": "aenderung-bekanntmachung-teilhabepass-ost",
-      "note": "Seit dem 1. Januar 2027 prüft die nach § 9 des Kulturpassgesetzes bestimmte Behörde von Amts wegen, ob die Voraussetzungen vorliegen."
+      "note": "Die Hinweise regeln die Feststellung von Amts wegen und die Unterstützung vor Ort."
+    },
+    {
+      "label": "Ostdeutsche Kulturpassverordnung",
+      "normSlug": "ostdeutsche-kulturpassverordnung",
+      "note": "Seit 1. Januar 2027 regeln §§ 1 bis 3 die zuständige Stelle, die Prüfung und den Nachweis."
     }
   ],
-  "faq": [],
+  "faq": [
+    {
+      "question": "Wie lange kann ich das Guthaben nutzen?",
+      "answer": "Das Guthaben verfällt mit Ablauf des folgenden Kalenderjahres. Für den Jahrgang 2027 endet die Frist am 31. Dezember 2028.",
+      "href": "/staatsregierung/kabinett/kultur-medien-und-kulturelle-emanzipation/",
+      "hrefLabel": "Kontakt zum Kulturressort"
+    }
+  ],
   "federfuehrendesRessort": "kultur-medien-und-kulturelle-emanzipation",
   "mitzeichnungsressorts": [
     "bildung-und-sportliche-ertuechtigung"

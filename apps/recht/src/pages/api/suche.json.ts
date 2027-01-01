@@ -4,6 +4,8 @@ import {
   buildFtsMatch,
   buildSearchQueryPlan,
   buildSearchSnippet,
+  compoundPhrase,
+  matchingPassage,
   buildSearchVariants,
   publicationReferences,
   matchesNormSearchFilters,
@@ -162,10 +164,12 @@ function toSearchDocument(candidate: { document: SearchIndexDocument; units: Arr
 }
 
 /** Ein Treffer der Antwort: die bestbewertete Fassung einer Vorschrift mit Ausschnitt. */
-function toHit(primary: ScoredSearchResult, others: ScoredSearchResult[]): SearchHit {
+function toHit(primary: ScoredSearchResult, others: ScoredSearchResult[], search: string): SearchHit {
   const entry = primary.documentEntry;
-  const unit = primary.bestHitUnit ?? entry.hitUnits[0];
-  const snippet = buildSearchSnippet(unit ?? { text: entry.summary }, SNIPPET_LIMIT) || buildSearchSnippet({ text: entry.summary }, SNIPPET_LIMIT);
+  const original = primary.bestHitUnit ?? entry.hitUnits[0];
+  const place = original && primary.matchKind !== 'reference' ? matchingPassage(original, search) : undefined;
+  const unit = place ?? original;
+  const snippet = buildSearchSnippet(unit ?? { text: entry.summary }, 220, search) || buildSearchSnippet({ text: entry.summary }, SNIPPET_LIMIT);
   return {
     slug: entry.slug,
     url: entry.url,
@@ -194,8 +198,8 @@ function toHit(primary: ScoredSearchResult, others: ScoredSearchResult[]): Searc
     validFrom: entry.validFrom,
     validTo: entry.validTo,
     ...(entry.lastChangeDate ? { lastChangeDate: entry.lastChangeDate } : {}),
-    matchKind: primary.matchKind,
-    matchLabel: primary.matchLabel,
+    matchKind: place && primary.matchKind === 'metadata' ? 'body' : primary.matchKind,
+    matchLabel: place && primary.matchKind === 'metadata' ? 'Volltexttreffer' : primary.matchLabel,
     snippet,
     ...(unit?.label ? { unitLabel: unit.label } : {}),
     ...(unit?.title ? { unitTitle: unit.title } : {}),
@@ -270,7 +274,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
   const match = buildFtsMatch(plan);
   // Ohne Suchtext braucht die Trefferstelle keinen Ausdruck; eine Anfrage nach einer
   // Strukturadresse („§ 2a“) liest die Einheiten trotzdem, damit der Ausschnitt sie zeigen kann.
-  const unitsMatch = match ?? (plan.references.length > 0 ? null : undefined);
+  let unitsMatch = match ?? (plan.references.length > 0 ? null : undefined);
   const query = {
     match,
     limit,
@@ -294,10 +298,23 @@ export const GET: APIRoute = async ({ url, locals }) => {
     state,
   };
 
-  const [page, facets] = await Promise.all([
-    store.searchCandidates(query),
-    wantsFacets ? store.countSearchFacets(query) : Promise.resolve(undefined),
-  ]);
+  // Die exakte Wortfolge wird vor der Seitenauswahl und mit sämtlichen
+  // Filtern ausgewertet. Auch eine leere Folgeseite behält dieselbe Treffermenge.
+  const phrase = !state.exact && compoundPhrase(state.q);
+  let page;
+  if (phrase) {
+    const precise = { ...query, state: { ...state, exact: phrase } };
+    precise.plan = buildSearchQueryPlan(precise.state);
+    precise.match = buildFtsMatch(precise.plan);
+    const first = await store.searchCandidates(precise);
+    if (first.total) {
+      page = first;
+      Object.assign(query, precise);
+      unitsMatch = precise.match;
+    }
+  }
+  page ??= await store.searchCandidates(query);
+  const facets = wantsFacets ? await store.countSearchFacets(query) : undefined;
 
   // Ähnlichkeitsstufe: erst wenn die Anfrage nichts trifft, werden die Bezeichnungen gelesen.
   let { slugs, total } = page;
@@ -326,7 +343,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
     const entries = evaluated.get(slug);
     if (entries && entries.length > 0) {
       const [primary, ...others] = entries;
-      return [toHit(fuzzy ? { ...primary, matchKind: 'fuzzy', matchLabel: 'Ähnlicher Titel' } : primary, others)];
+      return [toHit(fuzzy ? { ...primary, matchKind: 'fuzzy', matchLabel: 'Ähnlicher Titel' } : primary, others, state.q || state.exact)];
     }
     // Fail-safe: weicht die Bewertung von der Abfrage ab, bleibt die Vorschrift ein Treffer.
     const versions = documentsBySlug.get(slug) ?? [];
@@ -342,7 +359,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
       matchKind: fuzzy ? 'fuzzy' : 'body',
       matchLabel: fuzzy ? 'Ähnlicher Titel' : 'Volltexttreffer',
       ...(fallback.hitUnits[0] ? { bestHitUnit: fallback.hitUnits[0] } : {}),
-    }, [])];
+    }, [], state.q || state.exact)];
   });
 
   const hinweis = await rechtshinweis(store, { q: requested.q }, requested.geltungstag || EDITORIAL_REFERENCE_DATE);

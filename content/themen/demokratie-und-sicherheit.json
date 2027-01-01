@@ -13,7 +13,7 @@
   ],
   "beschlossen": [
     "Die am 13. November 2026 verkündeten Gesetze ordnen Polizei und Staatsschutz neu. Die Regelungen traten in mehreren Stufen von November 2026 bis Januar 2027 in Kraft.",
-    "Seit 15. Dezember ist der Ehren- und Musikdienst der Bereitschaftspolizei gesetzlich vorgesehen. Seit dem 22. Dezember 2026 dürfen die zuständigen Stellen den Dienst vorbereiten. Der reguläre Dienst kann frühestens am 1. März 2027 beginnen und setzt das Inkrafttreten der Ehren- und Musikdienstverordnung voraus. Der Einführungsplan für Dresden steht unter dem Vorbehalt der Freigabe jeder einzelnen Stufe.",
+    "Seit 22. Dezember 2026 darf die Bereitschaftspolizei den Ehren- und Musikdienst vorbereiten. Die Verordnung zur Gliederung und zu den Aufgaben tritt am 1. März 2027 in Kraft. Jeder öffentliche Auftritt setzt eine gesonderte Freigabe voraus.",
     "Seit dem 1. Januar 2027 müssen Polizeireviere rund um die Uhr persönlich und telefonisch erreichbar sein. Polizeiposten müssen feste Sprechzeiten anbieten. Auf Eingaben über das Internet ist binnen zwei Arbeitstagen eine erste inhaltliche Antwort vorgeschrieben."
   ],
   "geltendesRecht": [
@@ -32,6 +32,25 @@
     "Die erste Einsatzstatistik für die unabhängige Beschwerdestelle umfasst den Dezember 2026. Übermittlungsfrist ist der 31. Januar 2027."
   ],
   "modules": [
+    {
+      "type": "facts",
+      "id": "ausstiegsberatung",
+      "title": "Ausstiegsberatung",
+      "items": [
+        {
+          "label": "Sicheren Rückruf vereinbaren",
+          "value": "Wenn Sie sich aus extremistischen Bestrebungen lösen möchten, nennen Sie nur „Ausstiegsberatung“, einen sicheren Rückweg und eine passende Zeit. Für einen Rückruf genügt dafür eine sicher erreichbare Nummer. Angaben zu Gruppen oder anderen Personen sind entbehrlich.",
+          "link": {
+            "label": "Amtlicher Kontakt des Innenressorts",
+            "href": "/staatsregierung/kabinett/inneres-bau-und-kommunale-angelegenheiten/"
+          }
+        },
+        {
+          "label": "Vertraulich Kontakt aufnehmen",
+          "value": "Nutzen Sie den amtlichen Posteingang des Staatssekretariats des Innern und für Staats- und Grenzsicherheit in Dresden oder seinen eröffneten elektronischen Zugang. Die Beratung ist freiwillig und kann jederzeit beendet werden. Eine Einwilligung in die Weitergabe von Daten ist keine Voraussetzung."
+        }
+      ]
+    },
     {
       "type": "facts",
       "id": "grenzpolizei",
@@ -186,6 +205,14 @@
       "title": "Demokratieförderung und Vereinsverbote",
       "items": [
         {
+          "label": "Beirat Wehrhafte Demokratie",
+          "value": "Der Aufruf nennt den 1. Februar 2027 als gewünschten Eingang. Verwenden Sie beim Innenressort den Betreff „Beirat Wehrhafte Demokratie“. Nennen Sie Bereich, Erfahrung und dienstlichen Kontakt und legen Sie die Einwilligung der vorgeschlagenen Person bei. Der Beirat soll sich vor dem ersten fünfjährigen Landesprogramm äußern. Der Staatsrat entscheidet darüber bis 30. Juni 2027 und leitet es der Volkskammer zu. Eine Förderung ist gesondert zu prüfen.",
+          "link": {
+            "label": "Amtlicher Kontakt des Innenressorts",
+            "href": "/staatsregierung/kabinett/inneres-bau-und-kommunale-angelegenheiten/"
+          }
+        },
+        {
           "label": "Landesprogramm",
           "value": "Das Demokratieförderungsgesetz sieht seit dem 1. Januar 2027 ein Landesprogramm, die Förderung freier Träger und ein Ausstiegsprogramm vor."
         },
@@ -239,7 +266,7 @@
       "type": "facts",
       "id": "wachabloesung",
       "title": "Wann kann ich die Wachablösung in Dresden sehen?",
-      "intro": "Für die öffentlichen Wachaufzüge und Platzkonzerte vor dem Amtssitz des Staatspräsidenten brauchen Sie weder Eintrittskarte noch Anmeldung. Die Termine sind geplant. Sie setzen die wirksame Ehren- und Musikdienstverordnung und die Freigabe der jeweiligen Stufe voraus.",
+      "intro": "Die Ehren- und Musikdienstverordnung der Volkspolizei gilt ab 1. März 2027. Die geplanten Auftritte brauchen jeweils eine Stufenfreigabe. Öffentliche Wachaufzüge und Platzkonzerte am Amtssitz des Staatspräsidenten sind kostenlos und ohne Anmeldung zugänglich.",
       "items": [
         {
           "label": "Erste Termine",
@@ -595,6 +622,18 @@
       "normSlug": "vwv-phaenomenbereiche",
       "group": "verfassungsschutzbericht",
       "note": "Die Vorschrift gilt seit 24. Dezember 2026. Seit dem 1. Januar 2027 gilt sie für die Berichterstattung nach § 19 des Staatsschutz- und Nachrichtendienstgesetzes."
+    },
+    {
+      "label": "Ausstiegsberatung und Beirat Wehrhafte Demokratie",
+      "normSlug": "ausstiegsberatung-und-beirat-wehrhafte-demokratie",
+      "note": "Seit 1. Januar 2027 regeln die Nummern 1 bis 3 die Ausstiegsberatung und Nummer 4 die Mitwirkung im Beirat.",
+      "group": "ausstiegsberatung"
+    },
+    {
+      "label": "Ehren- und Musikdienstverordnung",
+      "normSlug": "ehren-und-musikdienstverordnung",
+      "note": "Die Verordnung regelt ab 1. März 2027 die Organisation. Stufenfreigaben und Musikfassungen bleiben eigene Entscheidungen.",
+      "group": "wachabloesung"
     }
   ],
   "faq": [],
@@ -618,6 +657,21 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-98"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2027-3"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-6"
+    }
+  ],
+  "datedSteps": [
+    {
+      "from": "2027-01-01",
+      "until": "2027-02-01",
+      "text": "Vorschläge zum Beirat Wehrhafte Demokratie sind bis 1. Februar 2027 erbeten."
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "amendmentAct": "ostdeutsche-mietenstoppverordnung",
+  "effectiveDate": "2027-03-01",
+  "repealsLaw": true,
+  "amendmentCitation": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 9 S. 2)",
+  "resultCitation": "Verordnung vom 22. Januar 2026 (OGVBl. 2026 Nr. 2)",
+  "changeNote": "Mit Wirkung vom 1. März 2027 durch § 4 Absatz 1 Satz 2 der Ostdeutschen Mietenstoppverordnung aufgehoben.",
+  "commandCoverage": [
+    "§ 4 Absatz 1 Satz 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 9 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 9.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "repealLaw",
+      "expectedHash": "cd94db4b1f8d676807ef5ce6232709f42974daaa6195eaea914cac746a861601",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 9.html",
+      "sourceProvision": "§ 4 Absatz 1 Satz 2",
+      "effectiveDate": "2027-03-01"
+    }
+  ]
+}

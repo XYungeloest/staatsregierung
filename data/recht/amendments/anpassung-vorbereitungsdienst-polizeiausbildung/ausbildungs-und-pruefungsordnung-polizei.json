@@ -1,0 +1,384 @@
+{
+  "amendmentAct": "anpassung-vorbereitungsdienst-polizeiausbildung",
+  "effectiveDate": "2027-01-02",
+  "versionId": "2027-01-02",
+  "amendmentCitation": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 3 S. 2)",
+  "resultCitation": "Ostdeutsche Ausbildungs- und Prüfungsordnung für die Fachrichtung Polizei, geändert durch Artikel 3 der Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 3 S. 2)",
+  "changeNote": "Rechtsstellung und Kernkompetenzen der Polizeiausbildung, Prüfung, Fortbildung, Führungsqualifizierung und Übergangsvorschriften neu geregelt.",
+  "commandCoverage": [
+    "Artikel 3 Nummer 1",
+    "Artikel 3 Nummer 2",
+    "Artikel 3 Nummer 3",
+    "Artikel 3 Nummer 4",
+    "Artikel 3 Nummer 5",
+    "Artikel 3 Nummer 6",
+    "Artikel 3 Nummer 7",
+    "Artikel 3 Nummer 8"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 3 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 3.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 1"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 1",
+        "title": "Geltungsbereich",
+        "children": [
+          {
+            "type": "paragraphText",
+            "text": "Diese Verordnung gilt für die Vorbereitungsdienste und Prüfungen für den Erwerb der Laufbahnbefähigungen für die Laufbahnen der Fachrichtung Polizei einschließlich des Aufstiegs in die erste Einstiegsebene der Laufbahngruppe 2. Die §§ 37a und 37b gelten auch für die Fortbildung und Führungsqualifizierung der Polizeivollzugsbeamt:innen der Volkspolizei und der Kasernierten Grenzpolizei."
+          }
+        ]
+      },
+      "expectedHash": "8641629226357a8baa0027cdeda6de3a96788e7d2bd88ace4bbde99053fa7e02",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 1",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "3.",
+        "parentLabel": "§ 2"
+      },
+      "value": {
+        "type": "item",
+        "label": "3.",
+        "text": "Auszubildende: Personen, die an einer Ausbildung zum Erwerb der Laufbahnbefähigung für die zweite Einstiegsebene der Laufbahngruppe 1 der Fachrichtung Polizei teilnehmen,",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "expectedHash": "19f18fd27c6e266b01c1796334b1b0dfc5720f22e13b57a07197d4d2d948258f",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 2",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "4.",
+        "parentLabel": "§ 2"
+      },
+      "value": {
+        "type": "item",
+        "label": "4.",
+        "text": "Studierende: Personen, die an dem Bachelorstudiengang der Fachrichtung Polizei teilnehmen,",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "expectedHash": "2920cce737cbc1955ea4b7ee76636c6d7c3a40dbf88132acacea001b3220282f",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 2",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "item",
+        "label": "5.",
+        "parentLabel": "§ 2"
+      },
+      "value": {
+        "type": "item",
+        "label": "5.",
+        "text": "sonstige Anwärterinnen und Anwärter: Personen eines sonstigen Vorbereitungsdienstes zum Erwerb der Befähigung für eine Einstiegsebene einer Laufbahngruppe der Fachrichtung Polizei,",
+        "level": 0,
+        "numberingStyle": "decimal",
+        "children": []
+      },
+      "expectedHash": "c47f7b9735da24e97c09caa07f21a0af699d2bb4e98883ea2b1f5271ef14350c",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 2",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "parentLabel": "§ 4"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(1)",
+        "text": "Die Auszubildenden nach § 2 Nummer 3 werden zu Polizeimeisteranwärter:innen bestellt.",
+        "children": []
+      },
+      "expectedHash": "e61937b9e8be9fb18d687dd7ebbb2691257acb98c6cba8b214924daae0fd4637",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 3",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 4"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "text": "Die zum Studium im Schwerpunkt Polizeivollzugsdienst zugelassenen Personen werden zu Polizeikommissaranwärter:innen bestellt.",
+        "children": []
+      },
+      "expectedHash": "c1334d959e3aa6b3bc8ca9e2fd7edc13110209cc78688f8ae149d4bed99309c5",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 3",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "parentLabel": "§ 4"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(3)",
+        "text": "Die zu den Schwerpunkten Computer- und Internetkriminalitätsdienst sowie Wirtschaftskriminalitätsdienst zugelassenen Personen werden zu Kriminalkommissaranwärter:innen bestellt. In den Fällen der Absätze 1 bis 3 tritt an die Stelle der Bestellung die Ernennung auf Widerruf, wenn die Voraussetzungen des § 18 Absatz 1 Satz 2 und des § 3a des Ostdeutschen Beamtengesetzes vorliegen und die Hochschule diese Ausbildungsform bestimmt.",
+        "children": []
+      },
+      "expectedHash": "104f2a9239c36b396badcf388078aec0722d1773498750d5556fcf87cd3827a8",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 3",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 6"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 6a",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Für die in § 22a Absatz 1 Nummer 1 bis 9 des Ostdeutschen Polizeifachhochschulgesetzes bezeichneten Kompetenzen sind in der dort genannten Reihenfolge mindestens 40, 80, 24, 48, 24, 16, 16, 24 und 16 Unterrichtseinheiten von je 45 Minuten vorzusehen. Die Einheiten sind in die bestehenden Ausbildungsabschnitte oder Module einzubeziehen. Eine Unterrichtseinheit darf nur einmal auf den Mindestumfang angerechnet werden.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Mindestens die Hälfte der Einheiten für Kommunikation, Konfliktbewältigung und Deeskalation ist als angeleitete praktische Fallarbeit durchzuführen. Vor dem ersten Einsatz einer Lehrkraft für Einsatz- oder Deeskalationstraining prüft und dokumentiert die Hochschule die nach § 22a Absatz 3 des Ostdeutschen Polizeifachhochschulgesetzes erforderliche Trainerqualifikation.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Der Ausbildungs- oder Studienplan weist für jede Pflichtkompetenz die Lehrveranstaltung, den Umfang und die Art der Leistungskontrolle aus. Anerkannte gleichwertige Leistungen sind anzurechnen.",
+            "children": []
+          }
+        ],
+        "title": "Pflichtkompetenzen"
+      },
+      "expectedHash": "472bbf262fd97d34e410f9fedb6c1fb696a319a5c91e03e2cc0449c8d3a61cc3",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 4",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "insertParagraph",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 17"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(7)",
+        "text": "Dem Prüfungsausschuss müssen für die Prüfungen nach § 23a unter den nach diesem Paragraphen zu bestellenden Mitgliedern mindestens eine im öffentlichen Recht prüfungsbefugte Lehrkraft und eine für Deeskalationstraining qualifizierte Lehrkraft angehören. Für die Stellvertretung gelten dieselben fachlichen Anforderungen.",
+        "children": []
+      },
+      "expectedHash": "65dc0a11fe0c66183c4de66b831e36e6f083f8f1fd15b657c561e2d95b0c343a",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 5",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 23"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 23a",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Im Rahmen der Laufbahnprüfung werden die Kernkompetenzen nach § 22a Absatz 2 des Ostdeutschen Polizeifachhochschulgesetzes gesondert geprüft. Der Nachweis erfolgt",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "1.",
+            "text": "für Grundrechte sowie Staats- und Verfassungsrecht durch die schriftliche Bearbeitung eines Falles von 90 Minuten,",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "2.",
+            "text": "für Polizei- und Eingriffsrecht, Straf- und Strafverfahrensrecht sowie das Recht der Anwendung unmittelbaren Zwangs durch die schriftliche Bearbeitung eines weiteren Falles von 120 Minuten und",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "item",
+            "label": "3.",
+            "text": "für Kommunikation, Konfliktbewältigung und Deeskalation durch eine praktische Einzelprüfung der Einsatzbewältigung von 30 Minuten einschließlich eines Auswertungsgesprächs.",
+            "level": 0,
+            "listId": "printed-outline",
+            "numberingStyle": "decimal",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "In der praktischen Prüfung sind die rechtliche Einordnung der Situation, die Verständigung mit den Beteiligten, die Wahl einer verhältnismäßigen Lösung und deren Begründung zu bewerten. Der Prüfungskommission nach § 18 muss mindestens eine für Deeskalationstraining qualifizierte Person angehören.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(3)",
+            "text": "Jede Kernkompetenz ist nach den §§ 25 bis 27 gesondert mit mindestens fünf Notenpunkten nachzuweisen. Ein Ausgleich durch andere Leistungen ist ausgeschlossen. Die Nachweise können als gesondert bewertete Teile bestehender Prüfungen erbracht werden. Die Bewertung geht nur einmal in das Gesamtergebnis ein. Bei Nichtbestehen ist nur der nicht bestandene Teil nach § 30 zu wiederholen. Die Laufbahnprüfung ist erst bestanden, wenn alle drei Nachweise erbracht sind. Die Ergebnisse sind in der Leistungsübersicht gesondert auszuweisen.",
+            "children": []
+          }
+        ],
+        "title": "Gesonderter Nachweis der Kernkompetenzen"
+      },
+      "expectedHash": "1dfb6b52d04019b0f6d1a44f6da826ae40317744f90f35579d0e67bcfe495850",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 6",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "part",
+        "label": "Teil 2"
+      },
+      "value": {
+        "type": "part",
+        "label": "Teil 2a",
+        "children": [
+          {
+            "type": "paragraph",
+            "label": "§ 37a",
+            "children": [
+              {
+                "type": "subparagraph",
+                "label": "(1)",
+                "text": "In jedem Kalenderjahr sind mindestens 24 Unterrichtseinheiten von je 45 Minuten Fortbildung zu absolvieren. Davon entfallen mindestens zwölf auf das Einsatz- und Deeskalationstraining, sechs auf wesentliche Rechtsänderungen und sechs auf die Rechtsprechung zum Grundrechtsschutz. Gleichwertige seit dem 1. Januar 2027 erbrachte Fortbildungen sind anzurechnen.",
+                "children": []
+              },
+              {
+                "type": "subparagraph",
+                "label": "(2)",
+                "text": "Die Dienststelle plant die Fortbildung als Dienstzeit. Sie dokumentiert Inhalt, Dauer und Teilnahme und berücksichtigt die Nachweise bei Beförderungs- und Verwendungsentscheidungen. Aus dienstlichen oder persönlichen Gründen versäumte Teile sind zum nächsten zumutbaren Termin nachzuholen. Gesetzlich geschützte Abwesenheiten dürfen nicht zum Nachteil der betroffenen Person gewertet werden.",
+                "children": []
+              }
+            ],
+            "title": "Fortbildung"
+          },
+          {
+            "type": "paragraph",
+            "label": "§ 37b",
+            "children": [
+              {
+                "type": "subparagraph",
+                "label": "(1)",
+                "text": "Die Fachhochschule führt eine Qualifizierung von mindestens 80 Unterrichtseinheiten von je 45 Minuten durch. Sie umfasst Personalführung, Dienst- und Disziplinarrecht, Grundrechtsverantwortung, Fürsorge, Konfliktbewältigung, diskriminierungsfreie Personalentscheidungen und die Bearbeitung von Beschwerden.",
+                "children": []
+              },
+              {
+                "type": "subparagraph",
+                "label": "(2)",
+                "text": "Die Qualifizierung schließt mit einer schriftlichen Fallarbeit und einem Fachgespräch von 30 Minuten ab. Die Fachhochschule bestellt zwei Prüfende, davon eine Lehrkraft und eine Person mit Führungserfahrung. Beide Teile sind nach § 25 mit jeweils mindestens fünf Notenpunkten zu bewerten. Ein nicht bestandener Teil kann einmal wiederholt werden. Die Fachhochschule bescheinigt den erfolgreichen Abschluss.",
+                "children": []
+              },
+              {
+                "type": "subparagraph",
+                "label": "(3)",
+                "text": "Vor der Übertragung einer Führungsfunktion ist der Nachweis zu den Personalakten zu nehmen. Wird die Funktion aus zwingenden dienstlichen Gründen vor dem Abschluss übertragen, sind die Gründe, die Anmeldung und die Jahresfrist nach § 22c des Ostdeutschen Polizeifachhochschulgesetzes zu dokumentieren. § 40 Absatz 2 bleibt unberührt.",
+                "children": []
+              }
+            ],
+            "title": "Führungsqualifizierung"
+          }
+        ],
+        "title": "Fortbildung und Führungsqualifizierung"
+      },
+      "expectedHash": "4326242d48ab3e30a3a8fb648d69cf26d04d048b35be7c749033c88ffcc97d8b",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 7",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "insertProvisionAfter",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 39"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 40",
+        "children": [
+          {
+            "type": "subparagraph",
+            "label": "(1)",
+            "text": "Wer den Vorbereitungsdienst vor dem 1. Januar 2027 begonnen hat, beendet ihn nach den bisherigen Vorschriften. Die §§ 38 und 39 bleiben unberührt. Für spätere Ausbildungsbeginne sind bereits erbrachte gleichwertige Leistungen zu berücksichtigen. Eine vor Inkrafttreten der Neuregelung bestandene Prüfung bleibt wirksam.",
+            "children": []
+          },
+          {
+            "type": "subparagraph",
+            "label": "(2)",
+            "text": "Für vor dem 1. Januar 2028 übertragene Führungsfunktionen gilt § 37b Absatz 3 Satz 1 und 2 nicht. Die Inhaber:innen dieser Funktionen haben die Qualifizierung bis zum 31. Dezember 2028 nachzuholen.",
+            "children": []
+          }
+        ],
+        "title": "Übergang zur Polizeiausbildungsreform"
+      },
+      "expectedHash": "7a9ac2e6046bfd373bd0bb8753e4a34394eb5a3f337e522f4f95823d76ba44fd",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 3 Nummer 8",
+      "effectiveDate": "2027-01-02"
+    }
+  ]
+}

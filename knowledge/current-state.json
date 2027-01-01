@@ -1603,6 +1603,11 @@
           "sourceId": "source-stanzo-2026-92",
           "locator": "S. 2–3, Abschnitte I bis V",
           "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-6",
+          "locator": "S. 2–4",
+          "role": "primary"
         }
       ],
       "relatedIds": [
@@ -1626,7 +1631,7 @@
         "Die VwV Ausstattung Volkspolizei legt ab 17. Dezember 2026 Mindeststandards und Ersatzfristen für die Ausstattung fest (§ 14 Absatz 2 Volkspolizeiorganisationsgesetz; StAnzO. 2026 Nr. 76).",
         "Die VwV Einsatzstatistik regelt ab 17. Dezember 2026 die jährliche, nicht personenbezogene Statistik an die Beschwerdestelle; die erste Übermittlung erfasst nur Dezember 2026 und ist bis 31. Januar 2027 vorzunehmen (StAnzO. 2026 Nr. 79).",
         "Die Beschwerdestelle hat sich am 16. Dezember 2026 eine Geschäftsordnung gegeben, die ab 17. Dezember 2026 gilt und die bisherige, nicht veröffentlichte Geschäftsordnung ablöst (StAnzO. 2026 Nr. 81, § 8).",
-        "Die Indienststellung in Dresden ist für den 18. März 2027, die erste Wachablösung für den 20. März jeweils um 12.00 Uhr vorgesehen. Die Ehrenposten sollen sonnabends von 11.30 bis 12.30 Uhr stehen. Bis einschließlich 26. Juni ist die einfache Form vorgesehen, ab 3. Juli am ersten Sonnabend jedes Monats der Große Wachaufzug mit Platzkonzert, sonst die einfache Form. Wachaufzüge und Platzkonzerte sind kostenlos und ohne Anmeldung zugänglich. Erst nach Inkrafttreten der Ehren- und Musikdienstverordnung und Freigabe der jeweiligen Stufe kann der Dienst beginnen. Bei Verschiebung gilt die letzte freigegebene Form weiter. Ein Großer Zapfenstreich setzt frühestens ab 1. Oktober 2027 die Einführung der Dienstfassungen und einen Einzelbeschluss des Staatsrates voraus."
+        "Die Indienststellung in Dresden ist für den 18. März 2027, die erste Wachablösung für den 20. März jeweils um 12.00 Uhr vorgesehen. Die Ehrenposten sollen sonnabends von 11.30 bis 12.30 Uhr stehen. Bis einschließlich 26. Juni ist die einfache Form vorgesehen, ab 3. Juli am ersten Sonnabend jedes Monats der Große Wachaufzug mit Platzkonzert, sonst die einfache Form. Wachaufzüge und Platzkonzerte sind kostenlos und ohne Anmeldung zugänglich. Erst mit Inkrafttreten der Ehren- und Musikdienstverordnung am 1. März 2027 und Freigabe der jeweiligen Stufe kann der Dienst beginnen. Bei Verschiebung gilt die letzte freigegebene Form weiter. Ein Großer Zapfenstreich setzt frühestens ab 1. Oktober 2027 die Einführung der Dienstfassungen und einen Einzelbeschluss des Staatsrates voraus."
       ],
       "normRefs": [
         {
@@ -1969,6 +1974,252 @@
           "versionId": "2027-01-01"
         }
       ]
+    },
+    {
+      "id": "state-kulturpass-2027",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "title": "Kulturpass für den Jahrgang 2027",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Die Zuständigkeit liegt seit der Verkündung beim Kulturressort. Die Prüfung erfolgt von Amts wegen. Der Zeitpunkt der Freischaltung entscheidet über die Hauptwohnung. Beide Nachweise nutzen dasselbe einmalige Guthaben.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-1",
+          "locator": "S. 2–5",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-kulturpass"
+      ],
+      "tags": [
+        "Kulturpass"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "ostdeutsche-kulturpassverordnung",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "state-jugendaustausch-2027",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "title": "Jugendaustausch und Partnerschaften",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Das Landesprogramm ist aufgestellt. Anmeldungen sind möglich. Nummer 5 und Anlage Nr. 2 und 3 gelten erst ab 1. August. Die Bestimmungen zu Tagessatz und Unterrichtsanrechnung bleiben gesondert. Aufruf und Partnerschaftsförderung belegen weder Bestellung noch Berufung. Nur die Richtlinie zu Nr. 3 endet mit dem Jahr 2028. Keine Doppelabrechnung mit der Kuba-Richtlinie.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2027-1",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-2",
+          "locator": "S. 2–5",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-schulreform"
+      ],
+      "tags": [
+        "Jugendaustausch"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "landesprogramm-jugend-begegnet-europa",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "landesbeirat-und-partnerschaften-voelkerfreundschaft",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "state-ausstieg-2027",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "title": "Ausstiegsberatung und Beteiligung",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Seit 1. Januar besteht ein vertraulicher Erstzugang über das Innenressort. Vorschläge für den Beirat werden getrennt bearbeitet. Das erste Landesprogramm erfordert den Staatsratsbeschluss bis Ende Juni und die Zuleitung an die Volkskammer.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2027-3",
+          "locator": "S. 2–3",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Ausstiegsberatung"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "ausstiegsberatung-und-beirat-wehrhafte-demokratie",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "state-personalverfahren-2027",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "title": "Personalverfahren und Bezüge",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Die gesetzlichen Wirkungen ab Januar und die Ausführungsbestimmungen ab 2. Januar haben unterschiedliche Anknüpfungspunkte. Die Fachlaufbahnverordnung lässt die ergänzende Anwendung der Laufbahnverordnung bestehen. Die Polizeiordnung berücksichtigt laufende Ausbildung und Führungsfunktionen. Wahl, individuelle Aufwendungen und frühere Eingänge bei der Beihilfe getrennt behandeln. Funktionsprüfung, Ernennung und Einzelfallentscheidungen bleiben getrennt.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-2",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-3",
+          "locator": "S. 2–8",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-4",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-5",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-4",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-5",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-6",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-7",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-8",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-9",
+          "locator": "S. 2–3",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Personalverfahren"
+      ],
+      "notes": [],
+      "normRefs": []
+    },
+    {
+      "id": "state-ehren-musikdienst-2027",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "title": "Ehren- und Musikdienst der Bereitschaftspolizei",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Die fristgerecht verkündete Verordnung tritt am 1. März in Kraft. Damit ist der Bedingungstermin für StAnzO. 2026 Nr. 88 und 89 belegt. Vom Einführungsplan in Nr. 92 bleiben der Nachweis der Einsatzbereitschaft und die jeweilige Freigabe zu unterscheiden. Die Musikfassungen und der Einzelbeschluss zum Zapfenstreich sind nicht belegt.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-6",
+          "locator": "S. 2–4",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Ehren-"
+      ],
+      "notes": [],
+      "normRefs": []
+    },
+    {
+      "id": "state-mieterschutz-2027",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "title": "Mieterschutz und Wohnraumversorgung",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Förderrichtlinie und Verwaltungsvorschrift gelten ab 2. Januar. Ab 1. März lösen die Regelungen zu Mietbeginn und Mietenstopp zwei bisherige Verordnungen ab. Die Kappungsgrenze bleibt eigenständig. Die 63 Gemeindeanlagen je Ausgabe beruhen auf Schätzungen zum 21. Dezember. Gebiet, Stichtag und Rechtsfolge sind einzeln zu prüfen. Für § 172 BauGB ist die Grundstückszuordnung zur örtlichen Satzung erforderlich. Keine Gebietsausweisung für §§ 201a und 250 belegt. Die Wohnraumversorgungsverordnung gilt landesweit.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-7",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-8",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-9",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-10",
+          "locator": "S. 2",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-11",
+          "locator": "S. 2–6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-10",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-11",
+          "locator": "S. 2–7",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-wohnen",
+        "project-soziale-grundversorgung"
+      ],
+      "tags": [
+        "Mieterschutz"
+      ],
+      "notes": [
+        "Die Kostenschätzung in OGVBl. 2027 Nr. 11 S. 7 ist keine zusätzliche Ermächtigung. Der Ansatz bei 20 81/613 05 wird vollständig verteilt. Der rechnerische Abstand ist kein frei verfügbarer Rest."
+      ],
+      "normRefs": []
     }
   ]
 }

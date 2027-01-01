@@ -28,7 +28,7 @@ export function withoutTocPageReferences(text) {
 }
 
 const CONTAMINATION_PATTERN = /data:image|;base64,|@font-face|@import\s+url|<style|Inhaltsverzeichnis|Nichtamtliches Inhaltsverzeichnis/iu;
-const QUOTE_TRIGGER_PATTERN = /(?:(?:wird|werden)\s+(?:wie folgt|durch folgende|durch die nachstehende)\s+(?:neu\s*)?(?:gefasst|eingefügt)|(?:wird|werden)\s+[^:]*?(?:eingefügt|angefügt|vorangestellt|(?:neu\s*)?gefasst)|(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Fassung|Anlage|Satz|Sätze|Wortlaut|Lernbereich|Abschnitt|Absatz|Absätze|Nummer|Nummern|Buchstabe|Buchstaben)\s+(?:ersetzt|abgelöst)|(?:erhält|erhalten)\s+folgende\s+(?:Bezeichnung|Fassung)|(?:wird|werden)\s+wie\s+folgt\s+ersetzt|(?:wird|werden)\s+ersetzt\s+durch)\s*:\s*$/iu;
+const QUOTE_TRIGGER_PATTERN = /(?:(?:wird|werden)\s+(?:wie folgt|durch folgende|durch die nachstehende)\s+(?:neu\s*)?(?:gefasst|eingefügt)|(?:wird|werden)\s+[^:]*?(?:eingefügt|angefügt|vorangestellt|(?:neu\s*)?gefasst)|(?:wird|werden)\s+[^:]*?durch\s+(?:die\s+|den\s+)?(?:folgende|nachstehende)[nrs]?\s+(?:Fassung|Anlage|Satz|Sätze|Wortlaut|Lernbereich|Abschnitt|Absatz|Absätze(?:\s+\d+\s+bis\s+\d+)?|Nummer|Nummern|Buchstabe|Buchstaben)\s+(?:ersetzt|abgelöst)|(?:erhält|erhalten)\s+folgende\s+(?:Bezeichnung|Fassung)|(?:wird|werden)\s+wie\s+folgt\s+ersetzt|(?:wird|werden)\s+ersetzt\s+durch)\s*:\s*$/iu;
 const AMENDMENT_REFERENCE_PATTERN = /\b(?:wird|werden)\b[^:]*\b(?:geändert|aufgehoben|ersetzt|gefasst|eingefügt|angefügt|verschoben|umbenannt)\b\s*:?\s*$/iu;
 const INTRODUCTION_PATTERN = /^(?:Das\s+nachstehende\s+wird\s+(Gesetz|Verordnung):|.+?wird\s+durch\s+die\s+nachstehende\s+(.+?)\s+abgelöst:)$/iu;
 const OPENING_QUOTE_PATTERN = /^(?:„|“|‚|‘|,,|")/u;
@@ -455,6 +455,52 @@ function parseIdentity(heading, rawTitle) {
   return { title, shortTitle, ...(abbr ? { abbr } : {}) };
 }
 
+// Nur Schlussmaterial des zugehörigen Erlasses, nie Nachläufe in der Zeichnung
+// oder Anlagen im Normtext. Die Klassen tragen Gliederung und Hervorhebung.
+function publicationReasons(body, nodes, fileName) {
+  const blocks = descendants(body, (node) => attrs(node).class?.split(/\s+/u).includes('begruendung')
+    || attrs(node)['data-zugehoerig'] || attrs(node).id === 'begruendung' && node.tagName !== 'h2');
+  const fail = (why) => { throw new NormHtmlParseError(fileName, 'Begründung: ' + why); };
+  if (!blocks.length) {
+    if (descendants(body, (node) => attrs(node).id === 'begruendung').length) fail('Hülle fehlt');
+    return;
+  }
+  const [block] = blocks;
+  const previous = nodes.at(-2);
+  if (blocks.length !== 1 || block.tagName !== 'section' || block !== elementChildren(body).at(-1)
+    || block !== nodes.at(-1) || attrs(block).class !== 'begruendung' || attrs(block)['data-zugehoerig'] !== 'vorschrift'
+    || nodes.filter((node) => attrs(node).id === 'vorschrift').length !== 1
+    || !attrs(previous).class?.split(/\s+/u).includes('zeichnung')
+    || !nodes.some((node) => SIGNATURE_PATTERN.test(textOf(node)))) fail('Zuordnung oder Lage nach der Zeichnung ungültig');
+  const tags = { h: 'h2', a: 'h3', g: 'h3', b: 'h4', c: 'h4', d: 'p', p: 'p', m: 'p', x: 'p', z: 'p', e: 'p', f: 'p' };
+  const ids = new Set();
+  let last = Number(attrs(previous)['data-pdf-seite']);
+  let place = 0;
+  if (!last || block.childNodes.some((n) => n.nodeName === '#text' && n.value.trim())) fail('unstrukturierter Text oder fehlende Seitenangabe');
+  const reasons = elementChildren(block).map((node, i) => {
+    const { id, class: role, 'data-pdf-seite': raw } = attrs(node);
+    const page = Number(raw);
+    const text = node.childNodes.map((child) => child.value).join('').trim();
+    if (tags[role] !== node.tagName || !text || node.childNodes.some((child) => child.nodeName !== '#text')
+      || !/^[1-9]\d*$/u.test(raw) || page < last || page > last + 1 || (!i && page === last)
+      || Boolean(id) !== 'habgcp'.includes(role)
+      || (id && (!/^[a-z][a-z0-9-]*$/u.test(id) || ids.has(id)))) fail('ungültiger Block ' + (i + 1));
+    if (id) ids.add(id);
+    if (role === 'c' && (id !== 'gemeinde-' + (++place) || !text.startsWith(place + '. '))) fail('Gemeindefolge unterbrochen');
+    last = page;
+    return { role, ...(id ? { id } : {}), page, text };
+  });
+  const sequence = reasons.map((line) => line.role).join('');
+  if (reasons[0]?.id !== 'begruendung' || reasons[0]?.text !== 'Begründung'
+    || !/^hda[bpa]+f(?:hd[bp]+(?:g(?:cmxxxzx)+)+e)?$/u.test(sequence)
+    || ids.has('gemeindeanlage') !== Boolean(place)
+    || (place && reasons.find((line) => line.id === 'gemeindeanlage')?.role !== 'h')) fail('Gliederung unvollständig');
+  nodes.pop();
+  return reasons;
+}
+
+const CHANGE_TITLE = /(?:^|[\s-])(?:Änderung|(?:Staats)?Reform|Neuordnung|Einführung|Errichtung)(?=\s|$|[-,])|(?:änderungs|neuordnungs|reform|einführungs|errichtungs)(?:gesetz|verordnung|richtlinie)\b/iu;
+
 function sourceTypeFromHeading(heading, title) {
   if (/Berichtigung/iu.test(heading)) return 'berichtigung';
   if (/Verordnung/iu.test(heading)) return 'verordnung';
@@ -467,7 +513,7 @@ function sourceTypeFromHeading(heading, title) {
   if (/Allgemeinverfügung/iu.test(heading)) return 'allgemeinverfuegung';
   if (/Bekanntmachung/iu.test(heading)) return 'bekanntmachung';
   if (/Staatsvertrag|Abkommen|Übereinkommen|Vertrag/iu.test(heading)) return 'staatsvertrag';
-  if (/Änderung|Neuordnung|Einführung|Errichtung|Reform/iu.test(`${heading} ${title}`)) return 'aenderungsvorschrift';
+  if (CHANGE_TITLE.test(`${heading} ${title}`)) return 'aenderungsvorschrift';
   return 'gesetz';
 }
 
@@ -1130,6 +1176,7 @@ function makeAtomicTokens(nodes, css, fileName, { flatPrintedOutline = false, le
         kind: 'structure',
         marker: embeddedTitle ? { ...marker, title: embeddedTitle.articleTitle } : marker,
         text: headingText, rawText: headingText,
+        printedHeading: attrs(node).class?.split(/\s+/u).includes('gliederung'),
         tagName: node.tagName, bold: isBold(node, css), centered: isCentered(node, css),
         opensQuote: OPENING_QUOTE_PATTERN.test(rawText),
         ...(numberedHeading && /^\d/u.test(numberedHeading[1]) ? { numberedHeading: true } : {}),
@@ -2382,6 +2429,11 @@ function parseTokens(tokens, fileName, { inQuote = false, parseAmendmentQuotes =
     if (token.kind === 'quotedGroup') {
       const children = parseTokens(token.tokens, fileName, { inQuote: !token.standalone, parseAmendmentQuotes });
       if (children.length === 0) throw new NormHtmlParseError(fileName, 'zitierte Neufassung besitzt keinen Inhalt');
+      // Die Gliederungserkennung braucht ein unverziertes Zeichen. Erst nach
+      // der Zuordnung das gedruckte öffnende Zeichen am Zitat wiederherstellen.
+      const first = token.tokens[0];
+      if (first.printedHeading && first.rawText.startsWith('„') && children[0].label
+        && !children[0].label.startsWith('„')) children[0].label = '„' + children[0].label;
       const quote = { type: 'quotedProvision', children };
       if (token.attachToPrevious) {
         if (!lastBlock) throw new NormHtmlParseError(fileName, 'zitierte Neufassung kann keiner Änderungsanweisung zugeordnet werden');
@@ -2981,6 +3033,7 @@ export function parsePublicationHtml(fileName, html, options = {}) {
   const classification = classifyHtmlSource(fileName, html);
   if (classification.kind !== 'publication') throw new NormHtmlParseError(fileName, `Quelle ist kein Verkündungsblatt (${classification.reason})`);
   const { nodes, css, body: sourceBody } = parsedDocument(fileName, html);
+  const reasons = publicationReasons(sourceBody, nodes, fileName);
   // Bei Ausgaben mit eigenem Deckblatt folgt die Zeichnung ggf. erst nach den Anlagen.
   if (elementChildren(sourceBody, 'section').some((node) => attrs(node).class?.split(/\s+/u).includes('ausgabe'))) {
     const signature = nodes.findLastIndex((node) => node.tagName === 'p' && SIGNATURE_PATTERN.test(textOf(node)));
@@ -3031,7 +3084,7 @@ export function parsePublicationHtml(fileName, html, options = {}) {
   const effectiveDate = inferEffectiveDate(bodyNodes.map(textOf).join(' '), publicationDate);
   const publication = {
     kind: 'publication', fileName, issue: issueMatch[1], publication: classification.publication, year: Number(publicationDate.slice(0, 4)), publicationDate,
-    effectiveDate, ...mainIdentity,
+    effectiveDate, ...mainIdentity, ...(reasons && { reasons }),
     type: sourceTypeFromHeading(mainIdentity.heading, mainIdentity.title),
     ...(startPage ? { startPage } : {}), body,
   };
@@ -3080,7 +3133,7 @@ export function parsePublicationHtml(fileName, html, options = {}) {
       body: secondaryBody,
     });
   }
-  if (publication.introducedNorms.length > 0 || /Änderung|Reform|Neuordnung|Einführung|Errichtung/iu.test(publication.title)) publication.type = 'aenderungsvorschrift';
+  if (publication.introducedNorms.length > 0 || CHANGE_TITLE.test(publication.title)) publication.type = 'aenderungsvorschrift';
   return publication;
 }
 

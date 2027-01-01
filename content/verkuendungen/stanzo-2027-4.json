@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-4",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 4",
+  "year": 2027,
+  "issue": "4",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-4.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 4.html",
+      "sha256": "5844ec2b7f26d363e1fd4e41051539981ebfdf21f57feeee300ec726db802902",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 4.pdf",
+      "sha256": "0616acc6112692c5468b55d40c7fb0bea74b1dcf4c829195508b153776a7faf1",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 4.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-beamtenfunktionen",
+      "title": "Verwaltungsvorschrift des Staatsrates für Frieden über die Prüfung und Besetzung von Beamtenfunktionen",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 1. Januar 2027 (StAnzO. 2027 Nr. 4 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "vwv-beamtenfunktionen",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

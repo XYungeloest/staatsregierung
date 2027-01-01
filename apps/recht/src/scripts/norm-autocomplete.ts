@@ -1,4 +1,4 @@
-import { buildSearchVariants, parseQueryTokens } from '@ostrecht/recht-search/search-query.ts';
+import { buildSearchVariants, compoundPhrase, parseQueryTokens } from '@ostrecht/recht-search/search-query.ts';
 import type { SearchSuggestion, SearchSuggestionPayload } from '@ostrecht/recht-search/search.ts';
 
 /**
@@ -222,8 +222,12 @@ for (const input of inputs) {
       const suggestions = await loadSuggestions(sourceUrl);
       if (query !== input.value.trim()) return;
       const matched: Option[] = [];
-      for (const suggestion of suggestions) {
-        const kind = matchKind(suggestion, query);
+      const compound = compoundPhrase(query);
+      const exact = compound ? suggestions.filter((s) => fieldsOf(s).some(({ variants }) =>
+        variants.some((text) => (' ' + text + ' ').includes(' ' + compound + ' '))) ||
+        s.compounds?.some((keyword) => buildSearchVariants(keyword).includes(compound))) : [];
+      for (const suggestion of exact.length ? exact : suggestions) {
+        const kind = matchKind(suggestion, query) ?? (exact.length ? 'Vorschrift' : null);
         if (!kind) continue;
         matched.push({ kind, text: textOf(suggestion, kind), detail: detailOf(suggestion, kind), url: suggestion.url });
         if (matched.length >= MAX_SUGGESTIONS) break;

@@ -198,6 +198,19 @@ function positionTimeline(): void {
 mobile.addEventListener('change', positionTimeline);
 positionTimeline();
 
+function openTextTarget(): void {
+  if (!/-eintrag-\d+$/u.test(location.hash)) return;
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+    if (parent instanceof HTMLDetailsElement) parent.open = true;
+  }
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
+}
+window.addEventListener('hashchange', openTextTarget);
+void document.fonts.ready.then(openTextTarget);
+
 // Änderungsvermerk je Einheit über alle Fassungen: eine Anfrage an /norm/<slug>/betroffen.json
 // (Worker-Cache), dann je Einheit die Liste „neu / geändert“ mit Link auf den passenden Vergleich;
 // Einheiten ohne Marke gegen die Vorfassung, aber mit früheren Änderungen, erhalten „Verlauf · n“.

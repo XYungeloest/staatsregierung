@@ -17,7 +17,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { formatGermanDate } from '../format.ts';
-import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { siteUrls } from '@ostrecht/shared/config/site-routing.ts';
 import { rechtsbezugUrl } from '../../../lib/haushalt/oeffentlich.ts';
 import {
@@ -723,7 +722,7 @@ function datenpaketJson(k: Kontext, dateien: readonly Datendatei[]): Entwurf {
     datenversion: version,
     herausgeber: herausgeber(),
     quelle: `${status.label} zum ${k.periode.bezeichnung}, ${herausgeber()}`,
-    hinweis: siteConfig.simulationNotice,
+    hinweis: 'Die Ansätze des Haushaltsplans geben keine Auskunft über bereits geleistete Zahlungen.',
     nutzung: { hinweis: NUTZUNGSHINWEIS, impressum: absolut(getImprintUrl()) },
     format: {
       csv: 'UTF-8 mit Byte-Order-Mark, Trennzeichen Semikolon, Zeilenende CRLF, erste Zeile mit Spaltennamen. Kennziffern mit führender Null (Einzelplan, Kapitel, Titel, Funktion) als Text einlesen.',

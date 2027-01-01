@@ -321,6 +321,31 @@ siteTest(['portal'])('externe Statistik und Kartenkacheln starten erst nach Frei
   await expect(page.locator('[data-layer-toggle="neueKreise"]')).toBeEnabled();
 });
 
+siteTest(['portal'])('Schmale Köpfe lassen Landesnamen und Suche auch vor der Datenschutzwahl frei', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 660 });
+  await page.route(/\.woff2?(?:\?|$)/u, (route) => route.abort());
+  await page.goto('/');
+  const title = page.locator('.site-wordmark .site-title');
+  await expect(title).toBeVisible();
+  expect(await title.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el.lastChild!);
+    return range.getClientRects().length;
+  })).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const consent = page.locator('.consent-banner');
+  await expect(consent).toBeVisible();
+  const search = page.locator('#home-portal-search');
+  await expect(search).toBeInViewport();
+  await search.click();
+  await expect(search).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 440 });
+  await search.scrollIntoViewIfNeeded();
+  await search.click();
+  await expect(consent).toBeVisible();
+});
+
 siteTest(['portal'])('Statistikeinwilligung ist gleichwertig, widerrufbar und tastaturbedienbar', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'WebKit setzt den Tastaturfokus auf Schaltflächen nicht wie Chromium und Firefox; der Nutzerweg wird dort geprüft.');
   const requests: string[] = [];
@@ -2328,6 +2353,29 @@ siteTest(['law'])('Smartes Amtsband und Seitenanfang reagieren ruhig auf Scrolle
   await expect(header).toHaveClass(/is-scroll-hidden/u);
   expect(await header.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe('0s');
   await expect(top).toBeVisible();
+  await expect(top).toBeInViewport();
+  // Keine schwebende Schaltfläche über einer erreichbaren Aktion.
+  await top.evaluate((button) => {
+    const rect = button.getBoundingClientRect();
+    const action = document.createElement('button');
+    action.id = 'test-control';
+    action.textContent = 'Öffnen';
+    action.addEventListener('click', () => { action.dataset.activated = 'true'; });
+    Object.assign(action.style, {
+      position: 'fixed', top: rect.top + 'px', left: rect.left + 'px', width: rect.width + 'px', height: rect.height + 'px',
+    });
+    document.body.append(action);
+    window.dispatchEvent(new Event('resize'));
+  });
+  // In einem dichten Verzeichnis können alle Ausweichplätze belegt sein.
+  // Entscheidend ist, dass die Aktion tatsächlich erreichbar bleibt.
+  await page.locator('#test-control').click();
+  await expect(page.locator('#test-control')).toHaveAttribute('data-activated', 'true');
+  await page.locator('#test-control').evaluate((action) => {
+    action.remove();
+    window.dispatchEvent(new Event('resize'));
+  });
+  await expect(top).toBeInViewport();
   await page.evaluate(() => history.replaceState(null, '', `#${document.querySelector('.norm-unit[id]')!.id}`));
   const url = page.url();
   await top.focus();

@@ -1,7 +1,20 @@
 {
   "bildungsreform": {
     "section": "kosten-im-schulalltag",
-    "question": "Was kosten Schulessen und Klassenfahrten?"
+    "question": "Was kosten Schulessen und Klassenfahrten?",
+    "additionalSections": [
+      {
+        "section": "jugendaustausch",
+        "question": "Wer bezahlt den Jugendaustausch?",
+        "keywords": [
+          "Jugendaustausch",
+          "Schulpartnerschaft",
+          "Austauschfonds",
+          "Jugend begegnet Europa"
+        ],
+        "excerpt": "Seit Januar können Träger Vorhaben anmelden. Ab August gelten die Regeln zur Übernahme der Teilnahmekosten."
+      }
+    ]
   },
   "demokratie-und-sicherheit": {
     "section": "polizeibeschwerden",
@@ -32,7 +45,7 @@
           "Platzkonzert",
           "Zapfenstreich"
         ],
-        "excerpt": "Die erste Wachablösung ist für den 20. März 2027 um 12.00 Uhr geplant. Die Verordnung muss dafür in Kraft und die Stufe freigegeben sein. Der Zugang ist kostenlos."
+        "excerpt": "Die erste Wachablösung ist für den 20. März 2027 um 12.00 Uhr geplant. Die Verordnung gilt ab 1. März. Die Freigabe der Stufe steht noch aus."
       },
       {
         "section": "verfassungsschutzbericht",
@@ -43,6 +56,25 @@
           "Verfassungsschutz"
         ],
         "excerpt": "Seit 24. Dezember 2026 gelten neue Regeln für die Gliederung und Zählung. Die Kurzausgabe des Verfassungsschutzberichts 2026 wendet sie erstmals an."
+      },
+      {
+        "section": "ausstiegsberatung",
+        "question": "Wie erreiche ich die Ausstiegsberatung?",
+        "keywords": [
+          "Ausstiegsberatung",
+          "Ausstiegsprogramm",
+          "sicherer Rückruf"
+        ],
+        "excerpt": "Für den Erstkontakt genügen „Ausstiegsberatung“, ein sicherer Rückweg und eine passende Zeit."
+      },
+      {
+        "section": "demokratiefoerderung",
+        "question": "Wie schlage ich jemanden für den Beirat Wehrhafte Demokratie vor?",
+        "keywords": [
+          "Beirat Wehrhafte Demokratie",
+          "Demokratieförderung"
+        ],
+        "excerpt": "Der Aufruf nennt den 1. Februar 2027. Der Vorschlag geht mit Einwilligung und dienstlichem Kontakt an das Innenressort."
       }
     ]
   },
@@ -128,6 +160,18 @@
           "Wortwahl am Schalter"
         ],
         "excerpt": "Seit dem 1. Januar 2027 gelten für die Verwaltung einheitliche Bezeichnungen. Sie selbst bleiben in Ihrer Wortwahl frei. Dreiviertel acht bedeutet 7.45 Uhr oder 19.45 Uhr."
+      },
+      {
+        "section": "oeffentlicher-dienst",
+        "question": "Wie beginne ich den Vorbereitungsdienst?",
+        "keywords": [
+          "Fachlaufbahn",
+          "Vorbereitungsdienst",
+          "Funktionsprüfung",
+          "Polizeiausbildung",
+          "Pensionsbehörde"
+        ],
+        "excerpt": "Die Ausbildungsstelle prüft ab 2. Januar, ob Sonderregeln gelten. Reichen Sie Ihre Nachweise bei der ausschreibenden Stelle ein."
       }
     ]
   },

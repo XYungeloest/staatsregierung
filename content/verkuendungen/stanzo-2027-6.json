@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-6",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 6",
+  "year": 2027,
+  "issue": "6",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-6.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 6.html",
+      "sha256": "22065f43457c975d1e353a6ffcb81dc1fd1163f0b65d693c045304e1490d5553",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 6.pdf",
+      "sha256": "e3ded9c04031a135b763f69edd06985819ceacb758653133bdf1b68565aaa78c",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 6.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-besoldung-o",
+      "title": "Verwaltungsvorschrift des Staatsrates für Überfluss zur Bewertung der Ämter und zur Umstellung der Besoldung",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 1. Januar 2027 (StAnzO. 2027 Nr. 6 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "vwv-besoldung-o",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

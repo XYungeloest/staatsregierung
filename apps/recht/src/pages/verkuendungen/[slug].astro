@@ -66,6 +66,9 @@ function normTarget(normSlug: string | undefined, versionId: string | undefined)
   return { href: getNormVersionUrl(normSlug, versionId as string), label: `Fassung vom ${date ? formatShortDate(date) : ''}`.trim() };
 }
 const issuePages = formatIssuePageRange(publication);
+const reasonEntry = publication.entries.find((entry) => entry.reasons);
+const reasons = reasonEntry?.reasons;
+const municipalities = reasons?.filter((block) => block.role === 'c');
 ---
 
 <LawLayout
@@ -133,6 +136,10 @@ const issuePages = formatIssuePageRange(publication);
         </table>
       </div>
       {citedSlugs.length > 0 && <p class="r-caption r-issue__note">Verknüpfte Vorschriften führen zur geltenden oder zur durch diese Veröffentlichung entstandenen Fassung.</p>}
+      {reasons && <nav aria-label="Ergänzende Texte der Ausgabe" class="reason-links">
+        <a href="#begruendung">Begründung</a>
+        {!!municipalities?.length && <a href="#gemeindeanlage">Gemeinden und Maßnahmen</a>}
+      </nav>}
       {publication.entries.map((entry) => entry.textSections && <article class="issue-text">
         <nav aria-label="Wortlaut und Quellen">
           {entry.textSections.filter((part) => part.page).map((part) =>
@@ -146,6 +153,24 @@ const issuePages = formatIssuePageRange(publication);
         </section>)}
       </article>)}
       {publication.slug === haushaltsplan.publication && <Haushaltsbeilage />}
+      {reasons && <article class="issue-text" aria-labelledby="begruendung">
+        {reasons.map(({ id, role, text, page }) => {
+          const Tag = role === 'h' ? 'h3' : ['a','g'].includes(role) ? 'h4' : ['b','c'].includes(role) ? 'h5' : 'p';
+          return <>
+            <Tag id={id} tabindex={id ? -1 : undefined} data-pdf-seite={page}>
+              {role === 'z' ? <strong>{text}</strong> : ['m','e'].includes(role) ? <em>{text}</em> : text}
+            </Tag>
+            {id === 'begruendung' && <nav aria-label="Gliederung der Begründung">
+              {reasons.filter((r) => r.role === 'a').map((r) => <a href={`#${r.id}`}>{r.text}</a>)}
+            </nav>}
+            {id === 'gemeindeanlage' && <nav aria-label="Gemeinden">
+              {municipalities?.map((r) => <a href={`#${r.id}`}>{r.text}</a>)}
+            </nav>}
+            {role === 'c' && <a class="r-meta" href="#gemeindeanlage">Zur Ortsliste</a>}
+          </>;
+        })}
+        {reasonEntry?.normSlug && <a href={normTarget(reasonEntry.normSlug, reasonEntry.versionId)?.href}>Zur Vorschrift</a>}
+      </article>}
     </section>
 
     <aside class="r-research__aside" aria-label="Ausgabe und Quellen">
@@ -181,7 +206,11 @@ const issuePages = formatIssuePageRange(publication);
 
 <style>
   .issue-text { max-inline-size: 74ch; overflow-wrap: anywhere; }
-  .issue-text nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1.5rem; }
+  .issue-text :is(h3, h4, h5) { margin-top: 1.65rem; font-size: 1.12rem; line-height: 1.35; break-after: avoid; }
+  .issue-text h3 { font-size: 1.45rem; }
+  .issue-text [id] { scroll-margin-block-start: 7rem; }
+  .issue-text :target { background: var(--surface-hover); outline: 2px solid currentColor; }
+  .issue-text nav, .reason-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1.5rem; }
   .issue-text section { margin-block: 1.75rem; scroll-margin-top: 6rem; }
   .issue-text p { white-space: pre-line; line-height: 1.55; margin-block: .8rem; }
 </style>

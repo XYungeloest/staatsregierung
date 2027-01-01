@@ -341,6 +341,9 @@ jeweils eine amtliche Berichtigung.
   „Inkrafttreten“ überschrieben, enthält aber nur eine Kündigungsregel (S. 6); das
   Wirksamkeitsdatum 29. Juli 2026 ist eine redaktionelle Setzung nach dem Tag der
   Veröffentlichung. § 2 Absatz 1 (S. 3) setzt „,,Willy Brandt“, Absatz 2 „in verbindung mit“.
+  Das unveränderte Original-PDF trägt auf S. 2–6 die Fußzeile „Dokument einer fiktiven
+  Politiksimulation“. Sie gehört nicht zum Regelungstext. Eine Änderung am Original setzt
+  einen amtlichen Berichtigungsbeleg voraus.
 
 ## Abweichungen zwischen HTML-Transkription und PDF
 
@@ -615,10 +618,6 @@ gespeichert. Die Entscheidungen stehen zusätzlich als `editorialResolutions` de
   Geltung bereits mit Ablauf dieses Tages. Für die begrenzte Abwicklung wird der letzte
   belegte Wortlaut herangezogen. Bis zum 31. Dezember entstandene Ansprüche bleiben nach
   Satz 3 unberührt. Für eine allgemeine Zwischenfassung fehlt die Grundlage.
-- **StAnzO. 2026 Nr. 88 und 89** — Die Bedingung für den regulären Dienst nach § 25
-  Staatsprotokollordnung und Abschnitt VI der Verwaltungsvorschrift ist offen. Die
-  Ehren- und Musikdienstverordnung liegt nicht vor. Die Vorbereitung ab 22. Dezember
-  2026 belegt keinen Dienstbeginn am 1. März 2027.
 - **OGVBl. 2026 Nr. 100, Artikel 2 Nummer 7 Buchstabe c, § 27** — „In Absatz 6 werden die Wörter
   ,,Absatz 4 und Absatz 5 Satz 1 finden” durch die Wörter ,,Absatz 3 findet” ersetzt.“ Artikel 2
   Nummer 7 Buchstabe c (OGVBl. 2026 Nr. 100 S. 6) nennt Absatz 6. Vor der Umnummerierung steht der

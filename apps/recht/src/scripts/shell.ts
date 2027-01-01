@@ -95,6 +95,34 @@ if (header && backToTop) {
   let movement = 0;
   let frame = 0;
   let footerVisible = false;
+  const narrow = window.matchMedia('(max-width: 47.99rem)');
+  // Auf schmalen Seiten den Sprung über die nächste freie Stelle legen.
+  // Nur sichtbare Bedienelemente direkt unter dem Knopf prüfen, auch bei langen Normen.
+  let lift = 0;
+  const placeButton = () => {
+    if (backToTop.hidden || backToTop === document.activeElement) return;
+    let offset = 0;
+    let covered = false;
+    if (narrow.matches) {
+      const rect = backToTop.getBoundingClientRect();
+      const bottom = rect.bottom + lift;
+      const xs = [rect.left + 1, rect.left + rect.width / 2, rect.right - 1];
+      do {
+        const y = bottom - offset;
+        covered = xs.some((x) => [y - 1, y - rect.height / 2, y - rect.height + 1].some((point) =>
+          document.elementsFromPoint(x, point).some((element) => {
+            const control = element.closest('a, button, input, select, textarea, summary, [role="button"]');
+            return control && control !== backToTop;
+          })));
+        if (covered) offset += rect.height + 8;
+      } while (covered && offset < Math.min(4 * (rect.height + 8), window.innerHeight / 2));
+    }
+    if (offset !== lift) {
+      lift = offset;
+      backToTop.style.setProperty('--top-lift', `${lift}px`);
+    }
+    backToTop.classList.toggle('is-overlapping', covered);
+  };
 
   // Während der Fahrt zum Seitenanfang halten andere Skripte still (die Inhaltsübersicht in
   // norm-page.ts rollt dann nicht mit); das Ende meldet ein Ereignis am Dokument.
@@ -149,6 +177,7 @@ if (header && backToTop) {
     // Erst nach zwei Bildschirmhöhen: kurze Vorschriften brauchen den Knopf nicht.
     const hideButton = y < 2 * window.innerHeight || blocked;
     if (backToTop.hidden !== hideButton) backToTop.hidden = hideButton;
+    placeButton();
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   const measureHeader = () => {

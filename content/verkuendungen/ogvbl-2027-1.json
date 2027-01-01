@@ -1,0 +1,49 @@
+{
+  "slug": "ogvbl-2027-1",
+  "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 1",
+  "year": 2027,
+  "issue": "1",
+  "date": "2027-01-01",
+  "publication": "OGVBl.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/ogvbl-2027-1.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 1.html",
+      "sha256": "a4121346c369857dd06394b3d37ec43d220cc4f9c5b84bc9a623080d3b6942f3",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 1.pdf",
+      "sha256": "89442ecdc400c434e61aec017e7da4c6d8ea5a85d667a2d570e7de7c8d402946",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/OGVBl. 2027 Nr. 1.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ostdeutsche-kulturpassverordnung",
+      "title": "Verordnung des Staatssekretariats für Kultur, Medien und kulturelle Emanzipation zur Durchführung des Ostdeutschen Kulturpassgesetzes",
+      "type": "verordnung",
+      "citation": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 1 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "ostdeutsche-kulturpassverordnung",
+      "versionId": "2027-01-01"
+    }
+  ]
+}

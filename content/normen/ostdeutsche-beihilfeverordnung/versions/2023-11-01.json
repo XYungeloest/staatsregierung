@@ -3,25 +3,23 @@
   "title": "Verordnung des Ostdeutschen Staatsministeriums der Finanzen über die Gewährung von Beihilfe in Krankheits-, Pflege-, Geburts- und sonstigen Fällen",
   "shortTitle": "Ostdeutsche Beihilfeverordnung",
   "validFrom": "2023-11-01",
-  "validTo": null,
-  "isCurrent": true,
+  "validTo": "2027-01-01",
+  "isCurrent": false,
   "citation": "Ostdeutsche Beihilfeverordnung in der Fassung der Bekanntmachung vom 24. August 2016 (SächsGVBl. S. 383)",
   "changeNote": "Ausgangsfassung zum Rechtsüberleitungsstichtag 2023-11-01: übernommener Rechtsstand dieses Tages.",
   "sourceReferences": [
     {
       "kind": "revosax-snapshot",
-      "label": "Amtliche REVOSax-Fassung 14156.8, gültig 2023-07-01 bis 2023-12-31",
-      "availability": "r2-archived",
-      "objectKey": "revosax/2023-11-01/14156.8.html",
+      "label": "Amtliche REVOSax-Fassung, gültig 2023-07-01 bis 2023-12-31",
+      "availability": "versioned",
+      "localSource": "data/recht/sources/revosax/ostdeutsche-beihilfeverordnung/14156.8.html",
       "url": "https://www.revosax.sachsen.de/vorschrift/14156.8",
-      "retrievedAt": "2026-09-03",
-      "sha256": "aaff660c2582ab45564214c6af5c3afba3badbebfafb6c53eae003d50c5ecc8b",
+      "retrievedAt": "2027-01-01",
+      "sha256": "eb0bf54089d6b9e7ed070201b2da94aa49b6c386a03d4879cdd88439f78b9166",
       "lawId": "14156",
       "sourceValidFrom": "2023-07-01",
       "sourceValidTo": "2023-12-31",
-      "fsnNumber": "242-28/2",
-      "sourceRole": "official-snapshot",
-      "mediaType": "text/html"
+      "fsnNumber": "242-28/2"
     }
   ],
   "sourceNotes": [
@@ -1334,34 +1332,282 @@
                     {
                       "type": "item",
                       "label": "1.",
-                      "text": "tiefenpsychologisch fundierte Psychotherapie von Personen, die das 21. Lebensjahr vollendet haben,\ntiefenpsychologisch fundierte Psychotherapie\nFall\nEinzelbehandlung\nGruppenbehandlung\nEinzelbehandlung\nGruppenbehandlung\nim Regelfall\n60 Sitzungen\n60 Sitzungen\nin Ausnahmefällen\nweitere 40 Sitzungen\nweitere 20 Sitzungen.",
+                      "text": "tiefenpsychologisch fundierte Psychotherapie von Personen, die das 21. Lebensjahr vollendet haben,",
                       "level": 0,
                       "numberingStyle": "decimal",
-                      "children": []
+                      "children": [
+                        {
+                          "type": "table",
+                          "title": "tiefenpsychologisch fundierte Psychotherapie",
+                          "columns": 3,
+                          "children": [
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Einzelbehandlung",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Gruppenbehandlung",
+                                  "scope": "col"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "im Regelfall"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "60 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "60 Sitzungen"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "in Ausnahmefällen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 40 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 20 Sitzungen."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "type": "item",
                       "label": "2.",
-                      "text": "analytische Psychotherapie von Personen, die das\n21. Lebensjahr vollendet haben,\nanalytische Psychotherapie von Personen\nFall\nEinzelbehandlung\nGruppenbehandlung\nEinzelbehandlung\nGruppenbehandlung\nim Regelfall\n160 Sitzungen\n80 Sitzungen\nin Ausnahmefällen\nweitere 140 Sitzungen\nweitere 70 Sitzungen.",
+                      "text": "analytische Psychotherapie von Personen, die das\n21. Lebensjahr vollendet haben,",
                       "level": 0,
                       "numberingStyle": "decimal",
-                      "children": []
+                      "children": [
+                        {
+                          "type": "table",
+                          "title": "analytische Psychotherapie von Personen",
+                          "columns": 3,
+                          "children": [
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Einzelbehandlung",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Gruppenbehandlung",
+                                  "scope": "col"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "im Regelfall"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "160 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "80 Sitzungen"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "in Ausnahmefällen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 140 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 70 Sitzungen."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "type": "item",
                       "label": "3.",
-                      "text": "tiefenpsychologisch fundierte oder analytische Psychotherapie von Personen, die das 14. Lebensjahr noch nicht vollendet haben,\ntiefenpsychologisch fundierte oder analytische Psychotherapie bis 14\nFall\nEinzelbehandlung\nGruppenbehandlung\nEinzelbehandlung\nGruppenbehandlung\nim Regelfall\n70 Sitzungen\n60 Sitzungen\nin Ausnahmefällen\nweitere 80 Sitzungen\nweitere 30 Sitzungen.",
+                      "text": "tiefenpsychologisch fundierte oder analytische Psychotherapie von Personen, die das 14. Lebensjahr noch nicht vollendet haben,",
                       "level": 0,
                       "numberingStyle": "decimal",
-                      "children": []
+                      "children": [
+                        {
+                          "type": "table",
+                          "title": "tiefenpsychologisch fundierte oder analytische Psychotherapie bis 14",
+                          "columns": 3,
+                          "children": [
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Einzelbehandlung",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Gruppenbehandlung",
+                                  "scope": "col"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "im Regelfall"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "70 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "60 Sitzungen"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "in Ausnahmefällen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 80 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 30 Sitzungen."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "type": "item",
                       "label": "4.",
-                      "text": "tiefenpsychologisch fundierte oder analytische Psychotherapie von Personen, die das 14. Lebensjahr, aber noch nicht das 21. Lebensjahr vollendet haben,\ntiefenpsychologisch fundierte oder analytische Psychotherapie ab 14\nFall\nEinzelbehandlung\nGruppenbehandlung\nEinzelbehandlung\nGruppenbehandlung\nim Regelfall\n90 Sitzungen\n60 Sitzungen\nin Ausnahmefällen\nweitere 90 Sitzungen\nweitere 30 Sitzungen.",
+                      "text": "tiefenpsychologisch fundierte oder analytische Psychotherapie von Personen, die das 14. Lebensjahr, aber noch nicht das 21. Lebensjahr vollendet haben,",
                       "level": 0,
                       "numberingStyle": "decimal",
-                      "children": []
+                      "children": [
+                        {
+                          "type": "table",
+                          "title": "tiefenpsychologisch fundierte oder analytische Psychotherapie ab 14",
+                          "columns": 3,
+                          "children": [
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Einzelbehandlung",
+                                  "scope": "col"
+                                },
+                                {
+                                  "type": "tableHeaderCell",
+                                  "text": "Gruppenbehandlung",
+                                  "scope": "col"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "im Regelfall"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "90 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "60 Sitzungen"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "tableRow",
+                              "children": [
+                                {
+                                  "type": "tableCell",
+                                  "text": "in Ausnahmefällen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 90 Sitzungen"
+                                },
+                                {
+                                  "type": "tableCell",
+                                  "text": "weitere 30 Sitzungen."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "type": "paragraphText",
@@ -1475,6 +1721,7 @@
                     },
                     {
                       "type": "table",
+                      "title": "tiefenpsychologisch fundierte oder analytische Psychotherapie ab 14",
                       "columns": 3,
                       "children": [
                         {
@@ -1482,7 +1729,7 @@
                           "children": [
                             {
                               "type": "tableHeaderCell",
-                              "text": "Fall",
+                              "text": "",
                               "scope": "col"
                             },
                             {
@@ -1494,23 +1741,6 @@
                               "type": "tableHeaderCell",
                               "text": "Gruppenbehandlung",
                               "scope": "col"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "tableRow",
-                          "children": [
-                            {
-                              "type": "tableCell",
-                              "text": ""
-                            },
-                            {
-                              "type": "tableCell",
-                              "text": "Einzelbehandlung"
-                            },
-                            {
-                              "type": "tableCell",
-                              "text": "Gruppenbehandlung"
                             }
                           ]
                         },
@@ -1593,6 +1823,7 @@
                     },
                     {
                       "type": "table",
+                      "title": "Systemische Therapie",
                       "columns": 3,
                       "children": [
                         {
@@ -1612,23 +1843,6 @@
                               "type": "tableHeaderCell",
                               "text": "Gruppenbehandlung",
                               "scope": "col"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "tableRow",
-                          "children": [
-                            {
-                              "type": "tableCell",
-                              "text": ""
-                            },
-                            {
-                              "type": "tableCell",
-                              "text": "Einzelbehandlung"
-                            },
-                            {
-                              "type": "tableCell",
-                              "text": "Gruppenbehandlung"
                             }
                           ]
                         },
@@ -2266,10 +2480,106 @@
                         {
                           "type": "item",
                           "label": "c)",
-                          "text": "Maßschuhe, die nicht serienmäßig herstellbar sind, bei folgender Ausführung:\nMaßschuhe\nGliederung\nArt der Schuhe\nZeitraum\naa)\nStraßenschuhe: Erstausstattung zwei Paar; Ersatzbeschaffung\nfrühestens nach\nzwei Jahren,\nbb)\nHausschuhe: Erstausstattung ein Paar; Ersatzbeschaffung\nfrühestens nach\nzwei Jahren,\ncc)\nSportschuhe: Erstausstattung ein Paar; Ersatzbeschaffung\nfrühestens nach\nzwei Jahren\ndd)\nBadeschuhe: Erstausstattung ein Paar; Ersatzbeschaffung\nfrühestens nach\nvier Jahren.",
+                          "text": "Maßschuhe, die nicht serienmäßig herstellbar sind, bei folgender Ausführung:",
                           "level": 1,
                           "numberingStyle": "lower-latin",
-                          "children": []
+                          "children": [
+                            {
+                              "type": "table",
+                              "title": "Maßschuhe",
+                              "columns": 3,
+                              "children": [
+                                {
+                                  "type": "tableRow",
+                                  "children": [
+                                    {
+                                      "type": "tableHeaderCell",
+                                      "text": "Gliederung",
+                                      "scope": "col"
+                                    },
+                                    {
+                                      "type": "tableHeaderCell",
+                                      "text": "Art der Schuhe",
+                                      "scope": "col"
+                                    },
+                                    {
+                                      "type": "tableHeaderCell",
+                                      "text": "Zeitraum",
+                                      "scope": "col"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tableRow",
+                                  "children": [
+                                    {
+                                      "type": "tableCell",
+                                      "text": "aa)"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "Straßenschuhe: Erstausstattung zwei Paar; Ersatzbeschaffung\nfrühestens nach"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "zwei Jahren,"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tableRow",
+                                  "children": [
+                                    {
+                                      "type": "tableCell",
+                                      "text": "bb)"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "Hausschuhe: Erstausstattung ein Paar; Ersatzbeschaffung\nfrühestens nach"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "zwei Jahren,"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tableRow",
+                                  "children": [
+                                    {
+                                      "type": "tableCell",
+                                      "text": "cc)"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "Sportschuhe: Erstausstattung ein Paar; Ersatzbeschaffung\nfrühestens nach"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "zwei Jahren"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tableRow",
+                                  "children": [
+                                    {
+                                      "type": "tableCell",
+                                      "text": "dd)"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "Badeschuhe: Erstausstattung ein Paar; Ersatzbeschaffung\nfrühestens nach"
+                                    },
+                                    {
+                                      "type": "tableCell",
+                                      "text": "vier Jahren."
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     },
