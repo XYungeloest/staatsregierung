@@ -65,6 +65,7 @@ if (await exists(redirectsPath)) {
 const headersPath = resolve(root, '_headers');
 const headers = await readFile(headersPath, 'utf8');
 const buildCommit = headers.match(/X-Portal-Commit:\s*([0-9a-f]{40})/iu)?.[1];
+const contentSecurityPolicy = headers.match(/^\s*Content-Security-Policy:[ \t]*(.+)$/imu)?.[1];
 
 createServer(async (request, response) => {
   try {
@@ -97,6 +98,9 @@ createServer(async (request, response) => {
     const body = await readFile(finalPath);
     response.statusCode = filePath ? 200 : 404;
     response.setHeader('content-type', mimeTypes.get(extname(finalPath)) ?? 'application/octet-stream');
+    if (contentSecurityPolicy && extname(finalPath) === '.html') {
+      response.setHeader('content-security-policy', contentSecurityPolicy);
+    }
     if (buildCommit) response.setHeader('x-portal-commit', buildCommit);
     if (request.method === 'HEAD') response.end();
     else response.end(body);

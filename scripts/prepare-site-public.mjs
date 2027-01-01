@@ -4,6 +4,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLegacyLawRedirects } from '../apps/portal/src/config/legacy-routes.mjs';
+import { getLawSearchUrl } from '../packages/shared/src/lib/portal/routes.ts';
 
 const target = process.argv[2];
 if (target !== 'portal' && target !== 'law') {
@@ -34,6 +35,13 @@ if (target === 'portal') {
       return relative !== '/assets/recht' && !relative.startsWith('/assets/recht/');
     },
   });
+
+  // Nur im Staatsportal sendet die Rechtsbrücke ein Formular an die OstRecht-Suche.
+  const headersPath = resolve(outputRoot, '_headers');
+  const headers = await readFile(headersPath, 'utf8');
+  const formAction = "form-action 'self';";
+  if (!headers.includes(formAction)) throw new Error('Formularregel in public/_headers prüfen.');
+  await writeFile(headersPath, headers.replace(formAction, `form-action 'self' ${getLawSearchUrl()};`));
 
   // Die Einbringungsfassung ersetzt das Sammel-PDF und die bisherigen Arbeitspapiere.
   // Alte Direktlinks führen zum Verzeichnis, wenn kein deckungsgleiches Original vorliegt.
