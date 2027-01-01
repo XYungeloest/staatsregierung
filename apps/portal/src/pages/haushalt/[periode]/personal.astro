@@ -178,6 +178,7 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title={`${seitentitel} – ${ctx.periode.bezeichnung}`}
   description={`Personalausgaben, Planäquivalente, Versorgung und die erwartete Wirkung des Gesetzes zur Neuordnung des öffentlichen Dienstrechts im ${ctx.periode.bezeichnung} (${ctx.status.label}).`}
   breadcrumbs={ctx.breadcrumbs}
@@ -185,7 +186,6 @@ const exportMeta = { Periode: id, Datenstand: ctx.datenstand };
 >
   <SectionHero
     slot="hero"
-    eyebrow="Haushalt"
     title={seitentitel}
     lead={`Personalausgaben, Personalstruktur und Versorgung im ${ctx.periode.bezeichnung} sowie die erwartete Wirkung des Gesetzes zur Neuordnung des öffentlichen Dienstrechts.`}
     variant="budget"

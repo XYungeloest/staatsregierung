@@ -52,6 +52,7 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title={`Downloads – ${periode.bezeichnung}`}
   description={beschreibung}
   breadcrumbs={seite.breadcrumbs}
@@ -67,7 +68,6 @@ const zeilenText = (zeilen: number | undefined, format: string) =>
 >
   <SectionHero
     slot="hero"
-    eyebrow={periode.bezeichnung}
     title="Downloads"
     status={status.label}
     lead={`Haushaltsplan, Drucksachen und Tabellen des ${getPeriodenGenitiv(periode)} zum Herunterladen.`}

@@ -119,7 +119,7 @@ const applications = {
 };
 const application = topic?.application ? applications[topic.application] : undefined;
 const Background = application ? 'details' : 'div';
-const heading = focus ? 'Themendossier' : pageType === 'dossier' ? 'Reformdossier' : 'Politik & Vorhaben';
+const heading = focus ? 'Themendossier' : pageType === 'dossier' ? 'Reformdossier' : undefined;
 const dossierLinks = [
   ...modules.map((module) => ({ label: module.title, href: `#${module.id}` })),
   { label: 'Stand des Vorhabens', href: '#ueberblick' },
@@ -139,7 +139,7 @@ const dossierLinks = [
     description={topic.teaser}
     breadcrumbs={[
       { label: 'Startseite', href: getHomeUrl() },
-      { label: 'Politik & Vorhaben', href: getTopicsUrl() },
+      { label: 'Themen & Reformen', href: getTopicsUrl() },
       { label: topic.title },
     ]}
     scripts={['portal-modules']}
@@ -147,7 +147,7 @@ const dossierLinks = [
     <Breadcrumbs
       items={[
         { label: 'Startseite', href: getHomeUrl() },
-        { label: 'Politik & Vorhaben', href: getTopicsUrl() },
+        { label: 'Themen & Reformen', href: getTopicsUrl() },
         { label: topic.title },
       ]}
     />
@@ -264,7 +264,6 @@ const dossierLinks = [
 
     {faq.length > 0 ? <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="section-header">
-        <p class="eyebrow">Fragen und Antworten</p>
         <h2 id="faq-title">Häufige Fragen</h2>
       </div>
       <FaqAccordion items={faq} />
@@ -315,11 +314,11 @@ const dossierLinks = [
     description="Die angeforderte Themenseite konnte nicht geladen werden."
     breadcrumbs={[
       { label: 'Startseite', href: getHomeUrl() },
-      { label: 'Politik & Vorhaben', href: getTopicsUrl() },
+      { label: 'Themen & Reformen', href: getTopicsUrl() },
       { label: 'Nicht gefunden' },
     ]}
   >
-    <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Politik & Vorhaben', href: getTopicsUrl() }, { label: 'Nicht gefunden' }]} />
+    <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Themen & Reformen', href: getTopicsUrl() }, { label: 'Nicht gefunden' }]} />
     <section class="section">
       <div class="status-notice status-notice--warning">
         <h1>Themenseite nicht gefunden</h1>

@@ -7,29 +7,22 @@ import { getHomeUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/index.ts'
 
 const routes = (await buildPortalRouteInventory()).filter((route) => route.overview);
 const groups = groupRoutesBySection(routes);
-const total = routes.length;
 ---
 
 <BaseLayout
-  title="Übersicht"
+  title="Seitenübersicht"
   description="Alle Bereiche und Einstiegsseiten des Staatsportals, nach Bereichen geordnet."
 >
   <Breadcrumbs
     items={[
       { label: 'Startseite', href: getHomeUrl() },
       { label: 'Service', href: getServiceUrl() },
-      { label: 'Übersicht' },
+      { label: 'Seitenübersicht' },
     ]}
   />
 
   <section class="section page-header">
-    <p class="eyebrow">Service</p>
-    <h1>Übersicht</h1>
-    <p class="lead">
-      Diese Seite führt {total} Einstiegs- und Übersichtsseiten des Staatsportals, nach Bereichen
-      geordnet. Einzelne Mitteilungen, Reden, Termine, Themenseiten und Stellenangebote stehen in
-      den jeweiligen Bereichen.
-    </p>
+    <h1>Seitenübersicht</h1>
   </section>
 
   <SectionNavigation

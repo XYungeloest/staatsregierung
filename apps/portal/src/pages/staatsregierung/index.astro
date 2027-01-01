@@ -4,7 +4,7 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import GovernmentNavigation from '../../components/portal/GovernmentNavigation.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
-import { getCabinetUrl, getCoalitionUrl, getGovernmentMemberUrl, getGovernmentMembersUrl, getHomeUrl, getMinisterPresidentUrl, getPreviousCabinetsUrl, getFreestatePageUrl, getMinistryUrl, getSchoolSystemUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getCoalitionUrl, getGovernmentMemberUrl, getGovernmentMembersUrl, getHomeUrl, getMinisterPresidentUrl, getPreviousCabinetsUrl, getFreestatePageUrl, getMinistryUrl, getSchoolSystemUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { loadCabinetPageContent, loadCurrentGovernment, loadMinistries } from '@ostrecht/shared/lib/portal/content.ts';
 
 import { councilRoles, governmentDirectory } from '../../lib/government-directory.ts';
@@ -12,22 +12,41 @@ const [government, ministries, cabinetPage] = await Promise.all([loadCurrentGove
 const { groups, office } = await governmentDirectory(ministries);
 const school = ministries.find((m) => m.slug === 'bildung-und-sportliche-ertuechtigung');
 const example = groups.find((group) => group.agencies.some((agency) => agency === school));
-const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staat & Behörden' }];
+const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staatsrat & Behörden' }];
 ---
-<BaseLayout title="Staat & Behörden" description="Politische Leitung, Zusammensetzung und Aufgaben des Staatsrates." {breadcrumbs}>
+<BaseLayout title="Staatsrat & Behörden" description="Politische Leitung, Zusammensetzung und Aufgaben des Staatsrates." {breadcrumbs}>
   <Breadcrumbs items={breadcrumbs} />
-  <SectionHero eyebrow="Staat & Behörden" title={government.title} variant="government"
-    lead="Der Staatsrat ist die Regierung des Freistaates. Seine Mitglieder entscheiden gemeinsam über die Grundlinien der Politik. Jedes Mitglied verantwortet einen Geschäftsbereich. Die Fachbehörden in diesen Bereichen heißen Staatssekretariate."
-    actions={[{ label: 'Wer ist für mein Anliegen zuständig?', href: getCabinetUrl(), primary: true }]}
+  <SectionHero title={government.title} variant="government" density="tool"
     facts={[
       { label: 'Im Amt seit', value: siteConfig.date.formatLong(government.formedOn) },
       { label: 'Regierungssitz', value: government.seatOfGovernment },
       { label: 'Koalition', value: government.coalitionShort, href: getCoalitionUrl() },
     ]} />
   <GovernmentNavigation />
+  <section class="section" aria-labelledby="wer">
+    <div class="section-header">
+      <h2 id="wer" tabindex="-1">Wer leitet welches Ressort?</h2>
+      <p>{councilRoles.overview}</p>
+    </div>
+    <div class="card-grid card-grid--two" data-council>
+      {groups.map(({ leader, area, agencies }) => (
+        <article class="panel" id={leader.slug} tabindex="-1">
+          <h3>Geschäftsbereich {area}</h3>
+          <p>Porträt · <a class="inline-link" href={getGovernmentMemberUrl(leader.slug)}>{leader.name}</a></p>
+          <ul>{agencies.map((m) => <li><a class="inline-link" href={getMinistryUrl(m.slug)}>{m.kurzname}</a></li>)}</ul>
+        </article>
+      ))}
+    </div>
+    {office && <p>Das <a class="inline-link" href={getMinistryUrl(office.slug)}>{office.name}</a> untersteht dem Staatspräsidenten unmittelbar und gehört zu keinem Geschäftsbereich.</p>}
+    <nav class="link-list" aria-label="Besetzung und Vorgänger">
+      <a href={getGovernmentMembersUrl()}>Mitglieder im Porträt</a>
+      <a href={getPreviousCabinetsUrl()}>Frühere Staatsregierungen</a>
+    </nav>
+  </section>
   <div class="content-grid" data-visual-section="government-leadership-entrypoints">
     <section class="section">
       <div class="section-header"><h2>Wer entscheidet?</h2></div>
+      <p>{councilRoles.deputies}</p>
       {cabinetPage.politicalContext.map((paragraph) => <p>{paragraph}</p>)}
       <p>Der Staatspräsident leitet die Sitzungen und vertritt den Freistaat nach außen. Die Richtlinien, die er bestimmt, brauchen die Zustimmung des Staatsrates.</p>
       <p><a href={getFreestatePageUrl('staatsaufbau')}>Wie Parlament und Regierung zusammenwirken</a></p>
@@ -45,27 +64,12 @@ const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staa
       <p>Ein Staatssekretariat ist eine Behörde. <a href={`${getGovernmentMembersUrl()}#staatssekretaere`}>Staatssekretär:innen und ihre Aufgaben</a> finden Sie in der Personenübersicht.</p>
     </section>
   </div>
-  <section class="section" aria-labelledby="wer">
-    <div class="section-header">
-      <h2 id="wer" tabindex="-1">Wer gehört dem Staatsrat an?</h2>
-      <p>{councilRoles.overview}</p>
-      <p>{councilRoles.deputies}</p>
-      <p>Jedes der {groups.length} Mitglieder verantwortet einen Geschäftsbereich mit den zugeordneten Staatssekretariaten.
-        {example && ` So ist ${example.leader.name} ${example.title} und damit für die Schulpolitik verantwortlich.`}</p>
-    </div>
-    <div class="card-grid card-grid--two" data-council>
-      {groups.map(({ leader, area, agencies }) => (
-        <article class="panel" id={leader.slug} tabindex="-1">
-          <h3>Geschäftsbereich {area}</h3>
-          <p>Politische Leitung · <a class="inline-link" href={getGovernmentMemberUrl(leader.slug)}>{leader.name}</a></p>
-          <ul>{agencies.map((m) => <li><a class="inline-link" href={getMinistryUrl(m.slug)}>{m.kurzname}</a></li>)}</ul>
-        </article>
-      ))}
-    </div>
-    {office && <p>Das <a class="inline-link" href={getMinistryUrl(office.slug)}>{office.name}</a> untersteht dem Staatspräsidenten unmittelbar und gehört zu keinem Geschäftsbereich.</p>}
-    <nav class="link-list" aria-label="Besetzung und Vorgänger">
-      <a href={getGovernmentMembersUrl()}>Mitglieder und weitere Amtsträger:innen</a>
-      <a href={getPreviousCabinetsUrl()}>Frühere Staatsregierungen</a>
-    </nav>
-  </section>
 </BaseLayout>
+
+<style>
+  [data-council] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  [data-council] article { padding: 1rem; }
+  [data-council] h3 { margin: 0; font-size: var(--text-md); }
+  [data-council] p, [data-council] ul { margin-block: .5rem 0; }
+  [data-council] ul { padding-inline-start: 1.25rem; }
+</style>

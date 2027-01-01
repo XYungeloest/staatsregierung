@@ -8,7 +8,7 @@ import { jobStatus } from '@ostrecht/shared/lib/portal/dates.ts';
 const rollen = (await loadJobOffers()).filter((job) => job.links?.some((link) => link.href === campaignPath));
 const { result } = campaign;
 const { title, description } = campaignSummary(campaign);
-const breadcrumbs = [{ label: 'Startseite', href: '/' }, { label: 'Politik & Vorhaben', href: '/themen/' }, { label: 'Fresswürfel-Maskottchen' }];
+const breadcrumbs = [{ label: 'Startseite', href: '/' }, { label: 'Themen & Reformen', href: '/themen/' }, { label: 'Fresswürfel-Maskottchen' }];
 ---
 <BaseLayout {title} {description} {breadcrumbs}>
   <Breadcrumbs items={breadcrumbs} />

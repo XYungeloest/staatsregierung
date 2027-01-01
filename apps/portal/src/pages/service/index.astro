@@ -1,16 +1,14 @@
 ---
-import { housingUrl, housingTitle, housingSummary } from '../../lib/mieterschutz.ts';
+import { housingUrl, housingSummary } from '../../lib/mieterschutz.ts';
 import { creditsUrl } from '../../lib/photos.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
-import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
-import SectionNavigation from '../../components/portal/SectionNavigation.astro';
 import CardLight from '../../components/portal/CardLight.astro';
 import ServiceCard from '../../components/portal/ServiceCard.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import {
   getAccessibilityUrl,
-  getCabinetUrl, getGovernmentUrl,
+  getCabinetUrl, getGovernmentUrl, getTopicUrl,
   getCareerUrl,
   getContactUrl,
   getEasyLanguageUrl,
@@ -31,57 +29,25 @@ const authorityNumber = siteConfig.contact.authorityNumber;
 <BaseLayout title="Service" description="Kontakt, Karriere, Orientierung und barrierearme Serviceangebote des Regierungsportals.">
   <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Service' }]} />
 
-  <SectionHero
-    eyebrow="Service"
-    title="Service und Orientierung"
-    lead="Kontaktwege, Zuständigkeiten, Stellenangebote und barrierearme Zugänge zum Regierungsportal."
-    variant="service"
-    facts={[
-      { label: authorityNumber.label, value: authorityNumber.number },
-      offers.length
-        ? { label: 'Aktuelle Stellenangebote', value: String(offers.length), href: getCareerUrl() }
-        : { label: 'Karriere', value: 'Einblicke in die Arbeit', href: getCareerUrl() + '#einblicke' },
-    ]}
-    actions={[{ label: 'Kontakt und Zuständigkeit', href: getContactUrl(), primary: true }]}
-  />
-  <SectionNavigation
-    label="Servicebereiche"
-    variant="service"
-    items={[
-      { label: 'Kontakt & 115', href: '#kontakt' },
-      { label: 'Orientierung', href: '#orientierung' },
-      { label: 'Barrierearme Zugänge', href: '#zugaenge' },
-      { label: 'Rechtliche Hinweise', href: '#rechtliches' },
-    ]}
-  />
-
-  <section id="kontakt" class="section" aria-labelledby="kontakt-115">
-    <div class="section-header">
-      <h2 id="kontakt-115">Kontakt und Behördennummer {authorityNumber.number}</h2>
-      <p>Für allgemeine Fragen und die Suche nach der zuständigen Stelle.</p>
-    </div>
-    <ServiceCard
-      title="Kontakt zur Landesverwaltung"
-      body={authorityNumber.description}
-      href={getContactUrl()}
-      icon="phone"
-      emphasis={true}
-    />
-  </section>
-
+  <h1>Service</h1>
   <CardLight />
-  <section id="orientierung" class="section section-muted" aria-labelledby="service-orientierung">
-    <div class="section-header">
-      <h2 id="service-orientierung">Orientierung und Angebote</h2>
-    </div>
+  <section id="kontakt" aria-labelledby="kontakt-115">
+    <h2 class="visually-hidden" id="kontakt-115">Direkt zu</h2>
     <div class="service-entry-grid">
-      <ServiceCard light title="Behörde finden" body="Staatssekretariate und Büro des Staatspräsidenten mit Kontakt." href={getCabinetUrl()} icon="ministry" />
-      <ServiceCard light title={housingTitle} body={housingSummary} href={housingUrl} icon="topics" />
-      <ServiceCard light title="Kulturpass" body="Guthaben für 18-Jährige und Nachweise ohne Smartphone." href="/themen/kulturpass/" icon="topics" />
-      <ServiceCard light title="Wer entscheidet?" body="Mitglieder des Staatsrates und ihre Geschäftsbereiche." href={`${getGovernmentUrl()}#wer`} icon="government" />
-      <ServiceCard light title="Karriere" body="Einblicke in die Arbeit, Stellenangebote und Bewerbungsfristen." href={getCareerUrl()} icon="government" />
+      <ServiceCard light title="Behörde finden" body="Zuständige Stellen und ihre Kontaktdaten." href={getCabinetUrl()} icon="ministry" />
+      <ServiceCard light title="Kontakt" body="Bürgertelefon und Pressestelle" href={getContactUrl()} icon="contact"
+        links={[{ label: `${authorityNumber.label} ${authorityNumber.number}`, href: `${getContactUrl()}#${authorityNumber.anchor}` }]} />
+      <ServiceCard light title="Mieterschutz prüfen" body={housingSummary} href={housingUrl} icon="topics" />
+      <ServiceCard light title={offers.length ? 'Offene Stellen' : 'Karriere'} body={offers.length ? 'Anforderungen und Bewerbungsfristen' : 'Einblicke und Stellenarchiv'} href={getCareerUrl()} icon="government" />
+    </div>
+  </section>
+  <section id="orientierung" class="section" aria-labelledby="service-orientierung">
+    <h2 id="service-orientierung">Leistungen und Auskünfte</h2>
+    <div class="service-entry-grid">
+      <ServiceCard light title="Kulturpass" body="Guthaben für 18-Jährige und Nachweise ohne Smartphone." href={getTopicUrl('kulturpass')} icon="topics" />
+      <ServiceCard light title="Wer leitet welches Ressort?" body="Mitglieder des Staatsrates und ihre Geschäftsbereiche." href={`${getGovernmentUrl()}#wer`} icon="government" />
       <ServiceCard light title="Publikationen" body="Verkündungen, Presseformate und zentrale Veröffentlichungen." href={getPublicationsUrl()} icon="press" />
-      <ServiceCard light title="Hilfe und FAQ" body="Antworten zur Nutzung des Portals, zu Downloads und Kontaktwegen." href={getFaqUrl()} icon="topics" />
+      <ServiceCard light title="Häufige Fragen" body="Antworten zur Nutzung des Portals, zu Downloads und Kontaktwegen." href={getFaqUrl()} icon="topics" />
     </div>
   </section>
 

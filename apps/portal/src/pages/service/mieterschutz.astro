@@ -1,14 +1,16 @@
 ---
+import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import Topography from '../../components/portal/Topography.astro';
 import '../../scripts/line-marker.css';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
-import { getHomeUrl, getServiceUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getContactUrl, getHomeUrl, getMinistryUrl, getServiceUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
 import { housingUrl, housingTitle, housingSummary, municipalities, instruments } from '../../lib/mieterschutz.ts';
 import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 
+const { authorityNumber } = siteConfig.contact;
 const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Service', href: getServiceUrl() }, { label: housingTitle, href: housingUrl }];
 const edition = (number: number) => getPublicationUrl('ogvbl-2027-' + number);
 const topics = [['', 'Alle Instrumente'], ...instruments];
@@ -37,7 +39,7 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
     <Topography dark slot="terrain" />
   </SectionHero>
   <div class="introduction">
-    <p class="lead">{PORTAL_REFERENCE_DATE < '2027-03-01' ? 'Bis einschließlich 28. Februar 2027 gelten die bisherigen Mietgebiete. Die neuen Gebietsregeln beginnen erst am 1. März.' : 'Die Gebietsregeln zum 1. März 2027 haben unterschiedliche Laufzeiten.'} Prüfen Sie den Ort der Wohnung und den Zeitpunkt, auf den es bei Ihrem Vertrag ankommt.</p>
+    <p class="lead">{PORTAL_REFERENCE_DATE < '2027-03-01' ? 'Bis 28. Februar 2027 gelten die bisherigen Mietgebiete. Ab 1. März gelten die neuen Gebietsregeln.' : 'Die Gebietsregeln zum 1. März 2027 haben unterschiedliche Laufzeiten.'}</p>
   </div>
   <noscript><style is:inline>#auswahl { display: none !important; }</style></noscript>
   <div inert id="auswahl">
@@ -57,7 +59,7 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
       <label>Gemeinde<select id="ort"><option value="">Alle Gemeinden</option>{[...municipalities].sort((a,b) => a.name.localeCompare(b.name, 'de')).map(({ name,id }) => <option value={id}>{name}</option>)}</select></label>
       <div class="finding">
         <p role="status">Alle Gemeinden · Alle Instrumente</p>
-        <p data-intro>Wählen Sie ein Thema und eine Gemeinde. Für Regelungen nach dem Baugesetzbuch ist das Grundstück gesondert zu prüfen.</p>
+        <p data-intro>Für Regelungen nach dem Baugesetzbuch ist das Grundstück gesondert zu prüfen.</p>
         {instruments.map(([id]) => {
           const period = periods[id];
           return Array.isArray(period)
@@ -66,8 +68,10 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
             : <p data-period={id} hidden>{period}</p>;
         })}
         <p data-term hidden></p>
+        <p>Maßgeblich sind der Ort der Wohnung und der für Ihren Vertrag relevante Zeitpunkt. Ein fehlender Ortsnachweis schließt andere Schutzrechte nicht aus.</p>
         <a data-local href="#ortsverzeichnis">Zum Ortsverzeichnis</a>
         <a data-rules href="#regeln">Regeln und Zeiträume</a>
+        <a href="#hilfe">Zuständige Behörde und Hinweise</a>
       </div>
       <button type="button">Auswahl zurücksetzen</button>
     </div>
@@ -76,6 +80,8 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
     <p>Die Ortsliste gilt für die fünf Regelungen des Bürgerlichen Gesetzbuchs (BGB). Für Grundstücke nach dem Baugesetzbuch (BauGB) ist eine eigene Prüfung nötig. Ein fehlender Ortsnachweis schließt andere Schutzrechte nicht aus.</p>
     <nav aria-label="Mieterschutz"><a href="#orte">Gemeinden und Begründungen</a> · <a href="#regeln">Regeln und Zeiträume</a> · <a href="#hilfe">Wohin mit einem Hinweis?</a> · <a href="#planung">Kommunale Förderung</a></nav>
     <h2 id="ortsverzeichnis">Gemeinden und Begründungen</h2>
+    <button hidden type="button" aria-expanded="true" aria-controls="ortsliste">Ortsverzeichnis anzeigen</button>
+    <div id="ortsliste">
     <p>Die neuen Verordnungen beziehen sich auf die Gemeindegrenzen am 1. März 2027. Die früheren Texte verwenden teils kürzere Ortsnamen. Bei Grenzänderungen kommt es auf die Zuordnung im jeweiligen Zeitraum an.</p>
     <p>Die Links führen zu den örtlichen Gründen, Maßnahmen und Fristen. Die Sperrfrist betrifft ausschließlich erfasste Fälle nach § 577a BGB. Bei einer Auswahl nach dem BauGB gilt der gesonderte Gebietshinweis unter <a href="#regeln">Regeln und Zeiträume</a>.</p>
     <ul class="orte">
@@ -89,6 +95,7 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
       </li>)}
     </ul>
     <p>Die Ortswerte sind Modellannahmen vom 21. Dezember 2026. Verglichen werden der Mietanstieg mit dem Bundeswert, der Anteil der Haushalte mit mehr als 30 Prozent Belastung durch die Bruttokaltmiete und die Lücke nach erwartetem Neubau. Die Schätzungen unterliegen Unsicherheiten. Die örtlichen Ziele umfassen auch die Sicherung bestehender Wohnungen. <a href={edition(9) + '#gemeindeanlage'}>Methode und Datenstand</a></p>
+    </div>
   </section>
   <section class="section" id="regeln" aria-labelledby="geltung">
     <h2 id="geltung">Regeln und Zeiträume</h2>
@@ -124,7 +131,8 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
   </section>
   <section class="section" id="hilfe">
     <h2>Wohin mit einem Hinweis?</h2>
-    <p>Wenden Sie sich bei Verdacht auf eine Ordnungswidrigkeit formlos an die zuständige Behörde. Die <a href={getNormUrl('vwv-mieterschutz')}>VwV Mieterschutz ab 2. Januar 2027</a> bietet in Anlage 1 eine freiwillige Hilfe. Anlage 2 ist der Prüfbogen der Behörde. Die Behördennummer 115 hilft Ihnen, die passende Stelle zu finden.</p>
+    <p>Fragen zum Wohnraumschutz beantwortet das <a href={getMinistryUrl('wirtschaft-arbeitsmarkt-und-beschaeftigung')}>Staatssekretariat für Wirtschaft, Arbeit und Wohnungswirtschaft</a>.</p>
+    <p>Wenden Sie sich bei Verdacht auf eine Ordnungswidrigkeit formlos an die zuständige Behörde. Die <a href={getNormUrl('vwv-mieterschutz')}>VwV Mieterschutz ab 2. Januar 2027</a> bietet in Anlage 1 eine freiwillige Hilfe. Anlage 2 ist der Prüfbogen der Behörde. <a href={`${getContactUrl()}#${authorityNumber.anchor}`}>{authorityNumber.label} {authorityNumber.number} und Behördenfinder</a></p>
     <p>Verfolgen Sie zivilrechtliche Ansprüche und Fristen gesondert. Ein Bußgeldverfahren entscheidet nicht über Rückzahlungen. Zeigen Sie Wohnungsmängel der vermietenden Seite an. Bei Verdacht auf Zweckentfremdung wenden Sie sich an die Gemeinde. <a href={getPublicationUrl('stanzo-2027-11')}>StAnzO. 2027 Nr. 11</a></p>
   </section>
   <section class="section" id="planung">
@@ -183,5 +191,5 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
   .orte :is(a,span):not([hidden]) { display:block; padding-block:.3rem; }
   article { margin-block:1.75rem; }
   .section p { max-width:78ch; }
-  @media print { #auswahl { display:none; } .orte { display:block; columns:2; } .orte li, article { break-inside:avoid; } .orte [hidden], article[hidden] { display:block !important; } }
+  @media print { #auswahl { display:none; } .orte { display:block; columns:2; } .orte li, article { break-inside:avoid; } #orte button { display: none; } #ortsliste[hidden], .orte [hidden], article[hidden] { display:block !important; } }
 </style>

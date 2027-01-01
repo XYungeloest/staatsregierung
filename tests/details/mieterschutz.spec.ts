@@ -8,6 +8,11 @@ test('Mieterschutz hält Ortsziel, Thema und Verlauf über den Breitenwechsel zu
   const panel = page.locator('#auswahl');
   const town = panel.locator('#ort');
   const instrument = panel.locator('#instrument');
+  await expect(page.locator('.orte')).toBeHidden();
+  const toggle = page.locator('[aria-controls="ortsliste"]');
+  await toggle.click();
+  await expect(page.locator('.orte')).toBeVisible();
+  await toggle.click();
   await expect(town).toHaveValue('');
   await expect(instrument).toHaveValue('');
   const [id] = await town.selectOption({ index: 1 });

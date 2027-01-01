@@ -385,11 +385,7 @@ const weitereWege = [
 ];
 
 const heroFacts = [
-  ...perioden.map((entry) => {
-    const jahr = entry.jahre.find((item) => item.jahr === entry.bezugsjahr) ?? entry.jahre[0];
-    const zusatz = entry.statusTone === 'geltend' ? '' : ` (${entry.statusLabel})`;
-    return { label: `Ausgaben ${jahr.jahr}${zusatz}`, value: formatEuroCompact(jahr.ausgaben) };
-  }),
+  ...kopf.jahre.map(({ jahr, ausgaben }) => ({ label: `Ausgaben ${jahr}`, value: formatEuroCompact(ausgaben) })),
   { label: 'Einzelpläne', value: String(kopf.einzelplaene), countUp: true },
 ];
 
@@ -398,13 +394,11 @@ const weiterePerioden = perioden
   .filter((entry) => entry !== kopf)
   .map((entry) => ({ label: entry.kurzname, href: getBudgetPeriodUrl(entry.periode.id) }));
 
-const lead = perioden.length > 1
-  ? `Einnahmen, Ausgaben und Finanzierung des Ostdeutschen Freistaates: ${chronologisch.map((entry) => `${entry.periode.bezeichnung} (${entry.statusLabel})`).join(' und ')}.`
-  : `Einnahmen, Ausgaben und Finanzierung des Ostdeutschen Freistaates im ${kopf.periode.bezeichnung}.`;
 const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title="Haushalt"
   description="Der Haushalt des Ostdeutschen Freistaates: Haushaltsperioden mit Status, Eckwerte je Haushaltsjahr, Einnahmen, Ausgaben, Finanzierung und Schwerpunkte."
   breadcrumbs={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Haushalt' }]}
@@ -431,22 +425,20 @@ const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
   <SectionHero
     slot="hero"
     density="tool"
-    eyebrow="Haushaltsportal"
     title="Haushalt des Freistaates"
-    lead={lead}
     variant="budget"
     facts={heroFacts}
-    actions={[{ label: kopf.statusTone === 'geltend' ? `Geltender Haushalt ${formatPeriodenjahre(kopf.periode)}` : kopf.periode.bezeichnung, href: getBudgetPeriodUrl(kopf.periode.id), primary: true },
-      ...perioden.filter((entry) => entry.periode.id !== kopf.periode.id && entry.periode.status === 'verkuendet' && entry.periode.jahre[0] > kopf.periode.jahre[0])
-        .map((entry) => ({ label: entry.periode.bezeichnung, href: getBudgetPeriodUrl(entry.periode.id) }))]}
+    actions={[
+      { label: 'Einzelpläne', href: getBudgetPeriodPageUrl(kopf.periode.id, 'einzelplaene'), primary: true },
+      ...(kopf.gesamtplan ? [{ label: 'Haushaltssuche', href: getBudgetSearchUrl(kopf.periode.id) }] : []),
+      { label: 'Jahresvergleich', href: '#eckwerte-titel' },
+      { label: 'Downloads', href: kopf.gesamtplan ? getBudgetPeriodPageUrl(kopf.periode.id, 'downloads') : `${getBudgetPeriodUrl(kopf.periode.id)}daten.csv` },
+    ]}
   />
 
   <section class="section" id="perioden" aria-labelledby="perioden-titel">
     <div class="section-header">
       <h2 id="perioden-titel">Haushaltsperioden</h2>
-      {perioden.filter((entry) => entry.periode.freigabe.eingebrachtAm && entry.periode.freigabe.hinweis).map(({ periode }) => (
-        <p><strong>{periode.bezeichnung}</strong> · {periode.freigabe.hinweis}</p>
-      ))}
     </div>
     <ul class="hh-einstieg-perioden">
       {perioden.map((entry) => (
@@ -454,9 +446,12 @@ const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
           <article class="hh-einstieg-periode" aria-labelledby={`periode-${entry.periode.id}`} data-haushalt-periode-karte={entry.periode.id}>
             <header class="hh-einstieg-periode__kopf">
               <h3 id={`periode-${entry.periode.id}`}><a href={getBudgetPeriodUrl(entry.periode.id)}>{entry.periode.bezeichnung}</a></h3>
-              <StatusBadge tone={entry.statusTone} label={entry.statusLabel} />
+              {entry !== kopf && <StatusBadge tone={entry.statusTone} label={entry.statusLabel} />}
             </header>
-            <p class="hh-einstieg-periode__text">{entry.statusText}</p>
+            {entry !== kopf && <p class="hh-einstieg-periode__text">{entry.statusText}</p>}
+            {entry.periode.freigabe.eingebrachtAm && entry.periode.freigabe.hinweis && (
+              <p class="hh-einstieg-periode__text">{entry.periode.freigabe.hinweis}</p>
+            )}
             {entry.nachtrag ? (
               <p class="hh-einstieg-periode__text" data-haushalt-nachtrag>
                 <StatusBadge tone={entry.nachtrag.tone} label={entry.nachtrag.label} /> {entry.nachtrag.text}
@@ -483,7 +478,7 @@ const strukturHinweis = periodenvergleiche[0]?.vergleich.hinweis;
     </ul>
 
     <div class="hh-einstieg-eckwerte" data-visual-section="budget-table">
-      <h3 id="eckwerte-titel">Eckwerte nach Haushaltsjahren</h3>
+      <h3 id="eckwerte-titel" tabindex="-1">Eckwerte nach Haushaltsjahren</h3>
       <DataTableFrame
         id="eckwerte"
         label="Eckwerte nach Haushaltsjahren"

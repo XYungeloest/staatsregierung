@@ -82,6 +82,7 @@ const breadcrumbs = getPeriodenBrotkrume(periode, [{ label: 'Suche' }]);
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title={`Haushaltssuche – ${periodLabel}`}
   description={`Suche im ${periodLabel} nach Vorhaben, Einrichtungen, Zweckbestimmungen sowie Einzelplan-, Kapitel- und Titelnummern.`}
   breadcrumbs={breadcrumbs}
@@ -98,7 +99,6 @@ const breadcrumbs = getPeriodenBrotkrume(periode, [{ label: 'Suche' }]);
 >
   <SectionHero
     slot="hero"
-    eyebrow="Haushalt"
     title="Haushaltssuche"
     lead={`Finden Sie im ${periodLabel} Vorhaben, Einrichtungen und einzelne Ansätze – mit Alltagsbegriffen oder mit der Nummer von Einzelplan, Kapitel, Titel, Gruppe und Funktion.`}
     variant="budget"

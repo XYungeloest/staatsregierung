@@ -9,6 +9,16 @@ const rules = panel.querySelector<HTMLAnchorElement>('[data-rules]')!;
 const term = panel.querySelector<HTMLElement>('[data-term]')!;
 const mark = lineMarker(panel.querySelector<HTMLElement>('.line-track')!);
 const rows = new Map(Array.from(document.querySelectorAll<HTMLElement>('.orte li'), row => [row.id, row]));
+const directory = document.getElementById('ortsliste')!;
+const toggle = document.querySelector<HTMLButtonElement>('[aria-controls="ortsliste"]')!;
+function showDirectory(open: boolean) {
+  directory.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? 'Ortsverzeichnis schließen' : 'Ortsverzeichnis anzeigen';
+}
+toggle.addEventListener('click', () => showDirectory(Boolean(directory.hidden)));
+showDirectory(false);
+
 const sections = new Map(Array.from(document.querySelectorAll<HTMLElement>('#regeln article'), item => [item.id, item]));
 const planning = (key: string) => ['erhaltung', 'bauland', 'eigentum'].includes(key);
 
@@ -25,6 +35,8 @@ function render(confirm = false) {
   if (status.textContent !== message) status.textContent = message;
   panel.querySelector<HTMLElement>('[data-intro]')!.hidden = !!key;
   for (const p of panel.querySelectorAll<HTMLElement>('[data-period]')) p.hidden = p.dataset.period !== key;
+  toggle.hidden = planning(key);
+  if (planning(key) || row) showDirectory(Boolean(row && !planning(key)));
   for (const item of rows.values()) {
     item.hidden = planning(key) || (!!row && row !== item);
     for (const detail of item.querySelectorAll<HTMLElement>('[data-for]')) {
@@ -60,6 +72,7 @@ function restore() {
   let id = params.get('ort') ?? '';
   // Ein direkt adressierter Ort oder Abschnitt hat Vorrang vor widersprechenden Filtern.
   if (sections.has(hash) && key) key = hash;
+  if (['orte', 'ortsverzeichnis', 'ortsliste'].includes(hash) && planning(key)) key = '';
   if (rows.has(hash)) {
     if (id) id = hash;
     if (planning(key)) key = '';
@@ -67,9 +80,13 @@ function restore() {
   topic.value = sections.has(key) ? key : '';
   place.value = rows.has(id) ? id : '';
   const target = rows.get(hash) ?? sections.get(hash);
-  const reveal = target?.hidden;
+  const reveal = target && (target.hidden || (rows.has(hash) && directory.hidden));
   render();
-  if (reveal) target.scrollIntoView();
+  if (rows.has(hash) || ['orte', 'ortsverzeichnis', 'ortsliste'].includes(hash)) showDirectory(true);
+  if (reveal) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  }
 }
 
 panel.addEventListener('change', event => {

@@ -247,6 +247,7 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title={`Rücklagen, Fonds und Landesunternehmen – ${periode.bezeichnung}`}
   description={`Allgemeine Rücklage, Liquiditätsrücklage, Zweckrücklagen, Sondervermögen, Versorgungsfonds und Wirtschaftspläne der Landesunternehmen im ${periode.bezeichnung} (${status.label}).`}
   breadcrumbs={seite.breadcrumbs}
@@ -262,7 +263,6 @@ const exportMeta = { Periode: id, Status: status.label, Datenversion: seite.date
 >
   <SectionHero
     slot="hero"
-    eyebrow={periode.bezeichnung}
     title="Rücklagen, Fonds und Landesunternehmen"
     status={status.label}
     lead={`Rücklagen, Zweckrücklagen, Sondervermögen und Versorgungsfonds mit ihrem Bezug zum Kernhaushalt sowie die Wirtschaftspläne der Landesunternehmen für ${jahrePaar}.`}

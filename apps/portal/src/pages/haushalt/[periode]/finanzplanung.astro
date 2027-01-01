@@ -143,6 +143,7 @@ const tabellen = [
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title={`Finanzplanung – ${periode.bezeichnung}`}
   description={`Finanzplanung ${erstesJahr} bis ${letztesJahr} zum ${periode.bezeichnung} (${ctx.status.label}): Einnahmen, Ausgaben, Zinsen, Schuldenstand und Rücklagen; Jahre nach ${letztesHaushaltsjahr} sind nicht bewilligt.`}
   breadcrumbs={ctx.breadcrumbs('Finanzplanung')}
@@ -150,9 +151,7 @@ const tabellen = [
 >
   <SectionHero
     slot="hero"
-    eyebrow={periode.bezeichnung}
     title="Finanzplanung"
-    status={ctx.status.label}
     lead={`Mittelfristige Entwicklung von Einnahmen, Ausgaben, Zinsen, Schuldenstand und Rücklagen von ${erstesJahr} bis ${letztesJahr}.`}
     variant="budget"
   />

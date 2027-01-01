@@ -1,24 +1,23 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
-import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import GovernmentNavigation from '../../../components/portal/GovernmentNavigation.astro';
 import MinistryDirectory from '../../../components/portal/MinistryDirectory.astro';
 import { getPreviousCabinetsUrl, getGovernmentMembersUrl, getGovernmentUrl, getHomeUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { loadCabinetPageContent, loadMinistries } from '@ostrecht/shared/lib/portal/content.ts';
 
 const [ministries, cabinetPage] = await Promise.all([loadMinistries(), loadCabinetPageContent()]);
-const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staat & Behörden', href: getGovernmentUrl() }, { label: 'Behörde finden' }];
+const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staatsrat & Behörden', href: getGovernmentUrl() }, { label: 'Behörde finden' }];
 ---
-<BaseLayout title="Behörde finden" description={cabinetPage.lead} {breadcrumbs}>
+<BaseLayout mainWidth="wide" title="Behörde finden" description={cabinetPage.lead} {breadcrumbs}>
   <Breadcrumbs items={breadcrumbs} />
-  <SectionHero eyebrow="Staat & Behörden" title="Behörde finden" lead={cabinetPage.lead} variant="government" density="tool" />
-  <GovernmentNavigation />
+  <h1>Behörde finden</h1>
   <section id="ministerien" tabindex="-1" class="section" data-visual-section="cabinet-ministry-directory">
-    <div class="section-header"><h2>Wer ist für mein Anliegen zuständig?</h2></div>
+    <h2 class="visually-hidden">Anliegen nach Fachgebiet</h2>
     <MinistryDirectory ministries={ministries} />
   </section>
+  <GovernmentNavigation />
   <p>{cabinetPage.organisation} <a class="inline-link" href={`${getGovernmentUrl()}#wer`}>Politische Verantwortung im Staatsrat</a></p>
   <p id="kabinett-chronologie"><a class="inline-link" href={`${getPreviousCabinetsUrl()}#kabinett-chronologie`}>Chronologie der Staatsregierungen</a></p>
-  <p class="section-link-row"><a href={getGovernmentMembersUrl()}>Mitglieder und Personenprofile</a></p>
+  <p class="section-link-row"><a href={getGovernmentMembersUrl()}>Mitglieder im Porträt</a></p>
 </BaseLayout>

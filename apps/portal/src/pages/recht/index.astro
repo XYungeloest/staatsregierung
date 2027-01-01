@@ -16,9 +16,9 @@ import {
 
 const researchEntrances = [
   {
-    title: 'Geltendes Recht',
+    title: 'OstRecht',
     text: 'Gesetze, Verordnungen und Verwaltungsvorschriften mit ihrem dokumentierten Rechtsstand aufrufen.',
-    href: getSearchUrl(),
+    href: getLawPortalUrl(),
   },
   {
     title: 'Verfassung',
@@ -44,13 +44,13 @@ const researchEntrances = [
   <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Recht und Gesetzgebung' }]} />
 
   <SectionHero
-    eyebrow="Staatsportal"
     title="Recht und Gesetzgebung"
     lead="OstRecht ist das eigenständige Rechtsportal des Ostdeutschen Freistaates. Dort finden Sie geltende und historische Fassungen, Fundstellen und Verkündungen."
     variant="law"
   >
     <div class="section-hero__actions">
-      <a class="button-link" href={getLawPortalUrl()}>Zum Rechtsportal</a>
+      <a class="button-link" href={getSearchUrl()}>Vorschrift suchen</a>
+      <a class="button-link button-link--secondary" href={getPublicationsUrl()}>Verkündungen ansehen</a>
     </div>
   </SectionHero>
 
@@ -73,7 +73,6 @@ const researchEntrances = [
   <section class="section section-muted">
     <div class="section-header">
       <h2>Rechtsrecherche</h2>
-      <p>Direkte Wege zu den wichtigsten rechtlichen Veröffentlichungen.</p>
     </div>
     <ul class="law-entry-list">
       {researchEntrances.map((entry) => (

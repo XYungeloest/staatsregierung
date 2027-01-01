@@ -628,6 +628,7 @@
 }
 
 .hh-gruppen__serien {
+  container-type: inline-size;
   gap: var(--space-1);
 }
 
@@ -637,6 +638,12 @@
   gap: var(--space-3);
   align-items: center;
   max-width: none;
+}
+
+/* Der Zahlenwert bleibt auch dann vollständig, wenn neben dem Jahr kein Balken mehr Platz hat. */
+@container (max-width: 18rem) {
+  .hh-gruppen__zeile { grid-template-columns: minmax(0, 1fr); }
+  .hh-gruppen__zeile .hh-balken__wert { justify-content: flex-start; }
 }
 
 .hh-gruppen__serie {
@@ -985,6 +992,7 @@
 
 .hh-tabelle {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   min-width: 0;
   margin: var(--space-5) 0 0;

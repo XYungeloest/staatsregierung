@@ -199,9 +199,7 @@ wege.push({ title: 'Haushaltssuche', text: 'Titel, Kapitel, Einzelpläne und Vor
 >
   <SectionHero
     slot="hero"
-    eyebrow="Haushalt"
     title={periode.bezeichnung}
-    status={ctx.status.label}
     lead={`Einnahmen, Ausgaben und Schwerpunkte des Freistaates für die Haushaltsjahre ${jahresText}.`}
     variant="budget"
     facts={jahre.map((jahr) => ({ label: `Haushaltsvolumen ${jahr}`, value: formatEuroRounded(block(jahr).haushaltsvolumen.betrag) }))}

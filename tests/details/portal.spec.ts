@@ -54,9 +54,9 @@ test('Rechtsbrücke trennt OstRecht-Recherche von Gesetzgebung im Staatsportal',
   const main = page.locator('#main-content');
   await expect(main.getByRole('heading', { name: 'Rechtsrecherche' })).toBeVisible();
   await expect(main.getByRole('heading', { name: 'Gesetzgebung und geltendes Recht' })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'Geltendes Recht', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/suche/');
+  await expect(main.getByRole('link', { name: 'Vorschrift suchen', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/suche/');
   await expect(main.getByRole('link', { name: 'Verfassung', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/norm/staatsverfassung-des-freistaates-ostdeutschland/');
-  await expect(main.getByRole('link', { name: 'Verkündungen', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/verkuendungen/');
+  await expect(main.getByRole('link', { name: 'Verkündungen ansehen', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/verkuendungen/');
   await expect(main.locator('form[role="search"]')).toHaveAttribute('action', 'https://recht.freistaat-ostdeutschland.de/suche/');
 });
 
@@ -114,8 +114,9 @@ for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 
     }
     await query.fill('zzzz-kein-stellenangebot');
     await check(0);
-    await query.fill('');
-    for (const field of await selects.all()) await field.selectOption('');
+    await page.locator('#career-filter button[type=reset]').click();
+    await expect(query).toHaveValue('');
+    for (const field of await selects.all()) await expect(field).toHaveValue('');
     await check(total);
     await open();
     await page.goBack();
@@ -205,7 +206,7 @@ test('Regierung, Fachbehörden und unmittelbar unterstelltes Büro bleiben unter
   const areas = await council.locator('article').evaluateAll((cards) =>
     cards.map((card) => '/staatsregierung/#' + card.id).sort());
   await page.goto('/staatsregierung/kabinett/#ministerien');
-  const navigation = page.getByRole('navigation', { name: 'Staat & Behörden', exact: true });
+  const navigation = page.getByRole('navigation', { name: 'Staatsrat & Behörden', exact: true });
   await expect(navigation).toBeVisible();
   await expect(navigation.getByRole('link', { name: 'Behörde finden', exact: true })).toHaveAttribute('aria-current', 'page');
   const directory = page.locator('[data-ministry-directory]');

@@ -30,13 +30,11 @@ const focusTopics = topics.filter((topic) => topic.pageType === 'dossier').map((
 const topicGroups = groupTopicsByCluster(topics);
 ---
 
-<BaseLayout title="Politik & Vorhaben" description="Aktuelle Vorhaben, Reformdossiers und alle Themen des Ostdeutschen Freistaates mit dem Stand der Vorhaben und den zuständigen Ressorts.">
-  <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Politik & Vorhaben' }]} />
+<BaseLayout title="Themen & Reformen" description="Aktuelle Vorhaben, Reformdossiers und alle Themen des Ostdeutschen Freistaates mit dem Stand der Vorhaben und den zuständigen Ressorts.">
+  <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Themen & Reformen' }]} />
 
   <SectionHero
-    eyebrow="Politik & Vorhaben"
-    title="Themen und Reformvorhaben"
-    lead="Beschlüsse, geltende Regelungen und die nächsten Schritte der politischen Vorhaben."
+    title="Themen & Reformen"
     variant="topics"
   />
 
@@ -44,22 +42,44 @@ const topicGroups = groupTopicsByCluster(topics);
     label="Themenübersicht"
     variant="topics"
     items={[
-      { label: 'Aktuell', href: '#aktuell' },
-      { label: 'Häufige Fragen', href: '#schwerpunkte' },
       { label: 'Alle Themen', href: '#alle-themen' },
-      { label: '15-Punkte-Plan', href: getActionPlanUrl() },
-      { label: 'Koalition', href: getCoalitionUrl() },
-      { label: 'Gebietssuche', href: `${getKreisreformUrl()}#bezirk-suche` },
+      { label: 'Aktuelle Vorhaben', href: '#aktuell' },
+      { label: 'Häufige Fragen', href: '#schwerpunkte' },
+      { label: 'Politische Grundlagen', href: '#grundlagen' },
+      { label: 'Kreis und Bezirk finden', href: `${getKreisreformUrl()}#bezirk-suche` },
       { label: 'OstRecht', href: getLawHomeUrl() },
     ]}
   />
 
+  <section id="alle-themen" class="section topics-directory" aria-labelledby="topics-directory-title">
+    <div class="section-header">
+      <h2 id="topics-directory-title">Alle Themen nach Fachgebiet</h2>
+    </div>
+    <nav class="topic-cluster-navigation" aria-label="Direkt zu einem Themenbereich">
+      <ul>
+        {topicGroups.map((group) => <li><a href={`#cluster-${group.id}`}>{group.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="topic-cluster-list">
+      {topicGroups.map((group) => (
+        <section id={`cluster-${group.id}`} class="topic-cluster" aria-labelledby={`cluster-${group.id}-title`}>
+          <div class="topic-cluster__heading">
+            <h3 id={`cluster-${group.id}-title`}>{group.label}</h3>
+            <span>{group.topics.length} {group.topics.length === 1 ? 'Thema' : 'Themen'}</span>
+          </div>
+          <div class="card-grid card-grid--two">
+            {group.topics.map((topic) => (
+              <TopicCard topic={topic} ministryName={ministryLookup.get(topic.federfuehrendesRessort)?.kurzname} variant="compact" headingLevel={4} anchorId={`thema-${topic.slug}`} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
   {currentTopics.length > 0 ? <section id="aktuell" class="section topics-current" aria-labelledby="topics-current-title" data-visual-section="topics-current">
     <div class="section-header topics-heading-row">
       <div>
-        <p class="eyebrow">Aktuell</p>
-        <h2 id="topics-current-title">Was jetzt wichtig ist</h2>
-
+        <h2 id="topics-current-title">Aktuelle Vorhaben</h2>
       </div>
       <p class="topics-reference-date">{siteConfig.vocabulary.portalContentAsOf} <time datetime={PORTAL_REFERENCE_DATE}>{siteConfig.date.formatLong(PORTAL_REFERENCE_DATE)}</time></p>
     </div>
@@ -95,31 +115,11 @@ const topicGroups = groupTopicsByCluster(topics);
     </ul>
   </section>
 
-  <section id="alle-themen" class="section topics-directory" aria-labelledby="topics-directory-title">
-    <div class="section-header">
-      <p class="eyebrow">Vollständige Übersicht</p>
-      <h2 id="topics-directory-title">Alle Themen nach Fachgebiet</h2>
-
-    </div>
-    <nav class="topic-cluster-navigation" aria-label="Direkt zu einem Themenbereich">
-      <ul>
-        {topicGroups.map((group) => <li><a href={`#cluster-${group.id}`}>{group.label}</a></li>)}
-      </ul>
-    </nav>
-    <div class="topic-cluster-list">
-      {topicGroups.map((group) => (
-        <section id={`cluster-${group.id}`} class="topic-cluster" aria-labelledby={`cluster-${group.id}-title`}>
-          <div class="topic-cluster__heading">
-            <h3 id={`cluster-${group.id}-title`}>{group.label}</h3>
-            <span>{group.topics.length} {group.topics.length === 1 ? 'Thema' : 'Themen'}</span>
-          </div>
-          <div class="card-grid card-grid--two">
-            {group.topics.map((topic) => (
-              <TopicCard topic={topic} ministryName={ministryLookup.get(topic.federfuehrendesRessort)?.kurzname} variant="compact" headingLevel={4} anchorId={`thema-${topic.slug}`} />
-            ))}
-          </div>
-        </section>
-      ))}
+  <section class="section" id="grundlagen">
+    <h2>Politische Grundlagen</h2>
+    <div class="link-list">
+      <a href={getCoalitionUrl()}>Koalition</a>
+      <a href={getActionPlanUrl()}>15-Punkte-Plan</a>
     </div>
   </section>
   <p id="campaign-heading" class="section-link-row"><a href={campaignPath}>{campaignSummary(campaign).title}</a></p>
