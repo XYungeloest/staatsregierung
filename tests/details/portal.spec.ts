@@ -49,15 +49,28 @@ test('alte Rechtspfade führen ohne Kette permanent zur funktional gleichen OstR
   }
 });
 
-test('Rechtsbrücke trennt OstRecht-Recherche von Gesetzgebung im Staatsportal', async ({ page }) => {
+test('Rechtsbrücke führt mit einer Suche und eindeutigen Direktlinks zu OstRecht', async ({ page }) => {
   await page.goto('/recht/');
   const main = page.locator('#main-content');
-  await expect(main.getByRole('heading', { name: 'Rechtsrecherche' })).toBeVisible();
-  await expect(main.getByRole('heading', { name: 'Gesetzgebung und geltendes Recht' })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'Geltendes Recht', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/suche/');
-  await expect(main.getByRole('link', { name: 'Verfassung', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/norm/staatsverfassung-des-freistaates-ostdeutschland/');
-  await expect(main.getByRole('link', { name: 'Verkündungen', exact: true })).toHaveAttribute('href', 'https://recht.freistaat-ostdeutschland.de/verkuendungen/');
-  await expect(main.locator('form[role="search"]')).toHaveAttribute('action', 'https://recht.freistaat-ostdeutschland.de/suche/');
+  const law = 'https://recht.freistaat-ostdeutschland.de';
+  await expect(main.getByRole('heading', { level: 1, name: 'Recht und Gesetzgebung' })).toBeVisible();
+  await expect(main.locator('#law-bridge-orientation-title')).toBeVisible();
+  for (const [name, path] of [
+    ['OstRecht', '/'],
+    ['Verfassung', '/norm/staatsverfassung-des-freistaates-ostdeutschland/'],
+    ['Verkündungen', '/verkuendungen/'],
+  ]) {
+    await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute('href', law + path);
+    await expect(main.locator(`a[href="${law + path}"]`)).toHaveCount(1);
+  }
+  const form = main.getByRole('search');
+  await expect(form).toHaveAttribute('action', law + '/suche/');
+  await expect(main.locator(`a[href="${law}/suche/"]`)).toHaveCount(0);
+  await page.route(law + '/**', route => route.fulfill({ contentType: 'text/html', body: '' }));
+  const q = '§ 4 Rücklagen';
+  await form.getByRole('searchbox', { name: 'Titel, Abkürzung oder Fundstelle' }).fill(q);
+  await form.getByRole('button', { name: 'In OstRecht suchen' }).click();
+  await expect(page).toHaveURL(law + '/suche/?' + new URLSearchParams({ q }));
 });
 
 test('Kontaktwegweiser behält den Fokus bei der Themenwahl', async ({ page }) => {
@@ -114,8 +127,9 @@ for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 
     }
     await query.fill('zzzz-kein-stellenangebot');
     await check(0);
-    await query.fill('');
-    for (const field of await selects.all()) await field.selectOption('');
+    await page.locator('#career-filter button[type=reset]').click();
+    await expect(query).toHaveValue('');
+    for (const field of await selects.all()) await expect(field).toHaveValue('');
     await check(total);
     await open();
     await page.goBack();
@@ -205,7 +219,7 @@ test('Regierung, Fachbehörden und unmittelbar unterstelltes Büro bleiben unter
   const areas = await council.locator('article').evaluateAll((cards) =>
     cards.map((card) => '/staatsregierung/#' + card.id).sort());
   await page.goto('/staatsregierung/kabinett/#ministerien');
-  const navigation = page.getByRole('navigation', { name: 'Staat & Behörden', exact: true });
+  const navigation = page.getByRole('navigation', { name: 'Staatsrat & Behörden', exact: true });
   await expect(navigation).toBeVisible();
   await expect(navigation.getByRole('link', { name: 'Behörde finden', exact: true })).toHaveAttribute('aria-current', 'page');
   const directory = page.locator('[data-ministry-directory]');

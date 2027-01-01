@@ -119,6 +119,7 @@ const abschnitte = [
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title={`${seitentitel} – ${ctx.periode.bezeichnung}`}
   description={`Finanzierungsstruktur, Finanzierungsmaßnahmen, Kredite, Schuldenstand und Verpflichtungsermächtigungen im ${ctx.periode.bezeichnung} (${ctx.status.label}).`}
   breadcrumbs={ctx.breadcrumbs}
@@ -126,7 +127,6 @@ const abschnitte = [
 >
   <SectionHero
     slot="hero"
-    eyebrow="Haushalt"
     title={seitentitel}
     lead={`Woraus sich der ${ctx.periode.bezeichnung} finanziert, welche Finanzierungsmaßnahmen der Haushaltsplan enthält und wie sich Kredite, Zinsen und Schuldenstand bis zum Ende der Finanzplanung entwickeln.`}
     variant="budget"

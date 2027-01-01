@@ -1212,25 +1212,20 @@
 
 .law-entry-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  margin: var(--space-4-plus) 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-block: 1px solid var(--color-border);
 }
 
 .law-entry-list li {
   min-width: 0;
-  padding: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  padding-block-start: var(--space-3);
+  border-top: 1px solid var(--color-border);
 }
 
-.law-entry-list li:nth-child(odd) {
-  border-right: 1px solid var(--color-border);
-}
-
-.law-entry-list h3,
+.law-entry-list h2,
 .law-entry-list p {
   margin: 0;
 }
@@ -1259,11 +1254,11 @@
   margin-top: var(--space-2);
 }
 
-.law-entry-list h3 {
+.law-entry-list h2 {
   font-size: var(--text-base-plus);
 }
 
-.law-entry-list h3 a {
+.law-entry-list h2 a {
   color: var(--color-heading);
   text-underline-offset: 0.18em;
 }
@@ -1385,14 +1380,6 @@
 
   .topic-overview-list {
     grid-template-columns: 1fr;
-  }
-
-  .law-entry-list {
-    grid-template-columns: 1fr;
-  }
-
-  .law-entry-list li:nth-child(odd) {
-    border-right: 0;
   }
 
   .topic-overview-list > div:nth-child(odd) {

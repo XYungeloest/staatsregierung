@@ -16,12 +16,12 @@ const isCompact = variant === 'compact';
   <div class="job-card__body">
     {jobStatus(offer) === 'expired' && <p class="eyebrow">Archiv · Bewerbungsfrist abgelaufen</p>}
     <h3><a class="inline-link" href={getJobUrl(offer.slug)}>{offer.title}</a></h3>
-    <p>{offer.teaser}</p>
-    <p class="detail-line">{offer.arbeitgeber ?? offer.ressort}</p>
     <p class="job-card__meta">
       {offer.standort} · {offer.employmentType} · Bewerbungsfrist{' '}
       <time datetime={offer.applicationDeadline}>{siteConfig.date.formatLong(offer.applicationDeadline)}</time>
     </p>
     {isToday(offer.applicationDeadline) ? <p class="tag">Bewerbungsfrist endet heute</p> : null}
+    <p>{offer.teaser}</p>
+    <p class="detail-line">{offer.arbeitgeber ?? offer.ressort}</p>
   </div>
 </article>

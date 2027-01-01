@@ -40,7 +40,7 @@ interface HeroImage {
 }
 
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead?: string;
   variant?: Variant;
@@ -79,7 +79,7 @@ const primaryActionIndex = actions.findIndex((action) => action.primary);
   <slot name="terrain" />
   <div class="section-hero__inner">
     <div class="section-hero__copy">
-      <p class="eyebrow">{eyebrow}</p>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       {status ? <p class="section-hero__status">{status}</p> : null}
       <h1 class:list={[titleSize === 'long' && 'section-hero__title--long']}>{title}</h1>
       {lead ? <p class="lead">{lead}</p> : null}

@@ -17,23 +17,15 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
 <BaseLayout title="Karriere" description="Karriere, Arbeitsfelder und aktuelle Stellenangebote des Staatsrates des Ostdeutschen Freistaates." scripts={['portal-modules']}>
   <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Service', href: getServiceUrl() }, { label: 'Karriere' }]} />
 
-  <section class="section page-header">
-    <p class="eyebrow">Karriere</p>
-    <h1>Arbeiten für den Freistaat</h1>
-    <p class="lead">Wie weit ist es vom Zug zum Bus? Wo verläuft die Gemeindegrenze? Lernen Sie die Arbeit in der Landesverwaltung kennen.</p>
+  <section id="stellenangebote" tabindex="-1" class="vacancies">
+    <h1>Stellenangebote</h1>
+    {offers.length === 0 && <p class="search-feedback">Derzeit gibt es keine Stellenangebote mit offener Bewerbungsfrist.</p>}
     <p><a class="inline-link" href="#einblicke">Einblicke in die Arbeit</a> · <a class="inline-link" href={getTopicUrl('staatsreform-und-verfassung') + '#oeffentlicher-dienst'}>Laufbahn und Vorbereitungsdienst</a>
       {expired.length > 0 && <> · <a class="inline-link" href="#stellenarchiv">Stellenarchiv ({expired.length})</a></>}
     </p>
-    {expired.length > 0 && <p class="detail-line">Aus dem Archiv · <q>{expired[0].teaser}</q></p>}
-  </section>
-
-  <section class="section">
-    <div class="section-header">
-      <h2>Aktuelle Stellenangebote</h2>
-      {offers.length > 0 && <p>Wählen Sie einen Dienstort oder suchen Sie nach einer Aufgabe.</p>}
-    </div>
-    {offers.length > 0 ? (
+    {offers.length > 0 && (
       <Fragment>
+        <h2 class="visually-hidden">Aktuelle Stellenangebote</h2>
         <form class="filter-bar" id="career-filter" data-role="career-filter">
           <div class="filter-bar__fields">
             <label class="search-field"><span>Stichwort</span><input type="search" name="query" placeholder="z. B. Finanzen oder Energie" /></label>
@@ -41,6 +33,7 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
             <label class="search-field"><span>Standort</span><select name="standort"><option value="">Alle Standorte</option>{standorte.map((entry) => <option value={entry}>{entry}</option>)}</select></label>
             <label class="search-field"><span>Beschäftigungsart</span><select name="employmentType"><option value="">Alle Arten</option>{employmentTypes.map((entry) => <option value={entry}>{entry}</option>)}</select></label>
           </div>
+          <button type="reset" class="button-link button-link--secondary">Zurücksetzen</button>
         </form>
         <p class="search-feedback" id="career-filter-count" role="status" aria-live="polite">{offers.length} {offers.length === 1 ? 'Stellenangebot' : 'Stellenangebote'} sichtbar</p>
         <p class="search-feedback search-feedback--warning" id="career-filter-empty" hidden>Für diese Auswahl wurden keine Stellenangebote gefunden.</p>
@@ -50,11 +43,13 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
           ))}
         </div>
       </Fragment>
-    ) : <p class="search-feedback">Derzeit gibt es keine Stellenangebote mit offener Bewerbungsfrist. <a class="inline-link" href="#einblicke">Berufe kennenlernen</a>{expired.length > 0 && <> · <a class="inline-link" href="#stellenarchiv">Stellenarchiv</a></>}</p>}
+    )}
   </section>
 
   <section id="einblicke" class="section" tabindex="-1">
-    <div class="section-header"><h2>Einblicke in die Arbeit</h2></div>
+    <h2>Einblicke in die Arbeit</h2>
+    <p class="lead">Wie weit ist es vom Zug zum Bus? Wo verläuft die Gemeindegrenze? Lernen Sie die Arbeit in der Landesverwaltung kennen.</p>
+    {expired.length > 0 && <p class="detail-line">Aus dem Archiv · <q>{expired[0].teaser}</q></p>}
     <div class="card-grid card-grid--two">
       {stories.map((story) => (
         <article class="panel">
@@ -75,3 +70,13 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
     </section>
   ) : null}
 </BaseLayout>
+
+<style>
+  .vacancies .filter-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .75rem; }
+  .vacancies .filter-bar__fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vacancies .search-field, .vacancies select { min-width: 0; }
+  @container (max-width: 64rem) {
+    .vacancies .filter-bar { grid-template-columns: 1fr; }
+    .vacancies .filter-bar__fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+  }
+</style>

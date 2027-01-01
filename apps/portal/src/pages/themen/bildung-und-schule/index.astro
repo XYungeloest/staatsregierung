@@ -14,7 +14,7 @@ const title = 'Bildung und Schule';
 const description = 'Von der POS bis zum Abitur, Kosten im Schulalltag und Auskunft zu Schulfragen.';
 const breadcrumbs = [
   { label: 'Startseite', href: getHomeUrl() },
-  { label: 'Politik & Vorhaben', href: getTopicsUrl() },
+  { label: 'Themen & Reformen', href: getTopicsUrl() },
   { label: title, href: getEducationAndSchoolUrl() },
 ];
 ---
@@ -23,9 +23,7 @@ const breadcrumbs = [
   <Breadcrumbs items={breadcrumbs.map((item, index) => index === breadcrumbs.length - 1 ? { label: item.label } : item)} />
 
   <section class="section page-header">
-    <p class="eyebrow">Politik & Vorhaben</p>
     <h1>Bildung und Schule</h1>
-    <p class="lead">Welche Schule kommt nach der zehnten Klasse infrage? Welche Kosten übernimmt der Freistaat? Hier finden Sie die Regeln für den Schulalltag und die zuständigen Stellen.</p>
     <nav class="hero-actions" aria-label="Direkteinstiege Bildung und Schule">
       <a class="button-link" href={`${getSchoolSystemUrl()}#abschluesse-und-uebergaenge`}>Von der POS zum Abitur</a>
       <a class="button-link button-link--secondary" href={`${getTopicUrl('bildungsreform')}#kosten-im-schulalltag`}>Schulessen und Klassenfahrten</a>

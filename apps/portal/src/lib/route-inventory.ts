@@ -108,7 +108,7 @@ function staticRoutes(): StaticRoute[] {
 
     {
       path: getFreestateUrl(),
-      title: 'Über den Freistaat',
+      title: 'Land & Leute',
       section: 'freestate',
       landing: true,
       description: 'Staatsaufbau, Bezirke, Hoheitszeichen, Verfassung und Geschichte des Freistaates.',
@@ -117,7 +117,7 @@ function staticRoutes(): StaticRoute[] {
 
     {
       path: getGovernmentUrl(),
-      title: 'Staat & Behörden',
+      title: 'Staatsrat & Behörden',
       section: 'government',
       landing: true,
       description: 'Wer im Staatsrat entscheidet, welche Fachbehörden zu den Geschäftsbereichen gehören und was Staatssekretär:innen tun.',
@@ -243,7 +243,7 @@ function staticRoutes(): StaticRoute[] {
       title: 'Recht und Gesetzgebung',
       section: 'law',
       landing: true,
-      description: 'Brücke zum Rechtsportal OstRecht mit Vorschriften, Verkündungen und Sachgebieten.',
+      description: 'Vorschriften, Verfassung und Verkündungen in OstRecht finden und Fassungen vergleichen.',
       searchText: 'Recht Gesetze Verordnungen Verwaltungsvorschriften Rechtsportal OstRecht Verkündungen Sachgebiete Rechtsvorschriften Gesetzgebung',
     },
 
@@ -257,7 +257,7 @@ function staticRoutes(): StaticRoute[] {
     },
     {
       path: getServiceOverviewUrl(),
-      title: 'Übersicht',
+      title: 'Seitenübersicht',
       section: 'service',
       description: 'Alle Seiten des Staatsportals nach Bereichen geordnet.',
       searchText: 'Übersicht Seitenübersicht Sitemap alle Seiten Inhaltsverzeichnis',
@@ -279,8 +279,8 @@ function staticRoutes(): StaticRoute[] {
       path: getContactUrl(),
       title: 'Kontakt',
       section: 'service',
-      description: 'Zentrale Kontaktwege, Behördennummer und Zuständigkeitswegweiser.',
-      searchText: 'Kontakt Anschrift Telefon E-Mail Bürgertelefon Behördennummer 115 Zuständigkeit',
+      description: 'Bürgertelefon, Pressestelle und Wegweiser zur zuständigen Behörde.',
+      searchText: `Kontakt Anschrift Telefon E-Mail Bürgertelefon Behördennummer ${siteConfig.contact.authorityNumber.number} Zuständigkeit`,
     },
     {
       path: getFaqUrl(),
@@ -303,7 +303,7 @@ function staticRoutes(): StaticRoute[] {
     },
     {
       path: housingUrl, title: housingTitle, description: housingSummary, section: 'service',
-      searchText: ['Mietpreisbremse Mietenstopp Kappungsgrenze Indexmiete Sperrfrist Erhaltungssatzung Wohnraumversorgung', ...municipalities.map(({name}) => name)].join(' '),
+      searchText: ['Mietpreisbremse Mietenstopp Kappungsgrenze Indexmiete Sperrfrist Erhaltungssatzung Wohnraumversorgung Wohnung März', ...municipalities.map(({name}) => name)].join(' '),
       lastmod: '2027-01-01',
     },
     {

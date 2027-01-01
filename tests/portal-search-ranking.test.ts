@@ -236,6 +236,12 @@ test('Fundstellen unterscheiden Jahr und Nummer, Markierungen folgen der Origina
   const issues = ['2026 Nr. 14', '2025 Nr. 41', '2026 Nr. 41'].map((issue) =>
     ({ ...candidate('Mitteilungsblatt', issue), description: 'MBl. ' + issue }));
   assert.deepEqual(rankEntries([], issues, 'MBl. 2026 Nr. 41').map((hit) => hit.entry), [issues[2]]);
+  const references = [
+    candidate('Fristen', 'alt', 'MBl. 2025 Nr. 41 und MBl. 2026 Nr. 14'),
+    candidate('Antrag', 'neu', 'Siehe MBl. 2026 Nr. 41'),
+  ];
+  assert.deepEqual(rankEntries(references, issues, 'MBl. 2026 Nr. 41').map(hit => hit.entry.url).sort(),
+    ['/neu/', issues[2].url].sort());
   const text = 'Selbständige bei Krankheit';
   for (const q of ['selbstaendig – krank!', 'Selbst-ständig, krank?', 'selbststaendig krank']) {
     const marks = findTermRanges(text, toSearchTerms(q));
@@ -278,4 +284,53 @@ test('Kurzer Ländername im amtlichen Kurztitel und fremde Zitate in einer Anlag
     assert.equal(rankEntries([], [issue], query).length, 1);
   }
   for (const query of ['BlattB. 2031 Nr. 12', 'BlattA. 2031 Nr. 13']) assert.equal(rankEntries([], [issue], query).length, 0);
+});
+
+test('Der zentrale Einstieg gewinnt vor dem Schlagwort der Stelle, aber nicht vor dem genauen Titel', () => {
+  const office = { ...portalLanding, aliases: ['Fahrkarte'] };
+  const entry = { ...portalDetail, intents: ['Fahrkarte'] };
+  const article = { ...portalDetail, id: '/meldungen/', title: 'Fahrkarte' };
+  const hits = rankEntries([office, entry, article], [], 'Fahrkarte');
+  assert.deepEqual(hits.map(hit => hit.entry.id), [article.id, entry.id, office.id]);
+  assert.equal(rankEntries([entry], [], 'Fahrkarte 2031').length, 0);
+});
+
+test('Eine exakte Titelnummer verweist nur auf die Kapitel mit diesem Titel', () => {
+  const entry = { ...portalDetail, titleNumbers: ['12345'] };
+  for (const q of ['123 45', 'Titel 12345']) {
+    assert.equal(rankEntries([entry], [], q)[0].entry.url, entry.url + '#titel-12345');
+  }
+  assert.equal(rankEntries([entry], [], '123 46').length, 0);
+});
+
+test('Aktionsnamen vertragen Wortstellung und Fragezusätze, aber keine unbekannten Zahlen oder Orte', () => {
+  const overview = { ...portalLanding, intents: ['Baupläne herunterladen', 'Bauplan für 16-Jährige', '16. Geburtstag'] };
+  const filter = { ...portalDetail, intents: ['Baugebiet'], intentContext: 'November Musterstadt Grundstück' };
+  const article = candidate('Bauplan für 16-Jährige im Vorjahr', 'nachricht', 'Baugebiet gilt ab November in Musterstadt.');
+  for (const query of ['Wie kann ich Baupläne herunterladen?', 'Herunterladen der Baupläne',
+    'Bauplan für 16 Jährige', 'Muss ich zum 16. Geburtstag etwas beantragen?']) {
+    assert.equal(rankEntries([article, overview], [], query)[0].entry.id, overview.id, query);
+  }
+  assert.equal(rankEntries([article, overview], [], article.title)[0].entry.id, article.id);
+  const hits = rankEntries([article, filter], [], 'Welches Baugebiet gilt ab November für mein Grundstück in Musterstadt?');
+  assert.equal(hits[0].entry.url, filter.url);
+  for (const query of ['Baugebiet in Fremdstadt', 'Bauplan für 19-Jährige', 'Muss ich etwas beantragen?']) {
+    assert.deepEqual(rankEntries([overview, filter], [], query), [], query);
+  }
+});
+
+test('Nur der volle Programmname führt von einer allgemeinen Auskunft zum einzelnen Angebot', () => {
+  const overview = { anchor: 'fristen', question: 'Wann kann ich die Reisehilfe für die Sommerakademie beantragen?',
+    keywords: ['Fristen Reisehilfe'], excerpt: 'Beide Programme' };
+  const grant = { anchor: 'zuschuss', question: 'Sommerakademie', subject: 'Sommerakademie',
+    keywords: ['Reisehilfe', 'Fristen', 'beantragen'], excerpt: 'Aufruf steht aus' };
+  for (const targets of [[overview, grant], [grant, overview]]) {
+    const guide = { ...portalDetail, title: 'Reisehilfe und Fristen', targets };
+    for (const query of ['Sommerakademie Reisehilfe', 'Kann ich die Reisehilfe für die Sommerakademie schon beantragen?']) {
+      const hits = rankEntries([guide], [], query);
+      assert.deepEqual(hits.map(hit => [hit.entry.url, hit.entry.description]), [[guide.url + '#zuschuss', grant.excerpt]]);
+    }
+    assert.equal(rankEntries([guide], [], 'Fristen Reisehilfe')[0].entry.url, guide.url + '#fristen');
+    assert.equal(rankEntries([guide], [], guide.title)[0].entry.url, guide.url);
+  }
 });

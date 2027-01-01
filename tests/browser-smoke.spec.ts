@@ -19,23 +19,41 @@ siteTest(['portal'])('Startseite bietet Suche, Ministerien, mobile Navigation un
   await expect(page.locator('.home-ministry-list a')).not.toHaveCount(0);
   await expect(page.locator('.home-resource-card', { hasText: 'Neueste Verkündung' }).getByRole('link')).toBeVisible();
   await expect(page.locator('[data-visual-section="home-current-topics"]')).toBeVisible();
-  await expect(page.locator('.service-band__item', { hasText: 'Behördennummer 115' })).toHaveAttribute('href', '/service/kontakt/');
-
-  await page.locator('#home-portal-search').fill('Kreisreform');
-  await Promise.all([
-    page.waitForURL('**/suche/?q=Kreisreform'),
-    page.locator('.home-hero-search button').click(),
-  ]);
+  const advice = page.locator('.service-band__item', { hasText: 'Behördennummer 115' });
+  await expect(advice).toHaveAttribute('href', '/service/kontakt/#behoerdennummer-115');
+  const search = page.getByRole('search');
+  await expect(search).toHaveCount(1);
+  await search.getByRole('searchbox').fill('Kreisreform');
+  await search.getByRole('button').click();
+  await expect(page).toHaveURL(/\/suche\/\?q=Kreisreform/u);
   await expect(page.locator('[data-portal-search-status]')).toContainText('Treffer');
+  await expect(page.getByRole('searchbox')).toHaveCount(1);
+  await advice.click();
+  const orientation = page.locator('#behoerdennummer-115');
+  await expect(orientation).toBeInViewport();
+  await expect(orientation).toContainText('Orientierung');
+  await expect(orientation.getByRole('link')).toHaveAttribute('href', '/staatsregierung/kabinett/');
+  await expect(page.locator('a[href="tel:115"]')).toHaveCount(0);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const mobileMenu = page.locator('.mobile-nav');
   await mobileMenu.locator(':scope > summary').click();
   await expect(mobileMenu.locator('.mobile-nav__panel')).toBeVisible();
-  await expect(mobileMenu.locator('#mobile-portal-search')).toBeVisible();
   await expect(mobileMenu.getByRole('link', { name: 'Leichte Sprache', exact: true })).toBeVisible();
   await expect(mobileMenu.getByRole('link', { name: 'Gebärdensprache', exact: true })).toBeVisible();
+  // Der zweite Schalter darf beim Fokussieren unter dem Zeiger nicht wegrutschen.
+  const sections = mobileMenu.locator('.area-disclosure');
+  await sections.nth(0).locator('summary').click();
+  await expect(sections.nth(0)).toHaveJSProperty('open', true);
+  await sections.nth(1).locator('summary').click();
+  await expect(sections.nth(0)).toHaveJSProperty('open', false);
+  await expect(sections.nth(1)).toHaveJSProperty('open', true);
+  await page.keyboard.press('Escape');
+  await expect(sections.nth(1).locator('summary')).toBeFocused();
+  await mobileMenu.getByRole('link', { name: 'Portal durchsuchen' }).click();
+  await expect(page.locator('#home-portal-search')).toBeFocused();
+  await expect(page.locator('.mobile-nav__panel')).toBeHidden();
 });
 
 siteTest(['portal', 'law'])('alle ausgelieferten Routentypen tragen dieselbe vollständige Buildkennung', { tag: '@release' }, async ({ page, request }) => {
@@ -136,16 +154,28 @@ siteTest(['portal'])('Portalsuche gruppiert nach Bereichen und lädt den Rechtsb
 
 siteTest(['portal'])('Bereichsmenüs öffnen mit Tastatur, schließen mit Escape und ordnen Sonderwege ihrem Bereich zu', { tag: '@kompatibilitaet' }, async ({ page }) => {
   await prepareFunctionalPage(page);
-  for (const width of [375, 1280]) {
+  await page.goto('/kreisreform/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [375, 1200, 1280, 1366]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/kreisreform/');
-    const mobile = width < 768;
+    const mobile = await page.locator('.mobile-nav > summary').isVisible();
+    if (width === 375) expect(mobile).toBe(true);
+    if (width === 1366) expect(mobile).toBe(false);
     if (mobile) await page.locator('.mobile-nav > summary').press('Enter');
     const nav = page.getByRole('navigation', { name: mobile ? 'Mobile Hauptnavigation' : 'Hauptnavigation', exact: true });
-    await expect(nav.getByRole('link', { name: 'Freistaat', exact: true })).toHaveAttribute('aria-current', 'location');
-    const trigger = nav.getByLabel('Unterseiten zu Freistaat', { exact: true });
+    const areas = nav.locator('.area-nav-link:visible, .area-law-link:visible');
+    await expect(areas).toHaveCount(7);
+    if (!mobile) {
+      const row = await areas.evaluateAll(links => links.map(link => {
+        const { top, bottom } = link.getBoundingClientRect();
+        return { top, bottom };
+      }));
+      expect(Math.max(...row.map(r => r.top)), 'Alle Hauptziele teilen sich eine Zeile').toBeLessThan(Math.min(...row.map(r => r.bottom)));
+    }
+    await expect(nav.getByRole('link', { name: 'Land & Leute', exact: true })).toHaveAttribute('aria-current', 'location');
+    const trigger = nav.getByLabel('Unterseiten zu Land & Leute', { exact: true });
     await trigger.press('Enter');
-    const areaSearch = nav.getByRole('link', { name: 'Gebietssuche zur Kreisreform' });
+    const areaSearch = nav.getByRole('link', { name: 'Kreis und Bezirk finden' });
     await expect(areaSearch).toBeVisible();
     const reachable = await areaSearch.evaluate((link) => {
       const box = link.getBoundingClientRect();
@@ -157,6 +187,7 @@ siteTest(['portal'])('Bereichsmenüs öffnen mit Tastatur, schließen mit Escape
     await expect(trigger).toBeFocused();
     await expect(areaSearch).toBeHidden();
     await expect(nav.getByRole('link', { name: 'OstRecht' })).toHaveAttribute('href', new URL('/', siteUrls.law).href);
+    if (mobile) await page.keyboard.press('Escape');
   }
 });
 

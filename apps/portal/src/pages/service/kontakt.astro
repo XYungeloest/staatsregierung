@@ -1,12 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
-import ServiceCard from '../../components/portal/ServiceCard.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import {
   getCareerUrl, getCabinetUrl, getTopicUrl,
-  getFaqUrl,
-  getHomeUrl,
+  getHomeUrl, getFaqUrl,
   getLawHomeUrl,
   getMinistryUrl,
   getServiceUrl,
@@ -22,52 +20,31 @@ const routedContacts = [
   {
     key: 'allgemein',
     title: 'Allgemeine Anfragen',
-    description: 'Für allgemeine Bürgeranliegen und Hinweise ist das Bürgertelefon der richtige erste Kontaktweg.',
-    primaryLabel: contact.citizenService.label,
-    primaryValue: 'Telefonische und schriftliche Hinweise zu allgemeinen Anliegen.',
-    contactLinks: [
-      { label: contact.citizenService.phone, href: citizenPhoneUrl },
-      { label: contact.citizenService.email, href: `mailto:${contact.citizenService.email}` },
-    ],
-    links: [{ label: 'Zur FAQ', href: getFaqUrl() }],
+    description: 'Das Bürgertelefon des Staatsrates nimmt allgemeine Fragen und Hinweise entgegen.',
+    links: [{ label: 'Zum Bürgertelefon', href: '#allgemein' }],
   },
   {
     key: 'presse',
     title: 'Presseanfragen',
-    description: 'Für Medienanfragen, Pressetermine und kurzfristige Auskünfte ist die Pressestelle zuständig.',
-    primaryLabel: contact.pressOffice.label,
-    primaryValue: 'Kontakt für Medienanfragen und Pressetermine.',
-    contactLinks: [
-      { label: contact.pressOffice.phone, href: pressPhoneUrl },
-      { label: contact.pressOffice.email, href: `mailto:${contact.pressOffice.email}` },
-    ],
-    links: [],
+    description: 'Bei Medienanfragen und Fragen zu Presseterminen hilft die Pressestelle.',
+    links: [{ label: 'Zum Pressekontakt', href: '#presse' }],
   },
   {
     key: 'recht',
     title: 'Rechtsportal und Normensuche',
     description: 'Sie suchen den Wortlaut einer Vorschrift oder eine frühere Fassung? OstRecht führt zu den Gesetzen und ihren Änderungen.',
-    primaryLabel: 'Rechtsbereich',
-    primaryValue: 'Aktuelle Fassungen, Historien und Suche',
-    contactLinks: [],
     links: [{ label: 'Zum Rechtsportal', href: getLawHomeUrl() }, { label: 'Zur FAQ', href: getFaqUrl() }],
   },
   {
     key: 'informationsantrag',
     title: 'Informationsanträge und Transparenz',
     description: 'Beschreiben Sie den Vorgang, den Ort und den Zeitraum. Wenden Sie sich an die Behörde, die die Unterlagen führt.',
-    primaryLabel: 'Auskunft',
-    primaryValue: 'Informationszugang und zuständige Behörde',
-    contactLinks: [],
     links: [{ label: 'Auskunft und Akteneinsicht', href: getTopicUrl('transparenz-und-lobbyregister') }, { label: 'Behörde finden', href: getCabinetUrl() }],
   },
   {
     key: 'karriere',
     title: 'Karriere und Stellenangebote',
     description: 'Für Rückfragen zu Ausschreibungen ist die jeweils in der Stellenanzeige genannte Kontaktstelle maßgeblich.',
-    primaryLabel: 'Karrierebereich',
-    primaryValue: 'Stellenübersicht und Ansprechstellen',
-    contactLinks: [],
     links: [{ label: 'Zur Karriere', href: getCareerUrl() }],
   },
 ];
@@ -75,7 +52,7 @@ const routedContacts = [
 
 <BaseLayout
   title={page?.title ?? 'Kontakt'}
-  description="Kontaktseite des Staatsrates."
+  description="Bürgertelefon, Pressestelle, Anschrift und zuständige Behörden des Freistaates."
   scripts={['portal-modules']}
 >
   <Breadcrumbs
@@ -87,51 +64,35 @@ const routedContacts = [
   />
 
   <section class="section page-header">
-    <p class="eyebrow">Service</p>
     <h1>{page?.title ?? 'Kontakt'}</h1>
-    <p class="lead">
-      Zentrale Kontaktwege des Staatsrates, der Pressestelle und der allgemeinen
-      Servicekommunikation.
-    </p>
   </section>
-
+  <div class="card-grid card-grid--two">
+    <section class="panel" id="allgemein" tabindex="-1">
+      <h2>Allgemeine Anfragen</h2>
+      <p>{contact.citizenService.label} des Staatsrates</p>
+      <a class="inline-link" href={citizenPhoneUrl}>{contact.citizenService.phone}</a><br />
+      <a class="inline-link" href={`mailto:${contact.citizenService.email}`}>{contact.citizenService.email}</a>
+    </section>
+    <section class="panel" id="presse" tabindex="-1">
+      <h2>Presse</h2>
+      <p>{contact.pressOffice.label}</p>
+      <a class="inline-link" href={pressPhoneUrl}>{contact.pressOffice.phone}</a><br />
+      <a class="inline-link" href={`mailto:${contact.pressOffice.email}`}>{contact.pressOffice.email}</a>
+    </section>
+  </div>
   <div class="content-grid">
-    <section class="section">
-      <div class="body-copy">
-        {(page?.body ?? []).map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </div>
-      <div class="section-header">
-        <h2>Direkte Kontaktwege</h2>
-      </div>
-      <div class="card-grid card-grid--three">
-        <ServiceCard
-          title={contact.citizenService.label}
-          body="Allgemeine Anfragen und Hinweise"
-          links={[
-            { label: contact.citizenService.phone, href: citizenPhoneUrl },
-            { label: contact.citizenService.email, href: `mailto:${contact.citizenService.email}` },
-          ]}
-        />
-        <ServiceCard
-          title={contact.pressOffice.label}
-          body="Medienanfragen und Pressetermine"
-          links={[
-            { label: contact.pressOffice.phone, href: pressPhoneUrl },
-            { label: contact.pressOffice.email, href: `mailto:${contact.pressOffice.email}` },
-          ]}
-        />
-        <ServiceCard title="Postanschrift" body={contact.postalAddress} />
-      </div>
-
-      <div class="section-header">
-        <h2>Zuständigkeitswegweiser</h2>
-        <p>Die Auswahl liefert nur einen Hinweis auf den passenden Kontaktweg. Es werden keine Daten übertragen.</p>
-      </div>
-      <form class="filter-bar" id="contact-router" data-role="contact-router">
+    <div>
+      <section id={contact.authorityNumber.anchor} tabindex="-1" class="section">
+        <h2>{contact.authorityNumber.label} {contact.authorityNumber.number}</h2>
+        <p>{contact.authorityNumber.description}</p>
+        <a class="inline-link" href={getCabinetUrl()}>Behörde nach Anliegen finden</a>
+      </section>
+      <section class="section">
+      <h2>Zuständigkeitswegweiser</h2>
+      <p>Bei der Auswahl werden keine Daten übertragen.</p>
+      <form class="filter-bar" id="contact-router" hidden data-role="contact-router">
         <label class="search-field" for="contact-router-topic">
-          <span>Anliegen auswählen</span>
+          <span>Ihr Anliegen</span>
           <select
             id="contact-router-topic"
             name="topic"
@@ -139,43 +100,25 @@ const routedContacts = [
             aria-describedby="contact-router-status"
           >
             <option value="">Bitte auswählen</option>
-            <option value="allgemein">Allgemeine Anfrage</option>
-            <option value="presse">Presseanfrage</option>
-            <option value="recht">Rechtsportal oder Normensuche</option>
-            <option value="informationsantrag">Informationsantrag oder Transparenz</option>
-            <option value="karriere">Karriere und Stellenangebote</option>
+            {routedContacts.map((entry) => <option value={entry.key}>{entry.title}</option>)}
           </select>
         </label>
       </form>
 
       <p
         id="contact-router-status"
-        class="search-feedback"
+        class="visually-hidden"
         role="status"
         aria-live="polite"
         data-contact-router-status
       >
-        Wählen Sie ein Anliegen aus. Das passende Ergebnis erscheint anschließend unterhalb der Auswahl.
       </p>
 
       <div class="content-stack" id="contact-router-results">
         {routedContacts.map((entry) => (
-          <article class="panel contact-route-card" data-route-key={entry.key} data-route-title={entry.title} hidden>
+          <article class="panel contact-route-card" data-route-key={entry.key} data-route-title={entry.title}>
             <h3>{entry.title}</h3>
             <p>{entry.description}</p>
-            <p class="detail-line">
-              <strong>{entry.primaryLabel}:</strong> {entry.primaryValue}
-            </p>
-            {entry.contactLinks.length > 0 ? (
-              <p class="section-link-row">
-                {entry.contactLinks.map((link, index) => (
-                  <Fragment>
-                    {index > 0 ? <span aria-hidden="true"> · </span> : null}
-                    <a class="inline-link" href={link.href}>{link.label}</a>
-                  </Fragment>
-                ))}
-              </p>
-            ) : null}
             {entry.links.length > 0 ? (
               <p class="section-link-row">
                 {entry.links.map((link, index) => (
@@ -189,26 +132,12 @@ const routedContacts = [
           </article>
         ))}
       </div>
-    </section>
+      </section>
+    </div>
 
     <aside class="section meta-panel">
-      <div class="section-header section-header--compact">
-        <h2>Zentrale Kontaktwege</h2>
-      </div>
-      <dl class="meta-list">
-        <div>
-          <dt>Telefon</dt>
-          <dd><a class="inline-link" href={citizenPhoneUrl}>{contact.citizenService.phone}</a></dd>
-        </div>
-        <div>
-          <dt>E-Mail</dt>
-          <dd><a class="inline-link" href={`mailto:${contact.citizenService.email}`}>{contact.citizenService.email}</a></dd>
-        </div>
-        <div>
-          <dt>Anschrift</dt>
-          <dd>{contact.addressLines.join(', ')}</dd>
-        </div>
-      </dl>
+      <h2>Postanschrift</h2>
+      <p>{contact.postalAddress}</p>
       <div class="section-header section-header--compact">
         <h2>Servicezeiten</h2>
       </div>
@@ -228,9 +157,6 @@ const routedContacts = [
           </li>
         ))}
       </ul>
-      <p class="detail-line">
-        <a class="inline-link" href={getCabinetUrl()}>Behörde nach Anliegen finden</a>
-      </p>
     </aside>
   </div>
 </BaseLayout>

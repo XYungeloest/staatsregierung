@@ -57,7 +57,7 @@ const inventoryFacts = [
 ];
 ---
 
-<BaseLayout
+<BaseLayout mainWidth="wide"
   title="Beteiligungsnavigator"
   description={inventory.description}
   scripts={['holdings-navigator']}
@@ -71,14 +71,13 @@ const inventoryFacts = [
   <Breadcrumbs
     items={[
       { label: 'Startseite', href: getHomeUrl() },
-      { label: 'Staat & Behörden', href: getGovernmentUrl() },
+      { label: 'Staatsrat & Behörden', href: getGovernmentUrl() },
       { label: 'Beteiligungsnavigator' },
     ]}
   />
 
   <SectionHero
     density="tool"
-    eyebrow="Staat & Behörden"
     title="Beteiligungsnavigator des Freistaates"
     titleSize="long"
     lead="Suchen Sie nach einem öffentlichen Unternehmen oder filtern Sie nach Herkunft, Beteiligungsstufe und Rechtsform."

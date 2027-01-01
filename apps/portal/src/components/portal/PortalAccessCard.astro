@@ -5,17 +5,15 @@ type AccessIconName = 'law' | 'topics' | 'map' | 'budget' | 'government' | 'mini
 
 interface Props {
   title: string;
-  description: string;
   href: string;
   icon: AccessIconName;
 }
 
-const { title, description, href, icon } = Astro.props as Props;
+const { title, href, icon } = Astro.props as Props;
 ---
 
 <a class="portal-access-card" data-card-light href={href}>
   <span class="portal-access-card__icon"><PortalIcon name={icon} /></span>
   <span class="portal-access-card__title">{title}</span>
-  <span class="portal-access-card__description">{description}</span>
   <span class="portal-access-card__arrow"><PortalIcon name="arrow" /></span>
 </a>

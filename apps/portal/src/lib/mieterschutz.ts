@@ -4,7 +4,7 @@ import { getServiceUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 
 export const housingUrl = getServiceUrl() + 'mieterschutz/';
 export const housingTitle = 'Mieterschutz vor Ort';
-export const housingSummary = 'Welche Regeln gelten in meiner Gemeinde? Mietbeginn, spätere Erhöhungen, Indexmiete, Kündigung und Umwandlung.';
+export const housingSummary = 'Mietregeln nach Gemeinde und Zeitraum prüfen. Bei Verdacht auf einen Verstoß erfahren Sie, welche Behörde zuständig ist.';
 
 // Die Nummer des Orts in der Begründung ist das Sprungziel in allen drei Gemeindeanlagen.
 // Die Frist ergibt sich aus dem Verweis in § 2 auf die Gruppen des § 1.

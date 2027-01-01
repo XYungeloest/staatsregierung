@@ -11,12 +11,12 @@
     "lead": "Finden Sie Ihre Gemeinde, informieren Sie sich über neue Regelungen und erfahren Sie, was der Staatsrat plant.",
     "image": "/images/presse/elbe.jpg",
     "imageAlt": "Hinter der Brücke über die Elbe erhebt sich das Dresdner Regierungsgebäude mit seiner Kuppel. Archivbild von 2019.",
-    "searchLabel": "Was suchen Sie?",
-    "searchPlaceholder": "Thema, Behörde oder Vorschrift"
+    "searchLabel": "Portal durchsuchen",
+    "searchPlaceholder": "Thema oder Behörde"
   },
   "portalAccesses": [
     {
-      "title": "Gebietssuche",
+      "title": "Kreis und Bezirk finden",
       "description": "Gemeinde, Kreis und Bezirk finden",
       "href": "/kreisreform/#bezirk-suche",
       "icon": "map"
@@ -28,7 +28,7 @@
       "icon": "ministry"
     },
     {
-      "title": "Haushalt einsehen",
+      "title": "Haushalt im Überblick",
       "description": "Einzelpläne, Jahresvergleich und Downloads",
       "href": "/haushalt/",
       "icon": "budget"
@@ -43,7 +43,7 @@
   "importantItems": [
     {
       "id": "haushalt-einbringung",
-      "title": "Doppelhaushalt 2027/2028",
+      "title": "Haushaltspläne herunterladen",
       "validFrom": "2026-12-21",
       "validUntil": "2027-01-31",
       "priority": 100,
@@ -53,7 +53,7 @@
     },
     {
       "id": "jahresbeginn",
-      "title": "Das ändert sich zum Jahresbeginn",
+      "title": "Neu ab Januar",
       "validFrom": "2027-01-01",
       "validUntil": "2027-01-31",
       "priority": 95,

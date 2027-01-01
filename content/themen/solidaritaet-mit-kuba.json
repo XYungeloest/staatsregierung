@@ -60,26 +60,6 @@
     },
     {
       "type": "facts",
-      "id": "staatsrat",
-      "title": "Was der Staatsrat beschlossen hat",
-      "intro": "Auf seiner Sondersitzung am 28. Dezember 2026 in Dresden hat der Staatsrat den militärischen Angriff der USA auf Kuba aufs Schärfste verurteilt und die Vorbereitung humanitärer Hilfe beschlossen.",
-      "items": [
-        {
-          "label": "Forderungen an die Bundesregierung",
-          "value": "Die Bundesregierung soll den Angriff verurteilen und sich bei den Vereinten Nationen für eine friedliche Lösung einsetzen. Der Staatsrat kündigte am 28. Dezember 2026 eine Bundesratsinitiative an und sprach sich für die Aufhebung des Embargos aus."
-        },
-        {
-          "label": "Einladung an die Botschaft",
-          "value": "Der Staatspräsident lud die Leitung der kubanischen Botschaft in Berlin nach Dresden ein und bot ein Videogespräch an. Die Erklärung vom 28. Dezember 2026 nennt keinen vereinbarten Termin.",
-          "link": {
-            "label": "Erklärung und Einladung im Wortlaut",
-            "href": "/presse/pressemitteilungen/kuba-humanitaere-soforthilfe/"
-          }
-        }
-      ]
-    },
-    {
-      "type": "facts",
       "id": "hilfe",
       "title": "Welche Hilfe vorbereitet wird",
       "intro": "Bei der Vorbereitung kommt es auf den Bedarf vor Ort an. Die zivile Empfangsstelle muss klären, was fehlt und wie sie die Hilfe sicher übernehmen kann.",
@@ -201,6 +181,26 @@
           "link": {
             "label": "Spendenaufruf des Staatspräsidenten",
             "href": "/presse/pressemitteilungen/kuba-spendenaufruf/"
+          }
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "staatsrat",
+      "title": "Was der Staatsrat beschlossen hat",
+      "intro": "Auf seiner Sondersitzung am 28. Dezember 2026 in Dresden hat der Staatsrat den militärischen Angriff der USA auf Kuba aufs Schärfste verurteilt und die Vorbereitung humanitärer Hilfe beschlossen.",
+      "items": [
+        {
+          "label": "Forderungen an die Bundesregierung",
+          "value": "Die Bundesregierung soll den Angriff verurteilen und sich bei den Vereinten Nationen für eine friedliche Lösung einsetzen. Der Staatsrat kündigte am 28. Dezember 2026 eine Bundesratsinitiative an und sprach sich für die Aufhebung des Embargos aus."
+        },
+        {
+          "label": "Einladung an die Botschaft",
+          "value": "Der Staatspräsident lud die Leitung der kubanischen Botschaft in Berlin nach Dresden ein und bot ein Videogespräch an. Die Erklärung vom 28. Dezember 2026 nennt keinen vereinbarten Termin.",
+          "link": {
+            "label": "Erklärung und Einladung im Wortlaut",
+            "href": "/presse/pressemitteilungen/kuba-humanitaere-soforthilfe/"
           }
         }
       ]

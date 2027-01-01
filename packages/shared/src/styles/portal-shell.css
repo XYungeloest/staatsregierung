@@ -35,7 +35,6 @@ summary:focus-visible {
 .site-notice,
 .service-band,
 .site-footer,
-.home-hero,
 .home-lead-feature,
 .topic-comparison__head,
 .home-freestate-card__mark span:nth-child(1),
@@ -87,7 +86,7 @@ summary:focus-visible {
 /* Wortmarke und Suche bilden das Amtsband, die darunterliegende Zeile gehört den Bereichen. */
 .site-header__main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 21rem);
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 30rem);
   grid-template-areas: 'brand tools' 'nav nav';
   gap: var(--space-2) var(--space-4);
   align-items: center;
@@ -127,7 +126,6 @@ summary:focus-visible {
 .site-header__nav.site-nav {
   grid-area: nav;
   display: flex;
-  flex-wrap: wrap;
   align-items: stretch;
   justify-content: space-between;
   gap: 0 var(--space-2);
@@ -157,7 +155,7 @@ summary:focus-visible {
 .area-navigation .area-law-link { border-left: 1px solid var(--color-border); padding-inline: var(--space-4); }
 .area-navigation a:focus-visible, .area-disclosure > summary:focus-visible { outline-offset: -3px; }
 .area-law-link svg { width: 1.15rem; }
-.area-disclosure > summary { width: 1.75rem; list-style: none; cursor: pointer; }
+.area-disclosure > summary { width: 2.75rem; border-inline-start: 1px solid var(--color-border); list-style: none; cursor: pointer; }
 .area-disclosure > summary::-webkit-details-marker { display: none; }
 .area-disclosure > summary svg { width: 1rem; height: 1rem; }
 .area-disclosure[open] > summary svg { transform: rotate(180deg); }
@@ -220,7 +218,8 @@ summary:focus-visible {
 
 /* Eingabefeld und Suchknopf stoßen aneinander: innen liegender Umriss auf der eigenen weißen
    Fläche statt außen auf dem dunklen Knopf (Befund A3). */
-.site-header__tools .header-search input:focus-visible {
+.header-search input:focus-visible,
+.home-hero-search__control input:focus-visible {
   outline-offset: -3px;
 }
 
@@ -320,6 +319,10 @@ summary:focus-visible {
   display: block;
   flex: 0 0 auto;
 }
+
+/* Die beiden Datenschutzentscheidungen dürfen auch bei großer Schrift umbrechen. */
+.consent-banner__inner { flex-wrap: wrap; }
+.consent-banner__actions { max-width: 100%; }
 
 /* Globales Serviceband */
 .service-band {
@@ -474,10 +477,6 @@ summary:focus-visible {
     --page-gutter: var(--space-5);
   }
 
-  .site-header__tools .header-access-links {
-    display: none;
-  }
-
   .service-band__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -502,6 +501,9 @@ summary:focus-visible {
     --page-gutter: var(--space-3);
   }
 
+}
+
+@container (width < 84rem) {
   /* Ab hier weichen Navigation und Kopfwerkzeuge in das native Menü. Die Selektoren tragen
      dieselbe Spezifität wie die Grundregeln – deshalb braucht es hier kein `!important`. */
   .site-header__nav.site-nav,
@@ -611,24 +613,14 @@ summary:focus-visible {
   }
 
   .header-search--mobile button {
-    gap: var(--space-xs);
-    padding: 0 var(--space-3);
+    align-self: stretch;
+    min-height: 2.8rem;
+    padding-inline: var(--space-3);
   }
 
   .mobile-nav__links,
   .mobile-nav__links--utility {
     grid-template-columns: 1fr;
-  }
-
-  .site-notice__inner {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-
-  .site-notice__inner p {
-    width: auto;
-    font-size: var(--text-xs);
-    line-height: var(--lh-heading);
   }
 
   .site-header__main {
@@ -648,6 +640,20 @@ summary:focus-visible {
   .site-mobile-actions { margin-inline-start: auto; }
   .site-wordmark { flex-wrap: wrap; }
   .site-wordmark__text { min-width: min-content; }
+
+}
+
+@media (max-width: 48rem) {
+  .site-notice__inner {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .site-notice__inner p {
+    width: auto;
+    font-size: var(--text-xs);
+    line-height: var(--lh-heading);
+  }
 
   .site-wordmark__media img {
     width: 2.35rem;
@@ -719,3 +725,5 @@ summary:focus-visible {
     display: none !important;
   }
 }
+
+.site-main--wide { --content-width: 92rem; }

@@ -207,10 +207,10 @@ strukturierte Listen; Fachabschnitte werden nicht ohne Grund zu schwebenden Kart
 ## Kopfbereiche
 
 Im Staatsportal stehen Wortmarke und Suche über der Bereichsnavigation. Die Hinweisleiste
-kennzeichnet das Angebot als politische Simulation. „Freistaat“, „Staat & Behörden“, „Politik &
-Vorhaben“, „Haushalt & Daten“, „Presse & Aktuelles“ und „Service“ führen auf ihre Übersichten.
-Der Pfeil daneben öffnet die jeweiligen Unterseiten. OstRecht hat einen direkten Link zur eigenen
-Domain. Bis 48 rem bleiben die Suche und ein beschrifteter Menüknopf sichtbar. Das mobile Menü
+kennzeichnet das Angebot als politische Simulation. „Land & Leute“, „Staatsrat & Behörden“, „Themen &
+Reformen“, „Haushalt & Daten“, „Presse & Aktuelles“ und „Service“ führen auf ihre Übersichten.
+Der getrennte, mindestens 44 × 44 px große Pfeilschalter öffnet die Unterseiten. OstRecht hat einen direkten Link zur eigenen
+Domain. Im kompakten Kopf bleiben die Suche und ein beschrifteter Menüknopf sichtbar. Das mobile Menü
 bietet dieselben Bereiche, Unterseiten und zugänglichen Angebote.
 
 Die Bereichsnamen und Stammpfade stehen in `packages/shared/src/config/site.ts`. Die
@@ -218,7 +218,7 @@ Unterseiten und ihre fachliche Zuordnung verwaltet `apps/portal/src/lib/area-nav
 Beide Ansichten verwenden `AreaNavigation.astro`, native Links und aufklappbare `details`.
 Escape schließt das aktive Menü und gibt dessen Schalter den Fokus zurück. Die aktuelle Seite
 trägt `aria-current="page"`, ihr übergeordneter Bereich `aria-current="location"`. So gehört
-die Gebietssuche zu „Freistaat“ und das Regierungsprogramm zu „Politik & Vorhaben“, auch wenn
+die Gebietssuche zu „Land & Leute“ und das Regierungsprogramm zu „Themen & Reformen“, auch wenn
 ihre eingeführten URLs andere Pfade verwenden.
 
 OstRecht führt das Amtsband (`.law-header`): Wappen und Wortmarke „OstRecht · Rechtsportal des
@@ -262,21 +262,19 @@ zu Suche, Bereichen und Verweisen im Änderungsdienst.
 
 - Bis 80 rem kann das Amtsband von OstRecht auf zwei Zeilen wechseln. Im Staatsportal stehen
   Wortmarke und Suche auf allen Desktopbreiten über der Bereichsnavigation. Der
-  Seitenrand des Staatsportals geht von `--space-6` auf `--space-5`. Das Band der Startseite geht
-  auf zwei Spalten, die Funktionskarte nimmt die volle Breite. Der Normarbeitsbereich geht von
-  drei auf zwei Spalten: Text und Seitenspalte nebeneinander, die Inhaltsübersicht öffnet über
-  „Inhalt“ im Kopf als modales Seitenblatt. Die Registeransichten bleiben einspaltig.
-- bis 64 rem (Tablet quer, Staatsportal): die Navigationszeile bleibt sichtbar, der Seitenrand
-  geht auf `--space-4`, Kartenraster gehen auf zwei Spalten und die Bereichsnavigation klebt nicht
-  mehr; das Serviceband ordnet seine vier Ziele in zwei Spalten.
+  Seitenrand des Staatsportals geht von `--space-6` auf `--space-5`. Für die Normleseseite
+  zählt die verfügbare Breite in der gewählten Schriftgröße. Unter 80 rem öffnet „Inhalt“
+  die Gliederung als Seitenblatt. Die Registeransichten bleiben einspaltig.
+- Unter 84 rem verfügbarer Breite öffnet im Staatsportal der Menüknopf die Bereiche.
+  Ab 84 rem stehen alle Hauptziele einschließlich OstRecht in einer Zeile. Unter 64 rem geht der
+  Seitenrand auf `--space-4`, das Serviceband ordnet seine vier Ziele in zwei Spalten.
 - bis 60 rem (OstRecht): Suche und Bereiche weichen in das Menü „Bereiche“ des Amtsbands, dort
   bleiben sie erreichbar. Alle zweispaltigen Arbeitsbereiche mit Seitenspalte werden einspaltig:
   Filterspalte der Rechtssuche und der Verzeichnisse als Aufklappbereich über der Liste,
   Protokoll und Seitenspalte der Seite
   „Fassungen und Änderungen“ untereinander. Eine Tabelle neben einer 380 px breiten Seitenspalte
   braucht mehr als 768 px; deshalb liegt diese Grenze bei 60 rem und nicht bei 48 rem.
-- bis 48 rem (Tablet hoch): im Staatsportal öffnet der Menüknopf die Bereiche. Der Sucheinstieg bleibt sichtbar. Die
-  Kartenraster werden einspaltig, der Seitenrand geht auf `--space-3`. In OstRecht stapeln
+- bis 48 rem (Tablet hoch): im Staatsportal werden die meisten Kartenraster einspaltig, der Seitenrand geht auf `--space-3`. In OstRecht stapeln
   sich Filterleisten und Formularzeilen. Bei ausgeblendeter Inhaltsleiste entscheidet die
   verfügbare Breite in der gewählten Grundschrift über das Leseraster. Unter 48 rem stehen
   die aufklappbaren Fassungen vor dem Text und die Zitierhilfen danach. Unter 40 rem stehen
@@ -754,10 +752,15 @@ redaktionelle Kurzbeschreibung bleibt die Zeile leer.
 
 ### Startseite
 
-Nach der Portalsuche folgen vier häufige Anliegen. Die Gebietssuche führt direkt zum
-Eingabefeld, die weiteren Zugänge zu Staatssekretariaten, Haushalt und OstRecht-Suche.
-Das Hinweisband zeigt redaktionell gültige Meldungen und den amtierenden Staatsrat.
-Die anschließenden Reformvorhaben stammen aus den datierten Hervorhebungen der Themendaten.
+Die Suche steht am Desktop im Behördenkopf und bei schmalem Kopf vor „Direkt zu“,
+unter einer gegebenenfalls laufenden Kampagne. Die Lupe führt zum vorhandenen Feld.
+Auf der Ergebnisseite bleibt das ausgefüllte Suchfeld die einzige Suche, Bereich und
+Sortierung lassen sich auf kleinen Bildschirmen aufklappen.
+„Direkt zu“ bündelt vier gleichwertige Ziele für Gebietssuche, Behördenfinder, Haushalt
+und OstRecht. Das Raster wechselt von vier auf zwei und bei Platzmangel auf eine Spalte.
+Erst danach folgen gültige Hinweise, die Mitglieder des amtierenden Staatsrates und
+gegebenenfalls ein befristeter Gruß. „Aktuelle Vorhaben“ verwendet die datierten
+Hervorhebungen der Themendaten.
 Verkündungen, Haushaltsunterlagen und offene Stellen folgen vor den kurzen Listen zu Presse und
 Zuständigkeiten. Der gemeinsame Serviceabschluss bündelt Kontakt und zugängliche Angebote.
 
@@ -800,6 +803,10 @@ des sichtbaren Einstiegs werden Bilder verzögert geladen.
 Unterseiten folgen der Hierarchie Behördenkopf, bereichsbezogener Einstieg (`SectionHero.astro`
 mit den Varianten `government`, `topics`, `law`, `budget`, `reform`, `press`, `service`, `freestate`,
 `plain`), lokale Orientierung, fachliche Module, Serviceband und Footer. Die fachliche Variante bestimmt Akzent und Medienanteil.
+Die Brotkrume zeigt den Rückweg. Eine zusätzliche Oberzeile braucht einen eigenen
+Informationswert wie Textsorte, Herausgeber oder Datum. Die Presseübersicht verbindet
+die jüngste Nachricht mit dem Pressekontakt. Mobil steht der Vorspann vor dem Foto.
+Breite Verzeichnisse, Suchergebnisse und Haushaltstabellen dürfen bis zu 92 rem nutzen.
 Die Dichte richtet sich nach dem Zweck. `compact` führt mit kurzer Einführung zum Fachinhalt,
 `dossier` leitet zur aufklappbaren Inhaltsnavigation über, die auf schmalen Bildschirmen geschlossen
 beginnt. Bei `tool` folgt die Suche oder das Verzeichnis unmittelbar auf den Einstieg. `section` kennzeichnet den regulären Bereichseinstieg. Seitentitel stehen in
@@ -831,8 +838,8 @@ ihre Sprungziele werden gegen die vorhandenen `id`-Attribute geprüft.
 
 Die Kreisreform-Seite liefert die Gebietssuche als Text; die interaktive Karte wird erst nach
 ausdrücklicher Freigabe geladen. Die Behördennummer 115 ist ein Orientierungsbegriff aus der
-zentralen Konfiguration und verweist auf den Kontaktbereich; ein `tel:`-Link erscheint nur bei
-ausdrücklich konfiguriertem Telefonweg.
+zentralen Konfiguration. Sie führt im Kontaktbereich zur Auskunft mit Behördenfinder.
+Das Bürgertelefon des Staatsrates ist ein eigener Kontaktweg.
 
 ### Haushaltsbereich
 
@@ -912,7 +919,7 @@ Volltexttreffer zeigt einen Ausschnitt um die Fundstelle mit hervorgehobenem Beg
   Beim Durchlaufen der Bezirke bleibt der Fokus im Auswahlfeld. Der Rückweg zum
   Bezirk öffnet die Kreisliste. Im gestapelten Layout führt „Zur Kartenansicht“
   aus dem Kreisdetail direkt zur fokussierten Karte und erhält den Ausschnitt.
-- **Zugangskarten.** Nur die häufigen Anliegen der Startseite und die zentralen Zugänge
+- **Zugangskarten.** Nur die Direktzugänge der Startseite und die zentralen Zugänge
   der Serviceübersicht erhalten einen örtlich helleren Rand am feinen Zeiger. Die Karte
   selbst bleibt stehen. Bei Tastaturbedienung ist der Fokusrahmen fest, auf Touchgeräten
   gibt es einen Druckzustand. Allgemeine Karten erhalten keinen Lichteffekt.

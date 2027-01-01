@@ -91,10 +91,12 @@ const steps = [
   .settlement { background: var(--color-surface-muted); padding: var(--space-3) var(--space-4); border-top: 0; }
   .settlement summary { min-height: 1.6rem; }
   @media screen and (min-width: 70rem) {
-    .funding { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .offer { display: contents; }
-    article { grid-row: 1 / span 7; grid-template-rows: subgrid; }
-    .proofs { grid-column: 1 / -1; }
+    @container (min-width: 54rem) {
+      .funding { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .offer { display: contents; }
+      article { grid-row: 1 / span 7; grid-template-rows: subgrid; }
+      .proofs { grid-column: 1 / -1; }
+    }
   }
   @media print {
     .steps { display: none; }

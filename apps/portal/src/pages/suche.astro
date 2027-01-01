@@ -9,7 +9,7 @@ const lawIndexUrl = `${import.meta.env.BASE_URL}search-index-recht.json`;
 const sectionOptions = siteConfig.sections.filter((section) => section.key !== 'home' && section.key !== 'law' && section.key !== 'kreisreform');
 ---
 
-<BaseLayout
+<BaseLayout mainWidth="wide"
   title="Suche"
   description="Durchsuchen Sie Themen, Pressemitteilungen, Personen, Haushalt, Service und das Rechtsportal des Ostdeutschen Freistaates."
   breadcrumbs={[
@@ -20,35 +20,31 @@ const sectionOptions = siteConfig.sections.filter((section) => section.key !== '
 >
   <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Suche' }]} />
 
-  <section class="section page-header">
-    <p class="eyebrow">Portalsuche</p>
-    <h1>Wonach suchen Sie?</h1>
-    <p class="lead">
-      Die Suche findet Seiten des Staatsportals und Vorschriften des Rechtsportals. Beide werden
-      getrennt ausgewiesen; der Bereichsfilter grenzt auf einen von beiden ein.
-    </p>
-  </section>
+  <h1>Suche</h1>
 
   <section
-    class="section search-shell"
+    class="search-shell"
     data-portal-search-root
     data-index-url={indexUrl}
     data-law-index-url={lawIndexUrl}
     data-law-search-url={getLawSearchUrl()}
   >
-    <form class="filter-bar" method="get" action={getPortalSearchUrl()} data-portal-search-form>
-      <div class="filter-bar__fields">
-        <label class="filter-field filter-field--wide" for="portal-search-query">
+    <form class="filter-bar" role="search" aria-label="Portalsuche" method="get" action={getPortalSearchUrl()} data-portal-search-form>
+      <label class="filter-field" for="portal-search-query">
           <span>Suchbegriff</span>
           <input
             id="portal-search-query"
             type="search"
             name="q"
             autocomplete="off"
-            placeholder="z. B. Kreisreform, Haushalt, Wohnvergesellschaftung, OstSchulG"
+            placeholder={siteConfig.searchPlaceholder}
             data-portal-search-query
           />
         </label>
+      <button type="button" class="search-options" aria-controls="search-filters" aria-expanded="false" hidden>
+        Bereich und Sortierung <span data-selection></span>
+      </button>
+      <div id="search-filters">
         <label class="filter-field" for="portal-search-area">
           <span>Bereich</span>
           <select id="portal-search-area" name="bereich" data-portal-search-area>
@@ -77,8 +73,7 @@ const sectionOptions = siteConfig.sections.filter((section) => section.key !== '
     </form>
 
     <p class="search-feedback search-feedback--hint" data-portal-search-status role="status" aria-live="polite">
-      Geben Sie einen Begriff ein, zum Beispiel Kreisreform, Haushalt, Kabinett oder eine
-      Gesetzesabkürzung.
+      Geben Sie einen Suchbegriff ein.
     </p>
     <p class="search-feedback search-feedback--examples" data-portal-search-examples>
       Beispiele: Kreisreform, Bildungsreform, Wohnvergesellschaftung, Kabinett, OGVBl.
@@ -104,3 +99,40 @@ const sectionOptions = siteConfig.sections.filter((section) => section.key !== '
     import '../scripts/portal-search-page.ts';
   </script>
 </BaseLayout>
+
+<style>
+  .filter-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem) auto;
+    align-items: end;
+    gap: 1rem;
+  }
+  .filter-field, .filter-field select, .filter-field input { min-width: 0; width: 100%; }
+  #search-filters { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; }
+  .filter-bar__actions { gap: .5rem; }
+  .filter-bar__actions button { min-height: 3.125rem; }
+  .search-options { display: none; }
+  .search-shell :global(.search-group__header) { margin-bottom: .5rem; }
+  .search-shell :global(.search-hit:first-child) { padding-block-start: .75rem; }
+  .search-shell :global(.search-hit__context) { max-width: 78ch; }
+  @container (max-width: 64rem) {
+    .filter-bar { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+    .filter-bar__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+    .filter-bar__actions button { width: auto; min-height: 2.875rem; padding-inline: .5rem; }
+    .search-options:not([hidden]) {
+      display: block;
+      padding: .5rem 0;
+      min-height: 2.75rem;
+      background: none;
+      border: none;
+      font: inherit;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-align: start;
+      cursor: pointer;
+    }
+    .search-options::before { content: '▸ '; }
+    .search-options[aria-expanded="true"]::before { content: '▾ '; }
+    .search-options:not([hidden])[aria-expanded="false"] + #search-filters { display: none; }
+    #search-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  }
+</style>

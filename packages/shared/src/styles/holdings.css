@@ -487,6 +487,7 @@
 
 .holdings-shared-card__heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: start;
   justify-content: space-between;
   gap: var(--space-4);
@@ -500,7 +501,8 @@
 }
 
 .holdings-shared-card__value {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  overflow-wrap: anywhere;
   color: var(--color-primary);
   font-size: var(--text-md);
   font-variant-numeric: tabular-nums;

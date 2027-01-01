@@ -286,10 +286,13 @@ function initCareerFilterModule(): void {
     }
     update();
   };
-  form.addEventListener('input', () => {
+  const syncFilters = () => {
     history.replaceState({ ...history.state, careerFilter: Object.fromEntries(new FormData(form)) }, '');
     update();
-  });
+  };
+  form.addEventListener('input', syncFilters);
+  // Erst nach dem reset-Ereignis setzt der Browser die Felder auf ihre Anfangswerte.
+  form.addEventListener('reset', () => requestAnimationFrame(syncFilters));
   // Die native Formularwiederherstellung kann erst nach pageshow erfolgen.
   window.addEventListener('pageshow', () => requestAnimationFrame(restore));
   restore();
@@ -348,6 +351,7 @@ function initContactRouterModule(): void {
     return;
   }
 
+  form.hidden = false;
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.contact-route-card'));
   const status = document.querySelector<HTMLElement>('[data-contact-router-status]');
 
@@ -364,7 +368,7 @@ function initContactRouterModule(): void {
     if (status) {
       status.textContent = selectedCard
         ? `Kontaktweg angezeigt: ${selectedCard.dataset.routeTitle ?? 'passender Kontaktweg'}.`
-        : 'Wählen Sie ein Anliegen aus. Das passende Ergebnis erscheint anschließend unterhalb der Auswahl.';
+        : '';
     }
   };
 

@@ -11,7 +11,6 @@ const breadcrumbs = [{ label:'Startseite', href:getHomeUrl() },{ label:'Service'
 <BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
   <Breadcrumbs items={breadcrumbs.map((item, i) => i === 2 ? { label: item.label } : item)} />
   <section class="section page-header">
-    <p class="eyebrow">Januar 2027</p>
     <h1>{title}</h1>
     <p class="lead">Sie werden dieses Jahr 18, bereiten eine Jugendbegegnung vor oder möchten Ihre Miete prüfen? Die neuen Regelungen beginnen zu unterschiedlichen Terminen.</p>
   </section>

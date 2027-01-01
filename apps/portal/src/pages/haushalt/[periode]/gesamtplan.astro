@@ -244,6 +244,7 @@ const hfKategorien = hfCodes.map((code) => ({ label: hfName(code), values: jahre
 ---
 
 <HaushaltLayout
+  mainWidth="wide"
   title={`Gesamtplan – ${periode.bezeichnung}`}
   description={`Gesamtplan des ${getPeriodenGenitiv(periode)} (${ctx.status.label}): Einnahmen und Ausgaben nach Arten, Hauptgruppen, Gruppen und Aufgabenbereichen, Finanzierungsübersicht und Kontrollsummen.`}
   breadcrumbs={ctx.breadcrumbs('Gesamtplan')}
@@ -251,9 +252,7 @@ const hfKategorien = hfCodes.map((code) => ({ label: hfName(code), values: jahre
 >
   <SectionHero
     slot="hero"
-    eyebrow={periode.bezeichnung}
     title="Gesamtplan"
-    status={ctx.status.label}
     lead={`Einnahmen und Ausgaben des Freistaates ${jahresText} nach Arten, Hauptgruppen, Gruppen und Aufgabenbereichen, mit Finanzierungsübersicht und Kontrollsummen.`}
     variant="budget"
   />

@@ -33,7 +33,7 @@ interface Props {
   noindex?: boolean;
   ogType?: 'website' | 'article';
   ogImage?: SeoImage;
-  mainWidth?: 'contained' | 'full';
+  mainWidth?: 'contained' | 'wide' | 'full';
 }
 
 const {
@@ -50,6 +50,9 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const home = currentPath === getHomeUrl();
+const onSearch = currentPath === getPortalSearchUrl();
+const localSearch = home ? '#home-portal-search' : onSearch ? '#portal-search-query' : undefined;
 const solidarity = solidarityForPage((await loadHomeContent()).solidarity, PORTAL_REFERENCE_DATE, currentPath);
 const base = import.meta.env.BASE_URL;
 const smallFlagAssetUrl = `${base}${siteConfig.officialFlagSmallAssetPath.replace(/^\//, '')}`;
@@ -90,7 +93,7 @@ const footerPortalLinks = portalAreas.map((area) => ({ ...area, isActive: curren
 
 const footerServiceLinks = [
   { href: getPortalSearchUrl(), label: 'Portalsuche' },
-  { href: getSiteUrl('serviceOverview'), label: 'Übersicht' },
+  { href: getSiteUrl('serviceOverview'), label: 'Seitenübersicht' },
   { href: getSiteUrl('contact'), label: 'Kontakt' },
   { href: getSiteUrl('career'), label: 'Karriere' },
   { href: getSiteUrl('publications'), label: 'Publikationen' },
@@ -160,7 +163,7 @@ const footerLegalLinks = [
               <AreaNavigation />
 
               <div class="site-header__tools">
-                <form
+                {!onSearch && <form
                   class="header-search"
                   action={getPortalSearchUrl()}
                   method="get"
@@ -174,11 +177,11 @@ const footerLegalLinks = [
                       type="search"
                       name="q"
                       autocomplete="off"
-                      placeholder="Suche auf der Website"
+                      placeholder={siteConfig.searchPlaceholder}
                     />
                     <button type="submit" aria-label="Suche starten"><PortalIcon name="search" /></button>
                   </div>
-                </form>
+                </form>}
                 <nav class="header-access-links" aria-label="Barrierearme Zugänge">
                   {headerAccessLinks.map((link) => (
                     <a href={link.href} aria-current={link.isActive ? 'page' : undefined}>
@@ -190,13 +193,13 @@ const footerLegalLinks = [
               </div>
 
               <div class="site-mobile-actions">
-                <a class="site-mobile-actions__search" href={getPortalSearchUrl()} aria-label="Portalsuche öffnen">
+                <a class="site-mobile-actions__search" href={localSearch ?? getPortalSearchUrl()} aria-label="Portalsuche öffnen">
                   <PortalIcon name="search" />
                 </a>
                 <details class="mobile-nav">
                   <summary class="mobile-nav__summary"><PortalIcon name="menu" /><span>Menü</span></summary>
                   <div class="mobile-nav__panel">
-                    <form
+                    {localSearch ? <a href={localSearch}>Portal durchsuchen</a> : <form
                       class="header-search header-search--mobile"
                       action={getPortalSearchUrl()}
                       method="get"
@@ -205,10 +208,10 @@ const footerLegalLinks = [
                     >
                       <label for="mobile-portal-search">Portal durchsuchen</label>
                       <div class="header-search__control">
-                        <input id="mobile-portal-search" type="search" name="q" autocomplete="off" placeholder={siteConfig.searchPlaceholder} />
-                        <button type="submit"><PortalIcon name="search" /><span>Suchen</span></button>
+                        <input id="mobile-portal-search" type="search" name="q" autocomplete="off" />
+                        <button type="submit" aria-label="Suchen"><PortalIcon name="search" /></button>
                       </div>
-                    </form>
+                    </form>}
                     <div class="mobile-nav__group">
                       <p class="eyebrow">Hauptbereiche</p>
                       <AreaNavigation mobile />
@@ -231,9 +234,10 @@ const footerLegalLinks = [
       {solidarity?.variant === 'bar' && <Solidarity {...solidarity} />}
       <main
         id="main-content"
-        class:list={['site-main', mainWidth === 'contained' ? 'container' : 'site-main--full']}
+        class:list={['site-main', mainWidth === 'full' ? 'site-main--full' : 'container', mainWidth === 'wide' && 'site-main--wide']}
       >
-        {solidarity?.variant === 'home' && <Solidarity {...solidarity} />}
+        {home && <h1 class="visually-hidden" id="home-hero-title">Staatsportal des Ostdeutschen Freistaates</h1>}
+        {solidarity?.variant === 'home'  && <Solidarity {...solidarity} />}
         <slot />
       </main>
 

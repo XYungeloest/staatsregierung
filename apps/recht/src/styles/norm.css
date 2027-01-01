@@ -1025,13 +1025,12 @@ a.norm-timeline__date:hover {
   }
 }
 
-/* Responsiv: 80 rem → zwei Spalten, 48 rem → eine Spalte */
-@media (max-width: 79.99rem) {
-  /* Ohne feste Inhaltsübersicht bestimmt die Schrift, ob die Seitenspalte noch passt. */
-  .law-main:has(> .norm-workspace) {
-    container: norm-reader / inline-size;
-  }
+/* Beide Spaltenwechsel folgen der verfügbaren Lesebreite und der Grundschrift. */
+.law-main:has(> .norm-workspace) {
+  container: norm-reader / inline-size;
+}
 
+@container norm-reader (width < 80rem) {
   .norm-workspace {
     grid-template-columns: minmax(0, 1fr) var(--col-aside);
   }
@@ -1051,7 +1050,9 @@ a.norm-timeline__date:hover {
   .norm-document {
     padding-left: 0;
   }
+}
 
+@media (max-width: 79.99rem) {
   .norm-details {
     grid-template-columns: minmax(0, 1fr) 20rem;
     gap: var(--space-6);

@@ -4,9 +4,6 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import EventCard from '../../components/portal/EventCard.astro';
 import PressReleaseCard from '../../components/portal/PressReleaseCard.astro';
 import SpeechCard from '../../components/portal/SpeechCard.astro';
-import PressNavigation from '../../components/portal/PressNavigation.astro';
-import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
-import ServiceCard from '../../components/portal/ServiceCard.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import { splitEventsByDate } from '@ostrecht/shared/lib/portal/dates.ts';
 import { loadEvents, loadPressReleases, loadSpeeches } from '@ostrecht/shared/lib/portal/content.ts';
@@ -15,7 +12,6 @@ import {
   getEventIndexUrl,
   getHomeUrl,
   getPressReleaseIndexUrl,
-  getPressReleaseUrl,
   getSpeechIndexUrl,
 } from '@ostrecht/shared/lib/portal/index.ts';
 
@@ -28,6 +24,7 @@ const leadRelease = releases[0];
 const additionalReleases = releases.slice(1, 4);
 const latestSpeech = speeches[0];
 const { upcoming: nextEvents } = splitEventsByDate(events);
+const { pressOffice } = siteConfig.contact;
 const calendarUrl = `${getEventIndexUrl()}kalender.ics`;
 const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, '')}rss.xml`;
 ---
@@ -38,28 +35,30 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
 >
   <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Presse & Aktuelles' }]} />
 
-  <SectionHero
-    eyebrow="Presse & Aktuelles"
-    title="Presse & Aktuelles"
-    lead="Pressemitteilungen, Reden, Termine und Medienkontakt des Staatsrates."
-    variant="press"
-    facts={[
-      { label: 'Pressemitteilungen', value: String(releases.length) },
-      { label: 'Künftige Termine', value: String(nextEvents.length) },
-      { label: 'Reden', value: String(speeches.length) },
-    ]}
-    actions={leadRelease ? [{ label: 'Neueste Pressemitteilung', href: getPressReleaseUrl(leadRelease.slug), primary: true }] : []}
-  />
-  <PressNavigation />
+  <header class="press-header">
+    <h1>Presse & Aktuelles</h1>
+    <nav aria-label="Presse und Aktuelles">
+      <a href={getPressReleaseIndexUrl()}>Pressemitteilungen</a>
+      <a href={getSpeechIndexUrl()}>Reden & Erklärungen</a>
+      <a href={getEventIndexUrl()}>Termine</a>
+      <a href="#presse-service">Kontakt</a>
+    </nav>
+  </header>
 
-  {leadRelease ? (
-    <section class="section">
-      <div class="section-header">
-        <h2>Neueste Mitteilung</h2>
+  <div class="press-front">
+    {leadRelease && <PressReleaseCard release={leadRelease} variant="featured" />}
+    <aside aria-labelledby="presse-service" data-visual-section="press-contact">
+      <h2 id="presse-service" tabindex="-1">Pressekontakt</h2>
+      <p>{pressOffice.label}</p>
+      <a href={`mailto:${pressOffice.email}`}>{pressOffice.email}</a>
+      <a href={`tel:${pressOffice.phone.replace(/\s+/gu, '')}`}>{pressOffice.phone}</a>
+      <div class="press-links">
+        <a href={rssUrl}>RSS-Feed</a>
+        <a href={calendarUrl}>Terminkalender</a>
+        <a href={getContactUrl()}>Weitere Kontaktwege</a>
       </div>
-      <PressReleaseCard release={leadRelease} variant="featured" />
-    </section>
-  ) : null}
+    </aside>
+  </div>
 
   {additionalReleases.length > 0 ? (
     <section class="section" data-visual-section="press-additional-releases">
@@ -72,35 +71,6 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
       <p class="section-link-row"><a class="inline-link" href={getPressReleaseIndexUrl()}>Alle Pressemitteilungen</a></p>
     </section>
   ) : null}
-
-  <section class="section section-muted" aria-labelledby="presse-service" data-visual-section="press-contact">
-    <div class="section-header">
-      <h2 id="presse-service">Kontakt und Abonnements</h2>
-    </div>
-    <div class="press-service-grid">
-      <aside class="press-contact-module">
-        <h3>{siteConfig.contact.pressOffice.label}</h3>
-        <p>Kontaktstelle für Medienanfragen zur Arbeit des Staatsrates.</p>
-        <p><a class="inline-link" href={`mailto:${siteConfig.contact.pressOffice.email}`}>{siteConfig.contact.pressOffice.email}</a><br /><a class="inline-link" href={`tel:${siteConfig.contact.pressOffice.phone.replace(/\s+/gu, '')}`}>{siteConfig.contact.pressOffice.phone}</a></p>
-        <p><a class="inline-link" href={getContactUrl()}>Weitere Kontaktwege</a></p>
-      </aside>
-      <div class="service-entry-grid">
-        <ServiceCard title="RSS-Feed" body="Neue Pressemitteilungen im Feed abonnieren." href={rssUrl} icon="press" />
-        <ServiceCard title="Terminkalender" body="Termine und Arbeitsbesuche als Kalender abonnieren." href={calendarUrl} icon="topics" />
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-header">
-      <h2>Bereiche für Medien und Öffentlichkeit</h2>
-    </div>
-    <ul class="direct-entry-list">
-      <li><strong>Pressemitteilungen</strong><span><a class="inline-link" href={getPressReleaseIndexUrl()}>Alle Meldungen nach Datum und Ressort</a></span></li>
-      <li><strong>Reden & Erklärungen</strong><span><a class="inline-link" href={getSpeechIndexUrl()}>Redetexte und Erklärungen des Staatsrates</a></span></li>
-      <li><strong>Termine & Archiv</strong><span><a class="inline-link" href={getEventIndexUrl()}>Künftige und vergangene Veranstaltungen</a></span></li>
-    </ul>
-  </section>
 
   <section class="section section-muted" data-visual-section="press-dates">
     <div class="content-grid">
@@ -119,3 +89,21 @@ const rssUrl = `${getPressReleaseIndexUrl().replace(/pressemitteilungen\/$/u, ''
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .press-header, .press-header nav, .press-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+  .press-header { justify-content: space-between; padding-block: .5rem 1.25rem; border-bottom: 1px solid var(--color-border-strong); }
+  .press-header h1, .press-front h2 { margin: 0; }
+  .press-header a, .press-front a { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .press-header a { padding-block: .3rem; }
+  .press-front { display: grid; grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
+  .press-front aside { display: grid; align-content: start; gap: .625rem; padding: 1.5rem; border-top: .25rem solid var(--color-secondary); border-radius: var(--radius-md); background: var(--color-info-blue); overflow-wrap: anywhere; }
+  .press-front p { margin: 0; }
+  .press-links { margin-block-start: .5rem; border-top: 1px solid var(--color-border-strong); padding-block-start: .75rem; }
+  @container (min-width: 64rem) { .press-header a[href="#presse-service"] { display: none; } }
+  @container (width < 64rem) {
+    .press-front { grid-template-columns: minmax(0, 1fr); margin-block: 1rem; gap: 1rem; }
+    .press-header { padding-block: 0 .75rem; }
+    .press-header nav { row-gap: .125rem; }
+  }
+</style>
