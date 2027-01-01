@@ -1,0 +1,37 @@
+---
+interface Props { dark?: boolean }
+---
+<svg class:list={['terrain', { 'terrain--dark': Astro.props.dark }]} aria-hidden="true" focusable="false"
+  viewBox="0 0 480 210" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor">
+  {Array.from({ length: 22 }, (_, i) =>
+    <path vector-effect="non-scaling-stroke" transform={`translate(342 114) scale(${1 - i * .043})`}
+      d="M-383 28C-337-41-269 9-206-100S-145-254-21-187S189-250 244-94S65 10 92 126S-54 248-165 148S-452 124-383 28Z" />
+  )}
+</svg>
+<style>
+  .terrain { display: none; }
+  @media screen and (min-width: 62rem) and (forced-colors: none) {
+    .terrain {
+      display: block;
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 35%;
+      height: 100%;
+      color: #527da75c;
+      mask-image: linear-gradient(90deg, transparent, black 68%);
+      pointer-events: none;
+    }
+    .terrain--dark { color: #9bccf587; }
+    .terrain + :global(.section-hero__inner) { position: relative; }
+    .terrain:not(.terrain--dark) { height: min(100%, 16rem); mask-image: linear-gradient(90deg, transparent, black), linear-gradient(black 40%, transparent); mask-composite: intersect; }
+  }
+  @media screen and (forced-colors: none) {
+    :global(.section-hero.section-hero--compact):has(.terrain--dark) {
+      background: var(--color-primary-hover);
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
+    }
+    .terrain--dark + :global(.section-hero__inner) { padding-block: clamp(1.25rem, 2.5vw, 2rem); }
+    .terrain--dark + :global(.section-hero__inner h1) { color: white; font-size: clamp(1.8rem, 3.6vw, 3.15rem); }
+    .terrain--dark + :global(.section-hero__inner .eyebrow) { color: #f5ce75; }
+  }
+</style>

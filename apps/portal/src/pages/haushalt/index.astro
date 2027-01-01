@@ -390,7 +390,7 @@ const heroFacts = [
     const zusatz = entry.statusTone === 'geltend' ? '' : ` (${entry.statusLabel})`;
     return { label: `Ausgaben ${jahr.jahr}${zusatz}`, value: formatEuroCompact(jahr.ausgaben) };
   }),
-  { label: 'Einzelpläne', value: String(kopf.einzelplaene) },
+  { label: 'Einzelpläne', value: String(kopf.einzelplaene), countUp: true },
 ];
 
 const navItems = getHaushaltNavItems('ueberblick');

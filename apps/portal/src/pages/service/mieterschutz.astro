@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
+import Topography from '../../components/portal/Topography.astro';
+import '../../scripts/line-marker.css';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import { getHomeUrl, getServiceUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { getNormUrl, getPublicationUrl } from '@ostrecht/shared/lib/norms/routes.ts';
@@ -8,26 +11,60 @@ import { PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
 
 const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Service', href: getServiceUrl() }, { label: housingTitle, href: housingUrl }];
 const edition = (number: number) => getPublicationUrl('ogvbl-2027-' + number);
+const topics = [['', 'Alle Instrumente'], ...instruments];
+// Die Kurzangabe verweist auf die vollständigen Regeln darunter. Die Ortsziele stammen aus der Liste.
+const periods = {
+  beginn: '1. Januar 2026 bis 28. Februar 2027 · OGVBl. 2025 Nr. 11. Vom 1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 7.',
+  index: '1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 8. Maßgeblich ist der Zugang der Änderungserklärung.',
+  kappung: '1. Januar 2026 bis 31. Dezember 2030 · OGVBl. 2025 Nr. 12. Prüfen Sie zuerst den Mietenstopp.',
+  stopp: '23. Januar 2026 bis 28. Februar 2027 · OGVBl. 2026 Nr. 2. Vom 1. März 2027 bis 31. Dezember 2030 · OGVBl. 2027 Nr. 9 für bei Inkrafttreten bestehende Mietverhältnisse.',
+  kuendigung: '1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 8. Bei Veräußerung oder Belastung nach dem 28. Februar 2027 kann die individuelle Sperrfrist darüber hinausreichen.',
+  erhaltung: '1. März 2027 bis 29. Februar 2032 · OGVBl. 2027 Nr. 10. Lassen Sie Gebiet und Geltung der örtlichen sozialen Erhaltungssatzung bei der Gemeinde prüfen.',
+  bauland: 'Eine Ausweisung zur Baulandmobilisierung mit Zeitraum ist hier nicht belegt. Fragen Sie die örtliche Bauverwaltung.',
+  eigentum: 'Eine eigene Gebietsausweisung mit Zeitraum ist hier nicht belegt. Die Bauverwaltung prüft den Vorrang des § 250 und die Ausnahme in Absatz 7 Satz 2.',
+};
 const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
 ---
 <BaseLayout title={housingTitle} description={housingSummary} breadcrumbs={breadcrumbs}>
   <Breadcrumbs items={breadcrumbs.map((item, index) => index === 2 ? { label: item.label } : item)} />
-  <section class="section page-header">
-    <p class="eyebrow">Wohnen und Miete</p>
-    <h1>{housingTitle}</h1>
+  <SectionHero variant="service" density="compact" eyebrow="Wohnen und Miete" title={housingTitle}>
+    <Topography dark slot="terrain" />
+  </SectionHero>
+  <div class="introduction">
     <p class="lead">{PORTAL_REFERENCE_DATE < '2027-03-01' ? 'Bis einschließlich 28. Februar 2027 gelten die bisherigen Mietgebiete. Die neuen Gebietsregeln beginnen erst am 1. März.' : 'Die Gebietsregeln zum 1. März 2027 haben unterschiedliche Laufzeiten.'} Prüfen Sie den Ort der Wohnung und den Zeitpunkt, auf den es bei Ihrem Vertrag ankommt.</p>
+  </div>
+  <noscript><style is:inline>#auswahl { display: none !important; }</style></noscript>
+  <div inert id="auswahl">
+    <label class="compact">Thema
+      <select id="instrument">{topics.map(([id,title]) => <option value={id}>{title.split(' · ')[0]}</option>)}</select>
+    </label>
+    <fieldset>
+      <legend>Thema</legend>
+      <div class="line-track">
+        {topics.map(([id,title]) => <label data-instrument={id}>
+          <input type="radio" name="thema" value={id} checked={!id} />
+          {title.split(' · ')[0]}
+        </label>)}
+      </div>
+    </fieldset>
+    <div class="answer">
+      <label>Gemeinde<select id="ort"><option value="">Alle Gemeinden</option>{[...municipalities].sort((a,b) => a.name.localeCompare(b.name, 'de')).map(({ name,id }) => <option value={id}>{name}</option>)}</select></label>
+      <div class="finding">
+        <p role="status">Alle Gemeinden · Alle Instrumente</p>
+        <p data-intro>Wählen Sie ein Thema und eine Gemeinde. Für Regelungen nach dem Baugesetzbuch ist das Grundstück gesondert zu prüfen.</p>
+        {instruments.map(([id]) => <p data-period={id} hidden>{periods[id]}</p>)}
+        <p data-term hidden></p>
+        <a data-local href="#ortsverzeichnis">Zum Ortsverzeichnis</a>
+        <a data-rules href="#regeln">Regeln und Zeiträume</a>
+      </div>
+      <button type="button">Auswahl zurücksetzen</button>
+    </div>
+  </div>
+  <section class="section" id="orte" aria-labelledby="ortsverzeichnis">
     <p>Die Ortsliste gilt für die fünf Regelungen des Bürgerlichen Gesetzbuchs (BGB). Für Grundstücke nach dem Baugesetzbuch (BauGB) ist eine eigene Prüfung nötig. Ein fehlender Ortsnachweis schließt andere Schutzrechte nicht aus.</p>
     <nav aria-label="Mieterschutz"><a href="#orte">Gemeinden und Begründungen</a> · <a href="#regeln">Regeln und Zeiträume</a> · <a href="#hilfe">Wohin mit einem Hinweis?</a> · <a href="#planung">Kommunale Förderung</a></nav>
-  </section>
-  <section class="section" id="orte" aria-labelledby="ortsverzeichnis">
     <h2 id="ortsverzeichnis">Gemeinden und Begründungen</h2>
     <p>Die neuen Verordnungen beziehen sich auf die Gemeindegrenzen am 1. März 2027. Die früheren Texte verwenden teils kürzere Ortsnamen. Bei Grenzänderungen kommt es auf die Zuordnung im jeweiligen Zeitraum an.</p>
-    <div hidden id="auswahl">
-      <label>Gemeinde<select id="ort"><option value="">Alle Gemeinden</option>{[...municipalities].sort((a,b) => a.name.localeCompare(b.name, 'de')).map(({ name,id }) => <option value={id}>{name}</option>)}</select></label>
-      <label>Instrument<select id="instrument"><option value="">Alle Instrumente</option>{instruments.map(([id,title]) => <option value={id}>{title}</option>)}</select></label>
-      <button type="button">Alle anzeigen</button>
-      <p role="status"></p>
-    </div>
     <p>Die Links führen zu den örtlichen Gründen, Maßnahmen und Fristen. Die Sperrfrist betrifft ausschließlich erfasste Fälle nach § 577a BGB. Bei einer Auswahl nach dem BauGB gilt der gesonderte Gebietshinweis unter <a href="#regeln">Regeln und Zeiträume</a>.</p>
     <ul class="orte">
       {municipalities.map(({ id,name,years }) => <li id={id} tabindex="-1">
@@ -54,7 +91,7 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
     </article>
     <article id="kappung"><h3>{instruments[2][1]}</h3>
       <p>Für die aufgeführten Gemeinden gilt vom 1. Januar 2026 bis 31. Dezember 2030 die besondere Kappungsgrenze für Erhöhungen bis zur ortsüblichen Vergleichsmiete. Sie bleibt im März 2027 bestehen. Prüfen Sie zuerst den Mietenstopp. Die Grenze allein erlaubt keine Erhöhung.</p>
-      <p><a href={getPublicationUrl('ogvbl-2025-12')}>OGVBl. 2025 Nr. 12</a> · <a href={getNormUrl('ostdeutsche-kappungsgrenzen-verordnung')}>Gebiete nach § 1</a></p>
+      <p><a href={getPublicationUrl('ogvbl-2025-12')}>OGVBl. 2025 Nr. 12</a> · <a href={getNormUrl('ostdeutsche-kappungsgrenzen-verordnung') + '#paragraph-1'}>Gebiete nach § 1</a></p>
     </article>
     <article id="stopp"><h3>{instruments[3][1]}</h3>
       <p>Für die genannten Orte gilt vom 23. Januar 2026 bis 28. Februar 2027 <a href={getPublicationUrl('ogvbl-2026-02')}>OGVBl. 2026 Nr. 2</a> mit <a href={getNormUrl(previous+'mieterhohungsbegrenzung')+'#paragraph-2'}>Begründung in § 2</a>. Für bereits zuvor fällige Erhöhungen bleibt das damalige Recht maßgeblich.</p>
@@ -89,42 +126,47 @@ const previous = 'verordnung-zur-bestimmung-der-gebiete-mit-';
   </section>
 </BaseLayout>
 <script>
-  const panel = document.getElementById('auswahl')!;
-  const place = panel.querySelector<HTMLSelectElement>('#ort')!;
-  const instrument = panel.querySelector<HTMLSelectElement>('#instrument')!;
-  const reset = panel.querySelector('button')!;
-  const rows = document.querySelectorAll<HTMLElement>('.orte li');
-  const sections = document.querySelectorAll<HTMLElement>('#regeln article');
-  function filter() {
-    const key = instrument.value;
-    const planning = ['erhaltung','bauland','eigentum'].includes(key);
-    rows.forEach(row => {
-      row.hidden = planning || (!!place.value && place.value !== row.id);
-      row.querySelectorAll<HTMLElement>('[data-for]').forEach(item => {
-        item.hidden = !!key && !item.dataset.for?.split(' ').includes(key);
-      });
-    });
-    sections.forEach(section => { section.hidden = !!key && key !== section.id; });
-    panel.querySelector('[role=status]')!.textContent = planning
-      ? 'Grundstück und örtliche Ausweisung gesondert prüfen. Siehe Regeln und Zeiträume.'
-      : (place.value ? place.selectedOptions[0].textContent : rows.length + ' Gemeinden') + ' · ' + instrument.selectedOptions[0].textContent;
-  }
-  panel.addEventListener('change', filter);
-  reset.addEventListener('click', () => { place.value = instrument.value = ''; filter(); });
-  window.addEventListener('pageshow', filter);
-  panel.hidden = false;
-  filter();
+  import '../../scripts/mieterschutz.ts';
 </script>
 <style>
-  #auswahl:not([hidden]) { display:flex; flex-wrap:wrap; gap:1rem; align-items:end; margin-block:1.5rem; }
-  label { display:grid; gap:.3rem; max-width:100%; min-width:0; font-weight:600; }
-  select,button { font:inherit; max-width:100%; min-width:0; padding:.65rem; border:1px solid currentColor; border-radius:.35rem; background:white; color:#123e66; }
-  button { cursor:pointer; }
-  [role=status] { flex-basis:100%; margin:0; }
+  .introduction { padding-block: 1rem; }
+  .introduction p { max-width: 90ch; margin: 0; }
+  #auswahl {
+    background: white;
+    padding: clamp(1rem, 3vw, 2.25rem);
+    display: grid;
+    gap: 1rem;
+    color: var(--color-heading);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  fieldset { display: none; padding: 0; margin: 0; border: 0; min-width: 0; }
+  .answer, .compact, .answer label { display: grid; min-width: 0; align-content: start; gap: .5rem; }
+  legend, label { font-size: var(--text-lg); font-weight: 700; }
+  legend { margin-bottom: .5rem; }
+  select, button { font: inherit; font-size: 1rem; font-weight: 550; min-width: 0; min-height: 2.85rem; width: 100%; padding: .5rem; border: 1px solid currentColor; border-radius: .25rem; background: white; color: var(--color-heading); }
+  button { justify-self: start; cursor: pointer; border: 0; text-decoration: underline; text-underline-offset: .22em; padding-inline: 0; width: auto; color: var(--color-primary); }
+  .finding { background: var(--color-surface-muted); padding: 1rem; border-left: 3px solid var(--color-secondary); margin-top: .5rem; overflow-wrap: anywhere; }
+  .finding p { margin: 0 0 .65rem; }
+  .finding a:not([hidden]) { display: block; padding-block: .4rem; font-weight: 600; }
+  [role=status] { font-size: var(--text-base-plus); font-weight: 700; line-height: 1.35; }
+  [role=status][data-confirmed]::before { content: ''; display: inline-block; width: .42em; height: .75em; border: solid var(--color-secondary); border-width: 0 .14em .14em 0; transform: rotate(45deg); margin: 0 .6em 0 .2em; }
+  @media screen and (min-width: 57rem) {
+    #auswahl { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4%; }
+    .compact { display: none; }
+    fieldset { display: block; }
+    .line-track label { display: flex; padding: .55rem 1rem; min-height: 2.75rem; align-items: center; cursor: pointer; font-size: 1rem; font-weight: 500; }
+    .line-track label:hover, .line-track label:has(:checked) { background: var(--color-info-blue); }
+    .line-track label:has(:checked) { font-weight: 700; color: var(--color-primary); }
+    .line-track label:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: -3px; }
+    .line-track input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    .finding { min-height: 15rem; padding: 1.25rem; }
+  }
+  #orte nav { margin-bottom: 1.5rem; }
   .orte { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem; }
   .orte li { padding:1rem; border-left:.25rem solid #21826c; background:#f3f7fa; }
   .orte :is(a,span):not([hidden]) { display:block; padding-block:.3rem; }
   article { margin-block:1.75rem; }
   .section p { max-width:78ch; }
-  @media print { #auswahl:not([hidden]) { display:none; } .orte { display:block; columns:2; } .orte li, article { break-inside:avoid; } .orte [hidden], article[hidden] { display:block !important; } }
+  @media print { #auswahl { display:none; } .orte { display:block; columns:2; } .orte li, article { break-inside:avoid; } .orte [hidden], article[hidden] { display:block !important; } }
 </style>

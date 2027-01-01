@@ -1,4 +1,5 @@
 ---
+import CountUp from './CountUp.astro';
 import ResponsivePicture from '@ostrecht/shared/components/portal/ResponsivePicture.astro';
 
 type Variant =
@@ -16,6 +17,7 @@ interface Fact {
   label: string;
   value: string;
   href?: string;
+  countUp?: boolean;
 }
 
 interface Action {
@@ -74,6 +76,7 @@ const primaryActionIndex = actions.findIndex((action) => action.primary);
     image?.kind === 'portrait' && 'section-hero--profile',
   ]}
 >
+  <slot name="terrain" />
   <div class="section-hero__inner">
     <div class="section-hero__copy">
       <p class="eyebrow">{eyebrow}</p>
@@ -88,7 +91,9 @@ const primaryActionIndex = actions.findIndex((action) => action.primary);
           {facts.map((fact) => (
             <div>
               <dt>{fact.label}</dt>
-              <dd>{fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</dd>
+              <dd>{fact.href ? <a href={fact.href}>{fact.value}</a> : fact.countUp ? (
+                <CountUp value={fact.value} />
+              ) : fact.value}</dd>
             </div>
           ))}
         </dl>
