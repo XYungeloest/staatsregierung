@@ -13,15 +13,18 @@ const lawURL = `http://127.0.0.1:${lawPort}`;
 const selectedSiteTargets = normalizeSiteTargets(process.env.SITE_TARGETS);
 // Ohne Filter laufen alle Fachgruppen der gewählten Anwendungen. Bei falscher
 // Übergabe weder alle noch stillschweigend keine prüfen.
-const groups = process.env.BROWSER_GROUPS?.split(',') ?? groupNames;
-for (const name of groups) {
-  if (!Object.hasOwn(browserGroups, name)) throw new Error(`Ungültige Fachgruppe „${name}“`);
-}
-const details = Object.entries(browserGroups)
-  .filter(([name, group]) => groups.includes(name) && selectedSiteTargets.includes(group.site))
+const filter = process.env.BROWSER_GROUPS;
+const available = Object.entries(browserGroups)
+  .filter(([, group]) => selectedSiteTargets.includes(group.site))
   .map(([name]) => name);
-if (!details.length) throw new Error('Keine Fachgruppe passt zu SITE_TARGETS');
-const excluded = groupNames.filter(name => !details.includes(name)).map(name => `**/details/${name}.spec.ts`);
+const details = filter === 'core-only' ? [] : filter?.split(',') ?? available;
+for (const name of details) {
+  if (!Object.hasOwn(browserGroups, name)) throw new Error(`Ungültige Fachgruppe „${name}“`);
+  if (!available.includes(name)) {
+    throw new Error(`Fachgruppe „${name}“ passt nicht zu SITE_TARGETS`);
+  }
+}
+const excluded = filter === 'core-only' ? ['**/details/**'] : groupNames.filter(name => !details.includes(name)).map(name => `**/details/${name}.spec.ts`);
 const webServer = [];
 
 if (selectedSiteTargets.includes('portal')) {

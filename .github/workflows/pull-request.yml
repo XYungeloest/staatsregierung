@@ -48,6 +48,7 @@ jobs:
       a11y_targets: ${{ steps.scope.outputs.a11y_targets }}
       compat_targets: ${{ steps.scope.outputs.compat_targets }}
       detail_groups: ${{ steps.scope.outputs.detail_groups }}
+      compat_groups: ${{ steps.scope.outputs.compat_groups }}
       playwright_version: ${{ steps.scope.outputs.playwright_version }}
     steps:
       - name: Repository auschecken
@@ -273,7 +274,7 @@ jobs:
         if: ${{ needs.classify.outputs.compat_targets != '' }}
         env:
           SITE_TARGETS: ${{ needs.classify.outputs.compat_targets }}
-          BROWSER_GROUPS: ${{ needs.classify.outputs.detail_groups }}
+          BROWSER_GROUPS: ${{ needs.classify.outputs.compat_groups }}
         run: npm run test:browsers:compat
 
   # Vollbestand-Seed parallel zu quality, nur bei Laufzeit-/Projektions-/Bestandsänderungen:

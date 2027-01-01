@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { lawUrl, searchApi, searchWordOf, suggestions } from '../helpers/law-runtime.ts';
+import { siteUrls } from '../../packages/shared/src/config/site-routing.ts';
+import { loadTopics } from '../../packages/shared/src/lib/portal/norm-portal-content.ts';
+import { fixtureRole, lawUrl, publicationIndex, searchApi, searchWordOf, suggestions } from '../helpers/law-runtime.ts';
 
 test('Normverzeichnis filtert und paginiert serverseitig; die Buchstabenleiste zeigt alle Buchstaben', async ({ page }) => {
   await page.goto(lawUrl('/gesetze/'));
@@ -190,7 +192,7 @@ test('Registerseiten bewahren den Buchstaben bei Wechsel und Reload, ohne fremde
   await expect(page.locator('[data-index-count]')).toContainText(/\d+ Vorschrift/u);
 });
 
-test('Förderrichtlinien sind nach Förderbereichen gegliedert und über Sprungziele erreichbar', async ({ page }) => {
+test('Förderrichtlinien sind nach Förderbereichen gegliedert und über Sprungziele erreichbar', { tag: '@bestand' }, async ({ page, request }) => {
   await page.goto(lawUrl('/foerderrichtlinien/'));
   const sections = page.locator('[data-funding-section]');
   const sectionCount = await sections.count();
@@ -209,4 +211,19 @@ test('Förderrichtlinien sind nach Förderbereichen gegliedert und über Sprungz
   await expect(page).toHaveURL(new RegExp(`bereich=${areas[0]}`, 'u'));
   await expect(page.locator('[data-funding-section]')).toHaveCount(1);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/u);
+  // Nur eine tatsächlich einem Programm zugeordnete Richtlinie trägt die beiden Rückwege.
+  const programme = (await loadTopics()).flatMap(topic => topic.modules.flatMap(module =>
+    module.type === 'funding' ? module.items.map(item => ({ topic: topic.slug, slug: item.normSlug })) : []))[0];
+  const slug = process.env.OSTRECHT_D1_FIXTURE ? fixtureRole('foerderrichtlinie') : programme.slug;
+  expect((await page.goto(lawUrl(`/norm/${slug}/`)))?.status()).toBe(200);
+  const links = page.getByRole('navigation', { name: 'Förderung und Quellen' });
+  if (process.env.OSTRECHT_D1_FIXTURE) {
+    await expect(links).toHaveCount(0);
+  } else {
+    const issue = (await publicationIndex(request)).publications.find(issue => issue.entries.some(entry => entry.normSlug === slug));
+    expect(issue, 'Ausgabe der Förderrichtlinie').toBeDefined();
+    await expect(links.getByRole('link', { name: 'Förderbedingungen und Antragsstand' })).toHaveAttribute('href',
+      new URL(`/themen/${programme.topic}/#programm-${slug}`, siteUrls.portal).href);
+    await expect(links.getByRole('link', { name: /Zur Ausgabe/u })).toHaveAttribute('href', `/verkuendungen/${issue!.slug}/`);
+  }
 });

@@ -573,6 +573,8 @@ async function main() {
       `a11y_targets=${result.a11yTargets.join(',')}`,
       `compat_targets=${result.compatTargets.join(',')}`,
       `detail_groups=${result.detailGroups.join(',')}`,
+      // Beispielsweise kann nur das Portal Kompatibilität brauchen, aber nur OstRecht Fachfälle.
+      `compat_groups=${result.detailGroups.filter(name => result.compatTargets.includes(browserGroups[name].site)).join(',') || 'core-only'}`,
       `editorial_only=${result.editorialOnly}`,
       `changed_law=${result.changedLaw ? JSON.stringify(result.changedLaw) : ''}`,
       `run_full_corpus_smoke=${result.runFullCorpusSmoke}`,

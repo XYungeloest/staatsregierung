@@ -461,7 +461,9 @@ Playwright startet eigene Server, damit der Datenbestand eindeutig bleibt.
 `tests/details/`, ihre Anwendung und die Produktpfade zu. Bei Mischänderungen vereinigt
 `classify` die Gruppen je Pfad. Unklare Änderungen erfassen alle Gruppen der betroffenen
 Anwendungen. Die kommagetrennte Liste `detail_groups` gehört zum PR-Nachweis. Ohne Gruppen
-entfällt der Fachschritt. Ein explizit leeres oder unbekanntes `BROWSER_GROUPS` ist ein Fehler.
+entfällt der Fachschritt. Für Firefox und WebKit begrenzt `compat_groups` die Auswahl auf die
+Kompatibilitätsziele. `BROWSER_GROUPS=core-only` lässt dort nur den Kern laufen, etwa bei
+rein dekorativen Karten. Leere, unbekannte oder zur Anwendung unpassende Filter sind Fehler.
 Ohne passenden PR-Nachweis läuft die Auswahl am Release-Build erneut. Bei gemeinsamem
 Vollbestand übernimmt der Korpuslauf dort die `@bestand`-Fälle genau einmal.
 

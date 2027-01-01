@@ -1,4 +1,7 @@
-import { expect, test, type APIRequestContext, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { formatShortDate } from '../../apps/recht/src/lib/dates.ts';
+import { summarizeAffectedUnits } from '../../packages/shared/src/lib/norms/affected-units.ts';
+import { loadTopics } from '../../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { loadNormMeta } from '../../packages/shared/src/lib/norms/loader.ts';
 import { toDisplayText } from '../../packages/shared/src/lib/norms/presentation.ts';
 import { buildFixtureNorms } from '../helpers/fixture-corpus.ts';
@@ -8,13 +11,13 @@ import {
   currentDocuments,
   currentNormOfOrigin,
   editorialReferenceDate,
-  fixtureSlugsWithRole,
+  fixtureRole,
+  normSample,
   formatGermanDate,
   lawUrl,
   multiVersionNorm,
   publicationIndex,
   searchApi,
-  type ApiDocument,
 } from '../helpers/law-runtime.ts';
 import { prepareFunctionalPage } from '../helpers/browser.ts';
 
@@ -64,12 +67,10 @@ test('Fassungstitel, Gültigkeitsdaten und Rechtsereignisse folgen dem redaktion
 });
 
 test('Vorschriftendaten und Staatsportal-Bezüge einer allgemeinen Normseite', async ({ page }) => {
-  const [relatedSlug] = fixtureSlugsWithRole('portal-relations');
-  expect(relatedSlug, 'Fixture-Rolle portal-relations').toBeTruthy();
-  const relatedResponse = await page.goto(lawUrl(`/norm/${relatedSlug}/`));
-  // Die Rolle beschreibt eine Vorschrift des synthetischen Testbestands; gegen den Vollbestand
-  // gibt es sie nicht.
-  test.skip(relatedResponse?.status() === 404, `Der laufende Bestand führt ${relatedSlug} nicht.`);
+  const relatedSlug = process.env.OSTRECHT_D1_FIXTURE ? fixtureRole('portal-relations')
+    : (await loadTopics()).flatMap(topic => topic.rechtsgrundlagen).find(source => source.normSlug)?.normSlug;
+  expect(relatedSlug, 'Vorschrift mit Themenbezug').toBeTruthy();
+  expect((await page.goto(lawUrl(`/norm/${relatedSlug}/`)))?.status()).toBe(200);
   const facts = await openNormFacts(page);
   await expect(facts).toContainText('Vollzitat');
   await expect(facts).toContainText('Rechtsstand');
@@ -291,40 +292,35 @@ test('der Normkopf nennt den Änderungsakteur auf allen vier Ansichten gleich', 
   expect(new Set(lines).size, lines.join('\n')).toBe(1);
 });
 
-/** Erste geltende, übernommen und ostdeutsch geänderte Vorschrift, deren Fassung Marken gegen die Vorfassung trägt (die jüngste Fassung kann wortgleich sein, etwa nach einer Berichtigung). */
-async function markedNorm(page: Page, request: APIRequestContext): Promise<ApiDocument | undefined> {
-  for (const document of (await currentDocuments(request, '&origin=inherited-amended')).slice(0, 6)) {
-    await page.goto(lawUrl(document.currentUrl));
-    if (await page.locator('.norm-unit__change').count() > 0) return document;
-  }
-  return undefined;
-}
-
-test('Änderungen stehen am Ort der Änderung – im Text, in der Kopfzeile der Einheit und in der Übersicht', async ({ page, request }) => {
+test('Änderungen stehen am Ort der Änderung – im Text, in der Kopfzeile der Einheit und in der Übersicht', { tag: '@bestand' }, async ({ page, request }) => {
+  const { slug, unitId, from, to, earliest, validFrom } = await normSample(request, 'inherited-amended', '&origin=inherited-amended', (shown, norm) => {
+    const versions = [...norm.versions].sort((a, b) => a.validFrom.localeCompare(b.validFrom));
+    const previous = versions.findLast(v => v.validFrom < shown.validFrom);
+    if (!previous) return;
+    const unit = summarizeAffectedUnits(previous, shown).changed.find(entry => /^(§|Art)/u.test(entry.label));
+    if (unit) return { slug: norm.meta.slug, unitId: unit.anchor, from: previous.versionId, to: shown.versionId, validFrom: formatShortDate(shown.validFrom), earliest: versions[0].versionId };
+  });
   await prepareFunctionalPage(page);
   await page.setViewportSize({ width: 1440, height: 900 });
-  // Eine geltende Vorschrift mit gespeicherter Vorfassung (übernommen und ostdeutsch geändert).
-  const norm = await markedNorm(page, request);
-  test.skip(!norm, 'Keine übernommene, geänderte Vorschrift mit Marken gegen die Vorfassung im Bestand.');
-  const marks = page.locator('.norm-unit__change');
-  expect(await marks.count(), 'geänderte oder neue Einheiten').toBeGreaterThan(0);
-  const first = marks.first();
-  await expect(first).toHaveText(/^(geändert|neu) mit Wirkung vom \d{2}\.\d{2}\.\d{4}$/u);
-  const href = (await first.getAttribute('href')) ?? '';
-  expect(href).toMatch(/\/vergleich\/\?von=[^&]+&bis=[^#]+#vergleich-/u);
+  expect((await page.goto(lawUrl(`/norm/${slug}/`)))?.status()).toBe(200);
+  const unit = page.locator(`[data-norm-unit][id="${unitId}"]`);
+  const mark = unit.locator('.norm-unit__change');
+  expect(await mark.count(), `Änderungsmarke für ${slug}#${unitId}`).toBe(1);
+  await expect(mark).toHaveText(`geändert mit Wirkung vom ${validFrom}`);
+  const href = `/norm/${slug}/vergleich/?von=${from}&bis=${to}#vergleich-${unitId}`;
+  await expect(mark).toHaveAttribute('href', href);
   // Der geänderte Absatz trägt Randlinie und Fläche und sagt Vorlesern „geändert“.
   const changedAbs = page.locator('.norm-abs--changed');
   if (await changedAbs.count() > 0) {
     await expect(changedAbs.first().locator('.norm-abs__addr')).toContainText('geändert');
   }
   // Die Übersicht trägt die Kurzmarke mit vollständigem Text für Vorleser.
-  const unitId = await first.locator('xpath=ancestor::section[@data-norm-unit][1]').getAttribute('id');
-  const outlineMark = page.locator(`.norm-outline--desktop [data-outline-link="${unitId}"] .norm-outline__mark`);
-  await expect(outlineMark).toHaveCount(1);
-  await expect(outlineMark).toHaveAttribute('title', /mit Wirkung vom/u);
-  await expect(outlineMark.locator('[aria-hidden="true"]')).toHaveText(/^(geänd\.|neu)$/u);
-  // Der Link führt auf den Vergleich zur Vorfassung, dort trägt die Einheit denselben Anker.
-  const unit = page.locator('[data-norm-unit]:has(.norm-unit__change)').first();
+  for (const variant of ['desktop', 'sheet']) {
+    const outlineMark = page.locator(`.norm-outline--${variant} [data-outline-link="${unitId}"] .norm-outline__mark`);
+    await expect(outlineMark).toHaveCount(1);
+    await expect(outlineMark).toHaveAttribute('title', await mark.innerText());
+    await expect(outlineMark.locator('[aria-hidden="true"]')).toHaveText('geänd.');
+  }
   const details = unit.locator('[data-unit-history]');
   await expect(details).toHaveCount(1);
   await expect(details.locator('summary')).toHaveText(/^Verlauf/u);
@@ -332,25 +328,19 @@ test('Änderungen stehen am Ort der Änderung – im Text, in der Kopfzeile der 
   await details.locator('summary').click();
   const items = details.locator('.norm-unit__history-list li');
   await expect(items.first()).toBeVisible();
-  const validFrom = (await page.locator('.norm-page-header__line .r-strong').textContent())?.match(/\d{2}\.\d{2}\.\d{4}/u)?.[0];
+  await expect(page.locator('.norm-page-header__line .r-strong')).toContainText(validFrom);
   // Der Verlauf umfasst auch bereits gespeicherte künftige Fassungen.
-  const currentItem = items.filter({ hasText: validFrom! }).last();
+  const currentItem = items.filter({ hasText: validFrom }).last();
   await expect(currentItem).toBeVisible();
-  await expect(currentItem.locator('a')).toHaveAttribute('href', new RegExp(`/vergleich/\\?von=[^&]+&bis=[^#]+#vergleich-${unitId}$`, 'u'));
   expect(await currentItem.textContent()).toMatch(/^(geändert|neu): /u);
   await expect(currentItem.locator('a')).toHaveAttribute('href', href);
-  for (const other of await page.locator('[data-norm-unit]:not(:has(.norm-unit__change))').all()) {
-    const history = other.locator('[data-unit-history]');
-    if (await history.count() > 0) await expect(history.locator('summary')).toHaveText(/^Verlauf · \d+$/u);
-  }
+  const histories = page.locator('[data-norm-unit]:not(:has(.norm-unit__change)) [data-unit-history]');
+  const labels = await histories.evaluateAll(entries => entries.map(entry => entry.querySelector('summary')?.textContent?.trim()));
+  for (const label of labels) expect(label).toMatch(/^Verlauf · \d+$/u);
   await currentItem.locator('a').click();
   await expect(page.locator(`#vergleich-${unitId}`)).toBeVisible();
-  const hit = (await searchApi(request, '?versionScope=all&includeAmendments=1')).hits.find((entry) => entry.slug === norm!.slug);
-  const earliest = hit ? [{ validFrom: hit.validFrom, url: hit.url }, ...hit.otherVersions].sort((left, right) => left.validFrom.localeCompare(right.validFrom))[0] : undefined;
-  if (earliest) {
-    await page.goto(lawUrl(earliest.url));
-    await expect(page.locator('.norm-unit__change')).toHaveCount(0);
-  }
+  expect((await page.goto(lawUrl(`/norm/${slug}/version/${earliest}/`)))?.status()).toBe(200);
+  await expect(page.locator('.norm-unit__change')).toHaveCount(0);
 });
 
 test('der Fassungsvergleich verwechselt gewanderte Einheiten nicht mit neuen oder entfallenen', { tag: '@bestand' }, async ({ page, request }) => {

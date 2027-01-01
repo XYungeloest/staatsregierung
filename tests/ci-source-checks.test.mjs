@@ -113,6 +113,10 @@ test('PR, Vorschau und Release verdrahten die gewählten Prüfungen und die Sich
   assert.equal(details.env.BROWSER_GROUPS, '${{ needs.classify.outputs.detail_groups }}');
   assert.match(details.if, /detail_groups != ''/u);
   assert.equal(fallback.env.DETAILS, details.env.BROWSER_GROUPS);
+  const compat = pr.browser_smoke.steps.find(step => step.run === 'npm run test:browsers:compat');
+  assert.equal(compat.env.BROWSER_GROUPS, '${{ needs.classify.outputs.compat_groups }}');
+  assert.equal(fallback.env.COMPAT_GROUPS, compat.env.BROWSER_GROUPS);
+  assert.match(fallback.run, /BROWSER_GROUPS="\$COMPAT_GROUPS" npm run test:browsers:compat/u);
   assert.match(fallback.if, /checked_pr_run == ''/u);
   assert.match(pr.browser_smoke.if, /run_ui_smoke == 'true'/u);
   for (const name of ['deploy', 'd1_sync']) {

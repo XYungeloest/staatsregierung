@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { currentDocuments, fixtureSlugsWithRole, lawUrl, multiVersionNorm } from '../helpers/law-runtime.ts';
+import { buildNormOutline } from '../../packages/shared/src/lib/norms/display.ts';
+import type { NormBodyBlock } from '../../packages/shared/src/lib/norms/schema.ts';
+import { currentDocuments, lawUrl, multiVersionNorm, normSample } from '../helpers/law-runtime.ts';
 import { prepareFunctionalPage } from '../helpers/browser.ts';
 
 test.describe('200-Prozent-Zoom', () => {
@@ -23,12 +25,14 @@ test.describe('200-Prozent-Zoom', () => {
   });
 });
 
-test('Normtabellen geben nur belastbare Kopfzellen-Scope-Werte aus', async ({ page }) => {
-  const [tableSlug] = fixtureSlugsWithRole('norm-table');
-  expect(tableSlug, 'Fixture-Rolle norm-table').toBeTruthy();
-  const tableResponse = await page.goto(lawUrl(`/norm/${tableSlug}/`));
-  test.skip(tableResponse?.status() === 404, `Der laufende Bestand führt ${tableSlug} nicht.`);
-
+test('Normtabellen geben nur belastbare Kopfzellen-Scope-Werte aus', async ({ page, request }) => {
+  function hasColumnHeader(blocks: NormBodyBlock[]): boolean {
+    return blocks.some(block => (block.type === 'tableHeaderCell' && block.scope === 'col') ||
+      (block.children && hasColumnHeader(block.children)));
+  }
+  const slug = await normSample(request, 'norm-table', '', (version, norm) =>
+    hasColumnHeader(version.body) ? norm.meta.slug : undefined);
+  expect((await page.goto(lawUrl(`/norm/${slug}/`)))?.status()).toBe(200);
   const headerCells = page.locator('.norm-table th');
   const headerCount = await headerCells.count();
   expect(headerCount).toBeGreaterThan(0);
@@ -259,18 +263,14 @@ test('Tiefe Normanker bleiben unter dem gemessenen Amtsband erreichbar', async (
 });
 
 test('die Inhaltsübersicht gliedert lange Vorschriften in Aufklappgruppen', { tag: '@bestand' }, async ({ page, request }) => {
-  // Das Testfixture kennt keine Teile und Abschnitte; gegen den Vollbestand wird die erste
-  // Vorschrift mit Gliederungsgruppen geprüft.
-  const documents = await currentDocuments(request, '&type=gesetz');
-  let url = '';
-  for (const document of documents.slice(0, 12)) {
-    const response = await request.get(lawUrl(document.currentUrl));
-    if ((await response.text()).includes('data-outline-group')) { url = document.currentUrl; break; }
-  }
-  test.skip(!url, 'Keine Vorschrift mit Gliederungsgruppen im Bestand (Testfixture).');
-  await page.goto(lawUrl(url));
+  const { slug, anchor } = await normSample(request, 'ostdeutsch-original', '&type=gesetz', (version, norm) => {
+    const group = buildNormOutline(version.body).find(entry => entry.children.some(child => /^(§|Art)/u.test(child.label ?? '')));
+    if (group) return { slug: norm.meta.slug, anchor: group.anchor };
+  });
+  expect((await page.goto(lawUrl(`/norm/${slug}/`)))?.status()).toBe(200);
   const groups = page.locator('.norm-outline--desktop [data-outline-group]');
-  expect(await groups.count()).toBeGreaterThan(0);
+  const selected = groups.locator(`a[data-outline-link="${anchor}"]`);
+  expect(await selected.count(), `Gliederungsgruppe für ${slug}#${anchor}`).toBe(1);
   // Die erste Gruppe steht offen, die Summary nennt Bezeichnung und Normspanne.
   await expect(groups.first()).toHaveAttribute('open', /.*/u);
   await expect(groups.first().locator(':scope > summary')).toContainText(/§§?|Art\./u);

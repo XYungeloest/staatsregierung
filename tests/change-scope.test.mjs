@@ -85,6 +85,8 @@ test('Lokale Suchskripte wählen Fachfälle ohne Rechtsbestand, gemeinsame Ände
 test('Fachgruppen bleiben auch bei gemeinsamen Komponenten und gemischten Diffs an ihr Ziel gebunden', () => {
   const map = 'apps/portal/src/scripts/kreisreform-map.ts';
   const search = 'apps/recht/src/scripts/search-page.ts';
+  const component = 'apps/recht/src/components/norms/';
+  const budget = 'apps/portal/src/components/haushalt/RessortHaushalt.astro';
   for (const [paths, expected] of [
     [['content/presse/mitteilungen/a.json', 'content/normen/eins/meta.json'], []],
     [[map], ['kreisreform']],
@@ -94,6 +96,18 @@ test('Fachgruppen bleiben auch bei gemeinsamen Komponenten und gemischten Diffs 
     [['apps/portal/src/scripts/line-marker.ts'], ['mieterschutz', 'dossiers']],
     [['apps/recht/src/scripts/shell.ts'], ['norm', 'werkzeuge']],
     [['apps/recht/src/styles/norm.css'], ['norm', 'werkzeuge', 'fassungen']],
+    [[component + 'NormBody.astro'], ['norm', 'werkzeuge', 'fassungen']],
+    [[component + 'NormOutlineGroup.astro'], ['norm', 'fassungen']],
+    [[component + 'NormOutline.astro'], ['norm', 'fassungen']],
+    [[component + 'NormOutlineSheet.astro'], ['norm', 'fassungen']],
+    [['packages/shared/src/lib/portal/search-text.ts'], ['portal', 'portalsuche', 'rechtssuche']],
+    [[budget], ['portal', 'haushalt']],
+    [[budget, component + 'NormOutline.astro'], ['portal', 'haushalt', 'norm', 'fassungen']],
+    [['apps/portal/src/components/portal/CardLight.astro'], []],
+    [['apps/portal/src/components/portal/Photo.astro'], ['portal']],
+    [['packages/shared/src/components/portal/CountUp.astro'], ['haushalt']],
+    [[component + 'NormFundingLink.astro'], ['verzeichnisse']],
+    [['apps/recht/src/styles/shell.css'], ['rechtssuche', 'norm', 'werkzeuge', 'fassungen', 'verzeichnisse', 'veroeffentlichungen']],
     [[map, search, 'tests/details/kreisreform.spec.ts'], ['kreisreform', 'rechtssuche']],
     [['tests/details/mieterschutz.spec.ts', search], ['mieterschutz', 'rechtssuche']],
     [['tests/helpers/browser.ts'], groupNames],

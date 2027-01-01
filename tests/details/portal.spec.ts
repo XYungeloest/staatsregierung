@@ -1,4 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
+import { getVisibleSnapshotPeriods } from '../../apps/portal/src/lib/haushalt/perioden.ts';
+import { loadEinzelplanOverlays } from '../../apps/portal/src/lib/haushalt/oeffentlich.ts';
+import { getBudgetPeriodPlanUrl, getMinistryUrl } from '../../packages/shared/src/lib/portal/routes.ts';
 import { loadPressReleases } from '../../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { legacyRoutes } from '../../apps/portal/src/config/legacy-routes.mjs';
 import { prepareFunctionalPage } from '../helpers/browser.ts';
@@ -219,7 +222,13 @@ test('Regierung, Fachbehörden und unmittelbar unterstelltes Büro bleiben unter
       return links.filter((link, index) => links.indexOf(link) !== index);
     }));
   expect(await duplicates()).toEqual([]);
-  for (const url of [office, agencies[0]]) {
+  // Das Verzeichnis und die fachliche Zuordnung bestimmen die Stichprobe vor dem Profilaufruf.
+  const plan = getVisibleSnapshotPeriods().flatMap(({ id }) =>
+    Object.entries(loadEinzelplanOverlays(id)).flatMap(([ep, overlay]) =>
+      overlay.ministrySlugs.map(slug => ({ agency: getMinistryUrl(slug), href: getBudgetPeriodPlanUrl(id, ep) }))))
+    .find(({ agency }) => agencies.includes(agency));
+  if (!plan) throw new Error('Keine Fachbehörde mit zugeordnetem, freigegebenem Einzelplan gefunden');
+  for (const url of [office, plan.agency]) {
     await page.goto(url!);
     await expect(page.locator('h1')).toContainText(url === office ? 'Büro' : 'Staatssekretariat');
     const label = url === office ? 'Kontakt zum Büro' : 'Kontakt zum Staatssekretariat';
@@ -227,6 +236,7 @@ test('Regierung, Fachbehörden und unmittelbar unterstelltes Büro bleiben unter
     await expect(page.locator('#kontakt')).toBeVisible();
     expect(await duplicates(), url!).toEqual([]);
     const plans = page.locator('[data-ressort-haushalt]');
+    if (url === plan.agency) await expect(plans.locator(`table a[href="${plan.href}"]`)).toBeVisible();
     if (await plans.count()) {
       await expect(plans.locator('h2')).toHaveText('Zugeordnete Einzelpläne und Ansätze je Haushaltsjahr');
       await expect(plans.locator('table caption').first()).toBeVisible();
