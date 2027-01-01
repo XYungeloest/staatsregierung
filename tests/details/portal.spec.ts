@@ -50,9 +50,11 @@ test('alte Rechtspfade führen ohne Kette permanent zur funktional gleichen OstR
 });
 
 test('Rechtsbrücke führt mit einer Suche und eindeutigen Direktlinks zu OstRecht', async ({ page }) => {
-  await page.goto('/recht/');
+  const response = await page.goto('/recht/');
   const main = page.locator('#main-content');
   const law = 'https://recht.freistaat-ostdeutschland.de';
+  const directives = response?.headers()['content-security-policy']?.split(';').map(rule => rule.trim());
+  expect(directives).toContain(`form-action 'self' ${law}/suche/`);
   await expect(main.getByRole('heading', { level: 1, name: 'Recht und Gesetzgebung' })).toBeVisible();
   await expect(main.locator('#law-bridge-orientation-title')).toBeVisible();
   for (const [name, path] of [
