@@ -285,6 +285,8 @@ for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 
 
 siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und Gemeindesuche ohne Kartenstart', async ({ page }) => {
   await prepareFunctionalPage(page);
+  const shapes: string[] = [];
+  page.on('request', request => { if (request.url().endsWith('.geojson')) shapes.push(request.url()); });
   await page.goto('/kreisreform/');
   await expect(page.locator('.section-hero')).toBeVisible();
   await expect(page.locator('[data-map-load]')).toBeVisible();
@@ -299,6 +301,7 @@ siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und 
   await page.locator('[data-kreisreform-search-result]').click();
   await expect(page.locator('[data-kreisreform-search-detail]')).toBeVisible();
   await expect(page.locator('[data-kreisreform-map]')).toBeHidden();
+  expect(shapes).toEqual([]);
 });
 
 siteTest(['portal'])('externe Statistik und Kartenkacheln starten erst nach Freigabe', async ({ page }) => {
@@ -3145,6 +3148,15 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
         await expect(heading).toBeInViewport();
         await expect(heading).toBeFocused();
       }
+      const steps = card.locator('.steps a');
+      await expect(steps).toHaveCount(3);
+      await expect(card.locator('.programme-status')).toBeVisible();
+      for (const step of await steps.all()) {
+        const id = await step.getAttribute('href');
+        await step.press('Enter');
+        await expect(card.locator(id!)).toBeFocused();
+        await expect(card.locator(id!)).toBeInViewport();
+      }
       const details = section.locator('.offer').nth(i).locator('details').first();
       const before = await geometry();
       await details.locator('summary').press('Enter');
@@ -3227,7 +3239,7 @@ siteTest(['portal'])('Kreistabelle behält ihre erste Seite, bis Filter und Blä
   await prepareFunctionalPage(page);
   let releaseData!: () => void;
   const pending = new Promise<void>((resolve) => { releaseData = resolve; });
-  await page.route('**/data/kreisreform/neue-kreise.geojson', async (route) => {
+  await page.route('**/data/kreisreform/gebiete.json', async (route) => {
     await pending;
     await route.continue();
   });
@@ -3259,6 +3271,9 @@ siteTest(['portal'])('Reformdossier bietet auf dem Smartphone ein aufklappbares 
   await expect(section).toBeVisible();
   await section.click();
   await expect(page).toHaveURL(/#industrieprojekte$/u);
+  await expect(section).toHaveAttribute('aria-current', 'location');
+  await page.reload();
+  await expect(section).toHaveAttribute('aria-current', 'location');
   await page.setViewportSize({ width: 1280, height: 920 });
   await expect(section).toBeVisible();
 });
@@ -3386,4 +3401,135 @@ siteTest(['law'])('Absenden während der laufenden Eingabesuche stellt dieselbe 
   await searchSettled(page);
   expect(calls).toBe(1);
   await expect(page.locator('.search-hit').first()).toBeVisible();
+});
+
+siteTest(['portal'])('Mieterschutz hält Ortsziel, Thema und Verlauf über den Breitenwechsel zusammen', { tag: '@kompatibilitaet' }, async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/service/mieterschutz/');
+  const panel = page.locator('#auswahl');
+  const town = panel.locator('#ort');
+  const instrument = panel.locator('#instrument');
+  await expect(town).toHaveValue('');
+  await expect(instrument).toHaveValue('');
+  const [id] = await town.selectOption({ index: 1 });
+  const row = page.locator('.orte li:visible');
+  await expect(row).toHaveId(id);
+  await instrument.selectOption('beginn');
+  const href = await row.locator('[data-for="beginn"]').getAttribute('href');
+  await expect(panel.locator('[data-local]')).toHaveAttribute('href', href!);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(instrument).toBeHidden();
+  await expect(panel.locator('[value="beginn"][type="radio"]')).toBeChecked();
+  await panel.locator('[data-instrument="eigentum"]').click();
+  await expect(row).toHaveCount(0);
+  await expect(panel.locator('[data-local]')).toBeHidden();
+  await page.goBack();
+  await expect(row).toHaveId(id);
+  await page.reload();
+  await expect(panel.locator('[data-local]')).toHaveAttribute('href', href!);
+  await page.goto('/service/mieterschutz/?thema=bauland#' + id);
+  await expect(page.locator('#' + id)).toBeInViewport();
+  await panel.locator('button').click();
+  await expect(page.locator('.orte li:visible')).toHaveCount(await town.locator('option').count() - 1);
+  await expect(page.locator('#regeln article:visible')).toHaveCount(await instrument.locator('option').count() - 1);
+});
+
+siteTest(['portal'])('Karteninformation führt vom Bezirk zum Kreis, zurück und zur Grundansicht', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.goto('/kreisreform/');
+  await page.locator('[data-map-load]').click();
+  const select = page.locator('[data-map-district]');
+  await expect(select).toBeEnabled();
+  const [district] = await select.selectOption({ index: 1 });
+  const panel = page.locator('[data-detail-panel]');
+  await expect(panel.locator('h3')).toHaveText(district);
+  await panel.locator('summary').press('Enter');
+  const entries = panel.locator('li');
+  await expect(panel.locator('summary')).toContainText(String(await entries.count()));
+  const first = entries.getByRole('button').first();
+  const county = await first.innerText();
+  await page.locator('[data-layer-toggle="neueKreise"]').uncheck();
+  await first.press('Enter');
+  await expect(page.locator('[data-layer-toggle="neueKreise"]')).toBeChecked();
+  await expect(panel.locator('h3')).toBeFocused();
+  expect(county).toContain(await panel.locator('h3').innerText());
+  await panel.getByRole('button', { name: /Zurück zum Bezirk/u }).press('Enter');
+  await expect(panel.locator('h3')).toHaveText(district);
+  await expect(first).toBeVisible();
+  await page.locator('[data-map-reset]').click();
+  await expect(select).toHaveValue('');
+  await expect(panel.locator('details')).toHaveCount(0);
+});
+
+siteTest(['portal'])('Nur die Strukturkennzahl zählt und der kopierbare Wert bleibt stehen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/haushalt/');
+  const fact = page.locator('[data-count-up]');
+  await expect(fact).toHaveCount(1);
+  await expect(fact).toHaveText(/^\d+$/u);
+  const number = await fact.textContent();
+  await expect(fact.locator('[data-digit]')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  await fact.scrollIntoViewIfNeeded();
+  await expect(fact.locator('[data-digit]')).toHaveCount(0);
+  await expect(fact).toHaveText(number!);
+  await expect(fact.locator('[aria-live]')).toHaveCount(0);
+});
+
+siteTest(['portal'])('Servicekarten begrenzen das Licht auf gewählte Einstiege und lassen Texte stehen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  for (const path of ['/', '/service/']) {
+    await page.goto(path);
+    const card = page.locator('[data-card-light]').first();
+    const label = card.locator('a, .portal-access-card__title').first();
+    await card.scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
+    const before = await label.boundingBox();
+    await card.hover();
+    await expect.poll(() => label.boundingBox()).toEqual(before);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect.poll(() => card.evaluate(e => e.style.getPropertyValue('--light'))).toBe('');
+    await expect(page.locator('.portal-card[data-card-light]')).toHaveCount(0);
+  }
+});
+
+siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den letzten Kopierversuch', { tag: '@kompatibilitaet' }, async ({ page, request }) => {
+  const norm = await multiVersionNorm(request, { withUnits: true });
+  await prepareFunctionalPage(page);
+  await page.goto(lawUrl(norm.current.currentUrl));
+  const tools = page.locator('.norm-unit__tools:has([data-print-unit])').first();
+  const link = tools.locator('[data-copy-url]');
+  const message = tools.locator('[data-copy-feedback]');
+  await link.scrollIntoViewIfNeeded();
+  await link.focus();
+  await page.keyboard.press('Tab');
+  const tip = page.getByRole('tooltip');
+  await expect(tip).toContainText('drucken');
+  await expect(tools.locator('[data-print-unit]')).toHaveAttribute('aria-describedby', (await tip.getAttribute('id'))!);
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+  await page.evaluate(() => {
+    let calls = 0;
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: () => ++calls === 1 ? new Promise<void>((_, reject) =>
+        window.addEventListener('late-denial', () => reject(new Error()), { once: true })) : Promise.resolve(),
+    } });
+  });
+  await link.press('Enter');
+  await expect(message).toBeEmpty();
+  await link.press('Enter');
+  await expect(message).toHaveAttribute('data-copy-state', 'success');
+  await page.evaluate(() => window.dispatchEvent(new Event('late-denial')));
+  await expect(message).toHaveText(/kopiert/iu);
+  await expect(link).toBeFocused();
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  const bounds = await link.boundingBox();
+  await link.press('Enter');
+  await expect(message).toHaveAttribute('data-copy-state', 'error');
+  await expect(message).toContainText('Adresszeile');
+  expect(await link.boundingBox()).toEqual(bounds);
+  await expect(link).toBeFocused();
 });
