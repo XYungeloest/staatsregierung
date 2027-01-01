@@ -336,6 +336,7 @@ siteTest(['portal'])('Schmale Köpfe lassen Landesnamen und Suche auch vor der D
   await page.setViewportSize({ width: 390, height: 844 });
   const consent = page.locator('.consent-banner');
   await expect(consent).toBeVisible();
+  expect(await consent.locator('.consent-banner__text a').evaluate((link) => link.previousSibling?.textContent)).toMatch(/\s$/u);
   const search = page.locator('#home-portal-search');
   await expect(search).toBeInViewport();
   await search.click();
@@ -2600,6 +2601,15 @@ siteTest(['law'])('Qualitätspass Richtung E: Vorschriftendaten ohne doppelte Fu
   const hasPublishedColumn = headers.includes('Verkündet');
   const cells = await page.locator('.norm-protocol tbody tr').evaluateAll((rows, column) => rows.map((row) => row.children[column]?.textContent?.trim() ?? ''), hasPublishedColumn ? 1 : -1);
   if (hasPublishedColumn) expect(cells.some((cell) => cell !== '—' && cell !== ''), 'Spalte „Verkündet“ nur mit belegten Daten').toBe(true);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const lines = await page.locator('.norm-protocol thead th').evaluateAll((headings) => headings.map((heading) => {
+    const range = document.createRange();
+    range.selectNodeContents(heading);
+    return range.getClientRects().length;
+  }));
+  expect(Math.max(...lines), 'Tabellenköpfe müssen auch mobil als Wörter lesbar bleiben').toBeLessThanOrEqual(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 siteTest(['law'])('Qualitätspass Richtung E: die Inhaltsübersicht gliedert lange Vorschriften in Aufklappgruppen', async ({ page, request }) => {

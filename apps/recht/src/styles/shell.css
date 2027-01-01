@@ -617,6 +617,8 @@
   }
   .law-mobile-nav { margin-inline-start: auto; }
   .law-mobile-nav__panel, .law-main, .law-footer { overflow-wrap: anywhere; }
+  /* In horizontal rollbaren Tabellen bestimmt das längste Wort die Mindestbreite. */
+  .law-main :is(.r-table-wrap, .norm-table-wrap) { overflow-wrap: normal; }
   @container (width < 13rem) {
     .law-wordmark { max-width: 100%; flex-wrap: wrap; gap: var(--space-1); }
     .law-wordmark > span { padding-left: 0; border: 0; }
