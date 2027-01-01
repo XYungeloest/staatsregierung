@@ -9,15 +9,14 @@ import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 
 const authorityNumber = siteConfig.contact.authorityNumber;
-const authorityNumberHref = authorityNumber.directPhoneLink
-  ? `tel:${authorityNumber.number.replace(/\s+/gu, '')}`
-  : getSiteUrl(authorityNumber.pathKey);
+const contact = getSiteUrl(authorityNumber.pathKey);
+const onContact = Astro.url.pathname === contact;
 
 const services = [
   {
-    title: `${authorityNumber.label} ${authorityNumber.number}`,
-    text: 'Informationen und Kontaktwege',
-    href: authorityNumberHref,
+    title: onContact ? siteConfig.contact.citizenService.label : `${authorityNumber.label} ${authorityNumber.number}`,
+    text: onContact ? 'Allgemeine Anfragen' : 'Zuständige Stelle ermitteln',
+    href: onContact ? '#allgemein' : `${contact}#${authorityNumber.anchor}`,
     icon: 'phone' as const,
   },
   {
@@ -35,7 +34,7 @@ const services = [
   {
     title: 'RSS & Kalender',
     text: 'Mitteilungen und Termine verfolgen',
-    href: getPressUrl(),
+    href: `${getPressUrl()}#presse-service`,
     icon: 'rss' as const,
   },
 ];

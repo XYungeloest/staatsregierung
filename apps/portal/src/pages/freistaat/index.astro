@@ -1,4 +1,5 @@
 ---
+import Photo from '../../components/portal/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import FreestateNavigation from '../../components/portal/FreestateNavigation.astro';
@@ -10,10 +11,11 @@ import {
   getGovernmentUrl,
   getHomeUrl,
 } from '@ostrecht/shared/lib/portal/index.ts';
-import { loadCurrentGovernment, loadFreestatePages } from '@ostrecht/shared/lib/portal/content.ts';
+import { loadHomeContent, loadCurrentGovernment, loadFreestatePages } from '@ostrecht/shared/lib/portal/content.ts';
 import { getLawConstitutionUrl } from '@ostrecht/shared/lib/norms/index.ts';
 
 const [pages, currentGovernment] = await Promise.all([loadFreestatePages(), loadCurrentGovernment()]);
+const { hero } = await loadHomeContent();
 const orderedPages = [
   'land-und-leute',
   'staatsaufbau',
@@ -30,13 +32,12 @@ const orderedPages = [
 ---
 
 <BaseLayout
-  title="Über den Freistaat"
+  title="Land & Leute"
   description="Land und Leute, Staatsaufbau, Verfassung, Regionen, Hoheitszeichen und Geschichte des Ostdeutschen Freistaates."
 >
-  <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Über den Freistaat' }]} />
+  <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Land & Leute' }]} />
 
   <SectionHero
-    eyebrow="Über den Freistaat"
     title="Der Ostdeutsche Freistaat"
     lead="Land und Leute, Staatsaufbau, Verfassung, Regionen, Hoheitszeichen und Geschichte im Überblick."
     variant="freestate"
@@ -57,11 +58,11 @@ const orderedPages = [
     }}
   />
   <FreestateNavigation />
+  <Photo src={hero.image} alt={hero.imageAlt} sizes="(max-width: 86rem) 96vw, 1344px" />
 
   <section class="section" aria-labelledby="staatliche-orientierung">
     <div class="section-header">
       <h2 id="staatliche-orientierung">Staatliche Orientierung</h2>
-      <p>Direkte Zugänge zu den wichtigsten Institutionen und Grundlagen des Freistaates.</p>
     </div>
     <ul class="direct-entry-list">
       <li><strong>Örtliche Zuständigkeit</strong><a href={`${getKreisreformUrl()}#bezirk-suche`}>Gemeinde, Kreis und Bezirk finden</a></li>

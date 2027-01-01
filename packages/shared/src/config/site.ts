@@ -24,7 +24,7 @@ export const PORTAL_SECTIONS = [
   },
   {
     key: 'freestate',
-    label: 'Freistaat',
+    label: 'Land & Leute',
     pathKey: 'freestate',
     path: portalPaths.freestate,
     description: 'Staatsaufbau, Bezirke, Gebietssuche, Hoheitszeichen und Geschichte.',
@@ -32,7 +32,7 @@ export const PORTAL_SECTIONS = [
   },
   {
     key: 'government',
-    label: 'Staat & Behörden',
+    label: 'Staatsrat & Behörden',
     pathKey: 'government',
     path: portalPaths.government,
     description: 'Staatsrat, Staatssekretariate, Zuständigkeiten und öffentliche Beteiligungen.',
@@ -40,7 +40,7 @@ export const PORTAL_SECTIONS = [
   },
   {
     key: 'topics',
-    label: 'Politik & Vorhaben',
+    label: 'Themen & Reformen',
     pathKey: 'topics',
     path: portalPaths.topics,
     description: 'Regierungsprogramm, Vorhaben und Reformdossiers mit Stand und Rechtsgrundlagen.',
@@ -116,7 +116,7 @@ export const siteConfig = {
   officialCoatOfArmsAssetPath: '/favicon.svg',
   officialFlagText: 'OF',
   searchLabel: 'Portal durchsuchen',
-  searchPlaceholder: 'z. B. Thema, Ressort, Recht oder Presse',
+  searchPlaceholder: 'Thema, Behörde oder Vorschrift',
   paths: portalPaths,
   sections: PORTAL_SECTIONS,
   mainNavigation: PORTAL_SECTIONS.filter((section) => section.navigation).map((section) => ({
@@ -141,8 +141,9 @@ export const siteConfig = {
     authorityNumber: {
       label: 'Behördennummer',
       number: '115',
+      anchor: 'behoerdennummer-115',
       description:
-        'Informationen zur Behördennummer 115 und die Kontaktwege des Staatsrates finden Sie im Kontaktbereich.',
+        'Die Behördennummer 115 dient hier zur Orientierung. Im Behördenfinder finden Sie zu Ihrem Anliegen die zuständige Stelle und ihre Kontaktdaten.',
       pathKey: 'contact',
       directPhoneLink: false,
     },

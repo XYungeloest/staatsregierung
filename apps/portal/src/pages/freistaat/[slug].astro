@@ -129,13 +129,12 @@ const legalLinks = legalLinksByPage[page.slug] ?? [
   <Breadcrumbs
     items={[
       { label: 'Startseite', href: getHomeUrl() },
-      { label: 'Über den Freistaat', href: getFreestateUrl() },
+      { label: 'Land & Leute', href: getFreestateUrl() },
       { label: page.title },
     ]}
   />
 
   <SectionHero
-    eyebrow="Über den Freistaat"
     title={page.title}
     titleSize="long"
     lead={page.body[0]}

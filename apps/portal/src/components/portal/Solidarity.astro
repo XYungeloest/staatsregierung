@@ -15,6 +15,7 @@ const { band, variant, agreement, referenceDate: date } = Astro.props;
 const topic = getTopicUrl(band.topicSlug);
 const letter = getPressReleaseUrl(band.letterSlug);
 const home = variant === 'home';
+const Heading = home ? 'h2' : 'h1';
 const declaration = agreement && getPressReleaseUrl(agreement.declarationSlug);
 const headline = variant === 'bar' && agreement ? agreement.headline : band.title;
 const lastSpace = headline.lastIndexOf(' ') + 1;
@@ -46,17 +47,16 @@ const lastSpace = headline.lastIndexOf(' ') + 1;
           <span class="date-short">{date.split('-').reverse().join('.')}</span>
         </time>
       </p>
-      <h1 id="solidarity-title">{home ? (
+      <Heading id="solidarity-title">{home ? (
         <a href={topic}>{headline.slice(0, lastSpace)}<span class="with-arrow">{headline.slice(lastSpace)}<PortalIcon name="arrow" /></span></a>
-      ) : band.title}</h1>
+      ) : band.title}</Heading>
       {(home || !agreement) && <p class="solidarity__intro">{agreement?.intro ?? band.intro}</p>}
       <div class:list={['solidarity__actions', home && declaration && 'solidarity__actions--pair']}>
         {declaration && <a class="solidarity__primary" href={declaration}>
-          <span class="action-full">Gemeinsame Erklärung lesen</span>
-          {home && <span class="action-short">Erklärung lesen</span>}
+          {home ? 'Erklärung lesen' : 'Gemeinsame Erklärung lesen'}
         </a>}
         <a class:list={{ solidarity__primary: !declaration }} href={home ? `${topic}#helfen` : '#helfen'}>
-          <span class="action-full">Wie Sie helfen können</span>
+          <span class="action-full">{home ? 'So können Sie helfen' : 'Wie Sie helfen können'}</span>
           {home && declaration && <span class="action-short">So helfen Sie</span>}
         </a>
         {!declaration && <>
@@ -159,7 +159,19 @@ const lastSpace = headline.lastIndexOf(' ') + 1;
     .solidarity__intro { line-height: 1.4; }
   }
   .action-short { display: none; }
-  @container (max-width: 22rem) {
+  .solidarity:not(.solidarity--compact) .solidarity__inner {
+    gap: .5rem 2rem;
+    padding-block: 1.25rem;
+  }
+  .solidarity:not(.solidarity--compact) .solidarity__intro { max-width: 86ch; font-size: var(--text-base); line-height: 1.45; }
+  @media (min-width: 56.01rem) {
+    .solidarity:not(.solidarity--compact) .solidarity__inner { grid-template-columns: minmax(0, 1fr) min(30%, 21.5rem); }
+  }
+  @media (max-width: 35rem) {
+    .solidarity:not(.solidarity--compact) .solidarity__inner { grid-template-columns: minmax(0, 1fr) 4.75rem; padding-block: .875rem; column-gap: .5rem; }
+    .solidarity__actions--pair .solidarity__primary { flex-basis: auto; }
+  }
+  @container (max-width: 25rem) {
     .solidarity:not(.solidarity--compact) .solidarity__inner { gap: .375rem; padding-block: .625rem; }
     .solidarity__actions--pair { gap: .5rem; }
     .solidarity__actions--pair a {

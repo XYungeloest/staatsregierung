@@ -29,13 +29,12 @@ for (const fallback of [false, true]) {
     await input.click();
     await expect(input).toBeFocused();
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-    await expect(page.locator('.home-hero__credit')).toBeVisible();
     await input.click();
     await expect(page.locator('.home-hero-search__control button')).toBeEnabled();
     expect(await page.evaluate(() => {
       const field = document.querySelector('.home-hero-search__control')!.getBoundingClientRect();
-      const credit = document.querySelector('.home-hero__credit')!.getBoundingClientRect();
-      return field.bottom <= credit.top && document.documentElement.scrollWidth <= innerWidth;
+      const next = document.querySelector('.portal-access-card')!.getBoundingClientRect();
+      return field.bottom <= next.top && field.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
     })).toBe(true);
   });
 }

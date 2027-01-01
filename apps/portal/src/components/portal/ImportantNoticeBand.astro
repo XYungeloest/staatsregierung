@@ -5,7 +5,6 @@ type NoticeIconName = 'map' | 'government' | 'budget' | 'law' | 'press' | 'topic
 
 interface NoticeItem {
   title: string;
-  description: string;
   href: string;
   icon: NoticeIconName;
 }
@@ -18,19 +17,12 @@ const { items } = Astro.props as Props;
 ---
 
 <aside class="important-band" aria-labelledby="important-band-title">
-  <div class="important-band__label">
-    <PortalIcon name="topics" />
-    <h2 id="important-band-title">Aktuell wichtig</h2>
-  </div>
+  <h2 class="visually-hidden" id="important-band-title">Aktuelle Hinweise</h2>
   <div class="important-band__items">
     {items.map((item) => (
       <a class="important-band__item" href={item.href}>
         <PortalIcon name={item.icon} />
-        <span>
-          <strong>{item.title}</strong>
-          <small>{item.description}</small>
-        </span>
-        <PortalIcon name="arrow" />
+        <span>{item.title}</span>
       </a>
     ))}
   </div>
