@@ -1647,6 +1647,17 @@ siteTest(['law'])('Der Kopf gibt stufenweise nach: zuerst die Navigationsliste, 
   const wide = await readHeader(1440);
   expect(wide, 'großer Desktop: volle Navigation ohne Menüknopf').toMatchObject({ wordmark: true, search: true, navigation: true, menu: false });
 
+  await page.evaluate(() => document.fonts.ready);
+  const mark = await page.locator('.law-wordmark').boundingBox();
+  const nav = await page.locator('.law-main-nav').boundingBox();
+  expect(nav!.y).toBeLessThan(mark!.y + mark!.height);
+
+  // Vergrößerte Schrift braucht bei gleicher Fensterbreite die kompakte Navigation.
+  await page.goto(lawUrl('/'));
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await expect(page.locator('.law-mobile-nav summary')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
+
   // 960–1279 px: schmales Suchfeld, die fünf Bereiche bleiben als Textlinks im Amtsband.
   for (const width of [1280, 1180, 1100, 1040, 1000]) {
     const header = await readHeader(width);

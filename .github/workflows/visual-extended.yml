@@ -49,14 +49,6 @@ jobs:
       - name: Git im Container sicherstellen
         run: command -v git >/dev/null 2>&1 || (apt-get update && apt-get install -y --no-install-recommends git)
       - uses: actions/checkout@v7
-      - name: Vergleichsbilder für die Designabnahme bereitstellen
-        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'design/staatsportal-2027-interaktion'
-        uses: actions/upload-artifact@v7
-        with:
-          name: Staatsportal-2027-Designvergleich-PR-129
-          path: tests/designabnahme/
-          if-no-files-found: error
-          retention-days: 30
       - name: Arbeitsbaum für Git im Container freigeben
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Abhängigkeiten (Node.js des Containers)

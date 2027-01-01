@@ -21,6 +21,7 @@
 }
 
 .law-header {
+  container: amtsband / inline-size;
   --focus-color: var(--gold-400);
   position: sticky;
   top: 0;
@@ -67,7 +68,6 @@
 
 .law-header__bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
@@ -165,8 +165,6 @@
 
 .law-main-nav {
   display: flex;
-  flex-wrap: wrap;
-  max-width: 100%;
   gap: var(--space-5);
   font-size: var(--fs-ui);
   white-space: nowrap;
@@ -535,9 +533,8 @@
 }
 
 /* Responsiv: Amtsband */
-/* Ausnahme der Stufenkonvention: Das Amtsband trägt Wortmarke, Suchfeld und fünf Bereiche und
-   braucht die zweite Zeile bereits bei genau 1280 px, sonst läuft die Zeile über. */
-@media (max-width: 80rem) {
+/* Wortmarke, Suche und Bereiche reagieren auch auf eine größere Schrift bei gleicher Fensterbreite. */
+@container amtsband (max-width: 80rem) {
   .law-header__bar {
     flex-wrap: wrap;
     row-gap: 0;
@@ -553,7 +550,7 @@
   }
 }
 
-@media (max-width: 59.99rem) {
+@container amtsband (max-width: 59.99rem) {
   .law-header-search {
     display: none;
   }
