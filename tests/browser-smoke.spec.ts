@@ -3361,3 +3361,29 @@ siteTest(['portal'])('Berufseinblicke bleiben erreichbar und Archivanzeigen werb
     await expect(page.getByRole('heading', { name: 'So bewerben Sie sich' })).toHaveCount(0);
   }
 });
+
+siteTest(['law'])('Absenden während der laufenden Eingabesuche stellt dieselbe Anfrage nur einmal', async ({ page, request }) => {
+  const word = await currentSearchWord(request);
+  await page.goto(lawUrl('/suche/'));
+  await searchSettled(page);
+  const input = page.locator('[data-search-form] input[name="q"]');
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  let calls = 0;
+  await page.route('**/api/suche.json*', async (route) => {
+    calls += 1;
+    await gate;
+    await route.continue();
+  });
+  const started = page.waitForRequest((req) => req.url().includes('/api/suche.json?') && new URL(req.url()).searchParams.get('q') === word);
+  try {
+    await input.fill(word);
+    await started;
+    await input.press('Enter');
+  } finally {
+    release();
+  }
+  await searchSettled(page);
+  expect(calls).toBe(1);
+  await expect(page.locator('.search-hit').first()).toBeVisible();
+});
