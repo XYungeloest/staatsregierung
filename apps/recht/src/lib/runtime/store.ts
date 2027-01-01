@@ -518,7 +518,14 @@ async function intersectNormIds(db: D1Database, plan: SearchQueryPlan): Promise<
   const matches = requiredMatches(plan);
   const metadata = plan.scope === 'metadata' ? " AND u.block_type = 'metadata'" : '';
   const source = `SELECT u.norm_id FROM law_search s JOIN law_search_units u ON u.id = s.rowid WHERE law_search MATCH ?${metadata}`;
-  const sql = matches.map(() => source).join(' INTERSECT ');
+  // D1 erlaubt pro zusammengesetztem SELECT nur fünf Teile. Die geschachtelten
+  // Schnittmengen behalten auch bei langen Eingaben alle Bedingungen und Bindungen.
+  const maxTerms = 5;
+  let parts = matches.map(() => source);
+  while (parts.length > maxTerms) {
+    parts = chunked(parts, maxTerms).map((group) => `SELECT norm_id FROM (${group.join(' INTERSECT ')})`);
+  }
+  const sql = parts.join(' INTERSECT ');
   const result = await db.prepare(`${sql} LIMIT ${maxIds + 1}`).bind(...matches).all<{ norm_id: string }>();
   if (!result.success) throw new Error('Volltextauswahl fehlgeschlagen');
   return result.results.length <= maxIds ? result.results.map((row) => row.norm_id) : undefined;

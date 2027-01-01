@@ -194,6 +194,13 @@ test('Volltextauswahl teilt die Normschnittmenge mit Zählung und Facetten, auch
     assert.deepEqual(await store.searchCandidates(queryFor('metadata')), { slugs: ['zusammen'], total: 1 });
     assert.deepEqual(await store.searchCandidates(queryFor('all', ['Wegen und'])), { slugs: ['zusammen'], total: 1 });
     assert.deepEqual(await store.searchCandidates(queryFor('all', ['und Wegen'])), { slugs: [], total: 0 });
+    // Schon sechs Terme überschreiten die D1-Grenze. Auch die letzte Bedingung
+    // der äußersten Ebene muss gelten, wenn mehr als fünf Teilmengen nötig sind.
+    const long = queryFor('all', Array<string>(20).fill('Wälder').concat('Wegen und'));
+    assert.deepEqual(await store.searchCandidates(long), { slugs: ['zusammen'], total: 1 });
+    const nested = log.find(({ params }) => params.length === 26);
+    assert.ok(nested?.sql.includes('SELECT norm_id FROM (SELECT norm_id FROM ('));
+    assert.equal(nested.sql.match(/law_search MATCH/g)?.length, 26);
     for (let i = 0; i < 300; i++) add('weiter-' + i, 'gesetz', 'Wälder mit Wegen und Brücken');
     const broad = queryFor('all');
     const last = await store.searchCandidates({ ...broad, offset: 301 });
