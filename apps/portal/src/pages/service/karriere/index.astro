@@ -19,12 +19,13 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
 
   <section id="stellenangebote" tabindex="-1" class="vacancies">
     <h1>Stellenangebote</h1>
+    {offers.length === 0 && <p class="search-feedback">Derzeit gibt es keine Stellenangebote mit offener Bewerbungsfrist.</p>}
     <p><a class="inline-link" href="#einblicke">Einblicke in die Arbeit</a> · <a class="inline-link" href={getTopicUrl('staatsreform-und-verfassung') + '#oeffentlicher-dienst'}>Laufbahn und Vorbereitungsdienst</a>
       {expired.length > 0 && <> · <a class="inline-link" href="#stellenarchiv">Stellenarchiv ({expired.length})</a></>}
     </p>
-    <h2 class="visually-hidden">Aktuelle Stellenangebote</h2>
-    {offers.length > 0 ? (
+    {offers.length > 0 && (
       <Fragment>
+        <h2 class="visually-hidden">Aktuelle Stellenangebote</h2>
         <form class="filter-bar" id="career-filter" data-role="career-filter">
           <div class="filter-bar__fields">
             <label class="search-field"><span>Stichwort</span><input type="search" name="query" placeholder="z. B. Finanzen oder Energie" /></label>
@@ -42,7 +43,7 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
           ))}
         </div>
       </Fragment>
-    ) : <p class="search-feedback">Derzeit gibt es keine Stellenangebote mit offener Bewerbungsfrist. <a class="inline-link" href="#einblicke">Berufe kennenlernen</a>{expired.length > 0 && <> · <a class="inline-link" href="#stellenarchiv">Stellenarchiv</a></>}</p>}
+    )}
   </section>
 
   <section id="einblicke" class="section" tabindex="-1">
