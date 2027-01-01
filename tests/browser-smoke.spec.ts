@@ -2902,6 +2902,30 @@ siteTest(['law'])('Restpunkte 2: das Änderungsprotokoll nennt je Fassung die be
   }
 });
 
+siteTest(['law'])('Mobiler Verlauf hält Kopier- und Druckziele unter den Kopfleisten bedienbar', async ({ page, request }) => {
+  const norm = await currentNormOfOrigin(request, 'inherited-amended');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(lawUrl(norm.currentUrl));
+  const consent = page.locator('[data-analytics-consent-reject]');
+  if (await consent.isVisible()) await consent.click();
+  const details = page.locator('[data-unit-history]').first();
+  const summary = details.locator('summary');
+  await summary.click();
+  await expect(details.locator('.norm-unit__history-list li').first()).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => {
+    const bars = [...document.querySelectorAll('.law-header, .norm-mini-head')];
+    const edges = bars.map((bar) => bar.getBoundingClientRect().bottom).filter((edge) => edge > 0);
+    return [...document.querySelectorAll('.norm-unit__tools :is(a, button)')].some((tool) => {
+      const rect = tool.getBoundingClientRect();
+      return edges.some((edge) => rect.top < edge && rect.bottom > edge);
+    });
+  }), { message: 'Keine Werkzeugleiste durch den festen Kopf anschneiden' }).toBe(false);
+  await summary.focus();
+  await expect(summary).toBeFocused();
+  await summary.press('Enter');
+  await expect(details).not.toHaveAttribute('open', '');
+});
+
 siteTest(['law'])('Restpunkte 2: der Verlauf einer Einheit nennt jede Fassung, die sie geändert oder eingefügt hat', async ({ page, request }) => {
   await prepareFunctionalPage(page);
   await page.setViewportSize({ width: 1440, height: 900 });
