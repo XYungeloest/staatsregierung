@@ -2557,14 +2557,27 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
     };
     await checkColumns();
 
-    // Beim Tastaturweg muss zuerst der Link im Blick sein. Ein gleichzeitiger
-    // Fokus- und Ankersprung kann sonst den zweiten Bildlauf unterbrechen.
+    // Die erste sichtbare Kante kann mitten im sanften Bildlauf liegen.
+    // Den nächsten Fokus erst setzen, wenn der Browser den Sprung beendet hat.
+    const inView = async (locator: Locator) => {
+      await expect(locator).toBeInViewport();
+      await locator.evaluate(async element => {
+        let top = element.getBoundingClientRect().top;
+        for (let stable = 0; stable < 3;) {
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const next = element.getBoundingClientRect().top;
+          stable = next === top ? stable + 1 : 0;
+          top = next;
+        }
+      });
+      await expect(locator).toBeInViewport({ ratio: 1 });
+    };
     const follow = async (link: Locator, target: Locator) => {
       await link.focus();
-      await expect(link).toBeInViewport();
+      await inView(link);
       await page.keyboard.press('Enter');
       await expect(target).toBeFocused();
-      await expect(target).toBeInViewport();
+      await inView(target);
     };
 
     for (const [i, programme] of module.items.entries()) {
@@ -2587,6 +2600,8 @@ siteTest(['portal'])('Förderprogramme führen vom Einstieg zu Bedingungen, Rich
         await follow(step, card.locator(id!));
       }
       const details = section.locator('.offer').nth(i).locator('details').first();
+      await details.locator('summary').focus();
+      await inView(details.locator('summary'));
       const before = await geometry();
       await details.locator('summary').press('Enter');
       await expect(details).toHaveJSProperty('open', true);
