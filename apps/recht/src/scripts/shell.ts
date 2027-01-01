@@ -94,7 +94,6 @@ if (header && backToTop) {
   let lastY = Math.max(0, window.scrollY);
   let movement = 0;
   let frame = 0;
-  let footerVisible = false;
   const narrow = window.matchMedia('(max-width: 47.99rem)');
   // Auf schmalen Seiten den Sprung über die nächste freie Stelle legen.
   // Nur sichtbare Bedienelemente direkt unter dem Knopf prüfen, auch bei langen Normen.
@@ -172,10 +171,12 @@ if (header && backToTop) {
         movement = 0;
       }
     }
-    const blocked = Boolean(menu?.open) || Boolean(consent && !consent.hidden)
-      || Boolean(document.querySelector('dialog[open]')) || footerVisible;
-    // Erst nach zwei Bildschirmhöhen: kurze Vorschriften brauchen den Knopf nicht.
-    const hideButton = y < 2 * window.innerHeight || blocked;
+    // Nach einer Datenschutzwahl können zwei Sprünge in einem Frame liegen.
+    // Ein früherer Beobachterstand würde den gerade fokussierten Knopf ausblenden.
+    const pageEnd = consent && !consent.hidden ? consent : footer;
+    const hideButton = y < 2 * window.innerHeight || Boolean(menu?.open)
+      || Boolean(document.querySelector('dialog[open]'))
+      || Boolean(pageEnd && pageEnd.getBoundingClientRect().top <= window.innerHeight);
     if (backToTop.hidden !== hideButton) backToTop.hidden = hideButton;
     placeButton();
   };
@@ -201,10 +202,9 @@ if (header && backToTop) {
   new MutationObserver(schedule).observe(document.body, {
     subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'aria-expanded'],
   });
-  if (footer) new IntersectionObserver(([entry]) => {
-    footerVisible = entry.isIntersecting;
-    schedule();
-  }).observe(footer);
+  const pageEndObserver = new IntersectionObserver(schedule);
+  if (footer) pageEndObserver.observe(footer);
+  if (consent) pageEndObserver.observe(consent);
   backToTop.addEventListener('click', () => {
     showHeader(true);
     // Der verschwindende Knopf lässt den Tastaturfokus am erreichbaren Seitenanfang zurück.

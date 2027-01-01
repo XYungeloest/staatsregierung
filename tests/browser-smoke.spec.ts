@@ -2311,6 +2311,26 @@ siteTest(['law'])('Kopierte Fassungs- und Vergleichslinks behalten ihr genaues Z
   await expect(page.locator('html')).toHaveAttribute('data-copied', new RegExp(`von=${norm.historical.versionId}&bis=${norm.current.versionId}$`, 'u'));
 });
 
+siteTest(['law'])('Seitenanfang bleibt vor und nach der Datenschutzwahl per Tastatur erreichbar', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(lawUrl((await multiVersionNorm(request)).current.currentUrl));
+  await page.locator('.norm-document').evaluate((element) => { (element as HTMLElement).style.minHeight = '6000px'; });
+  const button = page.getByRole('button', { name: 'Zum Seitenanfang', exact: true });
+  const scrollToText = () => page.evaluate(() => window.scrollTo({ top: 3 * innerHeight, behavior: 'instant' }));
+  await scrollToText();
+  await expect(button).toBeVisible();
+  const consent = page.locator('[data-analytics-consent-reject]');
+  await consent.scrollIntoViewIfNeeded();
+  await expect(button).toBeHidden();
+  await consent.click();
+  await scrollToText();
+  await expect(button).toBeVisible();
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.law-wordmark')).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 siteTest(['law'])('Smartes Amtsband und Seitenanfang reagieren ruhig auf Scrollen und Bedienung', async ({ page, request }) => {
   await prepareFunctionalPage(page);
   await page.goto(lawUrl((await multiVersionNorm(request, { withUnits: true })).current.currentUrl));
