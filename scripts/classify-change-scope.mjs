@@ -8,7 +8,7 @@ import { appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 import { sourceCheckKey } from './ci-source-checks.mjs';
-import { isProjectionLogicPath } from './lib/d1-sync-scope.mjs';
+import { isProjectionLogicPath, SCHEMA_TRIGGER_PATTERN, scopeFromChangedPaths } from './lib/d1-sync-scope.mjs';
 
 /**
  * Änderungsscope: bestimmt aus geänderten Pfaden, was gebaut, geprüft und veröffentlicht wird.
@@ -22,7 +22,7 @@ import { isProjectionLogicPath } from './lib/d1-sync-scope.mjs';
  * zählt genau eine geänderte Datei dieses Abschlusses – oder das Schema – als Projektionscode.
  * Reine Darstellung in denselben Verzeichnissen (z. B. norms/diff-render.ts) löst weder D1-Sync
  * noch Vollbestand-Smoke aus. Ohne Abschluss (esbuild fehlt, unsicherer Abschluss) gilt
- * fail-closed die konservative Obermenge aus scripts/lib/d1-sync-scope.mjs.
+ * für mögliche Abhängigkeiten die vollständige Prüfung. CI gibt dann keinen D1-Lauf frei.
  *
  * Content-Pipeline-Skripte (Importer, Audits, Validatoren) werden aus package.json abgeleitet:
  * jedes Skript, das ein content:-, knowledge:-, holdings:-, norms:-, kreisreform:-, images:-
@@ -111,11 +111,17 @@ function impact(reason, { deploy = [], build = deploy, check = [], ui = [], a11y
   return { reason, deploy, build, check, ui, a11y, compat, search, content, editorial, knowledge, unit, corpus, full, d1, details, documentation };
 }
 
+// Diese Eingabefelder lesen ausschließlich die eigenen statischen Portalindizes.
+const PORTAL_LOCAL_SEARCH = new Set([
+  'apps/portal/src/scripts/kreisreform-search.ts',
+  'apps/portal/src/scripts/haushalt-suche.ts',
+]);
+
 function application(sites, path, logicPaths) {
   const d1 = isD1ProjectionCodePath(path, logicPaths);
   const dependency = /(?:^|\/)package(?:-lock)?\.json$/u.test(path);
   const search = /(?:search|suche|autocomplete)/u.test(path);
-  const full = isFullCorpusPath(path, logicPaths) || dependency || search;
+  const full = isFullCorpusPath(path, logicPaths) || dependency || (search && !PORTAL_LOCAL_SEARCH.has(path));
   const interactive = /(?:\.astro|\.css)$|\/(?:scripts|components|layouts|styles)\//u.test(path);
   return impact(full ? 'Laufzeit, Suche oder Projektion' : 'Anwendung', {
     deploy: sites, check: sites, ui: sites, d1, full,
@@ -158,7 +164,8 @@ function isDerivedPortalContentPath(path) {
  * geschrieben oder ihre Äquivalenz nachgewiesen werden.
  */
 export function isD1ProjectionCodePath(path, logicPaths = null) {
-  return isProjectionLogicPath(path, logicPaths);
+  return isProjectionLogicPath(path, logicPaths)
+    || (!logicPaths && /^(?:(?:scripts|packages|apps)\/|package(?:-lock)?\.json$)/u.test(path));
 }
 
 /**
@@ -176,7 +183,7 @@ const LAW_RUNTIME_QUERY_PATHS = new Set(['packages/recht-search/src/search-query
  * Fixture.
  */
 export function isFullCorpusPath(path, logicPaths = null) {
-  if (path.startsWith('data/recht/d1/')) return true;
+  if (SCHEMA_TRIGGER_PATTERN.test(path)) return true;
   if (RUNTIME_CORPUS_SCRIPTS.has(path) || path.startsWith('scripts/lib/d1-')) return true;
   if (path.startsWith('apps/recht/src/lib/runtime/') || path === 'apps/recht/src/middleware.ts') return true;
   if (path.startsWith('apps/recht/src/pages/')) {
@@ -184,7 +191,7 @@ export function isFullCorpusPath(path, logicPaths = null) {
       || path === 'apps/recht/src/pages/404.astro'
       || path === 'apps/recht/src/pages/robots.txt.ts');
   }
-  if (isProjectionLogicPath(path, logicPaths) || LAW_RUNTIME_QUERY_PATHS.has(path)) return true;
+  if (isD1ProjectionCodePath(path, logicPaths) || LAW_RUNTIME_QUERY_PATHS.has(path)) return true;
   return path === 'apps/recht/wrangler.jsonc'
     || path === 'apps/recht/cloudflare.config.ts'
     || path === 'scripts/lib/cloudflare-config.mjs'
@@ -333,10 +340,13 @@ function pathImpact(path, logicPaths = null, base, head) {
   }
 
   if (isLawContentPath(path)) return impact('Rechtsbestand und Portalindex', { deploy: ['portal'], content: true, d1: true, unit: false });
+  if (path === 'public/_redirects') return impact('Weiterleitungen von OstRecht', { deploy: ['law'], unit: false });
   if (path.startsWith('public/assets/recht/')) return impact('Rechtsdownload', { deploy: ['law'], content: true, unit: false });
-  if (path.startsWith('data/recht/d1/')) return impact('D1-Schema, manuelle Migration', { content: true, full: true });
+  if (SCHEMA_TRIGGER_PATTERN.test(path)) return impact('D1-Schema, manuelle Migration', { content: true, full: true });
   if (path.startsWith('content/haushalt/') || path.startsWith('data/haushalt/')) {
-    return impact('Haushaltsfreigabe', { deploy: ['portal'], content: true, ui: ['portal'] });
+    // prepare-site-public kopiert die Beilagen aus diesem Verzeichnis. Auch entfernte Pfade zählen.
+    const lawAsset = /^content\/haushalt\/2027-2028\/verkuendung(?:\.json|\/.+\.pdf)$/u.test(path);
+    return impact('Haushaltsfreigabe', { deploy: lawAsset ? SITE_TARGETS : ['portal'], content: true, ui: ['portal'] });
   }
   if (/^content\/(?:dashboard|freistaat|gesetzgebung|kampagnen|organisation|portal|presse|regierung|ressorts|service|themen)\//u.test(path)) {
     return impact('Redaktion', { deploy: ['portal'], editorial: true, unit: false, d1: isDerivedPortalContentPath(path) });
@@ -383,7 +393,20 @@ export function changedNormSlugs(paths) {
   return [...slugs].sort();
 }
 
-function resultFor(impacts, paths, { closureKnown = true } = {}) {
+// Nur der vollständige Checkout in classify hat beide Git-Bäume. Eine fehlende
+// Quelle darf der nachfolgende flache Checkout nicht selbst als Löschung deuten.
+export function changedLawSelection(paths, slugs, publications, removed) {
+  const relevant = paths.filter((path) => /^content\/(?:normen|verkuendungen)\//u.test(path));
+  const scope = scopeFromChangedPaths(relevant, {
+    existingSlugs: new Set(slugs.filter((slug) => !removed.has(`content/normen/${slug}/meta.json`))),
+    existingPublications: new Set(publications.filter((slug) => !removed.has(`content/verkuendungen/${slug}.json`))),
+  });
+  if (scope.mode !== 'incremental') throw new Error('Ungeklärter Rechtsdiff: ' + scope.reasons.join(', '));
+  return { slugs: scope.slugs, publications: scope.publicationSlugs,
+    deletedSlugs: scope.deletedSlugs, deletedPublications: scope.deletedPublications };
+}
+
+function resultFor(impacts, paths, { closureKnown = true, base, head } = {}) {
   const sites = (key) => targets(impacts.map((item) => item[key]));
   const any = (key) => impacts.some((item) => item[key]);
   const deployTargets = sites('deploy');
@@ -391,6 +414,14 @@ function resultFor(impacts, paths, { closureKnown = true } = {}) {
   const publications = paths.flatMap((path) => path.match(/^content\/verkuendungen\/([^/]+)\.json$/u)?.slice(1) ?? []);
   const largeCorpusChange = Math.max(slugs.length, publications.length) >= LARGE_CORPUS_CHANGE_THRESHOLD;
   const runFullCorpusSmoke = any('full') || largeCorpusChange;
+  const schema = paths.some((path) => SCHEMA_TRIGGER_PATTERN.test(path));
+  const runD1Check = schema || any('d1');
+  let changedLaw = null;
+  if (!runFullCorpusSmoke && (slugs.length || publications.length)) {
+    const removed = [base, head].every((ref) => /^[0-9a-f]{40}$/u.test(ref)) ? execFileSync('git', ['diff', '--no-renames', '--diff-filter=D', '--name-only', '-z',
+      base, head, '--', 'content/normen', 'content/verkuendungen'], { encoding: 'utf8' }).split('\0') : [];
+    changedLaw = changedLawSelection(paths, slugs, publications, new Set(removed));
+  }
   const corpusWorker = runFullCorpusSmoke ? ['law'] : [];
   const uiTargets = sites('ui');
   const a11yTargets = sites('a11y');
@@ -404,7 +435,7 @@ function resultFor(impacts, paths, { closureKnown = true } = {}) {
     deployPortal: deployTargets.includes('portal'),
     deployLaw: deployTargets.includes('law'),
     buildTargets: targets(sites('build'), uiTargets, a11yTargets, corpusWorker),
-    releaseTargets: targets(deployTargets, any('d1') || deployTargets.length ? corpusWorker : []),
+    releaseTargets: targets(deployTargets, runD1Check || deployTargets.length ? corpusWorker : []),
     uiTargets, a11yTargets, compatTargets: sites('compat'), searchTargets: sites('search'),
     checkPortal: sites('check').includes('portal'),
     checkLaw: sites('check').includes('law'),
@@ -413,11 +444,12 @@ function resultFor(impacts, paths, { closureKnown = true } = {}) {
     runKnowledgeCheck: any('knowledge'),
     runUnitTests: any('unit'),
     runCorpusTests: any('corpus') || runFullCorpusSmoke,
-    runD1Sync: any('d1'),
+    runD1Check,
+    runD1Sync: runD1Check && !schema,
     runDetails: any('details'),
     runUiSmoke: uiTargets.length > 0,
     runFullCorpusSmoke, largeCorpusChange,
-    changedLaw: !runFullCorpusSmoke && (slugs.length || publications.length) ? { slugs, publications } : null,
+    changedLaw,
   };
 }
 
@@ -439,7 +471,7 @@ export function classifyChangeScope(values = [], { logicPaths = null, base, head
   const paths = values.map(normalizeChangedPath).filter(Boolean);
   const impacts = paths.length ? paths.map((path) => pathImpact(path, logicPaths, base, head))
     : [conservative('Keine verlässliche Änderungsliste')];
-  return resultFor(impacts, paths, { closureKnown: Boolean(logicPaths) });
+  return resultFor(impacts, paths, { closureKnown: Boolean(logicPaths), base, head });
 }
 
 /**
@@ -509,6 +541,9 @@ async function main() {
     : classifyChangeScope(await readInput(args), { logicPaths, base: process.env.SCOPE_BASE, head: process.env.SCOPE_HEAD });
   const outputPath = argumentValue(args, '--github-output') ?? process.env.GITHUB_OUTPUT;
   if (outputPath) {
+    if (!result.closureKnown && result.runD1Check) {
+      throw new Error('D1-Prüfung erforderlich, aber die Projektionsabhängigkeiten sind unbekannt. Keine Freigabe ohne sicheren Code-Abschluss.');
+    }
     const base = process.env.SCOPE_BASE;
     const tree = base ? execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim() : '';
     const lines = [
@@ -525,6 +560,7 @@ async function main() {
       `run_knowledge_check=${result.runKnowledgeCheck}`,
       `run_unit_tests=${result.runUnitTests}`,
       `run_corpus_tests=${result.runCorpusTests}`,
+      `run_d1_check=${result.runD1Check}`,
       `run_d1_sync=${result.runD1Sync}`,
       `run_ui_smoke=${result.runUiSmoke}`,
       `release_targets=${result.releaseTargets.join(',')}`,
@@ -547,6 +583,7 @@ async function main() {
       `| Build | ${sites(result.buildTargets)} |`, `| UI-Smokes | ${sites(result.uiTargets)} |`,
       `| Content / Wissenshub | ${enabled(result.runContentCheck)} / ${enabled(result.runKnowledgeCheck)} |`,
       `| Unit- / Korpustests | ${enabled(result.runUnitTests)} / ${enabled(result.runCorpusTests)} |`,
+      `| D1-Fernprüfung | ${result.runD1Check && !result.runD1Sync ? 'Nur abgeschlossene Zielprojektion' : enabled(result.runD1Check)} |`,
       `| D1-Sync / Vollbestand-Smoke | ${enabled(result.runD1Sync)} / ${enabled(result.runFullCorpusSmoke)} |`,
       `| Barrierefreiheit | ${sites(result.a11yTargets)} |`,
       `| Firefox und WebKit | ${sites(result.compatTargets)} |`,

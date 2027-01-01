@@ -40,6 +40,7 @@ jobs:
       run_unit_tests: ${{ steps.scope.outputs.run_unit_tests }}
       run_corpus_tests: ${{ steps.scope.outputs.run_corpus_tests }}
       run_ui_smoke: ${{ steps.scope.outputs.run_ui_smoke }}
+      run_d1_check: ${{ steps.scope.outputs.run_d1_check }}
       run_d1_sync: ${{ steps.scope.outputs.run_d1_sync }}
       run_full_corpus_smoke: ${{ steps.scope.outputs.run_full_corpus_smoke }}
       editorial_only: ${{ steps.scope.outputs.editorial_only }}
@@ -68,10 +69,11 @@ jobs:
           echo "playwright_version=$(node -e 'console.log(require("./package-lock.json").packages["node_modules/@playwright/test"].version)')" >> "$GITHUB_OUTPUT"
 
   d1_token_check:
-    # Berührt der PR die D1-Projektion, wird der API-Transport des Syncs mit dem Repository-
+    # Schemaänderungen verlangen ausschließlich den lesenden Nachweis der Zielprojektion.
+    # Bei inkrementellen Änderungen wird der API-Transport des Syncs mit dem Repository-
     # Secret geprüft: lesend gegen die produktive Datenbank (nur Fingerabdruck, --remote-state) und
     # schreibend gegen ostrecht-recht-staging (isolierte, wieder geleerte Probetabelle). Die
-    # produktive Datenbank wird nie beschrieben; Forks erhalten keine Secrets und überspringen.
+    # produktive Datenbank wird nie beschrieben. Forks erhalten keine Secrets.
     # Der Remote-State-Check (Sekunden, kein Sync-Plan) sagt vorher, wie der automatische Sync
     # auf main nach dem Merge entscheiden würde: No-op oder inkrementell sind grün. Verlangt er
     # eine Vollprojektion nur wegen geänderter Projektionslogik (Exit 3), rechnet der
@@ -82,7 +84,7 @@ jobs:
     needs:
       - classify
       - d1_seed
-    if: ${{ !cancelled() && needs.classify.result == 'success' && needs.classify.outputs.run_d1_sync == 'true' && github.event.pull_request.head.repo.full_name == github.repository && (needs.d1_seed.result == 'success' || (needs.d1_seed.result == 'skipped' && needs.classify.outputs.run_full_corpus_smoke == 'false')) }}
+    if: ${{ !cancelled() && needs.classify.result == 'success' && needs.classify.outputs.run_d1_check == 'true' && github.event.pull_request.head.repo.full_name == github.repository && (needs.d1_seed.result == 'success' || (needs.d1_seed.result == 'skipped' && needs.classify.outputs.run_full_corpus_smoke == 'false')) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -101,15 +103,16 @@ jobs:
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.sha }}
+          allow-incremental: ${{ needs.classify.outputs.run_d1_sync }}
       - name: D1-Äquivalenz nachweisen
         id: proof
-        if: ${{ steps.remote_state.outputs.rc == '3' }}
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' && steps.remote_state.outputs.rc == '3' }}
         uses: ./.github/actions/d1-equivalence
         with:
           base: ${{ steps.remote_state.outputs.base }}
           head: ${{ github.sha }}
       - name: Remote-State mit Nachweis (so entscheidet d1_sync auf main)
-        if: ${{ steps.remote_state.outputs.rc == '3' }}
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' && steps.remote_state.outputs.rc == '3' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -118,6 +121,7 @@ jobs:
           PROOF: ${{ steps.proof.outputs.path }}
         run: npm run norms:runtime:d1-sync -- --transport api --remote-state --git-diff "$BASE_SHA" "$HEAD_SHA" --budget incremental --equivalence-proof "$PROOF"
       - name: Schreibberechtigung auf Staging nachweisen
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -225,11 +229,14 @@ jobs:
           SITE_TARGETS: ${{ needs.classify.outputs.a11y_targets }}
         run: npm run test:a11y:ci
 
+  # Der Pflichtkontext meldet auch einen fehlenden D1-Nachweis. Ohne UI-Bedarf
+  # und bei erfolgreicher Fernprüfung entfällt der Browserjob weiterhin vollständig.
   browser_smoke:
-    if: ${{ needs.classify.outputs.run_ui_smoke == 'true' }}
-    needs:
-      - classify
-      - quality
+    if: >-
+      ${{ !cancelled() && needs.classify.result == 'success' && needs.quality.result == 'success' &&
+        (needs.classify.outputs.run_ui_smoke == 'true' ||
+         (needs.classify.outputs.run_d1_check != 'false' && needs.d1_token_check.result != 'success')) }}
+    needs: [classify, quality, d1_token_check]
     runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.classify.outputs.playwright_version }}-noble
@@ -238,6 +245,11 @@ jobs:
       # Pull Requests testen gegen das repräsentative D1-Fixture (siehe scripts/serve-law-worker.mjs).
       OSTRECHT_D1_FIXTURE: data/recht/runtime-fixture.json
     steps:
+      - name: Erforderliche D1-Freigabe durchsetzen
+        if: ${{ needs.classify.outputs.run_d1_check != 'false' && needs.d1_token_check.result != 'success' }}
+        run: |
+          echo "::error::Die erforderliche D1-Prüfung fehlt oder ist fehlgeschlagen. D1-Release-Gate prüfen."
+          exit 1
       - name: Repository auschecken
         uses: actions/checkout@v7
       - name: Git-Arbeitsbaum im Browsercontainer freigeben
@@ -348,7 +360,7 @@ jobs:
         (needs.accessibility_smoke.result == 'success' || (needs.accessibility_smoke.result == 'skipped' && needs.classify.outputs.a11y_targets == '')) &&
         (needs.browser_smoke.result == 'success' || (needs.browser_smoke.result == 'skipped' && needs.classify.outputs.run_ui_smoke == 'false')) &&
         (needs.full_corpus_smoke.result == 'success' || (needs.full_corpus_smoke.result == 'skipped' && needs.classify.outputs.run_full_corpus_smoke == 'false')) &&
-        (needs.d1_token_check.result == 'success' || (needs.d1_token_check.result == 'skipped' && needs.classify.outputs.run_d1_sync == 'false')) }}
+        (needs.d1_token_check.result == 'success' || (needs.d1_token_check.result == 'skipped' && needs.classify.outputs.run_d1_check == 'false')) }}
     runs-on: ubuntu-26.04
     steps:
       - name: Repository auschecken

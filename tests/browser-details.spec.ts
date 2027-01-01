@@ -165,7 +165,7 @@ for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 
   });
 }
 
-siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und Gemeindesuche ohne Kartenstart', async ({ page }) => {
+siteTest(['portal'])('Kreisreform bleibt ohne Karte nutzbar: Tabellenfilter und Gemeindesuche ohne Kartenstart', { tag: '@suche' }, async ({ page }) => {
   await prepareFunctionalPage(page);
   await page.goto('/kreisreform/');
   await expect(page.locator('.section-hero')).toBeVisible();
@@ -534,7 +534,7 @@ siteTest(['portal'])('Portalsuche: ein leerer Rechtsbestand ist geladen, kein Fe
   expect(calls()).toBe(1);
 });
 
-siteTest(['portal'])('Haushalt: Tabellen, Titelanker, Suche und Fachseiten der Periode mit Datenbestand', async ({ page }) => {
+siteTest(['portal'])('Haushalt: Tabellen, Titelanker, Suche und Fachseiten der Periode mit Datenbestand', { tag: '@suche' }, async ({ page }) => {
   await prepareFunctionalPage(page);
   const fehler: string[] = [];
   page.on('pageerror', (error) => fehler.push(error.message));

@@ -7,6 +7,9 @@ inputs:
   head:
     description: Ausgecheckter Zielcommit
     required: true
+  allow-incremental:
+    description: Bei false nur die bereits abgeschlossene Zielprojektion zulassen.
+    required: true
 outputs:
   base:
     description: Bestätigter Ausgangscommit für Diff und Nachweis
@@ -23,11 +26,19 @@ runs:
       env:
         BEFORE: ${{ inputs.base }}
         TARGET: ${{ inputs.head }}
+        ALLOW_INCREMENTAL: ${{ inputs.allow-incremental }}
       run: |
         START=$(date +%s)
         STATE=$(mktemp "$RUNNER_TEMP/d1-state.XXXXXXXX")
         npx --no-install wrangler d1 execute ostrecht-recht --config apps/recht/wrangler.jsonc --remote --json \
           --command "SELECT key, value FROM law_runtime_meta WHERE key IN ('projection_fingerprint','projection_scope','sync_state')" > "$STATE"
+        if [[ "$ALLOW_INCREMENTAL" == false ]]; then
+          node scripts/ci-d1-base.mjs "$BEFORE" "$TARGET" --require-current < "$STATE"
+          echo "D1-Schema: abgeschlossene Zielprojektion für $TARGET bestätigt. Kein Schreibzugriff." >> "$GITHUB_STEP_SUMMARY"
+          echo "rc=0" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        if [[ "$ALLOW_INCREMENTAL" != true ]]; then echo "::error::D1-Prüfmodus fehlt"; exit 1; fi
         BASE=$(node scripts/ci-d1-base.mjs "$BEFORE" "$TARGET" < "$STATE")
         echo "base=$BASE" >> "$GITHUB_OUTPUT"
         echo "D1-Basis für den Git-Diff: $BASE (Ereignisbasis $BEFORE)" | tee -a "$GITHUB_STEP_SUMMARY"

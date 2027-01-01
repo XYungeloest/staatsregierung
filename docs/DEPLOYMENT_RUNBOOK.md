@@ -37,16 +37,22 @@ Code-Abschluss der Projektion (`scripts/lib/d1-projection-closure.mjs`, siehe
 `docs/REVOSAX_BULK_IMPORT.md`): nur Dateien, die `scripts/sync-recht-d1.mjs` tatsächlich erreicht,
 und das Schema zählen als Projektionscode; reine Darstellungslogik in denselben Verzeichnissen
 (z. B. `config/site.ts`, `norms/origin-presentation.ts`, `norms/display.ts`,
-`norms/diff-render.ts`) ist Oberfläche. Ist der Abschluss nicht sicher bestimmbar, gilt
-fail-closed die konservative Obermenge dieser Verzeichnisse.
+`norms/diff-render.ts`) ist Oberfläche. Fehlt ein sicherer Abschluss, zählen mögliche Codeabhängigkeiten
+unter `scripts/`, `packages/` und `apps/` vorsorglich zur Projektion und zum Vollbestand.
+Bei D1-Bedarf bricht `classify` in CI dann vor der Freigabe ab.
 
 | Scope | Typische Pfade | Produktion |
 | --- | --- | --- |
 | `docs-only` | Root-Dokumentation und `docs/` | keine |
-| `ci-only` | Tests, Workflows, Validatoren, Audits, Importer, `Gesetze/`, `data/recht/`, interne Knowledge-Daten | kein Deployment; nur die angeforderten Prüfungen |
+| `ci-only` | Tests, Workflows, Validatoren, Audits, Importer, `Gesetze/`, `data/recht/`, interne Knowledge-Daten | kein Worker-Upload, D1-Freigabe bei entsprechendem Bedarf |
 | `portal` | `apps/portal/`, portalbezogene Inhalte, Kreisreform, Normen und Verkündungen | Staatsportal, für Rechtsdaten zusätzlich D1-Sync |
-| `law` | `apps/recht/`, `packages/recht-*`, `public/assets/recht/` | nur OstRecht |
-| `shared` | `packages/shared/`, gemeinsame Buildskripte, Root-Konfiguration, gemeinsame Abhängigkeiten | beide Anwendungen |
+| `law` | `apps/recht/`, `packages/recht-*`, `public/assets/recht/`, `public/_redirects` | nur OstRecht |
+| `shared` | `packages/shared/`, gemeinsame Buildskripte, Root-Konfiguration, gemeinsame Abhängigkeiten, `public/_headers` | beide Anwendungen |
+
+Das Staatsportal erzeugt seine Weiterleitungen selbst. OstRecht kopiert `public/_redirects`
+und die PDF-Beilagen aus `content/haushalt/2027-2028/verkuendung/` laut `verkuendung.json`.
+Das Manifest und die PDF-Pfade betreffen beide Builds und beide Worker, auch bei Löschungen.
+Andere Haushaltsdateien betreffen nur das Portal. Statische Dateien lösen keinen D1-Sync aus.
 
 Die Ausgaben trennen Build, Typen, Browser, Barrierefreiheit, Vollbestand, D1-Abgleich und
 Veröffentlichung. Gemischte Diffs vereinigen den Bedarf. Umbenennungen zählen als Abgang und
@@ -65,13 +71,18 @@ git diff --no-renames --name-only -z "$base" HEAD |
 | Portaltexte und Bilder | `content:portal`, betroffener Build, Assets, Links, SEO. Presse und Themen können abgeleitete D1-Bezüge ändern. |
 | Kleine Normeinpflege | `content:check`, PDF-Zuordnung und tatsächliche Rechtsdaten im lokalen Seed. Normdateien betreffen den Portalindex und D1, neue öffentliche Rechts-PDFs auch den Rechtsbuild. |
 | Interaktion, Layout und CSS | Typen, schnelle Tests, Chromium samt Layout und Barrierefreiheit der betroffenen Anwendung. Bei browserkritischen Änderungen zusätzlich gezielte Firefox- und WebKit-Fälle. |
-| Suche, Parser, Laufzeit, Projektion, Schema, Abhängigkeiten | Passende Unit-, Korpus- und Suchtests, Vollbestand mit Verifikation und gezielten Browserwegen. Bei gemeinsamem Code beide Anwendungen. Schemaänderungen bleiben manuell. |
+| Gemeinde- und Haushaltssuche | Die lokalen Suchskripte wählen das Portal mit den Fachfällen in `test:browsers:search`. Sie benötigen keinen Rechtsbestand. |
+| Rechts- und übergreifende Suche, Parser, Laufzeit, Projektion, Schema, Abhängigkeiten | Passende Unit-, Korpus- und Suchtests, Vollbestand mit Verifikation und gezielten Browserwegen. Bei gemeinsamem Code beide Anwendungen. Schemaänderungen bleiben manuell. |
 | CI und Tests | Tests der Werkzeuge und der geänderten Testwege. Build nur bei Bedarf. |
 
 Für weniger als 25 berührte Normverzeichnisse und Ausgaben prüft `scripts/check-changed-law.mjs`
 die betroffenen Normen einschließlich Ausgabeneinträgen, Metadaten, Historien, Zeiträumen,
 Fundstellen und Suchdokumenten mit dem regulären Seed-Generator in einem temporären Verzeichnis.
-Eine normlose Ausgabe wird direkt im realen Verkündungsregister geprüft. Ab der Schwelle oder
+Für normlose Ausgaben wird das echte Verkündungsregister geprüft. Die technisch benötigte
+Hilfsnorm wird getrennt ausgewiesen. Für entfernte Normen und Ausgaben belegt `classify`
+die gelöschten Dateien im Git-Diff und bestimmt den Löschumfang mit der Sync-Logik.
+Verbliebene Normordner, verwaiste Ausgabenverweise und unbelegt fehlende Ziele sperren die
+Prüfung. Bei Umbenennung durchläuft der neue Slug die reguläre Seed-Prüfung. Ab der Schwelle oder
 bei zusätzlichem Laufzeitrisiko übernimmt der Vollbestand. Eine reine Stichtagsänderung prüft
 auch Inkrafttreten, Suche und Haushaltsfreigabe. Zusätzliche literale Ausgabeneinträge im
 Importer sind nur bei nachweislich unverändertem übrigen Programm Daten. Ohne verlässlichen
@@ -105,9 +116,9 @@ classify ─┬─ build ───────────────┬─ run
    Der reine Schließlauf bleibt außen vor. Ein fehlgeschlagener erforderlicher Job sperrt
    die Freigabe. Ein fehlender oder unpassender Nachweis löst die erneute Prüfung aus.
 2. `build` prüft die Abhängigkeiten bei jedem Release aktuell mit `npm audit` (ab `high`).
-   Ohne passenden PR-Nachweis, bei unbekanntem Code-Abschluss, API-Fehler oder manuellem
-   Start führt die gemeinsame Action `.github/actions/source-checks` alle für den Scope
-   angeforderten Quellprüfungen aus. Den Release-Build erzeugt `main` immer selbst mit den
+   Ohne passenden PR-Nachweis, bei API-Fehler oder manuellem Start führt die gemeinsame
+   Action `.github/actions/source-checks` alle für den Scope
+   angeforderten Quellprüfungen aus. Einen benötigten Release-Build erzeugt `main` selbst mit den
    Ziel-Origins und der Haushaltsfreigabe. Assets, Links, SEO und Laufzeit-Smokes prüfen
    dieses Artefakt. Das PR-Artefakt gehört ausschließlich zur Vorschau.
 3. `d1_seed` läuft bei `run_full_corpus_smoke` parallel zu einem benötigten Build. Seed-Fingerabdruck
@@ -117,7 +128,10 @@ classify ─┬─ build ───────────────┬─ run
    Bei OstRecht verifiziert der Job die lokale Projektion mit FTS-Integritätsprüfung. Ohne
    PR-Nachweis laufen zusätzlich die ausgewählten Browser- und Barrierefreiheitsprüfungen.
    `d1_sync` und `deploy` setzen eine erfolgreiche Laufzeitprüfung voraus.
-5. `d1_sync` verwendet bei `run_d1_sync` den geprüften Bereich
+5. `d1_sync` läuft bei `run_d1_check` auch mit gültigem PR-Nachweis. Bei Schemaänderungen
+   prüft er ausschließlich die abgeschlossene Zielprojektion. Das gilt auch für gemischte Diffs.
+   Ein reiner Schemadiff baut und prüft OstRecht, veröffentlicht aber keinen Worker.
+   Bei `run_d1_sync` verwendet der Job den geprüften Bereich
    `--git-diff <D1-Basis> <sha> --budget incremental --recover`. Die gemeinsame Action
    `.github/actions/d1-remote-state` liest Fingerabdruck, Scope und Abschlusszustand
    aus D1. Trägt die Datenbank nach einem ausgebliebenen Release noch eine ältere
@@ -164,15 +178,21 @@ Artefakte. Die Staging-Bindungen kommen weiterhin ausschließlich aus `env.stagi
 ## Pull-Request-Prüfung
 
 Die Pflichtkontexte sind `classify`, `quality`, `accessibility_smoke` und `browser_smoke`.
-`quality` prüft auch reine Dokumentation. Die Browserjobs laufen nur bei ausgewählten Zielen
-und verwenden den einmal gebauten PR-Stand. Bei `run_full_corpus_smoke` erstellt oder prüft
+`quality` prüft auch reine Dokumentation. Die Browserprüfungen laufen nur bei ausgewählten
+Zielen und verwenden den einmal gebauten PR-Stand. Bei `run_d1_check` sperrt ein fehlender,
+übersprungener oder fehlgeschlagener `d1_token_check` zusätzlich den Pflichtkontext
+`browser_smoke` und die Vorschau. Ohne UI-Bedarf startet der Pflichtjob in diesem Fall
+nur für die Fehlermeldung. Forks erhalten keine Secrets und können die Fernprüfung nicht ersetzen. Bei `run_full_corpus_smoke` erstellt oder prüft
 `d1_seed` parallel den vollständigen Seed. `full_corpus_smoke` prüft Integrität, Suche,
 Zähler, Versionen und Verkündungsverweise gegen diesen Bestand. Der wöchentliche und manuell
 startbare Workflow `full-corpus-smoke.yml` ergänzt das um den Korpusaudit.
 
 Für die folgenden Jobs gelten zusätzliche Bedingungen.
 
-- `d1_token_check` bei `run_d1_sync`: dieselbe D1-Basissuche, dann `--remote-state` für den ausgecheckten PR-Mergebaum gegen Produktion (Identität, gespeicherte
+- Bei `run_d1_check=true` und `run_d1_sync=false` vergleicht `d1_token_check` die gespeicherte
+  Vollprojektion (`full`, `complete`) direkt mit dem Fingerabdruck des PR-Mergebaums.
+  Ein passender Vorgänger reicht nicht. Staging-Schreibprobe, Äquivalenzpfad und Sync entfallen.
+- Bei `run_d1_sync` verwendet `d1_token_check` dieselbe D1-Basissuche wie `main`, dann `--remote-state` für den ausgecheckten PR-Mergebaum gegen Produktion (Identität, gespeicherte
   Identität, Umfang und Entscheidung des künftigen Main-Syncs in Sekunden, kein Sync-Plan, kein
   Schreibzugriff) – grün bei No-op oder verifiziertem inkrementellem Lauf. Meldet er eine nötige
   Vollprojektion (Exit 3), rechnet der Job den Äquivalenznachweis wie `d1_sync` auf `main`
@@ -259,7 +279,7 @@ Projektionsidentität, gibt es drei Fälle:
 | --- | --- | --- |
 | Inhalte (Normen, Verkündungen, Stichtag, Normbezüge von Themen/Presse) | `d1_token_check`: inkrementell | nichts zu tun; `d1_sync` schreibt inkrementell mit verifizierter Basis |
 | Projektionslogik ohne Schemaänderung | `d1_token_check`: Remote-State Exit 3 → Äquivalenznachweis | automatisch: Nachweis `identity` (nur Identität und Metadaten, ohne korpusweite Ableitungsberechnung) oder `incremental` (nachgewiesener Umfang, z. B. abgeleitete Daten und Suchdokumente aller Normen, gegebenenfalls zusätzlich bis zu 250 durch die Logik abweichende Normen vollständig) → grün; Nachweis `full` (abweichende Tabellen werden genannt) → wie Schemaänderung |
-| Schemaänderung (`data/recht/d1/`) oder Nachweis `full` | `d1_token_check` rot | Zielprojektion vor dem Merge herstellen, nie danach (unten) |
+| Schemaänderung (`data/recht/d1/`) oder Nachweis `full` | `d1_token_check` sperrt bis zum Nachweis des Zielstands | Zielprojektion vor dem Merge herstellen, nie danach (unten) |
 | Große Inhaltsänderung mit verifiziertem inkrementellem Umfang | `d1_sync` schreibt den geprüften Umfang ohne Zeilenbudget | kein zusätzlicher Freigabelauf allein wegen der Bestandsgröße |
 
 Das automatische Profil `incremental` enthält kein Lese- oder Schreibbudget. Das gilt auch für
@@ -334,7 +354,7 @@ Laufzeitziele (Richtwerte, keine harten Grenzen):
 | --- | --- |
 | Redaktion / kleine Normeinpflege | 2 bis 3 / 3 bis 5 Minuten |
 | PR mit UI-Änderung / tiefer technischer Änderung | 4 bis 6 / 8 bis 12 Minuten |
-| Pull Request mit Äquivalenznachweis (`d1_token_check`) | Nachweis unter 20 Minuten, kein Pflichtcheck |
+| Pull Request mit Äquivalenznachweis (`d1_token_check`) | Nachweis unter 20 Minuten, bei D1-Bedarf verpflichtend |
 | Release auf `main`, Fixture | unter 20 Minuten bis zum Deployment |
 | Release auf `main`, Vollbestand mit Cache-Treffer | Seed unter 1 Minute; Gesamtlauf unter 25 Minuten |
 | Release auf `main`, Vollbestand mit Cache-Miss | Projektion parallel zum Build; Gesamtlauf unter 30 Minuten |

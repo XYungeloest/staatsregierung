@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 export function sourceCheckKey(base, tree, scope) {
   if (![base, tree].every((id) => /^[a-f0-9]{40}$/u.test(id) && !/^0+$/u.test(id))) return '';
   const flags = [scope.runContentCheck, scope.editorialOnly, scope.runKnowledgeCheck, scope.checkPortal,
-    scope.checkLaw, scope.runUnitTests, scope.runCorpusTests, scope.runD1Sync, scope.runFullCorpusSmoke, scope.runDetails];
+    scope.checkLaw, scope.runUnitTests, scope.runCorpusTests, scope.runD1Check, scope.runD1Sync, scope.runFullCorpusSmoke, scope.runDetails];
   const targets = [scope.buildTargets, scope.deployTargets, scope.uiTargets, scope.a11yTargets, scope.compatTargets, scope.searchTargets];
   if (!flags.every((flag) => typeof flag === 'boolean') || !scope.closureKnown || !targets.every(Array.isArray)) return '';
   return createHash('sha256').update(JSON.stringify([base, tree, flags, targets, scope.changedLaw])).digest('hex');
@@ -13,7 +13,7 @@ export function sourceCheckKey(base, tree, scope) {
 
 // Nur der letzte Prüfversuch zählt. Der separate Schließlauf hat keinen Prüfauftrag.
 export async function findCheckedPullRequest(github, repo, commit, key, selection) {
-  if (!/^[a-f0-9]{64}$/u.test(key)) return null;
+  if (!/^[a-f0-9]{64}$/u.test(key) || !['true', 'false'].includes(selection.run_d1_check)) return null;
   const fullName = `${repo.owner}/${repo.repo}`;
   const { data: associated } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ ...repo, commit_sha: commit });
   const pulls = associated.filter((pr) => pr.merged_at && pr.merge_commit_sha === commit && pr.base.ref === 'main'
@@ -38,7 +38,7 @@ export async function findCheckedPullRequest(github, repo, commit, key, selectio
       accessibility_smoke: Boolean(selection.a11y_targets),
       d1_seed: selection.run_full_corpus_smoke === 'true',
       full_corpus_smoke: selection.run_full_corpus_smoke === 'true',
-      d1_token_check: selection.run_d1_sync === 'true',
+      d1_token_check: selection.run_d1_check === 'true',
     };
     for (const [name, required] of Object.entries(expected)) {
       if (required && results.get(name)?.conclusion === 'failure') {

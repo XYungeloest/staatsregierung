@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
 
-import { CONTENT_PIPELINE_SCRIPTS, LARGE_CORPUS_CHANGE_THRESHOLD, changedNormSlugs, classifyChangeScope, classifyManualDeploy, addedPublicationData, scriptsReferencedBy } from '../scripts/classify-change-scope.mjs';
+import { CONTENT_PIPELINE_SCRIPTS, LARGE_CORPUS_CHANGE_THRESHOLD, changedNormSlugs, changedLawSelection, classifyChangeScope, classifyManualDeploy, addedPublicationData, scriptsReferencedBy } from '../scripts/classify-change-scope.mjs';
 import { projectionClosure } from '../scripts/lib/d1-projection-closure.mjs';
 
 // Realer Code-Abschluss der Projektion (Arbeitsbaum); die Fälle unten hängen von ihm ab.
@@ -28,7 +32,11 @@ test('Bedarf je Ziel kombiniert sich ohne zusätzliche Veröffentlichungen', () 
     [['scripts/lib/norm-html-parser.mjs'], 'law', '', '', true, false, ''],
     [['packages/recht-search/src/search.ts'], 'law', 'law', 'law', true, true, 'law'],
     [['scripts/sync-recht-d1.mjs'], 'law', '', '', true, true, ''],
-    [['data/recht/d1/schema.sql'], 'law', '', '', true, false, ''],
+    [['public/_redirects'], 'law', '', '', false, false, 'law'],
+    [['public/_headers'], 'portal,law', 'portal,law', '', false, false, 'portal,law'],
+    [['content/haushalt/2027-2028/verkuendung.json'], 'portal,law', 'portal', '', false, false, 'portal,law'],
+    [['content/haushalt/2027-2028/verkuendung/alt.pdf', 'content/haushalt/2027-2028/verkuendung/neu.pdf'], 'portal,law', 'portal', '', false, false, 'portal,law'],
+    [['content/haushalt/2027-2028/verkuendung/plan.html', 'content/haushalt/2027-2028/drucksachen/plan.pdf'], 'portal', 'portal', '', false, false, 'portal'],
     [['unbekannt/teil'], 'portal,law', 'portal,law', 'portal,law', true, true, 'portal,law'],
     [[], 'portal,law', 'portal,law', 'portal,law', true, true, 'portal,law'],
   ];
@@ -36,6 +44,7 @@ test('Bedarf je Ziel kombiniert sich ohne zusätzliche Veröffentlichungen', () 
     const result = classify(paths);
     assert.deepEqual([result.buildTargets.join(), result.uiTargets.join(), result.a11yTargets.join(),
       result.runFullCorpusSmoke, result.runD1Sync, result.deployTargets.join()], expected, paths.join());
+    assert.equal(result.runD1Check, result.runD1Sync);
     assert.ok(result.reasons.length);
     if (result.runFullCorpusSmoke) assert.ok(result.runCorpusTests && !result.changedLaw);
   }
@@ -46,15 +55,68 @@ test('Bedarf je Ziel kombiniert sich ohne zusätzliche Veröffentlichungen', () 
   assert.deepEqual(classify(['apps/portal/src/lib/search-ranking.ts']).searchTargets, ['portal']);
 });
 
+test('Schema verlangt immer das bereits abgeschlossene Ziel, auch mit Worker und neuen Inhalten', () => {
+  for (const [extra, deploy] of [[[], []], [['apps/recht/src/lib/runtime/store.ts'], ['law']],
+    [['apps/recht/src/lib/runtime/store.ts', 'content/normen/neu/meta.json'], ['portal', 'law']]]) {
+    const scope = classify(['data/recht/d1/schema.sql', ...extra]);
+    assert.deepEqual(scope.deployTargets, deploy);
+    assert.ok(scope.runFullCorpusSmoke && scope.runD1Check && !scope.runD1Sync);
+    assert.ok(scope.buildTargets.includes('law') && scope.releaseTargets.includes('law'));
+  }
+});
+
+test('Lokale Suchskripte wählen Fachfälle ohne Rechtsbestand, gemeinsame Änderungen beide Wege', () => {
+  for (const script of ['kreisreform-search', 'haushalt-suche']) {
+    const file = 'apps/portal/src/scripts/' + script + '.ts';
+    const local = classify([file]);
+    for (const targets of [local.buildTargets, local.releaseTargets, local.searchTargets, local.uiTargets,
+      local.a11yTargets, local.deployTargets]) assert.deepEqual(targets, ['portal']);
+    assert.ok(!local.runFullCorpusSmoke && !local.runD1Check);
+    const mixed = classify([file, 'packages/recht-search/src/search.ts']);
+    assert.deepEqual(mixed.searchTargets, ['portal', 'law']);
+    assert.ok(mixed.runFullCorpusSmoke && mixed.runD1Sync);
+  }
+  assert.ok(classify(['apps/portal/src/lib/search-index.ts']).runFullCorpusSmoke);
+});
+
 test('Kleiner echter Ausschnitt zählt Normen statt Dateien, große Änderungen laufen vollständig', () => {
   const files = Array.from({ length: LARGE_CORPUS_CHANGE_THRESHOLD }, (_, i) => 'content/normen/n' + i + '/meta.json');
   const handful = [files[0], './content/normen/n0/history.json', 'content/verkuendungen/blatt.json'];
   assert.deepEqual(changedNormSlugs(handful), ['n0']);
-  assert.deepEqual(classify(handful).changedLaw, { slugs: ['n0'], publications: ['blatt'] });
+  assert.deepEqual(classify(handful).changedLaw, { slugs: ['n0'], publications: ['blatt'], deletedSlugs: [], deletedPublications: [] });
   assert.equal(classify(files.slice(1)).largeCorpusChange, false);
   assert.ok(classify(files).runFullCorpusSmoke);
   assert.deepEqual(classify(files).deployTargets, ['portal']);
   assert.ok(classify(files.map((_, i) => 'content/verkuendungen/a' + i + '.json')).runFullCorpusSmoke);
+});
+
+test('Der Sync unterscheidet Löschung, Umbenennung und eine fehlende Datei ohne Löschbeleg', () => {
+  const old = 'content/normen/alt/meta.json';
+  const issue = 'content/verkuendungen/blatt.json';
+  for (const added of [[], ['neu']]) {
+    const paths = [old, issue, ...added.map((slug) => 'content/normen/' + slug + '/meta.json')];
+    const change = changedLawSelection(paths, ['alt', ...added], ['blatt'], new Set([old]));
+    assert.deepEqual(change, { slugs: added, publications: ['blatt'], deletedSlugs: ['alt'], deletedPublications: [] });
+    assert.ok(classify(paths).changedLaw.slugs.includes('alt'));
+  }
+  const previous = 'content/normen/alt/versions/v1.json';
+  assert.deepEqual(changedLawSelection([previous, issue], ['alt'], ['blatt'], new Set([previous, issue])),
+    { slugs: ['alt'], publications: [], deletedSlugs: [], deletedPublications: ['blatt'] });
+});
+
+test('Die Eingangsprüfung ersetzt weder fehlende noch weiter referenzierte Normen durch eine Hilfsnorm', (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), 'rechtsdiff-'));
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  const issues = join(cwd, 'content/verkuendungen');
+  mkdirSync(issues, { recursive: true });
+  const run = (change) => spawnSync(process.execPath, ['--experimental-strip-types', resolve('scripts/check-changed-law.mjs')], {
+    cwd, encoding: 'utf8', env: { ...process.env, CHANGED_LAW: JSON.stringify({ publications: [], slugs: [], ...change }) },
+  });
+  assert.match(run({ slugs: ['alt'] }).stderr, /Norm fehlt ohne Löschbeleg/u);
+  const deletion = { deletedSlugs: ['alt'] };
+  assert.equal(run(deletion).status, 0);
+  writeFileSync(join(issues, 'blatt.json'), JSON.stringify({ entries: [{ normSlug: 'alt' }] }));
+  assert.match(run(deletion).stderr, /verweist noch auf die entfernte Norm alt/u);
 });
 
 test('Nur zusätzliche literale Ausgaben ohne geänderten Rahmen sind Eintragsdaten', () => {
@@ -96,6 +158,11 @@ test('Projektionsabschluss und konservativer Rückfall bleiben getrennt', () => 
   assert.equal(conservative.closureKnown, false);
   assert.equal(classifyChangeScope(['packages/shared/src/lib/norms/diff-render.ts'], { logicPaths: null }).runD1Sync, true);
   assert.equal(classifyChangeScope(['packages/recht-search/src/search-query.ts'], { logicPaths: null }).runD1Sync, true);
+
+  for (const file of logicPaths) {
+    const fallback = classify([file], { logicPaths: null });
+    assert.ok(fallback.runD1Sync && fallback.runD1Check && fallback.runFullCorpusSmoke && !fallback.closureKnown, file);
+  }
 
   // Content-Pipeline aus package.json: Importer, Audits und Validatoren, nicht die Testskripte.
   assert.ok(CONTENT_PIPELINE_SCRIPTS.has('scripts/import-normen.mjs'));
