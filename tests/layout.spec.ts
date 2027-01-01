@@ -107,7 +107,7 @@ siteTest(['law'])('Lesespalte und Fassungen folgen Fenster- und Schriftwechseln'
   await expectPageFits(page);
   await expect(versions).toHaveCount(1);
   await summary.press('Enter');
-  for (const width of [768, 767]) {
+  for (const width of [768, 767, 1279, 1280, 1279]) {
     await page.setViewportSize({ width, height: 1024 });
     // Auch bei passender Seitenbreite kann Text hinter der Seitenspalte verschwinden.
     await expect.poll(() => page.locator('.norm-body').evaluate(body => {
@@ -138,10 +138,11 @@ siteTest(['law'])('Lesespalte und Fassungen folgen Fenster- und Schriftwechseln'
 siteTest(['law'])('Zweizeilige Kopiermeldung und manueller Wert verschieben das Vollzitat nicht', async ({ page, request }) => {
   const norm = await currentNormOfOrigin(request, 'inherited-amended');
   await prepareFunctionalPage(page);
-  await page.setViewportSize({ width: 1440, height: 1024 });
+  // Die breite Leseseite hat bei doppelter Schrift jetzt Platz für eine Zeile.
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.goto(lawUrl(norm.currentUrl));
   await page.evaluate(() => {
-    document.documentElement.style.fontSize = '200%';
+    document.documentElement.style.fontSize = '225%';
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
       writeText: async (value: string) => { document.documentElement.dataset.copied = value; },
     } });
@@ -151,6 +152,8 @@ siteTest(['law'])('Zweizeilige Kopiermeldung und manueller Wert verschieben das 
   const message = page.locator('[data-norm-cite] [data-copy-feedback]');
   const position = () => page.locator('.norm-aside__citation').evaluate(block => block.getBoundingClientRect().top + scrollY);
   await copy.focus();
+  // Der Fokussprung aktualisiert die gelesene Einheit im Zitat über den IntersectionObserver.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const before = await position();
   await copy.press('Enter');
   await expect(message).toHaveAttribute('data-copy-state', 'success');

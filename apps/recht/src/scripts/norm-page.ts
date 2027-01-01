@@ -189,15 +189,23 @@ const versionsSummary = versionsDetails?.querySelector('summary');
 const aside = timeline?.parentElement;
 if (workspace && timeline && aside && versionsDetails && versionsSummary) {
   let compactOpen = false;
+  // Bei einem Schriftwechsel kann die Aufklappzeile schon vor dem ResizeObserver
+  // ausgeblendet werden. Nur diesen Fokusverlust bis zum Umhängen merken.
+  let summaryHiddenOnBlur = false;
+  versionsSummary.addEventListener('blur', (event) => {
+    summaryHiddenOnBlur = !event.relatedTarget && !versionsSummary.getClientRects().length;
+  });
   const positionTimeline = () => {
     const compact = versionsSummary.getClientRects().length > 0;
     const parent = compact ? workspace : aside;
     if (timeline.parentElement === parent) return;
-    const active = document.activeElement;
+    const active = !compact && summaryHiddenOnBlur && document.activeElement === document.body
+      ? versionsSummary : document.activeElement;
     const focused = active instanceof HTMLElement && timeline.contains(active) ? active : null;
     if (!compact) compactOpen = versionsDetails.open;
     versionsDetails.open = !compact || compactOpen;
     parent.prepend(timeline);
+    summaryHiddenOnBlur = false;
     // Beim Umhängen geht der Fokus verloren. Ein verdeckter Link bleibt über
     // die Aufklappzeile erreichbar, in der Seitenspalte entfällt diese Zeile.
     if (!focused) return;
