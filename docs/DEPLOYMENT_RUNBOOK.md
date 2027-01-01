@@ -42,38 +42,40 @@ fail-closed die konservative Obermenge dieser Verzeichnisse.
 
 | Scope | Typische Pfade | Produktion |
 | --- | --- | --- |
-| `docs-only` | Root-Dokumentation, `docs/`, interne Knowledge-Markdown-Dateien | kein Build, kein Deployment; Whitespace- und Dokumentationsstrukturprüfung |
+| `docs-only` | Root-Dokumentation und `docs/` | keine |
 | `ci-only` | Tests, Workflows, Validatoren, Audits, Importer, `Gesetze/`, `data/recht/`, interne Knowledge-Daten | kein Deployment; nur die angeforderten Prüfungen |
 | `portal` | `apps/portal/`, portalbezogene Inhalte, Kreisreform, Normen und Verkündungen | Staatsportal, für Rechtsdaten zusätzlich D1-Sync |
 | `law` | `apps/recht/`, `packages/recht-*`, `public/assets/recht/` | nur OstRecht |
 | `shared` | `packages/shared/`, gemeinsame Buildskripte, Root-Konfiguration, gemeinsame Abhängigkeiten | beide Anwendungen |
 
-Drei weitere Flags bestimmen den Prüfumfang unabhängig vom Deploymentziel:
+Die Ausgaben trennen Build, Typen, Browser, Barrierefreiheit, Vollbestand, D1-Abgleich und
+Veröffentlichung. Gemischte Diffs vereinigen den Bedarf. Umbenennungen zählen als Abgang und
+Zugang. Eine leere oder unbekannte Zuordnung verlangt die umfassende Prüfung. Die Jobübersicht
+nennt die Gründe. Lokal mit ausgechecktem Ziel und bekannter Basis prüfen.
 
-- **`run_full_corpus_smoke`** – der Smoke läuft gegen den gesamten Rechtsbestand statt gegen das
-  Fixture, wenn die Änderung Projektionscode (Code-Abschluss des Syncs einschließlich Stichtag und
-  Portalbezügen) oder das D1-Schema, die Kandidatenabfragen der Suche
-  (`packages/recht-search/src/search-query.ts`), Seed- und Verifikationswerkzeuge
-  (`scripts/sync-recht-d1.mjs`, `scripts/lib/d1-*`, `scripts/d1-runtime-seed.mjs`,
-  `scripts/d1-projection-snapshot.mjs`, `scripts/serve-law-worker.mjs`,
-  `scripts/verify-recht-d1.mjs`), den Runtime-Store und die Routen mit Datenbankzugriff
-  (`apps/recht/src/lib/runtime/`, `apps/recht/src/pages/` außer Hilfe, 404 und robots), die
-  OstRecht-Laufzeitkonfiguration oder `package-lock.json` berührt – oder wenn mindestens 25
-  Normverzeichnisse geändert sind (`LARGE_CORPUS_CHANGE_THRESHOLD`). Ein manuelles OstRecht-Release
-  prüft immer den Vollbestand. Rein visuelle Änderungen (Komponenten, Layouts, Styles,
-  Browserskripte, Darstellungslogik außerhalb des Abschlusses, Hilfe- und Fehlerseite) laufen
-  gegen das Fixture.
-- **`run_corpus_tests`** – die Korpus-Tests (`tests/corpus/`: Projektionsnachweis auf dem
-  Fixture, Seed, Referenzindex) laufen nur bei Projektions-, Laufzeit- oder Schemaänderungen, bei
-  geänderten Abhängigkeiten, beim Testfixture (Manifest `data/recht/runtime-fixture.json`, Builder
-  `tests/helpers/fixture-corpus.ts`, Lader `scripts/lib/runtime-fixture.mjs`) und bei Änderungen an
-  diesen Tests selbst. Reine
-  Inhaltsänderungen prüfen die Content-Audits (`run_content_check`) und der D1-Sync; die
-  schnellen Unit-Tests (`tests/*.test.*`) laufen bei jeder Codeänderung.
-- **`run_visual`** – die kritische Screenshot-Auswahl läuft bei Oberflächen-, Layout-, Style- und
-  Portalinhaltsänderungen in Pull Requests, nicht bei reinem Normcontent, Dokumentation oder
-  Workflows. Der Deploy prüft keine Bilder; die vollständige Inventur läuft geplant und manuell
-  (siehe Screenshot-Suite).
+```sh
+base=$(git merge-base origin/main HEAD)
+git diff --no-renames --name-only -z "$base" HEAD |
+  SCOPE_BASE="$base" SCOPE_HEAD="$(git rev-parse HEAD)" node scripts/classify-change-scope.mjs --stdin
+```
+
+| Änderung | Prüfung im PR |
+| --- | --- |
+| Dokumentation, Wissenshub | Lokale Links und Befehle, beim Hub auch Generierung, Diff und Konsistenz. Keine Website. |
+| Portaltexte und Bilder | `content:portal`, betroffener Build, Assets, Links, SEO. Presse und Themen können abgeleitete D1-Bezüge ändern. |
+| Kleine Normeinpflege | `content:check`, PDF-Zuordnung und tatsächliche Rechtsdaten im lokalen Seed. Normdateien betreffen den Portalindex und D1, neue öffentliche Rechts-PDFs auch den Rechtsbuild. |
+| Interaktion, Layout und CSS | Typen, schnelle Tests, Chromium samt Layout und Barrierefreiheit der betroffenen Anwendung. Bei browserkritischen Änderungen zusätzlich gezielte Firefox- und WebKit-Fälle. |
+| Suche, Parser, Laufzeit, Projektion, Schema, Abhängigkeiten | Passende Unit-, Korpus- und Suchtests, Vollbestand mit Verifikation und gezielten Browserwegen. Bei gemeinsamem Code beide Anwendungen. Schemaänderungen bleiben manuell. |
+| CI und Tests | Tests der Werkzeuge und der geänderten Testwege. Build nur bei Bedarf. |
+
+Für weniger als 25 berührte Normverzeichnisse und Ausgaben prüft `scripts/check-changed-law.mjs`
+die betroffenen Normen einschließlich Ausgabeneinträgen, Metadaten, Historien, Zeiträumen,
+Fundstellen und Suchdokumenten mit dem regulären Seed-Generator in einem temporären Verzeichnis.
+Eine normlose Ausgabe wird direkt im realen Verkündungsregister geprüft. Ab der Schwelle oder
+bei zusätzlichem Laufzeitrisiko übernimmt der Vollbestand. Eine reine Stichtagsänderung prüft
+auch Inkrafttreten, Suche und Haushaltsfreigabe. Zusätzliche literale Ausgabeneinträge im
+Importer sind nur bei nachweislich unverändertem übrigen Programm Daten. Ohne verlässlichen
+Git-Vergleich oder Syntaxbaum gilt der Parser als geändert.
 
 Normen und Verkündungen fließen in die statische Suche und Rechtsbrücke des Staatsportals
 sowie in die D1-Projektion von OstRecht ein. Der Portal-Worker wird dafür neu gebaut und
@@ -89,23 +91,19 @@ Gemeinsame Abhängigkeiten und ein unbekannter Vergleichsstand durchlaufen die r
 ## Regulärer Ablauf auf `main`
 
 ```text
-classify ─┬─ build ───────────────┬─ runtime_smoke ─┬─ deploy
-          ├─ d1_seed (Vollbestand)┼─ d1_sync ───────┘
-          │                        (Cloudflare D1; bei geänderter Projektionslogik
-          │                         Äquivalenznachweis statt Vollprojektion)
+classify ─┬─ build ───────────────┬─ runtime_smoke ── bei Bedarf d1_sync ── deploy
+          └─ d1_seed bei Bedarf ──┘
 ```
-
-Screenshots laufen nicht im Deploy: Pull Requests prüfen die kritische Auswahl, die vollständige
-Inventur läuft geplant und manuell (`visual-extended.yml`).
 
 1. `classify` bestimmt Ziele und Prüfungen aus dem tatsächlichen Diff und dem mit esbuild
    ermittelten Code-Abschluss. Bei einem Push sucht der Job den zugehörigen gemergten PR aus
    demselben Repository. Ein bestandener `quality`-Job des erfolgreichen PR-Workflows kann
    die Quellprüfungen für diesen Merge belegen. Dafür müssen Basis-Commit, Git-Baum des
-   geprüften Checkouts und alle sechs Flags für Inhalte, Wissenshub, beide Typprüfungen, Unit-
-   und Korpustests übereinstimmen. Der geprüfte Baum schließt Workflows und Lockdatei ein.
-   GitHub liefert den Prüfvermerk als Schritt des konkreten Jobversuchs. Der Job-Summary
-   verlinkt den verwendeten Lauf.
+   geprüften Checkouts einschließlich Lockdatei, Prüflogik und Workflows sowie Prüfziele
+   und Umfang einschließlich Rechtsauswahl übereinstimmen. GitHub muss den passenden
+   Prüfvermerk und alle benötigten Jobs im letzten erfolgreichen Prüfversuch bestätigen.
+   Der reine Schließlauf bleibt außen vor. Ein fehlgeschlagener erforderlicher Job sperrt
+   die Freigabe. Ein fehlender oder unpassender Nachweis löst die erneute Prüfung aus.
 2. `build` prüft die Abhängigkeiten bei jedem Release aktuell mit `npm audit` (ab `high`).
    Ohne passenden PR-Nachweis, bei unbekanntem Code-Abschluss, API-Fehler oder manuellem
    Start führt die gemeinsame Action `.github/actions/source-checks` alle für den Scope
@@ -115,10 +113,10 @@ Inventur läuft geplant und manuell (`visual-extended.yml`).
 3. `d1_seed` läuft parallel zum Build, nur bei `run_full_corpus_smoke`: Seed-Fingerabdruck
    bestimmen, Snapshot aus dem Actions-Cache (`d1-seed-<Fingerabdruck>`) wiederherstellen und
    verifizieren; ohne Treffer genau eine Projektion, danach Snapshot im Cache speichern.
-4. `runtime_smoke` lädt den Build, setzt den Seed ein (Vollbestand aus dem Cache oder Fixture; ein
-   fehlender Cache-Eintrag führt zu einer Projektion als Rückfall, nie zu einem Abbruch),
-   verifiziert die Projektion gegen Git (`norms:runtime:d1-verify --local --fts-integrity`) und
-   führt Barrierefreiheits- und Browser-Smoke gegen denselben Worker aus.
+4. `runtime_smoke` prüft die Kennungen und die unverzichtbaren Nutzerwege am Release-Build.
+   Bei OstRecht verifiziert der Job die lokale Projektion mit FTS-Integritätsprüfung. Ohne
+   PR-Nachweis laufen zusätzlich die ausgewählten Browser- und Barrierefreiheitsprüfungen.
+   `d1_sync` und `deploy` setzen eine erfolgreiche Laufzeitprüfung voraus.
 5. `d1_sync` verwendet bei `run_d1_sync` den geprüften Bereich
    `--git-diff <D1-Basis> <sha> --budget incremental --recover`. Die gemeinsame Action
    `.github/actions/d1-remote-state` liest Fingerabdruck, Scope und Abschlusszustand
@@ -149,7 +147,8 @@ verlangt einen auflösbaren Basis-Commit. Fehlt er, endet der Job vor dem Schrei
 Ein laut Scope erforderlicher, wegen eines fehlgeschlagenen Vorgängers übersprungener Smoke
 oder D1-Sync sperrt das Deployment.
 
-Bei `docs-only` endet der Lauf nach `docs_check`, bei `ci-only` nach den angeforderten Prüfungen.
+Bei `docs-only` endet der Lauf nach `docs_check`, bei `ci-only` gibt es keine Worker-Veröffentlichung.
+Ein geänderter Projektionscode kann unabhängig davon einen geprüften D1-Abgleich verlangen.
 Ein manuell gestarteter Workflow bietet die Ziele `portal`, `law` und `both` und verwendet
 standardmäßig `staging` (vollständige `portal_site_url` und `law_site_url` erforderlich);
 `production` ist nur für eine bewusst freigegebene Veröffentlichung zu wählen. Staging von
@@ -164,14 +163,15 @@ Artefakte. Die Staging-Bindungen kommen weiterhin ausschließlich aus `env.stagi
 
 ## Pull-Request-Prüfung
 
-`classify`, `quality` (wie `build`, mit PR-Artefakt), `accessibility_smoke` und `browser_smoke`
-(zwei parallele Fixture-Jobs) sind die Pflichtchecks des Rulesets; bei `docs-only` werden sie
-übersprungen und `docs_check` läuft. Zusätzlich:
+Die Pflichtkontexte sind `classify`, `quality`, `accessibility_smoke` und `browser_smoke`.
+`quality` prüft auch reine Dokumentation. Die Browserjobs laufen nur bei ausgewählten Zielen
+und verwenden den einmal gebauten PR-Stand. Bei `run_full_corpus_smoke` erstellt oder prüft
+`d1_seed` parallel den vollständigen Seed. `full_corpus_smoke` prüft Integrität, Suche,
+Zähler, Versionen und Verkündungsverweise gegen diesen Bestand. Der wöchentliche und manuell
+startbare Workflow `full-corpus-smoke.yml` ergänzt das um den Korpusaudit.
 
-- `d1_seed` und `full_corpus_smoke` bei `run_full_corpus_smoke` (Seed aus dem Cache, Verifikation,
-  A11y und Browser gegen den Vollbestand);
-- `visual` bei `run_visual` im Playwright-Container prüft die zentralen Bedienwege in Firefox
-  und WebKit sowie die kritische Screenshot-Auswahl gegen dasselbe Build-Artefakt.
+Für die folgenden Jobs gelten zusätzliche Bedingungen.
+
 - `d1_token_check` bei `run_d1_sync`: dieselbe D1-Basissuche, dann `--remote-state` für den ausgecheckten PR-Mergebaum gegen Produktion (Identität, gespeicherte
   Identität, Umfang und Entscheidung des künftigen Main-Syncs in Sekunden, kein Sync-Plan, kein
   Schreibzugriff) – grün bei No-op oder verifiziertem inkrementellem Lauf. Meldet er eine nötige
@@ -305,15 +305,9 @@ ab. Der `node_modules`-Cache unterscheidet Linux-Distribution und Versionsnummer
 Architektur, Node-Version und Lockdatei. Native Abhängigkeiten werden damit weder zwischen
 Ubuntu-Versionen noch zwischen Host und abweichendem Container wiederverwendet.
 
-Die Screenshot-Suite bleibt im exakt zur Lockdatei passenden Playwright-Container mit
-`-noble` (Ubuntu 24.04), auch auf einem Ubuntu-26.04-Host. Diese feste Rendering-Umgebung gehört
-zu den Linux-Baselines. Playwright wird exakt versioniert; vor einem Update muss das passende
-`v<Version>-noble`-Image für die Runner-Architektur veröffentlicht sein. Ein npm-Release allein
-ist dafür kein Nachweis. Ein Wechsel auf `-resolute` ist eine eigenständige Änderung mit Sichtprüfung
-und neuem striktem Vergleich; ein Runner-Upgrade ist dafür kein Anlass. PR- und
-Release-Smokes verwenden denselben Noble-Container mit vorinstalliertem Chromium und der
-Node-Version aus `mise.toml`. Der eigenständige wöchentliche Vollbestand-Smoke prüft
-Chromium zusätzlich direkt auf dem Ubuntu-26.04-Host.
+PR und Release verwenden den zur Lockdatei passenden Playwright-Container `v<Version>-noble`.
+Prüfe vor jedem Update die Verfügbarkeit für die Runner-Architektur. Der periodische
+Vollbestandslauf verwendet Chromium auf dem Ubuntu-Host.
 
 ## D1-Seed-Cache
 
@@ -339,8 +333,8 @@ Laufzeitziele (Richtwerte, keine harten Grenzen):
 
 | Szenario | Ziel |
 | --- | --- |
-| Pull Request, reine Oberfläche (Fixture, kritische Screenshots) | unter 10 Minuten bis zu den Pflichtchecks |
-| Pull Request mit Inhalts- oder Laufzeitänderung (Korpus-Tests, Vollbestand) | unter 15 Minuten bis zu den Pflichtchecks |
+| Redaktion / kleine Normeinpflege | 2 bis 3 / 3 bis 5 Minuten |
+| PR mit UI-Änderung / tiefer technischer Änderung | 4 bis 6 / 8 bis 12 Minuten |
 | Pull Request mit Äquivalenznachweis (`d1_token_check`) | Nachweis unter 20 Minuten, kein Pflichtcheck |
 | Release auf `main`, Fixture | unter 20 Minuten bis zum Deployment |
 | Release auf `main`, Vollbestand mit Cache-Treffer | Seed unter 1 Minute; Gesamtlauf unter 25 Minuten |
@@ -405,125 +399,57 @@ neue Projektion, nicht den alten Worker; die Übergangsregel ersetzt er nicht.
 | npm audit (Registry) | Wrapper meldet nach drei Versuchen „Registry nicht erreichbar“ | Lauf erneut starten; kein Codefehler |
 | D1-Seed | Seed-Verifikation lehnt einen Snapshot ab | Snapshot wird verworfen und neu projiziert; bei wiederholter Ablehnung Seed-Werkzeuge und Migrationen prüfen |
 | Browser oder Barrierefreiheit | Link-, SEO-, Accessibility- oder Browser-Test schlägt fehl | betroffene Route und Viewport aus dem Testbericht prüfen |
-| Visuelle Regression | `visual` schlägt fehl | Testbericht (Artefakt `visual-report`) sichten; bei beabsichtigter Änderung Linux-Baselines erneuern (`npm run test:visual:update:linux -- --site law`, ohne Docker Workflow „Screenshot-Baselines erneuern“ und `npm run test:visual:baselines:apply -- --run <Lauf-ID>`), sichten und committen, nie stillschweigend |
 | D1-Sync | Remote-State meldet Release-Gate (Nachweis `full` oder Schema), Recovery-Budget überschritten oder Basis nicht verifiziert | D1-Release-Gate vor dem Merge ausführen (Vollprojektion zuerst gegen Staging); Workflow erst nach No-op mergen |
 | Cloudflare-Upload | alle Prüfungen grün, aber `deploy` schlägt fehl | Token, Account-ID, Worker-Konfiguration und Wrangler-Ausgabe prüfen; keine lokale Ersatzveröffentlichung |
 | Nachkontrolle | Workflow grün, aber Commitkennung oder Route stimmt nicht | letzte tatsächlich ausgelieferte Kennung feststellen und Deployment erst nach Ursachenklärung erneut anstoßen |
 
 ## Testkategorien und lokale Prüfschleifen
 
-Jeder Test hat genau eine Verantwortung; derselbe Sachverhalt wird nicht auf mehreren Ebenen
-wiederholt:
+Wähle die kleinste Prüfung, die den betroffenen Weg abdeckt. Prüfe jede unabhängige Wirkung
+einer gemischten Änderung. Inhaltliche Regeln gehören in allgemeine Audits. Unit-Tests unter
+`tests/` arbeiten mit synthetischen Daten, Korpustests unter `tests/corpus/` mit dem Bestand.
+Browsererwartungen stammen aus Laufzeitdaten oder Rollen aus `data/recht/runtime-fixture.json`.
+Eine neue Veröffentlichung ist für sich allein kein Anlass für einen neuen Funktionstest.
 
-| Kategorie | Ort | Zweck | läuft |
-| --- | --- | --- | --- |
-| schnell / Unit | `tests/*.test.{ts,mjs}` | reine Funktionen, Parser, Scope, Fingerabdruck, Abschluss, Nachweisbindung, Store- und Projektionsverhalten auf dem synthetischen Bestand (`tests/helpers/fixture-corpus.ts`) – kein Vollbestand, kein Worker | bei jeder Codeänderung, lokal in Sekunden (`npm run test:fast`) |
-| Korpus | `tests/corpus/` | Abnahmefälle der Projektionsidentität auf dem Fixture, Seed-Werkzeug gegen die lokale D1, Referenz- und Empfehlungsindex auf einer Stichprobe | bei Projektions-, Laufzeit- und Schemaänderungen, wöchentlich (`npm run test:corpus`) |
-| Content-Audit | `content:check` (Import-Audit, REVOSax-Audit, Konsolidierung, Schemas, Metadaten, Ableitungen, Reststellen, Themen, Wissenshub, Haushalt), `test:links:run`, `test:seo:run` | generische Invarianten des gesamten Rechtsbestands: Quellenhashes, Referenzen, Gültigkeitsintervalle, Vollzitate, Herkunft, keine Import-Artefakte | bei Inhalts- und Pipeline-Änderungen, wöchentlich; Links und SEO nach jedem Build |
-| Laufzeit / Browser | `tests/browser-smoke.spec.ts`, `tests/holdings-navigator.spec.ts` | echte Nutzerwege gegen den gebauten Worker; Erwartungen aus Such-API, Vorschlägen, Verkündungsindex und ausgelieferten Daten (`tests/helpers/law-runtime.ts`). Dazu die Zählkonsistenz der Suche: die Überschrift nennt `total`, angezeigte und verbleibende Treffer ergeben zusammen dieselbe Zahl, je Suchzustand geht genau eine Anfrage hinaus, und die Verzeichniszahlen (`/gesetze/`, `/verordnungen/`, `/verwaltungsvorschriften/`, `/foerderrichtlinien/`, Herkunftsübersicht des A–Z) stimmen mit `total` derselben Grundmenge überein | Pflichtcheck (Fixture), wöchentlich Vollbestand |
-| Barrierefreiheit | `tests/accessibility.spec.ts` | axe und Fokusindikator auf Seitenrollen (Normseite je Herkunft, Vergleich, Historie, Suche, Verkündung, Fehlerseite) | Pflichtcheck |
-| Visual | `tests/visual.spec.ts` | Layout und Design (kritisch / breit) einschließlich horizontalem Überlauf, keine funktionalen Assertions | bei Oberflächenänderungen |
-| Vollbestand | `full_corpus_smoke`, Workflow „OstRecht-Vollbestand-Smoke und Korpus-Audit“ | Datenintegrität, Suche und D1 über den echten Bestand; vollständige Content-Audits und Korpus-Tests | bei relevanten Änderungen, wöchentlich, manuell, vor größeren Releases |
-| Browsermatrix | `test:browsers:run` | Browser-Smoke und Beteiligungsnavigator in Firefox und WebKit | manuell |
-| Gezielte Browserprüfung | `test:browsers:compat` auf vorhandenem Build, im CI mit dem Fixture | Haupt- und Mobilnavigation, Escape und Fokus, Dossier- und Rechtsgruppennavigation, Fachanwendungs-Sprungziele, Suchfilter und Normgliederung in Firefox und WebKit | bei Oberflächenänderungen im PR und lokal |
+| Befehl | Verwendung |
+| --- | --- |
+| `npm run docs:check` | Dokumente, interne Verweise und dokumentierte Befehle |
+| `npm run content:portal` | Bilder, Beteiligungen, Organisation, Inhalte und Themen |
+| `npm run content:check` | Zusätzlich strikter Import, Quellen, Konsolidierung, Ableitungen, Wissenshub und Haushalt |
+| `npm run test:fast` / `npm run test:corpus` | Schnelle isolierte Regeln / Integration am Bestand |
+| `npm run test:pr` | Typen, schnelle Tests und ein Build je Anwendung mit Links, SEO, kurzem Chromium-Kern, Layout und Barrierefreiheit am synthetischen Fixture |
+| `npm run test:full` | Ohne `OSTRECHT_D1_FIXTURE`. Dokumentation, Inhalt, Typen, Unit- und Korpustests, beide Builds, Links, SEO, breite Barrierefreiheit und Chromium-Fachfälle sowie die gezielten Firefox- und WebKit-Wege |
 
-Jeder Test schützt eine dauerhafte Invariante des aktuellen Systems, keinen historischen
-Einzelstand:
+Beide Sammelbefehle setzen beim Bauen `HAUSHALT_VORSCHAU=1`. Die Freigabeprüfung kontrolliert
+den vorgesehenen Modus. Verwende niemals ein solches Artefakt für die Veröffentlichung.
+Zum Wiederverwenden eines vorhandenen Builds dienen `npm run test:links:run`,
+`npm run test:seo:run`, `npm run test:a11y:ci` (Kern) und `npm run test:a11y:run` (breit).
+Mit `SITE_TARGETS=portal` oder `SITE_TARGETS=law` begrenzt man die Prüfung auf ein gebautes Ziel.
+Bei belegten Ports andere Werte für `OSTRECHT_PORTAL_PORT` und `OSTRECHT_LAW_PORT` wählen.
+Playwright startet eigene Server, damit der Datenbestand eindeutig bleibt.
 
-- **Verhaltensinvarianten** (Unit, Browser, Barrierefreiheit) laufen auf bewusst gebauten
-  Fixtures oder zur Laufzeit abgeleiteten Daten. Kein Funktionstest nennt den Titel, die Abkürzung
-  oder eine Fundstelle einer realen Norm; eine redaktionelle Korrektur oder Umbenennung einer Norm
-  bricht keinen Unit-, Browser- oder Screenshot-Test. Das D1-Testfixture der Browser-,
-  Barrierefreiheits- und Screenshot-Tests ist derselbe synthetische Bestand wie in den Unit-Tests
-  (`tests/helpers/fixture-corpus.ts`; Manifest `data/recht/runtime-fixture.json` mit Rollen,
-  Fassungskennungen, Verkündungsrollen und Suchwörtern, das `tests/runtime-fixture-manifest.test.ts`
-  gegen den Builder hält). Die Specs lesen Rollen statt Slugs (`tests/helpers/law-runtime.ts`:
-  `fixtureRole`, `fixtureVersion`, `fixturePublication`, `fixtureSearchWord`); fehlt eine Rolle, ist
-  das Fixture zu ergänzen, nicht der Test.
-- **Inhaltsinvarianten** (Quellen unverändert, Referenzen aufgelöst, Intervalle lückenlos,
-  Vollzitate ausgeschrieben, Herkunft widerspruchsfrei, keine Import-Artefakte, keine
-  Sachsen-Reststellen) prüfen die Content-Audits generisch über den gesamten Bestand – nicht als
-  Einzeltests auf bekannte Werte.
-- **Historische Einmaltests** (Import- und Migrationsschritte, konkrete Reihenfolgen eines
-  Releases, Wortlaut einzelner Berichtigungen) werden nicht dauerhaft mitgeführt; Git enthält die
-  Geschichte. Wer einen solchen Fall absichern will, formuliert ihn als generische Invariante oder
-  prüft ihn manuell mit den Audits.
+- `npm run test:browsers:ci` führt Kern und Layoutmessungen aus, `npm run test:browsers:details`
+  die Fachfälle. `npm run test:browsers:search` wählt darin Suchabläufe aus.
+- `npm run test:browsers:compat` prüft gezielt Firefox und WebKit. `npm run test:browsers:run`
+  führt Chromium und diese Kompatibilitätsfälle aus.
+- `SITE_TARGETS=law npm run test:browsers:corpus` braucht den vollständigen lokalen Worker.
+  `npm run test:browsers:release` kontrolliert Buildkennungen und zentrale Auslieferungswege.
 
-Für eine Änderung an einer einzelnen Norm laufen dadurch: die Content-Audits (rund eine Minute
-über den Bestand, keine Tests auf bekannte Werte), der D1-Sync für die betroffene Norm, die
-Browser- und Barrierefreiheits-Smokes gegen das Fixture – und nicht die Korpus-Tests. Die
-vollständigen Audits und Korpus-Tests laufen bei Import-, Schema- und Projektionslogik, wöchentlich
-und manuell vor größeren Releases.
+### Lokale Sichtprüfung
 
-Lokale Befehle (jede Website wird höchstens einmal gebaut; die `*:run`-Varianten arbeiten auf dem
-vorhandenen Build):
+Starte die betroffene Anwendung, etwa `node scripts/serve-site.mjs apps/portal/dist/client 4321`
+oder `node scripts/serve-law-worker.mjs --port 4322`. Öffne Desktop- und Mobilansicht, bediene
+die Seite und betrachte die Bilder selbst. Beispiel für eine temporäre Aufnahme im zweiten Terminal
 
 ```sh
-npm run test:fast     # Typen nicht enthalten: reine Unit-Tests in Sekunden
-npm run test:pr       # Typen, schnelle Unit-Tests, ein Build, Links, SEO, A11y- und Browser-Smoke (Fixture), kritische Screenshots
-npm run test:full     # zusätzlich docs:check, content:check, Korpus-Tests, breite Screenshot-Inventur
-SITE_TARGETS=law npm run test:pr   # nur OstRecht in den Build-nachgelagerten Prüfungen
+bilder=$(mktemp -d)
+npx playwright screenshot --viewport-size="390,844" http://127.0.0.1:4321/ "$bilder/mobil.png"
+npx playwright screenshot --viewport-size="1440,940" http://127.0.0.1:4321/ "$bilder/desktop.png"
 ```
 
-`test:pr`, `test:full`, `test:visual` und `test:a11y` bauen mit `HAUSHALT_VORSCHAU=1` (nicht
-freigegebene Haushaltsperioden mit `noindex` und Vorschauhinweis); `links:check`, `seo:check` und
-`test:browsers` bauen in Produktionsform. `deploy:assets:check` umfasst den Freigabe-Guard
-`scripts/check-haushalt-release.mjs` (`docs/HAUSHALT.md`).
-
-`test:pr` setzt `OSTRECHT_D1_FIXTURE` auf das Testfixture; ein kleiner Oberflächen-Change
-projiziert weder den Vollbestand noch erzeugt er Hunderte Screenshots. Die Komfortbefehle
-`links:check`, `seo:check`, `test:a11y`, `test:browsers` und `test:visual` bauen selbst und sind für
-Einzelaufrufe gedacht, nicht für Sammelprüfungen.
-
-## Screenshot-Suite
-
-Die Screenshot-Suite prüft Layout und Design – CSS-Regressionen, falsche Abstände, verschwundene
-Elemente, Überläufe, kaputte Breakpoints –, nichts, was Browser-Smoke, Barrierefreiheitstest oder
-die Messungen am Ende von `tests/visual.spec.ts` bereits sehen.
-
-**Ein Bild prüft eine visuelle Rolle, nicht einen bestimmten Inhalt.** Drei Regierungsmitglieder,
-fünf Haushaltsseiten oder sieben Normseiten zeigen dieselbe Rolle mit anderen Daten; sie erzeugen
-keine zusätzliche Regressionsdeckung, nur Bilder, die bei jeder Inhaltspflege veralten. Wer ein
-Motiv aufnimmt, benennt deshalb, welche eigene visuelle Regression nur dieses Bild zeigt. Was der
-Aufbau leistet – Überlauf, Schrifttokens, Rasterspalten, sichtbare Navigation, Fokus, Anker,
-Blätterung –, gehört in eine Messung oder einen DOM-Test, nicht zusätzlich in ein Pixelbild.
-
-Viewports: `desktop-wide` (1440) und `mobile-390` als Standard, `desktop-schmal` (1152 = 72 rem) nur
-für Motive mit eigenem Verhalten im Band 64–80 rem (zweizeiliger Kopf beider Websites, zweispaltiger
-Normarbeitsbereich). Ein Tablet-Viewport existiert nicht: bei 768 px sind beide Köpfe im
-Menüzustand, das Bild wiederholte `mobile-390`.
-
-Zwei Stufen (`tests/visual.spec.ts`):
-
-- **visual-critical** (`npm run test:visual:critical`, Tag `@critical`): die Auswahl für Pull
-  Requests – je Website Rahmen, Suche und eine Rolle mit eigenem Verhalten im schmalen Band.
-- **visual-extended** (`npm run test:visual:extended`): alle Motive. Läuft **ausschließlich**
-  geplant (wöchentlich) und manuell über `visual-extended.yml`, nicht im Deploy: ein veraltetes
-  Bild ist kein Grund, den Release-Workflow rot zu färben.
-
-Kanonische Plattform ist Linux: versioniert sind nur `-linux.png`-Baselines aus dem
-Playwright-Container. Auf macOS laufen dieselben Tests funktional (Seitenaufbau, Überlauf,
-Interaktion) ohne Pixelvergleich; `OSTRECHT_VISUAL_STRICT=1` erzwingt ihn. Die OstRecht-Motive
-zeigen den synthetischen Fixture-Bestand. Beide Screenshot-Befehle wählen ihn auch lokal aus,
-einschließlich der letzten Stufe von `test:full`. Die vorangehenden Browser- und
-Barrierefreiheitstests laufen weiterhin standardmäßig am Vollbestand. Die Baselines ändern sich mit dem Builder
-`tests/helpers/fixture-corpus.ts` (dann einmal erneuern), nicht mit redaktionellen Änderungen unter
-`content/normen`. Bei einer beabsichtigten
-Oberflächenänderung wird die Suite zunächst rot – das ist ihr Zweck; die Baselines werden dann mit
-einem Vorgang erneuert:
-
-```sh
-npm run test:visual:update:linux -- --site law                   # Docker: Container wie in CI, Build, Fixture-Seed, Update, strikter Vergleich
-npm run test:visual:update:linux -- --site portal --critical      # nur die kritische Suite
-npm run test:visual:update:linux -- --grep "Komponenten-Basislinien: norm"   # einzelne Tests
-```
-
-Ohne Docker: Workflow „Screenshot-Baselines erneuern“ (Website, Suite, Muster wählbar; prüft die
-Auswahl direkt strikt gegen die neuen Baselines), danach
-`npm run test:visual:baselines:apply -- --run <Lauf-ID>`. In beiden Fällen bleiben Sichtprüfung
-und Commit bewusst manuell; die normale PR-CI aktualisiert nie Baselines. Instabile Screenshots
-werden über Wartebedingungen, blockierte externe Requests, feste Schriften und gezielte Masken
-stabilisiert – nicht über eine größere Pixeltoleranz (`maxDiffPixelRatio` 0,005 bleibt).
+Bei langen Texten, Zoom, schmalen Zwischenbreiten und offenen Menüs besonders auf Überdeckung,
+Umbruch, Fokus und Erreichbarkeit achten. Vor einer ersten Viewportmessung weder fokussieren
+noch scrollen. Nach Korrekturen erneut prüfen. GitHub Actions vergleicht keine Bilddateien.
 
 ## Letzten ausgelieferten Commit feststellen
 
@@ -639,6 +565,6 @@ Diese Punkte sind wiederkehrende Pflegeanforderungen, keine erledigbaren Aufgabe
 - Dependabot öffnet wöchentlich reviewpflichtige Pull Requests für npm- und Actions-Updates. Ein
   hoher oder kritischer Auditbefund wird behoben, bevor die Änderung nach `main` gelangt.
   Major-Upgrades von Astro, Cloudflare-Adapter, Wrangler oder Playwright benötigen die vollständige
-  Testmatrix einschließlich Build, Vollbestand-, Browser-, Accessibility- und Visual-Tests; ein
+  Testmatrix einschließlich Build, Vollbestand, Browsern und Barrierefreiheit. Ein
   Wrangler- oder Miniflare-Upgrade ändert den Seed-Fingerabdruck und erzeugt einmalig einen neuen
   Seed.

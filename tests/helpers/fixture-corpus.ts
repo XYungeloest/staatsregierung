@@ -12,7 +12,7 @@ import { comparePublicationsNewestFirst, parseVerkuendung, type Verkuendung } fr
  * Schema-Parser wie der echte Bestand. Der Bestand ist keine Kopie realer Normen: Tests prüfen
  * hier Verhalten, nicht Inhalte; der reale Bestand wird von den Content-Audits geprüft.
  *
- * Derselbe Bestand ist das D1-Testfixture der Browser-, Barrierefreiheits- und Screenshot-Tests:
+ * Derselbe Bestand ist das D1-Testfixture der Browser-, Barrierefreiheits- und Layouttests:
  * das Manifest data/recht/runtime-fixture.json (`buildFixtureManifest`) nennt die Rollen, der
  * Seed (scripts/lib/d1-runtime-seed.mjs über scripts/lib/runtime-fixture.mjs) projiziert die
  * Ausgabe dieses Builders statt content/normen. Deshalb gilt: keine Datei- oder Umgebungszugriffe,
@@ -404,7 +404,7 @@ export function buildFixtureNorms(): NormRecord[] {
         ],
       }],
     }),
-    // Bekanntmachung mit zwei Fassungen (Barrierefreiheitstest „Bekanntmachung“, Screenshot).
+    // Bekanntmachung mit zwei Fassungen (Barrierefreiheitstest „Bekanntmachung“).
     norm({
       slug: 'bekanntmachung-teststiftung',
       meta: {
@@ -683,7 +683,7 @@ export function buildFixturePortal(): { topics: PortalTopicLike[]; pressReleases
 }
 
 /**
- * Rollen des Fixtures (Rolle → Slug). Browser-, Barrierefreiheits- und Screenshot-Tests lesen sie
+ * Rollen des Fixtures (Rolle → Slug). Browser-, Barrierefreiheits- und Layouttests lesen sie
  * über das Manifest data/recht/runtime-fixture.json (tests/helpers/law-runtime.ts) statt Slugs zu
  * nennen; tests/runtime-fixture-manifest.test.ts prüft, dass jede Rolle im Bestand erfüllt ist.
  */
@@ -755,7 +755,7 @@ export function buildFixtureManifest(): FixtureManifest {
     $schema: 'runtime-fixture/2',
     source: 'synthetic',
     builder: 'tests/helpers/fixture-corpus.ts',
-    description: 'Synthetischer Testbestand für Browser-, Barrierefreiheits- und Screenshot-Tests gegen die D1-Runtime: der Seed (scripts/d1-runtime-seed.mjs, OSTRECHT_D1_FIXTURE) projiziert die Ausgabe des Builders tests/helpers/fixture-corpus.ts (Normen, Verkündungen, Themen, Pressemitteilungen) statt content/. Die Tests lesen Rollen (roles: Rolle → Slugs), Fassungskennungen (versions), Verkündungsrollen (publications) und Suchwörter (search) aus diesem Manifest statt feste Bezeichnungen zu nennen. Erzeugt von buildFixtureManifest(); tests/runtime-fixture-manifest.test.ts prüft die Übereinstimmung.',
+    description: 'Synthetischer Testbestand für Browser-, Barrierefreiheits- und Layouttests gegen die D1-Runtime: der Seed (scripts/d1-runtime-seed.mjs, OSTRECHT_D1_FIXTURE) projiziert die Ausgabe des Builders tests/helpers/fixture-corpus.ts (Normen, Verkündungen, Themen, Pressemitteilungen) statt content/. Die Tests lesen Rollen (roles: Rolle → Slugs), Fassungskennungen (versions), Verkündungsrollen (publications) und Suchwörter (search) aus diesem Manifest statt feste Bezeichnungen zu nennen. Erzeugt von buildFixtureManifest(); tests/runtime-fixture-manifest.test.ts prüft die Übereinstimmung.',
     roles: listed(FIXTURE_ROLES),
     versions: Object.fromEntries(Object.entries(FIXTURE_VERSIONS).map(([role, versions]) => [role, { ...versions }])),
     publications: listed(FIXTURE_PUBLICATIONS),

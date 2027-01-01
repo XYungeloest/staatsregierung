@@ -1,0 +1,96 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+import { currentNormOfOrigin, lawUrl } from './helpers/law-runtime.ts';
+import { siteTest, prepareFunctionalPage } from './helpers/browser.ts';
+
+for (const fallback of [false, true]) {
+  siteTest(['portal'])(`Einstieg bei 320 Pixeln mit ${fallback ? 'Ersatzschrift' : 'Webschrift'} lässt die ganze Suche frei`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 660 });
+    if (fallback) await page.route(/\.woff2?(?:\?|$)/u, (route) => route.abort());
+    await page.goto('/');
+    // Erst messen. Auch focus() oder click() würden die Seite zur Suche scrollen.
+    const controls = await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return ['#home-portal-search', '.home-hero-search__control button'].map((selector) => {
+        const element = document.querySelector(selector)!;
+        const { top, bottom, left, right } = element.getBoundingClientRect();
+        const free = [left + 6, right - 6].every((x) =>
+          [top + 6, bottom - 6].every((y) => element.contains(document.elementFromPoint(x, y))));
+        return { selector, top, bottom, left, right, free, scrollY, height: visualViewport?.height ?? innerHeight };
+      });
+    });
+    for (const rect of controls) {
+      expect(rect, rect.selector).toMatchObject({ scrollY: 0, free: true });
+      expect(Math.min(rect.top, rect.left)).toBeGreaterThanOrEqual(0);
+      expect(rect.bottom).toBeLessThanOrEqual(rect.height);
+      expect(rect.right).toBeLessThanOrEqual(320);
+    }
+    const input = page.locator('#home-portal-search');
+    await input.click();
+    await expect(input).toBeFocused();
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await expect(page.locator('.home-hero__credit')).toBeVisible();
+    await input.click();
+    await expect(page.locator('.home-hero-search__control button')).toBeEnabled();
+    expect(await page.evaluate(() => {
+      const field = document.querySelector('.home-hero-search__control')!.getBoundingClientRect();
+      const credit = document.querySelector('.home-hero__credit')!.getBoundingClientRect();
+      return field.bottom <= credit.top && document.documentElement.scrollWidth <= innerWidth;
+    })).toBe(true);
+  });
+}
+
+// Eine breite Tabelle darf in ihrem benannten Bereich scrollen, aber nie die ganze Seite.
+async function expectPageFits(page: Page) {
+  const overflow = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  });
+  expect(overflow, page.url()).toBeLessThanOrEqual(1);
+}
+
+// Keine Aktion am Ziel auslösen. Selbst focus() könnte den Fehler wegscrollen.
+async function expectReachable(target: Locator) {
+  await expect.poll(() => target.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    return rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth
+      && element.contains(document.elementFromPoint(x, rect.top + rect.height / 2));
+  })).toBe(true);
+}
+
+siteTest(['portal'])('Tabellensprung und Blättern bleiben ohne horizontales Scrollen der Seite bedienbar', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/kreisreform/');
+  await page.locator('a[href="#tabellen"]:visible').first().click();
+  await expectReachable(page.locator('#tabellen h2').first());
+  await expectPageFits(page);
+  for (const table of await page.locator('#tabellen table').all()) {
+    const scrollable = await table.evaluate((element) => {
+      const area = element.parentElement!;
+      return area.scrollWidth <= area.clientWidth || (
+        area.tabIndex === 0 && ['auto', 'scroll'].includes(getComputedStyle(area).overflowX)
+      );
+    });
+    expect(scrollable).toBe(true);
+  }
+  const first = page.locator('[data-kreisreform-table-body] tr').first();
+  const previous = await first.innerText();
+  await page.locator('[data-pagination="kreise"] [data-page-action="next"]').click();
+  await expect(first).not.toHaveText(previous, { useInnerText: true });
+  await expectPageFits(page);
+});
+
+siteTest(['law'])('Norm und Suche bleiben am schmalen und mittleren Bildschirm erreichbar', async ({ page, request }) => {
+  const norm = await currentNormOfOrigin(request, 'inherited-amended');
+  await prepareFunctionalPage(page);
+  for (const width of [360, 1152]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of [norm.currentUrl, '/suche/']) {
+      await page.goto(lawUrl(route));
+      await expect(page.locator('main h1').first()).toBeVisible();
+      await expectPageFits(page);
+    }
+  }
+});

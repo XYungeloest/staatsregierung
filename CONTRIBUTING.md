@@ -24,7 +24,7 @@ miteinander gilt der [Verhaltenskodex](CODE_OF_CONDUCT.md). Fragen zum Projekt s
    Problem begrenzt und orientiere dich an den vorhandenen Komponenten und Datenformaten.
 3. Erstelle einen Branch oder einen Fork und öffne einen Pull Request gegen `main`.
    Beschreibe das Problem, die Änderung und die ausgeführten Prüfungen; verlinke passende Issues.
-4. Ergänze bei sichtbaren Änderungen Screenshots, möglichst auch für kleine Bildschirme.
+4. Prüfe sichtbare Änderungen lokal auf Desktop und Mobilgerät. Beschreibe die tatsächlich betrachteten Zustände im PR.
    Füge keine Zugangsdaten, personenbezogenen Einreichungen oder privaten Betriebsdaten hinzu.
 
 ## Lokal prüfen

@@ -68,8 +68,8 @@ Zuarbeit in `docs/ZUARBEITSFORMULAR.md`, wiederkehrende Pflegeregeln in
   (OGVBl. 2026 Nr. 1, 45, 70 und 99, StAnzO. 2026 Nr. 2, OABl. 2025 Nr. 9). Die Fixture-Ausgabe
   `ogvbl-2026-70` stimmt mit Datum (2. September 2026) und Fundstelle „OGVBl. 2026 Nr. 70 S. 2“
   wörtlich mit einer realen Verkündung überein. Die Umstellung berührt außerdem
-  `data/recht/runtime-fixture.json`, den D1-Testseed, die Playwright-Specs und die
-  Screenshot-Baselines. Vorab entscheidet die Projektleitung, ob bloße reale Ausgabenummern mit
+  `data/recht/runtime-fixture.json`, den D1-Testseed und die Playwright-Specs.
+  Vorab entscheidet die Projektleitung, ob bloße reale Ausgabenummern mit
   synthetischem Datum und Inhalt zulässig bleiben. Fertig, wenn kein Fixture- oder Testwert Datum
   und Fundstelle einer Ausgabe unter `content/verkuendungen/` wiedergibt (nach Entscheidung auch
   keine reale Ausgabenummer) und `npm run test:pr` grün ist.

@@ -8,5 +8,5 @@
 
 ## Belege und Auswirkungen
 
-<!-- Bei Inhaltsänderungen: Quellen, Fundstellen und Gültigkeit. Bei sichtbaren Änderungen: Screenshots, auch mobil. -->
+<!-- Bei Inhalten Quellen, Fundstellen und Gültigkeit angeben. Bei sichtbaren Änderungen die lokal betrachteten Ansichten nennen. -->
 <!-- Falls relevant: Auswirkungen auf D1-Projektion, Datenform oder Deployment nach dem passenden Runbook beschreiben. -->

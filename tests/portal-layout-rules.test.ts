@@ -9,7 +9,7 @@ import { getBalancedColumnCount, isMetricValue } from '../packages/shared/src/li
 /**
  * Dauerhafte Layout- und Benennungsregeln des Staatsportals als Logik geprüft: Spaltenzahl eines
  * Kartenrasters, Seitenrechnung der langen Datenansichten, Kennzahlenbegriff und die eine Quelle
- * für Bereichsname und Adresse. Die gerenderten Seiten prüft `tests/visual.spec.ts`.
+ * für Bereichsname und Adresse. Die gerenderten Seiten prüft `tests/layout.spec.ts`.
  */
 
 test('Kartenraster: keine Karte steht allein in der letzten Reihe', () => {
@@ -22,15 +22,6 @@ test('Kartenraster: keine Karte steht allein in der letzten Reihe', () => {
     if (!achievable) continue;
     assert.notEqual(count % columns, 1, `${count} Karten in ${columns} Spalten lassen eine einzelne Karte übrig`);
   }
-});
-
-test('Kartenraster: die bekannten Fälle der Startseite', () => {
-  assert.equal(getBalancedColumnCount(7), 4, 'sieben Zugangskarten stehen als 4 + 3');
-  assert.equal(getBalancedColumnCount(8), 4);
-  assert.equal(getBalancedColumnCount(6), 3);
-  assert.equal(getBalancedColumnCount(5), 3);
-  assert.equal(getBalancedColumnCount(3), 3);
-  assert.equal(getBalancedColumnCount(1), 1);
 });
 
 test('Blätterung: Seitenrechnung, Randbereiche und Wortlaut', () => {

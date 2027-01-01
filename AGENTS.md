@@ -102,23 +102,42 @@ npm run knowledge:check
 npm run knowledge:build
 npm run check
 npm run test:fast      # schnelle Unit-Tests
-npm run test:pr        # lokale PR-Vorabprüfung: Typen, Unit-Tests, ein Build, Links, SEO, Smokes, kritische Screenshots
-npm run test:full      # vollständige Prüfung einschließlich Content, Korpus-Tests und breiter Screenshot-Inventur
+npm run test:pr        # Typen, schnelle Tests, beide Builds, Links, SEO und kurze Browserprüfungen am Fixture
+npm run test:full      # zusätzlich Audits, Korpus, Fachfälle und Browserkompatibilität am Vollbestand
 npm run build
 npm run links:check
-npm run test:visual
 npm run test:a11y
 ```
 
 Tests haben je eine Verantwortung (`docs/DEPLOYMENT_RUNBOOK.md`, Abschnitt Testkategorien):
 schnelle Unit-Tests unter `tests/` auf synthetischen Fixtures (`tests/helpers/fixture-corpus.ts`),
-Korpus-Tests unter `tests/corpus/`, Browser-, Barrierefreiheits- und Screenshot-Tests als
+Korpus-Tests unter `tests/corpus/`, Browser-, Barrierefreiheits- und Layouttests als
 Playwright-Specs mit zur Laufzeit abgeleiteten Erwartungen gegen denselben synthetischen Bestand
 als D1-Testfixture (Manifest `data/recht/runtime-fixture.json` mit Rollen, Fassungskennungen und
 Suchwörtern; redaktionelle Änderungen unter `content/` verändern ihn nicht). Kein Funktionstest nennt Titel,
 Abkürzung oder Fundstelle einer realen Norm; Inhaltsinvarianten prüfen die Content-Audits
 (`npm run content:check`) generisch über den ganzen Bestand. Innerhalb einer Sammelprüfung wird jede Website höchstens
 einmal gebaut; die `*:run`-Varianten arbeiten auf dem vorhandenen Build.
+
+### Auswahl und Sichtprüfung
+
+Wähle Prüfungen nach der tatsächlichen Wirkung. Nutze bestehende generische Prüfungen zuerst.
+Ein neuer dauerhafter Test braucht eine eigenständige Anforderung oder einen plausibel
+wiederkehrenden, bisher ungedeckten Fehler. Eine einzelne Veröffentlichung, ein Stichtag, ein
+geänderter Text oder ein beabsichtigtes Design allein begründen keinen neuen Regressionstest.
+
+Bei Design, Layout und sichtbaren Interaktionen öffnet Codex die betroffenen Seiten lokal im
+Browser, bedient sie und betrachtet gezielte Screenshots selbst. Prüfe Desktop und Mobil,
+bei Bedarf kritische Zwischenbreiten, Zoom, lange Texte und geöffnete Zustände. Achte auf
+Überlauf, Überdeckung, abgeschnittene Inhalte, unglückliche Umbrüche, sichtbaren Fokus,
+Abstände und Lesbarkeit. Behebe Probleme im Auftragsumfang und betrachte die korrigierten
+Ansichten erneut. Bei reiner Redaktion genügt eine gezielte Sichtkontrolle bei konkretem
+Darstellungsrisiko.
+
+Screenshots dienen lokal als temporäre Arbeitsmittel außerhalb des Repositories. Eine erzeugte
+Datei allein belegt keine Sichtprüfung. GitHub Actions führt keine Pixelvergleiche durch.
+Benenne technisch unmögliche Sichtprüfungen und deren Umfang im Abschlussbericht.
+
 
 ## Inhalt und Redaktion
 
@@ -252,15 +271,12 @@ Die tragenden Regeln in Kurzform:
   [`docs/NORM_WORKFLOW.md`](docs/NORM_WORKFLOW.md): erst
   `npm run norms:workflow -- --file "…html" --quick`, dann derselbe Lauf mit `--write`. `--quick`
   ist nur eine Zwischenprüfung.
-- `norms:workflow` deckt `docs:check`, `norms:publications:pdf-sync`, die Screenshot-Suite, jede
-  D1-Prüfung und den Organisations-Snapshot **nicht** ab. Diese Schritte gehören zusätzlich in
-  jeden Eingang; die Befehlsketten stehen im Playbook.
+- Ergänze `norms:workflow` um Dokumentation, PDF-Zuordnung, D1-Nachweise und
+  Organisations-Snapshot nach Art und Risiko des Eingangs gemäß Playbook.
 - Der redaktionelle Stichtag wird nur als geschlossene Kette fortgeschrieben: Audit, laufende
   Themen-Hervorhebung sicherstellen, Schreiblauf, Organisations-Snapshot, Fixture-Stichtag,
   Wissenshub neu erzeugen.
-- Geänderte Screenshot-Baselines werden nur nach Sichtprüfung übernommen; ein lokaler Lauf auf
-  macOS vergleicht keine Pixel. Widersprüchliche oder fehlerhafte Bildmotive werden nicht als
-  amtliche Darstellung veröffentlicht.
+- Widersprüchliche oder fehlerhafte Bildmotive dürfen nicht als amtliche Darstellung erscheinen.
 
 ## UI-Stil
 
@@ -278,9 +294,8 @@ Die tragenden Regeln in Kurzform:
 - Die Kreisreform-Suche muss ohne geöffnete Karte ein textliches Ergebnis liefern; die Karte startet
   auf kleinen Bildschirmen nur nach ausdrücklichem Öffnen.
 - Statistik bleibt freiwillig: Nur notwendige Funktionen sind Standard, Webanalyse startet erst nach ausdrücklicher Zustimmung.
-- Das Release-Gate verwendet repräsentative Chromium- und Accessibility-Smoke-Tests. Die
-  Screenshot-Suite und die breite Browsermatrix sind Design- und Kompatibilitätswerkzeuge; reine
-  Pixelabweichungen blockieren kein Deployment.
+- Das Release prüft die tatsächlichen Auslieferungsartefakte mit zentralen Chromium-Wegen.
+  Die PR-Prüfung wählt Barrierefreiheit, Layout und Browserkompatibilität nach den betroffenen Oberflächen.
 - Hervorhebungen von Themen (`highlightFrom`/`highlightUntil`) sind redaktionelle Entscheidungen
   und werden nicht gesetzt, um ein Layout zu füllen; die Startseite funktioniert mit einer, zwei
   und drei aktiven Hervorhebungen.

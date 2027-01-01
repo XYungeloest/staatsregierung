@@ -11,10 +11,8 @@ abarbeiten kann, ohne zu raten und ohne einen Schritt zu übersehen. Wo eine Reg
 geprüft wird, steht das ausdrücklich dabei — genau dort entstehen die Fehler, die erst im
 Deployment sichtbar werden.
 
-**Der wichtigste Satz des Dokuments:** Ein grüner lokaler Lauf ist kein Nachweis. Drei große
-Prüfbereiche laufen lokal auf macOS gar nicht oder anders als in der CI (Pixelvergleich der
-Screenshots, produktive D1-Projektion, Linux-Dateinamen). Kapitel 8 sagt für jeden Eingangstyp,
-was lokal beweisbar ist und was nicht.
+Lokale Prüfungen belegen den geprüften Bestand. Die produktive D1-Entscheidung und die
+Linux-Dateinamen prüft die CI. Kapitel 8 ordnet die Prüfungen dem jeweiligen Eingang zu.
 
 ---
 
@@ -38,8 +36,8 @@ was lokal beweisbar ist und was nicht.
    `content/regierung/beteiligungsinventar.json`. Die CI vergleicht sie byteweise.
 8. **Jede neue Wissenshub-ID braucht im selben Commit einen Eintrag in
    `content/portal/topic-coverage.json`** — auch wenn sie kein Thema betrifft.
-9. **Screenshot-Baselines sind Linux-Dateien und entstehen nur bewusst** (Kapitel 9). Ein lokal
-   grüner Screenshot-Lauf auf macOS beweist nichts.
+9. **Sichtkontrolle nach Risiko** (Kapitel 9). Für einen neuen Text im bekannten Muster genügt
+   die gezielte Prüfung, wenn sich ein Darstellungsrisiko ergibt.
 10. **Kein `--full` auf der produktiven D1, keine Fingerabdruck-Manipulation, kein
     `--stamp-fingerprint` als Abkürzung, kein Abschalten der Branch-Protection.**
 
@@ -53,7 +51,7 @@ Phase 1  Quellen prüfen und nach Gesetze/ bzw. context/ übernehmen
 Phase 2  Fachzweig abarbeiten (einer oder mehrere)     → Kapitel 4
 Phase 3  Querschnittspflichten                         → Kapitel 5–7
 Phase 4  Abschlussprüfung lokal                        → Kapitel 8
-Phase 5  Screenshot-Baselines                          → Kapitel 9
+Phase 5  Sichtkontrolle bei Darstellungsrisiken        → Kapitel 9
 Phase 6  Commit-Umfang prüfen, Branch, Pull Request    → Kapitel 10
 Phase 7  CI beobachten, rote Jobs auflösen             → Kapitel 12–13
 ```
@@ -163,9 +161,8 @@ Feldsatz je Eintrag:
 npm run norms:workflow -- --file "OGVBl. 2026 Nr. 75.html" --quick
 ```
 
-Zum Prüflauf macht ihn allein das **Fehlen** von `--write`. `--quick` lässt nur Unit-Tests, Typen,
-Build und UI-Smokes aus (`scripts/norm-workflow.mjs:56-60`); `content:check` und die
-Wissenshub-Prüfungen laufen in jedem Fall.
+Ohne `--write` bleibt der Lauf lesend. `--quick` lässt die zusätzliche Parser-Testsuite aus.
+Die Inhalts- und Wissensprüfung läuft in beiden Fällen.
 
 **A5 — Redaktionell prüfen.** Titelmodell (`title` = amtlicher Langtitel, `shortTitle` = echte
 Kurzbezeichnung, `abbr` = echte Abkürzung; abkürzungsartige Formen gehören in `keywords`),
@@ -608,7 +605,7 @@ verpflichtend, nicht optional.
   [`HAUSHALT.md`](HAUSHALT.md).
 - `content/stichwortregister.json` ist als **einzige** Datei dieses Bereichs Teil von
   `CORPUS_ROOTS` und damit der D1-Projektionsidentität. Eine Registeränderung ergibt `scope=portal`
-  mit `runD1Sync=true`, aber **ohne** `runVisual`. Ein Registerstichwort verdrängt ein gleichlautendes
+  mit `runD1Sync=true`. Ein Registerstichwort verdrängt ein gleichlautendes
   abgeleitetes Schlagwort derselben Norm; ein Eintrag mit unbekanntem Norm-Slug überlebt den Loader.
 
 **Stellenangebote** in `content/service/stellen/` vor Veröffentlichung, am Fristende und danach prüfen.
@@ -874,101 +871,67 @@ reine Inhaltsänderung, die nur mit `test:pr` geprüft wurde, ist ungeprüft. Um
 
 ### 8.1 Eingang mit Normquelle
 
+Prüfe jede Quelle zuerst lesend. Fasse zusammengehörige Dateien im Schreiblauf mit mehreren
+`--file`-Argumenten zusammen. Der Lauf erzeugt den Wissenshub vor `content:check` und prüft
+die Parser. Synchronisiere die PDFs separat. Nach weiteren redaktionellen Änderungen den
+Wissenshub neu erzeugen und `npm run content:check` wiederholen.
+
 ```bash
 npm run norms:workflow -- --file "<Datei>.html" --write
 npm run norms:publications:pdf-sync -- --write
-npm run knowledge:build
-npm run content:check
 npm run docs:check
-npm run check && npm run test:fast && npm run build
+npm run build
 npm run test:links:run && npm run test:seo:run
-OSTRECHT_D1_FIXTURE=data/recht/runtime-fixture.json npm run test:a11y:ci
-OSTRECHT_D1_FIXTURE=data/recht/runtime-fixture.json npm run test:browsers:ci
 ```
 
-`scripts/norm-workflow.mjs` deckt **nicht** ab: `docs:check`, `norms:publications:pdf-sync`,
-`norms:ost:residual-audit --update-backlog`, jede Screenshot-Prüfung, jede D1-Prüfung, das Anlegen
-des Organisations-Snapshots und die Reihenfolge `knowledge:build` vor `content:check`.
+Baue je Eingang nur die betroffenen Anwendungen. Bei reinen Normdaten ohne neuen
+Rechtsdownload genügen `npm run build:portal` und die folgenden Prüfungen mit
+`SITE_TARGETS=portal`. Kontrolliere die echte D1-Auswahl gemäß Kapitel 7. Bei Eingriffen
+in Parser, Suche oder Projektion ersetzt `npm run test:full` die einzelnen Build- und
+Linkschritte. Prüfe zusätzliche Risiken wie Stichtagswechsel und geänderte Bedienwege
+gemäß [Betriebsrunbook](DEPLOYMENT_RUNBOOK.md). Beachte die gesonderten Freigabeschritte
+für Organisationsstand und Reststellen.
 
-### 8.2 Eingang ohne Normquelle (Presse, Themen, Organisation, Wissenshub)
+### 8.2 Eingang ohne Normquelle
+
+Für interne Dokumentation genügt `npm run docs:check`. Für Änderungen im Wissenshub
+zusätzlich `npm run knowledge:build` und `npm run knowledge:check` ausführen. Eine
+Verkündung ohne Norm erfordert ebenfalls die Quellen-, PDF- und Projektionsprüfung.
+Für übliche Presse-, Themen- und Organisationsänderungen gilt
 
 ```bash
-npm run knowledge:build
-npm run content:check
-npm run docs:check
-npm run check && npm run test:fast
-SITE_TARGETS=portal npm run build:portal
+npm run content:portal && npm run build:portal
+DEPLOY_TARGETS=portal npm run deploy:assets:check
 SITE_TARGETS=portal npm run test:links:run
 SITE_TARGETS=portal npm run test:seo:run
-SITE_TARGETS=portal npm run test:a11y:ci
-SITE_TARGETS=portal npm run test:browsers:ci
 ```
 
-`SITE_TARGETS` muss zum gebauten Ziel passen — ohne die Variable prüfen Links, SEO und Smokes
-gegen ein Ziel, das gar nicht gebaut wurde. Alternativ das vollständige `npm run build` fahren.
+Prüfe bei weiteren betroffenen Beständen auch deren fachliche Regeln. Insbesondere gehören
+Haushaltsfreigaben und Stichtage in `npm run content:check`. Für Änderungen an Vorlagen und
+Interaktion kommen Browser-, Layout- und Barrierefreiheitsprüfungen hinzu.
 
-### 8.3 Schneller Zwischenlauf
+### 8.3 Grenzen der lokalen Prüfung
 
-`node scripts/check-content.mjs` allein läuft in ~6 s und deckt für Presse-, Themen- und
-Organisationsänderungen den relevanten Teil ab. Die volle Kette `npm run content:check` (elf
-Audits, ~25 s, darunter der strikte Normimport über `Gesetze/`) gehört in den Abschlusslauf.
-
-### 8.4 Was lokal auf macOS **nicht** prüfbar ist
 
 | Bereich | Grund | Ersatz |
 | --- | --- | --- |
-| Screenshot-Pixelvergleich | `playwright.config.ts:38/45` setzt `ignoreSnapshots` außerhalb Linux | Kapitel 9 |
 | Produktive D1-Entscheidung | braucht `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` | PR-Job `d1_token_check` lesen |
 | Groß-/Kleinschreibung von Dateinamen | macOS ist case-insensitiv | ASCII-Kleinschreibung als Regel |
-| Vollbestand-Verhalten der jüngsten Verkündung | PR-CI sieht nur das synthetische Fixture | `npm run build:recht && npm run norms:runtime:d1-local` (ohne `OSTRECHT_D1_FIXTURE`), dann `SITE_TARGETS=law npm run test:browsers:ci` |
 
 Für den lokalen OstRecht-Worker gilt: `npm run norms:runtime:d1-local` trennt die
 Persist-Verzeichnisse korrekt (`.cache/wrangler-fixture` für das Fixture, `.cache/wrangler-local`
-für den Vollbestand). Der direkte Aufruf `npm run norms:runtime:d1-seed` tut das **nicht** und
-schreibt einen Fixture-Seed in das Vollbestandsverzeichnis; die Empfehlung in `README.md` und
-`docs/REVOSAX_BULK_IMPORT.md` ist an dieser Stelle irreführend.
+für den Vollbestand). Bei direktem Einsatz von `npm run norms:runtime:d1-seed` mit einem
+Fixture das Persist-Verzeichnis zusätzlich über `--persist-to` explizit trennen.
 
 ---
 
-## 9 Screenshot-Baselines
+## 9 Lokale Sichtprüfung
 
-Versioniert sind **ausschließlich** 313 Dateien `tests/visual.spec.ts-snapshots/*-linux.png`. Es gibt
-seit PR #29 **keine** `-darwin`-Baselines mehr; `-linux` in `playwright.config.ts:46` ist eine
-Konstante, kein Plattform-Platzhalter.
-
-**Auslöser.** `run_visual=true` setzen alle Änderungen unter `content/presse`, `content/themen`,
-`content/dashboard`, `content/gesetzgebung`, `content/haushalt`, `content/portal`,
-`content/organisation`, `content/regierung`, `public/` und `editorial.json`. **Reine Rechtsinhalte
-(`content/normen`, `content/verkuendungen`) lösen die Suite bewusst NICHT aus** — ein Stichtagssprung
-dagegen schon, auch ohne jede CSS-Änderung.
-
-**Erneuern — nur bewusst, nie stillschweigend:**
-
-```bash
-npm run test:visual:update:linux -- --site portal   # braucht Docker
-```
-
-Ohne Docker: Workflow „Screenshot-Baselines erneuern“ (`workflow_dispatch`) starten, dann
-
-```bash
-npm run test:visual:baselines:apply -- --run <Lauf-ID>   # braucht gh
-```
-
-Steht weder Docker noch `gh` zur Verfügung, ist der Pull Request **unvollständig** und das ist
-ausdrücklich zu melden — nicht zu übergehen.
-
-**Fallen:**
-
-- Der Baseline-Workflow verliert sein Artefakt, wenn irgendein Nicht-Bild-Test fehlschlägt.
-- `apply` prüft den Commit des Artefakts nicht; ein Artefakt zu einem anderen Stand erzeugt falsche
-  Baselines.
-- Das Baseline-Artefakt lebt 14 Tage.
-- Teilweise Erneuerung (`--critical`, `--grep`, `--site`) lässt Reste stehen.
-- Die `-actual.png`-Dateien aus dem `visual-report`-Artefakt sind **keine** Baselines.
-- Pixeltoleranz aufzuweichen statt Instabilität zu beheben ist verboten.
-- `test:visual:critical` deckt von den Themenoberflächen nur `/themen/volksbefragung-2026/` und den
-  Startseitenausschnitt ab; `/themen/`, `/themen/kulturpass/` und die fünf Themenausschnitte
-  brauchen `test:visual:extended`.
+Öffne betroffene Seiten bei sichtbaren Änderungen lokal auf Desktop und Mobilgeräten.
+Kontrolliere bei Bedarf lange Namen, Tabellen, Zoom, Zwischenbreiten und geöffnete Menüs.
+Prüfe die Bedienung direkt und betrachte die temporären Bilder selbst. Der Abschnitt
+[Lokale Sichtprüfung](DEPLOYMENT_RUNBOOK.md#lokale-sichtprüfung) enthält Beispielbefehle.
+Dokumentiere die geprüften Ansichten und technische Lücken im PR. Bilddateien bleiben lokal.
 
 ---
 
@@ -995,7 +958,6 @@ content/portal/topic-coverage.json
 packages/shared/src/config/editorial.json   (nur bei Stichtagsänderung)
 content/organisation/snapshots/<Stichtag>.json
 tests/helpers/fixture-corpus.ts             (nur bei Stichtagsänderung)
-tests/visual.spec.ts-snapshots/*-linux.png  (nur bei bewusster Oberflächenänderung)
 ```
 
 **Zweig D/E/F/G/H (ohne Normquelle):** dieselbe Liste ohne `Gesetze/`, `data/recht/` und
@@ -1027,7 +989,6 @@ In diesen Fällen wird **nicht** weitergearbeitet, sondern gemeldet:
 - Der REVOSax-Snapshot einer Zielnorm fehlt und ist nicht beschaffbar.
 - Ein Bildmotiv widerspricht dem Text oder trägt sichtbare Beschriftungsfehler.
 - Ein neuer Wert bräuchte eine Allowlist-Ergänzung ohne Beleg.
-- Weder Docker noch `gh` sind verfügbar und Screenshot-Baselines müssten erneuert werden.
 - `npm run norms:runtime:d1-prove` meldet `full` — der Merge braucht dann das Release-Gate.
 
 Gemeldet wird im Pull Request und, wo es um eine Quellenlücke geht, in `CONTENT_GAPS.md`; wo eine
@@ -1040,26 +1001,17 @@ Entscheidung des Benutzers nötig ist, zusätzlich in
 
 ### 12.1 Was welche Änderung auslöst
 
-Vor jedem Commit lokal bestimmen — die Ausgabe ist exakt das, was der Job `classify` in CI schreibt:
+Prüfe den Umfang nach dem Commit mit einer bekannten Git-Basis. Bei älterem Branchstand
+ist der ausgecheckte Merge-Baum in der CI maßgeblich.
 
 ```bash
-git diff --name-only origin/main...HEAD | node scripts/classify-change-scope.mjs --stdin
+base=$(git merge-base origin/main HEAD)
+git diff --no-renames --name-only -z "$base" HEAD |
+  SCOPE_BASE="$base" SCOPE_HEAD="$(git rev-parse HEAD)" node scripts/classify-change-scope.mjs --stdin
 ```
 
-| Geänderter Pfad | scope | D1-Sync | visual | Deployment |
-| --- | --- | --- | --- | --- |
-| `content/normen/**`, `content/verkuendungen/**` | portal | ja | **nein** | Portal |
-| `content/stichwortregister.json` | portal | ja | nein | Portal |
-| `content/themen/**`, `content/presse/**` | portal | ja (derived) | ja | Portal |
-| `content/organisation/**`, `content/regierung/**`, `content/dashboard/**` | portal | nein | ja | Portal |
-| `public/assets/recht/**` | law | nein | ja | OstRecht |
-| `packages/shared/src/config/editorial.json` | shared | ja | ja | beide |
-| `packages/shared/src/config/law-subjects.json` | shared | ja | ja | beide |
-| `data/recht/d1/**` (Schema) | ci-only | manuelle Migration | nein | Vollbestand-Smoke |
-| ≥ 25 berührte Normverzeichnisse | portal | ja | nein | Portal + `full_corpus_smoke` |
-| `knowledge/**.json` | ci-only | nein | nein | keins |
-| `knowledge/**.md`, `docs/**.md` | docs-only | nein | nein | keins |
-
+Kleine Einpflegen prüfen ihre Rechtsdaten in einem temporären Seed. Bei Parser-, Such-,
+Stichtags- und Projektionsänderungen sowie großen Eingängen kommt der Vollbestand hinzu.
 Bei mehreren geänderten Pfaden vereinigt der Klassifikator deren Wirkungen.
 Der Release-Ablauf und die Nachweise stehen im [Betriebsrunbook](DEPLOYMENT_RUNBOOK.md).
 
@@ -1070,23 +1022,19 @@ Der Release-Ablauf und die Nachweise stehen im [Betriebsrunbook](DEPLOYMENT_RUNB
 - Auf `main` müssen der Release-Build und sämtliche vom Scope verlangten Smokes und
   D1-Prüfungen erfolgreich sein. Für denselben Git-Baum, dieselbe Basis und identische
   Prüfungen kann `main` den erfolgreichen Quellprüflauf des PR verwenden.
-- **`visual` blockiert nichts** — weder Merge noch Deployment.
 - **`d1_token_check` ist kein Pflichtcheck.** Ein Pull Request mit rotem `d1_token_check` ist
   mergebar und macht `main` danach zuverlässig rot. **Vor jedem Merge ist er von Hand zu prüfen.**
-- **`docs_check` ist kein Pflichtcheck**, und bei `scope=docs-only` sind drei der vier Pflichtchecks
-  übersprungen. Übersprungene Pflichtchecks gelten als bestanden. Der Pflichtcheck `quality` führt
-  `node scripts/check-docs.mjs` über die gemeinsame Quellprüfung aus. Die
-  Dokumentationshygiene ist also in jedem Nicht-`docs-only`-Lauf ein hartes Gate.
+- `quality` prüft Dokumentation und interne Links auch bei reinen Dokumentationsänderungen.
+  Beide Browserjobs entfallen, wenn keine entsprechende Wirkung vorliegt.
 - Ein fehlgeschlagener benötigter Vollbestand-Seed blockiert die Veröffentlichung.
 - Repository-Admins können das Ruleset umgehen (`bypass_mode: always`). **Diese Möglichkeit wird
   nicht genutzt.**
 
 ### 12.3 Erwartungsbild eines reinen Presse-Pull-Requests
 
-`scope=portal`; `run_content_check`, `run_unit_tests`, `run_d1_sync`, `run_visual` = true;
-`ui_targets=portal`; `quality`, `accessibility_smoke`, `browser_smoke` laufen; `d1_seed` und
-`full_corpus_smoke` werden übersprungen; `d1_sync` läuft inkrementell. Weicht der reale Lauf davon
-ab, ist die Ursache zu klären, bevor gemergt wird.
+`quality` prüft Inhalte, Portalbuild, Assets, Links und SEO. Wegen der abgeleiteten Portalbezüge
+wird der D1-Umfang geprüft. Ohne weitere Änderungen sind weder Browserjobs noch Vollbestand
+erforderlich. Prüfe abweichende Ergebnisse vor der Freigabe.
 
 ---
 
@@ -1104,9 +1052,6 @@ Stichtag wurde ohne Snapshot fortgeschrieben, Kapitel 6 S4.
 in `meta.json` geändert. Der Wert gehört in die Importkonfiguration; `meta.json` von Hand editierbar
 sind nur `summary`, `keywords`, `subjects`-Ergänzungen, `relatedNorms`, `affectedNorms`,
 `enacted`/`enacting`-Beziehungen, `predecessor`/`successor`, `sourceReferences`.
-
-**`visual` ist rot** → Bericht sichten, Motive einzeln bewerten, Baselines bewusst erneuern
-(Kapitel 9). Nie stillschweigend übergehen, nie die Toleranz aufweichen.
 
 **`d1_sync` ist rot** → Log lesen; die Fehlermeldung aus `assessSyncDecision`
 (`scripts/sync-recht-d1.mjs`) enthält den vollständigen Weg. Drei Ursachen:
@@ -1129,28 +1074,7 @@ Produktion.
 
 ---
 
-## 14 Fallstudie: das Volkskammerwahlergebnis
-
-Der Eingang war eine StAnzO-Ausgabe mit einer nichtnormativen Bekanntmachung plus PDF. Was
-geschah — und welche Regel dieses Playbooks es verhindert:
-
-| Was passierte | Regel |
-| --- | --- |
-| Der `norms:workflow`-Lauf meldete grün, ohne etwas zu schreiben (`recognized-non-normative`) und wurde als Erledigung gelesen. | 4.2 B1 |
-| Die Verkündung wurde eingepflegt, aber der Bestand nicht auf Futurformulierungen zum Wahltag durchsucht. | 4.2 B6 |
-| Es wurde direkt auf `main` gepusht, wodurch `d1_token_check` nie lief. | Regel 3, 12.2 |
-| Der vorangegangene Commit hatte eine Oberflächenänderung ohne Baseline-Erneuerung; `visual` war rot, blockierte aber weder Merge noch Deployment. | 9, 12.2 |
-| `d1_sync` wurde rot, `deploy` übersprungen — der Eintrag ist bis heute nicht öffentlich. | 13 |
-
-**Stand 2026-09-07, nachprüfbar:** `main` steht auf `88e46b76d`; der Deploy-Lauf 34057455994 ist
-mit rotem `d1_sync` gescheitert, der Screenshot-Lauf 34106802597 ist ebenfalls rot. Beide
-Produktionsziele antworten mit `x-portal-commit: 582c0914…`, also dem Vorgängercommit — das
-Volkskammerwahlergebnis ist nicht veröffentlicht. Die Wiederherstellung folgt Kapitel 13, nicht
-einem manuellen Eingriff.
-
----
-
-## 15 Checkliste zum Abhaken
+## 14 Checkliste zum Abhaken
 
 ```
 [ ] temp-neu/ unverändert; Quellen kopiert, nicht verschoben
@@ -1169,10 +1093,10 @@ einem manuellen Eingriff.
 [ ] images:generate ausgeführt, Varianten und Prüfsummen im Commit, images:check erfolgreich
 [ ] Titel portalweit eindeutig
 [ ] Sprachregeln eingehalten, Markdown aufgelöst
-[ ] Abschlusskette nach Kapitel 8 gelaufen (inkl. docs:check und build)
+[ ] Abschlussprüfung gemäß Kapitel 8 für die betroffenen Bestände durchgeführt
 [ ] classify-change-scope gegen den Diff gelaufen; Erwartungsbild notiert
 [ ] D1-Abschluss geprüft; bei Logikänderung Äquivalenznachweis
-[ ] Screenshot-Baselines bewusst erneuert oder Unvollständigkeit gemeldet
+[ ] Sichtkontrolle nach Risiko ausgeführt und technische Lücken benannt
 [ ] Commit-Umfang nach Kapitel 10 abgeglichen
 [ ] Branch + Pull Request; nicht auf main gepusht
 [ ] Nach dem Merge: d1_token_check war grün, deploy ist grün, Stand nachkontrolliert

@@ -2,7 +2,7 @@
   "$schema": "runtime-fixture/2",
   "source": "synthetic",
   "builder": "tests/helpers/fixture-corpus.ts",
-  "description": "Synthetischer Testbestand für Browser-, Barrierefreiheits- und Screenshot-Tests gegen die D1-Runtime: der Seed (scripts/d1-runtime-seed.mjs, OSTRECHT_D1_FIXTURE) projiziert die Ausgabe des Builders tests/helpers/fixture-corpus.ts (Normen, Verkündungen, Themen, Pressemitteilungen) statt content/. Die Tests lesen Rollen (roles: Rolle → Slugs), Fassungskennungen (versions), Verkündungsrollen (publications) und Suchwörter (search) aus diesem Manifest statt feste Bezeichnungen zu nennen. Erzeugt von buildFixtureManifest(); tests/runtime-fixture-manifest.test.ts prüft die Übereinstimmung.",
+  "description": "Synthetischer Testbestand für Browser-, Barrierefreiheits- und Layouttests gegen die D1-Runtime: der Seed (scripts/d1-runtime-seed.mjs, OSTRECHT_D1_FIXTURE) projiziert die Ausgabe des Builders tests/helpers/fixture-corpus.ts (Normen, Verkündungen, Themen, Pressemitteilungen) statt content/. Die Tests lesen Rollen (roles: Rolle → Slugs), Fassungskennungen (versions), Verkündungsrollen (publications) und Suchwörter (search) aus diesem Manifest statt feste Bezeichnungen zu nennen. Erzeugt von buildFixtureManifest(); tests/runtime-fixture-manifest.test.ts prüft die Übereinstimmung.",
   "roles": {
     "constitution": [
       "staatsverfassung-des-freistaates-ostdeutschland"

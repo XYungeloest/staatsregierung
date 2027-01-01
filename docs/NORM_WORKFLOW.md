@@ -6,7 +6,7 @@ dateibezogen und verändert weder andere Quellen noch `temp-neu/`.
 
 Dieses Dokument beschreibt den Normteil. Der vollständige Eingangsablauf über alle Inhaltsarten —
 einschließlich der Schritte, die `npm run norms:workflow` nicht ausführt (`docs:check`,
-`norms:publications:pdf-sync`, Screenshot-Baselines, D1-Prüfung, Organisations-Snapshot) — steht in
+`norms:publications:pdf-sync`, Build, D1-Prüfung, Organisations-Snapshot) steht in
 [`docs/EINPFLEGE_PLAYBOOK.md`](EINPFLEGE_PLAYBOOK.md).
 
 ## Lokale Gegenprüfung im Browser
@@ -86,14 +86,16 @@ Sie schreibt keine Inhalte und akzeptiert ausschließlich lokale Worker.
    eindeutige, geprüfte Zuordnung. Der Lauf übernimmt das Prüfdatum (`verifiedAt`) der Ausgabe
    auf die zugeordneten Normen und setzt ein bereits dokumentiertes späteres Prüfdatum derselben
    Datei nie zurück (`preserveVerifiedAt` in `scripts/lib/publication-pdf.mjs`).
-7. Den gezielten Schreib- und vollständigen QA-Lauf ausführen:
+7. Den gezielten Schreiblauf mit Parserprüfung ausführen.
 
    ```sh
    npm run norms:workflow -- --file "OGVBl. 2026 Nr. 60.html" --write
    ```
 
-Mehrere `--file`-Argumente sind zulässig. `--quick` lässt Build und UI-Smokes bewusst aus und ist
-nur für lokale Zwischenprüfungen gedacht.
+Mehrere `--file`-Argumente sind zulässig. `--quick` lässt die zusätzliche Parser-Testsuite aus.
+Der Schreiblauf erzeugt den Wissenshub vor der Inhaltsprüfung. Schließe den gesamten Eingang
+einmal gemäß Kapitel 8 des Playbooks ab. Baue die betroffenen Anwendungen, prüfe die echte
+Projektion und kontrolliere bei Darstellungsrisiken die gerenderten Ansichten vor Ort.
 
 Ein Schreiblauf verändert außer den Dateien der eingepflegten Quelle nichts. Der Materialisierer und
 die Konsolidierung erzeugen übernommene Normen zwar vollständig neu, übernehmen dabei aber die
@@ -200,8 +202,8 @@ Außerkrafttreten). Die Fortschreibung läuft deterministisch:
 ```sh
 npm run norms:advance-reference-date -- --to 2026-09-04           # Audit: Status- und Fassungsübergänge
 npm run norms:advance-reference-date -- --to 2026-09-04 --write   # schreibt nur status (meta.json) und referenceDate
-npm run content:check
-npm run knowledge:build && npm run knowledge:check
+npm run knowledge:build
+npm run content:check    # einschließlich des neu erzeugten Wissenshubs
 ```
 
 Der Lauf zeigt jede Norm, deren Status wechselt, jede Fassung, deren zeitliche Einordnung

@@ -72,15 +72,14 @@ npm run knowledge:check
 npm run knowledge:build
 npm run check
 npm run test:fast      # schnelle Unit-Tests (Sekunden)
-npm run test:pr        # was ein normaler PR lokal vorab prüft: Typen, Unit-Tests, ein Build, Links, SEO, Smokes, kritische Screenshots
-npm run test:full      # bewusst vollständig: zusätzlich Content-Audits, Korpus-Tests, breite Screenshot-Inventur
+npm run test:pr        # Typen, schnelle Tests, beide Builds, Links, SEO und kurze Browserprüfungen am Fixture
+npm run test:full      # zusätzlich Audits, Korpus, Fachfälle und Browserkompatibilität am Vollbestand
 npm run build
 npm run links:check
 npm run seo:check
 npm run test:a11y
 npm run test:browsers
 npm run test:browsers:compat  # gezielte Firefox- und WebKit-Prüfung auf dem vorhandenen Build
-npm run test:visual
 ```
 
 `PORTAL_SITE_URL` und `LAW_SITE_URL` steuern die beiden Origins. `npm run build:portal` schreibt
@@ -117,7 +116,7 @@ context/         historische Ausgangstexte, Entwürfe, Programme und Simulations
 public/          gemeinsame Assets (Rechts-PDFs, Kartendaten, Bilder)
 docs/            Runbooks für Betrieb, Normworkflow, REVOSax-Import, Haushalt und Kreisreform-Karte
 scripts/         repo-weite Import-, Build-, Seed- und Prüfwerkzeuge
-tests/           schnelle Unit-Tests auf synthetischen Fixtures, tests/corpus/ (Projektionsnachweis, Seed), Browser-, Accessibility- und Screenshot-Tests
+tests/           Unit- und Korpustests, Browser-, Barrierefreiheits- und Layoutprüfungen
 ```
 
 ## Inhalte und Recht
@@ -161,19 +160,17 @@ npm run haushalt:check                                      # Snapshot, Register
 
 ## Qualitätssicherung und Veröffentlichung
 
-Pull Requests laufen gegen das synthetische Testfixture (`data/recht/runtime-fixture.json`,
-Bestand aus `tests/helpers/fixture-corpus.ts`; redaktionelle Änderungen unter `content/` verändern
-weder Seed noch Screenshot-Baselines); der vollständige Rechtsbestand wird als gecachter D1-Seed nur dann geprüft, wenn eine Änderung
-Laufzeit, Projektion oder den Bestand in größerem Umfang berührt, sowie wöchentlich und manuell.
-Ob eine Datei die D1-Projektion betrifft, bestimmt der Code-Abschluss des Syncs, nicht ihr
-Verzeichnis; ändert sich die Projektionslogik, ersetzt ein vollständiger Vergleich von Basis- und
-Zielprojektion die Annahme (`docs/REVOSAX_BULK_IMPORT.md`). Die Screenshot-Suite läuft bei
-Oberflächenänderungen im Playwright-Container gegen das Testfixture und vergleicht strikt mit den
-committeten Linux-Baselines. Pull Requests prüfen die kritische Auswahl. Die breite Inventur
-läuft wöchentlich und manuell. Der Release-Workflow auf `main` kann bestandene Quellprüfungen
-für denselben Git-Baum und Änderungsumfang übernehmen. Produktionsbuild, Laufzeittests und
-Veröffentlichungsnachweise entstehen im Release-Lauf. Die Zuordnung und der Wiederanlauf
-sind im [Betriebsrunbook](docs/DEPLOYMENT_RUNBOOK.md) beschrieben.
+`npm run docs:check` genügt für Dokumentation. Bei Hubänderungen kommen Generierung
+und Konsistenzprüfung hinzu. Für Portalredaktion prüft `npm run content:portal` die Inhalte.
+Prüfe anschließend den betroffenen Build mit Links und SEO. Bei interaktiven Änderungen
+sind `npm run test:pr` und eine eigene lokale Sichtkontrolle sinnvoll. Für Parser, Suche,
+D1 oder breite Änderungen verwende `npm run test:full` ohne `OSTRECHT_D1_FIXTURE`.
+
+Die PR-Prüfung kombiniert die Wirkungen. Kleine Normeingänge erhalten eine eigene lokale
+Projektion der geänderten Daten. Der synthetische Browserbestand und der vollständige Seed
+bleiben getrennt. Das Release darf belegte Quellprüfungen für genau dieselbe Basis, denselben
+Baum und Umfang übernehmen. Es erzeugt und prüft die Produktionsartefakte selbst.
+[Befehle, Auswahl und Wiederanlauf](docs/DEPLOYMENT_RUNBOOK.md)
 
 ## Mitwirken und Meldungen
 
