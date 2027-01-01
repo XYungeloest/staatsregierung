@@ -12,7 +12,7 @@ const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staa
 <BaseLayout mainWidth="wide" title="Behörde finden" description={cabinetPage.lead} {breadcrumbs}>
   <Breadcrumbs items={breadcrumbs} />
   <h1>Behörde finden</h1>
-  <section id="ministerien" tabindex="-1" class="section" data-visual-section="cabinet-ministry-directory">
+  <section id="ministerien" tabindex="-1" data-visual-section="cabinet-ministry-directory">
     <h2 class="visually-hidden">Anliegen nach Fachgebiet</h2>
     <MinistryDirectory ministries={ministries} />
   </section>
@@ -21,3 +21,7 @@ const breadcrumbs = [{ label: 'Startseite', href: getHomeUrl() }, { label: 'Staa
   <p id="kabinett-chronologie"><a class="inline-link" href={`${getPreviousCabinetsUrl()}#kabinett-chronologie`}>Chronologie der Staatsregierungen</a></p>
   <p class="section-link-row"><a href={getGovernmentMembersUrl()}>Mitglieder im Porträt</a></p>
 </BaseLayout>
+
+<style>
+  #ministerien { margin-block-end: var(--space-6); }
+</style>

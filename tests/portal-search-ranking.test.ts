@@ -236,6 +236,12 @@ test('Fundstellen unterscheiden Jahr und Nummer, Markierungen folgen der Origina
   const issues = ['2026 Nr. 14', '2025 Nr. 41', '2026 Nr. 41'].map((issue) =>
     ({ ...candidate('Mitteilungsblatt', issue), description: 'MBl. ' + issue }));
   assert.deepEqual(rankEntries([], issues, 'MBl. 2026 Nr. 41').map((hit) => hit.entry), [issues[2]]);
+  const references = [
+    candidate('Fristen', 'alt', 'MBl. 2025 Nr. 41 und MBl. 2026 Nr. 14'),
+    candidate('Antrag', 'neu', 'Siehe MBl. 2026 Nr. 41'),
+  ];
+  assert.deepEqual(rankEntries(references, issues, 'MBl. 2026 Nr. 41').map(hit => hit.entry.url).sort(),
+    ['/neu/', issues[2].url].sort());
   const text = 'Selbständige bei Krankheit';
   for (const q of ['selbstaendig – krank!', 'Selbst-ständig, krank?', 'selbststaendig krank']) {
     const marks = findTermRanges(text, toSearchTerms(q));
@@ -278,4 +284,21 @@ test('Kurzer Ländername im amtlichen Kurztitel und fremde Zitate in einer Anlag
     assert.equal(rankEntries([], [issue], query).length, 1);
   }
   for (const query of ['BlattB. 2031 Nr. 12', 'BlattA. 2031 Nr. 13']) assert.equal(rankEntries([], [issue], query).length, 0);
+});
+
+test('Der zentrale Einstieg gewinnt vor dem Schlagwort der Stelle, aber nicht vor dem genauen Titel', () => {
+  const office = { ...portalLanding, aliases: ['Fahrkarte'] };
+  const entry = { ...portalDetail, intents: ['Fahrkarte'] };
+  const article = { ...portalDetail, id: '/meldungen/', title: 'Fahrkarte' };
+  const hits = rankEntries([office, entry, article], [], 'Fahrkarte');
+  assert.deepEqual(hits.map(hit => hit.entry.id), [article.id, entry.id, office.id]);
+  assert.equal(rankEntries([entry], [], 'Fahrkarte 2031').length, 0);
+});
+
+test('Eine exakte Titelnummer verweist nur auf die Kapitel mit diesem Titel', () => {
+  const entry = { ...portalDetail, titleNumbers: ['12345'] };
+  for (const q of ['123 45', 'Titel 12345']) {
+    assert.equal(rankEntries([entry], [], q)[0].entry.url, entry.url + '#titel-12345');
+  }
+  assert.equal(rankEntries([entry], [], '123 46').length, 0);
 });

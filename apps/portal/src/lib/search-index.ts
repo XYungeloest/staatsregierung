@@ -1,8 +1,9 @@
 import { pressIdentifiers } from '@ostrecht/shared/lib/portal/search-text.ts';
 import questions from '../../../../content/portal/themenfragen.json' with { type: 'json' };
+import { housingUrl } from './mieterschutz.ts';
 import { report, reportUrl } from './verfassungsschutzbericht.ts';
 import { getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
-import { ladeSuchbegriffe, loadTitelForKapitel } from './haushalt/snapshot.ts';
+import { ladeSuchbegriffe, loadKapitel, loadTitelForKapitel } from './haushalt/snapshot.ts';
 import { loadFreitextOverlay, publicBezeichnung, formatKapitelnummer, formatTitelnummer } from './haushalt/oeffentlich.ts';
 import type { SearchTarget } from './search-ranking.ts';
 import { topicView } from './solidarity.ts';
@@ -56,6 +57,7 @@ import {
   getKreisreformUrl,
   getMinistryUrl,
   getPressReleaseUrl,
+  getPressUrl,
   getPreviousCabinetsUrl,
   getPrivacyUrl,
   getSpeechUrl,
@@ -74,6 +76,8 @@ import { buildPortalRouteInventory } from './route-inventory.ts';
  */
 export interface PortalSearchEntry {
   targets?: SearchTarget[];
+  titleNumbers?: string[];
+  intents?: string[];
   id: string;
   section: PortalSectionKey;
   type: string;
@@ -193,7 +197,22 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
   bodyByPath.set(getGovernmentUrl(), extractPortalSearchText([
     government.title, cabinetPage.politicalContext, councilRoles.overview, councilRoles.deputies,
   ]));
+  const { authorityNumber, pressOffice } = siteConfig.contact;
   const targets = new Map<string, SearchTarget[]>([
+    [getContactUrl(), [{
+      anchor: authorityNumber.anchor, question: `${authorityNumber.label} ${authorityNumber.number}`,
+      keywords: [authorityNumber.label, authorityNumber.number], excerpt: authorityNumber.description,
+    }]],
+    [getPressUrl(), [{
+      anchor: 'presse-service', question: 'Pressekontakt', keywords: ['Pressestelle', 'Pressekontakt', 'Presseanfragen'],
+      excerpt: `${pressOffice.label} · ${pressOffice.phone} · ${pressOffice.email}`,
+    }]],
+    [getCareerUrl(), [{
+      anchor: 'stellenangebote', question: 'Stellenangebote', keywords: ['Stellenangebote', 'offene Stellen'],
+      excerpt: jobOffers.some((job) => jobStatus(job, referenceDate) === 'open')
+        ? 'Stellen nach Aufgabe, Ressort, Standort und Beschäftigungsart filtern und Bewerbungsfristen prüfen.'
+        : 'Derzeit gibt es keine offenen Stellen. Berufseinblicke und Stellenarchiv bleiben zugänglich.',
+    }]],
     [reportUrl, report.sections.map(({ id, search }) => ({ anchor: id, ...search }))],
     [getGovernmentUrl(), [{
       anchor: 'wer', question: 'Wie unterscheiden sich Staatsrat, Staatssekretariat und Staatssekretär:innen?',
@@ -215,8 +234,12 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
       excerpt: 'Welche Aufgaben übernehmen die Staatssekretär:innen? Hier finden Sie die Personen und ihre Zuständigkeiten.',
     }]],
   ]);
-  // Nur redaktionell ausgewählte Titelfragen ergänzen die Haushaltssuche im Staatsportal.
+  // Nummern sind genaue Ziele. Nur ausgewählte Titelfragen ergänzen den Volltext.
+  const numbers = new Map<string, string[]>();
   for (const { id } of getVisibleSnapshotPeriods()) {
+    for (const { kapitel, einzelplan } of loadKapitel(id)) {
+      numbers.set(getBudgetChapterUrl(id, einzelplan, kapitel), loadTitelForKapitel(id, kapitel).map(({ titel }) => titel));
+    }
     for (const { portalfrage, woerter, ziele } of ladeSuchbegriffe(id)) {
       if (!portalfrage) continue;
       for (const { kapitel, titel } of ziele) {
@@ -266,6 +289,12 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
     );
   }
   const [{ solidarity }, metas, publications] = await Promise.all([loadHomeContent(), loadAllNormMetas(), loadAllVerkuendungen()]);
+  // Ein allgemeines Anliegen kann auch ein Suchwort der zuständigen Stelle sein.
+  const intents = new Map<string, string[]>([
+    [housingUrl, ['Miete', 'Mieterschutz', 'Mietenstopp', 'Mietpreisbremse', 'Kappungsgrenze', 'Indexmiete']],
+    [getTopicUrl('kulturpass'), ['Kulturpass']],
+  ]);
+  if (solidarity) intents.set(getTopicUrl(solidarity.topicSlug), ['Kuba']);
   const resolveSource = publicLegalSources(metas, publications);
   const views = topics.map((topic) => topicView(topic, topic.rechtsgrundlagen.map(resolveSource), referenceDate, solidarity));
   for (const [slug, primary] of Object.entries(questions)) {
@@ -367,7 +396,7 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
   for (const page of freestatePages) {
     record(getFreestatePageUrl(page.slug), extractPortalSearchText([page.body]), {
       type: 'freestate',
-      typeLabel: 'Über den Freistaat',
+      typeLabel: 'Land & Leute',
     });
   }
   for (const job of jobOffers) {
@@ -375,7 +404,7 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
     record(
       getJobUrl(job.slug),
       extractPortalSearchText([job.teaser, job.arbeitgeber, job.ressort, job.standort, job.arbeitsbereich, job.employmentType, job.payGrade, job.body]),
-      { type: 'job', typeLabel: jobStatus(job) === 'open' ? 'Offene Stelle' : 'Stellenarchiv' },
+      { type: 'job', typeLabel: jobStatus(job, referenceDate) === 'open' ? 'Offene Stelle' : 'Stellenarchiv' },
       job.datePosted,
     );
   }
@@ -415,6 +444,8 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
       return {
         id: route.path,
         targets: targets.get(route.path),
+        titleNumbers: numbers.get(route.path),
+        intents: intents.get(route.path),
         section: route.section,
         type: kind.type,
         typeLabel: kind.typeLabel,

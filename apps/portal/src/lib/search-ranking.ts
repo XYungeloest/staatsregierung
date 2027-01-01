@@ -17,6 +17,9 @@ export interface RankableEntry {
   id: string;
   title: string;
   aliases?: string[];
+  /** Vollständige Bezeichnungen für den zentralen Einstieg in ein Anliegen. */
+  intents?: string[];
+  titleNumbers?: string[];
   description: string;
   url: string;
   text: string;
@@ -206,6 +209,7 @@ function prepare(entry: RankableEntry) {
   const names = [entry.title, ...(entry.aliases ?? [])];
   return {
     exact: names.map(nameKey),
+    intents: entry.intents?.map(nameKey),
     names: names.map(words),
     description: words(entry.description),
     text: words(entry.text),
@@ -254,14 +258,26 @@ function scoreCandidate(entry: RankableEntry, area: SearchArea, keys: string[], 
   // Sekundärzitate im Text identifizieren weder die eigene Ausgabe noch die PM.
   const identifier = query.startsWith('pm') && pressIdentifierQuery(query);
   if (identifier && !entry.aliases?.some((alias) => nameKey(alias) === identifier)) return null;
-  if (area === 'law' && entry.typeLabel === 'Verkündung' && /^[a-z]+\.? \d{4} nr\.? \d+[a-z]?$/u.test(query)
+  const issue = /^[a-z]+\.? \d{4} nr\.? \d+[a-z]?$/u.test(query);
+  if (issue && area === 'law' && entry.typeLabel === 'Verkündung'
     && query.replaceAll('.', '') !== nameKey(entry.description).replaceAll('.', '')) return null;
   let index = indexed.get(entry);
   if (!index) {
     index = prepare(entry);
     indexed.set(entry, index);
   }
-  const exact = Boolean(query) && index.exact.includes(query);
+  // Jahr und Nummer müssen im selben Zitat vorkommen, auch auf Themenseiten.
+  if (issue && area === 'portal' && ![...index.names, index.description, index.text].some(field => hasPhrase(field, keys))) return null;
+  const number = entry.titleNumbers && /^(?:titel )?(\d{3}) ?(\d{2})$/u.exec(query);
+  if (number && entry.titleNumbers!.includes(number[1] + number[2])) {
+    return {
+      area, score: 300, precise: true, matchedIn: 'section',
+      question: `Titel ${number[1]} ${number[2]} · ${entry.title}`,
+      entry: { ...entry, url: `${entry.url}#titel-${number[1]}${number[2]}` },
+    };
+  }
+  const intent = Boolean(query) && index.intents?.includes(query);
+  const exact = Boolean(query) && (intent || index.exact.includes(query));
   if (!keys.length && !exact) return null;
   const target = bestTarget(index.targets, keys);
   let nameHits = 0;
@@ -280,7 +296,8 @@ function scoreCandidate(entry: RankableEntry, area: SearchArea, keys: string[], 
   const phrase = index.names.some((name) => hasPhrase(name, keys));
   // Ein einzelnes verbleibendes Wort muss eine eigene Bezeichnung sein, z. B. „Bezirk“.
   const named = keys.length === 1 ? index.names.some((name) => name.length === 1 && name[0] === keys[0]) : phrase;
-  const score = (exact ? 220 : target ? 120 : phrase ? 60 : 0)
+  // Ein exakter Dokumenttitel bleibt vor dem Einstieg, dieser vor einem bloßen Alias.
+  const score = (exact && query === index.exact[0] ? 310 : intent ? 270 : exact ? 220 : target ? 120 : phrase ? 60 : 0)
     + 22 * nameHits + 9 * descriptionHits + 4 * textHits
     + (area === 'portal' ? (entry.landing ? 18 : 12) : 0);
   return {

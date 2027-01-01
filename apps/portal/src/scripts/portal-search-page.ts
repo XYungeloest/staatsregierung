@@ -49,10 +49,6 @@ function formatDate(date: string): string {
   return new Intl.DateTimeFormat('de-DE', { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`));
 }
 
-function formatCount(count: number): string {
-  return `${count} Treffer`;
-}
-
 /** Haushaltsbezogene Anfrage: Fachbegriff des Haushalts oder Nummer im Stil einer Titelnummer. */
 const BUDGET_QUERY_PATTERN = /haushalt|etat|einzelplan|kapitel|titel|gruppierung|ansatz|ansätze|ansaetze|^\s*\d{3}\s?\d{2}\s*$/iu;
 
@@ -105,6 +101,12 @@ if (root) {
   }
   if (sortSelect && params.get('sort') === 'latest') sortSelect.value = 'latest';
 
+  const toggle = root.querySelector<HTMLButtonElement>('.search-options')!;
+  const selection = toggle.querySelector<HTMLElement>('[data-selection]')!;
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  });
   const currentArea = () => areaSelect?.value ?? '';
   const wantsLaw = () => {
     const area = currentArea();
@@ -165,9 +167,9 @@ if (root) {
 
   const renderGroups = (hits: ScoredEntry[], terms: string[], lawStatus: LawGroupStatus) => {
     if (!groupsNode) return;
-    const groups: Array<{ key: 'portal' | 'law'; label: string; hint: string }> = [
-      { key: 'portal', label: 'Staatsportal', hint: 'Seiten des Staatsportals' },
-      { key: 'law', label: 'Recht', hint: 'Vorschriften und Verkündungen im Rechtsportal' },
+    const groups: Array<{ key: 'portal' | 'law'; label: string }> = [
+      { key: 'portal', label: 'Staatsportal' },
+      { key: 'law', label: 'Recht' },
     ];
     groupsNode.innerHTML = groups
       .map((group) => {
@@ -191,7 +193,6 @@ if (root) {
           <section class="search-group" aria-labelledby="search-group-${group.key}">
             <div class="search-group__header">
               <h2 id="search-group-${group.key}">${group.label}</h2>
-              <p>${formatCount(all.length)} · ${group.hint}</p>
             </div>
             <ol class="record-list search-results__list">${shown.map((hit) => renderHit(hit, terms)).join('')}</ol>
             ${more}
@@ -203,13 +204,16 @@ if (root) {
   const update = (resetVisibleCount = true) => {
     const query = queryInput?.value.trim() ?? '';
     const sort = sortSelect?.value === 'latest' ? 'latest' : 'relevance';
+    const filters = [currentArea() && areaSelect?.selectedOptions[0]?.text.trim(),
+      sort !== 'relevance' && sortSelect?.selectedOptions[0]?.text].filter(Boolean);
+    selection.textContent = filters.length ? '· ' + filters.join(' · ') : '';
     const terms = toSearchTerms(query);
     if (resetVisibleCount) visibleCount = PAGE_SIZE;
 
     if (!hasSearchIntent()) {
       if (statusNode) {
         statusNode.textContent =
-          'Geben Sie einen Begriff ein, zum Beispiel Kreisreform, Haushalt, Kabinett oder eine Gesetzesabkürzung.';
+          'Geben Sie einen Begriff ein.';
       }
       if (emptyNode) emptyNode.hidden = true;
       if (errorNode) errorNode.hidden = true;
@@ -262,10 +266,10 @@ if (root) {
     if (groupsNode && budgetSearch && wantsPortal()) {
       const budgetRelated =
         BUDGET_QUERY_PATTERN.test(query) ||
-        hits.filter((hit) => hit.area === 'portal').slice(0, 3).some((hit) => (hit.entry as PortalEntry).section === 'budget');
+        (hits.find((hit) => hit.area === 'portal')?.entry as PortalEntry | undefined)?.section === 'budget';
       if (budgetRelated) {
         groupsNode.insertAdjacentHTML(
-          'afterbegin',
+          'beforeend',
           `<p class="search-feedback search-feedback--hint" data-portal-search-budget><a class="inline-link" href="${escapeHtml(budgetSearch.url)}?q=${encodeURIComponent(query)}">Im Haushalt suchen: Vorhaben, Kapitel und Titel im ${escapeHtml(budgetSearch.label)}</a></p>`,
         );
       }
