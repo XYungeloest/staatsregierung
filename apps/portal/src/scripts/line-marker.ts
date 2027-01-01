@@ -1,4 +1,4 @@
-/** Measure the selected row only on selection or reflow. The line itself never takes space. */
+/** Die Markierung folgt der Auswahl und einem Umbruch, ohne die Zeile zu verschieben. */
 export function lineMarker(track: HTMLElement) {
   let active: HTMLElement | undefined;
   function place() {

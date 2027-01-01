@@ -2,15 +2,6 @@ import { territories } from '../lib/kreisreform/territories.ts';
 import type { NeuerKreisProperties, NeuerBezirkProperties } from '../lib/kreisreform/types.ts';
 import { formatCount } from '../lib/kreisreform/format.ts';
 
-interface LayerInfo {
-  url: string;
-  available: boolean;
-}
-
-interface KreisreformManifest {
-  layers: Record<string, LayerInfo>;
-}
-
 interface GemeindeSearchEntry {
   id: string;
   name: string;
@@ -137,8 +128,7 @@ function initSearch(root: HTMLElement): void {
     if (indexPromise) return indexPromise;
 
     indexPromise = (async () => {
-      const manifest = await fetchJson<KreisreformManifest>(dataUrl(baseUrl, '/data/kreisreform/manifest.json'));
-      const gemeindenUrl = manifest.layers.gemeindenSuche?.url;
+      const gemeindenUrl = root.dataset.municipalities;
 
       if (!gemeindenUrl) {
         throw new Error('Die Suchdaten sind nicht vollständig verfügbar.');

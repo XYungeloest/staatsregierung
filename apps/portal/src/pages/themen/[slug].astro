@@ -328,3 +328,9 @@ const dossierLinks = [
     </section>
   </BaseLayout>
 )}
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>('.dossier-layout .section-navigation--contents details');
+  if (contents) {
+    void import('../../scripts/dossier.ts').then(({ followSections }) => followSections(contents));
+  }
+</script>

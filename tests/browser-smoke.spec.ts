@@ -3271,6 +3271,8 @@ siteTest(['portal'])('Reformdossier bietet auf dem Smartphone ein aufklappbares 
   await expect(section).toBeVisible();
   await section.click();
   await expect(page).toHaveURL(/#industrieprojekte$/u);
+  await expect(section).toBeHidden();
+  await expect(page.locator('#industrieprojekte')).toBeInViewport();
   await expect(section).toHaveAttribute('aria-current', 'location');
   await page.reload();
   await expect(section).toHaveAttribute('aria-current', 'location');
@@ -3435,6 +3437,25 @@ siteTest(['portal'])('Mieterschutz hält Ortsziel, Thema und Verlauf über den B
   await expect(page.locator('#regeln article:visible')).toHaveCount(await instrument.locator('option').count() - 1);
 });
 
+siteTest(['portal'])('Gebietssuche funktioniert auch ohne Kartenmanifest und Flächen', async ({ page }) => {
+  await prepareFunctionalPage(page);
+  const requests: string[] = [];
+  await page.route(/\/kreisreform\/(?:manifest\.json|[^/]+\.geojson)$/u, route => {
+    requests.push(route.request().url());
+    return route.fulfill({ status: 503 });
+  });
+  await page.goto('/kreisreform/#bezirk-suche');
+  const first = await page.locator('[data-map-district] option').nth(1).innerText();
+  await page.locator('[data-kreisreform-search-input]').fill(first);
+  const result = page.locator('[data-kreisreform-search-result]').first();
+  await expect(result).toBeVisible();
+  expect(requests).toEqual([]);
+  await page.locator('[data-map-load]').click();
+  await expect(page.locator('[data-map-status]')).toContainText('nicht geladen');
+  await result.click();
+  await expect(page.locator('[data-kreisreform-search-detail]')).toContainText(first);
+});
+
 siteTest(['portal'])('Karteninformation führt vom Bezirk zum Kreis, zurück und zur Grundansicht', async ({ page }) => {
   await prepareFunctionalPage(page);
   await page.goto('/kreisreform/');
@@ -3496,7 +3517,7 @@ siteTest(['portal'])('Servicekarten begrenzen das Licht auf gewählte Einstiege 
   }
 });
 
-siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den letzten Kopierversuch', { tag: '@kompatibilitaet' }, async ({ page, request }) => {
+siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den letzten Kopierversuch', { tag: '@kompatibilitaet' }, async ({ page, request, browserName }) => {
   const norm = await multiVersionNorm(request, { withUnits: true });
   await prepareFunctionalPage(page);
   await page.goto(lawUrl(norm.current.currentUrl));
@@ -3505,7 +3526,8 @@ siteTest(['law'])('Einzelwerkzeuge erklären ihr Ziel und bestätigen nur den le
   const message = tools.locator('[data-copy-feedback]');
   await link.scrollIntoViewIfNeeded();
   await link.focus();
-  await page.keyboard.press('Tab');
+  // Unter macOS bezieht WebKit mit Wahltaste auch Schaltflächen in die Tabfolge ein.
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
   const tip = page.getByRole('tooltip');
   await expect(tip).toContainText('drucken');
   await expect(tools.locator('[data-print-unit]')).toHaveAttribute('aria-describedby', (await tip.getAttribute('id'))!);
