@@ -45,6 +45,7 @@ import {
   groupNormSearchResults,
   planCitationMatch,
   planExcludeMatch,
+  buildFtsMatch,
   planGroupMatch,
   planPhraseMatch,
   planTitleMatch,
@@ -500,13 +501,43 @@ function publicationPageSql(page: string, params: Array<string | number>): strin
   )`;
 }
 
+function requiredMatches(plan: SearchQueryPlan): string[] {
+  return [
+    ...plan.tokenGroups.map((group) => planGroupMatch(plan, group)),
+    ...plan.phrases.map((phrase) => planPhraseMatch(plan, phrase)),
+  ];
+}
+
+/**
+ * Die UND-Verknüpfung gilt für die ganze Norm, nicht für einen einzelnen Absatz.
+ * Die Schnittmenge enthält nur IDs und hängt noch von keinem Facettenfilter ab.
+ * Bei breiter Auswahl bleibt die vollständige Abfrage in D1 (kein Trefferlimit).
+ */
+async function intersectNormIds(db: D1Database, plan: SearchQueryPlan): Promise<string[] | undefined> {
+  const maxIds = 256;
+  const matches = requiredMatches(plan);
+  const metadata = plan.scope === 'metadata' ? " AND u.block_type = 'metadata'" : '';
+  const source = `SELECT u.norm_id FROM law_search s JOIN law_search_units u ON u.id = s.rowid WHERE law_search MATCH ?${metadata}`;
+  // D1 erlaubt pro zusammengesetztem SELECT nur fünf Teile. Die geschachtelten
+  // Schnittmengen behalten auch bei langen Eingaben alle Bedingungen und Bindungen.
+  const maxTerms = 5;
+  let parts = matches.map(() => source);
+  while (parts.length > maxTerms) {
+    parts = chunked(parts, maxTerms).map((group) => `SELECT norm_id FROM (${group.join(' INTERSECT ')})`);
+  }
+  const sql = parts.join(' INTERSECT ');
+  const result = await db.prepare(`${sql} LIMIT ${maxIds + 1}`).bind(...matches).all<{ norm_id: string }>();
+  if (!result.success) throw new Error('Volltextauswahl fehlgeschlagen');
+  return result.results.length <= maxIds ? result.results.map((row) => row.norm_id) : undefined;
+}
+
 /**
  * WHERE-Zusatz der Kandidatenabfrage aus SearchCandidateQuery. Normebene filtert direkt auf
  * law_norms; die Fassungsbedingungen stehen zusammen in einem EXISTS, weil die clientseitige
  * Bewertung je Fassungsdokument prüft: eine Fassung muss Fassungsart, Verkündungsblatt und Jahr
  * zugleich erfüllen. Die Norm heißt in beiden Abfragen `n`.
  */
-export function candidateFilterSql(query: SearchCandidateQuery): { sql: string; params: Array<string | number> } {
+export function candidateFilterSql(query: SearchCandidateQuery, textIds?: readonly string[]): { sql: string; params: Array<string | number> } {
   const clauses: string[] = [];
   const params: Array<string | number> = [];
   const inList = (column: string, values: readonly string[] = []): void => {
@@ -558,16 +589,17 @@ export function candidateFilterSql(query: SearchCandidateQuery): { sql: string; 
   if (plan) {
     // Dokumentweite UND-Verknüpfung: jede Begriffsgruppe und jede Wortfolge muss in derselben
     // Vorschrift vorkommen; „Nur Metadaten“ liest ausschließlich die Metadateneinheit.
-    const unitSource = plan.scope === 'metadata'
-      ? "SELECT s.norm_id FROM law_search s JOIN law_search_units mu ON mu.id = s.rowid WHERE law_search MATCH ? AND mu.block_type = 'metadata'"
-      : 'SELECT norm_id FROM law_search WHERE law_search MATCH ?';
-    for (const group of plan.tokenGroups) {
-      clauses.push(` AND n.id IN (${unitSource})`);
-      params.push(planGroupMatch(plan, group));
-    }
-    for (const phrase of plan.phrases) {
-      clauses.push(` AND n.id IN (${unitSource})`);
-      params.push(planPhraseMatch(plan, phrase));
+    if (textIds) {
+      clauses.push(' AND n.id IN (SELECT value FROM json_each(?))');
+      params.push(JSON.stringify(textIds));
+    } else {
+      const unitSource = plan.scope === 'metadata'
+        ? "SELECT s.norm_id FROM law_search s JOIN law_search_units mu ON mu.id = s.rowid WHERE law_search MATCH ? AND mu.block_type = 'metadata'"
+        : 'SELECT norm_id FROM law_search WHERE law_search MATCH ?';
+      for (const match of requiredMatches(plan)) {
+        clauses.push(` AND n.id IN (${unitSource})`);
+        params.push(match);
+      }
     }
     // Die Eingabe „Fundstelle“ sucht über alle Felder, auch außerhalb des gewählten Suchbereichs.
     const citationMatch = planCitationMatch(plan);
@@ -891,6 +923,15 @@ export function assembleBlocks(rows: BlockRow[]): unknown[] {
 }
 
 export function createD1NormStore(db: D1Database): NormStore {
+  // Seite, Zählung und sieben Facetten nutzen denselben Plan dieser Anfrage.
+  // Nur beim regulären ODER-Ausdruck impliziert die Schnittmenge bereits MATCH.
+  const selections = new WeakMap<SearchQueryPlan, Promise<string[] | undefined>>();
+  function textSelection({ plan, match }: SearchCandidateQuery) {
+    if (!plan || !match || plan.tokenGroups.length + plan.phrases.length < 2 || match !== buildFtsMatch(plan)) return;
+    if (!selections.has(plan)) selections.set(plan, intersectNormIds(db, plan));
+    return selections.get(plan);
+  }
+
   const readMeta = async (key: string): Promise<string | null> =>
     (await db.prepare('SELECT value FROM law_runtime_meta WHERE key = ?').bind(key).first<{ value: string }>())?.value ?? null;
 
@@ -1290,9 +1331,11 @@ export function createD1NormStore(db: D1Database): NormStore {
       const restOffset = Math.max(0, offset - direct.length);
       // Alle Filter über die schmalen, indizierten Spalten der Projektion; nichts wird
       // nachträglich verworfen, damit total dieselbe Menge zählt wie die Trefferliste.
-      const { sql: filterSql, params: filterParams } = candidateFilterSql({ ...query, excludeSlugs: [...(query.excludeSlugs ?? []), ...direct] });
+      const textIds = await textSelection(query);
+      const { sql: filterSql, params: filterParams } = candidateFilterSql({ ...query, excludeSlugs: [...(query.excludeSlugs ?? []), ...direct] }, textIds);
       const plan = query.plan;
-      if (match) {
+      // Für höchstens eine mögliche Norm ist keine Rangfolge zu berechnen.
+      if (match && (!textIds || textIds.length > 1)) {
         const rankParams: Array<string | number> = [];
         const identity = (plan?.identityValues ?? []).map(() => '(n.abbr = ? COLLATE NOCASE OR n.short_title = ? COLLATE NOCASE OR n.title = ? COLLATE NOCASE)').join(' OR ');
         for (const value of plan?.identityValues ?? []) rankParams.push(value, value, value);
@@ -1316,10 +1359,13 @@ export function createD1NormStore(db: D1Database): NormStore {
           ? await db.prepare(`SELECT s.slug, ${columns} ${source} AND rank MATCH '${SEARCH_RANK_WEIGHTS}' GROUP BY s.slug ORDER BY ${rankedOrderBy(query.sort)} LIMIT ? OFFSET ?`)
             .bind(...rankParams, match, ...filterParams, rest, restOffset).all<{ slug: string }>()
           : { results: [] as Array<{ slug: string }> };
-        const total = await db.prepare(`SELECT count(DISTINCT s.slug) AS total ${source}`).bind(match, ...filterParams).first<{ total: number }>();
+        const total = await (textIds
+          ? db.prepare(`SELECT count(*) AS total FROM law_norms n WHERE 1 = 1${filterSql}`).bind(...filterParams)
+          : db.prepare(`SELECT count(DISTINCT s.slug) AS total ${source}`).bind(match, ...filterParams)
+        ).first<{ total: number }>();
         return { slugs: [...headSlugs, ...page.results.map((row) => row.slug)], total: direct.length + Number(total?.total ?? 0) };
       }
-      // Ohne Suchausdruck: jüngste Rechtsänderung zuerst (law_norms.last_change_date), dann Titel.
+      // Ohne Suchausdruck oder ohne Rangvergleich genügt die relationale Auswahl.
       const rows = rest > 0
         ? await db.prepare(`SELECT n.slug FROM law_norms n WHERE 1 = 1${filterSql} ORDER BY ${browseOrderBy(query.sort)} LIMIT ? OFFSET ?`).bind(...filterParams, rest, restOffset).all<{ slug: string }>()
         : { results: [] as Array<{ slug: string }> };
@@ -1329,10 +1375,11 @@ export function createD1NormStore(db: D1Database): NormStore {
     async countSearchFacets(query) {
       // Je Facette eine Gruppierung über dieselbe Auswahl, ohne die eigene Bedingung: so bleiben
       // Geschwisterwerte wählbar. Alle sieben Abfragen gehen als ein Stapel an die Datenbank.
+      const textIds = await textSelection(query);
       const statements = SEARCH_FACETS.map((facet) => {
         const source = SEARCH_FACET_SOURCES[facet];
-        const { sql, params } = candidateFilterSql({ ...query, ...source.clear, excludeSlugs: [] });
-        return query.match
+        const { sql, params } = candidateFilterSql({ ...query, ...source.clear, excludeSlugs: [] }, textIds);
+        return query.match && !textIds
           ? db.prepare(`SELECT ${source.column} AS value, count(DISTINCT s.slug) AS count FROM law_search s JOIN law_norms n ON n.id = s.norm_id${source.join} WHERE law_search MATCH ?${sql} GROUP BY ${source.column}`).bind(query.match, ...params)
           : db.prepare(`SELECT ${source.column} AS value, count(DISTINCT n.slug) AS count FROM law_norms n${source.join} WHERE 1 = 1${sql} GROUP BY ${source.column}`).bind(...params);
       });

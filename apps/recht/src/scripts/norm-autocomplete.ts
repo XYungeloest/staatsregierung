@@ -38,17 +38,24 @@ function loadSuggestions(url: string): Promise<SearchSuggestion[]> {
   return suggestionRequest;
 }
 
-function fieldsOf(suggestion: SearchSuggestion): Array<{ kind: SuggestionKind; variants: string[] }> {
-  return [
+// Derselbe Vorschlag wird für jede weitere Eingabe und für die Phrasensuche geprüft.
+type SearchField = { kind: SuggestionKind; variants: string[] };
+const fieldsBySuggestion = new WeakMap<SearchSuggestion, SearchField[]>();
+
+function fieldsOf(suggestion: SearchSuggestion): SearchField[] {
+  const cached = fieldsBySuggestion.get(suggestion);
+  if (cached) return cached;
+  const fields: SearchField[] = [
     { kind: 'Vorschrift', variants: buildSearchVariants(suggestion.title) },
     { kind: 'Kurztitel', variants: suggestion.shortTitle && suggestion.shortTitle !== suggestion.title ? buildSearchVariants(suggestion.shortTitle) : [] },
     { kind: 'Abkürzung', variants: [suggestion.abbr, ...suggestion.aliases].filter(Boolean).flatMap(buildSearchVariants) },
   ];
+  fieldsBySuggestion.set(suggestion, fields);
+  return fields;
 }
 
 /** Trifft die Anfrage die Vorschrift? Liefert die Art des Treffers (Abkürzung vor Kurztitel vor Titel). */
-function matchKind(suggestion: SearchSuggestion, query: string): SuggestionKind | null {
-  const tokens = parseQueryTokens(query);
+function matchKind(suggestion: SearchSuggestion, tokens: ReturnType<typeof parseQueryTokens>): SuggestionKind | null {
   if (tokens.length === 0) return null;
   const fields = fieldsOf(suggestion);
   const matches = (variants: string[]) => tokens.every((token) => token.variants.some((variant) => variants.some((field) =>
@@ -222,12 +229,13 @@ for (const input of inputs) {
       const suggestions = await loadSuggestions(sourceUrl);
       if (query !== input.value.trim()) return;
       const matched: Option[] = [];
+      const tokens = parseQueryTokens(query);
       const compound = compoundPhrase(query);
       const exact = compound ? suggestions.filter((s) => fieldsOf(s).some(({ variants }) =>
         variants.some((text) => (' ' + text + ' ').includes(' ' + compound + ' '))) ||
         s.compounds?.some((keyword) => buildSearchVariants(keyword).includes(compound))) : [];
       for (const suggestion of exact.length ? exact : suggestions) {
-        const kind = matchKind(suggestion, query) ?? (exact.length ? 'Vorschrift' : null);
+        const kind = matchKind(suggestion, tokens) ?? (exact.length ? 'Vorschrift' : null);
         if (!kind) continue;
         matched.push({ kind, text: textOf(suggestion, kind), detail: detailOf(suggestion, kind), url: suggestion.url });
         if (matched.length >= MAX_SUGGESTIONS) break;

@@ -52,7 +52,7 @@ const filtersSheet = document.querySelector<HTMLDetailsElement>('[data-search-fi
 /** Anzahl der Zeichen eines Textausschnitts in der Trefferliste. */
 const SNIPPET_CHARS = 220;
 
-let activeRequest: AbortController | undefined;
+let activeRequest: { url: string; controller: AbortController } | undefined;
 // Redaktioneller Stichtag der Anzeige; die Such-API liefert ihn mit jeder Antwort.
 let referenceDate = EDITORIAL_REFERENCE_DATE;
 let loadedHits: SearchHit[] = [];
@@ -697,10 +697,12 @@ function buildRequestUrl(state: NormSearchState, offset: number): string {
  * einmal ohne Zwischenspeicher wiederholt.
  */
 async function loadPage(state: NormSearchState, offset: number, append: boolean): Promise<boolean> {
-  activeRequest?.abort();
-  const controller = new AbortController();
-  activeRequest = controller;
   const url = buildRequestUrl(state, offset);
+  // Bei Enter nach dem Eingabetimer übernimmt der laufende Aufruf bereits die Anzeige.
+  if (activeRequest?.url === url) return false;
+  activeRequest?.controller.abort();
+  const controller = new AbortController();
+  activeRequest = { url, controller };
   try {
     let payload = await requestPage(url, controller.signal);
     if (payload && !Array.isArray(payload.hits)) payload = await requestPage(url, controller.signal, true);
@@ -721,9 +723,11 @@ async function loadPage(state: NormSearchState, offset: number, append: boolean)
     lastState = state;
     return true;
   } catch (error) {
-    if ((error as Error).name === 'AbortError') return false;
+    if (controller.signal.aborted || (error as Error).name === 'AbortError') return false;
     if (summary) summary.textContent = 'Die Suche konnte nicht geladen werden. Bitte versuchen Sie es erneut.';
     return false;
+  } finally {
+    if (activeRequest?.controller === controller) activeRequest = undefined;
   }
 }
 
@@ -749,6 +753,10 @@ async function setupSearch(): Promise<void> {
     if (requestKey(state) !== lastRequestKey || lastState === undefined) {
       summary.textContent = 'Treffer werden geladen.';
       if (!(await loadPage(state, 0, false))) return;
+    } else if (activeRequest) {
+      // Beim Zurückkehren zur angezeigten Liste darf eine andere Suche sie nicht ersetzen.
+      activeRequest.controller.abort();
+      activeRequest = undefined;
     }
     updateFacetCounts();
     updateActiveFilterControls();
