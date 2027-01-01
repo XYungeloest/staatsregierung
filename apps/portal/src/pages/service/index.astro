@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import SectionNavigation from '../../components/portal/SectionNavigation.astro';
+import CardLight from '../../components/portal/CardLight.astro';
 import ServiceCard from '../../components/portal/ServiceCard.astro';
 import { siteConfig } from '@ostrecht/shared/config/site.ts';
 import {
@@ -68,18 +69,19 @@ const authorityNumber = siteConfig.contact.authorityNumber;
     />
   </section>
 
+  <CardLight />
   <section id="orientierung" class="section section-muted" aria-labelledby="service-orientierung">
     <div class="section-header">
       <h2 id="service-orientierung">Orientierung und Angebote</h2>
     </div>
     <div class="service-entry-grid">
-      <ServiceCard title="Behörde finden" body="Staatssekretariate und Büro des Staatspräsidenten mit Kontakt." href={getCabinetUrl()} icon="ministry" />
-      <ServiceCard title={housingTitle} body={housingSummary} href={housingUrl} icon="topics" />
-      <ServiceCard title="Kulturpass" body="Guthaben für 18-Jährige und Nachweise ohne Smartphone." href="/themen/kulturpass/" icon="topics" />
-      <ServiceCard title="Wer entscheidet?" body="Mitglieder des Staatsrates und ihre Geschäftsbereiche." href={`${getGovernmentUrl()}#wer`} icon="government" />
-      <ServiceCard title="Karriere" body="Einblicke in die Arbeit, Stellenangebote und Bewerbungsfristen." href={getCareerUrl()} icon="government" />
-      <ServiceCard title="Publikationen" body="Verkündungen, Presseformate und zentrale Veröffentlichungen." href={getPublicationsUrl()} icon="press" />
-      <ServiceCard title="Hilfe und FAQ" body="Antworten zur Nutzung des Portals, zu Downloads und Kontaktwegen." href={getFaqUrl()} icon="topics" />
+      <ServiceCard light title="Behörde finden" body="Staatssekretariate und Büro des Staatspräsidenten mit Kontakt." href={getCabinetUrl()} icon="ministry" />
+      <ServiceCard light title={housingTitle} body={housingSummary} href={housingUrl} icon="topics" />
+      <ServiceCard light title="Kulturpass" body="Guthaben für 18-Jährige und Nachweise ohne Smartphone." href="/themen/kulturpass/" icon="topics" />
+      <ServiceCard light title="Wer entscheidet?" body="Mitglieder des Staatsrates und ihre Geschäftsbereiche." href={`${getGovernmentUrl()}#wer`} icon="government" />
+      <ServiceCard light title="Karriere" body="Einblicke in die Arbeit, Stellenangebote und Bewerbungsfristen." href={getCareerUrl()} icon="government" />
+      <ServiceCard light title="Publikationen" body="Verkündungen, Presseformate und zentrale Veröffentlichungen." href={getPublicationsUrl()} icon="press" />
+      <ServiceCard light title="Hilfe und FAQ" body="Antworten zur Nutzung des Portals, zu Downloads und Kontaktwegen." href={getFaqUrl()} icon="topics" />
     </div>
   </section>
 

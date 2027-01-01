@@ -1,0 +1,53 @@
+<script>
+  const precision = matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  for (const card of document.querySelectorAll<HTMLElement>('[data-card-light]')) {
+    card.addEventListener('pointerenter', event => {
+      if (!precision.matches || event.pointerType === 'touch') return;
+      const active = new AbortController();
+      const options = { signal: active.signal };
+      let bounds = card.getBoundingClientRect();
+      let frame = 0;
+      let point = event;
+      function paint() {
+        frame = 0;
+        card.style.setProperty('--light', `${point.clientX - bounds.left}px ${point.clientY - bounds.top}px`);
+      }
+      function stop() {
+        active.abort();
+        cancelAnimationFrame(frame);
+        card.style.removeProperty('--light');
+      }
+      paint();
+      card.addEventListener('pointermove', next => {
+        point = next;
+        if (!frame) frame = requestAnimationFrame(paint);
+      }, options);
+      card.addEventListener('pointerleave', stop, options);
+      card.addEventListener('pointercancel', stop, options);
+      precision.addEventListener('change', stop, options);
+      window.addEventListener('scroll', () => { bounds = card.getBoundingClientRect(); }, options);
+      window.addEventListener('resize', stop, options);
+    });
+  }
+</script>
+<style>
+  :global([data-card-light]) { position: relative; }
+  :global([data-card-light]:is(:focus-visible, :has(:focus-visible))) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  :global([data-card-light]:active) { background: var(--color-info-blue); }
+  @media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :global([data-card-light]:hover)::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 3px;
+      pointer-events: none;
+      background: radial-gradient(8rem circle at var(--light, -10rem -10rem), #5696bf, #5696bf00);
+      mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+      mask-composite: exclude;
+    }
+  }
+</style>

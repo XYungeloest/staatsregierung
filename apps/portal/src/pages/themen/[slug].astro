@@ -12,6 +12,7 @@ import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/portal/FaqAccordion.astro';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
+import '../../scripts/dossier.css';
 import SectionNavigation from '../../components/portal/SectionNavigation.astro';
 import TopicLegalSources from '../../components/portal/TopicLegalSources.astro';
 import { campaign, campaignPath, campaignSummary } from '../../lib/fresswuerfel/config.ts';
@@ -159,7 +160,9 @@ const dossierLinks = [
         ? [{ label: 'Hilfe für Selbständige bei Krankheit', href: '#auswirkungen', primary: true }] : []} />}
 
     {agreement && agreementPhase && <SolidarityOverview phase={agreementPhase} {agreement} entries={funding} date={PORTAL_REFERENCE_DATE} />}
+    <div class:list={[pageType === 'dossier' && 'dossier-layout']}>
     {pageType === 'dossier' && <SectionNavigation collapsible label="In diesem Dossier" variant="topics" items={dossierLinks} />}
+    <div>
     {modules.map((module) => <TopicModule {module} referenceDate={PORTAL_REFERENCE_DATE}
       hasLegalGroup={module.type !== 'funding' && legalReferences.some((entry) => entry.group === module.id)}>
       <Fragment slot="before-items">
@@ -302,6 +305,8 @@ const dossierLinks = [
       <a href={applications.holdings.href}>Öffentliche Beteiligungen im Verzeichnis</a>
     </nav>}
     </Background>
+    </div>
+    </div>
     </div>
   </BaseLayout>
 ) : (

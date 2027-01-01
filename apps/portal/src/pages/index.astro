@@ -9,6 +9,7 @@ import { creditsUrl, creditId, photoInfo } from '../lib/photos.ts';
 import { selectHomeNotices } from '../lib/home-notices.ts';
 import { activeSolidarity } from '../lib/solidarity.ts';
 import ImportantNoticeBand from '../components/portal/ImportantNoticeBand.astro';
+import CardLight from '../components/portal/CardLight.astro';
 import PortalAccessCard from '../components/portal/PortalAccessCard.astro';
 import PortalIcon from '@ostrecht/shared/components/portal/PortalIcon.astro';
 import ResponsivePicture from '@ostrecht/shared/components/portal/ResponsivePicture.astro';
@@ -151,6 +152,7 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
           <h2 id="home-access-title">Häufige Anliegen</h2>
         </header>
         <div class="portal-access-grid" style={`--access-count: ${getBalancedColumnCount(portalAccesses.length)}`}>
+          <CardLight />
           {portalAccesses.map((access) => <PortalAccessCard {...access} />)}
         </div>
       </div>
