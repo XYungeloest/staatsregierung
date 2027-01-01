@@ -48,6 +48,7 @@ export interface DuplicateFinding {
 export interface StylesheetMetrics {
   files: string[];
   breakpoints: string[];
+  containerBreakpoints: string[];
   hexInBorderBackground: Finding[];
   rawRem: Finding[];
   duplicateProperties: DuplicateFinding[];
@@ -113,7 +114,13 @@ function selectorLabel(rule: Rule): string {
 export function measureStylesheets(directory = STYLES_DIR): StylesheetMetrics {
   const files = readdirSync(directory).filter((name) => name.endsWith('.css')).sort();
   const roots = files.map((file) => ({ file, root: postcss.parse(readFileSync(`${directory}${file}`, 'utf8'), { from: file }) as Root }));
+  return measureRules(roots);
+}
+
+function measureRules(roots: Array<{ file: string; root: Root }>): StylesheetMetrics {
+  const files = roots.map(({ file }) => file);
   const breakpoints = new Set<string>();
+  const containerBreakpoints = new Set<string>();
   const hexInBorderBackground: Finding[] = [];
   const rawRem: Finding[] = [];
   const outlineFontSizes: Finding[] = [];
@@ -122,9 +129,10 @@ export function measureStylesheets(directory = STYLES_DIR): StylesheetMetrics {
   const bySelectorAndFile = new Map<string, Map<string, Set<string>>>();
 
   for (const { file, root } of roots) {
-    root.walkAtRules('media', (atRule) => {
-      for (const match of atRule.params.matchAll(/max-width\s*:\s*([^\s)]+)/gu)) breakpoints.add(match[1]);
-      for (const match of atRule.params.matchAll(/width\s*<=\s*([^\s)]+)/gu)) breakpoints.add(match[1]);
+    root.walkAtRules(/^(media|container)$/u, (atRule) => {
+      const widths = atRule.name === 'media' ? breakpoints : containerBreakpoints;
+      for (const match of atRule.params.matchAll(/max-width\s*:\s*([^\s)]+)/gu)) widths.add(match[1]);
+      for (const match of atRule.params.matchAll(/width\s*<=\s*([^\s)]+)/gu)) widths.add(match[1]);
     });
     root.walkDecls((decl) => {
       const rule = decl.parent;
@@ -138,7 +146,15 @@ export function measureStylesheets(directory = STYLES_DIR): StylesheetMetrics {
       }
       if (!rule || rule.type !== 'rule' || decl.prop.startsWith('--') || insideAtRule(decl, ['media', 'keyframes'])) return;
       const value = `${decl.value.replace(/\s+/gu, ' ').trim()}${decl.important ? ' !important' : ''}`;
-      for (const single of (rule as Rule).selectors.map((entry) => entry.replace(/\s+/gu, ' ').trim())) {
+      // Eine Containerstufe ist ein eigener Geltungsbereich. Auch gleichlautende
+      // Stufen in getrennten Dateien müssen dieselben Konflikte wie Grundregeln melden.
+      const conditions: string[] = [];
+      for (let parent = rule.parent; parent?.type === 'atrule'; parent = parent.parent) {
+        if (parent.name === 'container') conditions.unshift(parent.params.replace(/\s+/gu, ' ').replace(/\s*:\s*/gu, ':'));
+      }
+      const scope = conditions.map(condition => `@container ${condition} `).join('');
+      for (const entry of (rule as Rule).selectors) {
+        const single = scope + entry.replace(/\s+/gu, ' ').trim();
         const props = bySelector.get(single) ?? new Map<string, Map<string, string[]>>();
         const values = props.get(decl.prop) ?? new Map<string, string[]>();
         values.set(value, [...(values.get(value) ?? []), `${file}:${finding.line}`]);
@@ -164,6 +180,7 @@ export function measureStylesheets(directory = STYLES_DIR): StylesheetMetrics {
   return {
     files,
     breakpoints: [...breakpoints].sort((a, b) => parseFloat(a) - parseFloat(b)),
+    containerBreakpoints: [...containerBreakpoints],
     hexInBorderBackground,
     rawRem,
     duplicateProperties,
@@ -222,7 +239,8 @@ const RECHT_LIMITS = {
 const rechtMetrics = measureStylesheets(RECHT_STYLES_DIR);
 
 test('Stilwächter OstRecht: nur die geplanten Stufen als max-width-Grenzen', () => {
-  const unplanned = rechtMetrics.breakpoints.filter((entry) => !RECHT_LIMITS.breakpoints.includes(entry));
+  const unplanned = [...rechtMetrics.breakpoints, ...rechtMetrics.containerBreakpoints]
+    .filter((entry) => !RECHT_LIMITS.breakpoints.includes(entry));
   assert.deepEqual(unplanned, [], `Ungeplante Stufen: ${unplanned.join(', ')}. Neue Stufen brauchen einen Platz in tokens.css und DESIGN.md (Responsives Verhalten).`);
 });
 
@@ -233,6 +251,22 @@ test('Stilwächter OstRecht: Hexfarben in border*- und background*-Deklarationen
 
 test('Stilwächter OstRecht: keine wachsende Zahl roher rem-Werte in Abstands- und Schriftgrößen-Deklarationen', () => {
   assert.ok(rechtMetrics.rawRem.length <= RECHT_LIMITS.rawRem, `Gemessen ${rechtMetrics.rawRem.length}, erlaubt ${RECHT_LIMITS.rawRem}. Abstände kommen aus var(--space-*), Schriftgrößen aus var(--fs-*):\n${describeFindings(rechtMetrics.rawRem)}`);
+});
+
+test('Stilwächter trennt Containerstufen und erkennt Konflikte innerhalb derselben Stufe', () => {
+  const example = measureRules([
+    { file: 'a.css', root: postcss.parse(`
+      .liste { display: grid }
+      @container spalte (max-width: 60rem) { .liste { display: flex } }
+      @container spalte (max-width: 40rem) { .liste { display: block } }
+    `) },
+    { file: 'b.css', root: postcss.parse(`
+      @container spalte (max-width:60rem) { .liste { display: block } }
+    `) },
+  ]);
+  assert.deepEqual(example.containerBreakpoints, ['60rem', '40rem']);
+  assert.equal(example.duplicateProperties.length, 1);
+  assert.deepEqual(example.duplicateProperties[0].values, ['flex', 'block']);
 });
 
 test('Stilwächter OstRecht: kein Selektor setzt dieselbe Eigenschaft zweimal mit unterschiedlichem Wert', () => {
