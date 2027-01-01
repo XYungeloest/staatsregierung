@@ -1,4 +1,4 @@
-import editorial from '../../config/editorial.json' with { type: 'json' };
+import editorial from '@ostrecht/shared/config/editorial.json' with { type: 'json' };
 
 export class PortalContentValidationError extends Error {
   constructor(message: string) {
