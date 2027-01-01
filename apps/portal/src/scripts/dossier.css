@@ -35,6 +35,11 @@
     scrollbar-width: thin;
     border-radius: var(--radius-md);
   }
-  .dossier-layout > div { min-width: 0; }
+  .dossier-layout > div { min-width: 0; overflow-wrap: anywhere; container-type: inline-size; }
+  @container (max-width: 44rem) {
+    .dossier-layout :is(.topic-module__header, .topic-data-grid, .topic-question-grid, .topic-legal-grid, .topic-relations-grid) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .dossier-layout .section-muted { margin-inline: 0; grid-template-columns: minmax(0, 1fr); }
 }

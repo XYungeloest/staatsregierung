@@ -134,7 +134,7 @@
 /* Arbeitsbereich: Übersicht · Text · Seitenspalte */
 .norm-workspace {
   display: grid;
-  grid-template-columns: var(--col-outline) minmax(0, 1fr) var(--col-aside);
+  grid-template-columns: min(24%, var(--col-outline)) minmax(0, 1fr) min(24%, var(--col-aside));
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--page-gutter);
@@ -426,8 +426,10 @@
 
 .norm-unit__tools {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  align-items: baseline;
+  align-items: center;
+  max-width: 100%;
   margin-left: auto;
   font-family: var(--font-sans);
   font-size: var(--fs-caption);
@@ -461,7 +463,6 @@
   text-align: right;
   color: var(--text-secondary);
 }
-.norm-unit__tools { max-width: 100%; align-items: center; }
 @media (max-width: 47.99rem) {
   .norm-unit__feedback { order: 1; text-align: left; }
 }
@@ -469,24 +470,23 @@
 .norm-tools-help { display: none; }
 @media screen and (any-pointer: coarse) {
   .norm-tools-help { display: block; font-size: var(--fs-caption); }
-  .norm-tools-help summary { color: var(--text-link); cursor: pointer; padding-block: .65rem; }
+  .norm-tools-help summary { color: var(--text-link); cursor: pointer; padding-block: var(--space-3); }
   .norm-unit__tools :is(a, button) { display: inline-grid; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
 }
 .unit-hint {
   position: fixed;
   z-index: 80;
   max-width: min(22rem, calc(100vw - 1rem));
-  padding-block: .35rem;
+  padding-block: var(--space-2);
   font: normal var(--fs-caption)/1.4 var(--font-sans);
   overflow-wrap: anywhere;
 }
 .unit-hint > span {
   display: block;
-  padding: .45rem .7rem;
-  background: var(--surface-band);
-  color: white;
-  border-radius: .2rem;
-  border: 1px solid transparent;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-selected);
+  color: var(--text-strong);
+  border: var(--line) solid var(--border-strong);
 }
 @media print { .unit-hint { display: none; } }
 
@@ -698,6 +698,7 @@ a.norm-abs__addr:hover {
 
 /* Seitenspalte */
 .norm-aside {
+  overflow-wrap: anywhere;
   border-left: var(--line) solid var(--border-default);
   font-size: var(--fs-meta);
   display: flex;
