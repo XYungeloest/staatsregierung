@@ -14,7 +14,7 @@ import { fixtureRoleSlugs, isSyntheticFixture, readFixtureManifest } from '../sc
 import { buildFixtureManifest, FIXTURE_REFERENCE_DATE, FIXTURE_ROLES, FIXTURE_SEARCH, fixtureCorpus } from './helpers/fixture-corpus.ts';
 
 /**
- * Das D1-Testfixture der Browser-, Barrierefreiheits- und Screenshot-Tests ist die Ausgabe des
+ * Das D1-Testfixture der Browser-, Barrierefreiheits- und Layouttests ist die Ausgabe des
  * Builders tests/helpers/fixture-corpus.ts; data/recht/runtime-fixture.json ist sein committetes
  * Manifest. Dieser Test hält beide gleich und prüft laufzeitunabhängig, dass der Bestand jede
  * Rolle erfüllt, auf die sich die Specs verlassen – fehlt eine Rolle, wird das Fixture ergänzt,

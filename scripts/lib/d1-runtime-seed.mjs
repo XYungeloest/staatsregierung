@@ -23,7 +23,7 @@ import { expectedFixtureNormCount, isSyntheticFixture, loadFixtureCorpus, readFi
  *
  * Testfixture: ein synthetisches Manifest (data/recht/runtime-fixture.json, source "synthetic")
  * projiziert die Ausgabe des Builders tests/helpers/fixture-corpus.ts (scripts/lib/runtime-fixture.mjs)
- * statt content/ – Browser-, Barrierefreiheits- und Screenshot-Tests sehen einen kleinen
+ * statt content/ – Browser-, Barrierefreiheits- und Layouttests sehen einen kleinen
  * deterministischen Bestand, den redaktionelle Änderungen nicht bewegen. Eine Slug-Liste
  * ({ "slugs": [...] }) projiziert weiterhin reale Normen aus content/normen (Staging-Sonderfall).
  *

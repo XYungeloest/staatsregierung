@@ -139,8 +139,8 @@ Konflikte gehört nicht in Audit-, Gap- oder Statusdokumente.
 ## Generierung und Validierung
 
 ```sh
-npm run knowledge:check
 npm run knowledge:build
+npm run knowledge:check
 ```
 
 `knowledge:build` erzeugt deterministisch:
@@ -211,9 +211,9 @@ und bietet die oben genannten Werkzeuge an.
 4. Bei politischen Zukunftsvorhaben `agenda.json` gegen den geltenden Rechtsbestand abgleichen und nur tatsächlich offene Folgeziele fortschreiben.
 5. Timeline-Ereignis ergänzen, wenn das Ereignis selbst dauerhaft relevant ist.
 6. Offene Frage schließen oder aktualisieren; gelöste Fragen nicht als erledigte Einträge behalten.
-7. `npm run knowledge:check` ausführen.
-8. `npm run knowledge:build` ausführen.
-9. Bestehende Content-, TypeScript- und Buildprüfungen ausführen.
+7. `npm run knowledge:build` erzeugt die Ableitungen und prüft das Modell vor und nach dem Schreiben.
+8. Den Diff kontrollieren und `npm run knowledge:check` oder bei gemeinsamer Inhaltsprüfung `npm run content:check` ausführen.
+9. Weitere Prüfungen nach [Änderungswirkung](../docs/DEPLOYMENT_RUNBOOK.md#änderungsscope) auswählen. Reine Hubänderungen brauchen keinen Website-Build.
 
 ## Quellenpflicht
 

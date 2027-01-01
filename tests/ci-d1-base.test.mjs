@@ -43,6 +43,17 @@ test('Teilzustände, unbekannte Vorfahren und unsichere Code-Abschlüsse geben k
   }
 });
 
+test('Bei Schemadiffs zählt nur die abgeschlossene Zielprojektion, nie ein passender Vorgänger', async () => {
+  const match = { scope: 'full', fingerprint: live, closureUncertain: false };
+  const check = (identity, state = stored) => findDeployedBase({ stored: state, commits, target, requireCurrent: true,
+    identify: async (ref) => ref === target ? identity : match });
+  assert.equal(await check(match), target);
+  for (const drift of [{ fingerprint: '0'.repeat(64) }, { closureUncertain: true }, { scope: 'fixture' }]) {
+    await assert.rejects(check({ ...match, ...drift }), /Zielprojektion/u);
+  }
+  await assert.rejects(check(match, { ...stored, sync_state: 'in-progress' }), /abgeschlossene Vollprojektion/u);
+});
+
 test('Eine weit zurückliegende Identität wird nicht automatisch gewählt', async () => {
   const history = Array.from({ length: 35 }, (_, i) => (i + 1).toString(16).padStart(40, '0'));
   const seen = [];

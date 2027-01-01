@@ -134,8 +134,7 @@ Die Serife trägt das Dokument, Jost die Oberfläche – nicht „Serife für Ü
   20 px), H3 in `.r-h3` (17 px). Die Stufe steht als Klasse am Element; ein Abschnittskopf
   (`.r-section-head`) setzt keine eigene Größe dagegen. Die drei Abschnitts-H2 der Startseite
   (Sachgebiete, Änderungsdienst, Neueste amtliche Veröffentlichungen) tragen `.r-h2 .r-h2--sub`,
-  die Spaltenrubriken des Änderungsdiensts `.r-h3`; `tests/visual.spec.ts` misst, dass alle
-  sichtbaren H2 der Startseite dieselbe Schriftgröße haben.
+  die Spaltenrubriken des Änderungsdiensts `.r-h3`. Die sichtbaren H2 haben dieselbe Schriftgröße.
 
 ### Skalen
 
@@ -158,8 +157,7 @@ Drei skalierende Zwischenrollen ersetzen die früheren freien `clamp()`-Schriftg
 Stylesheets: `--text-band` für die Überschrift eines Startseiten- oder Modulbandes,
 `--text-card-title` für den hervorgehobenen Kartentitel, `--text-metric` für die Kennzahl eines
 Kopfbereichs. Außerhalb der Wortmarke von OstRecht bildet keine Datei mehr eine eigene
-Schriftgröße; `tests/visual.spec.ts` misst je Seitenfamilie die kleinste Fließtextgröße
-(mindestens 14,5 px) und das Lesemaß.
+Schriftgröße. Fließtext braucht mindestens 14,5 px und ein gut lesbares Zeilenmaß.
 
 Zeilenhöhen ausschließlich aus vier Tokens: `--lh-display` 1,12 (Titel), `--lh-heading` 1,28
 (Überschriften), `--lh-compact` 1,45 (Etiketten, Menü- und Bedienzeilen), `--lh-body` 1,65
@@ -300,8 +298,7 @@ Vorgabe, die bei 200 % Textvergrößerung bricht, bestraft Barrierefreiheit. Es 
 eine Datenansicht gibt höchstens eine Datenseite auf einmal aus (`DEFAULT_PORTAL_PAGE_SIZE`,
 gemeinsame `DataPagination`), Sammelblöcke ebenso; Aufklappbereiche stehen beim Seitenaufruf
 geschlossen; jeder Abschnitt ist über die Abschnittsnavigation in einem Schritt erreichbar, deren
-Sprungziele im ersten Bildschirm stehen. Diese Aussagen sind messbar und stehen als Messungen in
-`tests/visual.spec.ts`.
+Sprungziele im ersten Bildschirm stehen. Prüfe den Tabellensprung und das Blättern auch mobil.
 
 ## Farbrollen
 
@@ -514,7 +511,7 @@ Text; sichtbar ist nur das Absatzzeichen „(1)“, das Gliederungszeichen der E
 Überschrift darüber und bleibt im zugänglichen Namen und im Anker („§ 12 (1)“). Das Lesemaß
 `--measure-legal` (66ch) gilt für den Textkörper rechts der Adressspalte: `.norm-body` ist
 Maß plus Adressspalte plus Lücke breit, sodass reiner Absatztext bei 1440 px rund 70 Zeichen je
-Zeile trägt (mindestens 560 px, gemessen in `tests/visual.spec.ts`) und innerhalb der 690 px
+Zeile trägt (mindestens 560 px) und innerhalb der 690 px
 breiten Textspalte bleibt – Raster 260/690/250 und Seitenbreite 80 rem bleiben. Je Einheit stehen in der Kopfzeile die Textlinks
 „Link“ (kopiert die Adresse der Stelle) und „Drucken“ (Einzeldruck). Paragraphen, Artikel und
 Anlagen tragen sprechende, deterministische Anker; alte Anker bleiben unsichtbare Sprungziele.
@@ -682,14 +679,13 @@ Zweierzeilen unter Suchfeld und Schaltfläche: Suchbereich neben Sortierung, dar
 Filter · Erweiterte Suche“ neben „Eingrenzen“; ein geöffneter Bereich nimmt die volle Breite
 darunter, ohne JavaScript bleiben beide gewöhnliche Aufklappbereiche. Die Hüllen der Anfrage
 werden dafür durchsichtig (`display: contents`), die Quelltextfolge bleibt; der erste Treffer
-beginnt bei 390 px spätestens bei 460 px (Messung in `tests/visual.spec.ts`). Treffertitel sind Links in Staatsblau (`--text-link`),
-der Auszug steht in `--fs-ui` unter dem Titel; ein Langtitel, der nur Überschrift plus
+beginnt bei 390 px spätestens bei 460 px. Treffertitel sind Links in Staatsblau (`--text-link`).
+Der Auszug steht in `--fs-ui` unter dem Titel; ein Langtitel, der nur Überschrift plus
 Klammer-Abkürzung wiederholt, entfällt (`getNormTitleBlock`). Ein Treffer ist ein Eintrag mit Linien, keine Karte: Kurztitel
 mit Kennung (Abkürzung · Normtyp), Langtitel darunter, eine Metazeile aus Statusmarke,
 Fassungsangabe, Fundstelle und Rechtsherkunft in Worten, dann der Auszug (bis 220 Zeichen) mit der
 Trefferstelle als Etikett und die Wege „Fassungen und Änderungen“ sowie weitere passende
-Fassungen. Ein Treffer bleibt bei 390 Pixeln Breite unter 300 Pixeln hoch (Messung in
-`tests/visual.spec.ts`).
+Fassungen. Ein Treffer bleibt bei 390 Pixeln Breite unter 300 Pixeln hoch.
 
 Die Trefferliste ist seitenweise: die Überschrift nennt die vollständige Trefferzahl und die
 Sortierung („N Treffer. Sortiert nach …“), der Knopf „Weitere Treffer laden“ nennt den Rest. Die
@@ -861,8 +857,7 @@ der Vorhaben blättert zu 25 Zeilen.
 der redaktionelle Stand einer Portalseite, **Datenstand** der Stand eines Datenbestands,
 **Ausgangsstichtag** der Beginn einer Zeitreihe, **Stichtag** der Bezugstag einer Erhebung. Der
 **Rechtsstand** des Rechtsportals steht in `lawSiteConfig.vocabulary` und bezeichnet ein Datum der
-Rechtslage; er wird bewusst nicht mit „Stand“ gleichgesetzt. Wörter, die dieselbe Sache anders
-benennen — „Fachstand“, „Sachstand“, „Bearbeitungsstand“ —, prüft `tests/visual.spec.ts` weg.
+Rechtslage. Vermeide gleichbedeutende Varianten wie „Fachstand“, „Sachstand“ und „Bearbeitungsstand“.
 
 ### Portalsuche und Portalinventar
 
@@ -948,22 +943,13 @@ gleichermaßen verfügbar. Gedruckt werden die Fachinformationen ohne die Bedien
 
 ## Qualitätssicherung
 
-Die visuellen Baselines (`tests/visual.spec.ts`) prüfen zentrale Seiten und Module gegen das
-Testfixture des Rechtsbestands (`data/recht/runtime-fixture.json`) in zwei Stufen: die kritische
-Auswahl (`npm run test:visual:critical`, Desktop und Mobil, Tablet nur bei eigenem Breakpoint) in
-Pull Requests und die breite Inventur (`npm run test:visual:extended`, 1440, 768 und 390 px) auf
-`main`, wöchentlich und manuell. Kanonische Plattform ist Linux: versioniert sind nur
-`-linux`-Baselines aus dem festen Playwright-Container; unter macOS laufen die Tests funktional
-ohne Pixelvergleich. Baselines werden nur nach Sichtprüfung übernommen und mit einem Vorgang
-erneuert – `npm run test:visual:update:linux -- --site law` (Docker) oder Workflow
-„Screenshot-Baselines erneuern“ plus `npm run test:visual:baselines:apply -- --run <Lauf-ID>`
-(`docs/DEPLOYMENT_RUNBOOK.md`, Abschnitt Screenshot-Suite). Sie sind kein Deployment-Gate. `tests/accessibility.spec.ts` prüft alle repräsentativen Seiten mit Axe und den
-Fokusindikator gegen seine Bezugsfläche; `tests/browser-smoke.spec.ts` prüft Verzeichnisse,
-Suche, Normseiten und Kopfstufen funktional; `npm run docs:check` hält die Dokumente konsistent.
-Zwei Messtests in `tests/visual.spec.ts` prüfen den Normarbeitsbereich in Zahlen statt in Bildern:
-bei 1280 px stehen Inhaltsübersicht, Text und Seitenspalte in drei Spalten, bei 1152 px Text und
-Seitenspalte in zwei; auf den Mobilbreiten ist der Normkopf höchstens 320 px hoch und der
-Vorschriftentext beginnt spätestens bei 700 px.
+Beurteile die betroffenen Ansichten mit geladenen Schriften, auf dem Desktop und einem schmalen
+Bildschirm. Öffne Menüs, Dialoge und Filter, prüfe Tastaturfokus, Zoom und lange Bezeichnungen.
+Vergleiche bei Bedarf lokale Aufnahmen vor und nach der Änderung. Maßgeblich sind Lesbarkeit
+und Bedienbarkeit. `tests/layout.spec.ts` prüft die freie Startseitensuche, zugängliche Tabellen
+und Seitenüberlauf. Browserfälle prüfen Sprungziele und Normwerkzeuge unter dem festen Kopf.
+`tests/accessibility.spec.ts` ergänzt die Kontrolle um axe, Fokus und Klickflächen.
+Die [lokale Prüfschleife](docs/DEPLOYMENT_RUNBOOK.md) beschreibt Auswahl und Bedienung.
 
 ## Was vermieden wird
 

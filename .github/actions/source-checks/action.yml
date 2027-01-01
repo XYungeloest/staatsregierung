@@ -10,6 +10,8 @@ runs:
     - name: Dokumentation, Inhalte, Wissenshub, Typen und Tests
       shell: bash
       env:
+        EDITORIAL: ${{ fromJSON(inputs.scope).editorial_only }}
+        CHANGED_LAW: ${{ fromJSON(inputs.scope).changed_law }}
         CONTENT: ${{ fromJSON(inputs.scope).run_content_check }}
         KNOWLEDGE: ${{ fromJSON(inputs.scope).run_knowledge_check }}
         PORTAL: ${{ fromJSON(inputs.scope).check_portal }}
@@ -21,14 +23,22 @@ runs:
         node scripts/check-docs.mjs
         if [[ "$KNOWLEDGE" == true ]]; then
           npm run knowledge:build
-          git diff --exit-code -- knowledge/generated content/regierung/beteiligungsinventar.json
-          EXTRA=$(git ls-files --others --exclude-standard -- knowledge/generated content/regierung/beteiligungsinventar.json)
+          GENERATED=(knowledge/generated knowledge/AGENDA.md knowledge/VOLLZUGSAUFTRAEGE.md content/regierung/beteiligungsinventar.json)
+          git diff --exit-code -- "${GENERATED[@]}"
+          EXTRA=$(git ls-files --others --exclude-standard -- "${GENERATED[@]}")
           if [[ -n "$EXTRA" ]]; then printf 'Generierte Dateien fehlen im Commit:\n%s\n' "$EXTRA"; exit 1; fi
         fi
-        if [[ "$CONTENT" == true ]]; then
+        if [[ "$EDITORIAL" == true ]]; then
+          npm run content:portal
+        elif [[ "$CONTENT" == true ]]; then
           npm run content:check
-        elif [[ "$KNOWLEDGE" == true ]]; then
+          npm run norms:publications:pdf-sync
+        fi
+        if [[ "$KNOWLEDGE" == true && ( "$CONTENT" != true || "$EDITORIAL" == true ) ]]; then
           npm run knowledge:check
+        fi
+        if [[ -n "$CHANGED_LAW" ]]; then
+          node --experimental-strip-types scripts/check-changed-law.mjs
         fi
         if [[ "$PORTAL" == true ]]; then npm run check:portal; fi
         if [[ "$LAW" == true ]]; then npm run check:recht; fi

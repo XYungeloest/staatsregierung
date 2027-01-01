@@ -1,16 +1,7 @@
 name: OstRecht-Vollbestand-Smoke und Korpus-Audit
 
-# Wöchentlich und manuell, unabhängig vom Änderungsscope: (1) corpus_audit – die vollständigen
-# Content-Audits über den gesamten Rechtsbestand (content:check: Import-Audit, Konsolidierung,
-# Schemas, Metadaten, Ableitungen, Reststellen) und die Korpus-Tests (tests/corpus/:
-# Projektionsnachweis, Seed, Referenzindex); (2) full_corpus_smoke – Verifikation, Browser- und
-# Barrierefreiheits-Smoke gegen den gebauten OstRecht-Worker mit der vollständigen lokalen
-# D1-Projektion (alle Normen). Pull Requests laufen dieselben Audits nur bei Inhalts- und
-# Pipeline-Änderungen und die Smokes gegen das Testfixture (docs/DEPLOYMENT_RUNBOOK.md,
-# Testkategorien). Der Seed kommt aus dem Actions-Cache (Fingerabdruck aus
-# Projektionslogik, Bestand, Stichtag, Seed-Werkzeugen und Wrangler-Version); nur ohne passenden
-# Eintrag wird projiziert. `refresh_seed` erzwingt die Projektion und beweist damit den
-# Cache-Miss-Pfad. Es wird keine Cloudflare-Datenbank berührt.
+# Korpusaudit und datenabhängige Wege mit geprüftem vollständigem Seed.
+# refresh_seed prüft den Neuaufbau ohne Cache. Keine entfernte Datenbank.
 
 on:
   workflow_dispatch:
@@ -86,19 +77,12 @@ jobs:
           START=$(date +%s)
           npm run norms:runtime:d1-verify -- --local --fts-integrity
           echo "verify=$(( $(date +%s) - START ))" >> "$RUNNER_TEMP/timings.txt"
-      - name: Zentrale Seiten barrierefrei prüfen
+      - name: Datenabhängige Nutzerwege prüfen
         env:
           SITE_TARGETS: law
         run: |
           START=$(date +%s)
-          npm run test:a11y:ci
-          echo "a11y=$(( $(date +%s) - START ))" >> "$RUNNER_TEMP/timings.txt"
-      - name: Zentrale Nutzerwege in Chromium prüfen
-        env:
-          SITE_TARGETS: law
-        run: |
-          START=$(date +%s)
-          npm run test:browsers:ci
+          npm run test:browsers:corpus
           echo "browser=$(( $(date +%s) - START ))" >> "$RUNNER_TEMP/timings.txt"
       - name: Wrangler-Logs des lokalen Workers bereitstellen (nur bei Fehlern)
         if: ${{ failure() }}

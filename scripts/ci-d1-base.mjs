@@ -7,15 +7,19 @@ const HISTORY_LIMIT = 32;
 const gitSha = /^[0-9a-f]{40}$/u;
 
 /** Verwendet nur eine abgeschlossene Vollprojektion. Der schreibende Sync prüft die Basis erneut. */
-export async function findDeployedBase({ stored, commits, target, identify = projectionIdentityAtRef }) {
+export async function findDeployedBase({ stored, commits, target, requireCurrent = false, identify = projectionIdentityAtRef }) {
   if (stored.projection_scope !== FULL_SCOPE || stored.sync_state !== 'complete' || !/^[0-9a-f]{64}$/u.test(stored.projection_fingerprint)) {
     throw new Error('D1 trägt keine abgeschlossene Vollprojektion mit gültigem Fingerabdruck. D1-Release-Gate prüfen.');
   }
   if (!commits.length || !gitSha.test(target) || !commits.every((sha) => gitSha.test(sha))) throw new Error('Git-Basis oder Ziel ungültig.');
   const matches = async (ref) => {
     const identity = await identify(ref);
-    return !identity.closureUncertain && identity.scope === FULL_SCOPE && identity.fingerprint === stored.projection_fingerprint;
+    return identity.closureUncertain === false && identity.scope === FULL_SCOPE && identity.fingerprint === stored.projection_fingerprint;
   };
+  if (requireCurrent) {
+    if (await matches(target)) return target;
+    throw new Error('D1-Schema geändert. Die abgeschlossene Zielprojektion fehlt. Manuelles D1-Release-Gate vor der Freigabe durchführen.');
+  }
   if (await matches(commits[0]) || await matches(target)) return commits[0];
   for (const ancestor of commits.slice(1, HISTORY_LIMIT)) {
     if (await matches(ancestor)) return ancestor;
@@ -36,5 +40,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   execFileSync('git', ['merge-base', '--is-ancestor', base, target]);
   const commits = execFileSync('git', ['rev-list', '--first-parent', '--max-count=' + HISTORY_LIMIT, base], { encoding: 'utf8' }).trim().split('\n');
   const stored = readD1ReleaseState(JSON.parse(readFileSync(0, 'utf8')));
-  console.log(await findDeployedBase({ stored, commits, target }));
+  console.log(await findDeployedBase({ stored, commits, target, requireCurrent: process.argv.includes('--require-current') }));
 }

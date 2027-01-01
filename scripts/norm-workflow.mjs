@@ -48,24 +48,14 @@ if (write) {
   run('node', ['scripts/import-normen.mjs', '--source-dir', 'Gesetze', '--strict', ...selected], 'geschriebene Quellen strikt gegen den Parser prüfen');
 }
 
-run('npm', ['run', 'content:check'], 'Content- und Metadatenprüfung');
-run('npm', ['run', 'knowledge:check'], 'Wissenshub vor der Generierung prüfen');
 if (write) run('npm', ['run', 'knowledge:build'], 'Wissenshub generieren');
-run('npm', ['run', 'knowledge:check'], 'Wissenshub nach der Generierung prüfen');
+// content:check prüft auch den generierten Wissenshub und alle Konsolidierungen.
+run('npm', ['run', 'content:check'], 'Content-, Wissens- und Metadatenprüfung');
 
 run('npm', ['run', 'content:impact', '--', '--summary', ...files.flatMap((file) => ['--source-file', file])],
   'belegte Beziehungen und redaktionelle Prüfkandidaten der ausgewählten Ausgaben ermitteln');
 
-if (!quick) {
-  for (const [script, label] of [
-    ['test:unit', 'Unit- und Regressionstests'],
-    ['check', 'Astro- und TypeScript-Prüfung'],
-    ['build', 'beide öffentlichen Anwendungen'],
-    ['test:links:run', 'interne und domainübergreifende Links'],
-    ['test:seo:run', 'öffentliche Metadaten und SEO'],
-    ['test:browsers:ci', 'zentrale Nutzerwege in Chromium'],
-    ['test:a11y:ci', 'repräsentative Accessibility-Smoke-Tests'],
-  ]) run('npm', ['run', script], label);
-}
+// Builds und Oberflächenprüfungen folgen einmal für den gesamten Eingang nach seiner Wirkung.
+if (!quick) run('npm', ['run', 'test:parser'], 'Parser und Importpfade prüfen');
 
 console.log(`\nNormworkflow erfolgreich abgeschlossen (${write ? 'Schreibmodus' : 'Prüfmodus'}${quick ? ', verkürzte QA' : ''}).`);

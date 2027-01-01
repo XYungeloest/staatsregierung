@@ -24,7 +24,7 @@ miteinander gilt der [Verhaltenskodex](CODE_OF_CONDUCT.md). Fragen zum Projekt s
    Problem begrenzt und orientiere dich an den vorhandenen Komponenten und Datenformaten.
 3. Erstelle einen Branch oder einen Fork und öffne einen Pull Request gegen `main`.
    Beschreibe das Problem, die Änderung und die ausgeführten Prüfungen; verlinke passende Issues.
-4. Ergänze bei sichtbaren Änderungen Screenshots, möglichst auch für kleine Bildschirme.
+4. Prüfe sichtbare Änderungen lokal auf Desktop und Mobilgerät. Beschreibe die tatsächlich betrachteten Zustände im PR.
    Füge keine Zugangsdaten, personenbezogenen Einreichungen oder privaten Betriebsdaten hinzu.
 
 ## Lokal prüfen
@@ -40,8 +40,10 @@ Wähle die Prüfungen passend zur Änderung und nenne im Pull Request auch nicht
   `npx playwright install chromium` den benötigten Browser vor dem ersten Lauf. Prüfe sichtbare
   Änderungen auch in den betroffenen Ansichten. Die Testkategorien stehen im
   [Deployment-Runbook](docs/DEPLOYMENT_RUNBOOK.md).
-- Kanonische Inhalte: `npm run content:check` und die Prüfungen des jeweiligen Redaktionsworkflows.
-- Wissenshub: `npm run knowledge:check`, `npm run knowledge:build`, erneut `npm run knowledge:check`.
+- Für Portaltexte und Bilder genügen `npm run content:portal` und der betroffene Build mit Links und SEO.
+  Für Rechtsdaten und Haushalt gilt `npm run content:check` mit dem jeweiligen Fachworkflow.
+- Beim Wissenshub zuerst `npm run knowledge:build`, dann `npm run knowledge:check` oder die
+  vollständige Inhaltsprüfung ausführen.
 
 Für neue Unterlagen aus `temp-neu/` gilt der vollständige Ablauf im
 [Einpflege-Playbook](docs/EINPFLEGE_PLAYBOOK.md), für Normquellen der

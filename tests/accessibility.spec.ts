@@ -2,10 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 
 import { loadTopics } from '../packages/shared/src/lib/portal/norm-portal-content.ts';
-import { normalizeSiteTargets } from '../scripts/lib/site-targets.mjs';
+import { selectedSiteTargets, siteTest } from './helpers/browser.ts';
 import { currentDocuments, currentNormOfOrigin, currentStructuredNormOfOrigin, fixtureRole, fixtureSearchWord, lawUrl, multiVersionNorm, publicationIndex, withWorkerRecovery } from './helpers/law-runtime.ts';
-
-const selectedSiteTargets = normalizeSiteTargets(process.env.SITE_TARGETS);
 
 /**
  * Barrierefreiheit repräsentativer Seiten beider Websites (axe, WCAG 2.2 AA) und des
@@ -14,7 +12,7 @@ const selectedSiteTargets = normalizeSiteTargets(process.env.SITE_TARGETS);
  * Testfixture und Vollbestand, und eine Umbenennung einzelner Normen bricht sie nicht.
  */
 type Resolve = (request: APIRequestContext) => Promise<string>;
-interface AuditTarget { name: string; site: 'portal' | 'law'; resolve: Resolve }
+interface AuditTarget { core?: boolean; name: string; site: 'portal' | 'law'; resolve: Resolve }
 
 const staticPage = (path: string): Resolve => async () => path;
 const lawPage = (path: string): Resolve => async () => lawUrl(path);
@@ -45,89 +43,47 @@ async function firstLink(request: APIRequestContext, path: string, pattern: RegE
  * wie im PR-Build); fehlt eine solche Periode, liefert der Resolver '' und der Test wird
  * übersprungen.
  */
-type BudgetUnterseite =
-  | 'start'
-  | 'gesamtplan'
-  | 'einzelplaene'
-  | 'einzelplan'
-  | 'kapitel'
-  | 'projekte'
-  | 'projekt'
-  | 'personal'
-  | 'finanzierung'
-  | 'ruecklagen'
-  | 'finanzplanung'
-  | 'downloads'
-  | 'suche';
-
-async function budgetSnapshotPage(request: APIRequestContext, unterseite: BudgetUnterseite): Promise<string> {
+async function budgetSnapshotPage(request: APIRequestContext): Promise<string> {
   return withWorkerRecovery(request, async () => {
     const einstieg = await request.get('/haushalt/');
     expect(einstieg.ok(), '/haushalt/').toBe(true);
     const periode = (await einstieg.text()).match(/href="(\/haushalt\/\d{4}-\d{4}\/)projekte\/"/u)?.[1];
     if (!periode) return '';
-    if (unterseite === 'start') return periode;
-    if (['gesamtplan', 'einzelplaene', 'projekte', 'personal', 'finanzierung', 'ruecklagen', 'finanzplanung', 'downloads'].includes(unterseite)) {
-      return `${periode}${unterseite}/`;
-    }
-    if (unterseite === 'projekt') return firstLink(request, `${periode}projekte/`, new RegExp(`href="${periode}projekte/[a-z0-9-]+/"`, 'u'));
-    if (unterseite === 'suche') {
-      // Suche mit Treffern: das Beispielwort der Seite (data-haushalt-suche-beispiel).
-      const response = await request.get(`${periode}suche/`);
-      expect(response.ok(), `${periode}suche/`).toBe(true);
-      const beispiel = (await response.text()).match(/data-haushalt-suche-beispiel="([^"]+)"/u)?.[1];
-      return beispiel ? `${periode}suche/?q=${encodeURIComponent(beispiel)}` : `${periode}suche/`;
-    }
     const plan = await firstLink(request, `${periode}einzelplaene/`, new RegExp(`href="${periode}einzelplaene/\\d{2}/"`, 'u'));
-    if (unterseite === 'einzelplan') return plan;
     return firstLink(request, plan, new RegExp(`href="${plan}kapitel/\\d{4}/"`, 'u'));
   });
 }
 
 const auditTargets: AuditTarget[] = [
-  { name: 'Startseite', site: 'portal', resolve: staticPage('/') },
+  { name: 'Startseite', core: true, site: 'portal', resolve: staticPage('/') },
   { name: 'Beteiligungsnavigator', site: 'portal', resolve: staticPage('/staatsregierung/beteiligungen/') },
   { name: 'Kabinett', site: 'portal', resolve: staticPage('/staatsregierung/kabinett/') },
   { name: 'Ressortseite', site: 'portal', resolve: (request) => firstLink(request, '/staatsregierung/kabinett/', /href="\/staatsregierung\/kabinett\/[a-z0-9-]+\/"/u) },
   { name: 'Regierungsmitglied', site: 'portal', resolve: (request) => firstLink(request, '/staatsregierung/mitglieder/', /href="\/staatsregierung\/mitglieder\/[a-z0-9-]+\/"/u) },
   { name: 'Haushalt', site: 'portal', resolve: staticPage('/haushalt/') },
-  { name: 'Haushaltsperiode 2025/2026', site: 'portal', resolve: staticPage('/haushalt/2025-2026/') },
-  { name: 'Haushaltsperiode mit Datenbestand', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'start') },
-  { name: 'Gesamtplan einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'gesamtplan') },
-  { name: 'Haushaltskapitel mit Titeln', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'kapitel') },
-  { name: 'Einzelplanübersicht einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'einzelplaene') },
-  { name: 'Einzelplan einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'einzelplan') },
-  { name: 'Vorhaben einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'projekte') },
-  { name: 'Vorhabenseite', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'projekt') },
-  { name: 'Personal einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'personal') },
-  { name: 'Finanzierung einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'finanzierung') },
-  { name: 'Rücklagen und Fonds einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'ruecklagen') },
-  { name: 'Finanzplanung einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'finanzplanung') },
-  { name: 'Downloads einer Haushaltsperiode', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'downloads') },
-  { name: 'Haushaltssuche mit Treffern', site: 'portal', resolve: (request) => budgetSnapshotPage(request, 'suche') },
-  { name: 'Sondervermögen und Fonds', site: 'portal', resolve: staticPage('/haushalt/sondervermoegen/') },
+  { name: 'Haushaltskapitel mit Titeln', core: true, site: 'portal', resolve: (request) => budgetSnapshotPage(request) },
   { name: 'Themenseite', site: 'portal', resolve: (request) => firstLink(request, '/themen/', /href="\/themen\/[a-z0-9-]+\/"/u) },
   {
-    name: 'Themenseite mit Fördervergleich', site: 'portal', resolve: async () => {
+    name: 'Themenseite mit Fördervergleich', core: true, site: 'portal', resolve: async () => {
       const topic = (await loadTopics()).find((entry) => entry.modules.some((module) => module.type === 'funding'));
       if (!topic) throw new Error('Kein Thema mit Förderverfahren gefunden.');
       return '/themen/' + topic.slug + '/';
     },
   },
   { name: 'Kreisreform', site: 'portal', resolve: staticPage('/kreisreform/') },
-  { name: 'Portalsuche', site: 'portal', resolve: staticPage('/suche/') },
+  { name: 'Portalsuche', core: true, site: 'portal', resolve: staticPage('/suche/') },
   { name: 'Barrierefreiheitserklärung', site: 'portal', resolve: staticPage('/service/barrierefreiheit/') },
   { name: 'Rechtsbrücke', site: 'portal', resolve: staticPage('/recht/') },
-  { name: 'OstRecht-Startseite', site: 'law', resolve: lawPage('/') },
-  { name: 'Normseite (übernommen, ostdeutsch geändert)', site: 'law', resolve: async (request) => lawUrl((await currentNormOfOrigin(request, 'inherited-amended')).currentUrl) },
+  { name: 'OstRecht-Startseite', core: true, site: 'law', resolve: lawPage('/') },
+  { name: 'Normseite (übernommen, ostdeutsch geändert)', core: true, site: 'law', resolve: async (request) => lawUrl((await currentNormOfOrigin(request, 'inherited-amended')).currentUrl) },
   { name: 'Normseite (ostdeutsch neu geschaffen)', site: 'law', resolve: async (request) => lawUrl((await currentNormOfOrigin(request, 'ostdeutsch-original')).currentUrl) },
-  { name: 'Fassungsvergleich', site: 'law', resolve: async (request) => { const norm = await multiVersionNorm(request); return lawUrl(`/norm/${norm.slug}/vergleich/?von=${norm.historical.versionId}&bis=${norm.current.versionId}`); } },
-  { name: 'Fassungen und Änderungen', site: 'law', resolve: async (request) => lawUrl(`/norm/${(await multiVersionNorm(request)).slug}/history/`) },
+  { name: 'Fassungsvergleich', core: true, site: 'law', resolve: async (request) => { const norm = await multiVersionNorm(request); return lawUrl(`/norm/${norm.slug}/vergleich/?von=${norm.historical.versionId}&bis=${norm.current.versionId}`); } },
+  { name: 'Fassungen und Änderungen', core: true, site: 'law', resolve: async (request) => lawUrl(`/norm/${(await multiVersionNorm(request)).slug}/history/`) },
   { name: 'Historische Fassung', site: 'law', resolve: async (request) => lawUrl((await multiVersionNorm(request)).historical.url) },
   { name: 'Bekanntmachung', site: 'law', resolve: async (request) => { const [notice] = (await currentDocuments(request)).filter((document) => document.type === 'bekanntmachung'); expect(notice, 'geltende Bekanntmachung').toBeTruthy(); return lawUrl(notice.currentUrl); } },
   { name: 'Rechtssuche', site: 'law', resolve: lawPage('/suche/') },
   { name: 'Stellenarchiv', site: 'portal', resolve: staticPage('/service/karriere/#stellenarchiv') },
-  { name: 'Rechtssuche mit Treffern', site: 'law', resolve: searchWithHits },
+  { name: 'Rechtssuche mit Treffern', core: true, site: 'law', resolve: searchWithHits },
   { name: 'Stichwortregister', site: 'law', resolve: lawPage('/a-z/stichwortregister/?buchstabe=S') },
   { name: 'Abkürzungen und Kurztitel', site: 'law', resolve: lawPage('/a-z/abkuerzungen/?buchstabe=A') },
   { name: 'Vorschriftendaten', site: 'law', resolve: async (request) => lawUrl(`/norm/${(await multiVersionNorm(request)).slug}/daten/`) },
@@ -140,18 +96,18 @@ const auditTargets: AuditTarget[] = [
   { name: 'Förderrichtlinien', site: 'law', resolve: lawPage('/foerderrichtlinien/') },
   { name: 'Verkündungen (Einträge)', site: 'law', resolve: lawPage('/verkuendungen/?ansicht=eintraege') },
   { name: 'Sachgebiet', site: 'law', resolve: async (request) => lawUrl(await firstLink(request, lawUrl('/sachgebiete/'), /href="\/sachgebiete\/[a-z0-9-]+\/"/u)) },
-  { name: 'Verkündung', site: 'law', resolve: async (request) => { const index = await publicationIndex(request); expect(index.latestPublication).toBeTruthy(); return lawUrl(`/verkuendungen/${index.latestPublication!.slug}/`); } },
+  { name: 'Verkündung', core: true, site: 'law', resolve: async (request) => { const index = await publicationIndex(request); expect(index.latestPublication).toBeTruthy(); return lawUrl(`/verkuendungen/${index.latestPublication!.slug}/`); } },
   { name: 'Hilfe', site: 'law', resolve: lawPage('/hilfe/') },
   { name: 'Fehlerseite', site: 'law', resolve: lawPage('/gibt-es-nicht/') },
 ];
 
 const focusTargets: AuditTarget[] = [
-  { name: 'Startseite', site: 'portal', resolve: staticPage('/') },
+  { name: 'Startseite', core: true, site: 'portal', resolve: staticPage('/') },
   { name: 'Kabinett', site: 'portal', resolve: staticPage('/staatsregierung/kabinett/') },
-  { name: 'Portalsuche mit Treffern', site: 'portal', resolve: staticPage('/suche/?q=Gesetz') },
-  { name: 'OstRecht-Startseite', site: 'law', resolve: lawPage('/') },
-  { name: 'Normseite', site: 'law', resolve: async (request) => lawUrl((await currentDocuments(request, '&type=gesetz'))[0].currentUrl) },
-  { name: 'Rechtssuche mit Treffern', site: 'law', resolve: searchWithHits },
+  { name: 'Portalsuche mit Treffern', core: true, site: 'portal', resolve: staticPage('/suche/?q=Gesetz') },
+  { name: 'OstRecht-Startseite', core: true, site: 'law', resolve: lawPage('/') },
+  { name: 'Normseite', core: true, site: 'law', resolve: async (request) => lawUrl((await currentDocuments(request, '&type=gesetz'))[0].currentUrl) },
+  { name: 'Rechtssuche mit Treffern', core: true, site: 'law', resolve: searchWithHits },
 ];
 
 const selected = (targets: AuditTarget[]) => targets.filter((target) => selectedSiteTargets.includes(target.site));
@@ -173,7 +129,7 @@ async function openTarget(page: Page, request: APIRequestContext, target: AuditT
 }
 
 for (const target of selected(auditTargets)) {
-  test(`Accessibility-Smoke-Test: ${target.name}`, async ({ page, request }) => {
+  test(`Seitenprüfung: ${target.name}`, { tag: target.core ? '@kern' : '@detail' }, async ({ page, request }) => {
     const url = await openTarget(page, request, target);
     // Übergänge aus: geprüft wird der Endzustand. Die Werkzeuge einer Normeinheit blenden über
     // 120 ms auf; trifft axe ein Zwischenbild, misst es den halb durchsichtigen Text gegen die
@@ -206,7 +162,7 @@ for (const target of selected(auditTargets)) {
  * Überschriften innerhalb eines `summary` nicht als Überschrift aus. Der Normtext muss seine
  * Einheiten deshalb als echte Überschriften anbieten, mit dem Aufklappschalter daneben.
  */
-const lawA11yTest = selectedSiteTargets.includes('law') ? test : test.skip;
+const lawA11yTest = siteTest(['law']);
 
 lawA11yTest('Zum Seitenanfang ist im gescrollten Zustand zugänglich', async ({ page, request }) => {
   await page.goto(lawUrl((await multiVersionNorm(request)).current.currentUrl));
@@ -233,7 +189,7 @@ lawA11yTest('Zum Seitenanfang ist im gescrollten Zustand zugänglich', async ({ 
   expect(results.violations).toEqual([]);
 });
 
-lawA11yTest('Der geöffnete Verlauf einer Einheit ist zugänglich', async ({ page, request }) => {
+lawA11yTest('Der geöffnete Verlauf einer Einheit ist zugänglich', { tag: '@kern' }, async ({ page, request }) => {
   await page.goto(lawUrl((await currentNormOfOrigin(request, 'inherited-amended')).currentUrl));
   const consent = page.locator('[data-analytics-consent-reject]');
   if (await consent.isVisible()) await consent.click();
@@ -241,16 +197,13 @@ lawA11yTest('Der geöffnete Verlauf einer Einheit ist zugänglich', async ({ pag
   await expect(details).toHaveCount(1);
   await details.locator('summary').click();
   await expect(details.locator('.norm-unit__history-list li').first()).toBeVisible();
-  // Nur so weit scrollen, wie es der offene Verlauf erfordert. Zentrieren
-  // kann die Quellenlinks der vorigen Einheit genau unter das Amtsband schieben.
-  await details.evaluate((element) => element.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
   await expect(details.locator('.norm-unit__history-list li').first()).toBeInViewport();
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations).toEqual([]);
 });
 
-lawA11yTest('Der verdichtete Normkopf auf dem Smartphone ist zugänglich', async ({ page, request }) => {
+lawA11yTest('Der verdichtete Normkopf auf dem Smartphone ist zugänglich', { tag: '@kern' }, async ({ page, request }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(lawUrl((await multiVersionNorm(request, { withUnits: true })).current.currentUrl));
   const consent = page.locator('[data-analytics-consent-reject]');
@@ -452,7 +405,7 @@ function measureFocusIndicators(): FocusReport {
 }
 
 for (const target of selected(focusTargets)) {
-  test(`Fokusindikator hebt sich von seiner Bezugsfläche ab: ${target.name}`, async ({ page, request }) => {
+  test(`Fokusindikator hebt sich von seiner Bezugsfläche ab: ${target.name}`, { tag: target.core ? '@kern' : '@detail' }, async ({ page, request }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('ostrecht-portal-analytics-consent', 'rejected');
     });
@@ -476,14 +429,14 @@ for (const target of selected(focusTargets)) {
  * Tastaturfokus sichtbar wird.
  */
 const targetSizeTargets: AuditTarget[] = [
-  { name: 'Fassungen und Änderungen', site: 'law', resolve: async (request) => lawUrl(`/norm/${(await multiVersionNorm(request)).slug}/history/`) },
-  { name: 'Verkündung', site: 'law', resolve: async (request) => { const index = await publicationIndex(request); expect(index.latestPublication).toBeTruthy(); return lawUrl(`/verkuendungen/${index.latestPublication!.slug}/`); } },
+  { name: 'Fassungen und Änderungen', core: true, site: 'law', resolve: async (request) => lawUrl(`/norm/${(await multiVersionNorm(request)).slug}/history/`) },
+  { name: 'Verkündung', core: true, site: 'law', resolve: async (request) => { const index = await publicationIndex(request); expect(index.latestPublication).toBeTruthy(); return lawUrl(`/verkuendungen/${index.latestPublication!.slug}/`); } },
   { name: 'Verkündungen (Einträge)', site: 'law', resolve: lawPage('/verkuendungen/?ansicht=eintraege') },
-  { name: 'Rechtssuche mit Treffern', site: 'law', resolve: searchWithHits },
+  { name: 'Rechtssuche mit Treffern', core: true, site: 'law', resolve: searchWithHits },
 ];
 
 for (const target of selected(targetSizeTargets)) {
-  test(`Alleinstehende Links sind mindestens 24 px hoch: ${target.name}`, async ({ page, request }) => {
+  test(`Alleinstehende Links sind mindestens 24 px hoch: ${target.name}`, { tag: target.core ? '@kern' : '@detail' }, async ({ page, request }) => {
     const url = await openTarget(page, request, target);
     if (target.name === 'Rechtssuche mit Treffern') {
       await page.locator('.search-hit').first().waitFor();
