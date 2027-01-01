@@ -126,7 +126,6 @@ summary:focus-visible {
 .site-header__nav.site-nav {
   grid-area: nav;
   display: flex;
-  flex-wrap: wrap;
   align-items: stretch;
   justify-content: space-between;
   gap: 0 var(--space-2);
@@ -504,7 +503,7 @@ summary:focus-visible {
 
 }
 
-@container (max-width: 74rem) {
+@container (width < 84rem) {
   /* Ab hier weichen Navigation und Kopfwerkzeuge in das native Menü. Die Selektoren tragen
      dieselbe Spezifität wie die Grundregeln – deshalb braucht es hier kein `!important`. */
   .site-header__nav.site-nav,

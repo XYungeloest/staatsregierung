@@ -32,7 +32,31 @@ test('Portalsuche bewahrt den fokussierten Abschnitt beim Nachladen des Rechtsin
   });
   await page.goto('/suche/');
   await expect(page.locator('[data-portal-search-status]')).toContainText('Geben Sie einen Begriff ein');
-  await page.locator('[data-portal-search-query]').fill('Ich habe den Bus verpasst');
+  const query = page.locator('[data-portal-search-query]');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const toggle = page.locator('.search-options');
+  const actions = page.locator('[data-portal-search-form] .filter-bar__actions button');
+  for (const expanded of [false, true]) {
+    if (expanded) await toggle.press('Enter');
+    const order = [query, toggle, ...(expanded ? [page.locator('#portal-search-area'), page.locator('#portal-search-sort')] : []),
+      actions.first(), actions.last()];
+    await query.focus();
+    let top = (await query.boundingBox())!.y;
+    for (const field of order.slice(1)) {
+      await page.keyboard.press('Tab');
+      await expect(field).toBeFocused();
+      const box = await field.boundingBox();
+      expect(box!.y, 'Der Fokus springt nicht zu einer vorherigen Zeile zurück').toBeGreaterThanOrEqual(top);
+      top = box!.y;
+    }
+    for (const field of order.slice(0, -1).reverse()) {
+      await page.keyboard.press('Shift+Tab');
+      await expect(field).toBeFocused();
+    }
+  }
+  await toggle.press('Enter');
+  await expect(toggle).toBeFocused();
+  await query.fill('Ich habe den Bus verpasst');
   const first = page.locator('[aria-labelledby="search-group-portal"] h3 a').first();
   try {
     await expect(first).toHaveAttribute('href', '/themen/oepnv-und-mobilitaet/#fahrgastrechte');

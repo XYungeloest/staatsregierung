@@ -9,6 +9,8 @@ export interface SearchTarget {
   anchor: string;
   question: string;
   keywords?: string[];
+  /** Benannter Untereintrag. Kontextbegriffe allein dürfen ihn nicht auswählen. */
+  subject?: string;
   excerpt: string;
 }
 
@@ -19,6 +21,8 @@ export interface RankableEntry {
   aliases?: string[];
   /** Vollständige Bezeichnungen für den zentralen Einstieg in ein Anliegen. */
   intents?: string[];
+  /** Belegte Ergänzungen eines Anliegens, etwa die Orte einer Gebietsauswahl. */
+  intentContext?: string;
   titleNumbers?: string[];
   description: string;
   url: string;
@@ -164,7 +168,8 @@ const stopWords = new Set((
 // auch in einer gesuchten Überschrift stehen, „Kind“ oder „erster“ bleiben Sachbegriffe.
 const questionWords = new Set((
   'komme kommst kommt kommen gehore gehorst gehoren gelange gelangt gelangen erreiche erreicht erreichen ' +
-  'liegt liegen fuhrt fuhren eigentlich denn genau bitte nun zwischen worin wohin uber'
+  'liegt liegen fuhrt fuhren eigentlich denn genau bitte nun zwischen worin wohin uber ' +
+  'ab gilt gelten etwas schon bereits moglich'
 ).split(' '));
 
 export function toSearchTerms(query: string): string[] {
@@ -182,6 +187,10 @@ function wordKey(word: string): string {
     .replace(/^(?:hilfen|hilft|helf(?:e|en))$/u, 'hilfe')
     .replace(/^wechsel[nt]$/u, 'wechsel')
     .replace(/^wege$/u, 'weg')
+    .replace(/^find(?:e|en|et|est)$/u, 'finden')
+    .replace(/^jahrig(?:e|en|er|em|es)$/u, 'jahrig')
+    .replace(/^mietregeln$/u, 'mietregel')
+    .replace(/^(partnerschaft|frist)en$/u, '$1')
     .replace(/^letzt(?:e|en|er|es|em)$/u, 'letzt')
     .replace(/^verpass(?:e|t|te|ten|tem|ter|tes|en)?$/u, 'verpass')
     .replace(/^meld(?:e|et|en|ung)$/u, 'melden')
@@ -209,12 +218,14 @@ function prepare(entry: RankableEntry) {
   const names = [entry.title, ...(entry.aliases ?? [])];
   return {
     exact: names.map(nameKey),
-    intents: entry.intents?.map(nameKey),
+    intents: entry.intents?.map(words),
+    context: entry.intentContext ? new Set(words(entry.intentContext)) : undefined,
     names: names.map(words),
     description: words(entry.description),
     text: words(entry.text),
     targets: (entry.targets ?? []).map((target) => ({
       target,
+      subject: target.subject && words(target.subject),
       question: words(target.question),
       terms: words([target.question, ...(target.keywords ?? [])].join(' ')),
       direct: (target.keywords ?? []).map(words).filter((term) => term.length === 1).flat(),
@@ -237,12 +248,15 @@ function bestTarget(targets: ReturnType<typeof prepare>['targets'], keys: string
   if (!keys.length) return;
   let best: SearchTarget | undefined;
   let weight = 0;
-  for (const { target, question, terms, direct } of targets) {
+  for (const { target, subject, question, terms, direct } of targets) {
+    if (subject && !subject.every(word => keys.includes(word))) continue;
     if (keys.length === 1 && !direct.includes(keys[0])) continue;
     if (!keys.every((key) => contains(terms, key))) continue;
     // Eine zusammenhängende Frage schlägt über mehrere Stichwörter verteilte Begriffe.
     const match = 1 + keys.filter((key) => question.includes(key)).length + (hasPhrase(question, keys) ? keys.length : 0);
-    if (match > weight) {
+    // Das namentlich gesuchte Angebot geht der Sammelfrage vor.
+    const sameLevel = Boolean(subject) === Boolean(best?.subject);
+    if (sameLevel ? match > weight : Boolean(subject)) {
       best = target;
       weight = match;
     }
@@ -276,10 +290,12 @@ function scoreCandidate(entry: RankableEntry, area: SearchArea, keys: string[], 
       entry: { ...entry, url: `${entry.url}#titel-${number[1]}${number[2]}` },
     };
   }
-  const intent = Boolean(query) && index.intents?.includes(query);
+  // Bei benannten Aktionen zählen alle Sachwörter, unabhängig von Bindestrich und Reihenfolge.
+  const intent = index.intents?.some(label => label.length > 0 && label.every(word => keys.includes(word))
+    && keys.every(word => label.includes(word) || index.context?.has(word)));
   const exact = Boolean(query) && (intent || index.exact.includes(query));
   if (!keys.length && !exact) return null;
-  const target = bestTarget(index.targets, keys);
+  const target = query === index.exact[0] ? undefined : bestTarget(index.targets, keys);
   let nameHits = 0;
   let descriptionHits = 0;
   let textHits = 0;
@@ -325,6 +341,7 @@ export function rankEntries(
   // Ein später eintreffender Rechtsindex darf diese Entscheidung nicht beeinflussen.
   if (!Array.from(portalHits.values()).some((hit) => hit.precise)) {
     const core = keys.filter((key) => !questionWords.has(key)
+      && !(key === 'beantragen' && keys.includes('etwas'))
       && !(key === 'gleiche' && /\bwie\b/u.test(name))
       && !(key === 'wende' && /\bmich\b/u.test(name)));
     if (core.length && core.length < keys.length) {

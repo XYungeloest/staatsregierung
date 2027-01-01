@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
-import SectionHero from '@ostrecht/shared/components/portal/SectionHero.astro';
 import {
   getHomeUrl,
   getLawBridgeUrl,
@@ -9,7 +8,6 @@ import {
 import {
   getLawConstitutionUrl,
   getLawPortalUrl,
-  getNormUrl,
   getPublicationsUrl,
   getSearchUrl,
 } from '@ostrecht/shared/lib/norms/routes.ts';
@@ -17,12 +15,12 @@ import {
 const researchEntrances = [
   {
     title: 'OstRecht',
-    text: 'Gesetze, Verordnungen und Verwaltungsvorschriften mit ihrem dokumentierten Rechtsstand aufrufen.',
+    text: 'Vorschriften nach Sachgebiet aufrufen und Fassungen vergleichen.',
     href: getLawPortalUrl(),
   },
   {
     title: 'Verfassung',
-    text: 'Die Verfassung und verfassungsändernde Vorschriften im Rechtsportal recherchieren.',
+    text: 'Den Wortlaut der Staatsverfassung lesen.',
     href: getLawConstitutionUrl(),
   },
   {
@@ -35,7 +33,7 @@ const researchEntrances = [
 
 <BaseLayout
   title="Recht und Gesetzgebung"
-  description="Einstieg des Staatsportals in Recht, Verkündungen und politische Gesetzgebungsverfahren des Ostdeutschen Freistaates."
+  description="Vorschriften und Verkündungen des Freistaates in OstRecht finden und den geltenden Rechtsstand prüfen."
   breadcrumbs={[
     { label: 'Startseite', href: getHomeUrl() },
     { label: 'Recht und Gesetzgebung', href: getLawBridgeUrl() },
@@ -43,71 +41,45 @@ const researchEntrances = [
 >
   <Breadcrumbs items={[{ label: 'Startseite', href: getHomeUrl() }, { label: 'Recht und Gesetzgebung' }]} />
 
-  <SectionHero
-    title="Recht und Gesetzgebung"
-    lead="OstRecht ist das eigenständige Rechtsportal des Ostdeutschen Freistaates. Dort finden Sie geltende und historische Fassungen, Fundstellen und Verkündungen."
-    variant="law"
-  >
-    <div class="section-hero__actions">
-      <a class="button-link" href={getSearchUrl()}>Vorschrift suchen</a>
-      <a class="button-link button-link--secondary" href={getPublicationsUrl()}>Verkündungen ansehen</a>
-    </div>
-  </SectionHero>
-
-  <section class="section law-bridge-search" aria-labelledby="law-bridge-search-title">
-    <div class="section-header">
-      <h2 id="law-bridge-search-title">Direkt im Recht suchen</h2>
-      <p>Die Recherche wird im eigenständigen Rechtsportal geöffnet.</p>
-    </div>
-    <form class="filter-bar filter-bar--hero" action={getSearchUrl()} method="get" role="search">
+  <section class="section page-header law-bridge-search">
+    <h1 class="page-header__long-word">Recht und Gesetzgebung</h1>
+    <p class="lead">Im Rechtsportal OstRecht finden Sie Gesetze, Verordnungen und Verwaltungsvorschriften in geltenden und früheren Fassungen.</p>
+    <form class="filter-bar filter-bar--hero" action={getSearchUrl()} method="get" role="search" aria-label="OstRecht">
       <label class="search-field">
-        <span>Gesetze, Verordnungen und Verwaltungsvorschriften durchsuchen</span>
+        <span id="law-bridge-search-title">Titel, Abkürzung oder Fundstelle</span>
         <input type="search" name="q" autocomplete="off" placeholder="z. B. Verfassung, Schule, Haushalt" />
       </label>
-      <div class="filter-bar__actions">
-        <button class="button-link" type="submit">Recht durchsuchen</button>
-      </div>
+      <button class="button-link" type="submit">In OstRecht suchen</button>
     </form>
   </section>
 
-  <section class="section section-muted">
-    <div class="section-header">
-      <h2>Rechtsrecherche</h2>
-    </div>
+  <nav class="section" aria-label="Direkt zu OstRecht">
     <ul class="law-entry-list">
       {researchEntrances.map((entry) => (
         <li>
-          <h3><a href={entry.href}>{entry.title}</a></h3>
+          <h2><a href={entry.href}>{entry.title}</a></h2>
           <p>{entry.text}</p>
         </li>
       ))}
     </ul>
-  </section>
+  </nav>
 
-  <section class="section split-grid">
-    <div>
-      <div class="section-header">
-        <h2>Gesetzgebung und geltendes Recht</h2>
-      </div>
-      <p>
-        Das Staatsportal erklärt politische Vorhaben und laufende Gesetzgebungsverfahren. Ein
-        politischer Beschluss allein ist noch keine geltende Rechtsnorm. Für die rechtliche
-        Einordnung sind insbesondere Ausfertigung, Verkündung, Inkrafttreten und die jeweils
-        dokumentierte Fassung maßgeblich.
-      </p>
-      <p>
-        OstRecht stellt diese juristische Perspektive in den Mittelpunkt und verknüpft
-        Verkündungen mit den gespeicherten Normfassungen.
-      </p>
-      <p><a class="inline-link" href={getNormUrl('staatsverfassung-des-freistaates-ostdeutschland')}>Verfassung als Norm aufrufen</a></p>
+  <section class="section">
+    <div class="section-header">
+      <h2 id="law-bridge-orientation-title">Wann gilt eine Vorschrift?</h2>
     </div>
-    <aside class="info-box" aria-labelledby="law-bridge-orientation-title">
-      <h2 id="law-bridge-orientation-title">Welcher Einstieg passt?</h2>
-      <dl>
-        <div><dt>Politisches Vorhaben</dt><dd>Themen und Verfahren im Staatsportal</dd></div>
-        <div><dt>Verkündeter Rechtsakt</dt><dd>Ausgabe und Fundstelle in OstRecht</dd></div>
-        <div><dt>Geltender Wortlaut</dt><dd>Norm und Rechtsstand in OstRecht</dd></div>
-      </dl>
-    </aside>
+    <p>Ein politischer Beschluss allein setzt kein Gesetz in Kraft. Maßgeblich sind die Ausfertigung,
+      die Verkündung und der festgelegte Zeitpunkt des Inkrafttretens. Prüfen Sie in OstRecht,
+      welche Fassung an dem für Sie wichtigen Tag gilt.</p>
   </section>
 </BaseLayout>
+
+<style>
+  .page-header { border-bottom: 0; padding-bottom: 0; }
+  .filter-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .search-field, input { min-width: 0; width: 100%; }
+  input, button { min-height: 3.125rem; }
+  @container (width < 44rem) {
+    .filter-bar { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

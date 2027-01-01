@@ -210,7 +210,7 @@ Im Staatsportal stehen Wortmarke und Suche über der Bereichsnavigation. Die Hin
 kennzeichnet das Angebot als politische Simulation. „Land & Leute“, „Staatsrat & Behörden“, „Themen &
 Reformen“, „Haushalt & Daten“, „Presse & Aktuelles“ und „Service“ führen auf ihre Übersichten.
 Der getrennte, mindestens 44 × 44 px große Pfeilschalter öffnet die Unterseiten. OstRecht hat einen direkten Link zur eigenen
-Domain. Bis 74 rem bleiben die Suche und ein beschrifteter Menüknopf sichtbar. Das mobile Menü
+Domain. Im kompakten Kopf bleiben die Suche und ein beschrifteter Menüknopf sichtbar. Das mobile Menü
 bietet dieselben Bereiche, Unterseiten und zugänglichen Angebote.
 
 Die Bereichsnamen und Stammpfade stehen in `packages/shared/src/config/site.ts`. Die
@@ -265,7 +265,8 @@ zu Suche, Bereichen und Verweisen im Änderungsdienst.
   Seitenrand des Staatsportals geht von `--space-6` auf `--space-5`. Für die Normleseseite
   zählt die verfügbare Breite in der gewählten Schriftgröße. Unter 80 rem öffnet „Inhalt“
   die Gliederung als Seitenblatt. Die Registeransichten bleiben einspaltig.
-- Bis 74 rem im Staatsportal öffnet der Menüknopf die Bereiche. Unter 64 rem geht der
+- Unter 84 rem verfügbarer Breite öffnet im Staatsportal der Menüknopf die Bereiche.
+  Ab 84 rem stehen alle Hauptziele einschließlich OstRecht in einer Zeile. Unter 64 rem geht der
   Seitenrand auf `--space-4`, das Serviceband ordnet seine vier Ziele in zwei Spalten.
 - bis 60 rem (OstRecht): Suche und Bereiche weichen in das Menü „Bereiche“ des Amtsbands, dort
   bleiben sie erreichbar. Alle zweispaltigen Arbeitsbereiche mit Seitenspalte werden einspaltig:

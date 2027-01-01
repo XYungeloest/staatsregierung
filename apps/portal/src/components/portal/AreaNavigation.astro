@@ -32,15 +32,37 @@ const active = activePortalArea(current);
     menu.open = false;
     menu.querySelector<HTMLElement>(':scope > summary')?.focus();
   });
+  // Der Container entscheidet auch nach Schriftwechseln. Beim Wechsel kein
+  // offenes Menü im ausgeblendeten Kopf zurücklassen oder später wieder öffnen.
+  const wide = document.querySelector<HTMLElement>('.site-header__nav')!;
+  const compact = document.querySelector<HTMLDetailsElement>('.mobile-nav')!;
+  let menuFocus: Element | null = null;
+  let isWide = Boolean(wide.offsetWidth);
+  new ResizeObserver(() => {
+    const visible = Boolean(wide.offsetWidth);
+    if (isWide === visible) return;
+    isWide = visible;
+    const outgoing = isWide ? compact : wide;
+    for (const menu of outgoing.querySelectorAll<HTMLDetailsElement>('details[open]')) menu.open = false;
+    compact.open = false;
+    if (!menuFocus || !outgoing.contains(menuFocus)) return;
+    const area = menuFocus.closest('.area-nav-item')?.querySelector('a')?.href ?? menuFocus.closest('a')?.href;
+    const link = Array.from(wide.querySelectorAll<HTMLAnchorElement>('.area-nav-link, .area-law-link')).find(a => a.href === area);
+    const destination = isWide ? link ?? wide.querySelector('a') : compact.querySelector('summary');
+    destination?.focus();
+  }).observe(wide);
+
   for (const type of ['click', 'focusin']) {
     document.addEventListener(type, (event) => {
-      if (!(event.target instanceof Node)) return;
+      if (!(event.target instanceof Element)) return;
+      if (type === 'focusin') menuFocus = event.target;
+      else if (!event.target.closest('.area-navigation, .mobile-nav')) menuFocus = null;
       for (const menu of document.querySelectorAll<HTMLDetailsElement>(selector)) {
         // Im aufgeklappten Mobilmenü verschiebt ein frühes Schließen das Ziel
         // zwischen Drücken und Loslassen. Der Klick wechselt das Untermenü.
         if (type === 'focusin' && menu.closest('.mobile-nav')?.contains(event.target)) continue;
         if (!menu.contains(event.target) ||
-            (type === 'click' && event.target instanceof Element && event.target.closest('a[href^="#"]'))) menu.open = false;
+            (type === 'click' && event.target.closest('a[href^="#"]'))) menu.open = false;
       }
     });
   }

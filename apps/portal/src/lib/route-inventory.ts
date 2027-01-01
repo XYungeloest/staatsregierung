@@ -243,7 +243,7 @@ function staticRoutes(): StaticRoute[] {
       title: 'Recht und Gesetzgebung',
       section: 'law',
       landing: true,
-      description: 'Brücke zum Rechtsportal OstRecht mit Vorschriften, Verkündungen und Sachgebieten.',
+      description: 'Vorschriften, Verfassung und Verkündungen in OstRecht finden und Fassungen vergleichen.',
       searchText: 'Recht Gesetze Verordnungen Verwaltungsvorschriften Rechtsportal OstRecht Verkündungen Sachgebiete Rechtsvorschriften Gesetzgebung',
     },
 
@@ -303,7 +303,7 @@ function staticRoutes(): StaticRoute[] {
     },
     {
       path: housingUrl, title: housingTitle, description: housingSummary, section: 'service',
-      searchText: ['Mietpreisbremse Mietenstopp Kappungsgrenze Indexmiete Sperrfrist Erhaltungssatzung Wohnraumversorgung', ...municipalities.map(({name}) => name)].join(' '),
+      searchText: ['Mietpreisbremse Mietenstopp Kappungsgrenze Indexmiete Sperrfrist Erhaltungssatzung Wohnraumversorgung Wohnung März', ...municipalities.map(({name}) => name)].join(' '),
       lastmod: '2027-01-01',
     },
     {

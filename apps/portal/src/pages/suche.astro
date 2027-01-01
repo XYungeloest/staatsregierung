@@ -116,7 +116,7 @@ const sectionOptions = siteConfig.sections.filter((section) => section.key !== '
   .search-shell :global(.search-hit__context) { max-width: 78ch; }
   @container (max-width: 64rem) {
     .filter-bar { grid-template-columns: minmax(0,1fr); gap: .5rem; }
-    .filter-bar__actions { grid-row: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+    .filter-bar__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
     .filter-bar__actions button { width: auto; min-height: 2.875rem; padding-inline: .5rem; }
     .search-options:not([hidden]) {
       display: block;

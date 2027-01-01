@@ -2,7 +2,9 @@ import { pressIdentifiers } from '@ostrecht/shared/lib/portal/search-text.ts';
 import questions from '../../../../content/portal/themenfragen.json' with { type: 'json' };
 import { housingUrl } from './mieterschutz.ts';
 import { report, reportUrl } from './verfassungsschutzbericht.ts';
-import { getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
+import { applicationAdvice } from './funding.ts';
+import { selectHomeNotices } from './home-notices.ts';
+import { getMassgeblichePeriode, getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
 import { ladeSuchbegriffe, loadKapitel, loadTitelForKapitel } from './haushalt/snapshot.ts';
 import { loadFreitextOverlay, publicBezeichnung, formatKapitelnummer, formatTitelnummer } from './haushalt/oeffentlich.ts';
 import type { SearchTarget } from './search-ranking.ts';
@@ -40,6 +42,8 @@ import { loadLegislativeProcedures } from '@ostrecht/shared/lib/portal/legislati
 import {
   getAccessibilityUrl,
   getBudgetPageUrl,
+  getBudgetPeriodPageUrl,
+  resolvePortalPath,
   getBudgetChapterUrl,
   getContactUrl,
   getCareerUrl,
@@ -78,6 +82,7 @@ export interface PortalSearchEntry {
   targets?: SearchTarget[];
   titleNumbers?: string[];
   intents?: string[];
+  intentContext?: string;
   id: string;
   section: PortalSectionKey;
   type: string;
@@ -288,15 +293,28 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
       { type: 'ministry', typeLabel: isOffice(ministry) ? 'Büro des Staatspräsidenten' : 'Staatssekretariat' },
     );
   }
-  const [{ solidarity }, metas, publications] = await Promise.all([loadHomeContent(), loadAllNormMetas(), loadAllVerkuendungen()]);
+  const [{ solidarity, portalAccesses, importantItems }, metas, publications] = await Promise.all([loadHomeContent(), loadAllNormMetas(), loadAllVerkuendungen()]);
   // Ein allgemeines Anliegen kann auch ein Suchwort der zuständigen Stelle sein.
   const intents = new Map<string, string[]>([
-    [housingUrl, ['Miete', 'Mieterschutz', 'Mietenstopp', 'Mietpreisbremse', 'Kappungsgrenze', 'Indexmiete']],
-    [getTopicUrl('kulturpass'), ['Kulturpass']],
+    [housingUrl, ['Miete', 'Mietregeln', 'Mieterschutz', 'Mietenstopp', 'Mietpreisbremse', 'Kappungsgrenze', 'Indexmiete']],
+    [getTopicUrl('kulturpass'), ['Kulturpass', '18. Geburtstag', `Kulturpass ${referenceDate.slice(0, 4)}`]],
   ]);
   if (solidarity) intents.set(getTopicUrl(solidarity.topicSlug), ['Kuba']);
   const resolveSource = publicLegalSources(metas, publications);
   const views = topics.map((topic) => topicView(topic, topic.rechtsgrundlagen.map(resolveSource), referenceDate, solidarity));
+  // Verlinkte Fakten zu einem anderen Dossier benennen das Angebot selbst,
+  // auch wenn der danebenstehende Link bloß eine Folgehandlung beschreibt.
+  const topicPaths = new Set(views.map(view => getTopicUrl(view.briefing.slug)));
+  for (const { briefing } of views) {
+    for (const module of briefing.modules) {
+      if (module.type !== 'facts') continue;
+      for (const { label, link } of module.items) {
+        if (!link) continue;
+        const path = resolvePortalPath(link.href);
+        if (topicPaths.has(path)) intents.set(path, [...(intents.get(path) ?? []), label]);
+      }
+    }
+  }
   for (const [slug, primary] of Object.entries(questions)) {
     const topic = views.find((v) => v.briefing.slug === slug)?.briefing;
     const original = topics.find((t) => t.slug === slug);
@@ -318,7 +336,35 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
     }));
   }
 
+  // Nur die benannten Direkteinstiege und gültigen Hinweise der Startseite.
+  // Abschnittslinks ergänzen ihr eigenes Ziel, nie eine zweite Trefferkarte.
+  const currentBudget = getMassgeblichePeriode({ stichtag: referenceDate });
+  const budgetDownloads = currentBudget && getBudgetPeriodPageUrl(currentBudget.id, 'downloads');
+  const notices = selectHomeNotices(importantItems, referenceDate, government.slug);
+  for (const { title, href } of [...portalAccesses, ...notices]) {
+    if (!title) continue;
+    const [path, anchor] = resolvePortalPath(href).split('#');
+    if (path.endsWith('/downloads/') && path !== budgetDownloads) continue;
+    if (anchor) {
+      const section = targets.get(path)?.find(item => item.anchor === anchor);
+      if (section) section.keywords = [...(section.keywords ?? []), title];
+    } else {
+      intents.set(path, [...(intents.get(path) ?? []), title]);
+    }
+  }
+
   for (const { briefing: topic, funding } of views) {
+    const path = getTopicUrl(topic.slug);
+    if (funding.length) {
+      const programmes = funding.map(item => ({
+        anchor: item.anchor,
+        question: item.label,
+        subject: item.programme.shortLabel,
+        keywords: [item.programme.shortLabel, ...(intents.get(path) ?? []), 'Antrag beantragen Aufruf Frist Förderung'],
+        excerpt: applicationAdvice([item]),
+      }));
+      targets.set(path, [...(targets.get(path) ?? []), ...programmes]);
+    }
     record(
       getTopicUrl(topic.slug),
       extractPortalSearchText([
@@ -446,6 +492,7 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
         targets: targets.get(route.path),
         titleNumbers: numbers.get(route.path),
         intents: intents.get(route.path),
+        intentContext: route.path === housingUrl ? route.searchText : undefined,
         section: route.section,
         type: kind.type,
         typeLabel: kind.typeLabel,

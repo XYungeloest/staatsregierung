@@ -16,13 +16,18 @@ function showDirectory(open: boolean) {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.textContent = open ? 'Ortsverzeichnis schließen' : 'Ortsverzeichnis anzeigen';
 }
-toggle.addEventListener('click', () => showDirectory(Boolean(directory.hidden)));
-showDirectory(false);
+// Nur eine bewusste Wahl gehört zum Verlauf. Ein einzelner Ort öffnet
+// seine Begründung automatisch, ohne die nächste leere Auswahl aufzuklappen.
+toggle.addEventListener('click', () => {
+  const open = Boolean(directory.hidden);
+  history.replaceState({ ...history.state, directoryOpen: open }, '');
+  showDirectory(open);
+});
 
 const sections = new Map(Array.from(document.querySelectorAll<HTMLElement>('#regeln article'), item => [item.id, item]));
 const planning = (key: string) => ['erhaltung', 'bauland', 'eigentum'].includes(key);
 
-function render(confirm = false) {
+function render(confirm = false, directoryTarget = false) {
   const key = topic.value;
   const row = rows.get(place.value);
   const title = sections.get(key)?.querySelector('h3')?.textContent ?? 'Alle Instrumente';
@@ -36,7 +41,7 @@ function render(confirm = false) {
   panel.querySelector<HTMLElement>('[data-intro]')!.hidden = !!key;
   for (const p of panel.querySelectorAll<HTMLElement>('[data-period]')) p.hidden = p.dataset.period !== key;
   toggle.hidden = planning(key);
-  if (planning(key) || row) showDirectory(Boolean(row && !planning(key)));
+  showDirectory(!planning(key) && (directoryTarget || (history.state?.directoryOpen ?? Boolean(row))));
   for (const item of rows.values()) {
     item.hidden = planning(key) || (!!row && row !== item);
     for (const detail of item.querySelectorAll<HTMLElement>('[data-for]')) {
@@ -54,14 +59,21 @@ function render(confirm = false) {
     : key === 'kappung' ? 'Gebiete nach § 1' : `Örtliche Begründung für ${town}`;
 }
 
-function choose() {
+function choose(reset = false) {
   const url = new URL(location.href);
+  const samePlace = (url.searchParams.get('ort') ?? '') === place.value;
   url.hash = '';
   for (const [name, value] of [['thema', topic.value], ['ort', place.value]]) {
     if (value) url.searchParams.set(name, value);
     else url.searchParams.delete(name);
   }
-  if (url.href !== location.href) history.pushState(null, '', url);
+  if (url.href !== location.href) {
+    // Ein Themenwechsel ohne Ortswechsel lässt ein bewusst geöffnetes Verzeichnis stehen.
+    const keepOpen = !reset && samePlace && !planning(topic.value) && history.state?.directoryOpen;
+    history.pushState(keepOpen ? { directoryOpen: true } : null, '', url);
+  } else if (reset) {
+    history.replaceState({ ...history.state, directoryOpen: false }, '');
+  }
   render(true);
 }
 
@@ -72,17 +84,14 @@ function restore() {
   let id = params.get('ort') ?? '';
   // Ein direkt adressierter Ort oder Abschnitt hat Vorrang vor widersprechenden Filtern.
   if (sections.has(hash) && key) key = hash;
-  if (['orte', 'ortsverzeichnis', 'ortsliste'].includes(hash) && planning(key)) key = '';
-  if (rows.has(hash)) {
-    if (id) id = hash;
-    if (planning(key)) key = '';
-  }
+  const directoryTarget = rows.has(hash) || ['orte', 'ortsverzeichnis', 'ortsliste'].includes(hash);
+  if (directoryTarget && planning(key)) key = '';
+  if (rows.has(hash) && id) id = hash;
   topic.value = sections.has(key) ? key : '';
   place.value = rows.has(id) ? id : '';
-  const target = rows.get(hash) ?? sections.get(hash);
+  const target = rows.get(hash) ?? sections.get(hash) ?? (hash === directory.id ? directory : undefined);
   const reveal = target && (target.hidden || (rows.has(hash) && directory.hidden));
-  render();
-  if (rows.has(hash) || ['orte', 'ortsverzeichnis', 'ortsliste'].includes(hash)) showDirectory(true);
+  render(false, directoryTarget);
   if (reveal) {
     target.focus({ preventScroll: true });
     target.scrollIntoView();
@@ -95,7 +104,7 @@ panel.addEventListener('change', event => {
 });
 panel.querySelector('button')!.addEventListener('click', () => {
   place.value = topic.value = '';
-  choose();
+  choose(true);
 });
 window.addEventListener('popstate', () => requestAnimationFrame(restore));
 window.addEventListener('pageshow', () => requestAnimationFrame(restore));

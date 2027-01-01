@@ -302,3 +302,35 @@ test('Eine exakte Titelnummer verweist nur auf die Kapitel mit diesem Titel', ()
   }
   assert.equal(rankEntries([entry], [], '123 46').length, 0);
 });
+
+test('Aktionsnamen vertragen Wortstellung und Fragezusätze, aber keine unbekannten Zahlen oder Orte', () => {
+  const overview = { ...portalLanding, intents: ['Baupläne herunterladen', 'Bauplan für 16-Jährige', '16. Geburtstag'] };
+  const filter = { ...portalDetail, intents: ['Baugebiet'], intentContext: 'November Musterstadt Grundstück' };
+  const article = candidate('Bauplan für 16-Jährige im Vorjahr', 'nachricht', 'Baugebiet gilt ab November in Musterstadt.');
+  for (const query of ['Wie kann ich Baupläne herunterladen?', 'Herunterladen der Baupläne',
+    'Bauplan für 16 Jährige', 'Muss ich zum 16. Geburtstag etwas beantragen?']) {
+    assert.equal(rankEntries([article, overview], [], query)[0].entry.id, overview.id, query);
+  }
+  assert.equal(rankEntries([article, overview], [], article.title)[0].entry.id, article.id);
+  const hits = rankEntries([article, filter], [], 'Welches Baugebiet gilt ab November für mein Grundstück in Musterstadt?');
+  assert.equal(hits[0].entry.url, filter.url);
+  for (const query of ['Baugebiet in Fremdstadt', 'Bauplan für 19-Jährige', 'Muss ich etwas beantragen?']) {
+    assert.deepEqual(rankEntries([overview, filter], [], query), [], query);
+  }
+});
+
+test('Nur der volle Programmname führt von einer allgemeinen Auskunft zum einzelnen Angebot', () => {
+  const overview = { anchor: 'fristen', question: 'Wann kann ich die Reisehilfe für die Sommerakademie beantragen?',
+    keywords: ['Fristen Reisehilfe'], excerpt: 'Beide Programme' };
+  const grant = { anchor: 'zuschuss', question: 'Sommerakademie', subject: 'Sommerakademie',
+    keywords: ['Reisehilfe', 'Fristen', 'beantragen'], excerpt: 'Aufruf steht aus' };
+  for (const targets of [[overview, grant], [grant, overview]]) {
+    const guide = { ...portalDetail, title: 'Reisehilfe und Fristen', targets };
+    for (const query of ['Sommerakademie Reisehilfe', 'Kann ich die Reisehilfe für die Sommerakademie schon beantragen?']) {
+      const hits = rankEntries([guide], [], query);
+      assert.deepEqual(hits.map(hit => [hit.entry.url, hit.entry.description]), [[guide.url + '#zuschuss', grant.excerpt]]);
+    }
+    assert.equal(rankEntries([guide], [], 'Fristen Reisehilfe')[0].entry.url, guide.url + '#fristen');
+    assert.equal(rankEntries([guide], [], guide.title)[0].entry.url, guide.url);
+  }
+});

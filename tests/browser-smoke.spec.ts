@@ -154,12 +154,24 @@ siteTest(['portal'])('Portalsuche gruppiert nach Bereichen und lädt den Rechtsb
 
 siteTest(['portal'])('Bereichsmenüs öffnen mit Tastatur, schließen mit Escape und ordnen Sonderwege ihrem Bereich zu', { tag: '@kompatibilitaet' }, async ({ page }) => {
   await prepareFunctionalPage(page);
-  for (const width of [375, 1280]) {
+  await page.goto('/kreisreform/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [375, 1200, 1280, 1366]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/kreisreform/');
-    const mobile = width < 768;
+    const mobile = await page.locator('.mobile-nav > summary').isVisible();
+    if (width === 375) expect(mobile).toBe(true);
+    if (width === 1366) expect(mobile).toBe(false);
     if (mobile) await page.locator('.mobile-nav > summary').press('Enter');
     const nav = page.getByRole('navigation', { name: mobile ? 'Mobile Hauptnavigation' : 'Hauptnavigation', exact: true });
+    const areas = nav.locator('.area-nav-link:visible, .area-law-link:visible');
+    await expect(areas).toHaveCount(7);
+    if (!mobile) {
+      const row = await areas.evaluateAll(links => links.map(link => {
+        const { top, bottom } = link.getBoundingClientRect();
+        return { top, bottom };
+      }));
+      expect(Math.max(...row.map(r => r.top)), 'Alle Hauptziele teilen sich eine Zeile').toBeLessThan(Math.min(...row.map(r => r.bottom)));
+    }
     await expect(nav.getByRole('link', { name: 'Land & Leute', exact: true })).toHaveAttribute('aria-current', 'location');
     const trigger = nav.getByLabel('Unterseiten zu Land & Leute', { exact: true });
     await trigger.press('Enter');
@@ -175,6 +187,7 @@ siteTest(['portal'])('Bereichsmenüs öffnen mit Tastatur, schließen mit Escape
     await expect(trigger).toBeFocused();
     await expect(areaSearch).toBeHidden();
     await expect(nav.getByRole('link', { name: 'OstRecht' })).toHaveAttribute('href', new URL('/', siteUrls.law).href);
+    if (mobile) await page.keyboard.press('Escape');
   }
 });
 

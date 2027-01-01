@@ -107,6 +107,15 @@ if (root) {
   toggle.addEventListener('click', () => {
     toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
   });
+  const filters = root.querySelector<HTMLElement>('#search-filters')!;
+  // Ein am großen Bildschirm fokussiertes Feld bleibt beim Verkleinern erreichbar.
+  filters.addEventListener('focusin', () => toggle.setAttribute('aria-expanded', 'true'));
+  filters.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.offsetWidth) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
   const currentArea = () => areaSelect?.value ?? '';
   const wantsLaw = () => {
     const area = currentArea();

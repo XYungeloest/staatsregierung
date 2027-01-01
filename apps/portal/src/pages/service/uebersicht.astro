@@ -6,7 +6,10 @@ import { buildPortalRouteInventory, groupRoutesBySection } from '../../lib/route
 import { getHomeUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/index.ts';
 
 const routes = (await buildPortalRouteInventory()).filter((route) => route.overview);
-const groups = groupRoutesBySection(routes);
+const groups = groupRoutesBySection(routes).map(group => ({
+  ...group,
+  routes: group.routes.filter(route => route.path !== group.path),
+}));
 ---
 
 <BaseLayout
@@ -38,17 +41,24 @@ const groups = groupRoutesBySection(routes);
       aria-labelledby={`bereich-${group.key}-titel`}
     >
       <div class="section-header section-header--compact">
-        <h2 id={`bereich-${group.key}-titel`}>{group.label}</h2>
+        <h2 id={`bereich-${group.key}-titel`}>
+          <a href={group.path}>{group.label}</a>
+        </h2>
         <p>{group.description}</p>
       </div>
-      <ul class="record-list">
+      {group.routes.length > 0 && <ul class="record-list">
         {group.routes.map((route) => (
           <li class="record-list__item">
             <strong><a class="inline-link" href={route.path}>{route.title}</a></strong>
             {route.description ? <span>{route.description}</span> : null}
           </li>
         ))}
-      </ul>
+      </ul>}
     </section>
   ))}
 </BaseLayout>
+
+<style>
+  h2 a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+  h2 a:hover { color: var(--color-primary); }
+</style>
