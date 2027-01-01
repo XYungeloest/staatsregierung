@@ -1,16 +1,8 @@
 import { DEFAULT_PORTAL_PAGE_SIZE, getPageState } from '@ostrecht/shared/lib/portal/pagination.ts';
 
-export {};
-
-interface KreisRow {
-  name: string;
-  typ: string;
-  bezirkNeu: string;
-  einwohner: number;
-  flaecheKm2: number;
-  gemeinden: number;
-  alteKreise: Array<{ name: string }>;
-}
+import { territories } from '../lib/kreisreform/territories.ts';
+import type { NeuerKreisProperties } from '../lib/kreisreform/types.ts';
+import { formatCount } from '../lib/kreisreform/format.ts';
 
 const root = document.querySelector<HTMLElement>('[data-kreisreform-table-filter]');
 const body = document.querySelector<HTMLTableSectionElement>('[data-kreisreform-table-body]');
@@ -33,10 +25,6 @@ function escapeHtml(value: string): string {
   return element.innerHTML;
 }
 
-function formatCount(count: number, one: string, many: string): string {
-  return `${integerFormat.format(count)} ${count === 1 ? one : many}`;
-}
-
 if (root && body && pagination) {
   const query = root.querySelector<HTMLInputElement>('[data-kreisreform-table-query]');
   const district = root.querySelector<HTMLSelectElement>('[data-kreisreform-table-bezirk]');
@@ -48,12 +36,11 @@ if (root && body && pagination) {
   const next = pagination.querySelector<HTMLButtonElement>('[data-page-action="next"]');
   const districtRows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-kreisreform-table-row][data-kind="bezirk"]'));
   const baseUrl = root.dataset.baseUrl ?? '/';
-  const dataUrl = `${baseUrl.replace(/\/?$/u, '/')}data/kreisreform/neue-kreise.geojson`;
 
-  let rows: KreisRow[] | undefined;
+  let rows: NeuerKreisProperties[] | undefined;
   let page = 1;
 
-  const createRow = (kreis: KreisRow): string => `
+  const createRow = (kreis: NeuerKreisProperties): string => `
     <tr data-kreisreform-table-row data-kind="kreis">
       <th scope="row">${escapeHtml(kreis.name)}</th>
       <td>${escapeHtml(kreis.typ)}</td>
@@ -116,14 +103,9 @@ if (root && body && pagination) {
     render();
   });
 
-  void fetch(dataUrl)
-    .then(async (response) => {
-      if (!response.ok) throw new Error(`Kreisdaten nicht erreichbar (${response.status})`);
-      return (await response.json()) as { features: Array<{ properties: KreisRow }> };
-    })
-    .then((collection) => {
-      rows = collection.features
-        .map((feature) => feature.properties)
+  void territories(baseUrl)
+    .then(({ kreise }) => {
+      rows = [...kreise]
         .sort((left, right) => `${left.name}-${left.typ}`.localeCompare(`${right.name}-${right.typ}`, 'de'));
       render();
     })
