@@ -901,7 +901,9 @@ Volltexttreffer zeigt einen Ausschnitt um die Fundstelle mit hervorgehobenem Beg
   im Druck und bei erzwungenen Farben entfallen sie. Karten, Bilder, Gesetzestexte und
   Tabellen behalten einen freien Hintergrund.
 - **Förderwege.** Der Antragsstand geht der nummerierten Lesefolge voraus. Jede Nummer
-  führt zu einer eigenen Überschrift im Programm. Alle Abschnitte bleiben direkt lesbar.
+  führt zu einer eigenen Überschrift im Programm. Beim Anspringen erhalten Programm-
+  und Schrittüberschriften denselben Abstand zum oberen Fensterrand. Alle Abschnitte
+  bleiben direkt lesbar.
   Gelesene Schritte ändern weder den Stand noch die Darstellung der übrigen Schritte.
 - **Gebietskarte.** Die Textsuche und die Tabelle verwenden nur die Gebietsdaten ohne
   Flächen. Erst das Öffnen lädt die Karte. Eine Bezirksauswahl zeigt die Zahl der zugehörigen
