@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
  *   - synthetisch (`"$schema": "runtime-fixture/2"`, `"source": "synthetic"`): der Bestand ist die
  *     Ausgabe des Builders tests/helpers/fixture-corpus.ts (Normen, Verkündungen, Themen,
  *     Pressemitteilungen); content/ wird nicht gelesen. So sehen Browser-, Barrierefreiheits- und
- *     Screenshot-Tests einen kleinen deterministischen Bestand, den redaktionelle Änderungen unter
+ *     Layouttests einen kleinen deterministischen Bestand, den redaktionelle Änderungen unter
  *     content/ nicht verändern.
  *   - Slug-Liste (`{ "slugs": [...] }`, Staging-Sonderfall von scripts/sync-recht-d1.mjs
  *     --corpus-filter): reale Normen aus content/normen, alle Verkündungen.

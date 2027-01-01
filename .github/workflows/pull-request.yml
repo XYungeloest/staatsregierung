@@ -1,11 +1,7 @@
 name: Pull Request prüfen und Vorschau erzeugen
 
-# Pull Requests prüfen schnell gegen das repräsentative Testfixture (zwei parallele Jobs,
-# Pflichtchecks des Rulesets: classify, quality, accessibility_smoke, browser_smoke). Berührt
-# die Änderung Laufzeit, Projektion oder den Bestand in größerem Umfang, läuft zusätzlich der
-# Vollbestand-Smoke mit dem gecachten D1-Seed (Job d1_seed parallel zu quality). Die kritische
-# Screenshot-Suite (visual-critical) läuft nur bei Oberflächenänderungen und ist kein Pflichtcheck;
-# die breite Inventur läuft wöchentlich und manuell (visual-extended.yml).
+# Die vier Ruleset-Kontexte bleiben stabil. quality prüft auch reine Dokumentation.
+# Browserjobs verwenden denselben Build, der Vollbestand hat eigene, datenabhängige Fälle.
 
 on:
   pull_request:
@@ -44,9 +40,15 @@ jobs:
       run_unit_tests: ${{ steps.scope.outputs.run_unit_tests }}
       run_corpus_tests: ${{ steps.scope.outputs.run_corpus_tests }}
       run_ui_smoke: ${{ steps.scope.outputs.run_ui_smoke }}
+      run_d1_check: ${{ steps.scope.outputs.run_d1_check }}
       run_d1_sync: ${{ steps.scope.outputs.run_d1_sync }}
       run_full_corpus_smoke: ${{ steps.scope.outputs.run_full_corpus_smoke }}
-      run_visual: ${{ steps.scope.outputs.run_visual }}
+      editorial_only: ${{ steps.scope.outputs.editorial_only }}
+      changed_law: ${{ steps.scope.outputs.changed_law }}
+      a11y_targets: ${{ steps.scope.outputs.a11y_targets }}
+      compat_targets: ${{ steps.scope.outputs.compat_targets }}
+      search_targets: ${{ steps.scope.outputs.search_targets }}
+      run_details: ${{ steps.scope.outputs.run_details }}
       playwright_version: ${{ steps.scope.outputs.playwright_version }}
     steps:
       - name: Repository auschecken
@@ -59,18 +61,19 @@ jobs:
         id: scope
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           CHANGED_PATHS="${RUNNER_TEMP}/changed-paths.txt"
-          git diff --name-only "$BASE_SHA...$HEAD_SHA" > "$CHANGED_PATHS"
-          SCOPE_BASE="$(git merge-base "$BASE_SHA" "$HEAD_SHA")" SCOPE_HEAD="$HEAD_SHA" node scripts/classify-change-scope.mjs --stdin --github-output "$GITHUB_OUTPUT" < "$CHANGED_PATHS"
+          git diff --no-renames --name-only -z "$BASE_SHA" HEAD > "$CHANGED_PATHS"
+          SCOPE_BASE="$BASE_SHA" SCOPE_HEAD="$(git rev-parse HEAD)" node scripts/classify-change-scope.mjs --stdin --github-output "$GITHUB_OUTPUT" < "$CHANGED_PATHS"
+          if grep -qx 'scope=docs-only' "$GITHUB_OUTPUT"; then git diff --check "$BASE_SHA" HEAD; fi
           echo "playwright_version=$(node -e 'console.log(require("./package-lock.json").packages["node_modules/@playwright/test"].version)')" >> "$GITHUB_OUTPUT"
 
   d1_token_check:
-    # Berührt der PR die D1-Projektion, wird der API-Transport des Syncs mit dem Repository-
+    # Schemaänderungen verlangen ausschließlich den lesenden Nachweis der Zielprojektion.
+    # Bei inkrementellen Änderungen wird der API-Transport des Syncs mit dem Repository-
     # Secret geprüft: lesend gegen die produktive Datenbank (nur Fingerabdruck, --remote-state) und
     # schreibend gegen ostrecht-recht-staging (isolierte, wieder geleerte Probetabelle). Die
-    # produktive Datenbank wird nie beschrieben; Forks erhalten keine Secrets und überspringen.
+    # produktive Datenbank wird nie beschrieben. Forks erhalten keine Secrets.
     # Der Remote-State-Check (Sekunden, kein Sync-Plan) sagt vorher, wie der automatische Sync
     # auf main nach dem Merge entscheiden würde: No-op oder inkrementell sind grün. Verlangt er
     # eine Vollprojektion nur wegen geänderter Projektionslogik (Exit 3), rechnet der
@@ -81,7 +84,7 @@ jobs:
     needs:
       - classify
       - d1_seed
-    if: ${{ always() && needs.classify.outputs.run_d1_sync == 'true' && github.event.pull_request.head.repo.full_name == github.repository && (needs.d1_seed.result == 'success' || needs.d1_seed.result == 'skipped') }}
+    if: ${{ !cancelled() && needs.classify.result == 'success' && needs.classify.outputs.run_d1_check == 'true' && github.event.pull_request.head.repo.full_name == github.repository && (needs.d1_seed.result == 'success' || (needs.d1_seed.result == 'skipped' && needs.classify.outputs.run_full_corpus_smoke == 'false')) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -100,15 +103,16 @@ jobs:
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.sha }}
+          allow-incremental: ${{ needs.classify.outputs.run_d1_sync }}
       - name: D1-Äquivalenz nachweisen
         id: proof
-        if: ${{ steps.remote_state.outputs.rc == '3' }}
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' && steps.remote_state.outputs.rc == '3' }}
         uses: ./.github/actions/d1-equivalence
         with:
           base: ${{ steps.remote_state.outputs.base }}
           head: ${{ github.sha }}
       - name: Remote-State mit Nachweis (so entscheidet d1_sync auf main)
-        if: ${{ steps.remote_state.outputs.rc == '3' }}
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' && steps.remote_state.outputs.rc == '3' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -117,36 +121,15 @@ jobs:
           PROOF: ${{ steps.proof.outputs.path }}
         run: npm run norms:runtime:d1-sync -- --transport api --remote-state --git-diff "$BASE_SHA" "$HEAD_SHA" --budget incremental --equivalence-proof "$PROOF"
       - name: Schreibberechtigung auf Staging nachweisen
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           OSTRECHT_D1_DATABASE_ID: ba9c0e0b-ba18-4aec-b28e-fe65c8b69674
         run: npm run norms:runtime:d1-write-probe -- --transport api
 
-  docs_check:
-    needs: classify
-    if: ${{ needs.classify.outputs.scope == 'docs-only' }}
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Repository auschecken
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Node.js einrichten
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: mise.toml
-      - name: Dokumentationsänderung auf Whitespace- und Patchfehler prüfen
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: git diff --check "$BASE_SHA...$HEAD_SHA"
-      - name: Dokumentationsstruktur prüfen (kanonische Dokumente, Links, TODO)
-        run: node scripts/check-docs.mjs
-
   quality:
     needs: classify
-    if: ${{ needs.classify.outputs.scope != 'docs-only' }}
     runs-on: ubuntu-26.04
     steps:
       - name: Repository auschecken
@@ -154,6 +137,7 @@ jobs:
       - name: Node.js und Abhängigkeiten
         uses: ./.github/actions/setup-node-modules
       - name: Abhängigkeiten auf hohe Sicherheitsrisiken prüfen (Registryfehler werden wiederholt, Befunde nicht)
+        if: ${{ needs.classify.outputs.scope != 'docs-only' }}
         run: |
           START=$(date +%s)
           node scripts/npm-audit-retry.mjs --audit-level high
@@ -218,7 +202,7 @@ jobs:
           [ -f "$RUNNER_TEMP/timings.txt" ] && echo "Laufzeiten: $(paste -sd ',' "$RUNNER_TEMP/timings.txt")" || true
 
   accessibility_smoke:
-    if: ${{ needs.classify.outputs.run_ui_smoke == 'true' }}
+    if: ${{ needs.classify.outputs.a11y_targets != '' }}
     needs:
       - classify
       - quality
@@ -240,22 +224,19 @@ jobs:
         with:
           name: pr-site-build-${{ github.event.pull_request.head.sha }}
           path: apps
-      - name: OstRecht-Worker mit lokaler D1-Projektion (Testfixture) vorbereiten
-        if: ${{ contains(needs.classify.outputs.ui_targets, 'law') }}
-        uses: ./.github/actions/d1-seed
-        with:
-          fixture: data/recht/runtime-fixture.json
-          cache: 'false'
       - name: Zentrale Seiten barrierefrei prüfen
         env:
-          SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
+          SITE_TARGETS: ${{ needs.classify.outputs.a11y_targets }}
         run: npm run test:a11y:ci
 
+  # Der Pflichtkontext meldet auch einen fehlenden D1-Nachweis. Ohne UI-Bedarf
+  # und bei erfolgreicher Fernprüfung entfällt der Browserjob weiterhin vollständig.
   browser_smoke:
-    if: ${{ needs.classify.outputs.run_ui_smoke == 'true' }}
-    needs:
-      - classify
-      - quality
+    if: >-
+      ${{ !cancelled() && needs.classify.result == 'success' && needs.quality.result == 'success' &&
+        (needs.classify.outputs.run_ui_smoke == 'true' ||
+         (needs.classify.outputs.run_d1_check != 'false' && needs.d1_token_check.result != 'success')) }}
+    needs: [classify, quality, d1_token_check]
     runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.classify.outputs.playwright_version }}-noble
@@ -264,6 +245,11 @@ jobs:
       # Pull Requests testen gegen das repräsentative D1-Fixture (siehe scripts/serve-law-worker.mjs).
       OSTRECHT_D1_FIXTURE: data/recht/runtime-fixture.json
     steps:
+      - name: Erforderliche D1-Freigabe durchsetzen
+        if: ${{ needs.classify.outputs.run_d1_check != 'false' && needs.d1_token_check.result != 'success' }}
+        run: |
+          echo "::error::Die erforderliche D1-Prüfung fehlt oder ist fehlgeschlagen. D1-Release-Gate prüfen."
+          exit 1
       - name: Repository auschecken
         uses: actions/checkout@v7
       - name: Git-Arbeitsbaum im Browsercontainer freigeben
@@ -274,22 +260,31 @@ jobs:
         with:
           name: pr-site-build-${{ github.event.pull_request.head.sha }}
           path: apps
-      - name: OstRecht-Worker mit lokaler D1-Projektion (Testfixture) vorbereiten
-        if: ${{ contains(needs.classify.outputs.ui_targets, 'law') }}
-        uses: ./.github/actions/d1-seed
-        with:
-          fixture: data/recht/runtime-fixture.json
-          cache: 'false'
       - name: Zentrale Nutzerwege in Chromium prüfen
         env:
           SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
         run: npm run test:browsers:ci
+      - name: Geänderte Fachtests prüfen
+        if: ${{ needs.classify.outputs.run_details == 'true' }}
+        env:
+          SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
+        run: npm run test:browsers:details
+      - name: Suchabläufe und Rückfall prüfen
+        if: ${{ needs.classify.outputs.search_targets != '' && needs.classify.outputs.run_details != 'true' }}
+        env:
+          SITE_TARGETS: ${{ needs.classify.outputs.search_targets }}
+        run: npm run test:browsers:search
+      - name: Tastatur und mobile Interaktion in Firefox und WebKit
+        if: ${{ needs.classify.outputs.compat_targets != '' }}
+        env:
+          SITE_TARGETS: ${{ needs.classify.outputs.compat_targets }}
+        run: npm run test:browsers:compat
 
   # Vollbestand-Seed parallel zu quality, nur bei Laufzeit-/Projektions-/Bestandsänderungen:
   # Cache-Treffer → Verifikation, Cache-Miss → genau eine Projektion und neuer Cache-Eintrag.
   d1_seed:
     needs: classify
-    if: ${{ needs.classify.outputs.scope != 'docs-only' && needs.classify.outputs.run_full_corpus_smoke == 'true' && contains(needs.classify.outputs.ui_targets, 'law') }}
+    if: ${{ needs.classify.outputs.scope != 'docs-only' && needs.classify.outputs.run_full_corpus_smoke == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 40
     outputs:
@@ -305,14 +300,14 @@ jobs:
         with:
           cache: 'true'
 
-  # Vollbestand-Smoke des Pull Requests (kein Pflichtcheck): Verifikation, A11y und Browser gegen
+  # Vollbestand-Smoke des Pull Requests (kein Pflichtcheck): Verifikation und reale Datenwege gegen
   # den gebauten Worker mit dem gecachten Seed. Läuft nur, wenn die Änderung ihn verlangt.
   full_corpus_smoke:
     needs:
       - classify
       - quality
       - d1_seed
-    if: ${{ needs.classify.outputs.run_full_corpus_smoke == 'true' && contains(needs.classify.outputs.ui_targets, 'law') && needs.quality.result == 'success' && needs.d1_seed.result == 'success' }}
+    if: ${{ needs.classify.outputs.run_full_corpus_smoke == 'true' && needs.quality.result == 'success' && needs.d1_seed.result == 'success' }}
     runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.classify.outputs.playwright_version }}-noble
@@ -336,14 +331,10 @@ jobs:
           cache: 'true'
       - name: Vollbestand gegen den Git-Bestand verifizieren
         run: npm run norms:runtime:d1-verify -- --local --fts-integrity
-      - name: Zentrale Seiten barrierefrei prüfen (Vollbestand)
+      - name: Echte Fassungen, Veröffentlichungen, Suchzahlen und Querverweise prüfen
         env:
           SITE_TARGETS: law
-        run: npm run test:a11y:ci
-      - name: Zentrale Nutzerwege in Chromium prüfen (Vollbestand)
-        env:
-          SITE_TARGETS: law
-        run: npm run test:browsers:ci
+        run: npm run test:browsers:corpus
       - name: Wrangler-Logs des lokalen Workers bereitstellen (nur bei Fehlern)
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
@@ -360,75 +351,16 @@ jobs:
         run: |
           echo "Vollbestand-Seed: ${SEED_STATUS:-unbekannt} (Projektion ${SEED_BUILD:-0} s)"
 
-  # Kritische Screenshot-Suite (visual-critical) bei Oberflächenänderungen im festen Playwright-
-  # Container, strikt gegen die committeten Linux-Baselines (Fixture-Bestand). Kein Pflichtcheck
-  # des Rulesets; Baselines entstehen nur bewusst (npm run test:visual:update:linux oder Workflow
-  # „Screenshot-Baselines erneuern“), nie in dieser CI.
-  visual:
-    needs:
-      - classify
-      - quality
-    if: ${{ needs.classify.outputs.run_visual == 'true' && needs.classify.outputs.build_targets != '' }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 45
-    container:
-      image: mcr.microsoft.com/playwright:v${{ needs.classify.outputs.playwright_version }}-noble
-    env:
-      OSTRECHT_D1_FIXTURE: data/recht/runtime-fixture.json
-      HOME: /root
-    steps:
-      - name: Git im Container sicherstellen (Seed-Fingerabdruck liest Git-Blob-Kennungen)
-        run: command -v git >/dev/null 2>&1 || (apt-get update && apt-get install -y --no-install-recommends git)
-      - uses: actions/checkout@v7
-      - name: Arbeitsbaum für Git im Container freigeben (Checkout gehört einem anderen Benutzer)
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - name: Abhängigkeiten (Node.js des Containers)
-        uses: ./.github/actions/setup-node-modules
-        with:
-          node-version: ''
-      - uses: actions/download-artifact@v8
-        with:
-          name: pr-site-build-${{ github.event.pull_request.head.sha }}
-          path: apps
-      - name: OstRecht-Worker mit dem Testfixture vorbereiten
-        if: ${{ contains(needs.classify.outputs.build_targets, 'law') }}
-        uses: ./.github/actions/d1-seed
-        with:
-          fixture: data/recht/runtime-fixture.json
-          cache: 'false'
-      - name: Navigation, Fachanwendungen und Recherche in Firefox und WebKit prüfen
-        env:
-          SITE_TARGETS: ${{ needs.classify.outputs.build_targets }}
-        run: npm run test:browsers:compat
-      - name: Kritische Screenshot-Suite strikt gegen die committeten Linux-Baselines prüfen
-        env:
-          SITE_TARGETS: ${{ needs.classify.outputs.build_targets }}
-        run: |
-          # Kein Bootstrap: fehlende Baselines sind ein Fehler. Neue oder geänderte Linux-Baselines
-          # entstehen nur bewusst (npm run test:visual:update:linux mit Docker oder Workflow
-          # „Screenshot-Baselines erneuern“ mit Apply-Befehl), nach Sichtprüfung und Commit.
-          if ! ls tests/visual.spec.ts-snapshots/*-linux.png >/dev/null 2>&1; then
-            echo "::error::Keine Linux-Screenshot-Baselines im Repository (tests/visual.spec.ts-snapshots/*-linux.png). Baselines mit npm run test:visual:update:linux oder dem Workflow „Screenshot-Baselines erneuern“ erzeugen, sichten und committen."
-            exit 1
-          fi
-          npm run test:visual:critical
-      - name: Testbericht bereitstellen
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: visual-report-${{ github.event.pull_request.head.sha }}
-          path: |
-            playwright-report
-            test-results
-          retention-days: 14
-
   preview:
-    if: ${{ always() && github.actor != 'dependabot[bot]' && vars.CLOUDFLARE_PREVIEWS_ENABLED == 'true' && needs.classify.outputs.deploy_portal == 'true' && needs.quality.result == 'success' && (needs.accessibility_smoke.result == 'success' || needs.accessibility_smoke.result == 'skipped') && (needs.browser_smoke.result == 'success' || needs.browser_smoke.result == 'skipped') }}
-    needs:
-      - classify
-      - quality
-      - accessibility_smoke
-      - browser_smoke
+    needs: [classify, quality, accessibility_smoke, browser_smoke, full_corpus_smoke, d1_token_check]
+    if: >-
+      ${{ !cancelled() && github.actor != 'dependabot[bot]' && vars.CLOUDFLARE_PREVIEWS_ENABLED == 'true' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        needs.classify.result == 'success' && needs.quality.result == 'success' && needs.classify.outputs.deploy_portal == 'true' &&
+        (needs.accessibility_smoke.result == 'success' || (needs.accessibility_smoke.result == 'skipped' && needs.classify.outputs.a11y_targets == '')) &&
+        (needs.browser_smoke.result == 'success' || (needs.browser_smoke.result == 'skipped' && needs.classify.outputs.run_ui_smoke == 'false')) &&
+        (needs.full_corpus_smoke.result == 'success' || (needs.full_corpus_smoke.result == 'skipped' && needs.classify.outputs.run_full_corpus_smoke == 'false')) &&
+        (needs.d1_token_check.result == 'success' || (needs.d1_token_check.result == 'skipped' && needs.classify.outputs.run_d1_check == 'false')) }}
     runs-on: ubuntu-26.04
     steps:
       - name: Repository auschecken

@@ -1663,7 +1663,7 @@ Die Anweisung „`temp-neu` einpflegen“ ist die Kurzform für den vollständig
 verbindlich in [`docs/EINPFLEGE_PLAYBOOK.md`](docs/EINPFLEGE_PLAYBOOK.md) beschrieben: Klassifikation
 des Eingangs, ein Fachzweig je Materialart, die Querschnittspflichten (Beziehungen, Wissenshub,
 Coverage, Sprache, Titel-Eindeutigkeit), der Stichtagsblock, die D1-Wirkung, die Abschlussketten,
-die Screenshot-Baselines und der Commit-Umfang.
+die risikobezogene Sichtkontrolle und der Commit-Umfang.
 
 Die vier Punkte, an denen dieser Ablauf erfahrungsgemäß scheitert:
 
@@ -1671,7 +1671,7 @@ Die vier Punkte, an denen dieser Ablauf erfahrungsgemäß scheitert:
    und **nicht** geschrieben. Der grüne Lauf bedeutet „nichts getan“; der Verkündungsdatensatz
    entsteht von Hand.
 2. **`npm run norms:workflow` ist kein Abschlusslauf.** Er enthält weder `docs:check` noch
-   `norms:publications:pdf-sync` noch eine Screenshot- oder D1-Prüfung.
+   `norms:publications:pdf-sync` noch eine D1-Prüfung.
 3. **Der Stichtag ist eine Kette.** Ohne den neuen `content/organisation/snapshots/<Stichtag>.json`
    und ohne eine am neuen Stichtag laufende Themen-Hervorhebung wird `content:check` rot.
 4. **Generierte Dateien gehören in den Commit** — `knowledge/generated/**` und

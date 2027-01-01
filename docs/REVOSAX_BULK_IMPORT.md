@@ -506,7 +506,7 @@ Builder wie in den Unit-Tests). Der Seed (`scripts/d1-runtime-seed.mjs`, `OSTREC
 projiziert diesen Bestand über `scripts/lib/runtime-fixture.mjs` ohne `content/`; der Scope lautet
 `fixture:<Pfad>@<Hash über Manifest und Git-Blob des Builders>`, und in diesem Scope ersetzt derselbe
 Hash Rechtsbestand und Portalgrundlagen in der Identität – redaktionelle Änderungen unter `content/`
-bewegen weder Fixture-Seed noch Screenshot-Baselines. Der Sync importiert den Builder nie (er liegt
+verändern den synthetischen Testbestand nicht. Der Sync importiert den Builder nie (er liegt
 außerhalb des Code-Abschlusses); `--corpus-filter` des Syncs akzeptiert nur Slug-Listen realer
 Normen (`{ "slugs": [...] }`, nur lokal oder gegen Staging, nie gegen `ostrecht-recht`) und lehnt
 das synthetische Manifest ab. Nach Änderungen am Builder wird das Manifest neu geschrieben
@@ -523,7 +523,7 @@ aus dem Builder; Slug-Liste: aus `content/`), `--database` eine andere Zieldaten
 
 ## Lokaler D1-Seed für Tests
 
-Browser-, Barrierefreiheits- und Screenshot-Tests laufen gegen den gebauten Worker
+Browser-, Barrierefreiheits- und Layouttests laufen gegen den gebauten Worker
 (`wrangler dev --local`, `scripts/serve-law-worker.mjs`) mit einer lokalen Miniflare-D1. Den Seed
 liefert `scripts/d1-runtime-seed.mjs` als portablen SQLite-Snapshot:
 

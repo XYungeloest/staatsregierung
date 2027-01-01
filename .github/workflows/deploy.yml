@@ -1,20 +1,7 @@
 name: Deploy to Cloudflare Workers
 
-# Release-Pfad von main. Die Prüfungen richten sich nach dem Änderungsscope
-# (scripts/classify-change-scope.mjs, docs/DEPLOYMENT_RUNBOOK.md):
-#
-#   classify ─┬─ build ───────────────┬─ runtime_smoke ─┬─ deploy
-#             └─ d1_seed (Vollbestand)┼─ d1_sync ───────┘
-#             │                        (Cloudflare D1, inkrementell; bei geänderter Projektions-
-#             │                         logik mit Äquivalenznachweis statt Vollprojektion)
-#
-# Screenshots laufen nicht im Deploy: Pull Requests prüfen die kritische Auswahl, die vollständige
-# Inventur läuft geplant und manuell (visual-extended.yml).
-#
-# Der lokale D1-Seed des Vollbestands entsteht parallel zum Build (Job d1_seed) und nur,
-# wenn die Änderung Laufzeit, Projektion oder den Bestand in größerem Umfang berührt;
-# ein bereits vorhandener Seed mit demselben Fingerabdruck kommt aus dem Actions-Cache
-# (Verifikation statt Projektion). Rein visuelle Änderungen laufen gegen das Fixture.
+# Quellprüfungen nur mit passendem Nachweis übernehmen. Produktionsartefakte immer
+# frisch bauen. Erst lokal prüfen, dann D1 abgleichen und die Worker veröffentlichen.
 
 on:
   push:
@@ -70,16 +57,22 @@ jobs:
       deploy_targets: ${{ steps.scope.outputs.deploy_targets }}
       check_portal: ${{ steps.scope.outputs.check_portal }}
       check_law: ${{ steps.scope.outputs.check_law }}
-      build_targets: ${{ steps.scope.outputs.build_targets }}
+      build_targets: ${{ steps.checked_pr.outputs.result == '' && steps.scope.outputs.build_targets || steps.scope.outputs.release_targets }}
       ui_targets: ${{ steps.scope.outputs.ui_targets }}
       run_content_check: ${{ steps.scope.outputs.run_content_check }}
       run_knowledge_check: ${{ steps.scope.outputs.run_knowledge_check }}
       run_unit_tests: ${{ steps.scope.outputs.run_unit_tests }}
       run_corpus_tests: ${{ steps.scope.outputs.run_corpus_tests }}
+      run_d1_check: ${{ steps.scope.outputs.run_d1_check }}
       run_d1_sync: ${{ steps.scope.outputs.run_d1_sync }}
       run_ui_smoke: ${{ steps.scope.outputs.run_ui_smoke }}
       run_full_corpus_smoke: ${{ steps.scope.outputs.run_full_corpus_smoke }}
-      run_visual: ${{ steps.scope.outputs.run_visual }}
+      editorial_only: ${{ steps.scope.outputs.editorial_only }}
+      changed_law: ${{ steps.scope.outputs.changed_law }}
+      a11y_targets: ${{ steps.scope.outputs.a11y_targets }}
+      compat_targets: ${{ steps.scope.outputs.compat_targets }}
+      search_targets: ${{ steps.scope.outputs.search_targets }}
+      run_details: ${{ steps.scope.outputs.run_details }}
       playwright_version: ${{ steps.scope.outputs.playwright_version }}
     steps:
       - name: Repository auschecken
@@ -100,10 +93,10 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             node scripts/classify-change-scope.mjs --manual-target "$INPUT_TARGET" --github-output "$GITHUB_OUTPUT"
           elif [ -n "$EVENT_BEFORE" ] && [ "$EVENT_BEFORE" != "0000000000000000000000000000000000000000" ]; then
-            git diff --name-only "$EVENT_BEFORE" "$EVENT_SHA" > "$CHANGED_PATHS"
+            git diff --no-renames --name-only -z "$EVENT_BEFORE" "$EVENT_SHA" > "$CHANGED_PATHS"
             SCOPE_BASE="$EVENT_BEFORE" SCOPE_HEAD="$EVENT_SHA" node scripts/classify-change-scope.mjs --stdin --github-output "$GITHUB_OUTPUT" < "$CHANGED_PATHS"
           else
-            git diff-tree --root --no-commit-id --name-only -r "$EVENT_SHA" > "$CHANGED_PATHS"
+            : > "$CHANGED_PATHS"  # ohne sichere Basis alles prüfen
             node scripts/classify-change-scope.mjs --stdin --github-output "$GITHUB_OUTPUT" < "$CHANGED_PATHS"
           fi
           echo "playwright_version=$(node -e 'console.log(require("./package-lock.json").packages["node_modules/@playwright/test"].version)')" >> "$GITHUB_OUTPUT"
@@ -113,18 +106,20 @@ jobs:
         if: ${{ github.event_name == 'push' && steps.scope.outputs.scope != 'docs-only' && steps.scope.outputs.source_check_key != '' }}
         uses: actions/github-script@v9
         env:
+          SCOPE: ${{ toJSON(steps.scope.outputs) }}
           SOURCE_CHECK_KEY: ${{ steps.scope.outputs.source_check_key }}
         with:
           result-encoding: string
           script: |
             try {
               const { findCheckedPullRequest } = await import(process.env.GITHUB_WORKSPACE + '/scripts/ci-source-checks.mjs');
-              const run = await findCheckedPullRequest(github, context.repo, context.sha, process.env.SOURCE_CHECK_KEY);
+              const run = await findCheckedPullRequest(github, context.repo, context.sha, process.env.SOURCE_CHECK_KEY, JSON.parse(process.env.SCOPE));
               if (run) {
                 await core.summary.addLink('Bestandene Quellprüfungen für diesen Dateistand', run).write();
                 return run;
               }
             } catch (error) {
+              if (error.code === 'FAILED_REQUIRED_CHECK') throw error;
               core.notice('PR-Nachweis nicht verfügbar: ' + error.message);
             }
             core.info('main führt die Quellprüfungen selbst aus.');
@@ -306,7 +301,7 @@ jobs:
   # Cache-Miss: genau eine Projektion, danach Snapshot im Cache für spätere Läufe.
   d1_seed:
     needs: classify
-    if: ${{ needs.classify.outputs.scope != 'docs-only' && needs.classify.outputs.run_full_corpus_smoke == 'true' && contains(needs.classify.outputs.ui_targets, 'law') }}
+    if: ${{ needs.classify.outputs.build_targets != '' && needs.classify.outputs.run_full_corpus_smoke == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 40
     outputs:
@@ -322,7 +317,7 @@ jobs:
         with:
           cache: 'true'
 
-  # Release-Gate: Verifikation, Barrierefreiheits- und Browser-Smoke gegen den gebauten Worker.
+  # Release-Gate für die frisch gebauten Artefakte. Ohne PR-Nachweis auch die ausgewählten Browserpfade ausführen.
   # Vollbestand (Seed aus d1_seed bzw. Cache) bei Laufzeit-/Projektionsänderungen, sonst Fixture.
   # Ein fehlender Cache-Eintrag führt hier zu einer Projektion als Rückfall, nie zu einem Abbruch.
   runtime_smoke:
@@ -330,13 +325,14 @@ jobs:
       - classify
       - build
       - d1_seed
-    if: ${{ always() && needs.classify.outputs.run_ui_smoke == 'true' && needs.build.result == 'success' && (needs.d1_seed.result == 'success' || needs.d1_seed.result == 'skipped') }}
+    if: ${{ !cancelled() && needs.classify.result == 'success' && needs.classify.outputs.build_targets != '' && needs.build.result == 'success' && (needs.d1_seed.result == 'success' || (needs.d1_seed.result == 'skipped' && needs.classify.outputs.run_full_corpus_smoke == 'false')) }}
     runs-on: ubuntu-26.04
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.classify.outputs.playwright_version }}-noble
     timeout-minutes: 60
     env:
       HOME: /root
+      OSTRECHT_D1_PERSIST_TO: .cache/wrangler-local
       PORTAL_SITE_URL: ${{ needs.build.outputs.portal_site_url }}
       LAW_SITE_URL: ${{ needs.build.outputs.law_site_url }}
       # Leer = Vollbestand (Seed aus dem Cache); sonst das Testfixture. (Ein leerer String ist im
@@ -354,13 +350,13 @@ jobs:
           path: apps
       - name: OstRecht-Worker mit lokaler D1-Projektion vorbereiten
         id: seed
-        if: ${{ contains(needs.classify.outputs.ui_targets, 'law') }}
+        if: ${{ contains(needs.classify.outputs.build_targets, 'law') }}
         uses: ./.github/actions/d1-seed
         with:
           fixture: ${{ env.OSTRECHT_D1_FIXTURE }}
           cache: ${{ needs.classify.outputs.run_full_corpus_smoke == 'true' && 'true' || 'false' }}
       - name: Lokale D1-Projektion gegen den Git-Bestand verifizieren
-        if: ${{ contains(needs.classify.outputs.ui_targets, 'law') }}
+        if: ${{ contains(needs.classify.outputs.build_targets, 'law') }}
         run: |
           START=$(date +%s)
           if [ -n "$OSTRECHT_D1_FIXTURE" ]; then
@@ -369,19 +365,32 @@ jobs:
             npm run norms:runtime:d1-verify -- --local --fts-integrity
           fi
           echo "verify=$(( $(date +%s) - START ))" >> "$RUNNER_TEMP/timings.txt"
-      - name: Zentrale Seiten barrierefrei prüfen
+      - name: Ohne PR-Nachweis die ausgewählten Nutzerwege am Release prüfen
+        if: ${{ needs.classify.outputs.checked_pr_run == '' }}
         env:
-          SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
+          UI: ${{ needs.classify.outputs.ui_targets }}
+          A11Y: ${{ needs.classify.outputs.a11y_targets }}
+          COMPAT: ${{ needs.classify.outputs.compat_targets }}
+          SEARCH: ${{ needs.classify.outputs.search_targets }}
+          DETAILS: ${{ needs.classify.outputs.run_details }}
+          FULL: ${{ needs.classify.outputs.run_full_corpus_smoke }}
+        run: |
+          set -e
+          if [ -n "$A11Y" ]; then SITE_TARGETS="$A11Y" npm run test:a11y:ci; fi
+          if [ -n "$COMPAT" ]; then SITE_TARGETS="$COMPAT" npm run test:browsers:compat; fi
+          if [ "$DETAILS" = true ]; then
+            SITE_TARGETS="$UI" npm run test:browsers:details
+          elif [ -n "$SEARCH" ]; then
+            SITE_TARGETS="$SEARCH" npm run test:browsers:search
+          fi
+          if [ "$FULL" = true ]; then SITE_TARGETS=law npm run test:browsers:corpus; fi
+          if [ -n "$UI" ]; then SITE_TARGETS="$UI" npm run test:browsers:ci -- --grep-invert @release; fi
+      - name: Auslieferungskennung und zentrale Nutzerwege des Release-Builds
+        env:
+          SITE_TARGETS: ${{ needs.classify.outputs.build_targets }}
         run: |
           START=$(date +%s)
-          npm run test:a11y:ci
-          echo "a11y=$(( $(date +%s) - START ))" >> "$RUNNER_TEMP/timings.txt"
-      - name: Zentrale Nutzerwege in Chromium prüfen
-        env:
-          SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
-        run: |
-          START=$(date +%s)
-          npm run test:browsers:ci
+          npm run test:browsers:release
           echo "browser=$(( $(date +%s) - START ))" >> "$RUNNER_TEMP/timings.txt"
       - name: Laufzeiten festhalten
         if: ${{ always() }}
@@ -404,10 +413,6 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           echo "Laufzeiten: seed=${SEED_STATUS:-übersprungen}/${SEED_BUILD:-0}s $( [ -f "$RUNNER_TEMP/timings.txt" ] && paste -sd ',' "$RUNNER_TEMP/timings.txt" )"
 
-  # Die Screenshot-Inventur läuft nicht mehr im Deploy: Pull Requests prüfen die kritische Auswahl
-  # (pull-request.yml), die vollständige Inventur läuft geplant und manuell (visual-extended.yml).
-  # Ein veraltetes Bild färbte sonst den Release-Workflow rot, ohne ein Deployment-Gate zu sein.
-
   # OstRecht liest Normen, Fassungen, Verkündungen und den Suchindex zur Laufzeit
   # aus Cloudflare D1. Änderungen an content/normen und content/verkuendungen
   # brauchen deshalb kein OstRecht-Deployment, sondern eine neue Projektion.
@@ -422,7 +427,8 @@ jobs:
       - classify
       - build
       - d1_seed
-    if: ${{ always() && github.event_name == 'push' && needs.classify.outputs.run_d1_sync == 'true' && needs.build.result == 'success' && (needs.d1_seed.result == 'success' || needs.d1_seed.result == 'skipped') }}
+      - runtime_smoke
+    if: ${{ !cancelled() && needs.classify.result == 'success' && needs.runtime_smoke.result == 'success' && github.event_name == 'push' && needs.classify.outputs.run_d1_check == 'true' && needs.build.result == 'success' && (needs.d1_seed.result == 'success' || (needs.d1_seed.result == 'skipped' && needs.classify.outputs.run_full_corpus_smoke == 'false')) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
@@ -440,14 +446,16 @@ jobs:
         with:
           base: ${{ github.event.before }}
           head: ${{ github.sha }}
+          allow-incremental: ${{ needs.classify.outputs.run_d1_sync }}
       - name: D1-Äquivalenz nachweisen
         id: proof
-        if: ${{ steps.remote_state.outputs.rc == '3' }}
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' && steps.remote_state.outputs.rc == '3' }}
         uses: ./.github/actions/d1-equivalence
         with:
           base: ${{ steps.remote_state.outputs.base }}
           head: ${{ github.sha }}
       - name: Rechtsdaten inkrementell nach Cloudflare D1 projizieren
+        if: ${{ needs.classify.outputs.run_d1_sync == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -468,8 +476,8 @@ jobs:
     if: >-
       ${{ !cancelled() && needs.classify.result == 'success' && needs.classify.outputs.deploy_targets != '' &&
         needs.build.result == 'success' &&
-        (needs.runtime_smoke.result == 'success' || (needs.runtime_smoke.result == 'skipped' && needs.classify.outputs.run_ui_smoke != 'true')) &&
-        (needs.d1_sync.result == 'success' || (needs.d1_sync.result == 'skipped' && (github.event_name != 'push' || needs.classify.outputs.run_d1_sync != 'true'))) }}
+        needs.runtime_smoke.result == 'success' &&
+        (needs.d1_sync.result == 'success' || (needs.d1_sync.result == 'skipped' && (github.event_name != 'push' || needs.classify.outputs.run_d1_check == 'false'))) }}
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
