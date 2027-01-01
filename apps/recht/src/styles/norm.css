@@ -133,6 +133,7 @@
 
 /* Bereiche der Vorschrift */
 .norm-tabs-row {
+  container: norm-tabs / inline-size;
   background: var(--surface-muted);
   border-bottom: var(--line) solid var(--border-default);
 }
@@ -154,6 +155,7 @@
 }
 
 .norm-workspace__outline {
+  overflow-wrap: anywhere;
   border-right: var(--line) solid var(--border-default);
   background: var(--surface-muted);
 }
@@ -325,6 +327,7 @@
 .norm-document {
   padding: var(--space-5) var(--space-5) var(--space-8);
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .norm-document__lead {
@@ -623,6 +626,7 @@ a.norm-abs__addr:hover {
 /* Tabellen im Normtext */
 .norm-table-wrap {
   overflow-x: auto;
+  overflow-wrap: normal;
   margin: var(--space-2) 0 var(--space-3);
   border: var(--line) solid var(--border-hairline);
   font-family: var(--font-sans);
@@ -840,6 +844,21 @@ a.norm-timeline__date:hover {
   margin-top: var(--space-2);
 }
 
+/* Zwei Zeilen auch für Häkchen und manuellen Kopierweg freihalten. */
+.norm-aside .r-feedback {
+  line-height: var(--lh-ui);
+  min-block-size: 2lh;
+}
+
+.norm-aside .r-feedback input[readonly] {
+  flex-basis: 12rem;
+  min-width: 0;
+}
+
+.norm-aside .r-feedback > span {
+  overflow-wrap: normal;
+}
+
 .norm-aside__source-list {
   display: flex;
   flex-direction: column;
@@ -1008,6 +1027,11 @@ a.norm-timeline__date:hover {
 
 /* Responsiv: 80 rem → zwei Spalten, 48 rem → eine Spalte */
 @media (max-width: 79.99rem) {
+  /* Ohne feste Inhaltsübersicht bestimmt die Schrift, ob die Seitenspalte noch passt. */
+  .law-main:has(> .norm-workspace) {
+    container: norm-reader / inline-size;
+  }
+
   .norm-workspace {
     grid-template-columns: minmax(0, 1fr) var(--col-aside);
   }
@@ -1050,15 +1074,9 @@ a.norm-timeline__date:hover {
   }
 }
 
-@media (max-width: 47.99rem) {
+@container norm-reader (width < 48rem) {
   .norm-workspace {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Die Fassungsliste steht als geschlossener Aufklappbereich über dem Text. */
-  .norm-workspace > .norm-aside__versions {
-    min-width: 0;
-    padding-top: var(--space-3);
   }
 
   .norm-document {
@@ -1070,12 +1088,18 @@ a.norm-timeline__date:hover {
     border-top: var(--line) solid var(--border-default);
   }
 
+  /* Ohne Skript ordnet das Raster die einzige Fassungsliste vor dem Text an. */
+  .norm-aside:has(> .norm-aside__versions) {
+    display: contents;
+  }
+
   .norm-aside > section {
     padding-left: 0;
     padding-right: 0;
   }
 
   .norm-aside__versions {
+    overflow-wrap: anywhere;
     order: -1;
     background: transparent;
     border-top: 0;
@@ -1116,16 +1140,6 @@ a.norm-timeline__date:hover {
     margin-top: var(--space-4);
   }
 
-  .norm-page-header__status {
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-items: start;
-  }
-
-  .norm-page-header__tools {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-  }
-
   .norm-abs {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -1147,6 +1161,18 @@ a.norm-timeline__date:hover {
   .norm-signatures--columns {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (max-width: 47.99rem) {
+  .norm-page-header__status {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .norm-page-header__tools {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
 
   .norm-band {
     font-size: var(--fs-meta);
@@ -1157,7 +1183,7 @@ a.norm-timeline__date:hover {
   }
 }
 
-@media (max-width: 39.99rem) {
+@container norm-tabs (width < 40rem) {
   /* Die vier Bereiche der Vorschrift als festes 2×2-Raster: gleiche Zellen, volle Bezeichnungen,
      kein Rollen und kein freier Umbruch. */
   .norm-tabs {
@@ -1181,7 +1207,9 @@ a.norm-timeline__date:hover {
   .norm-tabs a[aria-current] {
     background: var(--paper-0);
   }
+}
 
+@media (max-width: 39.99rem) {
   /* Schmaler Kopf (Production Board: Kopf → Übersicht → Text): Rechtsherkunft und die
      nachgeordneten Statusangaben stehen auf dem Smartphone in den Vorschriftendaten; im Kopf
      bleiben Marke, erste Angabe und ein künftiger Änderungshinweis. */
@@ -1220,6 +1248,14 @@ a.norm-timeline__date:hover {
 }
 
 @container norm-text (max-width: 20rem) {
+  .norm-text, .norm-unit__heading {
+    hyphens: auto;
+  }
+
+  .norm-unit__heading {
+    text-wrap: balance;
+  }
+
   .norm-amendment-list .norm-amendment-item {
     grid-template-columns: minmax(0, 1fr);
     padding-left: 0;
@@ -1260,7 +1296,7 @@ a.norm-timeline__date:hover {
   display: none;
 }
 
-@media (max-width: 47.99rem) {
+@container norm-reader (width < 48rem) {
   .norm-mini-head:not([hidden]) {
     position: fixed;
     top: var(--law-header-offset, 0px);
@@ -1301,7 +1337,14 @@ a.norm-timeline__date:hover {
     font-weight: 500;
   }
 
-  .norm-mini-head__abbr,
+  .norm-mini-head__abbr {
+    flex-shrink: 0;
+    max-width: max(0px, 100% - 7rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-secondary);
+  }
+
   .norm-mini-head__unit {
     flex-shrink: 0;
     color: var(--text-secondary);

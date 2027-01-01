@@ -135,14 +135,14 @@ if (header && backToTop) {
   let movement = 0;
   let frame = 0;
   const narrow = window.matchMedia('(max-width: 47.99rem)');
-  // Auf schmalen Seiten den Sprung über die nächste freie Stelle legen.
-  // Nur direkt unter dem Knopf prüfen. Auch der Fassungsstand und Kopiermeldungen bleiben frei.
+  const reader = document.querySelector('.norm-workspace');
+  // Auch bei vergrößerter Schrift nur direkt unter dem Knopf nach einer freien Stelle suchen.
   let lift = 0;
   const placeButton = () => {
     if (backToTop.hidden || backToTop === document.activeElement) return;
     let offset = 0;
     let covered = false;
-    if (narrow.matches) {
+    if (narrow.matches || reader) {
       const rect = backToTop.getBoundingClientRect();
       const bottom = rect.bottom + lift;
       const xs = [rect.left + 1, rect.left + rect.width / 2, rect.right - 1];
@@ -150,7 +150,10 @@ if (header && backToTop) {
         const y = bottom - offset;
         covered = xs.some((x) => [y - 1, y - rect.height / 2, y - rect.height + 1].some((point) =>
           document.elementsFromPoint(x, point).some((element) => {
-            const protectedArea = element.closest('a, button, input, select, textarea, summary, [role="button"], .norm-page-header, [data-copy-state]');
+            const protectedArea = element.closest(
+              'a, button, input, select, textarea, summary, [role="button"], .norm-page-header, [data-copy-state], '
+              + '.norm-aside > section, .norm-document :is(p, .norm-unit__head, .norm-division__heading, table)',
+            );
             return protectedArea && protectedArea !== backToTop;
           })));
         if (covered) offset += rect.height + 8;

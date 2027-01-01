@@ -276,10 +276,11 @@ zu Suche, Bereichen und Verweisen im Änderungsdienst.
   „Fassungen und Änderungen“ untereinander. Eine Tabelle neben einer 380 px breiten Seitenspalte
   braucht mehr als 768 px; deshalb liegt diese Grenze bei 60 rem und nicht bei 48 rem.
 - bis 48 rem (Tablet hoch): im Staatsportal öffnet der Menüknopf die Bereiche. Der Sucheinstieg bleibt sichtbar. Die
-  Kartenraster werden einspaltig, der Seitenrand geht auf `--space-3`; in OstRecht wird der
-  Normarbeitsbereich einspaltig (Kopf → Inhaltsübersicht geschlossen → Fassungsleiste → Text →
-  Seitenspalte), die Fassungsleiste wird zum waagerechten Streifen, Filterleisten und
-  Formularzeilen stapeln sich.
+  Kartenraster werden einspaltig, der Seitenrand geht auf `--space-3`. In OstRecht stapeln
+  sich Filterleisten und Formularzeilen. Bei ausgeblendeter Inhaltsleiste entscheidet die
+  verfügbare Breite in der gewählten Grundschrift über das Leseraster. Unter 48 rem stehen
+  die aufklappbaren Fassungen vor dem Text und die Zitierhilfen danach. Unter 40 rem stehen
+  die vier Reiter in zwei Zeilen. Die Textspalte muss auch innerhalb des Rasters frei bleiben.
 - bis 40 rem (OstRecht): die Subline der Wortmarke entfällt; im Normkopf bleiben Marke, erste
   Statusangabe und ein künftiger Änderungshinweis, Rechtsherkunft und weitere Angaben stehen in
   den Vorschriftendaten; Tabellen verlieren Normtyp- und Herkunftsspalte.
@@ -443,15 +444,14 @@ unter der Statuszeile (auf dem Smartphone nur in den Vorschriftendaten). Werkzeu
 (allgemeine Normadresse oder bei jeder ausdrücklich gewählten Fassung deren dauerhafte Adresse, jeweils mit Rückmeldung), „Drucken“, „Amtliches PDF“ oder „Als PDF“ (Portalfassung). Darunter
 führen die „Bereiche der Vorschrift“ (`NormSectionTabs.astro`) als Reiterzeile zu Text,
 Vorschriftendaten, Fassungen und Änderungen sowie Rechtsbeziehungen. Der Wechsel zwischen den
-Ansichten verändert den Kopf nicht. Auf dem Smartphone (unter 48 rem, wo die Inhaltsübersicht
-nicht neben dem Text steht) begleitet ein verdichteter Normkopf das Lesen
+Ansichten verändert den Kopf nicht. Im einspaltigen Leseraster begleitet ein verdichteter Normkopf das Lesen
 (`NormMiniHead.astro`): eine 44-px-Zeile mit Kurztitel, Abkürzung, der gelesenen Einheit
 („Artikel 12“, gesetzt von `norm-page.ts` aus derselben Beobachtung wie das mitlaufende Zitat)
 und der Schaltfläche „Inhalt“, die das vorhandene Seitenblatt öffnet. Sie erscheint, sobald der
 Vorschriftskopf nach oben aus dem Bild ist, haftet unter dem sichtbaren Amtsband
 (`--law-header-offset`, bei ausgeblendetem Band bei 0), ist bis dahin `hidden` und nicht
-fokussierbar, weicht bei offenem Bereichsmenü und offenem Seitenblatt, fehlt im Druck und ab
-48 rem, blendet mit 180 ms ein (bei reduzierter Bewegung ohne Übergang) und ist Orientierung,
+fokussierbar, weicht bei offenem Bereichsmenü und offenem Seitenblatt, fehlt im Druck und im
+mehrspaltigen Raster, blendet mit 180 ms ein (bei reduzierter Bewegung ohne Übergang) und ist Orientierung,
 keine Meldung – keine Live-Region. Ein allein gezeigter Bereich schließt ohne zweite Linie an die
 Reiterzeile an, nimmt die Lesebreite `--measure-panel` und wiederholt seinen Namen nicht als
 Etikett – der Reiter nennt ihn; für Vorlesen, Druck und Betrieb ohne JavaScript bleibt die
@@ -475,7 +475,8 @@ auf das Themen- und das Presseverzeichnis. Ihre Klickflächen sind mindestens 24
 haben Abstand zum ersten zugehörigen Eintrag.
 
 Die Fassungen stehen in der Seitenspalte der Vorschrift (`NormAside.astro`, „Fassungen dieser
-Vorschrift“) als senkrechte Zeitleiste (auf Smartphones vor dem Normtext als horizontaler Streifen): je Fassung Datum, Art (geltend, historisch, künftig,
+Vorschrift“) als offene Zeitleiste. Im einspaltigen Raster bleibt die letzte Aufklappentscheidung
+bei einem Layoutwechsel erhalten. Je Fassung erscheinen Datum, Art (geltend, historisch, künftig,
 Inkrafttreten nicht belegt, Ausgangsfassung) in Wort und Marke, Fundstelle; die angezeigte Fassung
 ist hervorgehoben. Darunter Zitieren (Normzitat, Link zur Vorschrift oder zur Fassung kopieren),
 Vollzitat und Amtliche Quelle. Die Seite „Fassungen und Änderungen“ (P4) führt Abschnittszeile,
@@ -927,7 +928,8 @@ Volltexttreffer zeigt einen Ausschnitt um die Fundstelle mit hervorgehobenem Beg
   Das Zeichen erscheint in 155 ms. Bei fehlendem Zugriff steht derselbe Wert
   schreibgeschützt zum manuellen Kopieren bereit, bis Escape oder ein neuer
   Kopiervorgang das Feld schließt. Die Adresse bleibt unverändert. Der reservierte
-  Platz hält die Navigation stabil. Bei wenig Textbreite stehen Status und Fassung
+  Platz hält die Navigation stabil. In der Zitiergruppe bleiben für Bestätigung und
+  manuellen Wert zwei Zeilen in derselben Zeilenhöhe frei. Bei wenig Textbreite stehen Status und Fassung
   untereinander, Schaltflächen dürfen mehrzeilig werden.
 - **Werkzeughinweise.** Link und Einzeldruck nennen die betroffene Stelle beim
   ersten Überfahren nach 320 ms, beim Wechsel innerhalb von 450 ms und bei
