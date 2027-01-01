@@ -106,9 +106,9 @@
     "deploy:staging": "npm run deploy:recht:staging && npm run deploy:portal:staging",
     "deploy:portal:staging": "npm run deploy:staging --workspace @ostrecht/portal",
     "deploy:recht:staging": "npm run deploy:staging --workspace @ostrecht/recht",
-    "test:browsers:search": "playwright test tests/browser-details.spec.ts --project=chromium --grep @suche",
-    "test:browsers:details": "playwright test tests/browser-details.spec.ts tests/holdings-navigator.spec.ts --project=chromium",
-    "test:browsers:corpus": "node -e \"if(process.env.OSTRECHT_D1_FIXTURE) throw Error('test:browsers:corpus benötigt den Vollbestand')\" && playwright test tests/browser-details.spec.ts --project=chromium --grep @bestand",
+    "test:browsers:search": "playwright test tests/details --project=chromium --grep @suche",
+    "test:browsers:details": "playwright test tests/details --project=chromium",
+    "test:browsers:corpus": "node -e \"if(process.env.OSTRECHT_D1_FIXTURE) throw Error('test:browsers:corpus benötigt den Vollbestand')\" && playwright test tests/details --project=chromium --grep @bestand",
     "test:browsers:release": "playwright test tests/browser-smoke.spec.ts --project=chromium --grep @release",
     "test:deployment": "node --test tests/deployment-smoke.test.mjs",
     "test:deployment:production": "node scripts/check-deployment.mjs"

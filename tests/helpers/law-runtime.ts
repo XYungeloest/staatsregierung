@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 
 import { expect, type APIRequestContext } from '@playwright/test';
+import { getCurrentVersion, loadNorm } from '../../packages/shared/src/lib/norms/loader.ts';
+import type { NormRecord, NormVersion } from '../../packages/shared/src/lib/norms/schema.ts';
+import { buildFixtureNorms } from './fixture-corpus.ts';
 
 /**
  * Laufzeitdaten des gebauten OstRecht-Workers für Browser- und Barrierefreiheitstests: die Tests
@@ -130,6 +133,20 @@ export async function publicationIndex(request: APIRequestContext): Promise<{ la
 export async function currentDocuments(request: APIRequestContext, query = ''): Promise<ApiDocument[]> {
   const payload = await searchApi(request, `?versionScope=current${query}`);
   return payload.hits.filter((hit) => hit.isCurrent);
+}
+
+/** Erst die Fassung aus den Quelldaten auswählen. Die Leseseite ist das Prüfobjekt. */
+export async function normSample<T>(request: APIRequestContext, role: string, query: string,
+  select: (version: NormVersion, norm: NormRecord) => T | undefined): Promise<T> {
+  const fixture = process.env.OSTRECHT_D1_FIXTURE ? buildFixtureNorms() : undefined;
+  const slugs = fixture ? [fixtureRole(role)] : (await currentDocuments(request, query)).map(hit => hit.slug);
+  for (const slug of slugs) {
+    const norm = fixture ? fixture.find(entry => entry.meta.slug === slug) : await loadNorm(slug);
+    if (!norm) throw new Error(`Norm der Fixture-Rolle „${role}“ fehlt: ${slug}`);
+    const sample = select(getCurrentVersion(norm), norm);
+    if (sample !== undefined) return sample;
+  }
+  throw new Error(`Keine geeignete Fassung für „${role}“ in den Quelldaten`);
 }
 
 /** Norm mit mindestens zwei gespeicherten Fassungen, darunter eine geltende und eine historische. */

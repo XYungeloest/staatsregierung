@@ -159,7 +159,13 @@ export function buildFixtureNorms(): NormRecord[] {
       history: { initialVersionId: '2026-09-03', entries: [{ date: '2026-09-03', type: 'initial', title: 'Erlass', citation: 'Gesetz vom 2. September 2026 (OGVBl. 2026 Nr. 70 S. 2)', affectingVersionId: '2026-09-03' }] },
       versions: [{
         versionId: '2026-09-03', validFrom: '2026-09-03', validTo: null, isCurrent: true, citation: 'Gesetz vom 2. September 2026 (OGVBl. 2026 Nr. 70 S. 2)', changeNote: 'Stammfassung.',
-        body: [paragraph('§ 1', 'Zweck', 'Dieses Gesetz dient der Testbeteiligung der Gemeinden; die öffentliche Sicherheit bleibt gewahrt.'), paragraph('§ 2', 'Verfahren', 'Die Testbeteiligung erfolgt durch Rechtsverordnung; § 2 des Ostdeutschen Testgesetzes (OstTestG) bleibt unberührt.')],
+        body: [{
+          type: 'section', label: 'Abschnitt 1', title: 'Gemeindebeteiligung',
+          children: [
+            paragraph('§ 1', 'Zweck', 'Dieses Gesetz dient der Testbeteiligung der Gemeinden; die öffentliche Sicherheit bleibt gewahrt.'),
+            paragraph('§ 2', 'Verfahren', 'Die Testbeteiligung erfolgt durch Rechtsverordnung; § 2 des Ostdeutschen Testgesetzes (OstTestG) bleibt unberührt.'),
+          ],
+        }],
       }],
     }),
     // Künftig in Kraft tretend: weit nach jedem erreichbaren Stichtag, damit die Rolle nicht kippt.

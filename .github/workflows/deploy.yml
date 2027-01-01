@@ -71,8 +71,8 @@ jobs:
       changed_law: ${{ steps.scope.outputs.changed_law }}
       a11y_targets: ${{ steps.scope.outputs.a11y_targets }}
       compat_targets: ${{ steps.scope.outputs.compat_targets }}
-      search_targets: ${{ steps.scope.outputs.search_targets }}
-      run_details: ${{ steps.scope.outputs.run_details }}
+      detail_groups: ${{ steps.scope.outputs.detail_groups }}
+      compat_groups: ${{ steps.scope.outputs.compat_groups }}
       playwright_version: ${{ steps.scope.outputs.playwright_version }}
     steps:
       - name: Repository auschecken
@@ -371,17 +371,18 @@ jobs:
           UI: ${{ needs.classify.outputs.ui_targets }}
           A11Y: ${{ needs.classify.outputs.a11y_targets }}
           COMPAT: ${{ needs.classify.outputs.compat_targets }}
-          SEARCH: ${{ needs.classify.outputs.search_targets }}
-          DETAILS: ${{ needs.classify.outputs.run_details }}
+          DETAILS: ${{ needs.classify.outputs.detail_groups }}
+          COMPAT_GROUPS: ${{ needs.classify.outputs.compat_groups }}
           FULL: ${{ needs.classify.outputs.run_full_corpus_smoke }}
         run: |
           set -e
           if [ -n "$A11Y" ]; then SITE_TARGETS="$A11Y" npm run test:a11y:ci; fi
-          if [ -n "$COMPAT" ]; then SITE_TARGETS="$COMPAT" npm run test:browsers:compat; fi
-          if [ "$DETAILS" = true ]; then
-            SITE_TARGETS="$UI" npm run test:browsers:details
-          elif [ -n "$SEARCH" ]; then
-            SITE_TARGETS="$SEARCH" npm run test:browsers:search
+          if [ -n "$COMPAT" ]; then SITE_TARGETS="$COMPAT" BROWSER_GROUPS="$COMPAT_GROUPS" npm run test:browsers:compat; fi
+          if [ -n "$DETAILS" ]; then
+            # Hier verwenden beide Schritte denselben Seed. Bestandsfälle nur im Korpuslauf prüfen.
+            set --
+            if [ "$FULL" = true ]; then set -- --grep-invert @bestand; fi
+            SITE_TARGETS="$UI" BROWSER_GROUPS="$DETAILS" npm run test:browsers:details -- "$@"
           fi
           if [ "$FULL" = true ]; then SITE_TARGETS=law npm run test:browsers:corpus; fi
           if [ -n "$UI" ]; then SITE_TARGETS="$UI" npm run test:browsers:ci -- --grep-invert @release; fi

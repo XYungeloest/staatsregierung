@@ -289,8 +289,8 @@ Zuarbeit in `docs/ZUARBEITSFORMULAR.md`, wiederkehrende Pflegeregeln in
   unterhalb von 64 rem statisch (`DESIGN.md`) und ist nach dem ersten Bildschirm nicht mehr
   erreichbar. Fertig, wenn unter 640 px jeder Bezirk genau einmal als Liste erscheint, die
   Bereichsnavigation auch mobil erreichbar bleibt, je eine Messung beides festhält und die
-  Reflow-Messung „200-Prozent-Zoom und reduzierte Bewegung bewahren die Kernfunktionen“
-  (`tests/browser-details.spec.ts`, 320 × 360 CSS-Pixel bei Gerätepixelverhältnis 2) grün bleibt.
+  Reflow-Messung mit reduzierter Bewegung in
+  `tests/details/kreisreform.spec.ts` (320 × 360 CSS-Pixel bei Gerätepixelverhältnis 2) grün bleibt.
 
 ### Maskottchenwettbewerb
 

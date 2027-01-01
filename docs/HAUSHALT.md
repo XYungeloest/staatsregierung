@@ -231,5 +231,5 @@ dem Snapshot, die einen solchen Begriff enthalten, entfallen in Suche und Suchin
   Artefaktprüfung, Freigabe-Guard, Suche) mit Fixturen unter `tests/fixtures/haushalt/`.
 - Korpus-Test: `tests/corpus/haushalt-snapshot.test.ts` gegen den echten Snapshot.
 - Browser- und Barrierefreiheitstests (`tests/browser-smoke.spec.ts`,
-  `tests/browser-details.spec.ts` und `tests/accessibility.spec.ts`) leiten Ziele zur Laufzeit aus den
+  `tests/details/haushalt.spec.ts` und `tests/accessibility.spec.ts`) leiten Ziele zur Laufzeit aus den
   Seiten ab und nennen keine Beträge, Titel oder Vorhaben.

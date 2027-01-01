@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
+import { browserGroups, groupForSpec, groupNames, groupsForPath } from './lib/browser-groups.mjs';
 import { sourceCheckKey } from './ci-source-checks.mjs';
 import { isProjectionLogicPath, SCHEMA_TRIGGER_PATTERN, scopeFromChangedPaths } from './lib/d1-sync-scope.mjs';
 
@@ -105,10 +106,10 @@ function targets(...values) {
 }
 
 // Jede Datei trägt nur ihren tatsächlichen Bedarf bei. Prüfumfang und Release sind unabhängig.
-function impact(reason, { deploy = [], build = deploy, check = [], ui = [], a11y = [], compat = [], search = [],
+function impact(reason, { deploy = [], build = deploy, check = [], ui = [], a11y = [], compat = [],
   content = false, editorial = false, knowledge = false, unit = true, corpus = false, full = false,
-  d1 = false, details = false, documentation = false } = {}) {
-  return { reason, deploy, build, check, ui, a11y, compat, search, content, editorial, knowledge, unit, corpus, full, d1, details, documentation };
+  d1 = false, documentation = false } = {}) {
+  return { reason, deploy, build, check, ui, a11y, compat, content, editorial, knowledge, unit, corpus, full, d1, documentation };
 }
 
 // Diese Eingabefelder lesen ausschließlich die eigenen statischen Portalindizes.
@@ -128,13 +129,12 @@ function application(sites, path, logicPaths) {
     content: dependency || d1 || path.startsWith('apps/portal/src/lib/haushalt/'),
     a11y: interactive || dependency || search ? sites : [],
     compat: interactive || dependency ? sites : [],
-    search: search || dependency ? sites : [],
   });
 }
 
 function conservative(reason) {
   return impact(reason, { deploy: SITE_TARGETS, check: SITE_TARGETS, ui: SITE_TARGETS, a11y: SITE_TARGETS,
-    compat: SITE_TARGETS, search: SITE_TARGETS, content: true, knowledge: true, d1: true, full: true });
+    compat: SITE_TARGETS, content: true, knowledge: true, d1: true, full: true });
 }
 
 /**
@@ -314,7 +314,7 @@ function comparedImpact(file, base, head) {
         && new Date(config.referenceDate).toISOString().slice(0, 10) === config.referenceDate;
       // Auch ohne geänderte Normdateien können Fassungen, Indizes und Freigaben wechseln.
       if (dateOnly(before) && dateOnly(after)) return impact('Stichtag und zeitliche Rechtswirkung', {
-        deploy: SITE_TARGETS, content: true, knowledge: true, d1: true, full: true, ui: SITE_TARGETS, search: SITE_TARGETS,
+        deploy: SITE_TARGETS, content: true, knowledge: true, d1: true, full: true, ui: SITE_TARGETS,
       });
     } else if (internalManifestChange(file, before, after)) {
       return impact('Interne npm-Einstiege', { knowledge: true });
@@ -363,10 +363,14 @@ function pathImpact(path, logicPaths = null, base, head) {
     return impact('Testbestand', { ui: SITE_TARGETS, a11y: SITE_TARGETS, corpus: true });
   }
   if (path === 'tests/accessibility.spec.ts') return impact('Barrierefreiheit', { a11y: SITE_TARGETS });
-  if (path === 'tests/holdings-navigator.spec.ts') return impact('Beteiligungsnavigator', { ui: ['portal'], details: true });
-  if (/^playwright[^/]*\.ts$|^tests\/(?:.*\.spec\.ts|helpers\/(?:browser|law-runtime)\.ts)$/u.test(path)) {
+  const spec = groupForSpec(path);
+  if (spec) {
+    const { site } = browserGroups[spec];
+    return impact('Fachtest', { ui: [site], compat: [site] });
+  }
+  if (path === 'scripts/lib/browser-groups.mjs' || /^playwright[^/]*\.ts$|^tests\/(?:.*\.spec\.ts|helpers\/.*\.ts)$/u.test(path)) {
     return impact('Browsertests', { ui: SITE_TARGETS, compat: SITE_TARGETS,
-      a11y: path.startsWith('playwright') ? SITE_TARGETS : [], details: path.endsWith('browser-details.spec.ts') });
+      a11y: path.startsWith('playwright') ? SITE_TARGETS : [], corpus: path.startsWith('tests/helpers/') });
   }
   if (path.startsWith('tests/')) return impact('Tests', { corpus: /^tests\/(?:corpus|fixtures|helpers)\//u.test(path) });
   if (path.startsWith('scripts/')) return scriptImpact(path, logicPaths);
@@ -424,6 +428,9 @@ function resultFor(impacts, paths, { closureKnown = true, base, head } = {}) {
   }
   const corpusWorker = runFullCorpusSmoke ? ['law'] : [];
   const uiTargets = sites('ui');
+  // Erst je Pfad auf seine Anwendung begrenzen, dann vereinigen. Kein Kreuzprodukt im Misch-Diff.
+  const selected = new Set(impacts.flatMap((item, index) => groupsForPath(paths[index] ?? '', item.ui)));
+  const detailGroups = groupNames.filter((name) => selected.has(name));
   const a11yTargets = sites('a11y');
   const scope = scopeForTargets(deployTargets, impacts.every((item) => item.documentation));
   const reasons = [...new Set(impacts.map((item) => item.reason))];
@@ -436,7 +443,7 @@ function resultFor(impacts, paths, { closureKnown = true, base, head } = {}) {
     deployLaw: deployTargets.includes('law'),
     buildTargets: targets(sites('build'), uiTargets, a11yTargets, corpusWorker),
     releaseTargets: targets(deployTargets, runD1Check || deployTargets.length ? corpusWorker : []),
-    uiTargets, a11yTargets, compatTargets: sites('compat'), searchTargets: sites('search'),
+    uiTargets, a11yTargets, compatTargets: sites('compat'), detailGroups,
     checkPortal: sites('check').includes('portal'),
     checkLaw: sites('check').includes('law'),
     runContentCheck: any('content') || any('editorial'),
@@ -446,7 +453,6 @@ function resultFor(impacts, paths, { closureKnown = true, base, head } = {}) {
     runCorpusTests: any('corpus') || runFullCorpusSmoke,
     runD1Check,
     runD1Sync: runD1Check && !schema,
-    runDetails: any('details'),
     runUiSmoke: uiTargets.length > 0,
     runFullCorpusSmoke, largeCorpusChange,
     changedLaw,
@@ -566,8 +572,9 @@ async function main() {
       `release_targets=${result.releaseTargets.join(',')}`,
       `a11y_targets=${result.a11yTargets.join(',')}`,
       `compat_targets=${result.compatTargets.join(',')}`,
-      `search_targets=${result.searchTargets.join(',')}`,
-      `run_details=${result.runDetails}`,
+      `detail_groups=${result.detailGroups.join(',')}`,
+      // Beispielsweise kann nur das Portal Kompatibilität brauchen, aber nur OstRecht Fachfälle.
+      `compat_groups=${result.detailGroups.filter(name => result.compatTargets.includes(browserGroups[name].site)).join(',') || 'core-only'}`,
       `editorial_only=${result.editorialOnly}`,
       `changed_law=${result.changedLaw ? JSON.stringify(result.changedLaw) : ''}`,
       `run_full_corpus_smoke=${result.runFullCorpusSmoke}`,
@@ -587,7 +594,7 @@ async function main() {
       `| D1-Sync / Vollbestand-Smoke | ${enabled(result.runD1Sync)} / ${enabled(result.runFullCorpusSmoke)} |`,
       `| Barrierefreiheit | ${sites(result.a11yTargets)} |`,
       `| Firefox und WebKit | ${sites(result.compatTargets)} |`,
-      `| Suchfälle | ${sites(result.searchTargets)} |`,
+      `| Fachgruppen | ${result.detailGroups.join(', ') || '–'} |`,
       `| Gezielte Rechtsprojektion | ${enabled(result.changedLaw)} |`,
       '', result.reasons.join(' · '),
     ];

@@ -1,11 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { APIRequestContext, Page } from '@playwright/test';
 
-import { normalizeSiteTargets } from '../scripts/lib/site-targets.mjs';
-
-// Beteiligungsnavigator des Staatsportals: nur mit gebautem Portal (SITE_TARGETS), sonst übersprungen.
-test.skip(!normalizeSiteTargets(process.env.SITE_TARGETS).includes('portal'), 'Beteiligungsnavigator gehört zum Staatsportal');
-
 interface Position { key: string; name: string; origin: string; level: string; legalFormGroup: string }
 interface Inventory { positions: Position[]; totals: { positionRows: number } }
 

@@ -73,6 +73,9 @@ for (const site of sites) {
       }
     }
 
+    if (/\/presse\/termine\/[^/]+\/index\.html$/u.test(file) && !isRedirectDocument
+      && !structuredData.some(entry => entry?.['@type'] === 'Event')) failures.push(`${file}: Termindaten fehlen`);
+
     if (site.normPattern?.test(file)) {
       const legislation = structuredData.find((entry) => entry?.['@type'] === 'Legislation');
       if (!legislation) failures.push(`${file}: strukturierte Gesetzesdaten fehlen`);
@@ -108,6 +111,17 @@ for (const site of sites) {
   if (!robots.includes(`Sitemap: ${site.origin}/sitemap.xml`)) failures.push(`${site.root}/robots.txt: falsche Sitemap-URL`);
 
   if (site.name === 'Staatsportal') {
+    const calendar = await readFile(`${site.root}/presse/termine/kalender.ics`, 'utf8');
+    if (!/^BEGIN:VCALENDAR/mu.test(calendar) || !/^END:VCALENDAR/mu.test(calendar)) failures.push('Terminkalender unvollständig');
+
+    const overview = await readFile(`${site.root}/service/uebersicht/index.html`, 'utf8');
+    const paths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => new URL(match[1]).pathname));
+    const links = [...overview.matchAll(/<li class="record-list__item"[^>]*>[^]*?<a [^>]*href="([^"]+)"/gu)]
+      .map(match => new URL(match[1], site.origin).pathname);
+    if (!links.length || links.length !== new Set(links).size) failures.push('Serviceübersicht leer oder mit mehrfachen Zielen');
+    for (const path of links) {
+      if (!paths.has(path) || ['/suche/', '/404/', '/500/'].includes(path)) failures.push(`Serviceübersicht: unzulässiges Ziel ${path}`);
+    }
     if (/\/recht\/(?:norm|verkuendungen|sachgebiete)\//u.test(sitemap)) failures.push('Portal-Sitemap enthält Rechtsdetails');
     if (!sitemap.includes(`${site.origin}/recht/`)) failures.push('Portal-Sitemap enthält die Brückenseite nicht');
   } else if (sitemap.includes('/recht/')) {

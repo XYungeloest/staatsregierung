@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 export function sourceCheckKey(base, tree, scope) {
   if (![base, tree].every((id) => /^[a-f0-9]{40}$/u.test(id) && !/^0+$/u.test(id))) return '';
   const flags = [scope.runContentCheck, scope.editorialOnly, scope.runKnowledgeCheck, scope.checkPortal,
-    scope.checkLaw, scope.runUnitTests, scope.runCorpusTests, scope.runD1Check, scope.runD1Sync, scope.runFullCorpusSmoke, scope.runDetails];
-  const targets = [scope.buildTargets, scope.deployTargets, scope.uiTargets, scope.a11yTargets, scope.compatTargets, scope.searchTargets];
+    scope.checkLaw, scope.runUnitTests, scope.runCorpusTests, scope.runD1Check, scope.runD1Sync, scope.runFullCorpusSmoke];
+  const targets = [scope.buildTargets, scope.deployTargets, scope.uiTargets, scope.a11yTargets, scope.compatTargets, scope.detailGroups];
   if (!flags.every((flag) => typeof flag === 'boolean') || !scope.closureKnown || !targets.every(Array.isArray)) return '';
   return createHash('sha256').update(JSON.stringify([base, tree, flags, targets, scope.changedLaw])).digest('hex');
 }

@@ -119,22 +119,25 @@ einmal gebaut; die `*:run`-Varianten arbeiten auf dem vorhandenen Build.
 
 ### Auswahl und Sichtprüfung
 
-Wähle Prüfungen nach der tatsächlichen Wirkung. Nutze bestehende generische Prüfungen zuerst.
-Ein neuer dauerhafter Test braucht eine eigenständige Anforderung oder einen plausibel
-wiederkehrenden, bisher ungedeckten Fehler. Eine einzelne Veröffentlichung, ein Stichtag, ein
-geänderter Text oder ein beabsichtigtes Design allein begründen keinen neuen Regressionstest.
+Wähle Prüfungen nach dem Risiko und nutze zuerst die vorhandenen generischen Fälle.
+Prüfe Datenregeln möglichst an den Daten. Playwright ist für echte Bedienwege,
+Browserzustände, Layout und Barrierefreiheit da. Begründe vor einem neuen dauerhaften
+Browserfall kurz im PR, welcher Fehler wiederkehren kann, welche Prüfung ihn verfehlt
+und warum eine schnellere Prüfung nicht genügt. Einzelne Normen, Veröffentlichungen,
+Stichtage, neue Seiten, Textänderungen oder gewünschte Designvarianten allein reichen
+dafür nicht aus. Halte einmalige Abnahmebeispiele aus der Suite heraus. Ordne Fachfälle
+der passenden Gruppe zu und entferne überholte Prüfungen.
 
-Bei Design, Layout und sichtbaren Interaktionen öffnet Codex die betroffenen Seiten lokal im
-Browser, bedient sie und betrachtet gezielte Screenshots selbst. Prüfe Desktop und Mobil,
-bei Bedarf kritische Zwischenbreiten, Zoom, lange Texte und geöffnete Zustände. Achte auf
-Überlauf, Überdeckung, abgeschnittene Inhalte, unglückliche Umbrüche, sichtbaren Fokus,
-Abstände und Lesbarkeit. Behebe Probleme im Auftragsumfang und betrachte die korrigierten
-Ansichten erneut. Bei reiner Redaktion genügt eine gezielte Sichtkontrolle bei konkretem
-Darstellungsrisiko.
+Bei sichtbaren Änderungen öffnet Codex die betroffenen Ansichten lokal im Browser,
+bedient sie und **betrachtet die temporären Screenshots selbst**. Prüfe Desktop und Mobil,
+je nach Risiko auch Zwischenbreiten, Zoom, lange Texte und geöffnete Zustände. Achte auf
+Umbrüche, Überlauf, Überdeckung, abgeschnittene Inhalte, sichtbaren Fokus, Abstände und
+Lesbarkeit. Behebe Probleme im Auftragsumfang und betrachte die korrigierten Ansichten
+erneut. Bei reiner Redaktion genügt eine gezielte Sichtkontrolle bei konkretem Darstellungsrisiko.
 
-Screenshots dienen lokal als temporäre Arbeitsmittel außerhalb des Repositories. Eine erzeugte
-Datei allein belegt keine Sichtprüfung. GitHub Actions führt keine Pixelvergleiche durch.
-Benenne technisch unmögliche Sichtprüfungen und deren Umfang im Abschlussbericht.
+Screenshots bleiben außerhalb des Repositories. GitHub Actions verwendet weder
+Screenshot-Baselines noch Pixelvergleiche. Benenne technisch unmögliche Sichtprüfungen
+und deren Umfang im Abschlussbericht.
 
 ## Inhalt und Redaktion
 
