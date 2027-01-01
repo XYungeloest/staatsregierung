@@ -110,7 +110,7 @@ classify ─┬─ build ───────────────┬─ run
    angeforderten Quellprüfungen aus. Den Release-Build erzeugt `main` immer selbst mit den
    Ziel-Origins und der Haushaltsfreigabe. Assets, Links, SEO und Laufzeit-Smokes prüfen
    dieses Artefakt. Das PR-Artefakt gehört ausschließlich zur Vorschau.
-3. `d1_seed` läuft parallel zum Build, nur bei `run_full_corpus_smoke`: Seed-Fingerabdruck
+3. `d1_seed` läuft bei `run_full_corpus_smoke` parallel zu einem benötigten Build. Seed-Fingerabdruck
    bestimmen, Snapshot aus dem Actions-Cache (`d1-seed-<Fingerabdruck>`) wiederherstellen und
    verifizieren; ohne Treffer genau eine Projektion, danach Snapshot im Cache speichern.
 4. `runtime_smoke` prüft die Kennungen und die unverzichtbaren Nutzerwege am Release-Build.
@@ -324,10 +324,9 @@ Rechtsbestand, Portalgrundlagen, Stichtag, Seed-Werkzeuge oder die Versionen von
 miniflare und workerd sich ändern; CSS, Komponenten, Darstellungslogik außerhalb des Abschlusses
 (Herkunftsbadges in `norms/origin-presentation.ts`, Zielbezeichnungen in `config/site.ts`,
 Datumsformat in `norms/display.ts`), Tests oder Dokumentation ändern ihn nicht. `npm run norms:runtime:d1-seed-fingerprint -- --json
---ref <Commit>` bestimmt ihn für einen Basis-Commit (Cache-Schlüssel des Äquivalenznachweises). Der Job-Summary jedes
-Laufs zeigt Status (`restored`/`built`), Projektions-, Verifikations- und Einsetzdauer sowie die
-Laufzeiten von Build, Verifikation, A11y und Browser. Der Workflow `OstRecht-Vollbestand-Smoke`
-läuft wöchentlich und manuell mit demselben Cache; `refresh_seed` erzwingt die Projektion.
+--ref <Commit>` bestimmt ihn für einen Basis-Commit (Cache-Schlüssel des Äquivalenznachweises). Die Jobübersichten nennen
+den Seed-Status und die jeweils gemessenen Laufzeiten. Der Workflow `full-corpus-smoke.yml`
+läuft wöchentlich und manuell mit demselben Cache. `refresh_seed` erzwingt die Projektion.
 
 Laufzeitziele (Richtwerte, keine harten Grenzen):
 
@@ -555,9 +554,9 @@ Diese Punkte sind wiederkehrende Pflegeanforderungen, keine erledigbaren Aufgabe
   Themendaten (`highlightFrom`/`highlightUntil`); sie werden nicht gesetzt oder verlängert, um ein
   Layout zu füllen. Die Startseite ist für eine, zwei und drei aktive Hervorhebungen gestaltet;
   `content/portal/topic-coverage.json` legt die Mindestzahl fest.
-- Vor jeder Produktionsfreigabe erfolgt zusätzlich zu den automatisierten Prüfungen ein kurzer
-  manueller Tastatur- und Screenreader-Test sowie eine Sichtprüfung der festgelegten Mobil-,
-  Tablet- und Desktopbreiten.
+- Prüfe bei sichtbaren Änderungen die betroffenen Wege vor der Produktionsfreigabe zusätzlich
+  mit Tastatur und Screenreader sowie auf typischen Mobil- und Desktopbreiten. Bei reiner
+  Redaktion genügt die gezielte Sichtkontrolle bei konkretem Darstellungsrisiko.
 - Nach abgeschlossenen Arbeiten werden `README.md`, `CONTENT.md`, `CONTENT_GAPS.md`, `TODO.md`,
   `DESIGN.md`, `docs/` und `knowledge/` auf veraltete Aussagen geprüft; Erledigtes wird entfernt,
   nicht archiviert. Generierte Dateien (`knowledge/generated/`, `data/recht/consolidation-report.md`)

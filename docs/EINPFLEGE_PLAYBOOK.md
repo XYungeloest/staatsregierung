@@ -58,10 +58,8 @@ Phase 7  CI beobachten, rote Jobs auflösen             → Kapitel 12–13
 
 Die Phasen sind **nicht** vertauschbar. Insbesondere gilt:
 
-- `knowledge:build` läuft **vor** `content:check`, nie danach. `content:check` beginnt mit
-  `holdings:check` und endet mit `node scripts/knowledge.mjs check`, das die generierten Dateien
-  byteweise vergleicht; wer erst prüft und dann generiert, bekommt einen Fehlschlag, der nichts mit
-  seinem Inhalt zu tun hat.
+- `knowledge:build` läuft **vor** `content:check`, nie danach. `content:check` enthält
+  `holdings:check` und `node scripts/knowledge.mjs check`. Beide prüfen bereits erzeugte Dateien.
 - Der Stichtag wird **vor** den Themen fortgeschrieben, weil `updatedAt` eines Themas nie nach dem
   Stichtag liegen darf (`scripts/check-topic-coverage.mjs:76-77`).
 - Migrationen der D1 werden **vor** dem Deployment eingespielt, nie danach.
@@ -425,9 +423,10 @@ Ressort-Slug) sind alle signifikant. `memberPersonSlugs` enthält nur Personen m
 `membership: 'member'`. Das Büro des Staatspräsidenten (Slug `staatskanzlei`) steht gesondert
 unter `ministryLeaders`. Die Büroleitung allein begründet keine Mitgliedschaft.
 
-**Ungeschriebene Konventionen des Personenprofils**, die die Browser-Smokes erzwingen: `bildAlt`
-beginnt mit „Porträt von “, `bildnachweis` gesetzt, `kontakt.email` gesetzt und auf
-`freistaat-ostdeutschland.de`.
+**Konventionen des Personenprofils**
+
+`bildAlt` beginnt mit „Porträt von “. Gib den `bildnachweis` und unter `kontakt.email`
+eine Adresse auf `freistaat-ostdeutschland.de` an.
 
 **`applyCabinetReshuffle`** ist eine Bibliotheksfunktion ohne CLI, deckt nur „Ressort wechselt die
 Leitung“ ab und erzeugt zudem die andere ID-Form. `assignments.json` wird redaktionell editiert.
@@ -490,11 +489,11 @@ heutigem `asOf` einträgt, **muss** den Dokument-`asOf` mit anheben.
 **Generatorkette** (Reihenfolge zwingend):
 
 ```bash
-npm run knowledge:check && npm run knowledge:build && npm run knowledge:check && git status --porcelain
+npm run knowledge:build && npm run knowledge:check && git status --porcelain
 ```
 
-Mitzucommitten: `knowledge/generated/INDEX.json`, `knowledge/generated/LLM_CONTEXT.md` und — bei
-Beteiligungsänderungen — `content/regierung/beteiligungsinventar.json`.
+Bei Änderungen die erzeugten Dateien in `knowledge/generated/`, `knowledge/AGENDA.md`,
+`knowledge/VOLLZUGSAUFTRAEGE.md` und `content/regierung/beteiligungsinventar.json` mit einchecken.
 
 **Klarstellungen.** Für jede nicht triviale Quellenbewertung eine Datei
 `knowledge/clarifications/<JJJJ-MM-TT>-<thema>.md` mit H1-Titel anlegen und als Quelle
@@ -912,7 +911,6 @@ Interaktion kommen Browser-, Layout- und Barrierefreiheitsprüfungen hinzu.
 
 ### 8.3 Grenzen der lokalen Prüfung
 
-
 | Bereich | Grund | Ersatz |
 | --- | --- | --- |
 | Produktive D1-Entscheidung | braucht `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` | PR-Job `d1_token_check` lesen |
@@ -1040,7 +1038,7 @@ erforderlich. Prüfe abweichende Ergebnisse vor der Freigabe.
 
 ## 13 Wenn etwas rot ist
 
-**`quality` bricht an `git diff --exit-code -- knowledge/generated` ab** → `npm run knowledge:build`
+**`quality` meldet abweichende generierte Dateien** → `npm run knowledge:build`
 ausführen und die generierten Dateien committen.
 
 **`content:check` bricht mit ENOENT auf `content/organisation/snapshots/…json` ab** → der

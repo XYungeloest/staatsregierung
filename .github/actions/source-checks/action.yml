@@ -23,8 +23,9 @@ runs:
         node scripts/check-docs.mjs
         if [[ "$KNOWLEDGE" == true ]]; then
           npm run knowledge:build
-          git diff --exit-code -- knowledge/generated content/regierung/beteiligungsinventar.json
-          EXTRA=$(git ls-files --others --exclude-standard -- knowledge/generated content/regierung/beteiligungsinventar.json)
+          GENERATED=(knowledge/generated knowledge/AGENDA.md knowledge/VOLLZUGSAUFTRAEGE.md content/regierung/beteiligungsinventar.json)
+          git diff --exit-code -- "${GENERATED[@]}"
+          EXTRA=$(git ls-files --others --exclude-standard -- "${GENERATED[@]}")
           if [[ -n "$EXTRA" ]]; then printf 'Generierte Dateien fehlen im Commit:\n%s\n' "$EXTRA"; exit 1; fi
         fi
         if [[ "$EDITORIAL" == true ]]; then

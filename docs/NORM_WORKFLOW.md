@@ -235,8 +235,8 @@ verwandte Normen, Themen, Pressemitteilungen sowie mittelbare Auswirkungen und Q
 prüfen. Bestätigtes Kontextwissen wird mit Quellen und Gültigkeitszeitraum in den Wissenshub
 überführt. Ungeprüftes Gesprächswissen verbleibt in `knowledge/conversation-candidates.json`.
 
-Der vollständige Lauf prüft Content, Wissenshub, Unit-Tests und Astro/TypeScript, baut beide
-Anwendungen einmal und prüft danach Links, SEO sowie repräsentative Chromium- und
-Accessibility-Smokes gegen diesen Build (OstRecht mit dem lokalen D1-Seed aus
-`scripts/d1-runtime-seed.mjs`). Visuelle Baselines werden bei betroffenen Oberflächen separat und
-erst nach Sichtprüfung aktualisiert.
+Für gewöhnliche Eingänge gelten die gezielten Prüfungen aus dem
+[Playbook](EINPFLEGE_PLAYBOOK.md#8-abschlussprüfung-die-befehlsketten).
+Bei Änderungen an Parser, Suche oder Projektion prüft `npm run test:full` zusätzlich
+Korpus und Browserwege mit dem vollständigen lokalen Rechtsbestand. Kontrolliere sichtbare
+Änderungen gemäß [Betriebsrunbook](DEPLOYMENT_RUNBOOK.md#lokale-sichtprüfung) im Browser.

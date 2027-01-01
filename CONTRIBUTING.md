@@ -40,8 +40,10 @@ Wähle die Prüfungen passend zur Änderung und nenne im Pull Request auch nicht
   `npx playwright install chromium` den benötigten Browser vor dem ersten Lauf. Prüfe sichtbare
   Änderungen auch in den betroffenen Ansichten. Die Testkategorien stehen im
   [Deployment-Runbook](docs/DEPLOYMENT_RUNBOOK.md).
-- Kanonische Inhalte: `npm run content:check` und die Prüfungen des jeweiligen Redaktionsworkflows.
-- Wissenshub: `npm run knowledge:check`, `npm run knowledge:build`, erneut `npm run knowledge:check`.
+- Für Portaltexte und Bilder genügen `npm run content:portal` und der betroffene Build mit Links und SEO.
+  Für Rechtsdaten und Haushalt gilt `npm run content:check` mit dem jeweiligen Fachworkflow.
+- Beim Wissenshub zuerst `npm run knowledge:build`, dann `npm run knowledge:check` oder die
+  vollständige Inhaltsprüfung ausführen.
 
 Für neue Unterlagen aus `temp-neu/` gilt der vollständige Ablauf im
 [Einpflege-Playbook](docs/EINPFLEGE_PLAYBOOK.md), für Normquellen der

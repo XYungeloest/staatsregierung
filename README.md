@@ -67,9 +67,9 @@ Die folgenden Befehle laufen auch direkt mit npm.
 npm ci
 npm run dev            # Staatsportal
 npm run dev:recht      # OstRecht
-npm run content:check
-npm run knowledge:check
-npm run knowledge:build
+npm run knowledge:build  # bei Änderungen am Wissenshub
+npm run content:portal   # gewöhnliche Portalredaktion
+npm run content:check    # vollständige Inhaltsprüfung einschließlich Wissenshub
 npm run check
 npm run test:fast      # schnelle Unit-Tests (Sekunden)
 npm run test:pr        # Typen, schnelle Tests, beide Builds, Links, SEO und kurze Browserprüfungen am Fixture

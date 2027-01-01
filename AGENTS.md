@@ -41,10 +41,9 @@ TODO-Hygiene.
 
 Bestätigte Wissenseinträge benötigen konkrete Quellenreferenzen und, soweit bekannt, Gültigkeitszeiträume. Gesprächswissen bleibt bis zur Prüfung ausschließlich in `knowledge/conversation-candidates.json`. Alte Wiki- und Kontextdateien dürfen nicht ungeprüft als aktueller Stand übernommen werden. Als externe Wikiquelle ist ausschließlich `https://politiksim.miraheze.org/wiki/` zulässig.
 
-Nach Änderungen am Wissenshub ausführen:
+Nach Änderungen am Wissenshub zuerst die geprüften Ableitungen erzeugen. Bei einem anschließenden `npm run content:check` ist die separate Konsistenzprüfung darin enthalten.
 
 ```sh
-npm run knowledge:check
 npm run knowledge:build
 npm run knowledge:check
 ```
@@ -97,9 +96,8 @@ Dependencies werden im jeweils nutzenden Workspace deklariert. Die Root-Kommando
 Wichtige Befehle:
 
 ```sh
-npm run content:check
-npm run knowledge:check
 npm run knowledge:build
+npm run content:check    # einschließlich Wissenshub
 npm run check
 npm run test:fast      # schnelle Unit-Tests
 npm run test:pr        # Typen, schnelle Tests, beide Builds, Links, SEO und kurze Browserprüfungen am Fixture
@@ -137,7 +135,6 @@ Darstellungsrisiko.
 Screenshots dienen lokal als temporäre Arbeitsmittel außerhalb des Repositories. Eine erzeugte
 Datei allein belegt keine Sichtprüfung. GitHub Actions führt keine Pixelvergleiche durch.
 Benenne technisch unmögliche Sichtprüfungen und deren Umfang im Abschlussbericht.
-
 
 ## Inhalt und Redaktion
 

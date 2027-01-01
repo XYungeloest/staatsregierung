@@ -290,7 +290,7 @@ Zuarbeit in `docs/ZUARBEITSFORMULAR.md`, wiederkehrende Pflegeregeln in
   erreichbar. Fertig, wenn unter 640 px jeder Bezirk genau einmal als Liste erscheint, die
   Bereichsnavigation auch mobil erreichbar bleibt, je eine Messung beides festhält und die
   Reflow-Messung „200-Prozent-Zoom und reduzierte Bewegung bewahren die Kernfunktionen“
-  (`tests/browser-smoke.spec.ts`, 320 × 360 CSS-Pixel bei Gerätepixelverhältnis 2) grün bleibt.
+  (`tests/browser-details.spec.ts`, 320 × 360 CSS-Pixel bei Gerätepixelverhältnis 2) grün bleibt.
 
 ### Maskottchenwettbewerb
 
