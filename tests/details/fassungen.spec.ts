@@ -161,6 +161,8 @@ test('Primäre Navigation öffnet eigenständige Ansichten und bewahrt konkrete 
   const head = await page.locator('.norm-page-header').textContent();
   for (const [section, segment] of tabs) {
     await page.locator(`[data-norm-tab="${section}"]`).click();
+    // Beim Streaming kann der Kopf schon mitten im ersten Textabschnitt gefunden werden.
+    await page.waitForLoadState('domcontentloaded');
     expect(new URL(page.url()).pathname).toBe(`/norm/${norm.slug}/version/${norm.historical.versionId}/${segment}/`);
     expect(await page.locator('.norm-page-header').textContent()).toBe(head);
     await expect(page.locator('.norm-band')).toContainText('HISTORISCHE FASSUNG');
