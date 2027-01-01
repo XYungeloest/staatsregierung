@@ -1,7 +1,7 @@
 {
   "generatedAt": "2027-01-01",
   "editorialAsOf": "2027-01-01",
-  "count": 3372,
+  "count": 3419,
   "items": [
     {
       "id": "agenda-abraumklub",
@@ -640,6 +640,18 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-ausstieg-2027",
+      "title": "Ausstiegsberatung und Beteiligung",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Ausstiegsberatung"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-01",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-barlow-dismissal",
       "title": "Thomas Henry Barlow scheidet aus der Staatsorganisation aus",
       "type": "timeline-event",
@@ -1112,6 +1124,18 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-ehren-musikdienst-2027",
+      "title": "Ehren- und Musikdienst der Bereitschaftspolizei",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Ehren-"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-01",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-eighth-volkskammer-constituted-2026",
       "title": "Achte Volkskammer konstituiert sich",
       "type": "timeline-event",
@@ -1547,6 +1571,18 @@
       "target": "knowledge/timeline.json"
     },
     {
+      "id": "event-jugendaustausch-2027",
+      "title": "Jugendaustausch und Partnerschaften",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Jugendaustausch"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-01",
+      "target": "knowledge/timeline.json"
+    },
+    {
       "id": "event-kuba-sondersitzung-2026",
       "title": "Sondersitzung des Staatsrates und offener Brief an Kuba",
       "type": "timeline-event",
@@ -1572,6 +1608,18 @@
       ],
       "validFrom": "2026-12-30",
       "validTo": "2026-12-30",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-kulturpass-2027",
+      "title": "Kulturpass für den Jahrgang 2027",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Kulturpass"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-01",
       "target": "knowledge/timeline.json"
     },
     {
@@ -1613,6 +1661,18 @@
       ],
       "validFrom": "2026-07-21",
       "validTo": "2026-07-21",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-mieterschutz-2027",
+      "title": "Mieterschutz und Wohnraumversorgung",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Mieterschutz"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-01",
       "target": "knowledge/timeline.json"
     },
     {
@@ -2431,6 +2491,18 @@
       ],
       "validFrom": "2026-07-16",
       "validTo": "2026-07-16",
+      "target": "knowledge/timeline.json"
+    },
+    {
+      "id": "event-personalverfahren-2027",
+      "title": "Personalverfahren und Bezüge",
+      "type": "timeline-event",
+      "aliases": [],
+      "tags": [
+        "Personalverfahren"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-01",
       "target": "knowledge/timeline.json"
     },
     {
@@ -19940,8 +20012,8 @@
         "ermaechtigung",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "teilweise",
+      "validFrom": "2026-04-03",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -19954,11 +20026,11 @@
       "tags": [
         "gesetz-uber-den-kulturpass-fur-junge-erwachsene-im-freistaat-ostdeutschland",
         "Artikel 1 § 10 Nummer 6 (erste Nummer der Aufzählung) in Verbindung mit § 5 Absatz 3",
-        "rechtsetzung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-04-03",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -19971,11 +20043,11 @@
       "tags": [
         "gesetz-uber-den-kulturpass-fur-junge-erwachsene-im-freistaat-ostdeutschland",
         "Artikel 1 § 10 Nummer 7 (zweite Nummer der Aufzählung) in Verbindung mit § 5 Absatz 2 und 3",
-        "rechtsetzung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-04-03",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -19988,11 +20060,11 @@
       "tags": [
         "gesetz-uber-den-kulturpass-fur-junge-erwachsene-im-freistaat-ostdeutschland",
         "Artikel 1 § 10 Nummer 8 (dritte Nummer der Aufzählung)",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-04-03",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -20005,11 +20077,11 @@
       "tags": [
         "gesetz-uber-den-kulturpass-fur-junge-erwachsene-im-freistaat-ostdeutschland",
         "Artikel 1 § 10 Nummer 9 (vierte Nummer der Aufzählung)",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-04-03",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -20022,11 +20094,11 @@
       "tags": [
         "gesetz-uber-den-kulturpass-fur-junge-erwachsene-im-freistaat-ostdeutschland",
         "Artikel 1 § 10 Nummer 10 (fünfte Nummer der Aufzählung)",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-04-03",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -20039,11 +20111,11 @@
       "tags": [
         "gesetz-uber-den-kulturpass-fur-junge-erwachsene-im-freistaat-ostdeutschland",
         "Artikel 1 § 10 Nummer 11 (sechste Nummer der Aufzählung)",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-04-03",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -28242,7 +28314,7 @@
         "fristgebunden",
         "plan"
       ],
-      "status": "offen",
+      "status": "teilweise",
       "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": null,
@@ -28327,7 +28399,7 @@
         "vollzug",
         "organbestellung"
       ],
-      "status": "offen",
+      "status": "teilweise",
       "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": null,
@@ -29213,6 +29285,40 @@
       ],
       "status": "offen",
       "validFrom": "2026-12-22",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2027-3-qualifizierung",
+      "type": "implementation-mandate",
+      "title": "Qualifizierung für vor 2028 übertragene Führungsfunktionen nachholen.",
+      "aliases": [],
+      "tags": [
+        "anpassung-vorbereitungsdienst-polizeiausbildung",
+        "Art. 3 Nr. 8, § 40 Abs. 2",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": "2028-12-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-ogvbl-2027-9-schwerpunkte",
+      "type": "implementation-mandate",
+      "title": "Schwerpunkte der Gemeindeanlage je Ort eröffnen und Förderwege veröffentlichen.",
+      "aliases": [],
+      "tags": [
+        "ostdeutsche-mietenstoppverordnung",
+        "Begründung Teil A",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-03-01",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -34270,8 +34376,8 @@
         "ermaechtigung",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "teilweise",
+      "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -34284,11 +34390,11 @@
       "tags": [
         "ostdeutsches-kulturpassgesetz",
         "§ 10 Nummer 6 bis 11 (in Verbindung mit § 5 Absatz 3)",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -34304,11 +34410,11 @@
       "tags": [
         "ostdeutsches-kulturpassgesetz",
         "§ 10 Nummer 12 in Verbindung mit § 9",
-        "rechtsetzung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -34324,11 +34430,11 @@
       "tags": [
         "ostdeutsches-kulturpassgesetz",
         "§ 9 in Verbindung mit § 10 Nummer 12",
-        "rechtsetzung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2027-01-01",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -38272,8 +38378,8 @@
         "rechtsetzung",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "teilweise",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -38440,8 +38546,8 @@
         "rechtsetzung",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "teilweise",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -38457,11 +38563,11 @@
       "tags": [
         "soziale-grundversorgungsgesetz",
         "§ 31 Absatz 1 Nummer 1",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -38474,11 +38580,11 @@
       "tags": [
         "soziale-grundversorgungsgesetz",
         "§ 31 Absatz 1 Nummer 1, 3, 4 und 5",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -38648,11 +38754,11 @@
       "tags": [
         "soziale-grundversorgungsgesetz",
         "§ 31 Absatz 1 Nummer 2",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -38853,11 +38959,11 @@
       "tags": [
         "soziale-grundversorgungsgesetz",
         "§ 31 Absatz 1 Nummer 3",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -38990,11 +39096,11 @@
       "tags": [
         "soziale-grundversorgungsgesetz",
         "§ 31 Absatz 1 Nummer 4",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -39010,11 +39116,11 @@
       "tags": [
         "soziale-grundversorgungsgesetz",
         "§ 31 Absatz 1 Nummer 5",
-        "ermaechtigung",
+        "information",
         "rechtsverordnung"
       ],
-      "status": "offen",
-      "validFrom": null,
+      "status": "erfuellt",
+      "validFrom": "2026-09-12",
       "validTo": null,
       "deadlineDate": null,
       "target": "knowledge/implementation-mandates.json"
@@ -42118,6 +42224,193 @@
       "validFrom": "2026-12-24",
       "validTo": null,
       "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-10-antraege",
+      "type": "implementation-mandate",
+      "title": "Anträge erstmals zugelassener Gemeinden und Ergänzungen für 2027 berücksichtigen.",
+      "aliases": [],
+      "tags": [
+        "aenderung-frl-gebundener-mietwohnraum",
+        "VIIa Nr. 2 und 3",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-10-liste",
+      "type": "implementation-mandate",
+      "title": "Fördergebietsliste veröffentlichen.",
+      "aliases": [],
+      "tags": [
+        "aenderung-frl-gebundener-mietwohnraum",
+        "VIIa Nr. 1",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-10-nachweise",
+      "type": "implementation-mandate",
+      "title": "Nachweise berücksichtigen und über die Zulassung entscheiden.",
+      "aliases": [],
+      "tags": [
+        "aenderung-frl-gebundener-mietwohnraum",
+        "VIIa Nr. 1",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-11-evaluierung",
+      "type": "implementation-mandate",
+      "title": "Berichtsentwurf zur Zweckentfremdung nach Vorbereitung 2027 vorlegen.",
+      "aliases": [],
+      "tags": [
+        "vwv-mieterschutz",
+        "V Nr. 2",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": "2028-02-15",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-11-mietspiegel",
+      "type": "implementation-mandate",
+      "title": "Pflicht für Gemeinden mit mehr als 50.000 Einwohner:innen anhand aktueller Daten und Veröffentlichungen prüfen.",
+      "aliases": [],
+      "tags": [
+        "vwv-mieterschutz",
+        "IV Nr. 1",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": "2027-06-30",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-11-unterrichtung",
+      "type": "implementation-mandate",
+      "title": "Volkskammer über die Evaluation unterrichten.",
+      "aliases": [],
+      "tags": [
+        "vwv-mieterschutz",
+        "V Nr. 2",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": "2028-03-31",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-11-verzeichnis",
+      "type": "implementation-mandate",
+      "title": "Gebietsverzeichnis einschließlich historischer Fassungen und Begründungen fortführen.",
+      "aliases": [],
+      "tags": [
+        "vwv-mieterschutz",
+        "II Nr. 1",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": null,
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-2-foerderung",
+      "type": "implementation-mandate",
+      "title": "Anträge auf Partnerschaftsförderung vor Beginn entgegennehmen.",
+      "aliases": [],
+      "tags": [
+        "landesbeirat-und-partnerschaften-voelkerfreundschaft",
+        "Anlage zu Nr. 3",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-03-01",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-2-vorschlaege",
+      "type": "implementation-mandate",
+      "title": "Vorschläge zur Besetzung des ersten Beirats behandeln.",
+      "aliases": [],
+      "tags": [
+        "landesbeirat-und-partnerschaften-voelkerfreundschaft",
+        "Nr. 2",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-02-01",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-3-vorschlaege",
+      "type": "implementation-mandate",
+      "title": "Vorschläge zur Besetzung des ersten Beirats behandeln.",
+      "aliases": [],
+      "tags": [
+        "ausstiegsberatung-und-beirat-wehrhafte-demokratie",
+        "Nr. 4",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "deadlineDate": "2027-02-01",
+      "target": "knowledge/implementation-mandates.json"
+    },
+    {
+      "id": "mandate-stanzo-2027-4-vorlage",
+      "type": "implementation-mandate",
+      "title": "Ergebnis der Funktionsprüfung dem Staatsrat vorlegen.",
+      "aliases": [],
+      "tags": [
+        "vwv-beamtenfunktionen",
+        "VI Nr. 1",
+        "fristgebunden",
+        "vollzug"
+      ],
+      "status": "offen",
+      "validFrom": "2027-01-02",
+      "validTo": null,
+      "deadlineDate": "2027-03-31",
       "target": "knowledge/implementation-mandates.json"
     },
     {
@@ -49983,6 +50276,138 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-ogvbl-2027-1",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 1",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-10",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 10",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-11",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 11",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-2",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 2",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-3",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 3",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-4",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 4",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-5",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 5",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-6",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 6",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-7",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 7",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-8",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 8",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-ogvbl-2027-9",
+      "title": "Ostdeutsches Gesetz- und Verordnungsblatt 2027 Nr. 9",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-ogvbl-53",
       "title": "OGVBl. 2026 Nr. 53",
       "type": "source",
@@ -51948,6 +52373,138 @@
       "target": "knowledge/sources.json"
     },
     {
+      "id": "source-stanzo-2027-1",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 1",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-10",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 10",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-11",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 11",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-2",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 2",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-3",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 3",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-4",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 4",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-5",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 5",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-6",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 6",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-7",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 7",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-8",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 8",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
+      "id": "source-stanzo-2027-9",
+      "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 9",
+      "type": "source",
+      "aliases": [],
+      "tags": [
+        "law"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/sources.json"
+    },
+    {
       "id": "source-steelworks-valuation-2026-03-14",
       "title": "Unverbindliche Preisvorstellung Stahlwerk Eisenhüttenstadt",
       "type": "source",
@@ -52210,6 +52767,18 @@
       "validFrom": "2026-07-21",
       "validTo": null,
       "target": "knowledge/sources.json"
+    },
+    {
+      "id": "state-ausstieg-2027",
+      "title": "Ausstiegsberatung und Beteiligung",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Ausstiegsberatung"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
     },
     {
       "id": "state-beihilfe-besoldungsstufe-2027",
@@ -52493,6 +53062,54 @@
       "target": "knowledge/current-state.json"
     },
     {
+      "id": "state-ehren-musikdienst-2027",
+      "title": "Ehren- und Musikdienst der Bereitschaftspolizei",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Ehren-"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-jugendaustausch-2027",
+      "title": "Jugendaustausch und Partnerschaften",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Jugendaustausch"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-kulturpass-2027",
+      "title": "Kulturpass für den Jahrgang 2027",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Kulturpass"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-mieterschutz-2027",
+      "title": "Mieterschutz und Wohnraumversorgung",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Mieterschutz"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
       "id": "state-ostdeutscher-sprachgebrauch",
       "title": "Sprachgebrauch in der staatlichen Verwaltung",
       "type": "current-state",
@@ -52500,6 +53117,18 @@
       "tags": [
         "current-state",
         "Verwaltung"
+      ],
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "target": "knowledge/current-state.json"
+    },
+    {
+      "id": "state-personalverfahren-2027",
+      "title": "Personalverfahren und Bezüge",
+      "type": "current-state",
+      "aliases": [],
+      "tags": [
+        "Personalverfahren"
       ],
       "validFrom": "2027-01-01",
       "validTo": null,

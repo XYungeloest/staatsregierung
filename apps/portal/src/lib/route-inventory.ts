@@ -1,3 +1,4 @@
+import { housingUrl, housingTitle, housingSummary, municipalities } from './mieterschutz.ts';
 import { creditsUrl } from './photos.ts';
 import { report, reportUrl } from './verfassungsschutzbericht.ts';
 import { jobStatus, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
@@ -294,6 +295,16 @@ function staticRoutes(): StaticRoute[] {
       section: 'service',
       description: 'Verkündungen, Presseformate und zentrale Downloadangebote.',
       searchText: 'Publikationen Downloads Verkündungen Presse RSS Kalender Broschüren',
+    },
+    {
+      path: '/service/jahresbeginn-2027/', title: 'Das ändert sich zum Jahresbeginn 2027', section: 'service',
+      description: 'Kulturpass, Austausch, Beratung, öffentlicher Dienst und Mieterschutz mit den wichtigsten Terminen.',
+      lastmod: '2027-01-01',
+    },
+    {
+      path: housingUrl, title: housingTitle, description: housingSummary, section: 'service',
+      searchText: ['Mietpreisbremse Mietenstopp Kappungsgrenze Indexmiete Sperrfrist Erhaltungssatzung Wohnraumversorgung', ...municipalities.map(({name}) => name)].join(' '),
+      lastmod: '2027-01-01',
     },
     {
       path: reportUrl,

@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
 import JobOfferCard from '../../../components/portal/JobOfferCard.astro';
 import { splitJobOffersByDeadline } from '@ostrecht/shared/lib/portal/dates.ts';
-import { getCareerStoryUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getTopicUrl, getCareerStoryUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 import { loadCareerStories, loadJobOffers } from '@ostrecht/shared/lib/portal/content.ts';
 import { getHomeUrl, getServiceUrl } from '@ostrecht/shared/lib/portal/index.ts';
 
@@ -21,7 +21,7 @@ const employmentTypes = [...new Set(offers.map((offer) => offer.employmentType))
     <p class="eyebrow">Karriere</p>
     <h1>Arbeiten für den Freistaat</h1>
     <p class="lead">Wie weit ist es vom Zug zum Bus? Wo verläuft die Gemeindegrenze? Lernen Sie die Arbeit in der Landesverwaltung kennen.</p>
-    <p><a class="inline-link" href="#einblicke">Einblicke in die Arbeit</a>
+    <p><a class="inline-link" href="#einblicke">Einblicke in die Arbeit</a> · <a class="inline-link" href={getTopicUrl('staatsreform-und-verfassung') + '#oeffentlicher-dienst'}>Laufbahn und Vorbereitungsdienst</a>
       {expired.length > 0 && <> · <a class="inline-link" href="#stellenarchiv">Stellenarchiv ({expired.length})</a></>}
     </p>
     {expired.length > 0 && <p class="detail-line">Aus dem Archiv · <q>{expired[0].teaser}</q></p>}

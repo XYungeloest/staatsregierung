@@ -94,7 +94,34 @@ if (header && backToTop) {
   let lastY = Math.max(0, window.scrollY);
   let movement = 0;
   let frame = 0;
-  let footerVisible = false;
+  const narrow = window.matchMedia('(max-width: 47.99rem)');
+  // Auf schmalen Seiten den Sprung über die nächste freie Stelle legen.
+  // Nur sichtbare Bedienelemente direkt unter dem Knopf prüfen, auch bei langen Normen.
+  let lift = 0;
+  const placeButton = () => {
+    if (backToTop.hidden || backToTop === document.activeElement) return;
+    let offset = 0;
+    let covered = false;
+    if (narrow.matches) {
+      const rect = backToTop.getBoundingClientRect();
+      const bottom = rect.bottom + lift;
+      const xs = [rect.left + 1, rect.left + rect.width / 2, rect.right - 1];
+      do {
+        const y = bottom - offset;
+        covered = xs.some((x) => [y - 1, y - rect.height / 2, y - rect.height + 1].some((point) =>
+          document.elementsFromPoint(x, point).some((element) => {
+            const control = element.closest('a, button, input, select, textarea, summary, [role="button"]');
+            return control && control !== backToTop;
+          })));
+        if (covered) offset += rect.height + 8;
+      } while (covered && offset < Math.min(4 * (rect.height + 8), window.innerHeight / 2));
+    }
+    if (offset !== lift) {
+      lift = offset;
+      backToTop.style.setProperty('--top-lift', `${lift}px`);
+    }
+    backToTop.classList.toggle('is-overlapping', covered);
+  };
 
   // Während der Fahrt zum Seitenanfang halten andere Skripte still (die Inhaltsübersicht in
   // norm-page.ts rollt dann nicht mit); das Ende meldet ein Ereignis am Dokument.
@@ -144,11 +171,14 @@ if (header && backToTop) {
         movement = 0;
       }
     }
-    const blocked = Boolean(menu?.open) || Boolean(consent && !consent.hidden)
-      || Boolean(document.querySelector('dialog[open]')) || footerVisible;
-    // Erst nach zwei Bildschirmhöhen: kurze Vorschriften brauchen den Knopf nicht.
-    const hideButton = y < 2 * window.innerHeight || blocked;
+    // Nach einer Datenschutzwahl können zwei Sprünge in einem Frame liegen.
+    // Ein früherer Beobachterstand würde den gerade fokussierten Knopf ausblenden.
+    const pageEnd = consent && !consent.hidden ? consent : footer;
+    const hideButton = y < 2 * window.innerHeight || Boolean(menu?.open)
+      || Boolean(document.querySelector('dialog[open]'))
+      || Boolean(pageEnd && pageEnd.getBoundingClientRect().top <= window.innerHeight);
     if (backToTop.hidden !== hideButton) backToTop.hidden = hideButton;
+    placeButton();
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   const measureHeader = () => {
@@ -172,10 +202,9 @@ if (header && backToTop) {
   new MutationObserver(schedule).observe(document.body, {
     subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'aria-expanded'],
   });
-  if (footer) new IntersectionObserver(([entry]) => {
-    footerVisible = entry.isIntersecting;
-    schedule();
-  }).observe(footer);
+  const pageEndObserver = new IntersectionObserver(schedule);
+  if (footer) pageEndObserver.observe(footer);
+  if (consent) pageEndObserver.observe(consent);
   backToTop.addEventListener('click', () => {
     showHeader(true);
     // Der verschwindende Knopf lässt den Tastaturfokus am erreichbaren Seitenanfang zurück.

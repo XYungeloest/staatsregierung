@@ -1312,3 +1312,17 @@ a.norm-timeline__date:hover {
 .norm-relations__index a { display: inline-block; padding-block: var(--space-1); }
 .norm-outline__filter[hidden] { display: none; }
 .norm-relations h3[id], .norm-document [id] { scroll-margin-block-start: 4.5rem; }
+
+.norm-document [id*="-eintrag-"] {
+  scroll-margin-block-start: 9rem;
+}
+
+.norm-document [id*="-eintrag-"]:target {
+  outline: 2px solid var(--text-link);
+  outline-offset: 2px;
+}
+
+.norm-text-target {
+  display: block;
+  block-size: 0;
+}

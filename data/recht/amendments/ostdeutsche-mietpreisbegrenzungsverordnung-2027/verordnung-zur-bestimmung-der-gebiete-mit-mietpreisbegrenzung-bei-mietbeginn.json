@@ -1,0 +1,29 @@
+{
+  "amendmentAct": "ostdeutsche-mietpreisbegrenzungsverordnung-2027",
+  "effectiveDate": "2027-03-01",
+  "repealsLaw": true,
+  "amendmentCitation": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 7 S. 2)",
+  "resultCitation": "Verordnung vom 30. Dezember 2025 (OGVBl. 2025 Nr. 11)",
+  "changeNote": "Mit Wirkung vom 1. März 2027 durch § 2 Absatz 1 Satz 2 der Ostdeutschen Mietpreisbegrenzungsverordnung aufgehoben.",
+  "commandCoverage": [
+    "§ 2 Absatz 1 Satz 2"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 7 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 7.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "repealLaw",
+      "expectedHash": "77b7b1b9118063a103f9796fe14f14e0b2b0a31f8a4c51462e5591719b933db3",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 7.html",
+      "sourceProvision": "§ 2 Absatz 1 Satz 2",
+      "effectiveDate": "2027-03-01"
+    }
+  ]
+}

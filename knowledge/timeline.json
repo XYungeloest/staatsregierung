@@ -7614,6 +7614,325 @@
           "versionId": "2027-01-01"
         }
       ]
+    },
+    {
+      "id": "event-kulturpass-2027",
+      "date": "2027-01-01",
+      "title": "Kulturpass für den Jahrgang 2027",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Die Zuständigkeit liegt seit der Verkündung beim Kulturressort. Die Prüfung erfolgt von Amts wegen. Der Zeitpunkt der Freischaltung entscheidet über die Hauptwohnung. Beide Nachweise nutzen dasselbe einmalige Guthaben.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-1",
+          "locator": "S. 2–5",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-kulturpass"
+      ],
+      "tags": [
+        "Kulturpass"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "ostdeutsche-kulturpassverordnung",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-jugendaustausch-2027",
+      "date": "2027-01-01",
+      "title": "Jugendaustausch und Partnerschaften",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Das Landesprogramm ist aufgestellt. Anmeldungen sind möglich. Nummer 5 und Anlage Nr. 2 und 3 gelten erst ab 1. August. Die Bestimmungen zu Tagessatz und Unterrichtsanrechnung bleiben gesondert. Aufruf und Partnerschaftsförderung belegen weder Bestellung noch Berufung. Nur die Richtlinie zu Nr. 3 endet mit dem Jahr 2028. Keine Doppelabrechnung mit der Kuba-Richtlinie.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2027-1",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-2",
+          "locator": "S. 2–5",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-schulreform"
+      ],
+      "tags": [
+        "Jugendaustausch"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "landesprogramm-jugend-begegnet-europa",
+          "versionId": "2027-01-01"
+        },
+        {
+          "normSlug": "landesbeirat-und-partnerschaften-voelkerfreundschaft",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-ausstieg-2027",
+      "date": "2027-01-01",
+      "title": "Ausstiegsberatung und Beteiligung",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Seit 1. Januar besteht ein vertraulicher Erstzugang über das Innenressort. Vorschläge für den Beirat werden getrennt bearbeitet. Das erste Landesprogramm erfordert den Staatsratsbeschluss bis Ende Juni und die Zuleitung an die Volkskammer.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-stanzo-2027-3",
+          "locator": "S. 2–3",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Ausstiegsberatung"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "ausstiegsberatung-und-beirat-wehrhafte-demokratie",
+          "versionId": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "event-personalverfahren-2027",
+      "date": "2027-01-01",
+      "title": "Personalverfahren und Bezüge",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Die gesetzlichen Wirkungen ab Januar und die Ausführungsbestimmungen ab 2. Januar haben unterschiedliche Anknüpfungspunkte. Die Fachlaufbahnverordnung lässt die ergänzende Anwendung der Laufbahnverordnung bestehen. Die Polizeiordnung berücksichtigt laufende Ausbildung und Führungsfunktionen. Wahl, individuelle Aufwendungen und frühere Eingänge bei der Beihilfe getrennt behandeln. Funktionsprüfung, Ernennung und Einzelfallentscheidungen bleiben getrennt.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-2",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-3",
+          "locator": "S. 2–8",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-4",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-5",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-4",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-5",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-6",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-7",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-8",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-9",
+          "locator": "S. 2–3",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Personalverfahren"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "ostdeutsche-fachlaufbahnverordnung",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "anpassung-vorbereitungsdienst-polizeiausbildung",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "fachlaufbahn-vorbereitungsdienstverordnung",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "aenderung-beihilfeverordnung-2027",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "aenderung-bezuegezustaendigkeit-2027",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "vwv-beamtenfunktionen",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "vwv-personalverfahren",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "vwv-besoldung-o",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "vwv-beihilfe-2027",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "vwv-versorgungsneuordnung",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "vwv-gnadensachen-dienstrecht",
+          "versionId": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "event-ehren-musikdienst-2027",
+      "date": "2027-01-01",
+      "title": "Ehren- und Musikdienst der Bereitschaftspolizei",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Die fristgerecht verkündete Verordnung tritt am 1. März in Kraft. Damit ist der Bedingungstermin für StAnzO. 2026 Nr. 88 und 89 belegt. Vom Einführungsplan in Nr. 92 bleiben der Nachweis der Einsatzbereitschaft und die jeweilige Freigabe zu unterscheiden. Die Musikfassungen und der Einzelbeschluss zum Zapfenstreich sind nicht belegt.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-6",
+          "locator": "S. 2–4",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-staatsreform"
+      ],
+      "tags": [
+        "Ehren-"
+      ],
+      "notes": [],
+      "normRefs": [
+        {
+          "normSlug": "ehren-und-musikdienstverordnung",
+          "versionId": "2027-03-01"
+        }
+      ]
+    },
+    {
+      "id": "event-mieterschutz-2027",
+      "date": "2027-01-01",
+      "title": "Mieterschutz und Wohnraumversorgung",
+      "status": "confirmed-primary",
+      "asOf": "2027-01-01",
+      "summary": "Förderrichtlinie und Verwaltungsvorschrift gelten ab 2. Januar. Ab 1. März lösen die Regelungen zu Mietbeginn und Mietenstopp zwei bisherige Verordnungen ab. Die Kappungsgrenze bleibt eigenständig. Die 63 Gemeindeanlagen je Ausgabe beruhen auf Schätzungen zum 21. Dezember. Gebiet, Stichtag und Rechtsfolge sind einzeln zu prüfen. Für § 172 BauGB ist die Grundstückszuordnung zur örtlichen Satzung erforderlich. Keine Gebietsausweisung für §§ 201a und 250 belegt. Die Wohnraumversorgungsverordnung gilt landesweit.",
+      "sourceRefs": [
+        {
+          "sourceId": "source-ogvbl-2027-7",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-8",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-9",
+          "locator": "S. 2–3",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-10",
+          "locator": "S. 2",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-ogvbl-2027-11",
+          "locator": "S. 2–6",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-10",
+          "locator": "S. 2–5",
+          "role": "primary"
+        },
+        {
+          "sourceId": "source-stanzo-2027-11",
+          "locator": "S. 2–7",
+          "role": "primary"
+        }
+      ],
+      "relatedIds": [
+        "project-wohnen",
+        "project-soziale-grundversorgung"
+      ],
+      "tags": [
+        "Mieterschutz"
+      ],
+      "notes": [
+        "Die Kostenschätzung in OGVBl. 2027 Nr. 11 S. 7 ist keine zusätzliche Ermächtigung. Der Ansatz bei 20 81/613 05 wird vollständig verteilt. Der rechnerische Abstand ist kein frei verfügbarer Rest."
+      ],
+      "normRefs": [
+        {
+          "normSlug": "ostdeutsche-mietpreisbegrenzungsverordnung-2027",
+          "versionId": "2027-03-01"
+        },
+        {
+          "normSlug": "ostdeutsche-indexmieten-und-kuendigungsschutzverordnung",
+          "versionId": "2027-03-01"
+        },
+        {
+          "normSlug": "ostdeutsche-mietenstoppverordnung",
+          "versionId": "2027-03-01"
+        },
+        {
+          "normSlug": "ostdeutsche-erhaltungsgebietsverordnung",
+          "versionId": "2027-03-01"
+        },
+        {
+          "normSlug": "ostdeutsche-wohnraumversorgungsverordnung",
+          "versionId": "2027-03-01"
+        },
+        {
+          "normSlug": "aenderung-frl-gebundener-mietwohnraum",
+          "versionId": "2027-01-02"
+        },
+        {
+          "normSlug": "vwv-mieterschutz",
+          "versionId": "2027-01-02"
+        }
+      ]
     }
   ]
 }

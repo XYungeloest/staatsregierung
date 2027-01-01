@@ -204,7 +204,7 @@ test('Startseiten- und Übersichtsabfragen lesen Metadatenzeilen, Historie über
   assert.match(history[1].sql, /h\.change_date > \? ORDER BY h\.change_date ASC/u);
   const metaReads = log.filter((query) => query.sql === 'SELECT value FROM law_runtime_meta WHERE key = ?').map((query) => query.params[0]);
   for (const key of ['corpus_stats_json', 'subject_areas_json', 'subject_groups_json', 'search_filters_json']) assert.ok(metaReads.includes(key), key);
-  assert.ok(log.some((query) => query.sql.startsWith('SELECT slug, title, short_title, abbr, aliases_json, type FROM law_norms')));
+  assert.ok(log.some((query) => query.sql.startsWith('SELECT slug, title, short_title, abbr, aliases_json, keywords_json, type FROM law_norms')));
   assert.ok(log.some((query) => query.sql.startsWith('SELECT n.slug, v.version_id, v.valid_from, v.temporal_kind FROM law_versions v')));
 });
 

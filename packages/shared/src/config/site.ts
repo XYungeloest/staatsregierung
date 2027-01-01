@@ -100,11 +100,9 @@ export const siteConfig = {
     locale: 'de_DE',
     defaultDescription:
       'Staatsportal des Ostdeutschen Freistaates mit Staatsrat, Reformprojekten, Rechtsportal, Presse und Service.',
-    simulationDescription:
-      'Fiktives Regierungsportal des Ostdeutschen Freistaates innerhalb einer politischen Simulation.',
     defaultSocialImage: {
       url: '/images/social/portal-preview.png',
-      alt: 'Freistaat Ostdeutschland – fiktives Regierungsportal einer Politiksimulation',
+      alt: 'Staatsportal des Freistaates Ostdeutschland',
       width: 1200,
       height: 630,
       type: 'image/png',
@@ -197,7 +195,6 @@ export const lawSiteConfig = {
     locale: siteConfig.seo.locale,
     defaultDescription:
       'OstRecht erschließt geltendes und historisches Recht, Fassungen, Fundstellen und Verkündungen des Ostdeutschen Freistaates.',
-    simulationDescription: siteConfig.seo.simulationDescription,
     defaultSocialImage: {
       url: '/images/social/recht-preview.png',
       alt: 'OstRecht – Rechtsportal des Ostdeutschen Freistaates',

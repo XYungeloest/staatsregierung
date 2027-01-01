@@ -50,7 +50,7 @@ export function buildWebSiteJsonLd(site?: URL): StructuredData {
     '@type': 'WebSite',
     name: activeSiteConfig.seo.siteName,
     alternateName: isLawSite ? lawSiteConfig.subtitle : siteConfig.authorityName,
-    description: activeSiteConfig.seo.simulationDescription,
+    description: activeSiteConfig.seo.defaultDescription,
     url: absoluteSiteUrl,
     inLanguage: 'de-DE',
     potentialAction: {
@@ -66,8 +66,7 @@ export function buildOrganizationJsonLd(site?: URL): StructuredData {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: siteConfig.authorityName,
-    alternateName: `${siteConfig.seo.siteName} – Politiksimulation`,
-    description: siteConfig.seo.simulationDescription,
+    description: siteConfig.seo.defaultDescription,
     url: getBaseUrl(site).toString(),
     logo: toAbsoluteUrl(siteConfig.officialCoatOfArmsAssetPath, site),
   };
@@ -135,12 +134,12 @@ export function buildArticleJsonLd(
     author: {
       '@type': 'Organization',
       name: input.authorName ?? siteConfig.authorityName,
-      description: siteConfig.seo.simulationDescription,
+      description: siteConfig.seo.defaultDescription,
     },
     publisher: {
       '@type': 'Organization',
       name: siteConfig.authorityName,
-      description: siteConfig.seo.simulationDescription,
+      description: siteConfig.seo.defaultDescription,
       logo: {
         '@type': 'ImageObject',
         url: toAbsoluteUrl(siteConfig.officialCoatOfArmsAssetPath, site),
@@ -179,7 +178,7 @@ export function buildDatasetJsonLd(
     creator: {
       '@type': 'Organization',
       name: siteConfig.authorityName,
-      description: siteConfig.seo.simulationDescription,
+      description: siteConfig.seo.defaultDescription,
     },
     distribution: input.distributionUrl
       ? {
@@ -274,7 +273,7 @@ export function buildEventJsonLd(input: EventJsonLdInput, site?: URL): Structure
       '@type': 'Organization',
       name: siteConfig.authorityName,
       url: getBaseUrl(site).toString(),
-      description: siteConfig.seo.simulationDescription,
+      description: siteConfig.seo.defaultDescription,
     },
   };
 }

@@ -71,7 +71,11 @@
         },
         {
           "label": "Kulturpass für 18-Jährige",
-          "value": "Wer im jeweiligen Kalenderjahr 18 wird und bei der Freischaltung die Hauptwohnung im Freistaat hat, kann 100 Euro Kulturguthaben erhalten. Seit Januar 2027 prüft die durch Rechtsverordnung bestimmte Behörde den Anspruch von Amts wegen."
+          "value": "Wer in diesem Jahr 18 wird und bei Freischaltung die Hauptwohnung im Freistaat hat, erhält einmalig 100 Euro. Seit 1. Januar 2027 prüft das Staatssekretariat für Kultur, Medien und kulturelle Emanzipation den Anspruch ohne Antrag. Das Kulturmodul des Teilhabepasses und der kostenlose analoge Nachweis nutzen dasselbe Guthaben.",
+          "link": {
+            "label": "Fehlende Angaben und Gültigkeit",
+            "href": "/themen/kulturpass/"
+          }
         }
       ]
     },
@@ -170,6 +174,12 @@
       "normSlug": "aenderung-bekanntmachung-teilhabepass-ost",
       "group": "teilhabe-und-kultur",
       "note": "Regelt seit Januar 2027 die Prüfung für den Kulturpass und die Fristen für Familienservicestellen und Jugendorte."
+    },
+    {
+      "label": "Ostdeutsche Kulturpassverordnung",
+      "normSlug": "ostdeutsche-kulturpassverordnung",
+      "note": "Seit 1. Januar 2027 regeln §§ 1 bis 3 die zuständige Stelle, die Prüfung und den Nachweis.",
+      "group": "teilhabe-und-kultur"
     }
   ],
   "faq": [],
@@ -182,6 +192,10 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-96"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-1"
     }
   ]
 }

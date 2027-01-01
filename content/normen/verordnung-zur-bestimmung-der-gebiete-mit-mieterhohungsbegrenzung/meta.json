@@ -15,8 +15,8 @@
   "keywords": [],
   "initialCitation": "Verordnung vom 22. Januar 2026 (OGVBl. 2026 Nr. 2)",
   "predecessor": null,
-  "successor": null,
-  "summary": "Bestimmt Dresden, Leipzig, Berlin, Potsdam, Rostock und zahlreiche weitere Städte und Gemeinden als Gebiete mit angespannten Wohnungsmärkten im Sinne des § 558f Absatz 1 des Bürgerlichen Gesetzbuches und begründet diese Bestimmung. Die Verordnung tritt mit Ablauf des 31. Dezember 2030 außer Kraft.",
+  "successor": "ostdeutsche-mietenstoppverordnung",
+  "summary": "Bestimmt Dresden, Leipzig, Berlin, Potsdam, Rostock und zahlreiche weitere Städte und Gemeinden als Gebiete mit angespannten Wohnungsmärkten im Sinne des § 558f Absatz 1 des Bürgerlichen Gesetzbuches und begründet diese Bestimmung. Die Gebietsausweisung gilt bis einschließlich 28. Februar 2027. Ab 1. März gilt die neue Verordnung vom 1. Januar 2027.",
   "status": "in-force",
   "documentDate": "2026-01-22",
   "publicationDate": "2026-01-22",
@@ -45,8 +45,17 @@
       "verifiedAt": "2026-08-28",
       "sourceRole": "visual-control",
       "derivedSource": "Gesetze/OGVBl. 2026 Nr. 2.html"
+    },
+    {
+      "kind": "amendment-source",
+      "label": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 9 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 9.html"
     }
   ],
-  "expiryDate": "2030-12-31",
-  "dateNote": "Am 22. Januar 2026 verkündet; nach § 3 am Tag nach der Verkündung, also am 23. Januar 2026, in Kraft getreten. Die Verordnung tritt mit Ablauf des 31. Dezember 2030 außer Kraft."
+  "expiryDate": "2027-02-28",
+  "dateNote": "Seit 23. Januar 2026 in Kraft. Die Aufhebung durch § 4 Absatz 1 Satz 2 OstMStVO zum 1. März 2027 geht der ursprünglichen Befristung bis Ende 2030 vor.",
+  "affectedByNorms": [
+    "ostdeutsche-mietenstoppverordnung"
+  ]
 }

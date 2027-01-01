@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-11",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 11",
+  "year": 2027,
+  "issue": "11",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-11.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 11.html",
+      "sha256": "7360952016da265c148ecfc749cab5b1087a6d8899cfd0eeb9d61b66345ccf67",
+      "mediaType": "text/html",
+      "pageRange": "2–7",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 11.pdf",
+      "sha256": "834f5ba44c18338e5384538a00cb7e2097a8f8399af116b4098118ad35a17d93",
+      "mediaType": "application/pdf",
+      "pageCount": 7,
+      "pageRange": "2–7",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 11.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-mieterschutz",
+      "title": "Verwaltungsvorschrift des Staatsrates für Überfluss zum Vollzug des Mieterschutzes und zur Bearbeitung von Hinweisen auf Mietpreisüberhöhungen",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 1. Januar 2027 (StAnzO. 2027 Nr. 11 S. 2)",
+      "pages": "2–7",
+      "documentDate": "2027-01-01",
+      "normSlug": "vwv-mieterschutz",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

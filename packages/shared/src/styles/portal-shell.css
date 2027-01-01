@@ -632,12 +632,22 @@ summary:focus-visible {
   }
 
   .site-header__main {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'brand mobile';
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: var(--space-2);
     min-height: 4.7rem;
     padding: var(--space-2) 0;
   }
+
+  .site-branding {
+    width: fit-content;
+    min-width: min-content;
+  }
+
+  .site-mobile-actions { margin-inline-start: auto; }
+  .site-wordmark { flex-wrap: wrap; }
+  .site-wordmark__text { min-width: min-content; }
 
   .site-wordmark__media img {
     width: 2.35rem;
@@ -646,6 +656,8 @@ summary:focus-visible {
 
   .site-wordmark .site-title {
     width: auto;
+    overflow-wrap: normal;
+    hyphens: none;
     font-size: var(--text-md);
   }
 
@@ -691,17 +703,13 @@ summary:focus-visible {
 /* Bei starkem Textzoom ist auch auf dem Telefon nur Platz für eine Spalte. */
 @container (width < 18rem) {
   .site-main, .service-band__item { overflow-wrap: anywhere; }
-  .site-header__main {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'brand' 'mobile';
-  }
+  .site-branding { width: 100%; }
 
   .site-mobile-actions { flex-wrap: wrap; }
   .mobile-nav__panel, .mobile-nav__links.area-navigation, .site-footer__grid {
     grid-template-columns: minmax(0, 1fr);
     overflow-wrap: anywhere;
   }
-  .consent-banner { max-height: 85dvh; overflow-y: auto; }
   .consent-banner__actions .button-link { min-width: 0; overflow-wrap: anywhere; }
 }
 

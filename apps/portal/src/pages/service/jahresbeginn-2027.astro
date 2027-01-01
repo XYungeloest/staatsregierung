@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '@ostrecht/shared/components/Breadcrumbs.astro';
+import { getHomeUrl, getServiceUrl, getTopicUrl } from '@ostrecht/shared/lib/portal/routes.ts';
+import { getPublicationsUrl } from '@ostrecht/shared/lib/norms/routes.ts';
+import { housingUrl } from '../../lib/mieterschutz.ts';
+const title = 'Das ändert sich zum Jahresbeginn 2027';
+const description = 'Kulturpass, Austausch, Beratung, öffentlicher Dienst und Mieterschutz mit den wichtigsten Terminen.';
+const breadcrumbs = [{ label:'Startseite', href:getHomeUrl() },{ label:'Service', href:getServiceUrl() },{ label:'Jahresbeginn 2027', href:getServiceUrl()+'jahresbeginn-2027/' }];
+---
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
+  <Breadcrumbs items={breadcrumbs.map((item, i) => i === 2 ? { label: item.label } : item)} />
+  <section class="section page-header">
+    <p class="eyebrow">Januar 2027</p>
+    <h1>{title}</h1>
+    <p class="lead">Sie werden dieses Jahr 18, bereiten eine Jugendbegegnung vor oder möchten Ihre Miete prüfen? Die neuen Regelungen beginnen zu unterschiedlichen Terminen.</p>
+  </section>
+  <section class="section">
+    <h2>Ab 1. Januar</h2>
+    <p>Wer dieses Jahr 18 wird, braucht für den <a href={getTopicUrl('kulturpass')}>Kulturpass</a> im Regelfall keinen Antrag. Das Kulturressort prüft den Anspruch und schaltet einmalig 100 Euro frei.</p>
+    <p>Schulen und Träger können einen <a href={getTopicUrl('bildungsreform')+'#jugendaustausch'}>Jugendaustausch anmelden</a>. Die Servicestelle und der Austauschfonds folgen im August. Für <a href={getTopicUrl('nachbarschaft-und-europa')}>Partnerschaften und den Landesbeirat für Völkerfreundschaft</a> gibt es eigene Wege.</p>
+    <p>Für die <a href={getTopicUrl('demokratie-und-sicherheit')+'#ausstiegsberatung'}>freiwillige Ausstiegsberatung</a> genügt ein sicherer Rückweg mit einer passenden Zeit. Vorschläge für den <a href={getTopicUrl('demokratie-und-sicherheit')+'#demokratiefoerderung'}>Beirat Wehrhafte Demokratie</a> gehen gesondert an das Innenressort.</p>
+  </section>
+  <section class="section">
+    <h2>Ab 2. Januar</h2>
+    <p>Für den <a href={getTopicUrl('staatsreform-und-verfassung')+'#oeffentlicher-dienst'}>öffentlichen Dienst</a> gelten neue Verfahrensregeln. Was die Personalstelle prüft, wer Ihre Bezüge festsetzt und wie Sie die <a href={getTopicUrl('staatsreform-und-verfassung')+'#beihilfe'}>pauschale Beihilfe wählen</a>, hängt von Ihrem Dienstverhältnis ab.</p>
+    <p>Gemeinden können die neuen Wege zur <a href={housingUrl+'#planung'}>Förderung gebundenen Mietwohnraums</a> nutzen.</p>
+  </section>
+  <section class="section">
+    <h2>Ab 1. März</h2>
+    <p>Beim <a href={housingUrl}>Mieterschutz vor Ort</a> kommt es auf Gemeinde, Vertrag und Datum an. Dort finden Sie auch die bis Ende Februar maßgeblichen Gebiete.</p>
+    <p>Die Verordnung zum Ehren- und Musikdienst tritt in Kraft. Für die <a href={getTopicUrl('demokratie-und-sicherheit')+'#wachabloesung'}>Wachablösung in Dresden</a> ist zusätzlich die Freigabe der jeweiligen Stufe nötig.</p>
+    <p><a class="inline-link" href={getPublicationsUrl()}>Alle Verkündungen in OstRecht</a></p>
+  </section>
+</BaseLayout>

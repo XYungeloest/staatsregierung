@@ -114,7 +114,18 @@ export function publicationEntryText(entry: VerkuendungEntry): string {
   return entry.textSections?.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs]).join(' ') ?? '';
 }
 
+const REASON_ROLES = ['h', 'd', 'a', 'b', 'p', 'f', 'g', 'c', 'm', 'x', 'z', 'e'] as const;
+
+export interface PublicationReason {
+  role: typeof REASON_ROLES[number];
+  id?: string;
+  page: number;
+  text: string;
+}
+
 export interface VerkuendungEntry {
+  /** Begründung nach der Zeichnung. Kein Bestandteil des Normkörpers. */
+  reasons?: PublicationReason[];
   /** Dokumentarischer Wortlaut ohne eigene Normfassung. */
   textSections?: PublicationTextSection[];
   topicSlug?: string;
@@ -257,6 +268,27 @@ function parseVerkuendungEntry(value: unknown, path: string): VerkuendungEntry {
     fail(`${path}.versionId`, 'setzt normSlug voraus');
   }
 
+  let reasons: PublicationReason[] | undefined;
+  if (object.reasons !== undefined) {
+    if (!normSlug || !Array.isArray(object.reasons) || !object.reasons.length) {
+      fail(path, 'Begründung ohne zugehörige Vorschrift oder Text');
+    }
+    const ids = new Set<string>();
+    let lastPage = 1;
+    reasons = object.reasons.map((value, i) => {
+      const field = `${path}.reasons[${i}]`;
+      const line = expectObject(value, field);
+      const role = expectEnumValue(line.role, field, REASON_ROLES);
+      const page = line.page;
+      const id = line.id === undefined ? undefined : expectSlug(line.id, field);
+      if (typeof page !== 'number' || !Number.isSafeInteger(page) || page < lastPage) fail(field, 'ungültige PDF-Seite');
+      if ((!i && (id !== 'begruendung' || role !== 'h')) || (id && ids.has(id))) fail(field, 'ungültiges Abschnittsziel');
+      if (id) ids.add(id);
+      lastPage = page;
+      return { role, page, ...(id && { id }), text: expectString(line.text, field) };
+    });
+  }
+
   let textSections: PublicationTextSection[] | undefined;
   if (object.textSections !== undefined) {
     if (normSlug || !Array.isArray(object.textSections) || !object.textSections.length) {
@@ -281,6 +313,7 @@ function parseVerkuendungEntry(value: unknown, path: string): VerkuendungEntry {
 
   return {
     ...(textSections && { textSections }),
+    ...(reasons && { reasons }),
     ...(object.topicSlug !== undefined && { topicSlug: expectSlug(object.topicSlug, `${path}.topicSlug`) }),
     id: expectSlug(object.id, `${path}.id`),
     title: expectString(object.title, `${path}.title`),
@@ -359,6 +392,7 @@ export function parseVerkuendung(value: unknown, path = 'verkuendung.json'): Ver
   );
   const knownEntryIds = new Set<string>();
 
+  if (parsedEntries.filter((entry) => entry.reasons).length > 1) fail(path, 'mehrere Begründungen in einer Ausgabe');
   for (const [index, entry] of parsedEntries.entries()) {
     if (knownEntryIds.has(entry.id)) {
       fail(`${path}.entries[${index}].id`, 'ist innerhalb der Verkündung doppelt vergeben');

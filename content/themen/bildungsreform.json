@@ -101,6 +101,33 @@
           "value": "Hochschulen sollen per Satzung regeln, dass wissenschaftliche Beschäftigte bestimmte dienstlich entstandene Beiträge nach sechs Monaten auch nichtkommerziell veröffentlichen. Erfasst sind Beiträge in mindestens zweimal jährlich erscheinenden Sammlungen. Die Satzung regelt Ausnahmen."
         }
       ]
+    },
+    {
+      "type": "facts",
+      "id": "jugendaustausch",
+      "title": "Jugend begegnet Europa und der Welt",
+      "items": [
+        {
+          "label": "Projekt anmelden",
+          "value": "Schulen, Jugendverbände sowie Träger der Jugendhilfe und von Freiwilligendiensten können seit 1. Januar 2027 laufend Vorhaben anmelden. Senden Sie eine Kurzbeschreibung mit dem Betreff „Jugend begegnet Europa und der Welt“ an den Arbeitsbereich Jugend im Staatssekretariat für Gesundheits- und Sozialwesen in Dresden. Nutzen Sie den dienstlichen Posteingang oder den eröffneten elektronischen Zugang. Die Aufnahme ins Programm ist keine Förderzusage.",
+          "link": {
+            "label": "Kontakt zum Sozialressort",
+            "href": "/staatsregierung/kabinett/soziale-und-gesundheitliche-fuersorge/"
+          }
+        },
+        {
+          "label": "Ab 1. August 2027",
+          "value": "Dann berät die Servicestelle Jugendaustausch und verwaltet den Austauschfonds. Wenden Sie sich wegen der Ansprechperson, Beurlaubung und Anrechnung eines Schulbesuchs im Ausland an Ihre Schule. Die Anrechnung auf den Unterricht ist gesondert festzulegen."
+        },
+        {
+          "label": "Teilnahmekosten",
+          "value": "Ab August gehen Leistungen anderer Träger vor. Je nach Leistungsbezug und Bedarf kommen Vollübernahme oder Zuschuss in Betracht. Behinderungsbedingte Mehrkosten werden gesondert geprüft. Legen Sie Teilnahmebestätigung, Kostenaufstellung und Drittleistungen vor."
+        },
+        {
+          "label": "Ehrenamtliche Leitung und Betreuung",
+          "value": "Beantragen Sie die unbezahlte Freistellung mindestens vier Wochen vorher beim Arbeitgeber. Ab August sind höchstens fünf Arbeitstage im Kalenderjahr möglich. Für die Erstattung des Verdienstausfalls brauchen Sie die Tätigkeitsbestätigung, Arbeitstage und den tatsächlichen Ausfall. Den Höchstsatz je Tag legt das Land gesondert fest."
+        }
+      ]
     }
   ],
   "impacts": [
@@ -233,6 +260,12 @@
       "normSlug": "bekanntmachung-kostenfreiheit-kita-und-schule",
       "group": "kosten-im-schulalltag",
       "note": "Seit Januar 2027 entfallen Kita-Beiträge und Essensentgelte. Familien erhalten von der Einrichtung eine berichtigte Zahlungsübersicht. Mit gültigem Sozialpass Ost ist ein Grundgericht in der Mensa kostenlos."
+    },
+    {
+      "label": "Jugend begegnet Europa und der Welt",
+      "normSlug": "landesprogramm-jugend-begegnet-europa",
+      "note": "Programm ab Januar 2027. Nummer 5 und Anlage Nummern 2 und 3 gelten ab 1. August 2027.",
+      "group": "jugendaustausch"
     }
   ],
   "faq": [],
@@ -243,5 +276,11 @@
   "relatedTopicSlugs": [
     "familie-und-soziales",
     "soziale-sicherheit-und-teilhabe"
+  ],
+  "reportedEvents": [
+    {
+      "kind": "publication",
+      "slug": "stanzo-2027-1"
+    }
   ]
 }

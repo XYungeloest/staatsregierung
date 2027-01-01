@@ -44,7 +44,7 @@
 .law-back-to-top {
   position: fixed;
   right: var(--page-gutter);
-  bottom: var(--space-4);
+  bottom: calc(var(--space-4) + var(--top-lift, 0px));
   z-index: 50;
   width: var(--target-main);
   height: var(--target-main);
@@ -53,6 +53,10 @@
   background: var(--paper-0);
   color: var(--text-link);
   font-size: var(--fs-h4);
+}
+
+@media (max-width: 47.99rem) {
+  .law-back-to-top.is-overlapping { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -470,11 +474,7 @@
 
 /* Einwilligungsbanner der Webanalyse (gemeinsame Komponente, eigene OstRecht-Gestalt) */
 .consent-banner {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 80;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   background: var(--paper-0);
   border-top: var(--line-strong) solid var(--blue-800);
   box-shadow: var(--shadow-sheet);
@@ -510,6 +510,8 @@
 }
 
 .consent-banner__choice {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -611,5 +613,17 @@
 
   .law-header__bar {
     min-height: 3.5rem;
+    container-type: inline-size;
+  }
+  .law-mobile-nav { margin-inline-start: auto; }
+  .law-mobile-nav__panel, .law-main, .law-footer { overflow-wrap: anywhere; }
+  /* In horizontal rollbaren Tabellen bestimmt das längste Wort die Mindestbreite. */
+  .law-main :is(.r-table-wrap, .norm-table-wrap) { overflow-wrap: normal; }
+  @container (width < 13rem) {
+    .law-wordmark { max-width: 100%; flex-wrap: wrap; gap: var(--space-1); }
+    .law-wordmark > span { padding-left: 0; border: 0; }
+    .law-mobile-nav__panel { padding: var(--space-2); }
+    .law-mobile-nav__panel nav a { padding-inline: 0; }
+    .law-mobile-nav__panel form > div { flex-direction: column; }
   }
 }

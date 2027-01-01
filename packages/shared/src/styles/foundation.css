@@ -1466,9 +1466,7 @@ article.panel > p:last-child > a.inline-link:hover {
 }
 
 .consent-banner {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 40;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   border-top: 1px solid var(--color-border-strong);
   background: rgba(24, 34, 45, 0.96);
   color: #fff;

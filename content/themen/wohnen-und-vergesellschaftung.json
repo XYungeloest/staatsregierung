@@ -9,7 +9,7 @@
   "featured": true,
   "highlightFrom": "2026-08-08",
   "highlightUntil": "2026-09-01",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2027-01-01",
   "knowledgeProjectRefs": [
     "project-soziale-grundversorgung",
     "project-wohnen"
@@ -67,12 +67,28 @@
       "title": "Mietpreisgrenzen am Wohnort",
       "items": [
         {
+          "label": "Gemeinde und Zeitraum wählen",
+          "value": "Bis Ende Februar 2027 gelten die bisherigen Gebiete. Ab 1. März ändern sich die Regeln für Mietbeginn, laufende Verträge und Kündigung nach Umwandlung. Die besondere Kappungsgrenze bleibt bestehen.",
+          "link": {
+            "label": "Mieterschutz vor Ort",
+            "href": "/service/mieterschutz/"
+          }
+        },
+        {
           "label": "Neuer Mietvertrag",
           "value": "Die Mietpreisbegrenzungsverordnung führt die Städte und Gemeinden auf, in denen bei Mietbeginn die Mietpreisbegrenzung nach § 556d BGB gilt."
         },
         {
           "label": "Bestehender Mietvertrag",
-          "value": "Für Erhöhungen in laufenden Verträgen gelten eigene Bestimmungen. Die Mieterhöhungsbegrenzungsverordnung und die Kappungsgrenzen-Verordnung benennen die jeweils betroffenen Orte."
+          "value": "Prüfen Sie zuerst, ob der Mietenstopp greift. Ab 1. März 2027 erfasst er in den 63 Gemeinden die bei Inkrafttreten bestehenden Verträge. Er senkt keine Miete. Für Modernisierung und zwingend notwendige Anpassungen gelten enge Ausnahmen."
+        },
+        {
+          "label": "Problem melden",
+          "value": "Für den Hinweis auf eine mögliche Ordnungswidrigkeit genügt eine formlose Mitteilung. Prüfen Sie zivilrechtliche Fristen gesondert.",
+          "link": {
+            "label": "Mitteilung und Zuständigkeit",
+            "href": "/service/mieterschutz/#hilfe"
+          }
         }
       ]
     },
@@ -81,6 +97,14 @@
       "id": "wohnraumplanung",
       "title": "Wohnraum planen und schützen",
       "items": [
+        {
+          "label": "Bedarf vor Ort",
+          "value": "Ab 1. März 2027 gilt landesweit ein einheitlicher Maßstab für die Wohnraumversorgung. Die Bilanz vergleicht Bedarf und verfügbare Wohnungen. Die formelle Feststellung einer Unterdeckung bleibt ein eigener Schritt.",
+          "link": {
+            "label": "Planung und Unterkunft",
+            "href": "/service/mieterschutz/#planung"
+          }
+        },
         {
           "label": "Bedarfsplanung",
           "value": "Der Freistaat plant anhand kommunaler und regionaler Daten. Dabei berücksichtigt er unter anderem Leerstand, Wohnkosten, Barrierefreiheit und die Erreichbarkeit sozialer Einrichtungen."
@@ -131,6 +155,14 @@
       "id": "wohnraumfoerderung",
       "title": "Wohnraumförderung und Bauvorgaben",
       "items": [
+        {
+          "label": "Gebundener Mietwohnraum",
+          "value": "Ab 2. Januar 2027 gelten neue Zugangswege. Die Liste der 63 Gemeinden allein ist keine Förderzusage.",
+          "link": {
+            "label": "Voraussetzungen und Fristen",
+            "href": "/service/mieterschutz/#planung"
+          }
+        },
         {
           "label": "Sozialer Wohnraum",
           "value": "Für die Wohnraumförderung richtet sich die maßgebliche Einkommensgrenze unter anderem nach Haushaltsgröße und Zahl der Kinder."
@@ -270,6 +302,48 @@
       "normSlug": "vwv-phaenomenbereiche",
       "group": "eigentum-und-entschaedigung",
       "note": "Abschnitt III Nummer 1 grenzt Angriffe auf die Eigentumsordnung von der Ablehnung einer Vergesellschaftung ab."
+    },
+    {
+      "label": "Ostdeutsche Mietpreisbegrenzungsverordnung",
+      "normSlug": "ostdeutsche-mietpreisbegrenzungsverordnung-2027",
+      "note": "In Kraft ab 1. März 2027. Befristet bis einschließlich 29. Februar 2032. Löst die Verordnung vom 30. Dezember 2025 ab.",
+      "group": "mietpreisgrenzen"
+    },
+    {
+      "label": "Ostdeutsche Indexmieten- und Kündigungsschutzverordnung",
+      "normSlug": "ostdeutsche-indexmieten-und-kuendigungsschutzverordnung",
+      "note": "In Kraft ab 1. März 2027. Befristet bis einschließlich 29. Februar 2032. Maßgeblich sind Zugang oder Veräußerung nach § 3. Laufende Schutzfristen sind gesondert zu prüfen.",
+      "group": "mietpreisgrenzen"
+    },
+    {
+      "label": "Ostdeutsche Mietenstoppverordnung",
+      "normSlug": "ostdeutsche-mietenstoppverordnung",
+      "note": "In Kraft ab 1. März 2027. Ersetzt die bisherige Gebietsverordnung und gilt bis einschließlich 31. Dezember 2030.",
+      "group": "mietpreisgrenzen"
+    },
+    {
+      "label": "Ostdeutsche Erhaltungsgebietsverordnung",
+      "normSlug": "ostdeutsche-erhaltungsgebietsverordnung",
+      "note": "In Kraft ab 1. März 2027. Befristet bis einschließlich 29. Februar 2032.",
+      "group": "wohnraumplanung"
+    },
+    {
+      "label": "Ostdeutsche Wohnraumversorgungsverordnung",
+      "normSlug": "ostdeutsche-wohnraumversorgungsverordnung",
+      "note": "In Kraft ab 1. März 2027.",
+      "group": "wohnraumplanung"
+    },
+    {
+      "label": "Änderung der Förderung gebundenen Wohnraums",
+      "normSlug": "aenderung-frl-gebundener-mietwohnraum",
+      "note": "Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die Gebietsliste gilt für die Förderjahre 2027 und 2028. Ab 2029 zählt der gesonderte Bedarfsnachweis.",
+      "group": "wohnraumfoerderung"
+    },
+    {
+      "label": "VwV Mieterschutz",
+      "normSlug": "vwv-mieterschutz",
+      "note": "Am Tag nach der Veröffentlichung, dem 2. Januar 2027, in Kraft. Die Beurteilung einer Miete richtet sich nach dem für den jeweiligen Vorgang geltenden Recht.",
+      "group": "mietpreisgrenzen"
     }
   ],
   "faq": [],
@@ -281,6 +355,34 @@
     {
       "kind": "publication",
       "slug": "stanzo-2026-98"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-7"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-8"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-9"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-10"
+    },
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-11"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2027-10"
+    },
+    {
+      "kind": "publication",
+      "slug": "stanzo-2027-11"
     }
   ]
 }

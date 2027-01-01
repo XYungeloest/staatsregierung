@@ -134,6 +134,10 @@ function entryNote(entry: (typeof entries)[number]): string[] {
       {publication?.pdf ? <li><a href={publication.pdf}>{publicationReference ? toDisplayText(publicationReference.publicationTitle) : toDisplayText(publication.title)} (PDF)</a> <span class="r-muted">· {amendmentSources.length ? 'Ursprungsausgabe' : 'amtliche Ausgabe'}</span></li> : null}
       {publicationReference && !publication?.pdf ? <li><a href={getPublicationUrl(publicationReference.publicationSlug)}>{toDisplayText(publicationReference.publicationTitle)}</a> <span class="r-muted">· Verkündung dieser Fassung, ohne hinterlegte PDF-Datei</span></li> : null}
       {publicationReference && publication?.pdf ? <li><a href={getPublicationUrl(publicationReference.publicationSlug)}>Amtliche Veröffentlichung</a> <span class="r-muted">· Inhalt der Ausgabe</span></li> : null}
+      {publication?.entries.filter((entry) => entry.normSlug === norm.meta.slug && entry.reasons).map((entry) => <>
+        <li><a href={getPublicationUrl(publication.slug) + '#begruendung'}>Begründung</a> · {entry.citation}</li>
+        {entry.reasons?.some((part) => part.id === 'gemeindeanlage') && <li><a href={getPublicationUrl(publication.slug) + '#gemeindeanlage'}>Gemeinden und Maßnahmen</a></li>}
+      </>)}
       {amendmentSources.map((source) => <li><a href={getPublicationUrl(source.slug)}>Änderung · {toDisplayText(source.label)}</a></li>)}
       {sources.map((source) => <li><a href={source.url}>{formatSourceLabel(source.label)}</a>{source.pageRange ? <span class="r-muted"> · Seiten {source.pageRange}</span> : null}</li>)}
       <li><a href={getNormVersionPdfPath(norm.meta.slug, version.versionId)} type="application/pdf">Fassung als PDF</a> <span class="r-muted">· Portalfassung mit Vollzitat, keine amtliche Verkündung</span></li>

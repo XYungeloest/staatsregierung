@@ -239,6 +239,7 @@ const footerLegalLinks = [
 
       <ServiceBand />
 
+      {analyticsEnabled ? <AnalyticsConsentBanner /> : null}
       <footer class="site-footer" data-visual-section="global-footer">
         <div class="container site-footer__inner">
           <div class="site-footer__grid">
@@ -295,7 +296,6 @@ const footerLegalLinks = [
         </div>
       </footer>
     </div>
-    {analyticsEnabled ? <AnalyticsConsentBanner /> : null}
     {analyticsEnabled ? (
       <script>
         import '@ostrecht/shared/scripts/analytics-consent.ts';

@@ -321,6 +321,32 @@ siteTest(['portal'])('externe Statistik und Kartenkacheln starten erst nach Frei
   await expect(page.locator('[data-layer-toggle="neueKreise"]')).toBeEnabled();
 });
 
+siteTest(['portal'])('Schmale Köpfe lassen Landesnamen und Suche auch vor der Datenschutzwahl frei', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 660 });
+  await page.route(/\.woff2?(?:\?|$)/u, (route) => route.abort());
+  await page.goto('/');
+  const title = page.locator('.site-wordmark .site-title');
+  await expect(title).toBeVisible();
+  expect(await title.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el.lastChild!);
+    return range.getClientRects().length;
+  })).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const consent = page.locator('.consent-banner');
+  await expect(consent).toBeVisible();
+  expect(await consent.locator('.consent-banner__text a').evaluate((link) => link.previousSibling?.textContent)).toMatch(/\s$/u);
+  const search = page.locator('#home-portal-search');
+  await expect(search).toBeInViewport();
+  await search.click();
+  await expect(search).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 440 });
+  await search.scrollIntoViewIfNeeded();
+  await search.click();
+  await expect(consent).toBeVisible();
+});
+
 siteTest(['portal'])('Statistikeinwilligung ist gleichwertig, widerrufbar und tastaturbedienbar', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'WebKit setzt den Tastaturfokus auf Schaltflächen nicht wie Chromium und Firefox; der Nutzerweg wird dort geprüft.');
   const requests: string[] = [];
@@ -2285,6 +2311,26 @@ siteTest(['law'])('Kopierte Fassungs- und Vergleichslinks behalten ihr genaues Z
   await expect(page.locator('html')).toHaveAttribute('data-copied', new RegExp(`von=${norm.historical.versionId}&bis=${norm.current.versionId}$`, 'u'));
 });
 
+siteTest(['law'])('Seitenanfang bleibt vor und nach der Datenschutzwahl per Tastatur erreichbar', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(lawUrl((await multiVersionNorm(request)).current.currentUrl));
+  await page.locator('.norm-document').evaluate((element) => { (element as HTMLElement).style.minHeight = '6000px'; });
+  const button = page.getByRole('button', { name: 'Zum Seitenanfang', exact: true });
+  const scrollToText = () => page.evaluate(() => window.scrollTo({ top: 3 * innerHeight, behavior: 'instant' }));
+  await scrollToText();
+  await expect(button).toBeVisible();
+  const consent = page.locator('[data-analytics-consent-reject]');
+  await consent.scrollIntoViewIfNeeded();
+  await expect(button).toBeHidden();
+  await consent.click();
+  await scrollToText();
+  await expect(button).toBeVisible();
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.law-wordmark')).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 siteTest(['law'])('Smartes Amtsband und Seitenanfang reagieren ruhig auf Scrollen und Bedienung', async ({ page, request }) => {
   await prepareFunctionalPage(page);
   await page.goto(lawUrl((await multiVersionNorm(request, { withUnits: true })).current.currentUrl));
@@ -2328,6 +2374,29 @@ siteTest(['law'])('Smartes Amtsband und Seitenanfang reagieren ruhig auf Scrolle
   await expect(header).toHaveClass(/is-scroll-hidden/u);
   expect(await header.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe('0s');
   await expect(top).toBeVisible();
+  await expect(top).toBeInViewport();
+  // Keine schwebende Schaltfläche über einer erreichbaren Aktion.
+  await top.evaluate((button) => {
+    const rect = button.getBoundingClientRect();
+    const action = document.createElement('button');
+    action.id = 'test-control';
+    action.textContent = 'Öffnen';
+    action.addEventListener('click', () => { action.dataset.activated = 'true'; });
+    Object.assign(action.style, {
+      position: 'fixed', top: rect.top + 'px', left: rect.left + 'px', width: rect.width + 'px', height: rect.height + 'px',
+    });
+    document.body.append(action);
+    window.dispatchEvent(new Event('resize'));
+  });
+  // In einem dichten Verzeichnis können alle Ausweichplätze belegt sein.
+  // Entscheidend ist, dass die Aktion tatsächlich erreichbar bleibt.
+  await page.locator('#test-control').click();
+  await expect(page.locator('#test-control')).toHaveAttribute('data-activated', 'true');
+  await page.locator('#test-control').evaluate((action) => {
+    action.remove();
+    window.dispatchEvent(new Event('resize'));
+  });
+  await expect(top).toBeInViewport();
   await page.evaluate(() => history.replaceState(null, '', `#${document.querySelector('.norm-unit[id]')!.id}`));
   const url = page.url();
   await top.focus();
@@ -2552,6 +2621,15 @@ siteTest(['law'])('Qualitätspass Richtung E: Vorschriftendaten ohne doppelte Fu
   const hasPublishedColumn = headers.includes('Verkündet');
   const cells = await page.locator('.norm-protocol tbody tr').evaluateAll((rows, column) => rows.map((row) => row.children[column]?.textContent?.trim() ?? ''), hasPublishedColumn ? 1 : -1);
   if (hasPublishedColumn) expect(cells.some((cell) => cell !== '—' && cell !== ''), 'Spalte „Verkündet“ nur mit belegten Daten').toBe(true);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const lines = await page.locator('.norm-protocol thead th').evaluateAll((headings) => headings.map((heading) => {
+    const range = document.createRange();
+    range.selectNodeContents(heading);
+    return range.getClientRects().length;
+  }));
+  expect(Math.max(...lines), 'Tabellenköpfe müssen auch mobil als Wörter lesbar bleiben').toBeLessThanOrEqual(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 siteTest(['law'])('Qualitätspass Richtung E: die Inhaltsübersicht gliedert lange Vorschriften in Aufklappgruppen', async ({ page, request }) => {
@@ -2842,6 +2920,30 @@ siteTest(['law'])('Restpunkte 2: das Änderungsprotokoll nennt je Fassung die be
     const cell = page.locator(`[data-protocol-affected="${version.versionId}"]`);
     if (await cell.count() > 0) await expect(cell).toHaveText(version.text || 'keine Einheit');
   }
+});
+
+siteTest(['law'])('Mobiler Verlauf hält Kopier- und Druckziele unter den Kopfleisten bedienbar', async ({ page, request }) => {
+  const norm = await currentNormOfOrigin(request, 'inherited-amended');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(lawUrl(norm.currentUrl));
+  const consent = page.locator('[data-analytics-consent-reject]');
+  if (await consent.isVisible()) await consent.click();
+  const details = page.locator('[data-unit-history]').first();
+  const summary = details.locator('summary');
+  await summary.click();
+  await expect(details.locator('.norm-unit__history-list li').first()).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => {
+    const bars = [...document.querySelectorAll('.law-header, .norm-mini-head')];
+    const edges = bars.map((bar) => bar.getBoundingClientRect().bottom).filter((edge) => edge > 0);
+    return [...document.querySelectorAll('.norm-unit__tools :is(a, button)')].some((tool) => {
+      const rect = tool.getBoundingClientRect();
+      return edges.some((edge) => rect.top < edge && rect.bottom > edge);
+    });
+  }), { message: 'Keine Werkzeugleiste durch den festen Kopf anschneiden' }).toBe(false);
+  await summary.focus();
+  await expect(summary).toBeFocused();
+  await summary.press('Enter');
+  await expect(details).not.toHaveAttribute('open', '');
 });
 
 siteTest(['law'])('Restpunkte 2: der Verlauf einer Einheit nennt jede Fassung, die sie geändert oder eingefügt hat', async ({ page, request }) => {

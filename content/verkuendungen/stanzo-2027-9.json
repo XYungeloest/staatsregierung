@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-9",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 9",
+  "year": 2027,
+  "issue": "9",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-9.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 9.html",
+      "sha256": "8203658e0a7855a122e178572d5341dec9f96182e1a8d8b95a8b99c61e8642d7",
+      "mediaType": "text/html",
+      "pageRange": "2–3",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 9.pdf",
+      "sha256": "4b9d0d763496409fe73c8e46e5102281d7b6078b78529b3f743a41f4d86411af",
+      "mediaType": "application/pdf",
+      "pageCount": 3,
+      "pageRange": "2–3",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 9.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-gnadensachen-dienstrecht",
+      "title": "Verwaltungsvorschrift des Staatsrates für Frieden über die Bearbeitung von Gnadensachen bei Verlust der Beamtenrechte",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 1. Januar 2027 (StAnzO. 2027 Nr. 9 S. 2)",
+      "pages": "2–3",
+      "documentDate": "2027-01-01",
+      "normSlug": "vwv-gnadensachen-dienstrecht",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

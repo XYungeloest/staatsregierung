@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-10",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 10",
+  "year": 2027,
+  "issue": "10",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-10.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 10.html",
+      "sha256": "2c586e342adafd391d0ec3987d346027039d15a5f77c9b77593d3866be3b7627",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 10.pdf",
+      "sha256": "ac2c421fa1222fa02ebbd0f8ea79d1ae258399f8fbebb8cac7bc033fd105e2f8",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 10.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "aenderung-frl-gebundener-mietwohnraum",
+      "title": "Richtlinie des Staatsrates für Überfluss zur Änderung der FRL gebundener Mietwohnraum",
+      "type": "verwaltungsvorschrift",
+      "citation": "Richtlinie vom 1. Januar 2027 (StAnzO. 2027 Nr. 10 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "aenderung-frl-gebundener-mietwohnraum",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

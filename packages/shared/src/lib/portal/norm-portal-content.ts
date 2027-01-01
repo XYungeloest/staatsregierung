@@ -22,8 +22,8 @@ export async function loadPressReleases(): Promise<Pressemitteilung[]> {
   return entries.sort((left, right) => right.date.localeCompare(left.date));
 }
 
-export async function loadTopics(): Promise<Themenseite[]> {
-  const entries = await loadCollection(portalCollections.themenseite.directorySegments, parseThemenseite);
+export async function loadTopics(asOf?: string): Promise<Themenseite[]> {
+  const entries = await loadCollection(portalCollections.themenseite.directorySegments, (value, path) => parseThemenseite(value, path, asOf));
   return entries.sort((left, right) => left.title.localeCompare(right.title, 'de'));
 }
 

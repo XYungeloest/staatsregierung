@@ -805,7 +805,7 @@ export async function buildConsolidation(slug, config, sunsetDecisions = {}, inc
       : repealRecipe
         ? previousIsoDate(repealRecipe.effectiveDate)
         : null;
-    version.isCurrent = !next && !repealRecipe;
+    version.isCurrent = !next && (!repealRecipe || repealRecipe.effectiveDate > editorialConfig.referenceDate);
   });
   const sunsetDecision = targetSunsetDecision(slug, source, sunsetDecisions);
   if (sunsetDecision && repealRecipe) {

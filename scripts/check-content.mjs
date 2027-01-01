@@ -103,6 +103,9 @@ const allowedNormMinistries = new Set([
   'Ostdeutscher Verkehrsverbund',
 ]);
 const allowedEnactingBodies = new Set([
+  'Staatssekretariat für Kultur, Medien und kulturelle Emanzipation',
+  'Staatssekretariat für Gesundheits- und Sozialwesen',
+  'Staatsräte für Frieden, Überfluss und Wahrheit und Staatsrätin für Liebe',
   'Staatsrat für Überfluss',
   'Staatsrat für Frieden',
   'Sächsischer Landtag',

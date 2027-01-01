@@ -52,12 +52,30 @@
       "label": "Ostdeutsches Teilhabegesetz",
       "normSlug": "ostdeutsches-teilhabegesetz",
       "note": "§ 5 gilt seit dem 1. Januar 2027."
+    },
+    {
+      "label": "Ostdeutsche Kulturpassverordnung",
+      "normSlug": "ostdeutsche-kulturpassverordnung",
+      "note": "Seit 1. Januar 2027 regeln §§ 1 bis 3 die zuständige Stelle, die Prüfung und den Nachweis."
     }
   ],
-  "faq": [],
+  "faq": [
+    {
+      "question": "Wer schaltet den Kulturpass frei?",
+      "answer": "Das Staatssekretariat für Kultur, Medien und kulturelle Emanzipation prüft den Anspruch im Jahr des 18. Geburtstags ohne Antrag. Maßgeblich ist die Hauptwohnung bei Freischaltung.",
+      "href": "/themen/kulturpass/",
+      "hrefLabel": "Guthaben und Nachweise"
+    }
+  ],
   "federfuehrendesRessort": "kultur-medien-und-kulturelle-emanzipation",
   "mitzeichnungsressorts": [
     "bildung-und-sportliche-ertuechtigung",
     "staatskanzlei"
+  ],
+  "reportedEvents": [
+    {
+      "kind": "publication",
+      "slug": "ogvbl-2027-1"
+    }
   ]
 }

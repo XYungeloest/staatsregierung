@@ -152,6 +152,9 @@ const lastSpace = headline.lastIndexOf(' ') + 1;
     .solidarity__inner { gap: .5rem; padding-block: .875rem; }
     .solidarity__intro { line-height: 1.4; }
   }
+  @container (max-width: 21rem) {
+    .solidarity:not(.solidarity--compact) .solidarity__inner { gap: .375rem; padding-block: .625rem; }
+  }
   @media print {
     .solidarity-bar, .solidarity__actions, .solidarity img, .solidarity__date, .with-arrow :global(svg),
     .solidarity:not(.solidarity--compact) { display: none; }

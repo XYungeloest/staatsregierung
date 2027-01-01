@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-8",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 8",
+  "year": 2027,
+  "issue": "8",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-8.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 8.html",
+      "sha256": "e558933d11579b769d41529656ddcec799d9e5ae6f7d62788e2bb35f87da98f7",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 8.pdf",
+      "sha256": "878da28f1ada1330d83e67d8d205fe7c97751c274f71a41344a111dddaf0543c",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 8.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-versorgungsneuordnung",
+      "title": "Verwaltungsvorschrift des Staatsrates für Überfluss über die Neufestsetzung der Versorgungsbezüge und das Altersgeld",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 1. Januar 2027 (StAnzO. 2027 Nr. 8 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "vwv-versorgungsneuordnung",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

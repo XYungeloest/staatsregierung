@@ -198,6 +198,19 @@ function positionTimeline(): void {
 mobile.addEventListener('change', positionTimeline);
 positionTimeline();
 
+function openTextTarget(): void {
+  if (!/-eintrag-\d+$/u.test(location.hash)) return;
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+    if (parent instanceof HTMLDetailsElement) parent.open = true;
+  }
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
+}
+window.addEventListener('hashchange', openTextTarget);
+void document.fonts.ready.then(openTextTarget);
+
 // Änderungsvermerk je Einheit über alle Fassungen: eine Anfrage an /norm/<slug>/betroffen.json
 // (Worker-Cache), dann je Einheit die Liste „neu / geändert“ mit Link auf den passenden Vergleich;
 // Einheiten ohne Marke gegen die Vorfassung, aber mit früheren Änderungen, erhalten „Verlauf · n“.
@@ -205,6 +218,20 @@ positionTimeline();
 import { buildUnitHistory, type AffectedVersionEntry } from '../lib/unit-history.ts';
 
 const documentNode = document.querySelector<HTMLElement>('.norm-document[data-affected-url]');
+// Auf schmalen Bildschirmen die geöffnete Einheit unter beide Kopfleisten
+// stellen. Wenn die Überschrift zu viel Platz braucht, beginnt der Verlauf
+// selbst dort. Der Fokus bleibt auf dem auslösenden Aufklappzeichen.
+documentNode?.addEventListener('toggle', (event) => {
+  const details = event.target;
+  if (!mobile.matches || !(details instanceof HTMLDetailsElement) || !details.matches('[data-unit-history][open]')) return;
+  const head = details.closest<HTMLElement>('.norm-unit__head');
+  if (!head) return;
+  const header = document.querySelector<HTMLElement>('.law-header');
+  const top = (header?.offsetHeight ?? 0) + (miniHead?.offsetHeight ?? 0);
+  const target = head.offsetHeight + top < window.innerHeight ? head : details;
+  window.scrollBy({ top: target.getBoundingClientRect().top - top, behavior: 'instant' });
+}, true);
+
 if (documentNode && 'fetch' in window) {
   const shortDate = (iso: string) => { const [year, month, day] = iso.split('-'); return `${day}.${month}.${year}`; };
   const decorate = (versions: AffectedVersionEntry[]) => {

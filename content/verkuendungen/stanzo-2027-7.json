@@ -1,0 +1,49 @@
+{
+  "slug": "stanzo-2027-7",
+  "title": "Staatsanzeiger Ostdeutschland 2027 Nr. 7",
+  "year": 2027,
+  "issue": "7",
+  "date": "2027-01-01",
+  "publication": "StAnzO.",
+  "place": "Dresden",
+  "publisher": "Freistaat Ostdeutschland",
+  "pdf": "/assets/recht/stanzo-2027-7.pdf",
+  "sourceReferences": [
+    {
+      "kind": "structured-html-transcription",
+      "label": "Vollständige strukturtragende HTML-Fassung der amtlichen Ausgabe",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 7.html",
+      "sha256": "684f1ea29afa951bc14adec021272cf1d8a923f5b247f508e288848911c365dd",
+      "mediaType": "text/html",
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "structure-bearing"
+    },
+    {
+      "kind": "primary-pdf",
+      "label": "Amtliche visuelle Veröffentlichungsfassung",
+      "availability": "versioned",
+      "localSource": "Gesetze/StAnzO. 2027 Nr. 7.pdf",
+      "sha256": "afc95eda45b4a07223944352554219c1cdc67e9a8bdbf9a6b85befbec5fc54e5",
+      "mediaType": "application/pdf",
+      "pageCount": 5,
+      "pageRange": "2–5",
+      "verifiedAt": "2027-01-01",
+      "sourceRole": "visual-control",
+      "derivedSource": "Gesetze/StAnzO. 2027 Nr. 7.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "vwv-beihilfe-2027",
+      "title": "Verwaltungsvorschrift des Staatsrates für Überfluss zur Festsetzung der pauschalen und der individuellen Beihilfe",
+      "type": "verwaltungsvorschrift",
+      "citation": "Verwaltungsvorschrift vom 1. Januar 2027 (StAnzO. 2027 Nr. 7 S. 2)",
+      "pages": "2–5",
+      "documentDate": "2027-01-01",
+      "normSlug": "vwv-beihilfe-2027",
+      "versionId": "2027-01-02"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "amendmentAct": "anpassung-vorbereitungsdienst-polizeiausbildung",
+  "effectiveDate": "2027-01-02",
+  "versionId": "2027-01-02",
+  "amendmentCitation": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 3 S. 2)",
+  "resultCitation": "Verordnung des Ostdeutschen Staatsministeriums des Innern zur Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses, geändert durch Artikel 2 der Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 3 S. 2)",
+  "changeNote": "Verweis in § 1, Pflichtinhalt der Bestellungsurkunde und Grundbetrag nach Anlage 9 OstBesG geändert. Für Sonderzuschläge bleibt § 94b OstBesG maßgeblich.",
+  "commandCoverage": [
+    "Artikel 2 Nummer 1",
+    "Artikel 2 Nummer 2",
+    "Artikel 2 Nummer 3"
+  ],
+  "sourceReferences": [
+    {
+      "kind": "amendment-source",
+      "label": "Verordnung vom 1. Januar 2027 (OGVBl. 2027 Nr. 3 S. 2)",
+      "availability": "versioned",
+      "localSource": "Gesetze/OGVBl. 2027 Nr. 3.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 1"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 1",
+        "title": "Anwendungsbereich",
+        "children": [
+          {
+            "type": "paragraphText",
+            "text": "Diese Verordnung regelt die Ausgestaltung des öffentlich-rechtlichen Ausbildungsverhältnisses im Sinne des § 18 Absatz 2 Satz 1 des\nSächsischen Beamtengesetzes bei der Ausbildung von Anwärtern und Referendaren."
+          }
+        ]
+      },
+      "expectedHash": "dbc6c9b1e4b0c4342ca6cd1c20c4466ac0216bd2978c02d47eb379dc102187c2",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 2 Nummer 1",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "paragraph",
+        "label": "§ 2"
+      },
+      "value": {
+        "type": "paragraph",
+        "label": "§ 2",
+        "title": "Begründung",
+        "children": [
+          {
+            "type": "paragraphText",
+            "text": "Das öffentlich-rechtliche Ausbildungsverhältnis wird mit der Aushändigung einer Bestellungsurkunde begründet. Vor Aushändigung der Urkunde hat sich der Bewerber schriftlich zur Verschwiegenheit über die ihm während der Ausbildung bekannt werdenden dienstlichen Angelegenheiten zu verpflichten. Die Bestellungsurkunde muss die Worte ‚unter Berufung in das öffentlich-rechtliche Ausbildungsverhältnis‘ sowie die Bezeichnung des Ausbildungsgangs enthalten."
+          }
+        ]
+      },
+      "expectedHash": "34025852e8ed7272527a646e4c6eca085e77bfbdce7b300cd7303ff0c3020174",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 2 Nummer 2",
+      "effectiveDate": "2027-01-02"
+    },
+    {
+      "op": "replaceProvision",
+      "target": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "parentLabel": "§ 4"
+      },
+      "value": {
+        "type": "subparagraph",
+        "label": "(2)",
+        "text": "Der Grundbetrag und der Familienzuschlag werden in entsprechender Anwendung der für den Anwärtergrundbetrag und den Familienzuschlag der Beamten auf Widerruf geltenden Vorschriften einschließlich der entsprechenden Anlagen des Sächsischen Besoldungsgesetzes vom 18. Dezember 2013\n(SächsGVBl. S. 970, 1005), das zuletzt durch Artikel 5 des Gesetzes vom 28. Juni 2018 (SächsGVBl. S. 458) und durch Artikel 3 des Gesetzes vom 28. Juni 2018 (SächsGVBl. S. 430) geändert worden ist, in der jeweils geltenden Fassung, gewährt. Lässt sich dem Ausbildungsgang kein Eingangsamt der Anlage 9 des Ostdeutschen Besoldungsgesetzes zuordnen, gilt als Grundbetrag der dort für das Eingangsamt A 5 bestimmte Betrag.",
+        "children": []
+      },
+      "expectedHash": "659f16f61a7ec29a69d23ebb53d62e51533016380679a10bdf5b6d5785fd14e5",
+      "expectedMatches": 1,
+      "source": "Gesetze/OGVBl. 2027 Nr. 3.html",
+      "sourceProvision": "Artikel 2 Nummer 3",
+      "effectiveDate": "2027-01-02"
+    }
+  ]
+}

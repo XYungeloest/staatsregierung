@@ -100,13 +100,13 @@ test('Laufende Zeiträume, nächster Termin und Geltung sind unabhängig', () =>
   assert.deepEqual(currentLawStatements(sources, '2031-01-04'), ['Dauerhaft']);
 });
 
-test('Kontext nur in der geteilten Vorschau und genau einmal im Titel', () => {
+test('Geteilte Vorschau übernimmt Titel und Teaser unverändert', () => {
   const original = { title: 'Einladung', teaser: 'Am Montag' };
   assert.equal(sharePreview(original), undefined);
   for (const simulationContext of ['politics', 'donations'] as const) {
     const preview = sharePreview({ ...original, simulationContext })!;
-    assert.equal(preview.title, 'Politiksimulation · Einladung');
-    assert.match(preview.description, /^Politische Simulation .*fiktiven .*Am Montag$/u);
+    assert.equal(preview.title, original.title);
+    assert.equal(preview.description, original.teaser);
     assert.deepEqual(sharePreview({ ...original, title: preview.title, simulationContext }), preview);
     assert.equal(original.title, 'Einladung');
   }

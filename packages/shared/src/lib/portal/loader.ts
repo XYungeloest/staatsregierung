@@ -182,8 +182,8 @@ export async function loadSpeechBySlug(slug: string): Promise<Rede | undefined> 
   return entries.find((entry) => entry.slug === slug);
 }
 
-export async function loadEvents(): Promise<Termin[]> {
-  const entries = await loadCollection(portalCollections.termin.directorySegments, parseTermin);
+export async function loadEvents(asOf?: string): Promise<Termin[]> {
+  const entries = await loadCollection(portalCollections.termin.directorySegments, (value, path) => parseTermin(value, path, asOf));
   return entries.sort((left, right) => left.date.localeCompare(right.date));
 }
 

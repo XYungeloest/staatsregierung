@@ -17,6 +17,8 @@ import { getBlockAnchorId } from '@ostrecht/shared/lib/norms/presentation.ts';
 import {
   buildSearchQueryPlan,
   buildSearchSnippet,
+  matchingPassage,
+  compoundPhrase,
   getDefaultSearchSort,
   groupNormSearchResults,
   normalizeSearchText,
@@ -26,7 +28,7 @@ import {
   type NormSearchState,
 } from '@ostrecht/recht-search/search-query.ts';
 import { buildSearchIndexPayloadFrom } from '@ostrecht/recht-search/search-files.ts';
-import { buildSearchSuggestions, isAmendmentRecord, type SearchIndexDocument } from '@ostrecht/recht-search/search.ts';
+import { buildSearchSuggestions, suggestionCompounds, isAmendmentRecord, type SearchIndexDocument } from '@ostrecht/recht-search/search.ts';
 import {
   findPublicationByDesignation,
   getLatestPublication,
@@ -747,6 +749,33 @@ function searchState(overrides: Partial<NormSearchState> = {}): NormSearchState 
     ...overrides,
   };
 }
+
+test('Zusammengesetzte Anfragen bevorzugen den zusammenhängenden Beleg und wahren Filter', () => {
+  const local = searchDocument({ title: 'Hafen-Station', id: 'local' });
+  const unrelated = searchDocument({ title: 'Hafenviertel und die Station', id: 'else' });
+  for (const q of ['Hafen-Station', 'Hafen‑Station', 'HAFEN STATION']) {
+    assert.equal(compoundPhrase(q), 'hafen station');
+    assert.deepEqual(runNormSearch([unrelated, local], searchState({ q })).map((r) => r.documentEntry.id), ['local']);
+    assert.equal(runNormSearch([unrelated], searchState({ q })).length, 1);
+    assert.equal(runNormSearch([unrelated, local], searchState({ q, exclude: 'Station' })).length, 0);
+  }
+  assert.equal(compoundPhrase('Hafen-" OR *'), undefined);
+  assert.deepEqual(suggestionCompounds(['Hafen', 'Hafen-Station', 'Neue Schleuse']), {
+    compounds: ['Hafen-Station', 'Neue Schleuse'],
+  });
+  assert.deepEqual(suggestionCompounds(['Schiff']), {});
+});
+
+test('Lange Listen liefern den Eintrag mit dem vollständigen Begriff und dessen stabile Position', () => {
+  const entry = matchingPassage({
+    type: 'paragraph', label: '§ 2', title: '', anchor: 'teil-a',
+    text: ['Bisher: Hafenstation Nord', ...Array(32).fill('Andere Orte'), 'Hafenstation. Zugang am Steg.'].join('\n\n'),
+  }, 'Hafenstation');
+  assert.equal(entry?.anchor, 'teil-a-eintrag-34');
+  assert.equal(entry?.text, 'Hafenstation. Zugang am Steg.');
+  assert.equal(buildSearchSnippet({ text: 'Andere Orte. '.repeat(60) + entry!.text }, 80, 'Hafenstation').includes('Zugang am Steg.'), true);
+  assert.equal(matchingPassage(entry!, 'Bergstation'), undefined);
+});
 
 test('Suche behandelt Umlaute, ß, Wortfolge, Ausschluss und Präfix-Platzhalter', () => {
   const documents = [searchDocument()];

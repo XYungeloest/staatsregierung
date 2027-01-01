@@ -107,9 +107,8 @@ const relatedReleases =
     <p class="lead">{release.teaser}</p>
     <p class="detail-line"><time datetime={release.date}>{siteConfig.date.formatLong(release.date)}</time> · {release.ressort}</p>
     {release.simulationContext === 'donations' && <DonationNotice />}
-    {release.simulationContext === 'politics' && originalPdf &&
-      <p class="detail-line">Originaldokument aus der politischen Simulation.
-        {release.tags?.includes('AWO International') && ' Die Nennung der realen Hilfsorganisation AWO International e. V. bedeutet keine Zusage.'}</p>}
+    {originalPdf && release.tags?.includes('AWO International') &&
+      <p class="detail-line">Die Nennung von AWO International e. V. bedeutet keine Zusage der Hilfsorganisation.</p>}
     {originalPdf && <p><a class="inline-link" type="application/pdf" href={resolvePortalPath(originalPdf.href)}>
       {release.format ?? 'Pressemitteilung'} · Original-PDF · {spanish ? 'Deutsch und Spanisch' : 'Deutsch'} · {originalPdf.pages} {originalPdf.pages === 1 ? 'Seite' : 'Seiten'} · {Math.ceil(originalPdf.bytes / 1000)} kB
     </a></p>}

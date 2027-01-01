@@ -249,6 +249,15 @@ function words(value: string): string[] {
   return value.split(' ').filter(Boolean);
 }
 
+/** Enger Suchlauf für zusammengehörige Wortteile. Zitierformen, Operatoren
+ * und ausdrückliche Präfixe bleiben der normalen Suchgrammatik überlassen. */
+export function compoundPhrase(value: string): string | undefined {
+  const input = value.trim();
+  if (!/^[\p{L}]{2,}(?:[\s‐‑–-]+[\p{L}]{2,}){1,3}$/u.test(input)) return;
+  if (!/[‐‑–-]/u.test(input) && (input.split(/\s+/u).length !== 2 || input.length < 10)) return;
+  return normalizeSearchText(input);
+}
+
 export function parseQueryTokens(value: string): QueryToken[] {
   const rawTokens = value.match(/[\p{L}\p{N}]+\*?/gu) ?? [];
   const result: QueryToken[] = [];
@@ -1034,6 +1043,14 @@ export function runNormSearch(
     .map((documentEntry) => evaluateDocument(documentEntry, state, request))
     .filter((entry): entry is SearchEvaluation => Boolean(entry));
   const exactResults = evaluations.filter((entry) => !entry.isFuzzy).map((entry) => entry.result);
+  const compound = !state.exact && compoundPhrase(state.q);
+  if (compound) {
+    const togetherIds = new Set(prepared
+      .filter(({ fields }) => fields[state.scope].variants.some((field) => (' ' + field + ' ').includes(' ' + compound + ' ')))
+      .map(({ documentEntry }) => documentEntry));
+    const together = exactResults.filter(({ documentEntry }) => togetherIds.has(documentEntry));
+    if (together.length) return together.sort((left, right) => compareNormSearchResults(left, right, getActiveSearchSort(state)));
+  }
   const results = exactResults.length > 0
     ? exactResults
     : evaluations.filter((entry) => entry.isFuzzy).map((entry) => entry.result);
@@ -1216,9 +1233,28 @@ export function buildSearchQueryPlan(state: NormSearchState): SearchQueryPlan {
  * Wortgrenze gekürzt. Der Überschriftvorspann wird als Übergangsregel abgeschnitten, solange
  * gespeicherte Einheiten ihn noch im Text führen (collectBodyContent schreibt ihn nicht mehr).
  */
+export function matchingPassage(unit: SearchHitUnit, value: string): SearchHitUnit | undefined {
+  const terms = parseQueryTokens(value);
+  if (!terms.length || !unit.anchor) return;
+  const parts = unit.text.split('\n\n');
+  const phrase = normalizeSearchText(value);
+  let best = -1;
+  let score = -1;
+  for (const [index, part] of parts.entries()) {
+    const prepared = prepareText([part]);
+    if (!terms.every((term) => tokenMatches(prepared, term))) continue;
+    const rank = Math.max(...prepared.variants.map((text) =>
+      text === phrase || text.startsWith(phrase + ' ') ? 3 : (' ' + text + ' ').includes(' ' + phrase + ' ') ? 2 : 1));
+    if (rank > score) { best = index; score = rank; }
+  }
+  if (best < 0) return;
+  return { ...unit, text: parts[best], anchor: parts.length > 1 ? unit.anchor + '-eintrag-' + (best + 1) : unit.anchor };
+}
+
 export function buildSearchSnippet(
   unit: { label?: string; title?: string; text?: string },
   limit = 300,
+  query = '',
 ): string {
   const collapse = (value: string | undefined): string => (value ?? '').replace(/\s+/gu, ' ').trim();
   let text = collapse(unit.text);
@@ -1231,6 +1267,16 @@ export function buildSearchSnippet(
     break;
   }
   if (text.length <= limit) return text;
+  const words = parseQueryTokens(query);
+  if (words.length) {
+    const matched = [...text.matchAll(/[\p{L}\p{N}]+/gu)].find((match) =>
+      words.some((token) => token.variants.some((v) => normalizeSearchText(match[0]).startsWith(v))));
+    if (matched?.index && matched.index > limit / 2) {
+      const start = matched.index - Math.floor(limit / 4);
+      text = '…' + text.slice(start).replace(/^\S*\s+/u, '');
+      if (text.length <= limit) return text;
+    }
+  }
   const cut = text.slice(0, limit);
   const boundary = cut.lastIndexOf(' ');
   return `${(boundary > limit / 2 ? cut.slice(0, boundary) : cut).trimEnd()}…`;
@@ -1246,6 +1292,12 @@ export function findDocumentaryHit(publications: SearchPublication[], query: str
   const forms = [phrase];
   // Eigennamen stehen im amtlichen Titel häufig nur im Genitiv.
   if (/^[a-z]{4,}$/u.test(phrase) && !phrase.endsWith('s')) forms.push(phrase + 's');
+  // Eine eigene Überschrift ist genauer als eine beiläufige Erwähnung im Fließtext.
+  for (const publication of publications) {
+    const entry = publication.documents?.find(({ title }) =>
+      (' ' + normalizeSearchText(title) + ' ').includes(' ' + phrase + ' '));
+    if (entry) return { ...publication, title: entry.title, url: `${publication.url}#${entry.id}` };
+  }
   for (const publication of publications) {
     const entry = publication.documents?.find(({ title, text }) => {
       const normalized = ' ' + normalizeSearchText(title + ' ' + text) + ' ';
