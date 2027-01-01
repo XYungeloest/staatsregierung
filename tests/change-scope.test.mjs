@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 
 import { CONTENT_PIPELINE_SCRIPTS, LARGE_CORPUS_CHANGE_THRESHOLD, changedNormSlugs, changedLawSelection, classifyChangeScope, classifyManualDeploy, addedPublicationData, scriptsReferencedBy } from '../scripts/classify-change-scope.mjs';
+import { browserGroups, groupNames } from '../scripts/lib/browser-groups.mjs';
 import { projectionClosure } from '../scripts/lib/d1-projection-closure.mjs';
 
 // Realer Code-Abschluss der Projektion (Arbeitsbaum); die Fälle unten hängen von ihm ab.
@@ -52,7 +53,7 @@ test('Bedarf je Ziel kombiniert sich ohne zusätzliche Veröffentlichungen', () 
   assert.equal(classify(['content/presse/text.json']).editorialOnly, true);
   assert.equal(classify(['content/presse/text.json', 'Gesetze/a.html']).editorialOnly, false);
   assert.deepEqual(classify(['apps/portal/src/styles/home.css', 'content/normen/a/meta.json']).compatTargets, ['portal']);
-  assert.deepEqual(classify(['apps/portal/src/lib/search-ranking.ts']).searchTargets, ['portal']);
+  assert.deepEqual(classify(['apps/portal/src/lib/search-ranking.ts']).detailGroups, ['portalsuche']);
 });
 
 test('Schema verlangt immer das bereits abgeschlossene Ziel, auch mit Worker und neuen Inhalten', () => {
@@ -69,14 +70,49 @@ test('Lokale Suchskripte wählen Fachfälle ohne Rechtsbestand, gemeinsame Ände
   for (const script of ['kreisreform-search', 'haushalt-suche']) {
     const file = 'apps/portal/src/scripts/' + script + '.ts';
     const local = classify([file]);
-    for (const targets of [local.buildTargets, local.releaseTargets, local.searchTargets, local.uiTargets,
+    for (const targets of [local.buildTargets, local.releaseTargets, local.uiTargets,
       local.a11yTargets, local.deployTargets]) assert.deepEqual(targets, ['portal']);
     assert.ok(!local.runFullCorpusSmoke && !local.runD1Check);
     const mixed = classify([file, 'packages/recht-search/src/search.ts']);
-    assert.deepEqual(mixed.searchTargets, ['portal', 'law']);
+    const group = script.split('-')[0];
+    assert.deepEqual(local.detailGroups, [group]);
+    assert.deepEqual(mixed.detailGroups, [group, 'rechtssuche']);
     assert.ok(mixed.runFullCorpusSmoke && mixed.runD1Sync);
   }
   assert.ok(classify(['apps/portal/src/lib/search-index.ts']).runFullCorpusSmoke);
+});
+
+test('Fachgruppen bleiben auch bei gemeinsamen Komponenten und gemischten Diffs an ihr Ziel gebunden', () => {
+  const map = 'apps/portal/src/scripts/kreisreform-map.ts';
+  const search = 'apps/recht/src/scripts/search-page.ts';
+  for (const [paths, expected] of [
+    [['content/presse/mitteilungen/a.json', 'content/normen/eins/meta.json'], []],
+    [[map], ['kreisreform']],
+    [['apps/portal/src/scripts/mieterschutz.ts'], ['mieterschutz']],
+    [['apps/portal/src/scripts/dossier.ts'], ['dossiers']],
+    [['apps/portal/src/scripts/holdings-navigator.ts'], ['beteiligungen']],
+    [['apps/portal/src/scripts/line-marker.ts'], ['mieterschutz', 'dossiers']],
+    [['apps/recht/src/scripts/shell.ts'], ['norm', 'werkzeuge']],
+    [['apps/recht/src/styles/norm.css'], ['norm', 'werkzeuge', 'fassungen']],
+    [[map, search, 'tests/details/kreisreform.spec.ts'], ['kreisreform', 'rechtssuche']],
+    [['tests/details/mieterschutz.spec.ts', search], ['mieterschutz', 'rechtssuche']],
+    [['tests/helpers/browser.ts'], groupNames],
+    [['tests/details/unbekannt.spec.ts', 'tests/details/norm.spec.ts'], groupNames],
+    [['unbekannt/technik.ts'], groupNames],
+  ]) assert.deepEqual(classify(paths).detailGroups, expected, paths.join());
+});
+
+test('Jede Fachspec wählt allein ihre Gruppe ohne Veröffentlichung oder D1-Abgleich', () => {
+  const files = readdirSync(new URL('./details/', import.meta.url)).filter(file => file.endsWith('.spec.ts'));
+  assert.deepEqual(files.sort(), groupNames.map(name => `${name}.spec.ts`).sort());
+  for (const name of groupNames) {
+    const scope = classify([`tests/details/${name}.spec.ts`]);
+    assert.deepEqual(scope.detailGroups, [name]);
+    assert.deepEqual(scope.uiTargets, [browserGroups[name].site]);
+    assert.deepEqual(scope.buildTargets, scope.uiTargets);
+    assert.deepEqual(scope.releaseTargets, []);
+    assert.ok(!scope.runD1Check && !scope.runD1Sync && !scope.runFullCorpusSmoke);
+  }
 });
 
 test('Kleiner echter Ausschnitt zählt Normen statt Dateien, große Änderungen laufen vollständig', () => {

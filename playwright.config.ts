@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
+import { browserGroups, groupNames } from './scripts/lib/browser-groups.mjs';
 import { normalizeSiteTargets } from './scripts/lib/site-targets.mjs';
 
 // Ports der lokalen Testserver. Standard 4321/4322 (CI und Einzelarbeitsbaum); mit
@@ -10,6 +11,17 @@ const lawPort = process.env.OSTRECHT_LAW_PORT ?? '4322';
 const baseURL = `http://127.0.0.1:${portalPort}`;
 const lawURL = `http://127.0.0.1:${lawPort}`;
 const selectedSiteTargets = normalizeSiteTargets(process.env.SITE_TARGETS);
+// Ohne Filter laufen alle Fachgruppen der gewählten Anwendungen. Bei falscher
+// Übergabe weder alle noch stillschweigend keine prüfen.
+const groups = process.env.BROWSER_GROUPS?.split(',') ?? groupNames;
+for (const name of groups) {
+  if (!Object.hasOwn(browserGroups, name)) throw new Error(`Ungültige Fachgruppe „${name}“`);
+}
+const details = Object.entries(browserGroups)
+  .filter(([name, group]) => groups.includes(name) && selectedSiteTargets.includes(group.site))
+  .map(([name]) => name);
+if (!details.length) throw new Error('Keine Fachgruppe passt zu SITE_TARGETS');
+const excluded = groupNames.filter(name => !details.includes(name)).map(name => `**/details/${name}.spec.ts`);
 const webServer = [];
 
 if (selectedSiteTargets.includes('portal')) {
@@ -52,10 +64,11 @@ export default defineConfig({
   projects: [
     { name: 'desktop-wide', testMatch: '**/accessibility.spec.ts', use: { viewport: { width: 1440, height: 1000 } } },
     { name: 'mobile-390', testMatch: '**/accessibility.spec.ts', use: { viewport: { width: 390, height: 844 } } },
-    { name: 'chromium', testIgnore: '**/accessibility.spec.ts' },
+    { name: 'chromium', testIgnore: ['**/accessibility.spec.ts', ...excluded] },
     ...(['firefox', 'webkit'] as const).map((browserName) => ({
       name: browserName,
       use: { browserName },
+      testIgnore: excluded,
       grep: /@kompatibilitaet/u,
     })),
   ],

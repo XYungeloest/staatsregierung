@@ -6,8 +6,8 @@ import { parse } from 'yaml';
 import { sourceCheckKey, findCheckedPullRequest } from '../scripts/ci-source-checks.mjs';
 
 const scope = {
-  buildTargets: ['portal'], deployTargets: ['portal'], uiTargets: ['portal'], a11yTargets: [], compatTargets: [], searchTargets: [],
-  runFullCorpusSmoke: false, runD1Check: false, runD1Sync: false, runDetails: false, editorialOnly: false, changedLaw: null,
+  buildTargets: ['portal'], deployTargets: ['portal'], uiTargets: ['portal'], a11yTargets: [], compatTargets: [], detailGroups: ['haushalt'],
+  runFullCorpusSmoke: false, runD1Check: false, runD1Sync: false, editorialOnly: false, changedLaw: null,
   runContentCheck: true, runKnowledgeCheck: true, checkPortal: true, checkLaw: false, runUnitTests: true, runCorpusTests: false, closureKnown: true };
 const base = 'a'.repeat(40);
 const head = 'b'.repeat(40);
@@ -60,6 +60,9 @@ test('Quellprüfungen sind an Basis, Baum und jeden geprüften Scope gebunden', 
 
 test('Squash-Merge übernimmt nur den erfolgreichen Prüfvermerk des zugeordneten PR-Versuchs', async () => {
   assert.equal(await lookup(), run.html_url);
+  const other = sourceCheckKey(base, tree, { ...scope, detailGroups: ['kreisreform'] });
+  const unrelated = { ...job, steps: [{ ...step, name: step.name.replace(key, other) }] };
+  assert.equal(await lookup([pull], [run], [unrelated]), null);
   assert.equal(await lookup([pull], [run], [job], results, { ...selection, run_d1_check: undefined }), null);
   for (const pulls of [[], [pull, pull], [{ ...pull, merged_at: null }], [{ ...pull, merge_commit_sha: head }],
     [{ ...pull, head: { sha: head, repo: { full_name: 'fork/portal' } } }]]) assert.equal(await lookup(pulls), null);
@@ -105,6 +108,12 @@ test('PR, Vorschau und Release verdrahten die gewählten Prüfungen und die Sich
   }
   assert.match(pr['cleanup-preview'].if, /action == 'closed'/u);
   assert.match(pr.accessibility_smoke.if, /a11y_targets != ''/u);
+  const details = pr.browser_smoke.steps.find(step => step.run === 'npm run test:browsers:details');
+  const fallback = release.runtime_smoke.steps.find(step => step.run?.includes('test:browsers:details'));
+  assert.equal(details.env.BROWSER_GROUPS, '${{ needs.classify.outputs.detail_groups }}');
+  assert.match(details.if, /detail_groups != ''/u);
+  assert.equal(fallback.env.DETAILS, details.env.BROWSER_GROUPS);
+  assert.match(fallback.if, /checked_pr_run == ''/u);
   assert.match(pr.browser_smoke.if, /run_ui_smoke == 'true'/u);
   for (const name of ['deploy', 'd1_sync']) {
     assert.ok(release[name].needs.includes('runtime_smoke'));

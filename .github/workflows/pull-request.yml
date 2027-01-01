@@ -47,8 +47,7 @@ jobs:
       changed_law: ${{ steps.scope.outputs.changed_law }}
       a11y_targets: ${{ steps.scope.outputs.a11y_targets }}
       compat_targets: ${{ steps.scope.outputs.compat_targets }}
-      search_targets: ${{ steps.scope.outputs.search_targets }}
-      run_details: ${{ steps.scope.outputs.run_details }}
+      detail_groups: ${{ steps.scope.outputs.detail_groups }}
       playwright_version: ${{ steps.scope.outputs.playwright_version }}
     steps:
       - name: Repository auschecken
@@ -264,20 +263,17 @@ jobs:
         env:
           SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
         run: npm run test:browsers:ci
-      - name: Geänderte Fachtests prüfen
-        if: ${{ needs.classify.outputs.run_details == 'true' }}
+      - name: Ausgewählte Fachgruppen in Chromium prüfen
+        if: ${{ needs.classify.outputs.detail_groups != '' }}
         env:
           SITE_TARGETS: ${{ needs.classify.outputs.ui_targets }}
+          BROWSER_GROUPS: ${{ needs.classify.outputs.detail_groups }}
         run: npm run test:browsers:details
-      - name: Suchabläufe und Rückfall prüfen
-        if: ${{ needs.classify.outputs.search_targets != '' && needs.classify.outputs.run_details != 'true' }}
-        env:
-          SITE_TARGETS: ${{ needs.classify.outputs.search_targets }}
-        run: npm run test:browsers:search
       - name: Tastatur und mobile Interaktion in Firefox und WebKit
         if: ${{ needs.classify.outputs.compat_targets != '' }}
         env:
           SITE_TARGETS: ${{ needs.classify.outputs.compat_targets }}
+          BROWSER_GROUPS: ${{ needs.classify.outputs.detail_groups }}
         run: npm run test:browsers:compat
 
   # Vollbestand-Seed parallel zu quality, nur bei Laufzeit-/Projektions-/Bestandsänderungen:

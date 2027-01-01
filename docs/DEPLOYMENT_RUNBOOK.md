@@ -71,7 +71,7 @@ git diff --no-renames --name-only -z "$base" HEAD |
 | Portaltexte und Bilder | `content:portal`, betroffener Build, Assets, Links, SEO. Presse und Themen können abgeleitete D1-Bezüge ändern. |
 | Kleine Normeinpflege | `content:check`, PDF-Zuordnung und tatsächliche Rechtsdaten im lokalen Seed. Normdateien betreffen den Portalindex und D1, neue öffentliche Rechts-PDFs auch den Rechtsbuild. |
 | Interaktion, Layout und CSS | Typen, schnelle Tests, Chromium samt Layout und Barrierefreiheit der betroffenen Anwendung. Bei browserkritischen Änderungen zusätzlich gezielte Firefox- und WebKit-Fälle. |
-| Gemeinde- und Haushaltssuche | Die lokalen Suchskripte wählen das Portal mit den Fachfällen in `test:browsers:search`. Sie benötigen keinen Rechtsbestand. |
+| Gemeinde- und Haushaltssuche | Die lokalen Skripte wählen am Portal die Fachgruppe `kreisreform` bzw. `haushalt`. Sie benötigen keinen Rechtsbestand. |
 | Rechts- und übergreifende Suche, Parser, Laufzeit, Projektion, Schema, Abhängigkeiten | Passende Unit-, Korpus- und Suchtests, Vollbestand mit Verifikation und gezielten Browserwegen. Bei gemeinsamem Code beide Anwendungen. Schemaänderungen bleiben manuell. |
 | CI und Tests | Tests der Werkzeuge und der geänderten Testwege. Build nur bei Bedarf. |
 
@@ -447,12 +447,23 @@ Mit `SITE_TARGETS=portal` oder `SITE_TARGETS=law` begrenzt man die Prüfung auf 
 Bei belegten Ports andere Werte für `OSTRECHT_PORTAL_PORT` und `OSTRECHT_LAW_PORT` wählen.
 Playwright startet eigene Server, damit der Datenbestand eindeutig bleibt.
 
-- `npm run test:browsers:ci` führt Kern und Layoutmessungen aus, `npm run test:browsers:details`
-  die Fachfälle. `npm run test:browsers:search` wählt darin Suchabläufe aus.
-- `npm run test:browsers:compat` prüft gezielt Firefox und WebKit. `npm run test:browsers:run`
-  führt Chromium und diese Kompatibilitätsfälle aus.
-- `SITE_TARGETS=law npm run test:browsers:corpus` braucht den vollständigen lokalen Worker.
-  `npm run test:browsers:release` kontrolliert Buildkennungen und zentrale Auslieferungswege.
+- `npm run test:browsers:ci` führt Kern und Layoutmessungen aus. Der Linkcheck prüft auch
+  Suchfragen am gebauten Portalindex und die Abschnittsziele im ausgelieferten HTML.
+- `npm run test:browsers:details` führt alle Chromium-Fachfälle der gewählten Anwendungen aus.
+  `SITE_TARGETS=portal BROWSER_GROUPS=kreisreform npm run test:browsers:details` prüft nur
+  die Kreisreform. Mit `-- --list` sieht man die wirksame Auswahl ohne Serverstart.
+- `npm run test:browsers:search` wählt `@suche`. `npm run test:browsers:compat` prüft
+  `@kompatibilitaet` in Firefox und WebKit, `npm run test:browsers:run` zusätzlich Chromium.
+- `SITE_TARGETS=law npm run test:browsers:corpus` prüft `@bestand` am vollständigen lokalen
+  Worker ohne `OSTRECHT_D1_FIXTURE`. `npm run test:browsers:release` prüft `@release`.
+
+`scripts/lib/browser-groups.mjs` ordnet jeder Gruppe die gleichnamige Spec in
+`tests/details/`, ihre Anwendung und die Produktpfade zu. Bei Mischänderungen vereinigt
+`classify` die Gruppen je Pfad. Unklare Änderungen erfassen alle Gruppen der betroffenen
+Anwendungen. Die kommagetrennte Liste `detail_groups` gehört zum PR-Nachweis. Ohne Gruppen
+entfällt der Fachschritt. Ein explizit leeres oder unbekanntes `BROWSER_GROUPS` ist ein Fehler.
+Ohne passenden PR-Nachweis läuft die Auswahl am Release-Build erneut. Bei gemeinsamem
+Vollbestand übernimmt der Korpuslauf dort die `@bestand`-Fälle genau einmal.
 
 ### Lokale Sichtprüfung
 
