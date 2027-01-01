@@ -34,7 +34,7 @@ function render(confirm = false) {
   for (const section of sections.values()) section.hidden = !!key && section.id !== key;
   term.hidden = !row || key !== 'kuendigung';
   term.textContent = term.hidden ? '' : row!.querySelector('span')!.textContent;
-  rules.hash = key || 'regeln';
+  rules.href = '#' + (key || 'regeln');
   const link = row?.querySelector<HTMLAnchorElement>('a[data-for]:not([hidden]), span:not([hidden]) a');
   local.hidden = planning(key);
   local.href = key && link ? link.href : '#' + (row?.id ?? 'ortsverzeichnis');

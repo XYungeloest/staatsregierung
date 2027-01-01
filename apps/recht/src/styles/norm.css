@@ -104,7 +104,7 @@
 }
 
 .norm-page-header__feedback {
-  min-height: 1.6em;
+  line-height: 1.2;
   text-align: right;
   margin-top: var(--space-1);
 }
@@ -1188,7 +1188,7 @@ a.norm-timeline__date:hover {
     grid-column: 1 / -1;
   }
 
-
+  .norm-page-header__feedback { margin: 0; }
 }
 
 /* Änderungen am Ort der Änderung (E36): Textzeichen in der Kopfzeile der Einheit, verlinkt auf den

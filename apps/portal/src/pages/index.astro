@@ -146,13 +146,13 @@ const importantItems = selectHomeNotices(homeContent.importantItems, PORTAL_REFE
       </div>
     )}
 
+    <CardLight />
     <section class="home-band home-access-section" aria-labelledby="home-access-title">
       <div class="container">
         <header class="home-section-heading home-section-heading--compact">
           <h2 id="home-access-title">Häufige Anliegen</h2>
         </header>
         <div class="portal-access-grid" style={`--access-count: ${getBalancedColumnCount(portalAccesses.length)}`}>
-          <CardLight />
           {portalAccesses.map((access) => <PortalAccessCard {...access} />)}
         </div>
       </div>

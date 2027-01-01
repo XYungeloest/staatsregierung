@@ -10,6 +10,7 @@ document.body.append(hint);
 let owner: HTMLElement | null = null;
 let pending: number | undefined;
 let warmUntil = 0;
+let focusFrame = 0;
 
 function tool(target: EventTarget | null) {
   return target instanceof Element ? target.closest<HTMLElement>('[data-tool-hint]') : null;
@@ -57,12 +58,17 @@ document.addEventListener('focusin', event => {
   if (next?.matches(':focus-visible')) {
     show(next);
     // Ein durch die Tabulatortaste ausgelöster Bildlauf kann auf den Fokus folgen.
-    requestAnimationFrame(() => { if (!owner && next.matches(':focus-visible')) show(next); });
+    cancelAnimationFrame(focusFrame);
+    focusFrame = requestAnimationFrame(() => { if (!owner && next.matches(':focus-visible')) show(next); });
   }
 });
 document.addEventListener('focusout', event => { if (tool(event.target)) hide(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
-document.addEventListener('click', hide);
+function dismiss() {
+  cancelAnimationFrame(focusFrame);
+  hide();
+}
+document.addEventListener('keydown', event => { if (event.key === 'Escape') dismiss(); });
+document.addEventListener('click', dismiss);
 window.addEventListener('resize', hide);
 window.addEventListener('scroll', hide, { passive: true });
 
