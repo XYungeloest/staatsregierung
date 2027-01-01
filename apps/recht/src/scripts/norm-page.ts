@@ -142,16 +142,13 @@ for (const opener of document.querySelectorAll<HTMLAnchorElement>('[data-outline
   });
 }
 
-// Verdichteter Normkopf (nur unter 48 rem): erscheint, sobald der Vorschriftskopf nach oben aus
-// dem Bild ist, und verschwindet, sobald er zurückkehrt; die gelesene Einheit setzt setActive.
+// Die Containerabfrage zeigt den verdichteten Kopf nur im einspaltigen Leseraster.
 const pageHeader = document.querySelector<HTMLElement>('.norm-page-header');
 if (miniHead && pageHeader && 'IntersectionObserver' in window) {
-  const smallScreen = window.matchMedia('(max-width: 47.99rem)');
   let hideTimer = 0;
   const showMiniHead = (visible: boolean) => {
     window.clearTimeout(hideTimer);
     if (visible) {
-      if (!miniHead.hidden) return;
       miniHead.hidden = false;
       requestAnimationFrame(() => miniHead.classList.add('is-visible'));
     } else {
@@ -160,9 +157,8 @@ if (miniHead && pageHeader && 'IntersectionObserver' in window) {
     }
   };
   new IntersectionObserver(([entry]) => {
-    showMiniHead(smallScreen.matches && !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
+    showMiniHead(!entry.isIntersecting && entry.boundingClientRect.bottom < 0);
   }).observe(pageHeader);
-  smallScreen.addEventListener('change', () => { if (!smallScreen.matches) showMiniHead(false); });
 }
 
 // Einzeldruck: nur die gewählte Einheit.
@@ -184,21 +180,33 @@ if (window.location.hash) {
   if (document.getElementById(id)) setActive(id);
 }
 
-// Die Fassungsfolge wechselt ihre Position im responsiven Leseraster: auf dem Smartphone steht
-// sie als geschlossener Aufklappbereich über dem Text, sonst offen in der Seitenspalte.
+// Nur im einspaltigen Raster hat die Aufklappzeile eine Größe. Damit entscheidet CSS
+// auch bei reiner Schriftvergrößerung über Position und Bedienung der Fassungsfolge.
 const workspace = document.querySelector<HTMLElement>('.norm-workspace');
-const mobile = window.matchMedia('(max-width: 47.99rem)');
 const timeline = document.querySelector<HTMLElement>('.norm-aside__versions');
 const versionsDetails = timeline?.querySelector<HTMLDetailsElement>('[data-versions-details]');
+const versionsSummary = versionsDetails?.querySelector('summary');
 const aside = timeline?.parentElement;
-function positionTimeline(): void {
-  if (!timeline || !workspace || !aside) return;
-  if (mobile.matches) workspace.prepend(timeline);
-  else aside.prepend(timeline);
-  if (versionsDetails) versionsDetails.open = !mobile.matches;
+if (workspace && timeline && aside && versionsDetails && versionsSummary) {
+  let compactOpen = false;
+  const positionTimeline = () => {
+    const compact = versionsSummary.getClientRects().length > 0;
+    const parent = compact ? workspace : aside;
+    if (timeline.parentElement === parent) return;
+    const active = document.activeElement;
+    const focused = active instanceof HTMLElement && timeline.contains(active) ? active : null;
+    if (!compact) compactOpen = versionsDetails.open;
+    versionsDetails.open = !compact || compactOpen;
+    parent.prepend(timeline);
+    // Beim Umhängen geht der Fokus verloren. Ein verdeckter Link bleibt über
+    // die Aufklappzeile erreichbar, in der Seitenspalte entfällt diese Zeile.
+    if (!focused) return;
+    const target = focused === versionsSummary ? timeline.querySelector('a') : focused;
+    (versionsDetails.open ? target : versionsSummary)?.focus({ preventScroll: true });
+  };
+  positionTimeline();
+  new ResizeObserver(positionTimeline).observe(versionsSummary);
 }
-mobile.addEventListener('change', positionTimeline);
-positionTimeline();
 
 function openTextTarget(): void {
   if (!/-eintrag-\d+$/u.test(location.hash)) return;
@@ -225,7 +233,7 @@ const documentNode = document.querySelector<HTMLElement>('.norm-document[data-af
 // selbst dort. Der Fokus bleibt auf dem auslösenden Aufklappzeichen.
 documentNode?.addEventListener('toggle', (event) => {
   const details = event.target;
-  if (!mobile.matches || !(details instanceof HTMLDetailsElement) || !details.matches('[data-unit-history][open]')) return;
+  if (!(details instanceof HTMLDetailsElement) || !details.matches('[data-unit-history][open]') || timeline?.parentElement !== workspace) return;
   const head = details.closest<HTMLElement>('.norm-unit__head');
   if (!head) return;
   const header = document.querySelector<HTMLElement>('.law-header');

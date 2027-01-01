@@ -55,6 +55,13 @@
     padding: 0;
   }
 
+  /* Beim Druck aus der Leseposition darf das Amtsband nicht über dem Wortlaut kleben. */
+  .law-shell:has(.norm-workspace) .law-header {
+    position: static;
+    transform: none;
+    transition: none;
+  }
+
   .law-header__bar {
     min-height: 0;
     padding: 0 0 4pt;

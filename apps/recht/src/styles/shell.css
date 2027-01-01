@@ -56,9 +56,7 @@
   font-size: var(--fs-h4);
 }
 
-@media (max-width: 47.99rem) {
-  .law-back-to-top.is-overlapping { visibility: hidden; }
-}
+.law-back-to-top.is-overlapping { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .law-header {

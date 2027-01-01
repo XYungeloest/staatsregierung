@@ -95,6 +95,83 @@ siteTest(['law'])('Norm und Suche bleiben am schmalen und mittleren Bildschirm e
   }
 });
 
+siteTest(['law'])('Lesespalte und Fassungen folgen Fenster- und Schriftwechseln', async ({ page, request }) => {
+  const norm = await currentNormOfOrigin(request, 'inherited-amended');
+  await prepareFunctionalPage(page);
+  await page.setViewportSize({ width: 767, height: 1024 });
+  await page.goto(lawUrl(norm.currentUrl));
+  const versions = page.locator('[data-versions-details]');
+  const summary = versions.locator('summary');
+  const font = (size: string) => page.evaluate(size => { document.documentElement.style.fontSize = size; }, size);
+  await font('200%');
+  await expectPageFits(page);
+  await expect(versions).toHaveCount(1);
+  await summary.press('Enter');
+  for (const width of [768, 767]) {
+    await page.setViewportSize({ width, height: 1024 });
+    // Auch bei passender Seitenbreite kann Text hinter der Seitenspalte verschwinden.
+    await expect.poll(() => page.locator('.norm-body').evaluate(body => {
+      const box = body.getBoundingClientRect();
+      const versions = document.querySelector('.norm-aside__versions')!.getBoundingClientRect();
+      const aside = document.querySelector('.norm-aside')!.getBoundingClientRect();
+      const range = document.createRange();
+      return versions.bottom <= box.top && box.bottom <= aside.top &&
+        ['.norm-unit__heading', '.norm-text'].every(selector => {
+          range.selectNodeContents(body.querySelector(selector)!);
+          const lines = [...range.getClientRects()];
+          return lines.length > 0 && lines.every(r => r.left >= box.left - 1 && r.right <= box.right + 1);
+        });
+    })).toBe(true);
+    await expect(summary).toBeFocused();
+    await expect(versions).toHaveJSProperty('open', true);
+  }
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await summary.press('Enter');
+  await font('100%');
+  await expect(page.locator('.norm-aside [data-versions-details]')).toHaveJSProperty('open', true);
+  await font('200%');
+  await expect(summary).toBeVisible();
+  await expect(versions).toHaveJSProperty('open', false);
+  await expect(summary).toBeFocused();
+});
+
+siteTest(['law'])('Zweizeilige Kopiermeldung und manueller Wert verschieben das Vollzitat nicht', async ({ page, request }) => {
+  const norm = await currentNormOfOrigin(request, 'inherited-amended');
+  await prepareFunctionalPage(page);
+  await page.setViewportSize({ width: 1440, height: 1024 });
+  await page.goto(lawUrl(norm.currentUrl));
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: async (value: string) => { document.documentElement.dataset.copied = value; },
+    } });
+  });
+  await expectPageFits(page);
+  const copy = page.locator('[data-cite-link]');
+  const message = page.locator('[data-norm-cite] [data-copy-feedback]');
+  const position = () => page.locator('.norm-aside__citation').evaluate(block => block.getBoundingClientRect().top + scrollY);
+  await copy.focus();
+  const before = await position();
+  await copy.press('Enter');
+  await expect(message).toHaveAttribute('data-copy-state', 'success');
+  expect(await message.evaluate(element => {
+    const text = document.createRange();
+    text.selectNodeContents(element);
+    return text.getClientRects().length;
+  })).toBe(2);
+  expect(Math.abs(await position() - before)).toBeLessThanOrEqual(1);
+  const value = await page.evaluate(() => document.documentElement.dataset.copied!);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await copy.press('Enter');
+  const manual = message.locator('input[readonly]');
+  await expect(manual).toHaveValue(value);
+  expect(Math.abs(await position() - before)).toBeLessThanOrEqual(1);
+  await manual.press('Escape');
+  await expect(copy).toBeFocused();
+  await expect(message).toBeEmpty();
+  expect(Math.abs(await position() - before)).toBeLessThanOrEqual(1);
+});
+
 siteTest(['law'])('Amtsband hält die Navigation bei vergrößerter Schrift erreichbar', async ({ page }) => {
   await prepareFunctionalPage(page);
   await page.setViewportSize({ width: 1440, height: 900 });
