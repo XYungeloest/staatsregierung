@@ -63,6 +63,19 @@ export function followSections(contents: HTMLDetailsElement) {
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('hashchange', jump);
   window.addEventListener('pageshow', jump);
+  // Nach dem Neuladen eines Programmtreffers stellen manche Browser nur die
+  // Leseposition wieder her. Tab soll beim ersten Schritt des Programms bleiben.
+  const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  if (navigation?.type === 'reload' && location.hash.startsWith('#programm-')) {
+    const resume = () => requestAnimationFrame(() => {
+      const heading = document.querySelector<HTMLElement>('.funding h3:target');
+      if (!heading || document.activeElement !== document.body) return;
+      const box = heading.getBoundingClientRect();
+      if (box.top >= 0 && box.bottom <= innerHeight) heading.focus({ preventScroll: true });
+    });
+    if (document.readyState === 'complete') resume();
+    else window.addEventListener('pageshow', resume, { once: true });
+  }
   new ResizeObserver(schedule).observe(contents.closest('.dossier-layout')!);
   jump();
 }

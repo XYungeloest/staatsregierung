@@ -295,6 +295,20 @@ test('Der zentrale Einstieg gewinnt vor dem Schlagwort der Stelle, aber nicht vo
   assert.equal(rankEntries([entry], [], 'Fahrkarte 2031').length, 0);
 });
 
+test('Eine Antragsfrage führt zur Auskunft und die Stellenbezeichnung weiter zum Archiv', () => {
+  const job = candidate('Sachbearbeitung Gästekarte', 'archiv', 'Karte beantragen, Antrag stellen');
+  const info = { ...candidate('Gästekarte vor Ort', 'karte'), description: 'Prüfung von Amts wegen.',
+    intents: ['Gästekarte beantragen', 'Gästekarte Antrag stellen'], intentContext: '2034' };
+  for (const q of ['Wie beantrage ich die Gästekarte?', 'Gästekarte beantragen', 'Muss ich für die Gästekarte einen Antrag stellen?',
+    'Gästekarte im Jahr 2034 beantragen']) {
+    const [first] = rankEntries([job, info], [lawGeneric], q);
+    assert.equal(first.entry, info, q);
+    assert.equal(first.entry.description, info.description);
+  }
+  assert.equal(rankEntries([info, job], [], job.title)[0].entry, job);
+  assert.deepEqual(rankEntries([info], [], 'Gästekarte beantragen 2035'), []);
+});
+
 test('Eine exakte Titelnummer verweist nur auf die Kapitel mit diesem Titel', () => {
   const entry = { ...portalDetail, titleNumbers: ['12345'] };
   for (const q of ['123 45', 'Titel 12345']) {
@@ -305,31 +319,59 @@ test('Eine exakte Titelnummer verweist nur auf die Kapitel mit diesem Titel', ()
 
 test('Aktionsnamen vertragen Wortstellung und Fragezusätze, aber keine unbekannten Zahlen oder Orte', () => {
   const overview = { ...portalLanding, intents: ['Baupläne herunterladen', 'Bauplan für 16-Jährige', '16. Geburtstag'] };
-  const filter = { ...portalDetail, intents: ['Baugebiet'], intentContext: 'November Musterstadt Grundstück' };
+  const filter = { ...portalDetail, intents: ['Baugebiet'], intentContext: 'November 2034 Musterstadt Grundstück' };
   const article = candidate('Bauplan für 16-Jährige im Vorjahr', 'nachricht', 'Baugebiet gilt ab November in Musterstadt.');
   for (const query of ['Wie kann ich Baupläne herunterladen?', 'Herunterladen der Baupläne',
     'Bauplan für 16 Jährige', 'Muss ich zum 16. Geburtstag etwas beantragen?']) {
     assert.equal(rankEntries([article, overview], [], query)[0].entry.id, overview.id, query);
   }
   assert.equal(rankEntries([article, overview], [], article.title)[0].entry.id, article.id);
-  const hits = rankEntries([article, filter], [], 'Welches Baugebiet gilt ab November für mein Grundstück in Musterstadt?');
-  assert.equal(hits[0].entry.url, filter.url);
-  for (const query of ['Baugebiet in Fremdstadt', 'Bauplan für 19-Jährige', 'Muss ich etwas beantragen?']) {
+  for (const month of ['November', 'November 2034']) {
+    const hits = rankEntries([article, filter], [], `Welches Baugebiet gilt ab ${month} für mein Grundstück in Musterstadt?`);
+    assert.equal(hits[0].entry.url, filter.url);
+  }
+  for (const query of ['Baugebiet in Fremdstadt', 'Baugebiet November 2034 Fremdstadt', 'Baugebiet November 2035 Musterstadt',
+    'Bauplan für 19-Jährige', 'Muss ich etwas beantragen?']) {
     assert.deepEqual(rankEntries([overview, filter], [], query), [], query);
   }
+});
+
+test('Eine Downloadaktion akzeptiert beide Planjahre nur am zugehörigen Ziel', () => {
+  const current = { ...candidate('Unterlagen', 'neu'), intents: ['Pläne'], intentContext: 'herunterladen 2034 2035' };
+  const previous = { ...candidate('Archiv', 'alt'), intents: ['Pläne 2032', 'Pläne 2033'], intentContext: 'herunterladen 2032 2033' };
+  const downloads = (q: string) => rankEntries([previous, current], [], q).map(hit => hit.entry.url);
+  for (const year of ['', '2034', '2035', '2034/2035']) {
+    assert.deepEqual(downloads(`Pläne ${year} herunterladen`), [current.url]);
+  }
+  assert.deepEqual(downloads('Pläne herunterladen 2032/2033'), [previous.url]);
+  for (const year of ['2033/2034', '2036', '20340']) assert.deepEqual(downloads(`Pläne ${year} herunterladen`), []);
+});
+
+test('Weitere Wortformen eines Angebots erweitern keine Dokumenttitel im Recht', () => {
+  const guide = { ...portalDetail, targets: [{ anchor: 'foerderung', question: 'Winter-Stipendium',
+    subject: 'Winter-Stipendium', year: 2034, excerpt: 'Bewerbung' }] };
+  const law = candidate('Winter-Stipendien', 'richtlinie');
+  for (const q of ['Winter Stipendien 2034', 'Winter-Stipendium']) {
+    assert.deepEqual(rankEntries([guide], [law], q).map(hit => hit.entry.url), [guide.url + '#foerderung']);
+  }
+  assert.equal(rankEntries([], [law], law.title)[0].entry, law);
 });
 
 test('Nur der volle Programmname führt von einer allgemeinen Auskunft zum einzelnen Angebot', () => {
   const overview = { anchor: 'fristen', question: 'Wann kann ich die Reisehilfe für die Sommerakademie beantragen?',
     keywords: ['Fristen Reisehilfe'], excerpt: 'Beide Programme' };
-  const grant = { anchor: 'zuschuss', question: 'Sommerakademie', subject: 'Sommerakademie',
+  const grant = { anchor: 'zuschuss', question: 'Sommerakademie', subject: 'Sommerakademie', year: 2034,
     keywords: ['Reisehilfe', 'Fristen', 'beantragen'], excerpt: 'Aufruf steht aus' };
   for (const targets of [[overview, grant], [grant, overview]]) {
-    const guide = { ...portalDetail, title: 'Reisehilfe und Fristen', targets };
-    for (const query of ['Sommerakademie Reisehilfe', 'Kann ich die Reisehilfe für die Sommerakademie schon beantragen?']) {
+    const guide = { ...portalDetail, title: 'Reisehilfe und Fristen', text: 'Beschluss 2033 zur Sommerakademie schon beantragen', targets };
+    for (const query of ['Sommerakademie Reisehilfe', 'Kann ich die Reisehilfe für die Sommerakademie schon beantragen?',
+      'Reisehilfe-Sommerakademie 2034', 'Sommerakademie Reisehilfe 2034']) {
       const hits = rankEntries([guide], [], query);
       assert.deepEqual(hits.map(hit => [hit.entry.url, hit.entry.description]), [[guide.url + '#zuschuss', grant.excerpt]]);
     }
+    assert.deepEqual(rankEntries([guide], [], 'Reisehilfe Sommerakademie 2033'), []);
+    assert.deepEqual(rankEntries([guide], [], 'Kann ich die Sommerakademie 2033 schon beantragen?'), []);
+    assert.deepEqual(rankEntries([guide], [], '2034'), []);
     assert.equal(rankEntries([guide], [], 'Fristen Reisehilfe')[0].entry.url, guide.url + '#fristen');
     assert.equal(rankEntries([guide], [], guide.title)[0].entry.url, guide.url);
   }

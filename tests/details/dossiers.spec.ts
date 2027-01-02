@@ -1,5 +1,8 @@
 import type { PortalSearchPayload } from '../../apps/portal/src/lib/search-index.ts';
+import { applicationPeriod } from '../../apps/portal/src/lib/funding.ts';
+import { rankEntries } from '../../apps/portal/src/lib/search-ranking.ts';
 import { expect, test, type Locator } from '@playwright/test';
+import { loadNormMeta } from '../../packages/shared/src/lib/norms/loader.ts';
 import { loadAllVerkuendungen } from '../../packages/shared/src/lib/norms/publications.ts';
 import { loadTopics } from '../../packages/shared/src/lib/portal/norm-portal-content.ts';
 import { formatTopicStatus } from '../../packages/shared/src/lib/portal/presentation.ts';
@@ -92,6 +95,10 @@ test('Förderprogramme führen vom Einstieg zu Bedingungen, Richtlinien und Orig
       expect(issue?.pdf).toBeTruthy();
       await expect(card.getByRole('link', { name: /Original-PDF/u })).toHaveAttribute('href', new URL(issue!.pdf!, siteUrls.law).href);
       const anchor = '#programm-' + programme.normSlug;
+      const { effectiveDate, expiryDate } = await loadNormMeta(programme.normSlug);
+      const { year } = applicationPeriod(programme, { effectiveDate: effectiveDate!, expiryDate: expiryDate! }, editorialReferenceDate());
+      const [hit] = rankEntries(payload.entries, [], programme.shortLabel + ' ' + year);
+      expect(hit?.entry.url).toBe(indexed!.url + anchor);
       const heading = card.locator('h3' + anchor);
       await expect(heading).toHaveAttribute('tabindex', '-1');
       for (const parent of [overview, section]) {
@@ -107,6 +114,11 @@ test('Förderprogramme führen vom Einstieg zu Bedingungen, Richtlinien und Orig
       // Die Zuordnungen gelten für alle Angebote. Den echten Tastaturweg einmal vollständig gehen.
       if (checked++ > 0) continue;
       await follow(overview.getByRole('link', { name: programme.shortLabel, exact: true }), heading);
+      await page.reload();
+      await expect(heading).toBeFocused();
+      await inView(heading);
+      await page.keyboard.press('Tab');
+      await expect(steps.first()).toBeFocused();
       for (const [index, id] of targets.entries()) await follow(steps.nth(index), card.locator(id));
       const details = section.locator('.offer').nth(i).locator('details').first();
       await details.locator('summary').focus();

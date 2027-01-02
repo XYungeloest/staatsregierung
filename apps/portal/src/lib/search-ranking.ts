@@ -11,6 +11,8 @@ export interface SearchTarget {
   keywords?: string[];
   /** Benannter Untereintrag. Kontextbegriffe allein dürfen ihn nicht auswählen. */
   subject?: string;
+  /** Jahr, auf das sich die Auskunft dieses Angebots bezieht. */
+  year?: number;
   excerpt: string;
 }
 
@@ -209,6 +211,18 @@ function words(value: string) {
   return toSearchTerms(value).map(wordKey);
 }
 
+// Diese Wortformen verbinden ein Anliegen mit seinem Angebot. Sie erweitern
+// weder den Volltext noch die Suche nach Dokumenttiteln und Fundstellen.
+function actionKey(key: string) {
+  if (key === 'beantrage') return 'beantragen';
+  if (key === 'stipendien') return 'stipendium';
+  return key;
+}
+
+function actionWords(value: string) {
+  return words(value).map(actionKey);
+}
+
 function nameKey(value: string) {
   return normalizeSearchValue(value).trim().replace(/[?!]+$/u, '');
 }
@@ -218,17 +232,17 @@ function prepare(entry: RankableEntry) {
   const names = [entry.title, ...(entry.aliases ?? [])];
   return {
     exact: names.map(nameKey),
-    intents: entry.intents?.map(words),
-    context: entry.intentContext ? new Set(words(entry.intentContext)) : undefined,
+    intents: entry.intents?.map(actionWords),
+    context: entry.intentContext ? new Set(actionWords(entry.intentContext)) : undefined,
     names: names.map(words),
     description: words(entry.description),
     text: words(entry.text),
     targets: (entry.targets ?? []).map((target) => ({
       target,
-      subject: target.subject && words(target.subject),
-      question: words(target.question),
-      terms: words([target.question, ...(target.keywords ?? [])].join(' ')),
-      direct: (target.keywords ?? []).map(words).filter((term) => term.length === 1).flat(),
+      subject: target.subject && actionWords(target.subject),
+      question: actionWords(target.question),
+      terms: actionWords([target.question, ...(target.keywords ?? []), target.year].join(' ')),
+      direct: (target.keywords ?? []).map(actionWords).filter((term) => term.length === 1).flat(),
     })),
   };
 }
@@ -248,9 +262,16 @@ function bestTarget(targets: ReturnType<typeof prepare>['targets'], keys: string
   if (!keys.length) return;
   let best: SearchTarget | undefined;
   let weight = 0;
+  let wrongYear = false;
   for (const { target, subject, question, terms, direct } of targets) {
     if (subject && !subject.every(word => keys.includes(word))) continue;
     if (keys.length === 1 && !direct.includes(keys[0])) continue;
+    // Ein Jahr aus dem Begleittext belegt keinen Aufruf des benannten Programms.
+    // Auch Fragezusätze dürfen diesen Streutreffer nicht wieder zulassen.
+    if (subject && target.year && keys.some(key => /^\d{4}$/u.test(key) && key !== String(target.year))) {
+      if (keys.every(key => /^\d{4}$/u.test(key) || key === 'jahr' || questionWords.has(key) || contains(terms, key))) wrongYear = true;
+      continue;
+    }
     if (!keys.every((key) => contains(terms, key))) continue;
     // Eine zusammenhängende Frage schlägt über mehrere Stichwörter verteilte Begriffe.
     const match = 1 + keys.filter((key) => question.includes(key)).length + (hasPhrase(question, keys) ? keys.length : 0);
@@ -261,7 +282,7 @@ function bestTarget(targets: ReturnType<typeof prepare>['targets'], keys: string
       weight = match;
     }
   }
-  return best;
+  return best ?? (wrongYear ? null : undefined);
 }
 
 export function scoreEntry(entry: RankableEntry, area: SearchArea, terms: string[], query: string): ScoredEntry | null {
@@ -291,11 +312,13 @@ function scoreCandidate(entry: RankableEntry, area: SearchArea, keys: string[], 
     };
   }
   // Bei benannten Aktionen zählen alle Sachwörter, unabhängig von Bindestrich und Reihenfolge.
-  const intent = index.intents?.some(label => label.length > 0 && label.every(word => keys.includes(word))
-    && keys.every(word => label.includes(word) || index.context?.has(word)));
+  const action = index.intents || index.targets.length ? keys.map(actionKey) : keys;
+  const intent = index.intents?.some(label => label.length > 0 && label.every(word => action.includes(word))
+    && action.every(word => label.includes(word) || index.context?.has(word)));
   const exact = Boolean(query) && (intent || index.exact.includes(query));
   if (!keys.length && !exact) return null;
-  const target = query === index.exact[0] ? undefined : bestTarget(index.targets, keys);
+  const target = query === index.exact[0] ? undefined : bestTarget(index.targets, action);
+  if (target === null && !exact) return null;
   let nameHits = 0;
   let descriptionHits = 0;
   let textHits = 0;
@@ -341,6 +364,7 @@ export function rankEntries(
   // Ein später eintreffender Rechtsindex darf diese Entscheidung nicht beeinflussen.
   if (!Array.from(portalHits.values()).some((hit) => hit.precise)) {
     const core = keys.filter((key) => !questionWords.has(key)
+      && !(key === 'jahr' && /\bim jahr \d{4}\b/u.test(name))
       && !(key === 'beantragen' && keys.includes('etwas'))
       && !(key === 'gleiche' && /\bwie\b/u.test(name))
       && !(key === 'wende' && /\bmich\b/u.test(name)));

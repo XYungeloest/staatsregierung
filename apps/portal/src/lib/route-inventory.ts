@@ -1,4 +1,4 @@
-import { housingUrl, housingTitle, housingSummary, municipalities } from './mieterschutz.ts';
+import { housingUrl, housingTitle, housingSummary, housingChange, municipalities } from './mieterschutz.ts';
 import { creditsUrl } from './photos.ts';
 import { report, reportUrl } from './verfassungsschutzbericht.ts';
 import { jobStatus, PORTAL_REFERENCE_DATE } from '@ostrecht/shared/lib/portal/dates.ts';
@@ -303,7 +303,8 @@ function staticRoutes(): StaticRoute[] {
     },
     {
       path: housingUrl, title: housingTitle, description: housingSummary, section: 'service',
-      searchText: ['Mietpreisbremse Mietenstopp Kappungsgrenze Indexmiete Sperrfrist Erhaltungssatzung Wohnraumversorgung Wohnung März', ...municipalities.map(({name}) => name)].join(' '),
+      searchText: ['Mietpreisbremse Mietenstopp Kappungsgrenze Indexmiete Sperrfrist Erhaltungssatzung Wohnraumversorgung Wohnung',
+        housingChange, ...municipalities.map(({ name }) => name)].join(' '),
       lastmod: '2027-01-01',
     },
     {

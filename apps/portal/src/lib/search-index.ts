@@ -4,7 +4,7 @@ import { housingUrl } from './mieterschutz.ts';
 import { report, reportUrl } from './verfassungsschutzbericht.ts';
 import { applicationAdvice } from './funding.ts';
 import { selectHomeNotices } from './home-notices.ts';
-import { getMassgeblichePeriode, getVisibleSnapshotPeriods } from './haushalt/perioden.ts';
+import { getMassgeblichePeriode, getVisibleSnapshotPeriods, isPeriodePublic } from './haushalt/perioden.ts';
 import { ladeSuchbegriffe, loadKapitel, loadTitelForKapitel } from './haushalt/snapshot.ts';
 import { loadFreitextOverlay, publicBezeichnung, formatKapitelnummer, formatTitelnummer } from './haushalt/oeffentlich.ts';
 import type { SearchTarget } from './search-ranking.ts';
@@ -241,7 +241,8 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
   ]);
   // Nummern sind genaue Ziele. Nur ausgewählte Titelfragen ergänzen den Volltext.
   const numbers = new Map<string, string[]>();
-  for (const { id } of getVisibleSnapshotPeriods()) {
+  const snapshots = getVisibleSnapshotPeriods();
+  for (const { id } of snapshots) {
     for (const { kapitel, einzelplan } of loadKapitel(id)) {
       numbers.set(getBudgetChapterUrl(id, einzelplan, kapitel), loadTitelForKapitel(id, kapitel).map(({ titel }) => titel));
     }
@@ -295,9 +296,10 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
   }
   const [{ solidarity, portalAccesses, importantItems }, metas, publications] = await Promise.all([loadHomeContent(), loadAllNormMetas(), loadAllVerkuendungen()]);
   // Ein allgemeines Anliegen kann auch ein Suchwort der zuständigen Stelle sein.
+  const culturePass = getTopicUrl('kulturpass');
   const intents = new Map<string, string[]>([
     [housingUrl, ['Miete', 'Mietregeln', 'Mieterschutz', 'Mietenstopp', 'Mietpreisbremse', 'Kappungsgrenze', 'Indexmiete']],
-    [getTopicUrl('kulturpass'), ['Kulturpass', '18. Geburtstag', `Kulturpass ${referenceDate.slice(0, 4)}`]],
+    [culturePass, ['Kulturpass', '18. Geburtstag', 'Kulturpass Antrag', 'Kulturpass Antrag stellen', 'Kulturpass beantragen']],
   ]);
   if (solidarity) intents.set(getTopicUrl(solidarity.topicSlug), ['Kuba']);
   const resolveSource = publicLegalSources(metas, publications);
@@ -336,10 +338,19 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
     }));
   }
 
-  // Nur die benannten Direkteinstiege und gültigen Hinweise der Startseite.
-  // Abschnittslinks ergänzen ihr eigenes Ziel, nie eine zweite Trefferkarte.
+  // Die Planunterlagen bleiben nach Ablauf des Startseitenhinweises auffindbar.
+  // Ohne Jahresangabe führt nur die maßgebliche Periode direkt zum Download.
   const currentBudget = getMassgeblichePeriode({ stichtag: referenceDate });
   const budgetDownloads = currentBudget && getBudgetPeriodPageUrl(currentBudget.id, 'downloads');
+  const intentContexts = new Map([[culturePass, referenceDate.slice(0, 4)]]);
+  for (const { id, jahre } of snapshots.filter(isPeriodePublic)) {
+    const path = getBudgetPeriodPageUrl(id, 'downloads');
+    intents.set(path, path === budgetDownloads ? ['Haushaltspläne'] : jahre.map(year => `Haushaltspläne ${year}`));
+    intentContexts.set(path, ['herunterladen', ...jahre].join(' '));
+  }
+
+  // Nur die benannten Direkteinstiege und gültigen Hinweise der Startseite.
+  // Abschnittslinks ergänzen ihr eigenes Ziel, nie eine zweite Trefferkarte.
   const notices = selectHomeNotices(importantItems, referenceDate, government.slug);
   for (const { title, href } of [...portalAccesses, ...notices]) {
     if (!title) continue;
@@ -356,10 +367,14 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
   for (const { briefing: topic, funding } of views) {
     const path = getTopicUrl(topic.slug);
     if (funding.length) {
+      const section = topic.modules.find(module => module.type === 'funding');
+      const overview = targets.get(path)?.find(target => target.anchor === section?.id);
+      if (overview && funding.every(item => item.year === funding[0].year)) overview.year = funding[0].year;
       const programmes = funding.map(item => ({
         anchor: item.anchor,
         question: item.label,
         subject: item.programme.shortLabel,
+        year: item.year,
         keywords: [item.programme.shortLabel, ...(intents.get(path) ?? []), 'Antrag beantragen Aufruf Frist Förderung'],
         excerpt: applicationAdvice([item]),
       }));
@@ -492,7 +507,7 @@ export async function buildPortalSearchEntries(referenceDate = PORTAL_REFERENCE_
         targets: targets.get(route.path),
         titleNumbers: numbers.get(route.path),
         intents: intents.get(route.path),
-        intentContext: route.path === housingUrl ? route.searchText : undefined,
+        intentContext: route.path === housingUrl ? route.searchText : intentContexts.get(route.path),
         section: route.section,
         type: kind.type,
         typeLabel: kind.typeLabel,
