@@ -3,6 +3,8 @@ import issue from '../../../../content/verkuendungen/ogvbl-2027-8.json' with { t
 import { getServiceUrl } from '@ostrecht/shared/lib/portal/routes.ts';
 
 export const housingUrl = getServiceUrl() + 'mieterschutz/';
+export const housingChange = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  .format(new Date(indexation.validFrom));
 export const housingTitle = 'Mieterschutz vor Ort';
 export const housingSummary = 'Mietregeln nach Gemeinde und Zeitraum prüfen. Bei Verdacht auf einen Verstoß erfahren Sie, welche Behörde zuständig ist.';
 
